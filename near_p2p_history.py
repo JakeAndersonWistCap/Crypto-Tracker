@@ -9,6 +9,10 @@
     python near_p2p_history.py probe --days 2026-02-14..2026-02-18  R30, DRY RUNS ONLY (free): per day, plus one control
                                                                  day each side, the bytes the native-NEAR leg and the
                                                                  whole P2P query would scan, and a hole-or-quirk verdict
+    python near_p2p_history.py probe --sample DAY --control DAY [--yes] [--no-detail]  R31/R32: ONE billed read a day of
+                                                                 the native rows by deposit format (yocto / display),
+                                                                 old vs new totals, plus a whole-row dump (its own read)
+    python near_p2p_history.py probe --scan DAY,DAY,... [--yes]   R32: ONE billed read a day, yocto vs display sums
 
 JAKE, 2026-11-24: "the archetype key and rank must not wait until late 2027 ... a backfill that runs in monthly chunks
 from 2026-12-01 within the 900 GB budget (stage 2 never automatic)". A1's key is the 1-year change of the trailing-365-day
@@ -35,8 +39,10 @@ from __future__ import annotations
 import argparse
 import calendar
 import datetime as dt
+import re
 import sqlite3
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -632,11 +638,16 @@ def native_null_analysis(sql: str) -> dict:
     sum_line = next((i + 1 for i in range(s0, s1) if "SUM(" in code[i].upper()), None)
     grouped = "GROUP BY" in body
     spine = "CROSS JOIN" in body or "GENERATE_DATE_ARRAY" in body or not grouped
-    guarded = "HAVING" in body and "ISNULL)=0" in flat
+    guarded = "HAVING" in body and ("ISNULL)=0" in flat or "NOTBELOW_0001)=0" in flat)
+    dual = "NATIVE_FMTAS(" in flat or "SHOWN_NEAR" in flat                # R32: both deposit formats parsed
     coalesced = "COALESCE(SUM" in flat or "IFNULL(SUM" in flat
     zero = ("NO native row (GROUP BY over zero matched rows gives zero groups: an empty partition can never yield a "
             "NULL amount)" if not spine else "a row from a date spine / literal (an empty partition WOULD give NULL)")
-    if coalesced:
+    if dual and guarded:
+        null = ("never NULL (R32): a deposit is parsed as a yocto string or a display string ('X NEAR', '<0.001 NEAR' "
+                "= 0 counted); HAVING drops a day with any deposit in NEITHER format (it reads 'no native-NEAR row', a "
+                "named hole); the IFNULL(SUM(..), 0)s only cover a format with no rows that day")
+    elif coalesced:
         null = "never NULL: the SUM is coalesced (an unknown read as 0 - against the rules)"
     elif guarded:
         null = (f"never NULL now: HAVING drops a day with any unparsed deposit (it reads 'no native-NEAR row', a named "
@@ -718,43 +729,139 @@ def cmd_probe(spec_days: str) -> int:
     return 0
 
 
-# ----- probe --sample (R31: ONE billed read per day, inside the month's free-tier budget) ---------------------------
-SAMPLE_CAP_BYTES = 10_000_000_000          # a day's native leg dry-runs at about 6.6 GB; anything over 10 GB is refused
-
-
-def sample_sql(full: str) -> str:
-    """The native leg's own filters (the query's `contracts` CTE and the native WHERE), returning instead of a SUM: per
-    day the matched TRANSFER rows, how many $.deposit values parse as BIGNUMERIC and how many do not, and the 25 most
-    common raw $.deposit strings among the ones that do not parse (a missing $.deposit is shown with the start of the
-    raw args), with counts and the receipt action kind. ValueError if the query no longer has that shape."""
+# ----- probe --sample / --scan (R31, R32: ONE billed read per day, inside the month's free-tier budget) ------------
+def _prefix(full: str, upto: str = "native AS (") -> str:
+    """The P2P query's CTEs before the line starting `upto` (by default: contracts, native_rows, native_fmt), ending in
+    `,`. ValueError if the query no longer has that shape."""
     lines = full.splitlines()
-    i0 = next(i for i, ln in enumerate(lines) if ln.strip().startswith("WITH contracts AS ("))
-    i1 = next(i for i, ln in enumerate(lines) if ln.strip().startswith("native AS ("))
-    contracts = "\n".join(lines[i0:i1]).rstrip()
-    if not contracts.endswith(","):
-        raise ValueError("bigquery_p2p_daily.sql: the contracts CTE is not followed by `,` before `native AS (`")
-    return contracts + """
-m AS (
-  SELECT ra.action_kind AS action_kind, JSON_VALUE(ra.args, '$.deposit') AS dep,
-         SUBSTR(TO_JSON_STRING(ra.args), 1, 200) AS args_head
-    FROM `bigquery-public-data.crypto_near_mainnet_us.receipt_actions` ra
-    LEFT JOIN contracts c1 ON c1.day = ra.block_date AND c1.account_id = ra.receipt_predecessor_account_id
-    LEFT JOIN contracts c2 ON c2.day = ra.block_date AND c2.account_id = ra.receipt_receiver_account_id
-   WHERE ra.block_date BETWEEN @d0 AND @d1
-     AND ra.action_kind = 'TRANSFER'
-     AND ra.receipt_predecessor_account_id != 'system'
-     AND ra.receipt_predecessor_account_id != ra.receipt_receiver_account_id
-     AND c1.account_id IS NULL AND c2.account_id IS NULL
+    i0 = next((i for i, ln in enumerate(lines) if ln.strip().startswith("WITH contracts AS (")), None)
+    i1 = next((i for i, ln in enumerate(lines) if ln.strip().startswith(upto)), None)
+    if i0 is None or i1 is None or i1 <= i0:
+        raise ValueError(f"bigquery_p2p_daily.sql: no `WITH contracts AS (` before `{upto}` - the probe cannot cut it")
+    head = "\n".join(lines[i0:i1]).rstrip()
+    if not head.endswith(","):
+        raise ValueError(f"bigquery_p2p_daily.sql: the CTE before `{upto}` is not followed by `,`")
+    if "native_fmt AS (" not in head and upto == "native AS (":
+        raise ValueError("bigquery_p2p_daily.sql has no `native_fmt AS (` CTE (the R32 parse) before `native AS (`")
+    return head
+
+
+_I, _S = "CAST(NULL AS INT64)", "CAST(NULL AS STRING)"
+_YOCTO = "BIGNUMERIC '1000000000000000000000000'"
+_SUMMARY_COLS = ("n", "n_yocto", "n_display", "n_zero_display", "n_below_0001", "n_unparsed")
+_SUMMARY_STR = ("near_yocto", "near_display", "round_max")
+
+
+def sample_sql(full: str, lists: bool = True) -> str:
+    """R31, rebuilt R32: the native leg's OWN CTEs (contracts, native_rows, native_fmt - so the probe reads exactly the
+    production parse), returning per day ONE 'summary' row: matched rows by format (yocto / display / of which '0 NEAR'
+    / '<0.001 NEAR' / neither), NEAR from yocto rows, NEAR from display rows and their rounding bound. With `lists`: also
+    the 10 largest display strings ('display_top', with counts) and the 25 most common strings in neither format
+    ('unparsed'). `probe --scan` uses lists=False. Run on ONE day at a time (no day column)."""
+    sel = lambda kind, raw, n, rest_int=(_I,) * 5, rest_str=(_S,) * 3: (           # noqa: E731
+        f"SELECT '{kind}' AS kind, {raw} AS raw, {n} AS n, "
+        + ", ".join(f"{v} AS {k}" for k, v in zip(_SUMMARY_COLS[1:], rest_int)) + ", "
+        + ", ".join(f"{v} AS {k}" for k, v in zip(_SUMMARY_STR, rest_str)))
+    s_summary = sel("summary", _S, "n", ("n_yocto", "n_display", "n_zero_display", "n_below_0001", "n_unparsed"),
+                    ("near_yocto", "near_display", "round_max"))
+    s_top = sel("display_top", "dep", "n")
+    s_bad = sel("unparsed", "IFNULL(dep, '<NULL deposit>')", "n")
+    q = _prefix(full) + f"""
+summ AS (
+  SELECT COUNT(*) AS n, COUNTIF(yocto IS NOT NULL) AS n_yocto, COUNTIF(shown_near IS NOT NULL) AS n_display,
+         COUNTIF(yocto IS NULL AND dep = '0 NEAR') AS n_zero_display, COUNTIF(below_0001) AS n_below_0001,
+         COUNTIF(yocto IS NULL AND shown_near IS NULL AND NOT below_0001) AS n_unparsed,
+         CAST(IFNULL(SUM(yocto), 0) / {_YOCTO} AS STRING) AS near_yocto,
+         CAST(IFNULL(SUM(shown_near), 0) AS STRING) AS near_display,
+         CAST(IFNULL(SUM(round_max), 0) AS STRING) AS round_max
+    FROM native_fmt
 )
-SELECT 'summary' AS kind, CAST(NULL AS STRING) AS raw, CAST(NULL AS STRING) AS action_kind, COUNT(*) AS n,
-       COUNTIF(SAFE_CAST(dep AS BIGNUMERIC) IS NOT NULL) AS parsed, COUNTIF(SAFE_CAST(dep AS BIGNUMERIC) IS NULL) AS unparsed
-  FROM m
-UNION ALL
-SELECT 'unparsed', raw, action_kind, n, CAST(NULL AS INT64), CAST(NULL AS INT64) FROM (
-  SELECT IFNULL(dep, CONCAT('<no $.deposit> args: ', IFNULL(args_head, 'NULL'))) AS raw, action_kind, COUNT(*) AS n
-    FROM m WHERE SAFE_CAST(dep AS BIGNUMERIC) IS NULL
-   GROUP BY 1, 2 ORDER BY n DESC LIMIT 25)
+{s_summary} FROM summ
 """
+    if lists:
+        q += f"""UNION ALL
+{s_top} FROM (
+  SELECT dep, COUNT(*) AS n, MAX(shown_near) AS v FROM native_fmt WHERE shown_near IS NOT NULL
+   GROUP BY dep ORDER BY v DESC LIMIT 10)
+UNION ALL
+{s_bad} FROM (
+  SELECT dep, COUNT(*) AS n FROM native_fmt WHERE yocto IS NULL AND shown_near IS NULL AND NOT below_0001
+   GROUP BY dep ORDER BY n DESC LIMIT 25)
+"""
+    return q
+
+
+DETAIL_CHARS = 1500
+
+
+def detail_sql(full: str) -> str:
+    """R32: up to 10 yocto rows, 5 '0 NEAR' rows, 10 other display rows ('<0.001 NEAR' included) and 5 rows in neither
+    format, picked by a fingerprint of the row (repeatable, not the first rows), each with its deposit, the FULL args
+    and the whole receipt_actions row as JSON (TO_JSON_STRING(ra), first 1,500 characters) - to see whether an EXACT
+    yocto value sits elsewhere in the row (another args key, a column). It reads EVERY column of the day's partition,
+    so it has its own dry run and cap (DETAIL_CAP_BYTES). No other table is joined (each would add its own bytes)."""
+    head = _prefix(full)
+    lines = head.splitlines()
+    hit = [i for i, ln in enumerate(lines) if "-- @native_deposit_expr" in ln and " AS dep" in ln.split("--", 1)[0]]
+    if len(hit) != 1:
+        raise ValueError("bigquery_p2p_daily.sql: expected one `<expr> AS dep  -- @native_deposit_expr` line")
+    code = lines[hit[0]].split("--", 1)[0].rstrip()
+    lines[hit[0]] = (f"{code}, TO_JSON_STRING(ra.args) AS args_full, SUBSTR(TO_JSON_STRING(ra), 1, {DETAIL_CHARS}) "
+                     f"AS row_json  -- @native_deposit_expr")
+    return "\n".join(lines) + r"""
+picked AS (
+  SELECT dep, args_full, row_json,
+         CASE WHEN SAFE_CAST(dep AS BIGNUMERIC) IS NOT NULL THEN 'yocto'
+              WHEN dep = '0 NEAR' THEN 'display 0 NEAR'
+              WHEN REGEXP_CONTAINS(dep, r'^([0-9][0-9,]*(?:\.[0-9]+)?) NEAR$') OR dep = '<0.001 NEAR' THEN 'display'
+              ELSE 'neither' END AS fmt
+    FROM native_rows
+)
+SELECT fmt, dep, args_full, row_json FROM picked
+ WHERE TRUE
+QUALIFY ROW_NUMBER() OVER (PARTITION BY fmt ORDER BY FARM_FINGERPRINT(row_json))
+        <= IF(fmt IN ('yocto', 'display'), 10, 5)
+ ORDER BY fmt
+"""
+
+
+# ----- the parse, mirrored in Python (R32): what the SQL does to each raw deposit string, for the offline check -------
+_DISPLAY_RE = re.compile(r"([0-9][0-9,]*(?:\.[0-9]+)?) NEAR")                      # SQL: ^...$ (RE2), here fullmatch
+_BIGNUM_RE = re.compile(r"\s*[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\s*")   # what SAFE_CAST accepts
+_E24 = Decimal(10) ** 24
+
+
+def parse_deposit(dep) -> tuple:
+    """(format, NEAR as Decimal or None, rounding bound in NEAR) for one raw deposit string, as native_fmt does it:
+    'yocto' (exact, / 1e24), 'display' ('0 NEAR' exact; else rounded, bound = one unit of the last digit shown),
+    'below' ('<0.001 NEAR': 0, counted), 'neither' (None: the day gets no native row)."""
+    if dep is not None and _BIGNUM_RE.fullmatch(dep):
+        return "yocto", Decimal(dep.strip()) / _E24, Decimal(0)
+    m = _DISPLAY_RE.fullmatch(dep) if dep is not None else None
+    if m:
+        shown = m.group(1)
+        dec = len(shown) - shown.index(".") - 1 if "." in shown else 0
+        return "display", Decimal(shown.replace(",", "")), (Decimal(0) if shown == "0" else Decimal(10) ** -dec)
+    if dep == "<0.001 NEAR":
+        return "below", Decimal(0), Decimal(0)
+    return "neither", None, Decimal(0)
+
+
+def native_day(deps) -> dict | None:
+    """The native row the query emits for one day's raw deposit strings, or None (no row: zero rows, or any row in
+    neither format)."""
+    parsed = [parse_deposit(d) for d in deps]
+    if not parsed or any(f == "neither" for f, _v, _r in parsed):
+        return None
+    y = sum((v for f, v, _r in parsed if f == "yocto"), Decimal(0))
+    s = sum((v for f, v, _r in parsed if f == "display"), Decimal(0))
+    nb = sum(1 for f, *_ in parsed if f == "below")
+    return {"amount": y + s, "n": len(parsed), "n_yocto": sum(1 for f, *_ in parsed if f == "yocto"),
+            "n_display": sum(1 for f, *_ in parsed if f == "display"), "n_below_0001": nb, "near_yocto": y,
+            "near_display": s, "display_round_max_near": sum((r for *_x, r in parsed), Decimal(0)),
+            "below_0001_max_near": nb * Decimal("0.001"),
+            # what the pre-R32 query stored: SUM(SAFE_CAST) over the yocto rows only (NULL when none parsed)
+            "old_amount": y if any(f == "yocto" for f, *_ in parsed) else None}
 
 
 class _Say:
@@ -768,7 +875,8 @@ class _Say:
         print(msg)
 
     def skipped(self, *a):
-        self._p("NOT RUN", *a)
+        # the tier reports a finished read through `skipped` too ("N row(s); X GB billed (dry run ...")
+        self._p("READ" if len(a) > 2 and " billed (dry run" in str(a[2]) else "NOT RUN", *a)
 
     def fail(self, *a):
         self._p("FAILED", *a)
@@ -777,20 +885,170 @@ class _Say:
         pass
 
 
-def cmd_probe_sample(sample: str, control: str, yes: bool) -> int:
-    """R31: per day ONE BILLED read of the native leg's matched rows (counts and the unparsed raw $.deposit strings),
-    through the tier's own guarded path (NearBigQuery._run: dry run first; refused over the per-query cap, over a 10 GB
-    condition, or past what the month's free-tier budget leaves after the top-up reserve; the job is capped at its dry
-    run). Without --yes only the dry runs are made. Printed and written to logs/near_probe_sample.txt."""
+def _guarded_read(nb, client, sql, params, spec, st, say, what, cap, yes, out_lines):
+    """ONE read through the tier's guarded path: dry run; refused unless it fits what the month's budget leaves after
+    the top-up reserve AND `cap`; without `yes` the dry run only. Then NearBigQuery._run (backfill=True, hard_cap=cap:
+    the per-query cap, the budget and the reserve are judged again, the job is capped at its dry run, the bytes go on
+    the ledger). Rows, or None with the reason printed."""
+    def say_line(t):
+        out_lines.append(t)
+        print(t)
+    est = nb._dry(client, sql, params, spec)
+    month = str(dt.date.today())[:7]
+    used = int(st["ledger"].get(month, 0))
+    reserve, _rwhy = nb._reserve(spec, st)
+    room = int(spec["monthly_budget_bytes"]) - used - (reserve or 0)
+    fits = reserve is not None and est <= room and est <= cap
+    say_line(f"  {what}: dry run {est / 1e9:,.2f} GB (cap {cap / 1e9:,.0f} GB); {month} used {used / 1e9:,.1f} GB of "
+             f"{int(spec['monthly_budget_bytes']) / 1e9:,.0f}, top-up reserve "
+             + (f"{reserve / 1e9:,.1f} GB" if reserve is not None else "UNKNOWN (no top-up measured: refused)")
+             + f", room {max(room, 0) / 1e9:,.1f} GB -> " + ("FITS" if fits else "DOES NOT FIT - refused"))
+    if not yes:
+        say_line("    (dry run only: add --yes to make the billed read)")
+        return None
+    if not fits:
+        return None
+    n0 = len(say.lines)
+    rows = nb._run(client, what, sql, params, spec, st, say, "Near", backfill=True, hard_cap=cap)
+    nb._save(st)                                      # the ledger carries the bytes billed
+    out_lines.extend(say.lines[n0:])
+    return rows
+
+
+def _n(x) -> str:
+    return "?" if x is None else f"{int(x):,}"
+
+
+def _q(x) -> str:
+    """A NEAR string from BigQuery, readable (thousands separators, 6 decimals)."""
+    try:
+        return f"{Decimal(str(x)):,.6f}"
+    except (InvalidOperation, ValueError):
+        return repr(x)
+
+
+def summary_lines(summ: dict, held) -> list:
+    """The day's figures from a 'summary' row: counts by format, NEAR by format, the new total the R32 query stores and
+    the total the OLD query stored (SUM over yocto-parsable rows only), beside what the state holds."""
+    n_u = int(summ.get("n_unparsed") or 0)
+    y, s = Decimal(str(summ.get("near_yocto") or 0)), Decimal(str(summ.get("near_display") or 0))
+    nb = int(summ.get("n_below_0001") or 0)
+    new = (f"{y + s:,.6f} NEAR" if n_u == 0 else
+           f"NO native row ({n_u:,} row(s) in neither format: a named hole, never 0)")
+    old = (f"{y:,.6f} NEAR (yocto rows only)" if int(summ.get("n_yocto") or 0) else
+           "NULL (no yocto row: stored 'None' before R30; no row at all under R30's guard)")
+    if int(summ.get("n_yocto") or 0) and int(summ.get("n_display") or 0) + nb + n_u:
+        old += " - under R30's guard the day had NO row (display rows count as unparsed)"
+    return [
+        f"    rows {_n(summ.get('n'))}: yocto {_n(summ.get('n_yocto'))}, display {_n(summ.get('n_display'))} (of which "
+        f"'0 NEAR' {_n(summ.get('n_zero_display'))}), '<0.001 NEAR' {nb:,}, neither {n_u:,}",
+        f"    NEAR from yocto rows   {_q(y)}",
+        f"    NEAR from display rows {_q(s)}  (rounded as shown: at most {_q(summ.get('round_max'))} NEAR off in all)",
+        f"    '<0.001 NEAR' rows counted 0: at most {nb:,} x 0.001 = {Decimal(nb) * Decimal('0.001'):,.3f} NEAR more",
+        f"    NEW day total (R32): {new}",
+        f"    OLD query's total:   {old}",
+        f"    held in the state:   {held}"]
+
+
+def _held(st: dict, d) -> str:
+    h = (st.get("days") or {}).get(str(d))
+    return "(day not in state)" if h is None else (repr(h["NEAR"]) if "NEAR" in h else "(no native-NEAR row)")
+
+
+SAMPLE_CAP_BYTES = 10_000_000_000          # a day's native leg dry-runs at about 6.6 GB; anything over 10 GB is refused
+DETAIL_CAP_BYTES = 30_000_000_000          # R32 row dump: every column of the day's receipt_actions partition
+
+
+def cmd_probe_sample(sample: str, control: str, yes: bool, detail: bool = True) -> int:
+    """R31, extended R32: per day ONE BILLED read of the native leg's matched rows through the production parse
+    (counts and NEAR by format, the old and new day totals, the 10 largest display strings, the strings in neither
+    format) and - unless --no-detail - ONE more read dumping sample rows whole (DETAIL_CAP_BYTES). Both through the
+    tier's guarded path (_guarded_read). Without --yes only the dry runs are made. Printed and written to
+    logs/near_probe_sample.txt."""
     config, nb, _p, spec = _near()
     from fetch.near_bigquery import _sql
-    sql = sample_sql(_sql(config.NEAR_P2P_HISTORY["sql"]))
+    full = _sql(config.NEAR_P2P_HISTORY["sql"])
+    sql, dsql = sample_sql(full), detail_sql(full)
     days = [_day(sample), _day(control)]
     if None in days:
         print("probe --sample / --control: expected YYYY-MM-DD")
         return 2
-    out_lines = [f"NEAR P2P PROBE SAMPLE - {days[0]} (sample) and {days[1]} (control): matched native TRANSFER rows, "
-                 f"parsed / unparsed $.deposit, the 25 most common unparsed raw strings"]
+    out_lines = [f"NEAR P2P PROBE SAMPLE - {days[0]} (sample) and {days[1]} (control): the native leg's matched TRANSFER "
+                 f"rows by deposit format (R32 parse), old vs new day totals"
+                 + ("; sample rows dumped whole" if detail else "")]
+    print(out_lines[0])
+    client, why = nb._client(spec)
+    if client is None:
+        print(f"  NOT RUN - {why}")
+        return 2
+    nb._guard_sql(sql, spec)
+    nb._guard_sql(dsql, spec)
+    st = nb._load()
+    st.setdefault("ledger", {})
+    say = _Say()
+
+    def put(t):
+        out_lines.append(t)
+        print(t)
+    for d in days:
+        params = {"d0": d, "d1": d}
+        rows = _guarded_read(nb, client, sql, params, spec, st, say, f"probe sample {d}", SAMPLE_CAP_BYTES, yes,
+                             out_lines)
+        if rows is not None:
+            summ = next((r for r in rows if r.get("kind") == "summary"), {})
+            for t in summary_lines(summ, _held(st, d)):
+                put(t)
+            top = [r for r in rows if r.get("kind") == "display_top"]
+            if top:
+                put(f"    the {len(top)} largest display strings (count, raw):")
+                for r in top:
+                    put(f"      {int(r['n']):>9,}  {r['raw']!r}")
+            bad = [r for r in rows if r.get("kind") == "unparsed"]
+            if bad:
+                put(f"    the {len(bad)} most common strings in NEITHER format (count, raw) - each makes the day a hole:")
+                for r in bad:
+                    put(f"      {int(r['n']):>9,}  {r['raw']!r}")
+        if not detail:
+            continue
+        drows = _guarded_read(nb, client, dsql, params, spec, st, say, f"probe sample rows {d}", DETAIL_CAP_BYTES,
+                              yes, out_lines)
+        for r in drows or []:
+            put(f"    [{r.get('fmt')}] deposit {r.get('dep')!r}")
+            put(f"      args: {r.get('args_full')}")
+            put(f"      row:  {r.get('row_json')}")
+    path = ROOT / "logs" / "near_probe_sample.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    print(f"  written to {path}")
+    return 0
+
+
+def scan_days(spec: str) -> list:
+    """'2026-01-15,2026-02-05' -> dates, sorted, no repeats. ValueError on a bad day."""
+    out = []
+    for x in (s.strip() for s in spec.split(",") if s.strip()):
+        d = _day(x)
+        if d is None:
+            raise ValueError(f"--scan: {x!r} is not YYYY-MM-DD")
+        out.append(d)
+    return sorted(set(out))
+
+
+def cmd_probe_scan(spec_days: str, yes: bool) -> int:
+    """R32: per listed day ONE guarded billed read (the 'summary' row of sample_sql, lists=False; SAMPLE_CAP_BYTES, the
+    month's room after the top-up reserve) - rows and NEAR by format, the new and the old day total beside what the
+    state holds. Without --yes only the dry runs. Printed and written to logs/near_probe_scan.txt. Writes no stored
+    data (the ledger only)."""
+    config, nb, _p, spec = _near()
+    from fetch.near_bigquery import _sql
+    sql = sample_sql(_sql(config.NEAR_P2P_HISTORY["sql"]), lists=False)
+    try:
+        days = scan_days(spec_days)
+    except ValueError as e:
+        print(str(e))
+        return 2
+    out_lines = [f"NEAR P2P PROBE SCAN - {len(days)} day(s): native TRANSFER rows and NEAR by deposit format (R32 "
+                 f"parse); the new day total, the old query's, the state's"]
     print(out_lines[0])
     client, why = nb._client(spec)
     if client is None:
@@ -799,44 +1057,31 @@ def cmd_probe_sample(sample: str, control: str, yes: bool) -> int:
     nb._guard_sql(sql, spec)
     st = nb._load()
     st.setdefault("ledger", {})
-    month = str(dt.date.today())[:7]
     say = _Say()
+    table = []
     for d in days:
-        params = {"d0": d, "d1": d}
-        est = nb._dry(client, sql, params, spec)
-        used = int(st["ledger"].get(month, 0))
-        reserve, rwhy = nb._reserve(spec, st)
-        room = int(spec["monthly_budget_bytes"]) - used - (reserve or 0)
-        line = (f"  {d}: dry run {est / 1e9:,.2f} GB; {month} used {used / 1e9:,.1f} GB of "
-                f"{int(spec['monthly_budget_bytes']) / 1e9:,.0f}, top-up reserve {(reserve or 0) / 1e9:,.1f} GB, "
-                f"room for this {max(room, 0) / 1e9:,.1f} GB -> " + ("FITS" if est <= room and est <= SAMPLE_CAP_BYTES
-                                                                     else "DOES NOT FIT - refused"))
-        print(line)
-        out_lines.append(line)
-        if not yes:
-            out_lines.append("    (dry run only: add --yes to make the one billed read per day)")
-            print(out_lines[-1])
-            continue
-        if est > room or est > SAMPLE_CAP_BYTES:
-            continue
-        rows = nb._run(client, f"probe sample {d}", sql, params, spec, st, say, "Near", backfill=True,
-                       hard_cap=SAMPLE_CAP_BYTES)
-        nb._save(st)                                      # the ledger carries the bytes billed
+        rows = _guarded_read(nb, client, sql, {"d0": d, "d1": d}, spec, st, say, f"probe scan {d}", SAMPLE_CAP_BYTES,
+                             yes, out_lines)
         if rows is None:
-            out_lines += say.lines
             continue
         summ = next((r for r in rows if r.get("kind") == "summary"), {})
-        out_lines.append(f"    matched TRANSFER rows {summ.get('n')}, $.deposit parses {summ.get('parsed')}, "
-                         f"does not parse {summ.get('unparsed')}")
-        print(out_lines[-1])
-        bad = [r for r in rows if r.get("kind") == "unparsed"]
-        if bad:
-            out_lines.append(f"    the {len(bad)} most common unparsed raw $.deposit strings (count, action kind, raw):")
-            print(out_lines[-1])
-            for r in bad:
-                out_lines.append(f"      {int(r['n']):>9,}  {r['action_kind']:<10} {r['raw']!r}")
-                print(out_lines[-1])
-    path = ROOT / "logs" / "near_probe_sample.txt"
+        for t in summary_lines(summ, _held(st, d)):
+            out_lines.append(t)
+            print(t)
+        y, s = Decimal(str(summ.get("near_yocto") or 0)), Decimal(str(summ.get("near_display") or 0))
+        table.append((d, summ, y, s))
+    if table:
+        hdr = (f"  {'day':<12}{'rows':>10}{'yocto':>9}{'display':>9}{'<0.001':>8}{'neither':>8}{'NEAR yocto':>18}"
+               f"{'NEAR display':>18}{'display share':>14}")
+        out_lines += ["", hdr]
+        print("\n" + hdr)
+        for d, summ, y, s in table:
+            share = f"{s / (y + s):.1%}" if (y + s) else "-"
+            t = (f"  {str(d):<12}{_n(summ.get('n')):>10}{_n(summ.get('n_yocto')):>9}{_n(summ.get('n_display')):>9}"
+                 f"{_n(summ.get('n_below_0001')):>8}{_n(summ.get('n_unparsed')):>8}{y:>18,.3f}{s:>18,.3f}{share:>14}")
+            out_lines.append(t)
+            print(t)
+    path = ROOT / "logs" / "near_probe_scan.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     print(f"  written to {path}")
@@ -849,15 +1094,20 @@ def main(argv=None) -> int:
     ap.add_argument("--days", default="2026-02-14..2026-02-18", help="probe: YYYY-MM-DD..YYYY-MM-DD (dry runs only)")
     ap.add_argument("--sample", default=None, help="probe: ONE billed read of this day's native rows (R31)")
     ap.add_argument("--control", default="2026-02-19", help="probe --sample: the control day read the same way")
-    ap.add_argument("--yes", action="store_true", help="probe --sample: make the billed reads (else dry runs only)")
+    ap.add_argument("--yes", action="store_true", help="probe --sample / --scan: make the billed reads (else dry runs only)")
+    ap.add_argument("--no-detail", action="store_true", help="probe --sample: skip the whole-row dump (its own read)")
+    ap.add_argument("--scan", default=None, help="probe: DAY,DAY,... ONE guarded billed read per day (R32): rows and "
+                                                 "NEAR by deposit format, old vs new day total")
     ap.add_argument("--chunks-per-month", type=int, default=None, help="plan: show this schedule only")
     ap.add_argument("--db", default=str(ROOT / "metrics.db"))
     ap.add_argument("--dry-run", action="store_true", dest="gaps_dry",
                     help="gaps: also BigQuery-dry-run each missing range (free; needs Jake's login)")
     a = ap.parse_args(argv)
     if a.mode == "probe":
+        if a.scan:
+            return cmd_probe_scan(a.scan, a.yes)
         if a.sample:
-            return cmd_probe_sample(a.sample, a.control, a.yes)
+            return cmd_probe_sample(a.sample, a.control, a.yes, detail=not a.no_detail)
         return cmd_probe(a.days)
     if a.mode == "gaps":
         return cmd_gaps(Path(a.db), a.gaps_dry)

@@ -47960,6 +47960,12 @@ NEAR_P2P_HISTORY = {
     # stage 2 needs its own approval) — a month that runs them has that much less room.
     "other_gb": {"every_month": 56.0, "2026-12": 211.1},
     "command": "python near_p2p_history.py run",
+    # R32 (Jake's probe --sample 2026-02-15 / 02-19: $.deposit is a yocto string on some rows and a DISPLAY string -
+    # '0 NEAR', '<0.001 NEAR', '0.020 NEAR', '1.00 NEAR' - on most): the expression the native leg reads the raw
+    # deposit string from, per receipt_actions row `ra` (sql/near/bigquery_p2p_daily.sql, the `-- @native_deposit_expr`
+    # line; fetch/near_bigquery._sql swaps it in). The query parses BOTH formats whatever this is. Switch it to an exact
+    # yocto field (another args key, or a column as CAST(ra.<col> AS STRING)) once the sample's row dump shows one.
+    "native_deposit_expr": "JSON_VALUE(ra.args, '$.deposit')",
     "never_automatic": "not in windows/daily_run.ps1, not in token_metrics.py, not in check_offline_items.py: it "
                        "starts only from its own command under a dated approval of the same calendar month",
 }
