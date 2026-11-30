@@ -1700,6 +1700,11 @@ def derive_caught_up(store, projects: list[dict], days_by_name: dict, valuers=No
 #                  account): read at the day's first block (ArchiveBackfill.run).
 #   near_archive   NEAR's header supply and staked NEAR (near_rpc): NEAR's archival RPC at the day's first block, the
 #                  stake by the day's epoch (NearArchive — archive_backfill.py --near's read).
+#   near_past      (R32 B) NEAR's other near_rpc chain-state series (view_account balances, the pools' get_account, the
+#                  protocol version and config) and its epoch mints (near_issuance): the live read's call again at the
+#                  day's CLOSING block on the archival RPC (near_past_catch_up), "[archival at block N, day close]".
+#   as_published   (R32 B) a series published in arrears (config.OUTFLOW_AS_PUBLISHED, NEAR's HSP-007 payout ledger): the
+#                  days after its last published day are NOT YET PUBLISHED, not holes, while within its cadence.
 #   market_chart   CoinGecko price / market cap / volume / implied circulating: market_chart over the range (A4's read).
 #   replay         an adapter that re-derives past days from its own cache when run (balance_flow: the day balances at
 #                  each day's boundary block, GEODNET's mining-wallet release): run for the project in the catch-up, only
@@ -1707,7 +1712,8 @@ def derive_caught_up(store, projects: list[dict], days_by_name: dict, valuers=No
 #   tiers          the series' own tier reads the day back today: DefiLlama (the whole daily history is downloaded;
 #                  window() keeps the owed days beside the trailing 30, and the fee family keeps every day anyway),
 #                  growthepie (one full-history document; no longer skipped while a day is owed), NearBlocks (txn /
-#                  address stats, the last `limit` days; no longer skipped while a day is owed), Blockscout stats (a
+#                  address stats and the stats/balance histories, the last `limit` days; no longer skipped while a day
+#                  is owed — NOT /v3/stats or /v3/validators/info, today-only: NO_HISTORY_POINTS), Blockscout stats (a
 #                  from/to range: widened to the oldest owed day, only owed days kept before the routine 30), Dune
 #                  (window() on its query's full result when the query is refreshed by its own rule), Hyperliquid
 #                  candles, Boros, the Pendle maturity read and DefiLlama's price history (re-read in full every run).
@@ -1740,6 +1746,10 @@ CONTRACT_REPLAY_SOURCES = {
     "share_vault": ("sethfi_accountant_rate", "sethfi_share_price_onchain"),
 }
 NEAR_ARCHIVE_METRICS = ("total_supply_protocol", "locked_tokens")
+# R32 B: NEAR'S OTHER CHAIN-STATE SERIES, READ AGAIN AT THE DAY'S CLOSING BLOCK on the archival RPC (near_past_catch_up):
+# every near_rpc read fetch/near.past_day_specs names (view_account balances, the pools' get_account, the protocol
+# version and config) and NEAR's epoch mints (near_issuance: the epochs that began that day, fetch/near_issuance.day_rows)
+NEAR_ISSUANCE_PAST_METRICS = ("gross_issuance_tokens", "near_treasury_mint_tokens")
 DERIVED_PREFIXES = ("derived", "derive_history", "schedule", "declared")
 
 
@@ -1755,6 +1765,16 @@ NO_HISTORY_POINTS = {
     # native ETH supply is not contract state, so no archive read at a past block exists for it
     "etherscan:ethsupply2": "Etherscan's ethsupply2 answers today's figures only, and native ETH supply is not "
                             "contract state (no read at a past block exists): a day with no run is permanently missing",
+    # R32 B: NEARBLOCKS' TWO TODAY-ONLY CROSS-CHECKS. /v3/stats is NearBlocks' one-row `stats` table and
+    # /v3/validators/info its current validator_config — neither takes a date. Both ARE chain-derivable, but the chain
+    # read is our own primary (near_rpc block header total_supply / validators stake): a cross-check filled from the
+    # figure it checks would agree with itself, so a missed day has no past-day source
+    "nearblocks:stats.total_supply": "no past-day source: NearBlocks /v3/stats answers today's single stats row only "
+                                     "(no date parameter), and the chain's own total supply is the primary this "
+                                     "cross-checks — a day with no run is permanently missing",
+    "nearblocks:validators/info": "no past-day source: NearBlocks /v3/validators/info answers the current total_stake "
+                                  "only (no date parameter), and the chain's validator stake (locked_tokens) is the "
+                                  "primary this cross-checks — a day with no run is permanently missing",
 }
 
 
@@ -1779,6 +1799,11 @@ def retired_why(name: str, metric: str, source: str = "") -> str:
     why = (getattr(config, "RETIRED_SERIES", None) or {}).get((name, metric))
     if why:
         return str(why)
+    # R32 B: A RETIRED NEARBLOCKS ROUTE (a `<key>_retired` block in the project's nearblocks spec — /v3/stats'
+    # non-circulating figure, retired 2026-10-13): no adapter reads it, so its days since are not owed
+    for k, spec in ((config.PROJECT_BY_NAME.get(name) or {}).get("nearblocks") or {}).items():
+        if str(k).endswith("_retired") and isinstance(spec, dict) and spec.get("metric") == metric:
+            return f"NearBlocks {spec.get('path')} retired {spec.get('retired_on')}: {spec.get('why')}"
     rq = (config.PROJECT_BY_NAME.get(name) or {}).get("retired_dune_queries") or {}
     if metric in (rq.get("metrics_it_served") or {}) and (not source
                                                            or f"dune:{rq.get('query_id')}" in str(source)):
@@ -1831,6 +1856,9 @@ def hole_route(name: str, metric: str, source: str, archive_series: set, p: dict
         return "not_recoverable"                     # P5-1.10: today-only endpoint (a :delta flow of one included)
     if head == "near_rpc" and metric in NEAR_ARCHIVE_METRICS:
         return "near_archive"
+    if p is not None and ((head == "near_rpc" and metric in _near_past_specs(p))
+                          or (head == "near_issuance" and metric in NEAR_ISSUANCE_PAST_METRICS)):
+        return "near_past"                           # R32 B: read again at the day's closing block (archival RPC)
     if head == "coingecko" and p is not None and metric in api_series(p):
         return "market_chart"
     if head in REPLAY_SOURCES:
@@ -1842,6 +1870,18 @@ def hole_route(name: str, metric: str, source: str, archive_series: set, p: dict
     if head in NO_HISTORY_SOURCES:
         return "not_recoverable"
     return "unwired"
+
+
+def _near_past_specs(p: dict) -> dict:
+    from .near import past_day_specs
+    return past_day_specs(p)
+
+
+def as_published_metric(name: str, metric: str) -> bool:
+    """R32 B: a series PUBLISHED IN ARREARS (config.OUTFLOW_AS_PUBLISHED — NEAR's HSP-007 payout ledger): no row after
+    its last published day by design; those days are not yet published, not holes."""
+    return any(n == name and (v or {}).get("metric") == metric
+               for (n, _c), v in (getattr(config, "OUTFLOW_AS_PUBLISHED", None) or {}).items())
 
 
 def _observed_daily(days: list[str]) -> bool:
@@ -1881,10 +1921,20 @@ def scan_holes(store, projects: list[dict], archive_series: set) -> dict:
         skip = ({str(x.date()) for x in pd.date_range(dh["from"], dh["to"])} if dh.get("from") and dh.get("to")
                 else set())
         days = owed_days(n, m, rows, frm, yesterday, skip)
-        if days:
+        unpublished = []
+        if days and as_published_metric(n, m):
+            # R32 B: THE DAYS AFTER THE LAST PUBLISHED ONE ARE NOT YET PUBLISHED (while within the series' own cadence,
+            # config.stale_after_days): the next report fills them — named apart, never owed, never 0
+            last = rows[-1][0]
+            if (yesterday - pd.Timestamp(last)).days <= config.stale_after_days(n, m, 7):
+                unpublished = [d for d in days if d > last]
+                days = [d for d in days if d <= last]
+        if days or unpublished:
             src = rows[-1][1]
-            out[(n, m)] = {"route": hole_route(n, m, src, archive_series, by[n]), "source": _measuring_point(src),
-                           "days": days}
+            out[(n, m)] = {"route": hole_route(n, m, src, archive_series, by[n]) if days else "as_published",
+                           "source": _measuring_point(src), "days": days}
+            if unpublished:
+                out[(n, m)].update(unpublished=unpublished, last_published=rows[-1][0])
     return out
 
 
@@ -2002,6 +2052,127 @@ def near_catch_up(store, projects: list[dict], ledger: dict, deadline: float | N
         res["lines"].append(("warning" if holes else "info", txt))
     if stop:
         res["lines"].append(("info", f"CATCH-UP: NEAR archive: {stop}; the next run continues"))
+    return res
+
+
+def near_past_catch_up(store, projects: list[dict], scan: dict, ledger: dict, deadline: float | None, max_days: int,
+                       near=None, own_reader: bool = True) -> dict:
+    """R32 B — route near_past: NEAR's near_rpc chain-state series (fetch/near.past_day_specs: view_account balances, the
+    pools' get_account, the protocol version and config) read at each owed day's CLOSING BLOCK, and its epoch mints
+    (gross_issuance_tokens, near_treasury_mint_tokens: fetch/near_issuance.day_rows), on NEAR's archival RPC
+    (NearArchive: paced, the day boundaries cached). Newest day first, at most `max_days` a run; the cheap reads of every
+    owed day first, the ~200-account liquid set after. Only owed keys written (guarded); a read that fails stores nothing for
+    the day — a named hole, retried on CATCH_UP_TRIES runs. {"lines", "gaps", "filled", "left", "holes", "entries",
+    "checked"}."""
+    from .near import day_close_header, past_day_row, past_day_specs
+    from .near_issuance import day_rows as issuance_day_rows
+    res = {"lines": [], "gaps": {}, "filled": {}, "left": {}, "holes": {}, "entries": {}, "checked": set()}
+    want = {k: v for k, v in scan.items() if v["route"] == "near_past" and v["days"]}
+    if not want:
+        return res
+    lo = catch_up_bounds()[0]
+    by = {p["name"]: p for p in projects}
+    for (n, m), v in want.items():
+        res["checked"].add((n, m))
+        given = {d for d, k in _ledger_tries(ledger.get(f"{n}|{m}"), lo).items() if k >= CATCH_UP_TRIES}
+        days = [d for d in v["days"] if d not in given]
+        if days:
+            res["gaps"][(n, m)] = days
+    if not res["gaps"]:
+        return res
+    na = near if near is not None and hasattr(near, "rpc") and hasattr(near, "at") else None
+    if na is None and own_reader:
+        na = NearArchive(deadline=deadline)
+    errs: dict = {}
+    stop = "" if na is not None else "no archival reader was given — nothing read"
+    # TWO PASSES: every owed day's cheap reads first (newest first), then the ~200-account liquid set — a day of it is
+    # ~200 paced calls, and it must not starve the other series' days
+    specs = {k: past_day_specs(by[k[0]]).get(k[1]) for k in res["gaps"] if k[1] not in NEAR_ISSUANCE_PAST_METRICS}
+
+    def heavy(k) -> bool:
+        return (specs.get(k) or ("",))[0] == "liquid_set"
+    if na is not None:
+        for second in (False, True):
+            read: list = []
+            for d in sorted({d for k, ds in res["gaps"].items() if heavy(k) == second for d in ds}, reverse=True):
+                if len(read) >= max_days:
+                    stop = stop or f"day budget spent at {d} ({max_days} day(s) a run)"
+                    break
+                if deadline is not None and time.monotonic() >= deadline:
+                    stop = f"budget spent at {d}"
+                    break
+                keys = [k for k, ds in res["gaps"].items() if d in ds and heavy(k) == second]
+                read.append(d)
+                rows: list = []
+                try:
+                    iss = [m for (_n, m) in keys if m in NEAR_ISSUANCE_PAST_METRICS]
+                    rpc_keys = [k for k in keys if k[1] not in NEAR_ISSUANCE_PAST_METRICS]
+                    hdr = day_close_header(na, pd.Timestamp(d)) if rpc_keys else None
+                    for k in sorted(rpc_keys, key=lambda k: k[1]):
+                        if specs.get(k) is None:
+                            errs.setdefault(k, {})[d] = "no past-day read declared for it"
+                            continue
+                        kind, spec = specs[k]
+                        try:
+                            rows.append(past_day_row(by[k[0]], k[1], kind, spec, hdr, na.rpc))
+                        except ValueError as e:
+                            errs.setdefault(k, {})[d] = f"NOT STORED: {e}"[:200]
+                        except RuntimeError as e:
+                            if isinstance(e, NearBudgetSpent):
+                                raise
+                            errs.setdefault(k, {})[d] = f"{type(e).__name__}: {redact(e)}"[:200]
+                    if iss:
+                        got = issuance_day_rows(na, pd.Timestamp(d), tuple(iss))
+                        rows += got
+                        for m in iss:
+                            if not any(r["metric"] == m for r in got):
+                                errs.setdefault(("Near", m), {})[d] = "no epoch began on the day (nothing stored)"
+                except NearBudgetSpent as e:
+                    stop = f"budget spent at {d} ({e})"
+                except Exception as e:  # noqa: BLE001 — a day the archival node does not serve stays a named hole
+                    for k in keys:
+                        if not any(r["metric"] == k[1] for r in rows):
+                            errs.setdefault(k, {}).setdefault(d, f"{type(e).__name__}: {redact(e)}"[:200])
+                if rows:
+                    kept, why = _guarded_rows(store, pd.DataFrame(rows), {k: {d} for k in res["gaps"]})
+                    for k, w in why.items():
+                        errs.setdefault(k, {}).update(w)
+                    if not kept.empty:
+                        _write_new(store, kept)
+                if stop.startswith("budget spent"):
+                    break
+            if stop.startswith("budget spent"):
+                break
+        if hasattr(na, "save"):
+            na.save()
+    host = (getattr(na, "stats", {}) or {}).get("endpoint") or "NEAR's archival RPC"
+    for (n, m), days in sorted(res["gaps"].items()):
+        have = {d for d, _ in _series_rows(store, n, m)}
+        filled = [d for d in days if d in have]
+        left = [d for d in days if d not in have]
+        holes = [d for d in left if d in errs.get((n, m), {})]
+        tries = {d: k for d, k in _ledger_tries(ledger.get(f"{n}|{m}"), lo).items() if d not in filled}
+        for d in holes:
+            tries[d] = int(tries.get(d, 0)) + 1
+        given = [d for d in holes if tries[d] >= CATCH_UP_TRIES]
+        if tries:
+            res["entries"][f"{n}|{m}"] = {"tries": tries}
+        res["filled"][(n, m)], res["left"][(n, m)], res["holes"][(n, m)] = filled, left, holes
+        txt = (f"CATCH-UP {n}/{m}: {len(filled)} day(s) filled" + (f" ({_ranges(filled)})" if filled else "")
+               + f", {len(left)} left" + (f" ({_ranges(left)})" if left else "")
+               + f" — NEAR archive read at each day's closing block via {host} ({want[(n, m)]['source']}, the live "
+                 f"read's call at block_id)")
+        if holes:
+            txt += (f"; HOLE(S) {_ranges(holes)} — {errs[(n, m)][holes[0]]} (never 0, never carried; tried on "
+                    f"{max(tries[d] for d in holes)} of {CATCH_UP_TRIES} runs)")
+        if given:
+            txt += f"; given up after {CATCH_UP_TRIES} runs: {_ranges(given)}"
+        rest = [d for d in left if d not in holes]
+        if rest:
+            txt += f"; not reached this run: {_ranges(rest)} — the next run continues"
+        res["lines"].append(("warning" if holes else "info", txt))
+    if stop:
+        res["lines"].append(("info", f"CATCH-UP: NEAR archive at the day's close: {stop}; the next run continues"))
     return res
 
 
@@ -2363,7 +2534,7 @@ def supply_rebuild_catch_up(store, projects: list[dict], scan: dict) -> dict:
 def catch_up(store, projects: list[dict], budget_s: float | None = None, max_days: int | None = None, reader=None,
              solana: dict | None = None, archive_chains: set | None = None, resolve=None, api=None,
              derive: bool = True, valuers=None, near=None, replays: dict | None = None, tiers: bool = True,
-             contracts: dict | None = None, contract_resolve=None, day_blocks=None) -> dict:
+             contracts: dict | None = None, contract_resolve=None, day_blocks=None, near_past=None) -> dict:
     """Fill every owed day, within the budgets: FIRST the daily API series (api_catch_up: CoinGecko's market_chart, the
     series' own read — P3-4 A4), THEN the daily on-chain series (catch_up_gaps, by ArchiveBackfill.run), THEN the
     series derived from them for the caught-up days (derive_caught_up: the run's own derivations, replayed). The caller
@@ -2383,6 +2554,7 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
     api_res = api_catch_up(store, projects, deadline=t0 + budget_s, max_days=max_days, api=api)
     by_name = {p["name"]: p for p in projects}
     near_res = {"lines": [], "gaps": {}, "filled": {}, "left": {}, "holes": {}, "entries": {}, "checked": set()}
+    near_past_res = {"lines": [], "gaps": {}, "filled": {}, "left": {}, "holes": {}, "entries": {}, "checked": set()}
     replay_res = {"lines": [], "filled": {}, "left": {}}
     contract_res = {"lines": [], "filled": {}, "left": {}}
     supply_res = {"lines": [], "filled": {}, "left": {}, "unrebuildable": {}}
@@ -2396,17 +2568,26 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
     out = {"lines": lines, "gaps": gaps, "filled": {}, "left": {}, "holes": {}, "excluded": excluded, "result": None,
            "api": api_res, "derived": {}, "scan": scan, "near": near_res, "replay": replay_res, "tier_owed": {},
            "holes_found": {}, "holes_filled": {}, "holes_left": {}, "not_recoverable": {}, "retired": {},
-           "by_source": {}, "contract": contract_res, "supply": supply_res}
+           "by_source": {}, "contract": contract_res, "supply": supply_res, "unpublished": {},
+           "near_past": near_past_res}
 
     def other_routes() -> None:
         """P4-Q6: NEAR's archive and the replay adapters, inside what is left of the one budget; P5-1.11: the contract
         point reads at each owed day's first block."""
-        nonlocal near_res, replay_res, contract_res, supply_res
+        nonlocal near_res, near_past_res, replay_res, contract_res, supply_res
         left_s = max(0.0, budget_s - (time.monotonic() - t0))
         near_res = near_catch_up(store, projects, ledger, t0 + budget_s if left_s else time.monotonic(), max_days,
                                  near=near)
         lines.extend(near_res["lines"])
         out["near"] = near_res
+        # R32 B: NEAR's other chain-state series and its epoch mints, at each owed day's closing block
+        left_s = max(0.0, budget_s - (time.monotonic() - t0))
+        near_past_res = near_past_catch_up(store, projects, scan, ledger,
+                                           t0 + budget_s if left_s else time.monotonic(), max_days,
+                                           near=near_past if near_past is not None else near,
+                                           own_reader=near_past is None and near is None)
+        lines.extend(near_past_res["lines"])
+        out["near_past"] = near_past_res
         replay_res = replay_catch_up(store, projects, scan, t0 + budget_s, replays=replays)
         lines.extend(replay_res["lines"])
         out["replay"] = replay_res
@@ -2426,7 +2607,7 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
         found = filled = left = nr = to_tiers = 0
         starts_now, named, cap = series_starts(), 0, 40
         by_src = out["by_source"]
-        retired_n = 0
+        retired_n = unpub_n = 0
         for (n, m), v in sorted(scan.items()):
             route, src = v["route"], v["source"]
             # P5-1C.A3: a declared rebuild whose check failed on CoinGecko's own days is not recoverable — measured why
@@ -2439,6 +2620,16 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
                 out["retired"][(n, m)] = v["days"]
                 lines.append(("info", f"CATCH-UP {n}/{m}: RETIRED, not counted as holes ({len(v['days'])} day(s) "
                                       f"since its last row) — {retired_why(n, m, src)}"))
+                continue
+            if v.get("unpublished"):
+                # R32 B: published in arrears — the days after the last published one are not holes yet
+                unpub_n += len(v["unpublished"])
+                out["unpublished"][(n, m)] = v["unpublished"]
+                lines.append(("info", f"CATCH-UP {n}/{m}: {len(v['unpublished'])} day(s) after its last published "
+                                      f"day {v.get('last_published')} NOT YET PUBLISHED ({_ranges(v['unpublished'])}) "
+                                      f"— {src} is published in arrears (config.OUTFLOW_AS_PUBLISHED); the next "
+                                      f"report fills them. Not a hole, never 0, never carried"))
+            if route == "as_published":
                 continue
             rows = _series_rows(store, n, m)
             frm = lo
@@ -2505,11 +2696,14 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
             lines.append(("info", by_source_line(by_src)))
         lo_s = f"{lo.date()}..{yesterday.date()}"
         n_ret = len(out["retired"])
+        n_pub = sum(1 for v in scan.values() if v["route"] == "as_published")
         return (f"; HOLES in the {catch_up_window_days()} days {lo_s} (every daily series): {found} found over "
-                f"{len(scan) - n_ret} series — {filled} filled, {left} left"
+                f"{len(scan) - n_ret - n_pub} series — {filled} filled, {left} left"
                 + (f" ({to_tiers} to " + ("today's tiers" if tiers else "the next plain run's tiers") + ")"
                    if to_tiers else "")
                 + f", {nr} not recoverable (no history)"
+                + (f"; {unpub_n} day(s) of {n_pub} series not yet published (in arrears, not holes)"
+                   if unpub_n else "")
                 + (f"; {retired_n} day(s) of {n_ret} RETIRED series not counted (no adapter reads them)"
                    if n_ret else ""))
 
@@ -2517,7 +2711,8 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
         """The derivations for every day caught up (API or on-chain, this run or owed from an earlier one), then the one
         summary line, extended with the API part, the derived rows and the window's holes."""
         days: dict = {}
-        for part in (api_res["filled"], out["filled"], near_res["filled"], replay_res["filled"], contract_res["filled"]):
+        for part in (api_res["filled"], out["filled"], near_res["filled"], near_past_res["filled"], replay_res["filled"],
+                     contract_res["filled"]):
             for (n, _m), ds in part.items():
                 days.setdefault(n, set()).update(ds)
         der = derive_caught_up(store, projects, days, valuers=valuers) if derive else \
@@ -2625,11 +2820,12 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
             lines.append(("info", f"CATCH-UP: {x}"))
     other_routes()
     # THE LEDGER: this scope's on-chain and NEAR series rewritten, other scopes' entries kept
-    mine = set(checked) | set(near_res["checked"])
+    mine = set(checked) | set(near_res["checked"]) | set(near_past_res["checked"])
     keep = {k: v for k, v in ledger.items() if tuple(k.split("|", 1)) not in mine}
-    keep.update(_carried_tries(store, ledger, mine, {**entries, **near_res["entries"]}))
+    keep.update(_carried_tries(store, ledger, mine, {**entries, **near_res["entries"], **near_past_res["entries"]}))
     keep.update(entries)
     keep.update(near_res["entries"])
+    keep.update(near_past_res["entries"])
     if keep or ledger:
         _write_json(CATCH_UP_LEDGER, keep)
     secs = round(time.monotonic() - t0)
@@ -2646,6 +2842,10 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
     if nr["gaps"]:
         head += (f"; NEAR archive: {sum(map(len, nr['filled'].values()))} day(s) filled, "
                  f"{sum(map(len, nr['left'].values()))} left, {sum(map(len, nr['holes'].values()))} hole(s) named")
+    npr = near_past_res
+    if npr["gaps"]:
+        head += (f"; NEAR archive at each day's close: {sum(map(len, npr['filled'].values()))} day(s) filled, "
+                 f"{sum(map(len, npr['left'].values()))} left, {sum(map(len, npr['holes'].values()))} hole(s) named")
     rp = replay_res
     if rp["filled"]:
         head += (f"; replayed reads: {sum(map(len, rp['filled'].values()))} day(s) filled, "
@@ -2659,7 +2859,8 @@ def catch_up(store, projects: list[dict], budget_s: float | None = None, max_day
         head += (f"; CoinGecko supply / FDV rebuilt (P5-1C.A3): {sum(map(len, sr['filled'].values()))} day(s), "
                  f"{sum(len(v) for k, v in sr['left'].items() if k not in sr['unrebuildable'])} left, "
                  f"{len(sr['unrebuildable'])} series failed the declared check")
-    warn = n_holes or no_endpoint or any(nr["holes"].values()) or any(rp["left"].values())
+    warn = (n_holes or no_endpoint or any(nr["holes"].values()) or any(npr["holes"].values())
+            or any(rp["left"].values()))
     return finish("warning" if warn else "info", head)
 
 
