@@ -31,3 +31,16 @@ Artemis's own, not the market's. The Artemis spot series itself is not in the re
 ## Step 2 — calibration: NOT RUN
 The Artemis P2P CSVs are in Jake's Downloads folder, which this session cannot read, and no free P2P value source works
 from here. Nothing passed, so nothing is wired (step 3 skipped).
+
+## Update (Jake's uploads, 2026-11-30): Solana Artemis CSVs
+Read from the five uploaded Solana exports (not committed: Artemis data stays on Jake's machine).
+- **P2P Transfer Volume:** 2020-10-07..2026-08-25, 2,149 days, no zero or empty day, nothing after 08-25. Last five days
+  10.574 / 5.928 / 4.569 / 9.458 / 8.502 $B.
+- **TEA vs P2P + Chain Spot Adjusted:** NOT equal to the cent on this export. On all 215 overlap days
+  (2026-01-23..08-25) TEA exceeds P2P + spot by $0.6M-$7.9M (a small third component, probably NFT), and on 2026-08-25
+  TEA is $361.3M BELOW the sum (that day's TEA looks partial).
+- **Spot: DefiLlama vs Artemis Chain Spot Adjusted** (median ratio by month): Jan 1.41, Feb 1.75, Mar 2.14, Apr 0.69,
+  May 0.65, Jun 2.39, Jul 2.58, Aug 2.27, Sep 2.06, Oct 1.94, Nov 1.78. Not a steady scale: the two series measure spot
+  differently, so DefiLlama is used for the whole history (Jake's rule), never joined to Artemis spot.
+- **Solana settlement history available now:** Artemis P2P + DefiLlama DEX share 2021-10-02..2026-08-25. After 08-25 the
+  P2P leg needs a new source (CDP, then Flipside, then BigQuery from December); none is reachable from this session yet.
