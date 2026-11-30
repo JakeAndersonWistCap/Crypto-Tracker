@@ -373,7 +373,9 @@ def test_integration_fixture_build(built, capsys):
     assert all(re.match(r"^[^|]+ \| (READY|NOT READY|PARKED) \|", ln) for ln in rows), rows
     status = {ln.split(" | ")[0]: ln.split(" | ")[1] for ln in rows}
     assert status["Aerodrome"] == "PARKED" and status["World Mobile"] == "PARKED"
-    m = re.match(r"^DONE CHECK: (\d+) READY, (\d+) NOT READY, (\d+) PARKED$", lines[-1])
+    # R36: a STALE-SOURCE warning count may follow the counts — never one of them
+    m = re.match(r"^DONE CHECK: (\d+) READY, (\d+) NOT READY, (\d+) PARKED(?: — \d+ STALE-SOURCE warning\(s\), "
+                 r"not counted)?$", lines[-1])
     assert m and sum(map(int, m.groups())) == len(rows)
     assert int(m.group(2)) == sum(1 for v in status.values() if v == "NOT READY")
     assert code == (1 if int(m.group(2)) else 0)
