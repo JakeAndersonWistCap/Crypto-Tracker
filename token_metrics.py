@@ -1292,6 +1292,11 @@ def apply_run_cleanups(st, run_id: str, log) -> list[str]:
                 q = ("FROM metrics WHERE project=? AND metric=? AND substr(date, 1, 10)=? AND source=?",
                      (proj, c["metric"], c["date"], c["source"]))
             rows = st.conn.execute("SELECT date, value, source " + q[0], q[1]).fetchall()
+            if c.get("stale_value") is not None:
+                # R30: remove a row only while it still holds the STALE value it was declared for (within stale_tol,
+                # relative) — a re-read value on the same day and source is never removed again
+                sv, tol = float(c["stale_value"]), float(c.get("stale_tol", 0.01))
+                rows = [r for r in rows if r[1] is not None and abs(float(r[1]) - sv) <= tol * abs(sv)]
             restating = c.get("superseded_by") == "restatement" or bool(c.get("not_current_set"))
             if c.get("not_current_set"):
                 rows = [r for r in rows if not config.on_current_set(proj, c["metric"], r[2])]

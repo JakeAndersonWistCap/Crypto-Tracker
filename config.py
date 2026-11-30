@@ -35161,11 +35161,17 @@ for _c in PROJECT_BY_NAME["Near"]["defillama_component_slugs"]:
         _c["not_below"] = "intents_revenue_usd"
 # the revenue component must be read first for the fees floor to apply
 PROJECT_BY_NAME["Near"]["defillama_component_slugs"].sort(key=lambda c: c["metric"] != "intents_revenue_usd")
+# R30 (Jake 2026-11-30): the clean-up removed these days on EVERY run, re-read values included, so the settlement run
+# broke at 10-23..10-25 each time. Each now names the STALE value it removes (as stored, 3 significant figures, 1%
+# relative tolerance): a re-read value (103.8M / 95.4M / 93.7M; fees 160,221) is never removed again.
 RUN_CLEANUPS = RUN_CLEANUPS + tuple(
     {"id": "D1-1", "metric": "dex_volume_usd", "date": _d, "source": "defillama:dexs:near", "projects": ("Near",),
+     "stale_value": _v, "stale_tol": 0.01,
      "why": "stored while NEAR Intents was absent from DefiLlama's breakdown (adapter lag; backfilled 2026-10-26) — "
-            "re-read next run"} for _d in ("2026-10-23", "2026-10-24", "2026-10-25")) + (
+            "re-read next run"} for _d, _v in (("2026-10-23", 8.27e6), ("2026-10-24", 9.37e6),
+                                                ("2026-10-25", 4.44e6))) + (
     {"id": "D1-1", "metric": "intents_fees_usd", "date": "2026-10-22", "source": "defillama:near-intents",
+     "stale_value": 11_925, "stale_tol": 0.01,
      "projects": ("Near",), "why": "a partial day (fees 11,925 < revenue 58,819), restated to 160,221 by DefiLlama "
                                    "2026-10-26 — re-read next run"},)
 
