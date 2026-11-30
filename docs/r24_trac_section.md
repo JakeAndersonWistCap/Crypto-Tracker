@@ -19,8 +19,8 @@ DefiLlama / CoinGecko public APIs. The workbook cells are on the dump's as-of (2
 | Staked (workbook, as-of 2026-10-13) | 94,767,673.17 (21.19% of circulating) | same, at the day's closing block | measured, PARTIAL as above |
 | Free float (as-of) | 352,506,445 = circulating - staked; free float market cap $135.1M | build | derived |
 | Market cap / FDV / price (as-of) | $171.4M / $191.6M / $0.3833. Live: $115.3M / $128.9M / $0.2578 | CoinGecko market_chart (day) and coins/markets (live); DefiLlama coins relay for the price rows | measured |
-| Publishing fees, fee volume | live 2026-11-22..25: 0 TRAC. 2026-06-23..2026-10-13: Gnosis 11,000,052.01 TRAC of which 10,999,945.89 is ONE event (PCA #11 settlement, tx 0x73a8bc5d...f4619, 2026-07-09); the rest 106.12. Base 2026-09-09..10-13: 6.47; 2026-11-09..26: 3.24. Q0 (90 days to 10-13): 41.39 TRAC = $12.03 | EpochStorageV8 (0xde319588...2005) `TokensAddedToEpochRange` tokenAmount, Base + Gnosis | measured; history forward-only (Gnosis from V10 deploy 2026-06-23, Base from the keyless RPC's horizon 2026-09-07), PARTIAL before; no DefiLlama listing; DKG explorer API not used |
-| Revenue / fees ($) | Q0 $12.03; annualised $48.80; fees / FDV 2.5e-7 | fees TRAC x day price | measured x price; the PCA settlement is outside Q0 |
+| Publishing fees, fee volume | live 2026-11-22..25: 0 TRAC. 2026-06-23..2026-10-13: Gnosis 11,000,052.01 TRAC of which 10,999,942.81 is ELEVEN PCA settlements (R36, below; out of fees since R36); outside-demand fees 2026-06-23..10-13: 115.67 TRAC (Base + Gnosis). Base 2026-09-09..10-13: 6.47; 2026-11-09..26: 3.24. Q0 (90 days to 10-13): 41.39 TRAC = $12.03 | EpochStorageV8 (0xde319588...2005) `TokensAddedToEpochRange` tokenAmount, Base + Gnosis | measured; history forward-only (Gnosis from V10 deploy 2026-06-23, Base from the keyless RPC's horizon 2026-09-07), PARTIAL before; no DefiLlama listing; DKG explorer API not used |
+| Revenue / fees ($) | Q0 $12.03; annualised $48.80; fees / FDV 2.5e-7 | fees TRAC x day price | measured x price; outside demand only (R36): the PCA settlements are out, stored apart |
 | Holder value (to stakers) | Q0 404,976 TRAC = $158,365 reached stakers (Gnosis 337,165 + Base 67,813 on claim days since 2026-07-08; all-time claims 765,306) | StakingV10 `RewardsClaimed` (after node operator fee and treasury fee, compounded into the position) | measured; CLAIMS lag accrual, so a lower bound; accrual not read |
 | Holder value yield / Net holder yield | 0.440% / 0.440% (dilution 0: zero new supply). Payout ratio 13,161x (claims vs fees booked: timing, `PAYOUT_ABOVE_ONE`) | build | measured; key = net holder yield only |
 | Protocol treasury fee | default 300 bps, cap 10%; recipient = zero address on Base and Gnosis (dormant, nothing skimmed) | ParametersStorage `protocolTreasury()` / `protocolTreasuryFee()` via the Hub | measured |
@@ -39,6 +39,22 @@ DefiLlama / CoinGecko public APIs. The workbook cells are on the dump's as-of (2
 
 ## Decisions for Jake
 
-1. The 11,000,000 TRAC PCA settlement (one commitment) drives every reward claim: keep it as fees (read as is), or declare it a one-off outside revenue. Recommend keep, labelled, since stakers are paid from it.
+1. SUPERSEDED by R36 (below): the 11M is eleven issuer-linked PCAs, kept out of fees as outside demand.
 2. Holder value on claims (lower bound) or on epoch accrual. Recommend accrual once read; claims until then.
 3. Circulating: keep 447.27M. Recommend keep until the issuer lists the locked wallets; do not remove the 60M unlabelled EOA.
+
+## R36 (2026-11-30) - the 11M TRAC flow, read on chain
+
+| Fact | Value | Source |
+|---|---|---|
+| What it is | ELEVEN `settle(accountId)` calls (accounts 1-11), Gnosis blocks 47,105,878-47,105,937, 2026-07-09 00:38-00:43 UTC, sender keeper EOA 0xbb31f314...d2a3 (settlement is permissionless), to PublishingConviction 0x9a2501d9...38f1 | eth_getTransactionByHash / receipts; Hub `getContractAddress("PublishingConviction")` |
+| Events | each: `EmissionScheduled(accountId, 0, 12, ~1,000,000, treasuryFee 0)` + 36 EpochStorageV8 `TokensAddedToEpochRange` over epochs 19-42; total 10,999,942.81 TRAC (account 11 = tx 0x73a8bc5d...4619) | logs; ABI from OriginTrail/dkg@6c87810 |
+| Term | each PCA ~1,000,000 TRAC, lock 12 epochs x 30 days, created 2026-06-22..27, expires 2027-06-17..22, discount 75%; all 12 windows booked at once, each window spread over the next 12 epochs: triangular schedule 2026-07-08..2028-06-26, peak ~880k TRAC/epoch (epochs 30-31) | `DKGPublishingConvictionNFT.getAccountInfo(1..11)`; Chronos startTime 2025-01-14, epochLength 2,592,000 |
+| Who paid | 11 minter EOAs, each topped to exactly 1,000,000: 6,157,394.9 from 0x23f07327...48a2 (2026-05-08, 30 min; bridged from Ethereum out of 8,114,259 sent to it by MultiSigWallet 0x5624de5c...9283, of which it is an owner); 2,467,346.4 from 0x599c5908...3ee1, an owner of the 2-of-3 multisig that owns the V10 Hub on Gnosis and Base ("Hub.owner = TracLabs multisig", OriginTrail/dkg docs/ARCHITECTURE.md); 2.24M via Snowbridge from NeuroWeb (not traced) | TRAC Transfer logs (Gnosis RPC), eth.blockscout.com transfers, `getOwners()` |
+| Verdict | issuer-funded (Trace Labs-linked), NOT outside demand. 0x5624's owner is not named in any doc read | above |
+| Base | 4 more 1,000,000-TRAC PCAs (created 2026-06-23..27, all windows booked) settled before the keyless log horizon: schedule NOT read | getAccountInfo(1..4) on Base |
+
+Treatment: PCA transactions are out of `trac_publish_fees_tokens` / fees / revenue and stored as `trac_pca_schedule_tokens`
+(the protocol's epoch schedule, each epoch over its 30 days): 408,419 TRAC to the as-of, Q0 398,774 TRAC. Fees Q0 stay
+41.38 TRAC = $12.03 (annualised $48.80). Holder value (claims) unchanged: Q0 404,976 TRAC = $158,365, yield 0.440%. The
+PCA TRAC sits in ConvictionStakingStorage, so it is inside the staked read (off float either way).

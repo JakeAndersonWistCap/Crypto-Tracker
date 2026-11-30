@@ -52852,3 +52852,100 @@ TRADING_THROUGHPUT["meaningful"]["Solana"] = (
 TRADING_THROUGHPUT["chains"]["Solana"]["coverage"] = (
     "DEX: DefiLlama /overview/dexs/solana (full history from 2021-10-02; read 2026-11-30). Perps: none read (paid "
     "route). The P2P leg of settlement is Artemis's CSV to 2026-08-25 (R36)")
+# ===== ROUND 36 LANE 3 — ORIGINTRAIL (TRAC): THE 11M "PCA #11 SETTLEMENT" IS ELEVEN ISSUER-LINKED PCAs (2026-11-30) =====
+# READ ON CHAIN 2026-11-30 (keyless: rpc.gnosischain.com, Base publicnode / mainnet.base.org, Ethereum publicnode eth_call,
+# eth.blockscout.com transfers; contract source + docs: github.com/OriginTrail/dkg@6c87810):
+#  * THE FLOW. Not one event: ELEVEN settle(accountId) calls, accounts 1..11, Gnosis blocks 47,105,878-47,105,937
+#    (2026-07-09 00:38-00:43 UTC), each from the keeper EOA 0xbb31f314…d2a3 (settlement is permissionless) to
+#    PublishingConviction 0x9a2501d9…38f1 (Gnosis Hub getContractAddress("PublishingConviction"); PCA NFT
+#    DKGPublishingConvictionNFT 0xe07f3eed…ce24, totalSupply 11). Each emits EmissionScheduled(accountId, fromWindow 0,
+#    toWindow 12, scheduled ~1,000,000 TRAC, treasuryFee 0) and 36 EpochStorageV8 TokensAddedToEpochRange events over
+#    epochs 19-42; total 10,999,942.81 TRAC (account 11: tx 0x73a8bc5def561fe72dff515ea33656ffcdba7fb05883244f5e933ab9ed534619).
+#  * THE TERM. Every account: committedTRAC ~1,000,000, lock 12 epochs of 30 days (Chronos epochLength 2,592,000 s,
+#    startTime 2025-01-14), created 2026-06-22..27, expires 2027-06-17..22, discount 7,500 bps, topUp 0. The settle booked
+#    all 12 windows at once (lastSettledWindow 12), each window's 1/12 spread over the 12 epochs after it: a triangular
+#    schedule over epochs 19-42 = 2026-07-08 .. 2028-06-26 (peak ~880,000 TRAC an epoch, epochs 30-31). The committed
+#    TRAC went to ConvictionStakingStorage 0xdc4c66f9… at each mint, so it sits inside the 'staked' locked_tokens read
+#    (off the free float either way). Base has 4 more 1,000,000-TRAC PCAs (created 2026-06-23..27, lastSettledWindow 12),
+#    settled before the keyless Base log horizon (2026-09-07): their schedule is NOT read (labelled PARTIAL).
+#  * WHO PAID. 11 minter EOAs, each topped to exactly 1,000,000 TRAC before minting: 6,157,394.9 from 0x23f07327…48a2
+#    (9 transfers in 30 minutes, 2026-05-08 20:44-21:12, bridged by it from Ethereum within the hour out of 8,114,259 TRAC
+#    it received from Ethereum MultiSigWallet 0x5624de5c…9283 at 20:04 — a 2-of-4 multisig of which 0x23f0 is itself an
+#    owner); 2,467,346.4 from 0x599c5908…3ee1 (2026-04-20, direct or via 0x83256b51…) — 0x599c is one of the 3 owners of
+#    the 2-of-3 MultiSigWallet that OWNS THE V10 HUB on Gnosis (0xbf926383…7f17) and Base (0x4cd6467b…4068), and
+#    OriginTrail's own docs/ARCHITECTURE.md says "Hub.owner = TracLabs multisig"; ~2.24M bridged in by three minters from
+#    the Snowbridge Agent (NeuroWeb), origin not traced. No third-party label used. VERDICT: issuer-funded (Trace Labs-
+#    linked) — a Trace Labs Hub-multisig signer and a wallet that co-funded the SAME eleven 1M pots paid for the accounts;
+#    0x5624's owner is not named in any doc read (stated, not asserted).
+# TREATMENT: PCA transactions are OUT of fees / revenue (outside demand) and stored apart as trac_pca_schedule_tokens on
+# the protocol's own epoch schedule, labelled "issuer-funded, not outside demand". Staker claims stay holder value.
+_R36T = "R36 lane 3 (2026-11-30, read on chain)"
+for _ch, _blk, _step in (("gnosis", 46_800_000, 100_000), ("base", 51_000_000, 50_000)):
+    _c = PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"][_ch]
+    _c["contracts"] = tuple(_c["contracts"]) + ("PublishingConviction", "Chronos")
+    _c.update({"pca": "PublishingConviction", "chronos": "Chronos", "pca_from_block": _blk, "pca_log_step": _step})
+PROJECT_BY_NAME["OriginTrail"]["pca_r36"] = {
+    "accounts": "Gnosis PCA #1-11, ~1,000,000 TRAC each (10,999,942.81 scheduled), 12 x 30-day lock, created 2026-06-22..27; "
+                "Base PCA #1-4, 1,000,000 each, settled before the readable horizon (schedule not read)",
+    "settled": "2026-07-09 00:38-00:43 UTC, 11 settle(accountId) txs from keeper 0xbb31f31480cf4bcf70d0e1ff0df7f09218f8d2a3 "
+               "to PublishingConviction 0x9a2501d902789f04ad69d435e667d22a1ec838f1 (Gnosis)",
+    "schedule": "EpochStorageV8 TokensAddedToEpochRange over epochs 19-42 (2026-07-08 .. 2028-06-26), triangular",
+    "funders": {"0x23f07327ed7fe426daa85beee7f3dc8f770e48a2": 6_157_394.9,
+                "0x599c59081d9b673bbddafbc933b669aa84ea3ee1": 2_467_346.4,
+                "snowbridge (NeuroWeb) inflows to three minters, origin not traced": 2_235_992.6},
+    "issuer_evidence": "0x599c… is an owner of the 2-of-3 MultiSigWallet owning the V10 Hub on Gnosis (0xbf92638301f5d4c98c0b"
+                       "06750181b99e20f87f17) and Base (0x4cd6467b797846e63a27c92350d040c428394068), getOwners() read "
+                       "2026-11-30; OriginTrail/dkg docs/ARCHITECTURE.md: 'Hub.owner = TracLabs multisig'. 0x23f0… is an "
+                       "owner of Ethereum MultiSigWallet 0x5624de5ccde31a5de34eba0eddca961eb7509283 (2-of-4), which funded "
+                       "it; that multisig is not named in any doc read",
+    "verdict": "issuer-funded (Trace Labs-linked), not outside demand",
+    "read": _R36T}
+METRICS["trac_publish_fees_tokens"]["label"] = (
+    "TRAC paid by publishers into the staker reward pool per day, OUTSIDE DEMAND — EpochStorageV8 "
+    "TokensAddedToEpochRange tokenAmount, Base + Gnosis, on the day paid, EXCLUDING Publishing Conviction Account "
+    "transactions (R36: PCA #1-11, issuer-funded, stored apart as trac_pca_schedule_tokens). Base is read from 2026-09-07 "
+    "(the keyless RPC's horizon), Gnosis from V10's deploy (2026-06-23); before them NOT READ (R24)")
+METRICS["trac_pca_schedule_tokens"] = {
+    "label": "TRAC from Publishing Conviction Accounts credited to the staker reward pool per day, on the protocol's own "
+             "schedule (each TokensAddedToEpochRange spread evenly over its epoch range, each epoch over its 30 days) — "
+             "ISSUER-FUNDED, NOT OUTSIDE DEMAND: Gnosis PCA #1-11 were funded by Trace Labs-linked wallets (config "
+             "OriginTrail.pca_r36). Not in fees or revenue; Base PCAs settled before 2026-09-07 not read (R36)",
+    "kind": "flow", "unit": "tokens", "archetypes": [2], "tiers": [2], "sanity_min": 0, "sanity_max": 5e6,
+    "only_projects": ("OriginTrail",)}
+HOLDER_VALUE["OriginTrail"]["extra_why"] = (
+    "the rewards that reach TRAC stakers (StakingV10 RewardsClaimed, after the node operator fee and the protocol "
+    "treasury fee — 0% in force: ParametersStorage.protocolTreasury() is the zero address on Base and Gnosis), paid "
+    "entirely out of publishers' TRAC (docs: conviction-and-economics, staking-migration) — no emissions, TRAC's supply is "
+    "fixed. R36: almost all of that TRAC is the issuer-funded PCA #1-11 schedule (trac_pca_schedule_tokens), so the "
+    "value is real to stakers but not paid by outside demand")
+PAYOUT_ABOVE_ONE["OriginTrail"] = (
+    "Can read far above 1 — real. Holder value is the TRAC that REACHED stakers (StakingV10 RewardsClaimed x the day's "
+    "price); the revenue base is outside-demand publishing fees only. The stakers are paid mostly from Publishing "
+    "Conviction Accounts #1-11 (11 x ~1,000,000 TRAC, settled 2026-07-09, streamed over epochs 19-42 to 2028-06-26), "
+    "which are issuer-funded and kept out of revenue (R36), so claims dwarf the few TRAC of outside fees.")
+CIRC_CAVEAT["OriginTrail"] = (
+    "447,274,118 is CoinGecko's circulating figure (the issuer publishes none). CoinMarketCap shows ~401M and the "
+    "community TRAC GitBook (tracdeepdive.gitbook.io) ~402M, which takes out a ~95-98M development pool; no wallet list "
+    "behind either was found, so nothing is removed from ours (R36 lane 3)")
+# DONE CHECK (R36 lane 3): OriginTrail is judged (it is on Summary and Comparison). Its STRUCTURAL n/a cells are declared
+# with their source; the cells that are real gaps (unlocks / total dilution — the 52.7M circulating gap is unexplained;
+# the insider share of stake; the S13 revenue split; the uniformity cell) stay blockers. cols () = no cell text changes.
+_OT_SRC = ("eth_call TracToken 0xaA7a9CA87d3694B5755f213B5D04094b8d0F0A6F mintingFinished() = 1, totalSupply = "
+           "TOTAL_NUM_TOKENS = 500,000,000 (config.ZERO_NEW_SUPPLY['OriginTrail']); docs.origintrail.io "
+           "conviction-and-economics + OriginTrail/dkg docs/active-now/staking-migration.md (rewards are routed from "
+           "publishing fees; no emission)")
+DECLARED_NA_REASONS.setdefault("OriginTrail", []).extend([
+    {"cols": (), "match": "no supply-side incentive (b) series on file", "source": _OT_SRC, "read_on": "2026-11-30",
+     "decided": _R36T,
+     "why": "TRAC emits nothing: stakers are paid from publishers' TRAC (the PCA schedule included), so there is no "
+            "supply-side incentive (b) to cover or leak — subsidy cover and leakage do not exist for it"},
+    {"cols": (), "match": "float_buying_tokens (q0): no rows stored", "source": _OT_SRC + "; config fee_split status n/a",
+     "read_on": "2026-11-30", "decided": _R36T,
+     "why": "nothing is bought: fees are paid to stakers in TRAC (fee_split n/a, confirmed by Jake 2026-10-12), so "
+            "buying pressure on float is structurally absent"},
+    {"cols": (), "match": "no buyback programme declared (config fee_split)",
+     "source": "config OriginTrail fee_split (status n/a, Jake 2026-10-12, decision 5 on e4e50b0); "
+               "docs.origintrail.io/concepts/conviction-and-economics",
+     "read_on": "2026-11-30", "decided": _R36T,
+     "why": "no buyback exists: publishing fees go to the staker reward pool"},
+])

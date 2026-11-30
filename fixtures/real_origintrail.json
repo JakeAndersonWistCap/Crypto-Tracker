@@ -81,22 +81,23 @@
    }
   },
   "counts": {
-   "metrics": 2281,
+   "metrics": 2394,
    "review_queue": 0,
    "manual_overrides": 0,
    "run_log": 0,
    "gap_report": 0,
    "manual_references": 0
-  }
+  },
+  "r36_flows_refreshed_at": "2026-11-30T21:52:38Z"
  },
  "metrics": [
   {
    "date": "2026-06-23",
    "metric": "trac_publish_fees_tokens",
    "value": 0.5947124999999999,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-23",
@@ -118,9 +119,9 @@
    "date": "2026-06-24",
    "metric": "trac_publish_fees_tokens",
    "value": 0.045649999999999996,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-24",
@@ -142,9 +143,9 @@
    "date": "2026-06-25",
    "metric": "trac_publish_fees_tokens",
    "value": 0.067003125,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-25",
@@ -166,9 +167,9 @@
    "date": "2026-06-26",
    "metric": "trac_publish_fees_tokens",
    "value": 6.118371875000003,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-26",
@@ -190,9 +191,9 @@
    "date": "2026-06-27",
    "metric": "trac_publish_fees_tokens",
    "value": 1.7500593750000002,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-27",
@@ -214,9 +215,9 @@
    "date": "2026-06-28",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-28",
@@ -238,9 +239,9 @@
    "date": "2026-06-29",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-29",
@@ -262,9 +263,9 @@
    "date": "2026-06-30",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-06-30",
@@ -286,9 +287,9 @@
    "date": "2026-07-01",
    "metric": "trac_publish_fees_tokens",
    "value": 0.04252499999999999,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-01",
@@ -310,9 +311,9 @@
    "date": "2026-07-02",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-02",
@@ -334,9 +335,9 @@
    "date": "2026-07-03",
    "metric": "trac_publish_fees_tokens",
    "value": 5.170724999999997,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-03",
@@ -358,9 +359,9 @@
    "date": "2026-07-04",
    "metric": "trac_publish_fees_tokens",
    "value": 15.161167968749998,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-04",
@@ -382,9 +383,9 @@
    "date": "2026-07-05",
    "metric": "trac_publish_fees_tokens",
    "value": 14.83357500000001,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-05",
@@ -406,9 +407,9 @@
    "date": "2026-07-06",
    "metric": "trac_publish_fees_tokens",
    "value": 13.85212734375001,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-06",
@@ -430,9 +431,9 @@
    "date": "2026-07-07",
    "metric": "trac_publish_fees_tokens",
    "value": 9.013828906249993,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-07",
@@ -454,9 +455,9 @@
    "date": "2026-07-08",
    "metric": "trac_publish_fees_tokens",
    "value": 0.00148515625,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-08",
@@ -477,34 +478,34 @@
   {
    "date": "2026-07-09",
    "metric": "trac_publish_fees_tokens",
-   "value": 10999945.889032952,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "value": 3.077873437500001,
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-09",
    "metric": "fees_usd",
-   "value": 2912828.533496066,
+   "value": 0.815032879405173,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-09",
    "metric": "revenue_usd",
-   "value": 2912828.533496066,
+   "value": 0.815032879405173,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-10",
    "metric": "trac_publish_fees_tokens",
    "value": 0.07123437500000002,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-10",
@@ -526,9 +527,9 @@
    "date": "2026-07-11",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-11",
@@ -550,9 +551,9 @@
    "date": "2026-07-12",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-12",
@@ -574,9 +575,9 @@
    "date": "2026-07-13",
    "metric": "trac_publish_fees_tokens",
    "value": 3.888056249999992,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-13",
@@ -598,9 +599,9 @@
    "date": "2026-07-14",
    "metric": "trac_publish_fees_tokens",
    "value": 0.5950046875,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-14",
@@ -622,9 +623,9 @@
    "date": "2026-07-15",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0028125000000000003,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-15",
@@ -646,9 +647,9 @@
    "date": "2026-07-16",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-16",
@@ -670,9 +671,9 @@
    "date": "2026-07-17",
    "metric": "trac_publish_fees_tokens",
    "value": 0.02602265625,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-17",
@@ -694,9 +695,9 @@
    "date": "2026-07-18",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-18",
@@ -718,9 +719,9 @@
    "date": "2026-07-19",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-19",
@@ -742,9 +743,9 @@
    "date": "2026-07-20",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-20",
@@ -766,9 +767,9 @@
    "date": "2026-07-21",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-21",
@@ -790,9 +791,9 @@
    "date": "2026-07-22",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-22",
@@ -814,9 +815,9 @@
    "date": "2026-07-23",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-23",
@@ -838,9 +839,9 @@
    "date": "2026-07-24",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-24",
@@ -862,9 +863,9 @@
    "date": "2026-07-25",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-25",
@@ -886,9 +887,9 @@
    "date": "2026-07-26",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-26",
@@ -910,9 +911,9 @@
    "date": "2026-07-27",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-27",
@@ -934,9 +935,9 @@
    "date": "2026-07-28",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-28",
@@ -958,9 +959,9 @@
    "date": "2026-07-29",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-29",
@@ -982,9 +983,9 @@
    "date": "2026-07-30",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-30",
@@ -1006,9 +1007,9 @@
    "date": "2026-07-31",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-07-31",
@@ -1030,9 +1031,9 @@
    "date": "2026-08-01",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-01",
@@ -1054,9 +1055,9 @@
    "date": "2026-08-02",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-02",
@@ -1078,9 +1079,9 @@
    "date": "2026-08-03",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-03",
@@ -1102,9 +1103,9 @@
    "date": "2026-08-04",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-04",
@@ -1126,9 +1127,9 @@
    "date": "2026-08-05",
    "metric": "trac_publish_fees_tokens",
    "value": 34.88304531249996,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-05",
@@ -1150,9 +1151,9 @@
    "date": "2026-08-06",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-06",
@@ -1174,9 +1175,9 @@
    "date": "2026-08-07",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-07",
@@ -1198,9 +1199,9 @@
    "date": "2026-08-08",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-08",
@@ -1222,9 +1223,9 @@
    "date": "2026-08-09",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-09",
@@ -1246,9 +1247,9 @@
    "date": "2026-08-10",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-10",
@@ -1270,9 +1271,9 @@
    "date": "2026-08-11",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-11",
@@ -1294,9 +1295,9 @@
    "date": "2026-08-12",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-12",
@@ -1318,9 +1319,9 @@
    "date": "2026-08-13",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-13",
@@ -1342,9 +1343,9 @@
    "date": "2026-08-14",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-14",
@@ -1366,9 +1367,9 @@
    "date": "2026-08-15",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-15",
@@ -1390,9 +1391,9 @@
    "date": "2026-08-16",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-16",
@@ -1414,9 +1415,9 @@
    "date": "2026-08-17",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-17",
@@ -1438,9 +1439,9 @@
    "date": "2026-08-18",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-18",
@@ -1462,9 +1463,9 @@
    "date": "2026-08-19",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-19",
@@ -1486,9 +1487,9 @@
    "date": "2026-08-20",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-20",
@@ -1510,9 +1511,9 @@
    "date": "2026-08-21",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-21",
@@ -1534,9 +1535,9 @@
    "date": "2026-08-22",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-22",
@@ -1558,9 +1559,9 @@
    "date": "2026-08-23",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-23",
@@ -1582,9 +1583,9 @@
    "date": "2026-08-24",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-24",
@@ -1606,9 +1607,9 @@
    "date": "2026-08-25",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-25",
@@ -1630,9 +1631,9 @@
    "date": "2026-08-26",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-26",
@@ -1654,9 +1655,9 @@
    "date": "2026-08-27",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-27",
@@ -1678,9 +1679,9 @@
    "date": "2026-08-28",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-28",
@@ -1702,9 +1703,9 @@
    "date": "2026-08-29",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-29",
@@ -1726,9 +1727,9 @@
    "date": "2026-08-30",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-30",
@@ -1750,9 +1751,9 @@
    "date": "2026-08-31",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-08-31",
@@ -1774,9 +1775,9 @@
    "date": "2026-09-01",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-01",
@@ -1798,9 +1799,9 @@
    "date": "2026-09-02",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-02",
@@ -1822,9 +1823,9 @@
    "date": "2026-09-03",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-03",
@@ -1846,9 +1847,9 @@
    "date": "2026-09-04",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-04",
@@ -1870,9 +1871,9 @@
    "date": "2026-09-05",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-05",
@@ -1894,9 +1895,9 @@
    "date": "2026-09-06",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]:PARTIAL[base not read before 2026-09-07]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]:PARTIAL[base not read before 2026-09-07]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-06",
@@ -1918,9 +1919,9 @@
    "date": "2026-09-07",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-07",
@@ -1942,9 +1943,9 @@
    "date": "2026-09-08",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-08",
@@ -1966,9 +1967,9 @@
    "date": "2026-09-09",
    "metric": "trac_publish_fees_tokens",
    "value": 0.049359375000000004,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-09",
@@ -1990,9 +1991,9 @@
    "date": "2026-09-10",
    "metric": "trac_publish_fees_tokens",
    "value": 0.10718437499999997,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-10",
@@ -2014,9 +2015,9 @@
    "date": "2026-09-11",
    "metric": "trac_publish_fees_tokens",
    "value": 0.016453125,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-11",
@@ -2038,9 +2039,9 @@
    "date": "2026-09-12",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0658125,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-12",
@@ -2062,9 +2063,9 @@
    "date": "2026-09-13",
    "metric": "trac_publish_fees_tokens",
    "value": 0.026090624999999996,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-13",
@@ -2086,9 +2087,9 @@
    "date": "2026-09-14",
    "metric": "trac_publish_fees_tokens",
    "value": 0.14174062500000004,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-14",
@@ -2110,9 +2111,9 @@
    "date": "2026-09-15",
    "metric": "trac_publish_fees_tokens",
    "value": 0.03290625,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-15",
@@ -2134,9 +2135,9 @@
    "date": "2026-09-16",
    "metric": "trac_publish_fees_tokens",
    "value": 0.151378125,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-16",
@@ -2158,9 +2159,9 @@
    "date": "2026-09-17",
    "metric": "trac_publish_fees_tokens",
    "value": 2.4077249999999992,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-17",
@@ -2182,9 +2183,9 @@
    "date": "2026-09-18",
    "metric": "trac_publish_fees_tokens",
    "value": 0.05899687499999999,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-18",
@@ -2206,9 +2207,9 @@
    "date": "2026-09-19",
    "metric": "trac_publish_fees_tokens",
    "value": 0.04254375,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-19",
@@ -2230,9 +2231,9 @@
    "date": "2026-09-20",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-20",
@@ -2254,9 +2255,9 @@
    "date": "2026-09-21",
    "metric": "trac_publish_fees_tokens",
    "value": 0.04254375,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-21",
@@ -2278,9 +2279,9 @@
    "date": "2026-09-22",
    "metric": "trac_publish_fees_tokens",
    "value": 0.12081562499999998,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-22",
@@ -2302,9 +2303,9 @@
    "date": "2026-09-23",
    "metric": "trac_publish_fees_tokens",
    "value": 0.019275,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-23",
@@ -2326,9 +2327,9 @@
    "date": "2026-09-24",
    "metric": "trac_publish_fees_tokens",
    "value": 0.083915625,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-24",
@@ -2350,9 +2351,9 @@
    "date": "2026-09-25",
    "metric": "trac_publish_fees_tokens",
    "value": 0.09073125000000001,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-25",
@@ -2374,9 +2375,9 @@
    "date": "2026-09-26",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-26",
@@ -2398,9 +2399,9 @@
    "date": "2026-09-27",
    "metric": "trac_publish_fees_tokens",
    "value": 0.016453125,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-27",
@@ -2422,9 +2423,9 @@
    "date": "2026-09-28",
    "metric": "trac_publish_fees_tokens",
    "value": 0.058996875,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-28",
@@ -2446,9 +2447,9 @@
    "date": "2026-09-29",
    "metric": "trac_publish_fees_tokens",
    "value": 0.08391562500000001,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-29",
@@ -2470,9 +2471,9 @@
    "date": "2026-09-30",
    "metric": "trac_publish_fees_tokens",
    "value": 0.126459375,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-09-30",
@@ -2494,9 +2495,9 @@
    "date": "2026-10-01",
    "metric": "trac_publish_fees_tokens",
    "value": 0.09871875000000001,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-01",
@@ -2518,9 +2519,9 @@
    "date": "2026-10-02",
    "metric": "trac_publish_fees_tokens",
    "value": 0.03855,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-02",
@@ -2542,9 +2543,9 @@
    "date": "2026-10-03",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0096375,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-03",
@@ -2566,9 +2567,9 @@
    "date": "2026-10-04",
    "metric": "trac_publish_fees_tokens",
    "value": 0.019275,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-04",
@@ -2590,9 +2591,9 @@
    "date": "2026-10-05",
    "metric": "trac_publish_fees_tokens",
    "value": 0.08673750000000001,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-05",
@@ -2614,9 +2615,9 @@
    "date": "2026-10-06",
    "metric": "trac_publish_fees_tokens",
    "value": 0.0481875,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-06",
@@ -2638,9 +2639,9 @@
    "date": "2026-10-07",
    "metric": "trac_publish_fees_tokens",
    "value": 0.03290625,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-07",
@@ -2662,9 +2663,9 @@
    "date": "2026-10-08",
    "metric": "trac_publish_fees_tokens",
    "value": 0.08391562500000002,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-08",
@@ -2686,9 +2687,9 @@
    "date": "2026-10-09",
    "metric": "trac_publish_fees_tokens",
    "value": 0.3673968750000003,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-09",
@@ -2710,9 +2711,9 @@
    "date": "2026-10-10",
    "metric": "trac_publish_fees_tokens",
    "value": 0.016453125,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-10",
@@ -2734,9 +2735,9 @@
    "date": "2026-10-11",
    "metric": "trac_publish_fees_tokens",
    "value": 0.03855,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-11",
@@ -2758,9 +2759,9 @@
    "date": "2026-10-12",
    "metric": "trac_publish_fees_tokens",
    "value": 0.23364375000000007,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-12",
@@ -2782,9 +2783,9 @@
    "date": "2026-10-13",
    "metric": "trac_publish_fees_tokens",
    "value": 1.6559999999999944,
-   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[base,gnosis]",
+   "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-11-26T14:13:30Z"
+   "fetched_at": "2026-11-30T21:52:38Z"
   },
   {
    "date": "2026-10-13",
@@ -18337,6 +18338,910 @@
    "source": "coingecko:mcap/price (implied: the reported figure is not served for past days)",
    "tier": 1,
    "fetched_at": "2026-11-26T14:13:30Z"
+  },
+  {
+   "date": "2026-06-23",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-24",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-25",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-26",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-27",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-28",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-29",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-06-30",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-01",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-02",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-03",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-04",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-05",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-06",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-07",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 0.0,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-08",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-09",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-10",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-11",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-12",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-13",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-14",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-15",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-16",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-17",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-18",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-19",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-20",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-21",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-22",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-23",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-24",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-25",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-26",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-27",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-28",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-29",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-30",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-07-31",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-01",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-02",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-03",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-04",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-05",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-06",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 1205.5758942962755,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-07",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-08",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-09",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-10",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-11",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-12",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-13",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-14",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-15",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-16",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-17",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-18",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-19",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-20",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-21",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-22",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-23",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-24",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-25",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-26",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-27",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-28",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-29",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-30",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-08-31",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-01",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-02",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-03",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-04",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-05",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 3751.7899921173175,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-06",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-07",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 6298.086480489392,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "trac_pca_schedule_tokens",
+   "value": 8844.382968861464,
+   "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND[base,gnosis]:PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T21:52:38Z"
   }
  ],
  "review_queue": [],
