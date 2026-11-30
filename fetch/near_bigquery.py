@@ -243,7 +243,7 @@ class NearBigQuery:
         # R27: one writer at a time in this process (the NEAR and Ethereum P2P tiers share the file) and each write its
         # own temp name; the rename is retried (Windows: WinError 32 while another handle is still open) and a tier never
         # crashes over it - if every try fails the state stays as it was on disk and the next save writes it again
-        import threading, time, uuid                                  # noqa: PLC0415, E401
+        import threading, time, uuid                                  # noqa: PLC0415, E401, F811
         with _STATE_LOCK:
             tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.{uuid.uuid4().hex[:6]}.tmp")
             tmp.write_text(json.dumps(st))

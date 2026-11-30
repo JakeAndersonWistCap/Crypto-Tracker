@@ -44,13 +44,13 @@ def _build(d: Path, layout: bool) -> dict:
     import config
     import measuring_guard as mg
     import store as sm
-    from real_dump import to_store
+    from real_dump import build_asof, to_store
     getattr(config, "RESTATEMENT_ACTIVE", {}).clear()
     db = d / "metrics.db"
     asofs = []
     for pl in mg._payloads():
         to_store(pl, db)
-        asofs.append(pl["meta"]["asof"])
+        asofs.append(pl)                  # R24: build_asof leaves out an asof_exempt dump (Solana)
     reader_layout.LAST.clear()
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(bw, "_SCOPE", list(bw.PROJECTS))
@@ -65,13 +65,13 @@ def _build(d: Path, layout: bool) -> dict:
             mp.setattr(reader_layout, "MIN_CARDS", 6)
         st = sm.Store(str(db))
         try:
-            bw.build_workbook(st, d / "audit.xlsx", asof=pd.Timestamp(max(asofs)), reader_path=d / "reader.xlsx")
+            bw.build_workbook(st, d / "audit.xlsx", asof=pd.Timestamp(build_asof(asofs)), reader_path=d / "reader.xlsx")
         finally:
             st.close()
     assert "error" not in bw.READER_STATS, bw.READER_STATS
     getattr(config, "RESTATEMENT_ACTIVE", {}).clear()
     return {"dir": d, "audit": d / "audit.xlsx", "reader": d / "reader.xlsx", "stats": dict(bw.READER_STATS),
-            "last": dict(reader_layout.LAST), "asof": pd.Timestamp(max(asofs))}
+            "last": dict(reader_layout.LAST), "asof": pd.Timestamp(build_asof(asofs))}
 
 
 @pytest.fixture(scope="module")

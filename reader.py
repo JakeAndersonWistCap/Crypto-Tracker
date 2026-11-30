@@ -2453,6 +2453,15 @@ def _quarter_change(t: dict | None, asof: pd.Timestamp) -> tuple[str, object, st
 FILL_MODELLED = PatternFill("solid", fgColor="FFE699")
 
 
+def _zero_supply_key(keys: dict, name: str, arch: int, config) -> tuple | None:
+    """R24 (config.ZERO_NEW_SUPPLY): the (arch, value, src, label) _archetype_keys forms on net holder yield for a
+    project with a declared zero new supply on its primary A2 / A3 tab, else None."""
+    k = keys.get(name)
+    if not k or k[0] != arch or arch not in (2, 3) or not config.zero_new_supply(name) or k[2] is None:
+        return None
+    return k
+
+
 def _put_key_quarter(sh: Sheet, data: Data, row: int, col: Col, name: str, tab: str, tid: str, i: int,
                      t: dict | None, key_cell, pdays: int) -> str:
     """One quarter of THE KEY ITSELF (P2e-2, block (c)): its number from the key's own trajectory (the latest quarter IS
@@ -2722,6 +2731,19 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
             if h is None:
                 continue
             kind = h[0]
+            zkey = _zero_supply_key(keys, name, spec.arch, ctx.config)
+            if j == 2 and kind == "audit" and zkey is not None:
+                # R24 gate fix: a declared zero new supply — the rank key cell reads what the rank is formed on (net
+                # holder yield, labelled, as on Summary), never the empty ratio column's "by design"
+                ctx.record(zkey[2], tab, put_src(sh, data, row, col, p, zkey[2], extra=zkey[3] + "."), name)
+                continue
+            if kind == "keytraj" and zkey is not None:
+                if h[2] == 0:
+                    put_src(sh, data, row, col, p, zkey[2], extra=f"The key cell itself: {zkey[3]}.")
+                else:
+                    put_code(sh, row, col, "by design", f"{zkey[3]}: the ratio's quarters are not formed (its "
+                             "earlier quarters are net holder yield's, on the Trajectory tab's CP rows).")
+                continue
             if kind == "audit":
                 src = A.at(tab, r_a, h[1]) if h[1] else None
                 extra = _premint_note(p, src) if src is not None and "ISSUANCE − BURN" in src.header.upper() else ""

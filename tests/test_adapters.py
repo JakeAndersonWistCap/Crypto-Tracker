@@ -21619,10 +21619,12 @@ def test_near_bigquery_dry_runs_until_approved_then_ledgers_its_quota_and_values
             "706.0 GB of the 1,000 GB budget (free tier 1 TB); top-up reserve 252.0 GB (30 day(s) left x 7.00 "
             "GB/day") in msgs and "left for backfill 454.0 GB" in msgs
     p2p = out.frame().query("metric == 'p2p_transfer_volume_usd'")
-    assert len(p2p) == 32 and p2p.source.iloc[0] == "near_bigquery:p2p[Artemis method (adapted to NEAR), UNVALIDATED]"
+    # R25 fix 4: a held day with no native-NEAR row is unknown, never valued as 0 — only the two days the fake client
+    # returns rows for (the top-up's and the backfill chunk's last day) are stored (was 32, the chunk's empty days at 0)
+    assert len(p2p) == 2 and p2p.source.iloc[0] == "near_bigquery:p2p[Artemis method (adapted to NEAR), UNVALIDATED]"
     last = p2p.sort_values("date").value.iloc[-1]
     assert last == pytest.approx(1000 * 2.5 + 500 * 2.5 + 2_000 * 1.0)      # store price for NEAR + wNEAR
-    assert p2p.sort_values("date").value.iloc[0] == 0.0                       # days in the chunk with no rows
+    assert p2p.sort_values("date").value.iloc[0] == pytest.approx(last)      # the chunk's last day (was 0.0: empty days)
 
     # THE RESERVE HOLDS BACKFILL: with a 300 GB budget, 294 GB used and 252 GB reserved, no chunk runs
     spec["monthly_budget_bytes"] = 300e9

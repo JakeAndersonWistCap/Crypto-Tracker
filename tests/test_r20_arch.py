@@ -76,7 +76,9 @@ def test_the_tags_are_jakes_primary_first(name, tags):
 
 def test_projects_not_on_the_list_keep_their_tags():
     for p in config.PROJECTS:
-        if p["name"] not in JAKE_TAGS:
+        if p["name"] == "OriginTrail":       # R24 (Jake 2026-11-26): A2 only — the old A3 tag read a buyback that does
+            assert p["archetypes"] == [2]    # not exist (was [2, 3])
+        elif p["name"] not in JAKE_TAGS:
             assert p["archetypes"] == config.ARCHETYPES_BEFORE_R20[p["name"]], p["name"]
     assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [1]                  # R22: active again, tags unchanged
     assert config.PROJECT_BY_NAME["World Mobile"]["archetypes"] == [2, 3]        # parked

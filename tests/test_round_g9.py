@@ -368,7 +368,8 @@ def test_d_aethir_b_adds_the_weekly_compute_rewards_only_on_schedule_days():
 # ======================================================================================== E Trajectory history
 def test_e4_a_short_trajectory_row_names_why_and_none_has_inputs_reaching_q4(built):
     import measuring_guard as mg
-    asof = pd.Timestamp(max(pl["meta"]["asof"] for pl in mg._payloads()))
+    from real_dump import build_asof
+    asof = pd.Timestamp(build_asof(mg._payloads()))          # R24: an asof_exempt dump (Solana) is left out
     q4 = asof - pd.Timedelta(days=449)
     bad = []
     for t in built["traj"]:

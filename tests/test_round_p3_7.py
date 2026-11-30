@@ -219,14 +219,14 @@ os.environ["TOKEN_METRICS_STORE_VALUES"] = "0"
 sys.modules["recalc"] = None
 import pandas as pd
 import config, build_workbook as bw, measuring_guard as mg, store as sm
-from real_dump import to_store
+from real_dump import build_asof, to_store
 getattr(config, "RESTATEMENT_ACTIVE", {}).clear()
 db = out / "metrics.db"
 asofs = []
 for pl in mg._payloads():
     to_store(pl, db)
-    asofs.append(pl["meta"]["asof"])
-asof = pd.Timestamp(max(asofs))
+    asofs.append(pl)                  # R24: build_asof leaves out an asof_exempt dump (Solana)
+asof = pd.Timestamp(build_asof(asofs))
 sm.DB_PATH = str(db)
 if dummy in config.PROJECT_BY_NAME:
     days = pd.date_range(asof - pd.Timedelta(days=454), asof, freq="D")

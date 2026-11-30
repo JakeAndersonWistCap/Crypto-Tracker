@@ -584,9 +584,9 @@ def cmd_gaps(db: Path, dry: bool = False) -> int:
         print(f"        A1's key needs 730 days to the newest day: first day needed {need}. "
               + ("The store already reaches back that far -> NO Ethereum fill is needed."
                  if ok else f"The store starts {(e[0] - need).days} day(s) later -> Ethereum would need a fill back to {need}."))
-        print(f"        The repo records only that the Artemis CSV (config.ARTEMIS_SETTLEMENT) reaches back to 2025-08-26 "
-              f"at least (check: 365-day sum to 2026-08-25) and that the fixture dump holds it from 2025-09-08 (a 400-day "
-              f"cut); its first day is NOT recorded. Whether it covers 2024-11-25 is settled by the MIN above.")
+        print("        The repo records only that the Artemis CSV (config.ARTEMIS_SETTLEMENT) reaches back to 2025-08-26 "
+              "at least (check: 365-day sum to 2026-08-25) and that the fixture dump holds it from 2025-09-08 (a 400-day "
+              "cut); its first day is NOT recorded. Whether it covers 2024-11-25 is settled by the MIN above.")
     n = g["settle_stored"]
     print("      NEAR stored settlement_volume_usd: " + (f"{n[0]} .. {n[1]}, {n[2]} day(s)" if n else
                                                        "none stored (NEAR's settlement is derived at read time, DEX + P2P)"))

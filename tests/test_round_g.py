@@ -1101,6 +1101,9 @@ def test_g2_10_the_migration_watch_ends_when_v3_rows_arrive_without_a_config_edi
 def test_g2_11_each_not_wired_insider_cell_names_what_was_checked_and_what_is_needed():
     for n, r in config.INSIDER_SHARE_ROUTES.items():
         assert set(r) >= {"stake", "checked", "docs", "needed", "cell"} and len(r["cell"]) <= 240, n
+        if n == "Plume":                     # R23 (Jake 2026-11-25, A4): the allowed n/a label (was MISSING E)
+            assert r["cell"] == "n/a — issuer publishes no insider wallet list"
+            continue
         assert r["cell"].startswith(config.INSIDER_LIST_NEEDED), n                    # G17-2a: MISSING E, not NOT WIRED
     # D2-4a: the 33 wallets chain.link/circulating-supply lists, re-read at block 26,278,435 (was 27 at 26,219,782)
     assert "block 26,278,435" in config.INSIDER_SHARE_ROUTES["Chainlink"]["checked"]

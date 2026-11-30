@@ -31,7 +31,7 @@ import json
 import logging
 import time
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 import pandas as pd
 
@@ -290,7 +290,8 @@ class OriginTrailChain:
         stk = staked_at(spec, rpcs, addrs, {})
         total = sum(v for c in stk.values() for v in c.values())
         legs = "; ".join(f"{ch} {n} {v:,.2f}" for ch, c in stk.items() for n, v in c.items())
-        out.add(point(name, "locked_tokens", total, f"{SOURCE}:balanceOf[{legs}]:PARTIAL[NeuroWeb V8 stake not read]",
+        out.add(point(name, "locked_tokens", total,
+                      config.mark_source(f"{SOURCE}:balanceOf[{legs}]", "PARTIAL") + "[NeuroWeb V8 stake not read]",
                       TIER, day0), SOURCE, name, f"locked_tokens = {total:,.2f} TRAC ({legs}); NeuroWeb V8 stake not read", TIER)
         # 2. THE FEES AND THE STAKERS' REWARDS: both chains or nothing (a day with one chain missing is not a day read)
         try:
@@ -420,7 +421,9 @@ def build_dump(asof: str, path: str, base_first_day: str = "2026-09-08") -> dict
             if "gnosis" in part:
                 continue                                   # before V10's first event on Gnosis: nothing was read
             v = sum(ev[ch].get(ds, 0.0) for ch in spec["chains"])
-            src = f"{SOURCE}:{what}[base,gnosis]" + (f":PARTIAL[base not read before {start_day['base']}]" if part else "")
+            src = f"{SOURCE}:{what}[base,gnosis]"
+            if part:
+                src = config.mark_source(src, "PARTIAL") + f"[base not read before {start_day['base']}]"
             add(metric, ds, v, src)
             if ds in prices:
                 if key == "fees":
@@ -441,7 +444,8 @@ def build_dump(asof: str, path: str, base_first_day: str = "2026-09-08") -> dict
             continue
         total = sum(v for c in stk.values() for v in c.values())
         legs = "; ".join(f"{ch} {n} {v:,.2f}" for ch, c in stk.items() for n, v in c.items())
-        add("locked_tokens", ds, total, f"{SOURCE}:balanceOf[{legs}]:PARTIAL[NeuroWeb V8 stake not read]")
+        add("locked_tokens", ds, total,
+            config.mark_source(f"{SOURCE}:balanceOf[{legs}]", "PARTIAL") + "[NeuroWeb V8 stake not read]")
     # ---- supply: the Ethereum token at each day's close (fixed: constant, but each day is its own read)
     eth = rpcs["ethereum"]
     tok = spec["ethereum"]["token"]
@@ -501,6 +505,8 @@ def build_dump(asof: str, path: str, base_first_day: str = "2026-09-08") -> dict
 
 
 if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     import argparse
     ap = argparse.ArgumentParser(description="OriginTrail (TRAC): write fixtures/real_origintrail.json from public-chain reads")
     ap.add_argument("--dump", metavar="PATH", default="fixtures/real_origintrail.json")

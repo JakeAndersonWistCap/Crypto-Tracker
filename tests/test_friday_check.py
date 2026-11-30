@@ -30,26 +30,26 @@ def built(tmp_path_factory):
     import measuring_guard as mg
     import pandas as pd
     import store as sm
-    from real_dump import to_store
+    from real_dump import build_asof, to_store
     d = tmp_path_factory.mktemp("friday")
     db = d / "metrics.db"
     asofs = []
     for pl in mg._payloads():
         to_store(pl, db)
-        asofs.append(pl["meta"]["asof"])
+        asofs.append(pl)                  # R24: build_asof leaves out an asof_exempt dump (Solana)
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(sm, "DB_PATH", str(db))
         mp.setitem(sys.modules, "recalc", None)
         mp.setenv("TOKEN_METRICS_STORE_VALUES", "1")
         st = sm.Store(str(db))
         try:
-            bw.build_workbook(st, d / "token_metrics_audit.xlsx", asof=pd.Timestamp(max(asofs)),
+            bw.build_workbook(st, d / "token_metrics_audit.xlsx", asof=pd.Timestamp(build_asof(asofs)),
                               reader_path=d / "token_metrics.xlsx")
         finally:
             st.close()
     assert "error" not in bw.READER_STATS, bw.READER_STATS
     return {"dir": d, "reader": d / "token_metrics.xlsx", "audit": d / "token_metrics_audit.xlsx",
-            "asof": pd.Timestamp(max(asofs)).date()}
+            "asof": pd.Timestamp(build_asof(asofs)).date()}
 
 
 @pytest.fixture()

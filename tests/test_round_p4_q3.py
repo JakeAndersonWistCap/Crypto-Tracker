@@ -321,13 +321,13 @@ def built(tmp_path_factory):
     import build_workbook as bw
     import measuring_guard as mg
     import store as sm
-    from real_dump import to_store
+    from real_dump import build_asof, to_store
     d = tmp_path_factory.mktemp("p4_q3")
     db = d / "metrics.db"
     asofs = []
     for pl in mg._payloads():
         to_store(pl, db)
-        asofs.append(pl["meta"]["asof"])
+        asofs.append(pl)                  # R24: build_asof leaves out an asof_exempt dump (Solana)
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(sm, "DB_PATH", str(db))
         mp.setattr(bw, "_SCOPE", list(bw.PROJECTS))
@@ -335,12 +335,12 @@ def built(tmp_path_factory):
         mp.setenv("TOKEN_METRICS_STORE_VALUES", "1")
         st = sm.Store(str(db))
         try:
-            bw.build_workbook(st, d / "audit.xlsx", asof=pd.Timestamp(max(asofs)), reader_path=d / "reader.xlsx")
+            bw.build_workbook(st, d / "audit.xlsx", asof=pd.Timestamp(build_asof(asofs)), reader_path=d / "reader.xlsx")
         finally:
             st.close()
     import xlcalc
     a = openpyxl.load_workbook(d / "audit.xlsx")
-    return {"audit": a, "XA": xlcalc.Workbook(a), "groups": dict(bw._LAST_GROUPS), "asof": pd.Timestamp(max(asofs))}
+    return {"audit": a, "XA": xlcalc.Workbook(a), "groups": dict(bw._LAST_GROUPS), "asof": pd.Timestamp(build_asof(asofs))}
 
 
 def test_q3_fixture_q0_release_equals_the_sum_of_the_balance_falls(built):

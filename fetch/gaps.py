@@ -1318,6 +1318,22 @@ def _tier_note(project: dict, metric: str, scrape_entries: dict) -> tuple[str, s
                  "config.PENDLE_BUYBACK_CHAIN's contract on Ethereum) stored nothing this run: its getLogs did not "
                  "answer, or it stopped at its own time cap before the day closed",
                  "Check the Run Log's pendle_buyback_chain line for {name}; it resumes from its last block next run.")
+    # R24: Solana's chain reader (fetch/solana.py SolanaChain) and OriginTrail's (fetch/origintrail.py) — forward-only
+    # series from their first run; a read that fails stores nothing (never 0)
+    sol = project.get("solana_chain") or {}
+    for k, m in sol.items():
+        if k.endswith("_metric") and m not in r3:
+            r3[m] = ("the Solana chain reader (fetch/solana.py SolanaChain: getSupply, getVoteAccounts, getInflationRate, "
+                     "the epoch rewards and the non-circulating stake accounts on the public RPC) stored nothing this "
+                     "run: the RPC read failed or ran past its window — the series is forward-only (no history to read)",
+                     "Check the Run Log's solana_rpc line for {name}; the next run reads it again.")
+    if project.get("origintrail_chain"):
+        for m in ("trac_publish_fees_tokens", "trac_staker_rewards_tokens", "trac_staker_rewards_usd"):
+            r3.setdefault(m, (
+                "the OriginTrail chain reader (fetch/origintrail.py: EpochStorageV8 TokensAddedToEpochRange and "
+                "StakingV10 RewardsClaimed on Base and Gnosis) stored nothing this run: a chain's log read did not "
+                "answer — a day is stored only when both chains are read (the $ series also needs the day's price)",
+                "Check the Run Log's origintrail_chain line for {name}; the next run reads the window again."))
     if metric in r3:
         why, fix = r3[metric]
         return why, fix.format(name=name)

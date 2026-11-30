@@ -296,7 +296,9 @@ def test_3_the_a2_key_and_its_earnings_split_read_the_day_priced_emissions(monke
     assert bw._rev_emissions_value_day(_R, 3, share=True).endswith(
         f"rate[customer_revenue_usd|q0]/(rate[customer_revenue_usd|q0]+rate[emissions_day_priced_usd|q0]),{bw.NA})")
     a2 = inspect.getsource(bw.write_a2)
-    assert "(A2_KEY_HEAD, lambda r, p: _rev_emissions_value_day(R, r), FMT_X, \"calc\", True," in a2
+    # R24: a declared zero new supply (config.ZERO_NEW_SUPPLY, OriginTrail) leaves the key cell empty — no ratio
+    assert ("(A2_KEY_HEAD, lambda r, p: \"\" if config.zero_new_supply(p[\"name\"]) else _rev_emissions_value_day(R, r), "
+            "FMT_X, \"calc\", True,") in a2
     assert "_rev_emissions_value_day(R, r, share=True)" in a2 and a2.count("_day_priced_cell(R, r, \"emissions_tokens\"") == 2
     assert "{price(r)}" not in a2 and "*{price(" not in a2                # no emissions x the 90-day price on A2
     assert bw.A2_KEY_HEAD == reader.A2_KEY_HEAD == "Customer revenue ÷ emissions value (x)"   # header unchanged

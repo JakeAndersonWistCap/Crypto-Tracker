@@ -99,6 +99,9 @@ def test_three_revenue_lines_are_split():
 
 
 def test_insider_share_of_stake_is_not_verified_after_a_search():
-    nv = config.not_verified("Plume", "Insider share of stake")
-    assert nv and nv["searched"] and nv["read_on"] == "2026-11-23"
+    # R23 (Jake 2026-11-25, item A4): the NOT VERIFIED line is withdrawn — the cell is the allowed n/a label, read on the
+    # same search (was: not_verified(...) with read_on 2026-11-23)
+    assert config.not_verified("Plume", "Insider share of stake") is None
+    na = next(e for e in config.DECLARED_NA_REASONS["Plume"] if "Insider share of stake" in e["cols"])
+    assert na["text"] == "n/a — issuer publishes no insider wallet list" and na["read_on"] == "2026-11-23"
     assert config.not_verified("Plume", "Net holder yield") is None

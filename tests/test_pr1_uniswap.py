@@ -120,7 +120,10 @@ def test_u5_the_basis_note_explains_the_difference_on_the_cells_and_the_credibil
     assert b["ours"] == pytest.approx(b["net_total"] - b["timelock"] - b["distributor"] - b["vesting"], abs=1e-3)
     assert b["coingecko_total"] - b["coingecko_circulating"] - b["timelock"] == pytest.approx(14_262_526.60, abs=0.01)
     src = Path(bw.__file__).read_text(encoding="utf-8")
-    assert src.count('"note_fn": lambda p: config.coingecko_circ_basis_note(p["name"])') == 2   # Master + CP
+    # R23 A2: the CP cell's note joins CoinGecko's basis with the circulating caveat (config.CIRC_CAVEAT), so one of the
+    # two reads the note inside a join (was: the same lambda twice)
+    assert src.count('"note_fn": lambda p: config.coingecko_circ_basis_note(p["name"])') == 1   # Master
+    assert src.count('config.coingecko_circ_basis_note(p["name"]), config.CIRC_CAVEAT.get(p["name"], "")') == 1   # CP
     import credibility
     spec = credibility.circulating_input("Uniswap")
     assert "COINGECKO'S BASIS" in spec["ref"]["note"]
