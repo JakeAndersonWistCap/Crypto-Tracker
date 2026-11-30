@@ -164,7 +164,7 @@ def test_3_chainlink_the_33_wallets_are_out(monkeypatch):
     assert c == pytest.approx(766_849_999.90, abs=0.01)                 # was 1,000,000,000 (R18)
     assert config.rule_in_legs("Chainlink") == ("buyback_fund_balance",)
     assert "noncirculating_holding_tokens" not in config.RULE_IN["Chainlink"]["off_float"]
-    assert [x[1] for x in config.RULE_IN["Chainlink"]["flow_outside"]] == ["unlock_release_tokens"]
+    assert [x[1] for x in config.RULE_IN["Chainlink"]["flow_outside"]] == ["pool_release_tokens"]   # R25 fix 2: the gross fall (was unlock_release_tokens)
 
 
 # ============================================================================================ 4: GEODNET (b)

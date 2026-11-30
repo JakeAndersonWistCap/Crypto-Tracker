@@ -70,7 +70,8 @@ def test_a1_only_sky_and_hyperliquid_are_refreshed_all_at_the_common_asof():
     asofs = {}
     for f in sorted((ROOT / "fixtures").glob("real_*.json")):
         meta = json.loads(f.read_text(encoding="utf-8"))["meta"]
-        asofs[meta["project"]] = str(meta["asof"])[:10]
+        if not meta.get("asof_exempt"):                  # R24: Solana's later read does not set the common as-of
+            asofs[meta["project"]] = str(meta["asof"])[:10]
         if meta["project"] in config.FROZEN_BEFORE_R7D:      # frozen when the two dumps were refreshed
             assert "refreshed_from_export" not in meta, meta["project"]
     for p in ("Sky", "Hyperliquid"):

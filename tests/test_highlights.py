@@ -862,13 +862,13 @@ def _build(d: Path, min_cards: int):
     import config
     import measuring_guard as mg
     import store as sm
-    from real_dump import to_store
+    from real_dump import build_asof, to_store
     getattr(config, "RESTATEMENT_ACTIVE", {}).clear()
     db = d / "metrics.db"
     asofs = []
     for pl in mg._payloads():
         to_store(pl, db)
-        asofs.append(pl["meta"]["asof"])
+        asofs.append(pl)                  # R24: build_asof leaves out an asof_exempt dump (Solana)
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(sm, "DB_PATH", str(db))
         mp.setitem(sys.modules, "recalc", None)
@@ -876,7 +876,7 @@ def _build(d: Path, min_cards: int):
         mp.setattr(reader_layout, "MIN_CARDS", min_cards)
         st = sm.Store(str(db))
         try:
-            bw.build_workbook(st, d / "audit.xlsx", asof=pd.Timestamp(max(asofs)), reader_path=d / "reader.xlsx")
+            bw.build_workbook(st, d / "audit.xlsx", asof=pd.Timestamp(build_asof(asofs)), reader_path=d / "reader.xlsx")
         finally:
             st.close()
     assert "error" not in bw.READER_STATS, bw.READER_STATS

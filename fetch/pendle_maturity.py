@@ -588,8 +588,8 @@ class PendleMaturity:
             src_of[x] = (spot_src if spot_src and x == last else SRC) + (dropped_tag(drops) if drops else "")
         if dropped:
             dd_days = [x for x in days if "[dropped:" in src_of[x]]
-            note += (f" DROPPED (Jake's rule, R34: not in markets/all and nothing served after its last day — out of "
-                     f"the sum from the next day, never carried forward, never 0): "
+            note += (" DROPPED (Jake's rule, R34: not in markets/all and nothing served after its last day — out of "
+                     "the sum from the next day, never carried forward, never 0): "
                      + "; ".join(dropped_label(mid, dd) for mid, dd in sorted(dropped.items()))
                      + (f" — {len(dd_days)} stored day(s) {dd_days[0]}..{dd_days[-1]} without it." if dd_days else "."))
         for m in METRICS:

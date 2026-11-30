@@ -326,5 +326,5 @@ def test_lock_rate_for_ethereum_is_staked_over_circulating(tmp_path, monkeypatch
 
 
 def test_lock_rate_reads_the_stake_only_where_declared():
-    assert set(config.STAKE_COUNTS_AS_LOCKED) == {"Ethereum"} <= set(config.CP_STAKE_METRIC)
+    assert set(config.STAKE_COUNTS_AS_LOCKED) == {"Ethereum", "Solana"} <= set(config.CP_STAKE_METRIC)   # R24: Solana (was {"Ethereum"})
     assert config.not_applicable_reason("Ethereum", "locked_tokens"), "locked_tokens itself stays not applicable"

@@ -141,12 +141,14 @@ def test_1_net_holder_yield_reads_b_and_exempts_it_only_while_it_is_as_published
     assert '"|outflow_b_usd"' in on and '"|outflow_b_usd"' in off              # (b) is in the dilution either way
     assert off.count("ABS(") == on.count("ABS(") + 1                            # beyond its cadence: the full guard
     # the cell and both TOTAL DILUTION cells carry the flag and the note
-    assert nhy[5]["fmt_fn"] is bw.as_published_flag
+    # R25 fix 1: the format reads Aethir's since-burn label first, else the as-published flag (was: fmt_fn is
+    # bw.as_published_flag) — for Near it is the as-published flag
+    assert nhy[5]["fmt_fn"]("Near") == bw.as_published_flag("Near") and bw._hvy_since_fmt("Near") is None
     dil = [c for c in cols if c[0].startswith("TOTAL DILUTION = outflows")]
     # R15: the TOTAL DILUTION note is _total_dilution_note (as published + the (f) note where a project holds (f));
     # for Near it reads exactly the as-published note (was: note_fn is bw.as_published_note)
     P = config.PROJECT_BY_NAME["Near"]
-    assert len(dil) == 2 and all(c[5]["fmt_fn"] is bw.as_published_flag and
+    assert len(dil) == 2 and all(c[5]["fmt_fn"]("Near") == bw.as_published_flag("Near") and   # R25 fix 1 (was `is`)
                                  c[5]["note_fn"](P) == bw.as_published_note(P) for c in dil)
     assert all("outflow_b_tokens" in c[1](9, NEAR) for c in dil)
 

@@ -579,7 +579,9 @@ def test_1_the_release_stays_on_the_statement_as_a_memo_and_the_reference_reads_
                                               for d in days], "derived:release")}
     rows = {r["Line"]: r for r in bw.flow_statements(g, asof) if r["Project"] == CL and r["Statement"] == "Token flow"}
     assert rows[config.CHAINLINK_RELEASE_MEMO]["Q0"] == 18_750_000.0
-    assert rows["Expected closing (opening + minted + released − returned − burned)"]["Q0"] == 1e9   # not in the closing
+    # R22 (the 33 wallets OUT) + R25 fix 2 (the release leg is their gross fall, pool_release_tokens): the release now
+    # enters the closing (was 1e9, "not in the closing")
+    assert rows["Expected closing (opening + minted + released − returned − burned)"]["Q0"] == 1_018_750_000.0
 
 
 # ===================================================================== nothing frozen moves

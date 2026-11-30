@@ -2,16 +2,84 @@
  "asof": "2026-10-13",
  "bases": {
   "Aerodrome|actual_buyback_tokens": [
-   "derived:foundation_buyback"
+   "derived:foundation_buyback",
+   "derived:foundation_purchases"
   ],
   "Aerodrome|actual_buyback_usd": [
+   "derived:purchases*price",
    "derived:tokens*price"
+  ],
+  "Aerodrome|aero_issuer_held_tokens": [
+   "derived:noncirculating_holding_tokens-aero_velo_reserve_tokens"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_arbitrum": [
+   "probe:aero_leaf_fees_usd_arbitrum"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_arc": [
+   "probe:aero_leaf_fees_usd_arc"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_elysium": [
+   "probe:aero_leaf_fees_usd_elysium"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_ethereum": [
+   "probe:aero_leaf_fees_usd_ethereum"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_ink": [
+   "probe:aero_leaf_fees_usd_ink"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_optimism": [
+   "probe:aero_leaf_fees_usd_optimism"
+  ],
+  "Aerodrome|aero_leaf_fees_usd_robinhood": [
+   "probe:aero_leaf_fees_usd_robinhood"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_arbitrum": [
+   "probe:aero_leaf_incentives_usd_arbitrum"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_arc": [
+   "probe:aero_leaf_incentives_usd_arc"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_elysium": [
+   "probe:aero_leaf_incentives_usd_elysium"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_ethereum": [
+   "probe:aero_leaf_incentives_usd_ethereum"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_ink": [
+   "probe:aero_leaf_incentives_usd_ink"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_optimism": [
+   "probe:aero_leaf_incentives_usd_optimism"
+  ],
+  "Aerodrome|aero_leaf_incentives_usd_robinhood": [
+   "probe:aero_leaf_incentives_usd_robinhood"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_arbitrum": [
+   "probe:aero_leaf_unpriced_count_arbitrum"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_arc": [
+   "probe:aero_leaf_unpriced_count_arc"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_elysium": [
+   "probe:aero_leaf_unpriced_count_elysium"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_ethereum": [
+   "probe:aero_leaf_unpriced_count_ethereum"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_ink": [
+   "probe:aero_leaf_unpriced_count_ink"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_optimism": [
+   "probe:aero_leaf_unpriced_count_optimism"
+  ],
+  "Aerodrome|aero_leaf_unpriced_count_robinhood": [
+   "probe:aero_leaf_unpriced_count_robinhood"
   ],
   "Aerodrome|avg_lock_duration_days": [
    "derived:decay_proxy"
   ],
   "Aerodrome|buyback_burned_tokens": [
-   "derived:actual_buyback_tokens x burn share (from start: burn 0% / hold 100% / distribute 0%)"
+   "derived:declared_zero"
   ],
   "Aerodrome|buyback_distributed_tokens": [
    "derived:actual_buyback_tokens x distribute share (from start: burn 0% / hold 100% / distribute 0%)"
@@ -44,11 +112,17 @@
   "Aerodrome|fdv_usd_coingecko": [
    "coingecko"
   ],
+  "Aerodrome|fees_base_day_priced_tokens": [
+   "derived:fees_usd/price_usd"
+  ],
   "Aerodrome|fees_usd": [
    "defillama"
   ],
   "Aerodrome|filing_managed_lock_tokens": [
    "ve_managed:0xeBf418Fe.weights"
+  ],
+  "Aerodrome|float_buying_tokens": [
+   "derived:float_buying"
   ],
   "Aerodrome|foundation_aero_purchased_tokens": [
    "probe:foundation_aero_purchased_tokens"
@@ -77,6 +151,30 @@
   "Aerodrome|foundation_rebase_owner_tokens": [
    "probe:foundation_rebase_owner_tokens"
   ],
+  "Aerodrome|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Aerodrome|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Aerodrome|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Aerodrome|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Aerodrome|gauge_caps_surplus_tokens": [
+   "probe:gauge_caps_surplus_tokens"
+  ],
+  "Aerodrome|gross_burn_day_priced_usd": [
+   "derived:buyback_burned_tokens*price_usd"
+  ],
+  "Aerodrome|gross_issuance_accrued_tokens": [
+   "derived:accrual"
+  ],
+  "Aerodrome|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
+  ],
   "Aerodrome|gross_issuance_tokens": [
    "chain:base:minter"
   ],
@@ -87,7 +185,6 @@
    "derived:holder_value"
   ],
   "Aerodrome|holder_value_revenue_usd": [
-   "derived:holder_value",
    "derived:holder_value_with_liquid_bribes"
   ],
   "Aerodrome|holders_revenue_usd": [
@@ -95,9 +192,6 @@
   ],
   "Aerodrome|issuer_mint_tokens": [
    "derived:minter_team_formula"
-  ],
-  "Aerodrome|issuer_return_tokens": [
-   "derived:issuer_return"
   ],
   "Aerodrome|locked_tokens": [
    "chain:base:ve"
@@ -175,6 +269,9 @@
   "Aerodrome|rewards_tokens_payday_annual": [
    "derived:holders_revenue_usd / same-day price_usd, N day(s), annualised"
   ],
+  "Aerodrome|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
   "Aerodrome|subsidy_emissions_to_covered_share": [
    "probe:subsidy_emissions_to_covered_share"
   ],
@@ -194,13 +291,58 @@
    "coingecko"
   ],
   "Aerodrome|unlock_release_tokens": [
-   "derived:unlock_release"
+   "derived:declared_zero"
   ],
   "Aerodrome|ve_locked_supply_tokens": [
    "chain:base:ve_locked_supply"
   ],
   "Aerodrome|ve_voting_power_tokens": [
    "chain:base:ve_voting_power"
+  ],
+  "Aerodrome|velo_fees_usd": [
+   "probe:velo_fees_usd"
+  ],
+  "Aerodrome|velo_holders_revenue_usd": [
+   "probe:velo_holders_revenue_usd"
+  ],
+  "Aerodrome|velo_issuer_liquid_tokens": [
+   "probe:velo_issuer_liquid_tokens"
+  ],
+  "Aerodrome|velo_locked_tokens": [
+   "probe:velo_locked_tokens"
+  ],
+  "Aerodrome|velo_minter_active_period": [
+   "probe:velo_minter_active_period"
+  ],
+  "Aerodrome|velo_minter_weekly_tokens": [
+   "probe:velo_minter_weekly_tokens"
+  ],
+  "Aerodrome|velo_permanent_locked_tokens": [
+   "probe:velo_permanent_locked_tokens"
+  ],
+  "Aerodrome|velo_revenue_usd": [
+   "probe:velo_revenue_usd"
+  ],
+  "Aerodrome|velo_tail_emission_rate_bps": [
+   "probe:velo_tail_emission_rate_bps"
+  ],
+  "Aerodrome|velo_total_supply_tokens": [
+   "probe:velo_total_supply_tokens"
+  ],
+  "Aerodrome|velo_v1_distributor_tokens": [
+   "probe:velo_v1_distributor_tokens"
+  ],
+  "Aerodrome|velo_v1_liquid_tokens": [
+   "probe:velo_v1_liquid_tokens"
+  ],
+  "Aerodrome|velo_v1_locked_tokens": [
+   "probe:velo_v1_locked_tokens"
+  ],
+  "Aerodrome|velo_ve_locked_supply_tokens": [
+   "probe:velo_ve_locked_supply_tokens"
+  ],
+  "Aerodrome|velo_ve_voting_power_tokens": [
+   "probe:velo_ve_voting_power_tokens"
   ],
   "Aerodrome|volume_usd": [
    "coingecko"
@@ -213,6 +355,9 @@
   ],
   "Aerodrome|voter_rewards_onchain_apr": [
    "aero_voter:tokenRewardsPerEpoch"
+  ],
+  "Aerodrome|voter_rewards_onchain_bribes_issuer_usd": [
+   "probe:voter_rewards_onchain_bribes_issuer_usd"
   ],
   "Aerodrome|voter_rewards_onchain_bribes_usd": [
    "aero_voter:tokenRewardsPerEpoch"
@@ -229,17 +374,41 @@
   "Aerodrome|voter_total_weight_tokens": [
    "aero_voter:Voter.totalWeight"
   ],
+  "Aethir|aethir_reward_pools_staked_tokens": [
+   "derived:aethir_reward_pools"
+  ],
   "Aethir|arr_tile_usd": [
    "aethir_page:protocol/demand-metric.arr"
   ],
   "Aethir|arr_usd": [
    "derived:customer_revenue_monthly_usd last 3 complete months x 4"
   ],
+  "Aethir|ath_insider_staked_tokens": [
+   "probe:ath_insider_staked_tokens"
+  ],
+  "Aethir|ath_issuer_eath_tokens": [
+   "probe:ath_issuer_eath_tokens"
+  ],
+  "Aethir|ath_issuer_held_tokens": [
+   "probe:ath_issuer_held_tokens"
+  ],
+  "Aethir|ath_issuer_inferred_held_tokens": [
+   "probe:ath_issuer_inferred_held_tokens"
+  ],
+  "Aethir|ath_vester_balance_tokens": [
+   "probe:ath_vester_balance_tokens"
+  ],
+  "Aethir|ath_vesting_unvested_tokens": [
+   "probe:ath_vesting_unvested_tokens"
+  ],
   "Aethir|avg_lock_duration_days_ai": [
    "probe:avg_lock_duration_days_ai"
   ],
   "Aethir|avg_lock_duration_days_gaming": [
    "probe:avg_lock_duration_days_gaming"
+  ],
+  "Aethir|burn_address_balance": [
+   "probe:burn_address_balance"
   ],
   "Aethir|capacity_monthly_total": [
    "aethir_page:protocol/supply-metric.totalMonthlyCapacity"
@@ -263,6 +432,9 @@
   ],
   "Aethir|circulating_supply_used": [
    "circulating_supply_first_party"
+  ],
+  "Aethir|cloud_host_revenue_share_pct": [
+   "probe:cloud_host_revenue_share_pct"
   ],
   "Aethir|cloud_host_rewards_cumulative_tokens": [
    "aethir_page:protocol/ecosystem.cloudHostRewards"
@@ -337,6 +509,9 @@
   "Aethir|emissions_cloud_host_tokens": [
    "aethir_page:supplier_rewards"
   ],
+  "Aethir|emissions_day_priced_usd": [
+   "derived:emissions_tokens*price_usd"
+  ],
   "Aethir|emissions_earned_tokens": [
    "aethir_page:supplier_rewards"
   ],
@@ -356,20 +531,51 @@
   "Aethir|fdv_usd_coingecko": [
    "coingecko"
   ],
+  "Aethir|fees_base_day_priced_tokens": [
+   "derived:fees_usd/price_usd"
+  ],
   "Aethir|fees_usd": [
    "defillama"
+  ],
+  "Aethir|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Aethir|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Aethir|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Aethir|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Aethir|gross_burn_day_priced_usd": [
+   "derived:gross_burn_tokens*price_usd"
+  ],
+  "Aethir|gross_burn_tokens": [
+   "declared:zero",
+   "probe:gross_burn_tokens"
+  ],
+  "Aethir|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
   ],
   "Aethir|gross_issuance_tokens": [
    "schedule:config:declared"
   ],
   "Aethir|holder_value_revenue_usd": [
-   "declared:zero"
+   "derived:holder_value"
+  ],
+  "Aethir|holder_value_staking_usd": [
+   "derived:staker_value"
   ],
   "Aethir|holders_revenue_usd": [
    "defillama"
   ],
   "Aethir|insider_unlock_tokens": [
    "evidence:mechanism:insider_unlock_tokens"
+  ],
+  "Aethir|issuer_return_tokens": [
+   "derived:issuer_return"
   ],
   "Aethir|locked_tokens": [
    "aethir_page:protocol/onchain-metric.totalStaked",
@@ -426,6 +632,9 @@
   "Aethir|outflow_e_usd": [
    "derived:outflow_e*price"
   ],
+  "Aethir|pool_release_day_priced_usd": [
+   "derived:pool_release_tokens*price_usd"
+  ],
   "Aethir|pool_release_tokens": [
    "aethir_page:release"
   ],
@@ -438,8 +647,17 @@
   "Aethir|price_usd_llama": [
    "defillama_coins:arbitrum:0xc87b37a581ec3257b734886d9d3a581f5a9d056c"
   ],
+  "Aethir|revenue_to_holders_usd": [
+   "derived:revenue_to_holders"
+  ],
   "Aethir|revenue_usd": [
    "defillama"
+  ],
+  "Aethir|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "Aethir|s13_protocol_fee_usd": [
+   "derived:s13_fee_rate"
   ],
   "Aethir|scheduled_release_tokens": [
    "config:circulating_schedule"
@@ -450,8 +668,15 @@
   "Aethir|staker_rewards_emitted": [
    "aethir_page:protocol/onchain-metric.emissionStakeRewardSchedule.emitted"
   ],
+  "Aethir|staker_rewards_faucet_tokens": [
+   "probe:staker_rewards_faucet_tokens"
+  ],
   "Aethir|staker_rewards_paid_tokens": [
    "derived:stock_rise"
+  ],
+  "Aethir|staker_rewards_tokens": [
+   "derived:stock_rise",
+   "probe:staker_rewards_faucet_tokens"
   ],
   "Aethir|staking_apr_ai": [
    "probe:staking_apr_ai"
@@ -484,6 +709,12 @@
   ],
   "Aethir|total_supply_coingecko": [
    "probe:total_supply_coingecko"
+  ],
+  "Aethir|unlock_claims_tokens": [
+   "derived:unlock_release"
+  ],
+  "Aethir|unlock_release_tokens": [
+   "derived:unlock_on_schedule"
   ],
   "Aethir|utilisation_containers_pct": [
    "aethir_page:derived.compute_hours_last_week/nodes_x_168"
@@ -585,6 +816,9 @@
   "Chainlink|emissions_claimed_tokens": [
    "explorer:staking_rewards_out"
   ],
+  "Chainlink|emissions_day_priced_usd": [
+   "derived:emissions_tokens*price_usd"
+  ],
   "Chainlink|emissions_tokens": [
    "rewardvault:getRewardBuckets:rate_x_time"
   ],
@@ -600,11 +834,35 @@
   "Chainlink|fees_usd_aggregator_scan": [
    "chainlink_fees:aggregator"
   ],
+  "Chainlink|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Chainlink|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Chainlink|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Chainlink|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Chainlink|free_float_tokens": [
+   "derived:free_float"
+  ],
   "Chainlink|holder_value_revenue_usd": [
    "derived:holder_value"
   ],
   "Chainlink|holders_revenue_usd": [
    "defillama"
+  ],
+  "Chainlink|insider_stake_principal_tokens": [
+   "probe:insider_stake_principal_tokens"
+  ],
+  "Chainlink|issuer_exchange_outflow_tokens": [
+   "probe:issuer_exchange_outflow_tokens"
+  ],
+  "Chainlink|issuer_path_holding_tokens": [
+   "probe:issuer_path_holding_tokens"
   ],
   "Chainlink|issuer_return_tokens": [
    "derived:issuer_return"
@@ -624,6 +882,15 @@
   "Chainlink|max_supply": [
    "coingecko"
   ],
+  "Chainlink|node_operator_payments_safe_tokens": [
+   "probe:node_operator_payments_safe_tokens"
+  ],
+  "Chainlink|node_operator_payments_tokens": [
+   "probe:node_operator_payments_tokens"
+  ],
+  "Chainlink|node_payments_release_tokens": [
+   "derived:fifo \u2014 ATTRIBUTION CONVENTION: FIFO matching of the forwards to the releases (ACCEPTED, Jake 2026-10-14)"
+  ],
   "Chainlink|noncirc_inflow_scan_tokens": [
    "explorer:noncirc_in"
   ],
@@ -639,11 +906,23 @@
   "Chainlink|outflow_a_usd": [
    "derived:outflow_a*price"
   ],
+  "Chainlink|outflow_b_tokens": [
+   "derived:outflow_b"
+  ],
+  "Chainlink|outflow_b_usd": [
+   "derived:outflow_b*price"
+  ],
   "Chainlink|outflow_e_tokens": [
    "derived:outflow_e"
   ],
   "Chainlink|outflow_e_usd": [
    "derived:outflow_e*price"
+  ],
+  "Chainlink|outflow_f_tokens": [
+   "derived:outflow_f"
+  ],
+  "Chainlink|outflow_f_usd": [
+   "derived:outflow_f*price"
   ],
   "Chainlink|pool_release_tokens": [
    "derived:-d(noncirculating_holding_tokens)"
@@ -679,6 +958,12 @@
   "Chainlink|reward_rate_ends_unix": [
    "rewardvault:getRewardBuckets"
   ],
+  "Chainlink|reward_vault_balance_tokens": [
+   "probe:reward_vault_balance_tokens"
+  ],
+  "Chainlink|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
   "Chainlink|staker_yield_community_pool": [
    "probe:staker_yield_community_pool"
   ],
@@ -705,31 +990,48 @@
    "coingecko"
   ],
   "Chainlink|unlock_release_tokens": [
-   "derived:unlock_release-staking_funding_release_tokens (ATTRIBUTION CONVENTION: FIFO matching of the forwards to the releases (ACCEPTED, Jake 2026-10-14))"
+   "derived:unlock_release-staking_funding_release_tokens (ATTRIBUTION CONVENTION: FIFO matching of the forwards to the releases (ACCEPTED, Jake 2026-10-14))-node_payments_release_tokens (ATTRIBUTION CONVENTION: FIFO matching of the forwards to the releases (ACCEPTED, Jake 2026-10-14))-issuer_exchange_outflow_tokens"
   ],
   "Chainlink|volume_usd": [
    "coingecko"
   ],
   "Ether.fi|actual_buyback_tokens": [
+   "derived:buyback_wallet_plus_programme",
    "explorer:buyback_wallet_inflow"
   ],
   "Ether.fi|actual_buyback_usd": [
+   "derived:buyback_wallet_plus_programme_usd",
+   "derived:tokens*price"
+  ],
+  "Ether.fi|actual_buyback_usd_wallet": [
    "derived:tokens*price"
   ],
   "Ether.fi|buyback_bought_share_alltime": [
    "explorer:buyback_wallet_inflow"
   ],
   "Ether.fi|buyback_burned_tokens": [
-   "derived:actual_buyback_tokens x burn share (from start: burn 0% / hold 0% / distribute 100%)"
+   "derived:actual_buyback_tokens x burn share (measured per purchase day: config.BUYBACK_DESTINATION_SHARES, first-in-first-out through the buyer's outflows (R14))"
   ],
   "Ether.fi|buyback_distributed_tokens": [
-   "derived:actual_buyback_tokens x distribute share (from start: burn 0% / hold 0% / distribute 100%)"
+   "derived:actual_buyback_tokens x distribute share (measured per purchase day: config.BUYBACK_DESTINATION_SHARES, first-in-first-out through the buyer's outflows (R14))"
   ],
   "Ether.fi|buyback_held_tokens": [
-   "derived:actual_buyback_tokens x hold share (from start: burn 0% / hold 0% / distribute 100%)"
+   "derived:actual_buyback_tokens x hold share (measured per purchase day: config.BUYBACK_DESTINATION_SHARES, first-in-first-out through the buyer's outflows (R14))"
   ],
   "Ether.fi|buyback_last_inflow_date": [
    "explorer:buyback_wallet_inflow"
+  ],
+  "Ether.fi|buyback_to_customers_tokens": [
+   "derived:buyback_to_customers"
+  ],
+  "Ether.fi|buyback_to_customers_usd": [
+   "derived:buyback_to_customers"
+  ],
+  "Ether.fi|cash_cashback_usd_defillama": [
+   "probe:cash_cashback_usd_defillama"
+  ],
+  "Ether.fi|cash_revenue_usd_defillama": [
+   "probe:cash_revenue_usd_defillama"
   ],
   "Ether.fi|cash_volume_usd": [
    "defillama:overview/dexs:EtherFi Cash Liquid"
@@ -759,19 +1061,64 @@
   "Ether.fi|eth_staked_etherfi_tokens": [
    "probe:eth_staked_etherfi_tokens"
   ],
+  "Ether.fi|etherfi_insider_custody_tokens": [
+   "probe:etherfi_insider_custody_tokens"
+  ],
+  "Ether.fi|etherfi_insider_inferred_stake_shares": [
+   "probe:etherfi_insider_inferred_stake_shares"
+  ],
+  "Ether.fi|etherfi_insider_stake_all_shares": [
+   "derived:insider_stake"
+  ],
+  "Ether.fi|etherfi_insider_stake_assets_tokens": [
+   "derived:insider_stake_assets"
+  ],
+  "Ether.fi|etherfi_named_float_outflow_tokens": [
+   "probe:etherfi_named_float_outflow_tokens"
+  ],
+  "Ether.fi|etherfi_team_unvested_modelled_tokens": [
+   "modelled:etherfi_team_schedule"
+  ],
   "Ether.fi|fdv_usd": [
    "chain:ethereum:token"
   ],
   "Ether.fi|fdv_usd_coingecko": [
    "coingecko"
   ],
+  "Ether.fi|fees_net_cashback_usd": [
+   "derived:fees_net_cashback"
+  ],
+  "Ether.fi|fees_net_cashback_usd_s13d": [
+   "derived:fees_net_cashback"
+  ],
   "Ether.fi|fees_usd": [
    "defillama"
+  ],
+  "Ether.fi|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Ether.fi|float_returned_tokens": [
+   "derived:float_returned"
+  ],
+  "Ether.fi|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Ether.fi|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Ether.fi|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Ether.fi|free_float_tokens": [
+   "derived:free_float"
   ],
   "Ether.fi|holder_value_other_usd": [
    "derived:holder_value"
   ],
   "Ether.fi|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Ether.fi|holder_value_revenue_usd_s13d": [
    "derived:holder_value"
   ],
   "Ether.fi|holders_revenue_usd": [
@@ -786,6 +1133,9 @@
   ],
   "Ether.fi|issuer_return_tokens": [
    "derived:issuer_return"
+  ],
+  "Ether.fi|labs_usdc_to_programme_tokens": [
+   "probe:labs_usdc_to_programme_tokens"
   ],
   "Ether.fi|lock_assets_per_share": [
    "derived:ratio"
@@ -832,6 +1182,12 @@
   "Ether.fi|outflow_e_usd": [
    "derived:outflow_e*price"
   ],
+  "Ether.fi|outflow_f_tokens": [
+   "derived:outflow_f"
+  ],
+  "Ether.fi|outflow_f_usd": [
+   "derived:outflow_f*price"
+  ],
   "Ether.fi|price_usd": [
    "coingecko"
   ],
@@ -848,13 +1204,46 @@
    "defillama"
   ],
   "Ether.fi|retired_buyback_tokens": [
-   "derived:actual_buyback_tokens x burn+hold share (from start: burn 0% / hold 0% / distribute 100%)"
+   "derived:actual_buyback_tokens x burn+hold share (measured per purchase day: config.BUYBACK_DESTINATION_SHARES, first-in-first-out through the buyer's outflows (R14))"
   ],
   "Ether.fi|retired_buyback_usd": [
-   "derived:actual_buyback_usd x burn+hold share (from start: burn 0% / hold 0% / distribute 100%)"
+   "derived:actual_buyback_usd x burn+hold share (measured per purchase day: config.BUYBACK_DESTINATION_SHARES, first-in-first-out through the buyer's outflows (R14))"
   ],
   "Ether.fi|revenue_usd": [
    "defillama"
+  ],
+  "Ether.fi|revenue_usd_s13d": [
+   "defillama"
+  ],
+  "Ether.fi|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "Ether.fi|s13c_ef_fees_cash_usd": [
+   "derived:s13_component"
+  ],
+  "Ether.fi|s13c_ef_fees_other_usd": [
+   "derived:s13_component"
+  ],
+  "Ether.fi|s13c_ef_holder_usd": [
+   "derived:s13_component"
+  ],
+  "Ether.fi|s13c_ef_revenue_cash_usd": [
+   "derived:s13_component"
+  ],
+  "Ether.fi|s13c_ef_revenue_other_usd": [
+   "derived:s13_component"
+  ],
+  "Ether.fi|s13x_ef_fees_cashback_usd": [
+   "derived:s13_crosscheck"
+  ],
+  "Ether.fi|s13x_ef_fees_parent_defillama_usd": [
+   "derived:s13_crosscheck"
+  ],
+  "Ether.fi|s13x_ef_holder_topups_recorded_usd": [
+   "derived:s13_crosscheck"
+  ],
+  "Ether.fi|s13x_ef_revenue_labs_usdc_usd": [
+   "derived:s13_crosscheck"
   ],
   "Ether.fi|sethfi_accountant_rate": [
    "share_vault:accountant.getRate"
@@ -865,11 +1254,30 @@
   "Ether.fi|sethfi_aps_reward_only": [
    "explorer:sethfi_reward_topups.aps_reward_walk"
   ],
+  "Ether.fi|sethfi_issuer_topup_tokens": [
+   "probe:sethfi_issuer_topup_tokens"
+  ],
   "Ether.fi|sethfi_reward_tokens_reconciled": [
    "explorer:sethfi_reward_topups.aps_walk"
   ],
   "Ether.fi|sethfi_share_price_onchain": [
    "share_vault:0x86B5780b.balanceOf/totalSupply"
+  ],
+  "Ether.fi|sethfi_shares_arbitrum": [
+   "probe:sethfi_shares_arbitrum"
+  ],
+  "Ether.fi|sethfi_shares_base": [
+   "probe:sethfi_shares_base"
+  ],
+  "Ether.fi|sethfi_shares_optimism": [
+   "probe:sethfi_shares_optimism"
+  ],
+  "Ether.fi|sethfi_shares_scroll": [
+   "probe:sethfi_shares_scroll"
+  ],
+  "Ether.fi|sethfi_staked_all_chains_tokens": [
+   "derived:sethfi_stake_five_chains_x_rate",
+   "derived:sethfi_stake_mainnet_shares"
   ],
   "Ether.fi|sethfi_topup_tokens": [
    "explorer:sethfi_reward_topups"
@@ -879,6 +1287,9 @@
   ],
   "Ether.fi|staker_count": [
    "dune:8683038"
+  ],
+  "Ether.fi|theatre_exchange_outflow_tokens": [
+   "probe:theatre_exchange_outflow_tokens"
   ],
   "Ether.fi|token_yield_accountant_trailing_pct": [
    "derived:sethfi_accountant_rate 1.116803 (2025-10-10) -> 1.205564 (2026-10-13), annualised over 368 day(s)"
@@ -898,8 +1309,11 @@
   "Ether.fi|treasury_holding_tokens": [
    "chain:ethereum:treasury"
   ],
-  "Ether.fi|unlock_release_tokens": [
+  "Ether.fi|unlock_release_outside_tokens": [
    "derived:unlock_release"
+  ],
+  "Ether.fi|unlock_release_tokens": [
+   "derived:unlock_release-etherfi_named_float_outflow_tokens"
   ],
   "Ether.fi|volume_usd": [
    "coingecko"
@@ -918,6 +1332,9 @@
   ],
   "Ethereum|beacon_chain_eth_primary": [
    "probe:beacon_chain_eth_primary"
+  ],
+  "Ethereum|beacon_chain_eth_seam_step_pct": [
+   "probe:beacon_chain_eth_seam_step_pct"
   ],
   "Ethereum|beacon_validators_count": [
    "probe:beacon_validators_count"
@@ -954,6 +1371,15 @@
   "Ethereum|dex_volume_usd": [
    "defillama:dexs:ethereum"
   ],
+  "Ethereum|ef_held_tokens": [
+   "probe:ef_held_tokens"
+  ],
+  "Ethereum|ef_inferred_held_tokens": [
+   "probe:ef_inferred_held_tokens"
+  ],
+  "Ethereum|ef_staked_tokens": [
+   "probe:ef_staked_tokens"
+  ],
   "Ethereum|execution_rewards_eth": [
    "mev_relays:relay_value+nonrelay_priority_fees"
   ],
@@ -962,6 +1388,9 @@
   ],
   "Ethereum|fdv_usd_coingecko": [
    "coingecko"
+  ],
+  "Ethereum|fees_base_day_priced_tokens": [
+   "derived:fees_usd/price_usd"
   ],
   "Ethereum|fees_native_tokens": [
    "blockscout_stats:txnsFee"
@@ -972,9 +1401,27 @@
   "Ethereum|fees_usd_blockscout": [
    "derived:blockscout_stats:txnsFee*price"
   ],
+  "Ethereum|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Ethereum|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Ethereum|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Ethereum|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Ethereum|gross_burn_day_priced_usd": [
+   "derived:gross_burn_tokens*price_usd"
+  ],
   "Ethereum|gross_burn_tokens": [
    "derived:defillama_burned_fee_revenue/price",
    "etherscan:ethsupply2.BurntFees"
+  ],
+  "Ethereum|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
   ],
   "Ethereum|gross_issuance_tokens": [
    "derived:d_total_supply_protocol+burn"
@@ -1021,11 +1468,11 @@
   "Ethereum|nft_volume_usd": [
    "probe:nft_volume_usd"
   ],
-  "Ethereum|outflow_a_tokens": [
-   "derived:outflow_a"
+  "Ethereum|outflow_b_tokens": [
+   "derived:outflow_b"
   ],
-  "Ethereum|outflow_a_usd": [
-   "derived:outflow_a*price"
+  "Ethereum|outflow_b_usd": [
+   "derived:outflow_b*price"
   ],
   "Ethereum|outflow_d_usd": [
    "evidence:published:outflow_d_usd"
@@ -1043,8 +1490,14 @@
   "Ethereum|price_usd_llama": [
    "defillama_coins:coingecko:ethereum"
   ],
+  "Ethereum|revenue_to_holders_usd": [
+   "derived:revenue_to_holders"
+  ],
   "Ethereum|revenue_usd": [
    "defillama"
+  ],
+  "Ethereum|rule_in_off_float_tokens": [
+   "derived:rule_in"
   ],
   "Ethereum|rwa_defillama_usd": [
    "defillama"
@@ -1061,6 +1514,9 @@
   ],
   "Ethereum|staking_apr_lido": [
    "lido_api:steth/apr/sma"
+  ],
+  "Ethereum|staking_yield_pct": [
+   "probe:staking_yield_pct"
   ],
   "Ethereum|total_supply": [
    "coingecko",
@@ -1145,6 +1601,24 @@
   "Fluid|fees_usd": [
    "defillama"
   ],
+  "Fluid|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Fluid|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Fluid|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Fluid|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Fluid|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Fluid|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
+  ],
   "Fluid|gross_issuance_tokens": [
    "schedule:config"
   ],
@@ -1226,6 +1700,9 @@
   "Fluid|revenue_usd": [
    "defillama"
   ],
+  "Fluid|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
   "Fluid|total_supply": [
    "chain:ethereum:token"
   ],
@@ -1285,6 +1762,9 @@
   "GEODNET|ecosystem_holding_tokens": [
    "chain:polygon:ecosystem_stock_polygon"
   ],
+  "GEODNET|emissions_day_priced_usd": [
+   "derived:emissions_tokens*price_usd"
+  ],
   "GEODNET|emissions_tokens": [
    "derived:=pool_release_tokens"
   ],
@@ -1294,14 +1774,38 @@
   "GEODNET|fdv_usd_coingecko": [
    "coingecko"
   ],
+  "GEODNET|fees_base_day_priced_tokens": [
+   "derived:fees_usd/price_usd"
+  ],
   "GEODNET|fees_usd": [
    "defillama"
+  ],
+  "GEODNET|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "GEODNET|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "GEODNET|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "GEODNET|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "GEODNET|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "GEODNET|gross_burn_day_priced_usd": [
+   "derived:gross_burn_tokens*price_usd"
   ],
   "GEODNET|gross_burn_tokens": [
    "chain:sum(polygon:burn_polygon+solana:burn_solana_token_account)"
   ],
   "GEODNET|gross_burn_tokens_dune_monthly": [
    "dune:8683175"
+  ],
+  "GEODNET|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
   ],
   "GEODNET|gross_issuance_tokens": [
    "probe:gross_issuance_tokens"
@@ -1351,6 +1855,9 @@
   "GEODNET|outflow_e_usd": [
    "derived:outflow_e*price"
   ],
+  "GEODNET|pool_release_day_priced_usd": [
+   "derived:pool_release_tokens*price_usd"
+  ],
   "GEODNET|pool_release_tokens": [
    "balance_flow:mining_wallets_release"
   ],
@@ -1372,6 +1879,15 @@
   ],
   "GEODNET|revenue_usd": [
    "defillama"
+  ],
+  "GEODNET|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "GEODNET|s13_fees_inferred_usd": [
+   "derived:s13_inferred <- derived:tokens*price"
+  ],
+  "GEODNET|s13_revenue_inferred_usd": [
+   "derived:s13_inferred <- derived:tokens*price"
   ],
   "GEODNET|stations_total": [
    "geodnet:websiteapi.getMinerStatistics"
@@ -1511,8 +2027,23 @@
   "Hyperliquid|fees_usd": [
    "defillama"
   ],
+  "Hyperliquid|float_buying_tokens": [
+   "derived:float_buying"
+  ],
   "Hyperliquid|foundation_wallet_tokens": [
    "probe:foundation_wallet_tokens"
+  ],
+  "Hyperliquid|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Hyperliquid|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Hyperliquid|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Hyperliquid|free_float_tokens": [
+   "derived:free_float"
   ],
   "Hyperliquid|future_emissions_modelled_tokens": [
    "modelled:hl_reference_yield"
@@ -1524,7 +2055,7 @@
    "probe:grants_wallet_tokens"
   ],
   "Hyperliquid|gross_burn_day_priced_usd": [
-   "derived:gross_burn_tokens*price_usd"
+   "derived:total_burn_tokens*price_usd"
   ],
   "Hyperliquid|gross_burn_tokens": [
    "defillama:holders_revenue_usd/price",
@@ -1539,18 +2070,6 @@
   "Hyperliquid|hl_exchange_volume_usd": [
    "probe:hl_exchange_volume_usd"
   ],
-  "Hyperliquid|hl_fees_daily_usd": [
-   "probe:hl_fees_daily_usd"
-  ],
-  "Hyperliquid|hl_fees_perps_usd": [
-   "probe:hl_fees_perps_usd"
-  ],
-  "Hyperliquid|hl_fees_spot_usd": [
-   "probe:hl_fees_spot_usd"
-  ],
-  "Hyperliquid|hl_hip3_deployer_fees_usd": [
-   "probe:hl_hip3_deployer_fees_usd"
-  ],
   "Hyperliquid|hl_hip3_dex_count": [
    "probe:hl_hip3_dex_count"
   ],
@@ -1558,6 +2077,9 @@
    "hypercore_info:ledger_replay"
   ],
   "Hyperliquid|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Hyperliquid|holder_value_revenue_usd_s13d": [
    "derived:holder_value"
   ],
   "Hyperliquid|holders_revenue_usd": [
@@ -1688,8 +2210,14 @@
   "Hyperliquid|revenue_total_usd": [
    "derived:revenue_total"
   ],
+  "Hyperliquid|revenue_total_usd_s13d": [
+   "derived:revenue_total"
+  ],
   "Hyperliquid|revenue_usd": [
    "defillama"
+  ],
+  "Hyperliquid|rule_in_off_float_tokens": [
+   "derived:rule_in"
   ],
   "Hyperliquid|rwa_defillama_usd": [
    "defillama"
@@ -1713,9 +2241,6 @@
   ],
   "Hyperliquid|team_wallet_tokens_replay": [
    "hypercore_info:ledger_replay"
-  ],
-  "Hyperliquid|total_burn_day_priced_usd": [
-   "derived:total_burn_tokens*price_usd"
   ],
   "Hyperliquid|total_burn_tokens": [
    "defillama:holders_revenue_usd/price",
@@ -1747,6 +2272,9 @@
    "browser_capture:asxn.successful_transactions"
   ],
   "Hyperliquid|unlock_release_counted_tokens": [
+   "derived:unlock_release"
+  ],
+  "Hyperliquid|unlock_release_outside_tokens": [
    "derived:unlock_release"
   ],
   "Hyperliquid|unlock_release_tokens": [
@@ -1805,6 +2333,27 @@
   "Maple|fees_usd": [
    "defillama"
   ],
+  "Maple|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Maple|float_returned_tokens": [
+   "derived:float_returned"
+  ],
+  "Maple|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Maple|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Maple|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Maple|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Maple|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
+  ],
   "Maple|gross_issuance_tokens": [
    "derived:d_supply"
   ],
@@ -1828,6 +2377,9 @@
   ],
   "Maple|locked_tokens": [
    "chain:ethereum:stsyrup"
+  ],
+  "Maple|maple_ssf_safe_tokens": [
+   "probe:maple_ssf_safe_tokens"
   ],
   "Maple|market_cap_usd": [
    "derived:price_x_circulating"
@@ -1902,6 +2454,9 @@
   "Maple|revenue_usd_defillama": [
    "defillama"
   ],
+  "Maple|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
   "Maple|ssf_holdings_tokens": [
    "maple_page:island.ALL"
   ],
@@ -1965,7 +2520,7 @@
    "derived:=fees_usd"
   ],
   "Morpho|emissions_tokens": [
-   "derived:sum(emissions_tokens_claims_ethereum+emissions_tokens_claims_arbitrum+emissions_tokens_claims_base+emissions_tokens_claims_katana)"
+   "derived:sum(emissions_tokens_claims_ethereum+emissions_tokens_claims_arbitrum+emissions_tokens_claims_base+emissions_tokens_claims_katana+emissions_tokens_claims_ethereum_legacy)"
   ],
   "Morpho|emissions_tokens_claims_arbitrum": [
    "probe:emissions_tokens_claims_arbitrum"
@@ -1975,6 +2530,9 @@
   ],
   "Morpho|emissions_tokens_claims_ethereum": [
    "probe:emissions_tokens_claims_ethereum"
+  ],
+  "Morpho|emissions_tokens_claims_ethereum_legacy": [
+   "probe:emissions_tokens_claims_ethereum_legacy"
   ],
   "Morpho|emissions_tokens_claims_katana": [
    "probe:emissions_tokens_claims_katana"
@@ -1988,11 +2546,26 @@
   "Morpho|fees_usd": [
    "defillama"
   ],
+  "Morpho|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Morpho|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Morpho|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Morpho|free_float_tokens": [
+   "derived:free_float"
+  ],
   "Morpho|holder_value_revenue_usd": [
    "declared:zero"
   ],
   "Morpho|holders_revenue_usd": [
    "defillama"
+  ],
+  "Morpho|issuer_held_released_tokens": [
+   "derived:released_held"
   ],
   "Morpho|issuer_mint_tokens": [
    "derived:supply_rise"
@@ -2017,6 +2590,21 @@
   ],
   "Morpho|max_supply": [
    "coingecko"
+  ],
+  "Morpho|morpho_released_held_tokens": [
+   "probe:morpho_released_held_tokens"
+  ],
+  "Morpho|morpho_relocked_tokens": [
+   "modelled:relock_schedule"
+  ],
+  "Morpho|morpho_undistributed_tokens": [
+   "probe:morpho_undistributed_tokens"
+  ],
+  "Morpho|morpho_vest_claims_tokens": [
+   "declared:vester_vest_events"
+  ],
+  "Morpho|morpho_vesting_unvested_tokens": [
+   "declared:vester_schedule"
   ],
   "Morpho|noncirculating_entities_tokens": [
    "chain:sum(ethereum:noncirc_rewards_multisig+ethereum:noncirc_association_master_safe+ethereum:noncirc_association_ops_safe+ethereum:noncirc_contributor_grants_safe+ethereum:noncirc_contributor_grants_safe_2+ethereum:noncirc_operative_safe_1+ethereum:noncirc_operative_safe_2+ethereum:noncirc_association_master_legacy+ethereum:noncirc_contributor_grants_2_legacy+ethereum:noncirc_rewards_multisig_legacy+ethereum:noncirc_operative_safe_2_legacy)"
@@ -2060,6 +2648,9 @@
   "Morpho|revenue_usd": [
    "defillama"
   ],
+  "Morpho|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
   "Morpho|supply_units": [
    "morpho_api:markets"
   ],
@@ -2069,8 +2660,11 @@
   "Morpho|total_supply_coingecko": [
    "coingecko"
   ],
-  "Morpho|unlock_release_tokens": [
+  "Morpho|unlock_release_outside_tokens": [
    "derived:unlock_release"
+  ],
+  "Morpho|unlock_release_tokens": [
+   "derived:unlock_release-morpho_vest_claims_tokens"
   ],
   "Morpho|utilisation_pct": [
    "morpho_api:markets"
@@ -2116,8 +2710,8 @@
    "coingecko:mcap/price"
   ],
   "Near|circulating_supply_lockup_rule": [
-   "first_party; no lockup read in force",
-   "total_supply \u2212 LOCKED \u2212 lockup.near \u2212 contributors.near, lockups read"
+   "first_party + lockup.near + contributors.near (in circulating by the rule, R10.B3); no lockup read in force",
+   "total_supply \u2212 LOCKED (staked or not: not yet vested or released, out until it is \u2014 R22); lockup.near + contributors.near in circulating (the rule, R10.B3), lockups read"
   ],
   "Near|circulating_supply_used": [
    "circulating_supply_lockup_rule"
@@ -2134,20 +2728,50 @@
   "Near|fdv_usd_coingecko": [
    "coingecko"
   ],
+  "Near|fees_base_day_priced_tokens": [
+   "derived:fees_usd/price_usd"
+  ],
   "Near|fees_native_tokens": [
    "nearblocks"
   ],
   "Near|fees_total_usd": [
    "derived:fees_total"
   ],
+  "Near|fees_total_usd_s13d": [
+   "derived:fees_total"
+  ],
   "Near|fees_usd": [
    "defillama"
+  ],
+  "Near|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Near|float_returned_tokens": [
+   "derived:float_returned"
+  ],
+  "Near|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Near|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Near|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Near|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Near|gross_burn_day_priced_usd": [
+   "derived:gross_burn_tokens_bigquery*price_usd"
   ],
   "Near|gross_burn_tokens": [
    "derived:near_protocol_rule_x_defillama_fees/price"
   ],
   "Near|gross_burn_tokens_bigquery": [
    "near_bigquery:blocks.total_supply"
+  ],
+  "Near|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
   ],
   "Near|gross_issuance_tokens": [
    "derived:d_total_supply_protocol+burn",
@@ -2157,6 +2781,9 @@
    "near_bigquery:blocks.total_supply"
   ],
   "Near|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Near|holder_value_revenue_usd_s13d": [
    "derived:holder_value"
   ],
   "Near|holders_revenue_usd": [
@@ -2198,8 +2825,21 @@
   "Near|market_share_pct": [
    "defillama:chain_tvl:all chains \u2014 TVL"
   ],
+  "Near|near_chain_burn_tokens": [
+   "derived:near_protocol_rule_x_defillama_fees/price",
+   "near_bigquery:blocks.total_supply"
+  ],
   "Near|near_foundation_accounts_tokens": [
    "near_rpc:view_account"
+  ],
+  "Near|near_foundation_liquid_tokens": [
+   "probe:near_foundation_liquid_tokens"
+  ],
+  "Near|near_foundation_staked_tokens": [
+   "probe:near_foundation_staked_tokens"
+  ],
+  "Near|near_gas_revenue_usd": [
+   "derived:near_chain_burn_tokens*price_usd"
   ],
   "Near|near_intents_volume_usd": [
    "defillama:overview/dexs:NEAR Intents"
@@ -2207,9 +2847,15 @@
   "Near|near_intents_volume_usd_nearblocks": [
    "nearblocks"
   ],
+  "Near|near_lockup_locked_staked_tokens": [
+   "probe:near_lockup_locked_staked_tokens"
+  ],
   "Near|near_lockup_locked_tokens": [
    "manual",
    "probe:near_lockup_locked_tokens"
+  ],
+  "Near|near_lockup_net_release_tokens": [
+   "derived:d_lockups_out"
   ],
   "Near|near_lockup_release_tokens": [
    "derived:unlock_release"
@@ -2221,6 +2867,9 @@
   "Near|near_mpc_operator_payments_tokens": [
    "probe:near_mpc_operator_payments_tokens"
   ],
+  "Near|near_mpc_operator_payouts_tokens": [
+   "probe:near_mpc_operator_payouts_tokens"
+  ],
   "Near|near_protocol_version": [
    "near_rpc:status.protocol_version"
   ],
@@ -2229,6 +2878,9 @@
   ],
   "Near|near_treasury_mint_view_tokens": [
    "derived:treasury_mint"
+  ],
+  "Near|near_treasury_tokens": [
+   "probe:near_treasury_tokens"
   ],
   "Near|near_validator_rewards_tokens": [
    "derived:validator_rewards"
@@ -2244,6 +2896,12 @@
   ],
   "Near|outflow_a_usd": [
    "derived:outflow_a*price"
+  ],
+  "Near|outflow_b_tokens": [
+   "derived:outflow_b"
+  ],
+  "Near|outflow_b_usd": [
+   "derived:outflow_b*price"
   ],
   "Near|outflow_e_tokens": [
    "derived:outflow_e"
@@ -2270,20 +2928,62 @@
   "Near|retired_buyback_usd": [
    "derived:actual_buyback_usd x burn+hold share (from start: burn 0% / hold 100% / distribute 0%)"
   ],
+  "Near|revenue_to_holders_usd": [
+   "derived:revenue_to_holders"
+  ],
   "Near|revenue_total_usd": [
+   "derived:revenue_total"
+  ],
+  "Near|revenue_total_usd_s13d": [
    "derived:revenue_total"
   ],
   "Near|revenue_usd": [
    "defillama"
   ],
+  "Near|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
   "Near|rwa_defillama_usd": [
    "defillama"
+  ],
+  "Near|s13c_fees_gas_usd": [
+   "derived:s13_component"
+  ],
+  "Near|s13c_fees_intents_usd": [
+   "derived:s13_component"
+  ],
+  "Near|s13c_holder_gas_usd": [
+   "derived:s13_component"
+  ],
+  "Near|s13c_holder_intents_usd": [
+   "derived:s13_component"
+  ],
+  "Near|s13c_revenue_gas_usd": [
+   "derived:s13_component"
+  ],
+  "Near|s13c_revenue_intents_usd": [
+   "derived:s13_component"
+  ],
+  "Near|s13x_fees_gas_nearblocks_usd": [
+   "derived:s13_crosscheck"
+  ],
+  "Near|s13x_holder_gas_defillama_usd": [
+   "derived:s13_crosscheck"
+  ],
+  "Near|s13x_revenue_gas_defillama_usd": [
+   "derived:s13_crosscheck"
   ],
   "Near|settlement_volume_usd": [
    "probe:settlement_volume_usd"
   ],
   "Near|stablecoin_supply_usd": [
    "defillama"
+  ],
+  "Near|subsidy_cover_den_usd": [
+   "derived:subsidy_common"
+  ],
+  "Near|subsidy_cover_num_usd": [
+   "derived:subsidy_common"
   ],
   "Near|total_supply": [
    "coingecko",
@@ -2319,8 +3019,131 @@
   "Near|volume_usd": [
    "coingecko"
   ],
+  "OriginTrail|actual_buyback_tokens": [
+   "probe:actual_buyback_tokens"
+  ],
+  "OriginTrail|actual_buyback_usd": [
+   "probe:actual_buyback_usd"
+  ],
+  "OriginTrail|buyback_burned_tokens": [
+   "derived:actual_buyback_tokens x burn share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "OriginTrail|buyback_distributed_tokens": [
+   "derived:actual_buyback_tokens x distribute share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "OriginTrail|buyback_fund_balance": [
+   "probe:buyback_fund_balance"
+  ],
+  "OriginTrail|buyback_held_tokens": [
+   "derived:actual_buyback_tokens x hold share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "OriginTrail|circulating_change_tokens": [
+   "derived:d_circulating_used"
+  ],
+  "OriginTrail|circulating_supply": [
+   "coingecko:mcap/price (implied: the reported figure is not served for past days)"
+  ],
+  "OriginTrail|circulating_supply_implied": [
+   "coingecko:mcap/price"
+  ],
+  "OriginTrail|circulating_supply_used": [
+   "circulating_supply"
+  ],
+  "OriginTrail|customer_revenue_usd": [
+   "probe:customer_revenue_usd"
+  ],
+  "OriginTrail|emissions_day_priced_usd": [
+   "derived:emissions_tokens*price_usd"
+  ],
+  "OriginTrail|emissions_tokens": [
+   "probe:emissions_tokens"
+  ],
+  "OriginTrail|fdv_usd": [
+   "chain:ethereum:token"
+  ],
+  "OriginTrail|fdv_usd_coingecko": [
+   "probe:fdv_usd"
+  ],
+  "OriginTrail|fees_usd": [
+   "origintrail_chain:trac_publish_fees_tokens*price"
+  ],
+  "OriginTrail|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "OriginTrail|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "OriginTrail|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "OriginTrail|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "OriginTrail|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "OriginTrail|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "OriginTrail|holders_revenue_usd": [
+   "probe:holders_revenue_usd"
+  ],
+  "OriginTrail|locked_tokens": [
+   "origintrail_chain:balanceOf"
+  ],
+  "OriginTrail|market_cap_usd": [
+   "derived:price_x_circulating"
+  ],
+  "OriginTrail|market_cap_usd_coingecko": [
+   "coingecko"
+  ],
+  "OriginTrail|max_supply": [
+   "chain:ethereum:TracToken.TOTAL_NUM_TOKENS()"
+  ],
+  "OriginTrail|price_usd": [
+   "defillama_coins:coingecko:origintrail (CoinGecko's price, relayed)"
+  ],
+  "OriginTrail|protocol_tvl_usd": [
+   "probe:protocol_tvl_usd"
+  ],
+  "OriginTrail|publisher_conviction_usd": [
+   "probe:publisher_conviction_usd"
+  ],
+  "OriginTrail|retired_buyback_tokens": [
+   "derived:actual_buyback_tokens x burn+hold share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "OriginTrail|retired_buyback_usd": [
+   "derived:actual_buyback_usd x burn+hold share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "OriginTrail|revenue_usd": [
+   "origintrail_chain:trac_publish_fees_tokens*price"
+  ],
+  "OriginTrail|supply_units": [
+   "probe:supply_units"
+  ],
+  "OriginTrail|total_supply": [
+   "chain:ethereum:token"
+  ],
+  "OriginTrail|trac_publish_fees_tokens": [
+   "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange"
+  ],
+  "OriginTrail|trac_staker_rewards_tokens": [
+   "origintrail_chain:StakingV10.RewardsClaimed"
+  ],
+  "OriginTrail|trac_staker_rewards_usd": [
+   "origintrail_chain:trac_staker_rewards_tokens*price"
+  ],
+  "OriginTrail|treasury_holding_tokens": [
+   "probe:treasury_holding_tokens"
+  ],
+  "OriginTrail|utilisation_pct": [
+   "probe:utilisation_pct"
+  ],
+  "OriginTrail|volume_usd": [
+   "coingecko"
+  ],
   "Pendle|actual_buyback_tokens": [
-   "pendle_api:sPendleHistoricalData.buybackAmounts"
+   "probe:pendle_buyback_bought_tokens"
   ],
   "Pendle|actual_buyback_tokens_derived": [
    "probe:actual_buyback_tokens"
@@ -2442,6 +3265,21 @@
   "Pendle|fees_usd": [
    "pendle_api:epoch_spread"
   ],
+  "Pendle|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Pendle|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Pendle|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Pendle|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Pendle|free_float_tokens": [
+   "derived:free_float"
+  ],
   "Pendle|holder_value_revenue_usd": [
    "derived:holder_value"
   ],
@@ -2450,6 +3288,9 @@
   ],
   "Pendle|insider_stake_shares": [
    "probe:insider_stake_shares"
+  ],
+  "Pendle|issuer_held_released_tokens": [
+   "derived:released_held"
   ],
   "Pendle|issuer_mint_tokens": [
    "derived:supply_rise"
@@ -2520,6 +3361,12 @@
   "Pendle|outflow_e_usd": [
    "derived:outflow_e*price"
   ],
+  "Pendle|pendle_buyback_bought_tokens": [
+   "probe:pendle_buyback_bought_tokens"
+  ],
+  "Pendle|pendle_buyback_paid_tokens": [
+   "probe:pendle_buyback_paid_tokens"
+  ],
   "Pendle|pendle_distributed_tokens": [
    "pendle_api:sPendleHistoricalData.buybackAmounts"
   ],
@@ -2532,6 +3379,9 @@
   "Pendle|pendle_epoch_market_fees_usd": [
    "probe:pendle_epoch_market_fees_usd"
   ],
+  "Pendle|pendle_epoch_market_revenue_unpriced_usd": [
+   "probe:pendle_epoch_market_revenue_unpriced_usd"
+  ],
   "Pendle|pendle_epoch_market_revenue_usd": [
    "probe:pendle_epoch_market_revenue_usd"
   ],
@@ -2540,6 +3390,9 @@
   ],
   "Pendle|pendle_pt_looping_fees_usd": [
    "probe:pendle_pt_looping_fees_usd"
+  ],
+  "Pendle|pendle_released_held_tokens": [
+   "probe:pendle_released_held_tokens"
   ],
   "Pendle|price_usd": [
    "coingecko",
@@ -2574,6 +3427,12 @@
   ],
   "Pendle|revenue_usd_defillama": [
    "probe:revenue_usd_defillama"
+  ],
+  "Pendle|revenue_usd_defillama_unpriced": [
+   "probe:revenue_usd_defillama_unpriced"
+  ],
+  "Pendle|rule_in_off_float_tokens": [
+   "derived:rule_in"
   ],
   "Pendle|subsidy_emissions_to_covered_share": [
    "probe:subsidy_emissions_to_covered_share"
@@ -2671,6 +3530,21 @@
   "Plume|fees_usd_growthepie": [
    "growthepie"
   ],
+  "Plume|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Plume|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Plume|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Plume|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Plume|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
+  ],
   "Plume|gross_issuance_tokens": [
    "derived:d_total_supply_protocol"
   ],
@@ -2736,6 +3610,9 @@
   ],
   "Plume|plume_airdrop_claims_tokens": [
    "probe:plume_airdrop_claims_tokens"
+  ],
+  "Plume|plume_ecosystem_foundation_unlock_tokens": [
+   "evidence:aggregator:plume_ecosystem_foundation_unlock_tokens"
   ],
   "Plume|price_usd": [
    "coingecko",
@@ -2872,6 +3749,24 @@
   "Sky|fees_usd": [
    "defillama"
   ],
+  "Sky|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Sky|float_returned_tokens": [
+   "derived:float_returned"
+  ],
+  "Sky|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Sky|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Sky|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Sky|free_float_tokens": [
+   "derived:free_float"
+  ],
   "Sky|gross_burn_day_priced_usd": [
    "derived:sky_stage2_burn_tokens*price_usd"
   ],
@@ -2883,6 +3778,9 @@
   ],
   "Sky|gross_issuance_tokens": [
    "derived:d_supply",
+   "schedule:config:declared"
+  ],
+  "Sky|gross_issuance_tokens_sinceburn": [
    "schedule:config:declared"
   ],
   "Sky|holder_value_revenue_usd": [
@@ -2997,6 +3895,12 @@
   "Sky|revenue_usd_reported": [
    "manual"
   ],
+  "Sky|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "Sky|sky_converter_take_tokens": [
+   "derived:leg"
+  ],
   "Sky|sky_cumulative_buyback_ba": [
    "sky_accounting:info-sky.buyback.sky_cumulative_buyback"
   ],
@@ -3024,6 +3928,9 @@
   "Sky|sky_issuer_mint_tokens": [
    "explorer:sky_issuer_mints"
   ],
+  "Sky|sky_issuer_mkr_backing_tokens": [
+   "derived:leg"
+  ],
   "Sky|sky_mkr_nonissuer_backing_tokens": [
    "sky_mkr:(mkr.totalSupply-pause_proxy)xratex(1-fee)"
   ],
@@ -3042,6 +3949,12 @@
   "Sky|sky_stage2_burn_tokens": [
    "chain:ethereum:burn_logs",
    "declared:zero"
+  ],
+  "Sky|sky_stage2_burn_tokens_sinceburn": [
+   "chain:ethereum:burn_logs"
+  ],
+  "Sky|sky_staking_rewards_unfunded_tokens": [
+   "derived:cashback_funding"
   ],
   "Sky|staking_rewards_usd_ba": [
    "sky_accounting:cash-flow.Staking_Rewards"
@@ -3077,6 +3990,160 @@
    "chain:ethereum:usds_supply"
   ],
   "Sky|volume_usd": [
+   "coingecko"
+  ],
+  "Solana|active_addresses": [
+   "probe:active_addresses"
+  ],
+  "Solana|actual_buyback_tokens": [
+   "derived:defillama_burned_fee_revenue/price"
+  ],
+  "Solana|actual_buyback_usd": [
+   "derived:tokens*price"
+  ],
+  "Solana|burn_address_balance": [
+   "probe:burn_address_balance"
+  ],
+  "Solana|buyback_burned_tokens": [
+   "derived:actual_buyback_tokens x burn share (from start: burn 100% / hold 0% / distribute 0%)"
+  ],
+  "Solana|buyback_distributed_tokens": [
+   "derived:actual_buyback_tokens x distribute share (from start: burn 100% / hold 0% / distribute 0%)"
+  ],
+  "Solana|buyback_held_tokens": [
+   "derived:actual_buyback_tokens x hold share (from start: burn 100% / hold 0% / distribute 0%)"
+  ],
+  "Solana|circulating_change_tokens": [
+   "derived:d_circulating_used"
+  ],
+  "Solana|circulating_supply": [
+   "coingecko",
+   "coingecko:mcap/price"
+  ],
+  "Solana|circulating_supply_implied": [
+   "coingecko:mcap/price"
+  ],
+  "Solana|circulating_supply_used": [
+   "circulating_supply"
+  ],
+  "Solana|dex_volume_usd": [
+   "defillama:dexs:solana"
+  ],
+  "Solana|fdv_usd": [
+   "coingecko"
+  ],
+  "Solana|fdv_usd_coingecko": [
+   "coingecko"
+  ],
+  "Solana|fees_base_day_priced_tokens": [
+   "derived:fees_usd/price_usd"
+  ],
+  "Solana|fees_usd": [
+   "defillama"
+  ],
+  "Solana|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Solana|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Solana|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Solana|gross_burn_day_priced_usd": [
+   "derived:gross_burn_tokens*price_usd"
+  ],
+  "Solana|gross_burn_tokens": [
+   "derived:defillama_burned_fee_revenue/price"
+  ],
+  "Solana|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
+  ],
+  "Solana|gross_issuance_tokens": [
+   "solana_rpc:EpochRewards.total_rewards/epoch_days"
+  ],
+  "Solana|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Solana|holders_revenue_usd": [
+   "defillama"
+  ],
+  "Solana|locked_tokens": [
+   "probe:locked_tokens"
+  ],
+  "Solana|market_cap_usd": [
+   "derived:price_x_circulating"
+  ],
+  "Solana|market_cap_usd_coingecko": [
+   "coingecko"
+  ],
+  "Solana|max_supply": [
+   "probe:max_supply"
+  ],
+  "Solana|network_reserve_ratio_throughput": [
+   "derived:market_cap/trading_throughput_365d"
+  ],
+  "Solana|price_usd": [
+   "coingecko"
+  ],
+  "Solana|retired_buyback_tokens": [
+   "derived:actual_buyback_tokens x burn+hold share (from start: burn 100% / hold 0% / distribute 0%)"
+  ],
+  "Solana|retired_buyback_usd": [
+   "derived:actual_buyback_usd x burn+hold share (from start: burn 100% / hold 0% / distribute 0%)"
+  ],
+  "Solana|revenue_usd": [
+   "defillama"
+  ],
+  "Solana|rwa_defillama_usd": [
+   "defillama"
+  ],
+  "Solana|settlement_volume_usd": [
+   "probe:settlement_volume_usd"
+  ],
+  "Solana|solana_burn_observed_tokens_per_day": [
+   "solana_rpc:getSupply.total"
+  ],
+  "Solana|solana_inflation_rate": [
+   "solana_rpc:getInflationRate.total"
+  ],
+  "Solana|solana_noncirc_staked_tokens": [
+   "solana_rpc:getMultipleAccounts.delegation.stake"
+  ],
+  "Solana|solana_noncirculating_tokens": [
+   "solana_rpc:getSupply.nonCirculating"
+  ],
+  "Solana|solana_staked_circulating_tokens": [
+   "solana_rpc:derived:staked-noncirc_staked"
+  ],
+  "Solana|solana_staked_tokens": [
+   "solana_rpc:getVoteAccounts.activatedStake"
+  ],
+  "Solana|stablecoin_supply_usd": [
+   "defillama"
+  ],
+  "Solana|total_supply": [
+   "coingecko"
+  ],
+  "Solana|total_supply_protocol": [
+   "solana_rpc:getSupply.total"
+  ],
+  "Solana|trading_throughput_365d_usd": [
+   "derived:sum365(derived:dex_volume_usd)"
+  ],
+  "Solana|trading_throughput_usd": [
+   "derived:dex_volume_usd"
+  ],
+  "Solana|treasury_holding_tokens": [
+   "probe:treasury_holding_tokens"
+  ],
+  "Solana|tvl_usd": [
+   "defillama"
+  ],
+  "Solana|tx_count": [
+   "probe:tx_count"
+  ],
+  "Solana|volume_usd": [
    "coingecko"
   ],
   "Uniswap|actual_buyback_tokens": [
@@ -3116,6 +4183,9 @@
   "Uniswap|circulating_supply_used": [
    "circulating_supply_onchain"
   ],
+  "Uniswap|coingecko_excluded_holdings_tokens": [
+   "probe:coingecko_excluded_holdings_tokens"
+  ],
   "Uniswap|dex_volume_v2_usd": [
    "defillama:overview/dexs:Uniswap V2"
   ],
@@ -3131,11 +4201,35 @@
   "Uniswap|fdv_usd_coingecko": [
    "coingecko"
   ],
+  "Uniswap|fees_base_day_priced_tokens": [
+   "derived:revenue_usd/price_usd"
+  ],
   "Uniswap|fees_usd": [
    "defillama"
   ],
+  "Uniswap|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Uniswap|free_float_held_buybacks_tokens": [
+   "derived:free_float_component"
+  ],
+  "Uniswap|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "Uniswap|free_float_staked_locked_tokens": [
+   "derived:free_float_component"
+  ],
+  "Uniswap|free_float_tokens": [
+   "derived:free_float"
+  ],
+  "Uniswap|gross_burn_day_priced_usd": [
+   "derived:gross_burn_tokens*price_usd"
+  ],
   "Uniswap|gross_burn_tokens": [
    "chain:ethereum:burn_dead"
+  ],
+  "Uniswap|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
   ],
   "Uniswap|gross_issuance_tokens": [
    "derived:d_supply_gross"
@@ -3146,7 +4240,13 @@
   "Uniswap|holder_value_other_usd": [
    "derived:holder_value"
   ],
+  "Uniswap|holder_value_revenue_s13_share_tokens": [
+   "derived:s13_share_basis"
+  ],
   "Uniswap|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Uniswap|holder_value_revenue_usd_s13d": [
    "derived:holder_value"
   ],
   "Uniswap|holders_revenue_usd": [
@@ -3212,8 +4312,35 @@
   "Uniswap|retired_buyback_usd": [
    "derived:actual_buyback_usd x burn+hold share (from start: burn 100% / hold 0% / distribute 0%)"
   ],
+  "Uniswap|revenue_s13_share_tokens": [
+   "derived:s13_share_basis"
+  ],
   "Uniswap|revenue_usd": [
    "defillama"
+  ],
+  "Uniswap|revenue_usd_defillama": [
+   "defillama"
+  ],
+  "Uniswap|revenue_usd_s13d": [
+   "defillama"
+  ],
+  "Uniswap|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "Uniswap|tokenjar_balance_usd": [
+   "probe:tokenjar_balance_usd"
+  ],
+  "Uniswap|tokenjar_inflow_transfers": [
+   "probe:tokenjar_inflow_transfers"
+  ],
+  "Uniswap|tokenjar_inflow_usd": [
+   "probe:tokenjar_inflow_usd"
+  ],
+  "Uniswap|tokenjar_lp_one_side_usd": [
+   "probe:tokenjar_lp_one_side_usd"
+  ],
+  "Uniswap|tokenjar_unpriced_transfers": [
+   "probe:tokenjar_unpriced_transfers"
   ],
   "Uniswap|total_supply": [
    "derived:total_supply_gross-burn_address_balance"
@@ -3228,6 +4355,9 @@
   "Uniswap|treasury_holding_tokens": [
    "chain:ethereum:treasury"
   ],
+  "Uniswap|unlock_release_day_priced_usd": [
+   "derived:unlock_release_tokens*price_usd"
+  ],
   "Uniswap|unlock_release_tokens": [
    "derived:unlock_release"
   ],
@@ -3240,52 +4370,63 @@
  },
  "headlines": {
   "Aerodrome": {
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.03393396556012074,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.04417028531038097,
    "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.0,
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.03393396556012074,
-   "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.0257659997643889,
-   "A3 | PROTOCOL STAKING YIELD (tokens) \u2014 primary: tokens paid to stakers per year \u00f7 reward-bearing stake (real + virtual); dollars paid are converted at each PAYMENT DAY's price (Aerodrome, Sky \u2014 Jake's price convention 2026-10-09) over the mean stake in the same window": 0.1203459044595958,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.04417028531038097,
+   "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.04417028531038097,
+   "A3 | PROTOCOL STAKING YIELD (tokens) \u2014 primary: tokens paid to stakers per year \u00f7 reward-bearing stake (real + virtual); dollars paid are converted at each PAYMENT DAY's price (Aerodrome, Sky \u2014 Jake's price convention 2026-10-09) over the mean stake in the same window": 0.1167045352557102,
+   "A4 | BURN \u00f7 ISSUANCE (x) \u2014 crossover, on the basis to the left": 0.0,
+   "A4 | GROSS BURN Q0 (tokens)": 0.0,
+   "A4 | GROSS ISSUANCE Q0 (tokens)": 53622724.80211853,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": 53622724.80211853,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": 0.1088631222148906,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.0,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 158255853992.2159,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.08063659953556726,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.0913998642749294,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.01524924464457497,
-   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 1.140854243286161,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 903043091.0131285
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 903043091.0131277,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.05727925625981915,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.05949601086973622
   },
   "Aethir": {
    "A2 | CUSTOMER REVENUE PER TOKEN EMITTED ($/token) \u2014 key ratio": 0.04178376847401639,
    "A2 | Customer revenue Q0 ($)": 11925590.09132746,
-   "A2 | Customer revenue \u00f7 emissions value (x)": 8.52131138444691,
+   "A2 | Customer revenue \u00f7 emissions value (x)": 8.258765806739524,
    "A2 | Emissions to suppliers Q0 (tokens)": 285412027.848649,
-   "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 22259833682.57,
-   "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 2.664517089365033,
-   "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 0.05199968479864788,
+   "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 22259833680.57,
+   "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 2.664517089125631,
+   "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 0.05199968480331994,
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.0,
+   "A4 | GROSS BURN Q0 (tokens)": 7.0,
+   "A4 | GROSS ISSUANCE Q0 (tokens)": 0.0,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": -7.0,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": -1.180236959229432e-09,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 1.180236959229432e-09,
+   "A4 | Pool release Q0 (tokens) \u2014 measured, premint distribution (where issuance is n/a)": 48808331.75008631,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 48364893.14816137,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1077083211.110272,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 22259833682.57
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 22259833680.57,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.2983508857440508
   },
   "Chainlink": {
    "A2 | CUSTOMER REVENUE PER TOKEN EMITTED ($/token) \u2014 key ratio": 30.84371647666539,
    "A2 | Customer revenue Q0 ($)": 15229630.05090114,
-   "A2 | Customer revenue \u00f7 emissions value (x)": 2.822604670501565,
+   "A2 | Customer revenue \u00f7 emissions value (x)": 2.822604670501564,
    "A2 | Emissions to suppliers Q0 (tokens)": 499315.6224,
-   "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 718120127.2729971,
-   "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 148.5385358175947,
-   "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 0.00281986560394816,
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.007478969697521126,
+   "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 718120125.2729971,
+   "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 148.5385354039075,
+   "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 0.002819865611801625,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.00741845639359479,
    "A3 | Buyback to LOCKED supply (destination = hold) \u2014 off the free float while held": 6204681.792609468,
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.007478969697521126,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.00741845639359479,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.005688843284665178,
    "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": 903412.8587503182,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 565856.6292134832,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 5688843.284665178,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 62458595.15257209,
    "CP | BUSINESS 4 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 365.0,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.005996886350660165,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.09531566143858249,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 718120127.2729971
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 718120125.2729971,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.007199298329454736,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.1007004013307943
   },
   "Ether.fi": {
    "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.0,
@@ -3296,12 +4437,13 @@
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 4780411852.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1404796769.5454545,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 668780963.3785014,
    "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.1110851748666935,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 722641283.712476
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.1057669316312608,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.1241865373153416
   },
   "Ethereum": {
-   "A1 | FEES \u00f7 ISSUANCE (x) \u2014 key ratio": 0.06266608541882758,
+   "A1 | FEES \u00f7 ISSUANCE (x) \u2014 key ratio": 0.06364155147694961,
    "A1 | Gross burn Q0 (tokens) \u2014 every burn, fee-market included": 4764.739966655914,
    "A1 | Gross issuance Q0 (tokens)": 260697.0630432548,
    "A1 | NET ISSUANCE AFTER BURN Q0 (tokens) \u2014 issuance \u2212 every burn, on the basis A4 uses": 244733.1873774529,
@@ -3310,17 +4452,25 @@
    "A1 | TOTAL YIELD \u2014 stakers = validator staking yield \u2212 net inflation \u2212 issuer releases (annual; rewards and foundation releases paid from issuer reserves count)": 0.01696144401775249,
    "A1 | TVL \u2014 chain ($) [primary demand metric]": 51408129742.0,
    "A1 | VALIDATOR STAKING YIELD (annual) \u2014 securing the chain, NOT a protocol revenue share": 0.02556626667860184,
+   "A4 | BURN \u00f7 ISSUANCE (x) \u2014 crossover, on the basis to the left": 0.01807384539153426,
+   "A4 | GROSS BURN Q0 (tokens)": 4764.739966655914,
+   "A4 | GROSS ISSUANCE Q0 (tokens)": 260697.0630432548,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": 244733.1873774529,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": 0.008604822660849354,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.0001582212015635993,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 750774946.9662921,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 11589542199.318182,
-   "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 153342057.0224719,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0001531187873216168,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.5577503875502422,
+   "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 155726927.76677445,
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 78452004.73792061,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0001679658374781807,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.5622763417955099,
    "CP | MARKET SHARE, SECOND BASIS \u2014 chain fees vs 13 chains (now; a shifted quarter: the reading at its end)": 0.118895121703392,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.00783511440769584,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 78452006.7379206
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.01338177669761591,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.008594840491139382,
+   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 0.06364155147694961
   },
   "Fluid": {
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 3.640945725905916e-07,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 2.838888888888888e-07,
    "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.0,
    "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.0,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.0,
@@ -3328,114 +4478,147 @@
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 916054569.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 37081796461.818184,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 1.622067640075909e-07,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.02772241707597547,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.008648668270656114,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 77971194.9203125
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 77971194.9203125,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 2.147166761816651e-07,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.03139560134217557,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.01490787962460225,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.01144843321321796
   },
   "GEODNET": {
    "A2 | CUSTOMER REVENUE PER TOKEN EMITTED ($/token) \u2014 key ratio": 0.2285625814592024,
    "A2 | Customer revenue Q0 ($)": 2693724.0,
-   "A2 | Customer revenue \u00f7 emissions value (x)": 0.998818174711597,
+   "A2 | Customer revenue \u00f7 emissions value (x)": 0.9978644818058557,
    "A2 | Emissions to suppliers Q0 (tokens)": 11785498.67087855,
    "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 513407599.8067304,
    "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 12.38893181701081,
    "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 0.09414310715722773,
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.07701630986378712,
-   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.07480179116900422,
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.07701630986378712,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.0476234067940615,
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.04625404847448965,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.0476234067940615,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.0427391047599022,
    "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": -1980498.670878541,
    "A4 | BURN \u00f7 ISSUANCE (x) \u2014 crossover, on the basis to the left": 0.8227106740518407,
    "A4 | GROSS BURN Q0 (tokens)": 9805000.000000007,
    "A4 | GROSS ISSUANCE Q0 (tokens)": 0.0,
-   "A4 | NET SUPPLY CHANGE Q0 (tokens) \u2014 self-reported where published, else issuance \u2212 burn, on the basis to the left": -9805000.000000007,
-   "A4 | NET SUPPLY CHANGE, annualised % of circulating (signed; + is net inflation)": -0.07701630986378712,
-   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.07701630986378712,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": -9805000.000000007,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": -0.0476234067940615,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.0476234067940615,
    "A4 | Pool release Q0 (tokens) \u2014 measured, premint distribution (where issuance is n/a)": 11785498.67087855,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 21929.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 11047295.056179775,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.06512146945930751,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.04657208772563336,
-   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 0.9978644818058557,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 513407599.8067304
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 513407599.8067304,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.04697317302628699,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.04749779928766984,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.03359320287295702,
+   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 0.9978644818058557
   },
   "Hyperliquid": {
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.03199928463836751,
-   "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.01015558922095818,
-   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.03242036487012703,
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.03199928463836751,
-   "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": -107424.2427047165,
-   "A1 | VALIDATOR STAKING YIELD (annual) \u2014 securing the chain, NOT a protocol revenue share": 0.02292219468740682,
-   "A1 | TOTAL YIELD \u2014 stakers = validator staking yield \u2212 net inflation \u2212 issuer releases (annual; rewards and foundation releases paid from issuer reserves count)": -0.03331286778343834,
-   "A1 | NRR ON TRADING THROUGHPUT \u2014 market cap \u00f7 trailing-365d DEX + perps volume (DefiLlama)": 0.008714715255791752,
-   "A1 | TVL \u2014 chain ($) [primary demand metric]": 2495290469.0,
-   "A1 | Gross issuance Q0 (tokens)": 0.0,
    "A1 | Gross burn Q0 (tokens) \u2014 every burn, fee-market included": 2474408.021542085,
+   "A1 | Gross issuance Q0 (tokens)": 0.0,
    "A1 | NET ISSUANCE AFTER BURN Q0 (tokens) \u2014 issuance \u2212 every burn, on the basis A4 uses": -2474408.021542085,
-   "A1 | NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": -0.03326478519346679,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 99462451.62221035,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.03025829311669939,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.06122219742860451,
+   "A1 | NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": -0.03324764731069705,
+   "A1 | NRR ON TRADING THROUGHPUT \u2014 market cap \u00f7 trailing-365d DEX + perps volume (DefiLlama)": 0.008719207356150905,
+   "A1 | TOTAL YIELD \u2014 stakers = validator staking yield \u2212 net inflation \u2212 issuer releases (annual; rewards and foundation releases paid from issuer reserves count)": -0.03328389570673414,
+   "A1 | TVL \u2014 chain ($) [primary demand metric]": 2495290469.0,
+   "A1 | VALIDATOR STAKING YIELD (annual) \u2014 securing the chain, NOT a protocol revenue share": 0.02292219468740682,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.03198279873636458,
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.03240366202929205,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.03198279873636458,
+   "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.01015558922095818,
+   "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": -107424.2427047165,
+   "A4 | BURN \u00f7 ISSUANCE (x) \u2014 crossover, on the basis to the left": 0.3087868473560685,
+   "A4 | GROSS BURN Q0 (tokens)": 2474408.021542085,
+   "A4 | GROSS ISSUANCE Q0 (tokens)": 0.0,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": -2474408.021542085,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": -0.03324764731069705,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.03324764731069705,
+   "A4 | Pool release Q0 (tokens) \u2014 measured, premint distribution (where issuance is n/a)": 3836218.867433574,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 2867264230817.974,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 7652100589.0,
-   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.5777224257797281
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 99462451.62221041,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.02805044524055248,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.5777224257797281,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.1705630559760056,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.05675501555405282
   },
   "Maple": {
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.01369530048099579,
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.01369530048099579,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.01271145635019225,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.01271145635019225,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.01271145635019225,
    "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": 4029134.43,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1829451273.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 2844949290.0,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.004052722989745836,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.06723516914939225,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 1099133150.5063858
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 1099133151.506386,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.01072059791302685,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.07284763668618065,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.03874294211778001
   },
   "Morpho": {
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.0,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 5781889549.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 6288795503.964233,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 510172924.8823676,
    "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.2111744149034757,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 547252376.9371623
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.1869673770079882,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.07057177828562188
   },
   "Near": {
-   "A1 | FEES \u00f7 ISSUANCE (x) \u2014 key ratio": 0.01313073455108866,
+   "A1 | FEES \u00f7 ISSUANCE (x) \u2014 key ratio": 0.01322088068994657,
    "A1 | Gross burn Q0 (tokens) \u2014 every burn, fee-market included": 72252.03931458713,
    "A1 | Gross issuance Q0 (tokens)": 7921966.829284985,
    "A1 | NET ISSUANCE AFTER BURN Q0 (tokens) \u2014 issuance \u2212 every burn, on the basis A4 uses": 7849714.789970398,
-   "A1 | NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": 0.02459863092096498,
-   "A1 | NRR ON TRADING THROUGHPUT \u2014 market cap \u00f7 trailing-365d DEX + perps volume (DefiLlama)": 0.1987269752003047,
-   "A1 | TOTAL YIELD \u2014 stakers = validator staking yield \u2212 net inflation \u2212 issuer releases (annual; rewards and foundation releases paid from issuer reserves count)": 0.0249447989388119,
+   "A1 | NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": 0.02459541611594605,
+   "A1 | NRR ON TRADING THROUGHPUT \u2014 market cap \u00f7 trailing-365d DEX + perps volume (DefiLlama)": 0.1987529523887406,
+   "A1 | TOTAL YIELD \u2014 stakers = validator staking yield \u2212 net inflation \u2212 issuer releases (annual; rewards and foundation releases paid from issuer reserves count)": 0.02494801374383083,
    "A1 | TVL \u2014 chain ($) [primary demand metric]": 239376747.0,
    "A1 | VALIDATOR STAKING YIELD (annual) \u2014 securing the chain, NOT a protocol revenue share": 0.04954342985977688,
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.004075566388556783,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.004075033751137935,
    "A3 | Buyback to LOCKED supply (destination = hold) \u2014 off the free float while held": 3854384.390369332,
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.004075566388556783,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.004075033751137935,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.00407503374802458,
+   "A4 | BURN \u00f7 ISSUANCE (x) \u2014 crossover, on the basis to the left": 0.009120467286923544,
+   "A4 | GROSS BURN Q0 (tokens)": 72252.03931458713,
+   "A4 | GROSS ISSUANCE Q0 (tokens)": 7921966.829284985,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": 7849714.789970398,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": 0.02459541611594605,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.0002263864381975419,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 42108897562.27273,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 275610372.19101125,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1161023.9887640448,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.002276935267446687,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.002709601691214772,
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 710435119.3758838,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.004503476602062228,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.0016128742890009,
    "CP | MARKET SHARE, SECOND BASIS \u2014 chain fees vs 13 chains (now; a shifted quarter: the reading at its end)": 0.01056035766466835,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.009868065221892729,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 710435121.3758836
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.03410889558934482,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.01814614144178165,
+   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 17444.45565920177
+  },
+  "OriginTrail": {
+   "A2 | CUSTOMER REVENUE PER TOKEN EMITTED ($/token) \u2014 key ratio": 1.0,
+   "A2 | Customer revenue Q0 ($)": 7.0,
+   "A2 | Emissions to suppliers Q0 (tokens)": 7.0,
+   "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902,
+   "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 370175.4401610898,
+   "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 1.035442061695903e-06,
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.004395881707396725,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": 0.004395881707396725
   },
   "Pendle": {
    "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.0,
-   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 1.008970605891123e-06,
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 8.525664566207014e-07,
    "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.0,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.0,
    "A3 | PROTOCOL STAKING YIELD (tokens) \u2014 primary: tokens paid to stakers per year \u00f7 reward-bearing stake (real + virtual); dollars paid are converted at each PAYMENT DAY's price (Aerodrome, Sky \u2014 Jake's price convention 2026-10-09) over the mean stake in the same window": 0.01528324932496995,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1239933980.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 1.0,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.01114886645183712,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.9277103208919527,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 143108806.85638747
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 143108806.8563874,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 1.555157711847024e-06,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.9009400535590075,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.04975569580081862
   },
   "Plume": {
    "A1 | Gross issuance Q0 (tokens)": 0.0,
@@ -3446,44 +4629,60 @@
    "A1 | VALIDATOR STAKING YIELD (annual) \u2014 securing the chain, NOT a protocol revenue share": 0.0449691991871184,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 231866640.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 73142001.40449437,
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 6471180752.254872,
    "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 1.0,
-   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 52.05459100960822,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 6471180752.254872
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 1.0,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.3930690717758246,
+   "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 52.05459100960822
   },
   "Sky": {
-   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.002633796749444784,
-   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": -10233231.76,
-   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": -0.002633796749444784,
-   "A4 | GROSS BURN Q0 (tokens)": 10233231.76,
-   "A4 | GROSS ISSUANCE Q0 (tokens)": 0.0,
-   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.005973515284414158,
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.005963228080242739,
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.01184010559820639,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.005963228080242739,
    "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.005937777210081581,
-   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.01186053104262356,
-   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.005973515284414158,
    "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": -149159587.3311805,
    "A3 | PROTOCOL STAKING YIELD (tokens) \u2014 primary: tokens paid to stakers per year \u00f7 reward-bearing stake (real + virtual); dollars paid are converted at each PAYMENT DAY's price (Aerodrome, Sky \u2014 Jake's price convention 2026-10-09) over the mean stake in the same window": 0.04945139418523758,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 5880380760.326137,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.02447713721663361,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.002425069883240493,
+   "A4 | GROSS BURN Q0 (tokens)": 10233231.76,
+   "A4 | GROSS ISSUANCE Q0 (tokens)": 0.0,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": -10233231.76,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": -0.002629260993927719,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.002629260993927719,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 7154463754.321026,
-   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.03780758628216032
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 5880380760.326139,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.02364878811357227,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.03780758628216032,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.06015420564051427,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": 0.007308317619359945
+  },
+  "Solana": {
+   "A1 | Gross burn Q0 (tokens) \u2014 every burn, fee-market included": 75706.36711742196,
+   "A1 | NRR ON TRADING THROUGHPUT \u2014 market cap \u00f7 trailing-365d DEX + perps volume (DefiLlama)": 0.04333756990242008,
+   "A1 | TVL \u2014 chain ($) [primary demand metric]": 4577434153.0,
+   "A4 | GROSS BURN Q0 (tokens)": 75706.36711742196,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.0005184736303733593,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0005353816168648778,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": 0.0005353816168648778
   },
   "Uniswap": {
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.02557287573172051,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.02557287573172051,
+   "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.02557287573172051,
+   "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": 5594001.24623929,
    "A4 | BURN \u00f7 ISSUANCE (x) \u2014 crossover, on the basis to the left": 1.106079219507561,
    "A4 | GROSS BURN Q0 (tokens)": 5594001.24623929,
    "A4 | GROSS ISSUANCE Q0 (tokens)": 0.0,
-   "A4 | NET SUPPLY CHANGE Q0 (tokens) \u2014 self-reported where published, else issuance \u2212 burn, on the basis to the left": -5594001.24623929,
-   "A4 | NET SUPPLY CHANGE, annualised % of circulating (signed; + is net inflation)": -0.03704510332575361,
-   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.03704510332575361,
+   "A4 | ISSUANCE \u2212 BURN Q0 (tokens) \u2014 self-reported net mint where published, else issuance \u2212 burn, on the basis to the left (the cell says 'burn only' where nothing is minted)": -5594001.24623929,
+   "A4 | ISSUANCE \u2212 BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": -0.02557287573172051,
+   "A4 | PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": 0.02557287573172051,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 836250610988.5796,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 16379758652.329546,
    "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 424160026874.3182,
    "CP | BUSINESS 4 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 395687288457.6705,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.02810194697732515,
-   "CP | MARKET SHARE vs its category (now; a shifted quarter: the reading at its end) \u2014 peer set beside": 0.3003546378795926,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.01135816289649963,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 612409759.8669318
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 612409759.8669317,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.02554558558438577,
+   "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.3003546378795926,
+   "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": 0.003552833809790282,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.01032494021101252
   }
  },
  "mpc_headlines": [],
@@ -3491,24 +4690,72 @@
   "Aerodrome": [
    "actual_buyback_tokens",
    "actual_buyback_usd",
+   "aero_leaf_fees_usd_arbitrum",
+   "aero_leaf_fees_usd_arc",
+   "aero_leaf_fees_usd_elysium",
+   "aero_leaf_fees_usd_ethereum",
+   "aero_leaf_fees_usd_ink",
+   "aero_leaf_fees_usd_optimism",
+   "aero_leaf_fees_usd_robinhood",
+   "aero_leaf_incentives_usd_arbitrum",
+   "aero_leaf_incentives_usd_arc",
+   "aero_leaf_incentives_usd_elysium",
+   "aero_leaf_incentives_usd_ethereum",
+   "aero_leaf_incentives_usd_ink",
+   "aero_leaf_incentives_usd_optimism",
+   "aero_leaf_incentives_usd_robinhood",
+   "aero_leaf_unpriced_count_arbitrum",
+   "aero_leaf_unpriced_count_arc",
+   "aero_leaf_unpriced_count_elysium",
+   "aero_leaf_unpriced_count_ethereum",
+   "aero_leaf_unpriced_count_ink",
+   "aero_leaf_unpriced_count_optimism",
+   "aero_leaf_unpriced_count_robinhood",
    "foundation_aero_purchased_tokens",
    "foundation_bought_locked_same_tx_tokens",
    "foundation_compounded_owner_tokens",
    "foundation_lock_from_balance_tokens",
    "foundation_rebase_owner_tokens",
+   "gauge_caps_surplus_tokens",
    "max_supply",
    "protocol_tvl_constant_price_usd",
    "subsidy_emissions_to_covered_share",
    "subsidy_emissions_usd",
-   "subsidy_fee_cover_pools"
+   "subsidy_fee_cover_pools",
+   "velo_fees_usd",
+   "velo_holders_revenue_usd",
+   "velo_issuer_liquid_tokens",
+   "velo_locked_tokens",
+   "velo_minter_active_period",
+   "velo_minter_weekly_tokens",
+   "velo_permanent_locked_tokens",
+   "velo_revenue_usd",
+   "velo_tail_emission_rate_bps",
+   "velo_total_supply_tokens",
+   "velo_v1_distributor_tokens",
+   "velo_v1_liquid_tokens",
+   "velo_v1_locked_tokens",
+   "velo_ve_locked_supply_tokens",
+   "velo_ve_voting_power_tokens",
+   "voter_rewards_onchain_bribes_issuer_usd"
   ],
   "Aethir": [
+   "ath_insider_staked_tokens",
+   "ath_issuer_eath_tokens",
+   "ath_issuer_held_tokens",
+   "ath_issuer_inferred_held_tokens",
+   "ath_vester_balance_tokens",
+   "ath_vesting_unvested_tokens",
    "avg_lock_duration_days_ai",
    "avg_lock_duration_days_gaming",
+   "burn_address_balance",
+   "cloud_host_revenue_share_pct",
    "compute_purchases_cumulative_tokens",
    "edge_daily_reward_pool_tokens",
    "edge_earnings_cumulative_tokens",
    "edge_stipend_cumulative_tokens",
+   "gross_burn_tokens",
+   "staker_rewards_faucet_tokens",
    "staking_apr_ai",
    "staking_apr_gaming",
    "supply_units_edge",
@@ -3524,6 +4771,12 @@
    "ccip_v2_fees_api_base_usd",
    "ccip_v2_fees_log_arbitrum_usd",
    "customer_revenue_usd",
+   "insider_stake_principal_tokens",
+   "issuer_exchange_outflow_tokens",
+   "issuer_path_holding_tokens",
+   "node_operator_payments_safe_tokens",
+   "node_operator_payments_tokens",
+   "reward_vault_balance_tokens",
    "staker_yield_community_pool",
    "staking_funding_tokens",
    "staking_path_in_tokens",
@@ -3531,18 +4784,35 @@
    "supply_units"
   ],
   "Ether.fi": [
+   "cash_cashback_usd_defillama",
+   "cash_revenue_usd_defillama",
    "cashback_paid_tokens",
    "eth_staked_etherfi_tokens",
+   "etherfi_insider_custody_tokens",
+   "etherfi_insider_inferred_stake_shares",
+   "etherfi_named_float_outflow_tokens",
    "holders_revenue_usd",
    "insider_stake_shares",
-   "programmatic_buyback_tokens"
+   "labs_usdc_to_programme_tokens",
+   "programmatic_buyback_tokens",
+   "sethfi_issuer_topup_tokens",
+   "sethfi_shares_arbitrum",
+   "sethfi_shares_base",
+   "sethfi_shares_optimism",
+   "sethfi_shares_scroll",
+   "theatre_exchange_outflow_tokens"
   ],
   "Ethereum": [
    "beacon_chain_eth_primary",
+   "beacon_chain_eth_seam_step_pct",
    "beacon_validators_count",
    "beacon_validators_eth",
+   "ef_held_tokens",
+   "ef_inferred_held_tokens",
+   "ef_staked_tokens",
    "nft_volume_usd",
    "p2p_transfer_volume_usd",
+   "staking_yield_pct",
    "total_supply_dashboard"
   ],
   "Fluid": [
@@ -3573,10 +4843,6 @@
    "foundation_wallet_tokens",
    "grants_wallet_tokens",
    "hl_exchange_volume_usd",
-   "hl_fees_daily_usd",
-   "hl_fees_perps_usd",
-   "hl_fees_spot_usd",
-   "hl_hip3_deployer_fees_usd",
    "hl_hip3_dex_count",
    "settlement_volume_usd",
    "total_burn_tokens",
@@ -3587,6 +4853,7 @@
    "drips_rewards_tokens",
    "emissions_tokens",
    "insider_stake_shares",
+   "maple_ssf_safe_tokens",
    "max_supply",
    "protocol_tvl_constant_price_usd",
    "protocol_tvl_cp_window_coverage",
@@ -3599,7 +4866,10 @@
    "emissions_tokens_claims_arbitrum",
    "emissions_tokens_claims_base",
    "emissions_tokens_claims_ethereum",
+   "emissions_tokens_claims_ethereum_legacy",
    "emissions_tokens_claims_katana",
+   "morpho_released_held_tokens",
+   "morpho_undistributed_tokens",
    "protocol_tvl_constant_price_usd",
    "protocol_tvl_cp_window_coverage",
    "protocol_tvl_cp_window_ratio"
@@ -3608,12 +4878,31 @@
    "actual_buyback_tokens",
    "actual_buyback_usd",
    "emissions_tokens",
+   "near_foundation_liquid_tokens",
+   "near_foundation_staked_tokens",
+   "near_lockup_locked_staked_tokens",
    "near_lockup_locked_tokens",
    "near_lockup_unvested_tokens",
    "near_mpc_operator_payments_tokens",
+   "near_mpc_operator_payouts_tokens",
    "near_treasury_mint_tokens",
+   "near_treasury_tokens",
    "settlement_volume_usd",
    "total_supply_dashboard"
+  ],
+  "OriginTrail": [
+   "actual_buyback_tokens",
+   "actual_buyback_usd",
+   "buyback_fund_balance",
+   "customer_revenue_usd",
+   "emissions_tokens",
+   "fdv_usd",
+   "holders_revenue_usd",
+   "protocol_tvl_usd",
+   "publisher_conviction_usd",
+   "supply_units",
+   "treasury_holding_tokens",
+   "utilisation_pct"
   ],
   "Pendle": [
    "actual_buyback_tokens",
@@ -3641,16 +4930,21 @@
    "noncirc_ecosystem_fund_tokens",
    "noncirc_governance_multisig_tokens",
    "noncirc_team_multisig_tokens",
+   "pendle_buyback_bought_tokens",
+   "pendle_buyback_paid_tokens",
    "pendle_epoch_apr_published",
    "pendle_epoch_buyback_usd",
    "pendle_epoch_market_fees_usd",
+   "pendle_epoch_market_revenue_unpriced_usd",
    "pendle_epoch_market_revenue_usd",
    "pendle_epoch_revenue_usd",
    "pendle_pt_looping_fees_usd",
+   "pendle_released_held_tokens",
    "protocol_tvl_constant_price_usd",
    "protocol_tvl_cp_window_coverage",
    "protocol_tvl_cp_window_ratio",
    "revenue_usd_defillama",
+   "revenue_usd_defillama_unpriced",
    "subsidy_emissions_to_covered_share",
    "subsidy_emissions_usd",
    "subsidy_fee_cover_pools",
@@ -3676,7 +4970,23 @@
    "emissions_tokens",
    "locked_tokens_dashboard"
   ],
+  "Solana": [
+   "active_addresses",
+   "burn_address_balance",
+   "locked_tokens",
+   "max_supply",
+   "settlement_volume_usd",
+   "treasury_holding_tokens",
+   "tx_count"
+  ],
   "Uniswap": [
+   "coingecko_excluded_holdings_tokens",
+   "revenue_usd_defillama",
+   "tokenjar_balance_usd",
+   "tokenjar_inflow_transfers",
+   "tokenjar_inflow_usd",
+   "tokenjar_lp_one_side_usd",
+   "tokenjar_unpriced_transfers",
    "total_supply_coingecko"
   ]
  }

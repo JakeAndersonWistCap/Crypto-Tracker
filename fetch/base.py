@@ -1408,7 +1408,9 @@ def _measuring_point(source: str) -> str:
     # A BLOCK TAG SAYS WHEN, NOT WHAT (G11 C1, Jake's 10-21 run: Pendle's latent_supply_tokens hidden as a change of
     # measuring point — "claimLiquidityEmissions()@<block>" is one call read at a new block every day)
     # A POINT MARKER STAYS (PR1B.2: "utc-day" — a flow stamped by block time is a new measuring point, declared)
-    parts = [_BLOCK_TAG.sub("", p.strip()) for p in src.split(":")
+    # R35 gate fix: only the space BEFORE a colon goes (a tag glued before one); the space after a colon is part of the
+    # point as written ("from start: burn 0% …", "ATTRIBUTION CONVENTION: FIFO …") and stays
+    parts = [_BLOCK_TAG.sub("", p.rstrip()) for p in src.split(":")
              if p not in config.SOURCE_MARKERS or p in config.POINT_MARKERS]
     return ":".join(parts)
 
