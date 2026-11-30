@@ -1402,11 +1402,13 @@ def _measuring_point(source: str) -> str:
     # bitten yet: "chain:base:minter[tail@21bps]" and "chain:base:minter" are the same address,
     # and comparing them as written would have reported a change of measuring point the moment
     # Aerodrome's tail branch flipped — blanking a series for a change that never happened.
-    src = config.strip_source_annotations(source)
+    # R35: a bracketed tag glued after a space ("… by expiry [dropped: …]", "[spot read: …]") left a trailing space, so
+    # the tagged and untagged rows read as two measuring points (Pendle's core usage blanked as measuring_point_changed)
+    src = " ".join(config.strip_source_annotations(source).split())
     # A BLOCK TAG SAYS WHEN, NOT WHAT (G11 C1, Jake's 10-21 run: Pendle's latent_supply_tokens hidden as a change of
     # measuring point — "claimLiquidityEmissions()@<block>" is one call read at a new block every day)
     # A POINT MARKER STAYS (PR1B.2: "utc-day" — a flow stamped by block time is a new measuring point, declared)
-    parts = [_BLOCK_TAG.sub("", p) for p in src.split(":")
+    parts = [_BLOCK_TAG.sub("", p.strip()) for p in src.split(":")
              if p not in config.SOURCE_MARKERS or p in config.POINT_MARKERS]
     return ":".join(parts)
 
