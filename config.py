@@ -52681,3 +52681,40 @@ for _u in UNAVAILABLE:
 declare_later_move("Aerodrome", "audit|CP Comparability|Max supply (tokens)", "none: tail emission, no hard cap",
                    "R32 lane C (Jake 2026-11-30): the closure names its reason on the cell — AERO mints a tail emission "
                    "(Minter.sol tailEmissionRate) and has no hard cap", "2026-11-30")
+
+
+# ===== THE FREEZE (Jake 2026-11-30: "freeze"; DONE CHECK 15 READY / 0 NOT READY / 1 PARKED on c9cca8a, 17:23) =====
+# REVISABLE CELLS: a frozen project's series whose history is declared still to land. A cell matching a pattern may move
+# without a per-move declaration (project_freeze.undeclared), until the date given; everything else stays frozen.
+FROZEN_REVISABLE = {
+    "Near": [{"pattern": r"(?i)p2p|settlement|\bNRR\b",
+              "series": "p2p_transfer_volume_usd (and the settlement / NRR / key cells built on it)",
+              "why": "NEAR's P2P leg is restated for 2026-02-12..13 and 02-15..28 on 1 Dec (near_p2p_history.py restate: "
+                     "display-format deposits, R32-R33), incl. 'Settlement leg: P2P transfer volume Q0 ($)'",
+              "until": "2026-12-31"}],
+    "Ethereum": [{"pattern": r"(?i)settlement|\bNRR\b",
+                  "series": "settlement_volume_usd after 2026-08-25",
+                  "why": "Ethereum's settlement after 2026-08-25 is the EthP2PBigQuery fill landing 1 Dec, joined to Artemis "
+                         "at the R20 labelled seam, never scaled",
+                  "until": "2026-12-31"}],
+}
+
+
+def frozen_revisable(project_name: str) -> list:
+    """The project's revisable-cell declarations still in force (by `until`)."""
+    import datetime as _dt
+    today_ = _dt.date.today().isoformat()
+    return [r for r in FROZEN_REVISABLE.get(project_name, ()) if str(r.get("until") or "9999") >= today_]
+
+
+# Ethereum's settlement cells say where the history comes from (Jake, freeze): the note on the series
+PROJECT_BY_NAME["Ethereum"].setdefault("metric_labels", {})["settlement_volume_usd"] = (
+    "Artemis P2P to 2026-08-25 (Artemis's Settlement Volume CSV export), then our BigQuery rebuild from 2026-08-26 at "
+    "the R20 labelled seam (+6.77% vs Artemis over 2026-05-28..2026-08-25), never scaled — the fill lands 1 Dec "
+    "(revisable until it has)")
+_FREEZE_WHY = ("the freeze (Jake 2026-11-30: 'freeze'): done_check 15 READY, 0 NOT READY, 1 PARKED on Jake's store at c9cca8a "
+               "(token_metrics.py --no-fetch, 17:23); the full gate green on the merged commit")
+for _p, _f in (("Chainlink", "frozen_chainlink.json"), ("GEODNET", "frozen_geodnet.json"), ("Ethereum", "frozen_ethereum.json"),
+               ("Near", "frozen_near.json"), ("Aethir", "frozen_aethir.json")):
+    FROZEN_PROJECTS[_p] = {"baseline": f"tests/fixtures/{_f}", "since": "2026-11-30", "why": _FREEZE_WHY}
+    FROZEN_MOVES.setdefault(_p, {})

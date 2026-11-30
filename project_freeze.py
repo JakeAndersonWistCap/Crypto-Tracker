@@ -80,12 +80,18 @@ def cells(audit_path, reader_path, project: str) -> dict:
     return out
 
 
-def undeclared(base: dict, now: dict, declared: dict) -> list[str]:
-    """Every cell that moved, appeared or disappeared and is not declared with the value it now reads."""
+def undeclared(base: dict, now: dict, declared: dict, revisable=()) -> list[str]:
+    """Every cell that moved, appeared or disappeared and is not declared with the value it now reads. A cell matching a
+    REVISABLE declaration of the project (config.frozen_revisable: a series whose history is declared still to land,
+    with its reason and end date) may move without a per-move declaration."""
+    import re
     bad = []
+    pats = [re.compile(r["pattern"]) for r in revisable or ()]
     for k in sorted(set(base) | set(now)):
         b, n = base.get(k, "<absent>"), now.get(k, "<absent>")
         if b == n:
+            continue
+        if any(p.search(k) for p in pats):
             continue
         d = declared.get(k)
         if d is not None and d.get("then"):               # R7D.A1: a later declared move of the same cell — the
@@ -158,7 +164,7 @@ def report(now: dict) -> int:
     code = 0
     for project, got in now.items():
         base = json.loads(baseline_path(project).read_text(encoding="utf-8"))
-        bad = undeclared(base, got, config.FROZEN_MOVES.get(project, {}))
+        bad = undeclared(base, got, config.FROZEN_MOVES.get(project, {}), config.frozen_revisable(project))
         print(f"{project}: {len(got)} cells, {len(bad)} undeclared move(s)")
         for line in bad:
             print("  " + line)
