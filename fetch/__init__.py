@@ -264,7 +264,7 @@ TIER_ORDER = [
     # Ethereum's daily supply and staked-ETH history, one call (ultrasound.money API, 2026-09-30).
     ("ultrasound", 3, lambda ctx: UltrasoundHistory()),
     # Artemis settlement volume, from Jake's CSV exports in the repo root, read at run time (never committed).
-    ("artemis_csv", 5, lambda ctx: ArtemisCSV()),
+    ("artemis_csv", 5, lambda ctx: ArtemisCSV(stored_long=ctx.get("stored_long"))),
     ("scrape", 3, lambda ctx: Scrape(prior_values=ctx["prior_values"], prior_dates=ctx["prior_dates"],
                                      prior_delta=ctx["prior_delta"])),
     ("dune", 4, lambda ctx: Dune(has_history=ctx["has_history"], last_dates=ctx["last_dates"],
