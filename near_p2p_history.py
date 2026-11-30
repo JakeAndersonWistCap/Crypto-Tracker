@@ -718,16 +718,146 @@ def cmd_probe(spec_days: str) -> int:
     return 0
 
 
+# ----- probe --sample (R31: ONE billed read per day, inside the month's free-tier budget) ---------------------------
+SAMPLE_CAP_BYTES = 10_000_000_000          # a day's native leg dry-runs at about 6.6 GB; anything over 10 GB is refused
+
+
+def sample_sql(full: str) -> str:
+    """The native leg's own filters (the query's `contracts` CTE and the native WHERE), returning instead of a SUM: per
+    day the matched TRANSFER rows, how many $.deposit values parse as BIGNUMERIC and how many do not, and the 25 most
+    common raw $.deposit strings among the ones that do not parse (a missing $.deposit is shown with the start of the
+    raw args), with counts and the receipt action kind. ValueError if the query no longer has that shape."""
+    lines = full.splitlines()
+    i0 = next(i for i, ln in enumerate(lines) if ln.strip().startswith("WITH contracts AS ("))
+    i1 = next(i for i, ln in enumerate(lines) if ln.strip().startswith("native AS ("))
+    contracts = "\n".join(lines[i0:i1]).rstrip()
+    if not contracts.endswith(","):
+        raise ValueError("bigquery_p2p_daily.sql: the contracts CTE is not followed by `,` before `native AS (`")
+    return contracts + """
+m AS (
+  SELECT ra.action_kind AS action_kind, JSON_VALUE(ra.args, '$.deposit') AS dep,
+         SUBSTR(TO_JSON_STRING(ra.args), 1, 200) AS args_head
+    FROM `bigquery-public-data.crypto_near_mainnet_us.receipt_actions` ra
+    LEFT JOIN contracts c1 ON c1.day = ra.block_date AND c1.account_id = ra.receipt_predecessor_account_id
+    LEFT JOIN contracts c2 ON c2.day = ra.block_date AND c2.account_id = ra.receipt_receiver_account_id
+   WHERE ra.block_date BETWEEN @d0 AND @d1
+     AND ra.action_kind = 'TRANSFER'
+     AND ra.receipt_predecessor_account_id != 'system'
+     AND ra.receipt_predecessor_account_id != ra.receipt_receiver_account_id
+     AND c1.account_id IS NULL AND c2.account_id IS NULL
+)
+SELECT 'summary' AS kind, CAST(NULL AS STRING) AS raw, CAST(NULL AS STRING) AS action_kind, COUNT(*) AS n,
+       COUNTIF(SAFE_CAST(dep AS BIGNUMERIC) IS NOT NULL) AS parsed, COUNTIF(SAFE_CAST(dep AS BIGNUMERIC) IS NULL) AS unparsed
+  FROM m
+UNION ALL
+SELECT 'unparsed', raw, action_kind, n, CAST(NULL AS INT64), CAST(NULL AS INT64) FROM (
+  SELECT IFNULL(dep, CONCAT('<no $.deposit> args: ', IFNULL(args_head, 'NULL'))) AS raw, action_kind, COUNT(*) AS n
+    FROM m WHERE SAFE_CAST(dep AS BIGNUMERIC) IS NULL
+   GROUP BY 1, 2 ORDER BY n DESC LIMIT 25)
+"""
+
+
+class _Say:
+    """The tier's `out` for a command line: every skipped / failed message is printed, never swallowed."""
+    def __init__(self):
+        self.lines = []
+
+    def _p(self, kind, *a):
+        msg = f"  {kind}: {a[2] if len(a) > 2 else a}"
+        self.lines.append(msg)
+        print(msg)
+
+    def skipped(self, *a):
+        self._p("NOT RUN", *a)
+
+    def fail(self, *a):
+        self._p("FAILED", *a)
+
+    def add(self, *a):
+        pass
+
+
+def cmd_probe_sample(sample: str, control: str, yes: bool) -> int:
+    """R31: per day ONE BILLED read of the native leg's matched rows (counts and the unparsed raw $.deposit strings),
+    through the tier's own guarded path (NearBigQuery._run: dry run first; refused over the per-query cap, over a 10 GB
+    condition, or past what the month's free-tier budget leaves after the top-up reserve; the job is capped at its dry
+    run). Without --yes only the dry runs are made. Printed and written to logs/near_probe_sample.txt."""
+    config, nb, _p, spec = _near()
+    from fetch.near_bigquery import _sql
+    sql = sample_sql(_sql(config.NEAR_P2P_HISTORY["sql"]))
+    days = [_day(sample), _day(control)]
+    if None in days:
+        print("probe --sample / --control: expected YYYY-MM-DD")
+        return 2
+    out_lines = [f"NEAR P2P PROBE SAMPLE - {days[0]} (sample) and {days[1]} (control): matched native TRANSFER rows, "
+                 f"parsed / unparsed $.deposit, the 25 most common unparsed raw strings"]
+    print(out_lines[0])
+    client, why = nb._client(spec)
+    if client is None:
+        print(f"  NOT RUN - {why}")
+        return 2
+    nb._guard_sql(sql, spec)
+    st = nb._load()
+    st.setdefault("ledger", {})
+    month = str(dt.date.today())[:7]
+    say = _Say()
+    for d in days:
+        params = {"d0": d, "d1": d}
+        est = nb._dry(client, sql, params, spec)
+        used = int(st["ledger"].get(month, 0))
+        reserve, rwhy = nb._reserve(spec, st)
+        room = int(spec["monthly_budget_bytes"]) - used - (reserve or 0)
+        line = (f"  {d}: dry run {est / 1e9:,.2f} GB; {month} used {used / 1e9:,.1f} GB of "
+                f"{int(spec['monthly_budget_bytes']) / 1e9:,.0f}, top-up reserve {(reserve or 0) / 1e9:,.1f} GB, "
+                f"room for this {max(room, 0) / 1e9:,.1f} GB -> " + ("FITS" if est <= room and est <= SAMPLE_CAP_BYTES
+                                                                     else "DOES NOT FIT - refused"))
+        print(line)
+        out_lines.append(line)
+        if not yes:
+            out_lines.append("    (dry run only: add --yes to make the one billed read per day)")
+            print(out_lines[-1])
+            continue
+        if est > room or est > SAMPLE_CAP_BYTES:
+            continue
+        rows = nb._run(client, f"probe sample {d}", sql, params, spec, st, say, "Near", backfill=True,
+                       hard_cap=SAMPLE_CAP_BYTES)
+        nb._save(st)                                      # the ledger carries the bytes billed
+        if rows is None:
+            out_lines += say.lines
+            continue
+        summ = next((r for r in rows if r.get("kind") == "summary"), {})
+        out_lines.append(f"    matched TRANSFER rows {summ.get('n')}, $.deposit parses {summ.get('parsed')}, "
+                         f"does not parse {summ.get('unparsed')}")
+        print(out_lines[-1])
+        bad = [r for r in rows if r.get("kind") == "unparsed"]
+        if bad:
+            out_lines.append(f"    the {len(bad)} most common unparsed raw $.deposit strings (count, action kind, raw):")
+            print(out_lines[-1])
+            for r in bad:
+                out_lines.append(f"      {int(r['n']):>9,}  {r['action_kind']:<10} {r['raw']!r}")
+                print(out_lines[-1])
+    path = ROOT / "logs" / "near_probe_sample.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    print(f"  written to {path}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps", "probe"))
     ap.add_argument("--days", default="2026-02-14..2026-02-18", help="probe: YYYY-MM-DD..YYYY-MM-DD (dry runs only)")
+    ap.add_argument("--sample", default=None, help="probe: ONE billed read of this day's native rows (R31)")
+    ap.add_argument("--control", default="2026-02-19", help="probe --sample: the control day read the same way")
+    ap.add_argument("--yes", action="store_true", help="probe --sample: make the billed reads (else dry runs only)")
     ap.add_argument("--chunks-per-month", type=int, default=None, help="plan: show this schedule only")
     ap.add_argument("--db", default=str(ROOT / "metrics.db"))
     ap.add_argument("--dry-run", action="store_true", dest="gaps_dry",
                     help="gaps: also BigQuery-dry-run each missing range (free; needs Jake's login)")
     a = ap.parse_args(argv)
     if a.mode == "probe":
+        if a.sample:
+            return cmd_probe_sample(a.sample, a.control, a.yes)
         return cmd_probe(a.days)
     if a.mode == "gaps":
         return cmd_gaps(Path(a.db), a.gaps_dry)
