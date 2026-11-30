@@ -52681,3 +52681,99 @@ for _u in UNAVAILABLE:
 declare_later_move("Aerodrome", "audit|CP Comparability|Max supply (tokens)", "none: tail emission, no hard cap",
                    "R32 lane C (Jake 2026-11-30): the closure names its reason on the cell — AERO mints a tail emission "
                    "(Minter.sol tailEmissionRate) and has no hard cap", "2026-11-30")
+
+
+
+# =====================================================================================================================
+# ROUND 37 — WORLD MOBILE UNPARKED (Jake 2026-11-30, overnight lane 4): A2 Coordination with an A3 element (the buyback).
+# Reader: fetch/wm_stats.WmStats (tier wm_stats) — World Mobile's own statistics API (stats.worldmobilechain.com/api/v1),
+# every series checked against the chain before it is stored; fetch/wm_supply.py (Koios / Base) unchanged beside it.
+# Findings, the four open checks and the decisions: docs/r37_world_mobile.md. Dump: fixtures/real_world_mobile.json.
+# =====================================================================================================================
+CREDIBILITY_PARKED.pop("World Mobile", None)          # unparked: project_parked() is False, the while_parked allowances end
+_WM = ("World Mobile",)
+_wm = PROJECT_BY_NAME["World Mobile"]
+# The API's robots.txt (read 2026-11-30) says "User-agent: * / Disallow: /api/" — commented "Machine surfaces, not pages:
+# no value in an index". The register's rule is that a robots-disallowed path is not used; Jake's R37 instruction names
+# this API. The switch below is that decision, ON per the instruction and recorded as a DECISION FOR JAKE: off, the tier
+# reads only the chain series (held buybacks, recovery mints / burns) and names the rest as not read.
+WM_STATS_API_ALLOWED = True
+SOURCE_REGISTER["stats.worldmobilechain.com"] = {
+    "used_for": "R37: World Mobile's own statistics (supply, staking, buyback, buyback/monthly, buyback/purchases, "
+                "buyback/wallet, bridges, airnode-payouts, holders, chain) — fetch/wm_stats.py, about 6 calls a day",
+    "paths": ["/api/v1/supply", "/api/v1/staking", "/api/v1/buyback/monthly", "/api/v1/airnode-payouts", "/api/v1/holders"],
+    "robots": "READ 2026-11-30: 'User-agent: * Allow: / ... Disallow: /api/' (comment: machine surfaces, no value in an "
+              "index). Used on Jake's R37 instruction behind config.WM_STATS_API_ALLOWED — a decision for Jake",
+    "terms": {"url": "not found", "status": "keyless public JSON API of the issuer; no terms page found"}}
+SOURCE_REGISTER.setdefault("api.koios.rest", {
+    "used_for": "World Mobile's Cardano reads (asset_info, address_assets): fetch/wm_supply.py, fetch/wm_stats.py",
+    "paths": ["/api/v1/asset_info", "/api/v1/address_assets"], "robots": "robots.txt answers 404 (allowed)",
+    "terms": {"url": "https://www.koios.rest/", "status": "public keyless tier"}})
+
+
+def _wm_metric(name: str, label: str, kind: str, unit: str, smax: float, arch=(2, 3)) -> None:
+    METRICS[name] = {"label": label, "kind": kind, "unit": unit, "archetypes": list(arch), "tiers": [2],
+                     "sanity_min": 0, "sanity_max": smax, "only_projects": _WM}
+
+
+_wm_metric("wm_onchain_supply_tokens", "World Mobile: WMTx on every chain (stats API supply.totalOnChains = Base + BNB + "
+           "Arbitrum + Solana + Cardano), stored only when Base / BNB / Arbitrum totalSupply and Cardano asset_info match "
+           "the API's per-chain figures (R37)", "stock", "tokens", 2e9)
+_wm_metric("wm_staking_other_tokens", "World Mobile: WMTx in every staking programme other than the two Locked Staking "
+           "contracts (Core + Premier + Vested + Network Builders on Base, Cardano staking) — stats API "
+           "supply.locked.totalWmtxLocked, Base legs checked on chain; a lock leg of the free float (R37)",
+           "stock", "tokens", 1.5e9)
+_wm_metric("wm_buyback_held_tokens", "World Mobile: WMTX HELD by the issuer's buyback addresses, read on chain (buyback "
+           "contract 0xDFb7…5BEb on Base + BNB, buyback wallet 0x0b6e…d8e3 on Base, buyback account 0x202d…1cf2 on Base "
+           "+ BNB) — circulating, OFF the free float (R37)", "stock", "tokens", 5e8)
+_wm_metric("wm_buyback_tokens", "World Mobile: WMTX bought back per day (stats API buyback/monthly byDay — the buyback "
+           "oracle; its all-time total checked against the buyback contract's holdings) (R37)", "flow", "tokens", 1e8)
+_wm_metric("wm_buyback_usd", "World Mobile: stablecoin spent on buybacks per day ($, USDC on Base + USDT on BNB; stats "
+           "API buyback/monthly byDay) (R37)", "flow", "usd", 1e8)
+_wm_metric("wm_staking_reward_outflow_tokens", "World Mobile: staking rewards PAID per day (Cardano epochs + Core "
+           "periods; stats API staking) — paid from World Mobile treasury wallets: an OUTFLOW FROM ISSUER HOLDINGS "
+           "(float pressure), NOT new issuance (R37)", "flow", "tokens", 5e7)
+_wm_metric("wm_staking_rewards_paid_cum_tokens", "World Mobile: staking rewards paid to date (Cardano + Core + Premier; "
+           "stats API staking) (R37)", "stock", "tokens", 5e8)
+_wm_metric("wm_airnode_payouts_usd", "World Mobile: AirNode operator payouts per month ($ stablecoin; stats API "
+           "airnode-payouts, the company's figure), dated the month's last day — the A2 DEMAND-LINE CANDIDATE, labelled, "
+           "not in any cell (R37; docs/r37_world_mobile.md)", "flow", "usd", 1e8)
+_wm_metric("wm_holders_count", "World Mobile: holder addresses summed over networks (stats API holders.total; PARTIAL "
+           "where a network's read failed) (R37)", "stock", "count", 1e8)
+_wm_metric("wm_recovery_mint_tokens", "World Mobile: WMTX minted on Base by direct mint() (tx to the token, 0x40c10f19 — "
+           "the recovery minting, not CCIP) per complete UTC day scanned — new supply unless matched by burns (R37)",
+           "flow", "tokens", 2e8)
+_wm_metric("wm_recovery_burn_tokens", "World Mobile: WMTX burned on the deprecated Ethereum contract (Transfer to 0x0) per "
+           "complete UTC day scanned — since 2026-10-27 the migration contract 0xfb66…1a78 (R37)", "flow", "tokens", 2e8)
+
+# Free float (Jake's rule, 17 Nov): staked / locked / earning and issuer-held (held buybacks included) are OFF the float.
+# The lock = locked_tokens (the two Locked Staking contracts) + every other staking programme (no overlap: the API's
+# totalWmtxLocked is totalAllStakes less the two Locked Staking legs, read 2026-11-30: 411,296,261.02 − 8,917,063.48 −
+# 32,872,831.26 = 369,506,366.28). CoinGecko's circulating stays the circulating in use (World Mobile publishes none of its
+# own; the API publishes no circulating figure either).
+CIRCULATING_ONCHAIN.setdefault("World Mobile", {})["free_float_lock_extra"] = ("wm_staking_other_tokens",)
+HELD_BUYBACK_FLOAT["World Mobile"] = {
+    "how": "subtract", "held": "wm_buyback_held_tokens",
+    "why": "R37 (Jake 2026-11-30): bought WMTX stays in the buyback contract 0xDFb7…5BEb (Base + BNB; every purchase's "
+           "receipt sends it there, 2026-11-11..11-30) and the buyback wallet 0x0b6e…d8e3 — issuer-held, inside "
+           "CoinGecko's circulating, off the free float"}
+
+# The A2 demand-line CANDIDATE and the staking-reward / recovery-mint treatments — LABELLED, not in a cell (R37).
+_wm["r37"] = {
+    "read_on": "2026-11-30", "decided": "Jake 2026-11-30 (R37 brief) — treatments below; the AirNode line is a candidate",
+    "a2_demand_candidate": {
+        "metric": "wm_airnode_payouts_usd", "status": "CANDIDATE — not wired into any cell",
+        "what": "company-stated stablecoin payments to AirNode operators (airnode-public-api via the stats API), "
+                "~$330K/month (2026-09 $329,160; 2026-10 $341,610), $4.55M since 2024-06",
+        "recommendation": "A2 SUPPLIER PAYMENT, not customer revenue: it is money World Mobile pays OUT to the operators "
+                          "who supply coverage (the whitepaper's AirNode role is paid in fiat — the supplier roles in "
+                          "this project's config), so it measures the network's supply-side cost; as a demand line it "
+                          "is a floor proxy for the customer revenue that funds it, never revenue itself. Not verified "
+                          "on chain (the stablecoin route is not published)."},
+    "staking_rewards": "paid from World Mobile treasury wallets (Premier and Locked pull via allowance; Core pays from its "
+                       "balance above stake): an OUTFLOW FROM ISSUER HOLDINGS — float pressure — never new issuance "
+                       "(wm_staking_reward_outflow_tokens; emissions_tokens is untouched)",
+    "recovery_mints": "direct mint() on Base by 0x03fb…0254 / 0xf4e5…c161: NEW SUPPLY unless matched by burns; matched "
+                      "tx-for-amount only where Ethereum holders burned through the migration contract 0xfb66…1a78 "
+                      "and Base minted the same amount to the claim contract 0x58f4…84a2 (docs/r37_world_mobile.md)",
+}
