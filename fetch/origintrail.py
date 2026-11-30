@@ -43,6 +43,11 @@ log = logging.getLogger("token_metrics.fetch.origintrail")
 
 SOURCE = "origintrail_chain"
 TIER = 2
+# R36: what the two fee series read (the source text says it on every row)
+FEE_WHAT = "EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements]"
+PCA_WHAT = ("PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's "
+            "epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND")
+PCA_PARTIAL = ":PARTIAL[base PCA settlements before 2026-09-07 not readable on keyless RPCs]"
 UA = "token-metrics-check/1.0"
 RETRIES = 6
 
@@ -200,18 +205,66 @@ def resolve(spec: dict, rpcs: dict) -> dict:
     return out
 
 
-def fee_events(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock) -> dict:
-    """{day: TRAC credited to the staker reward pool} from EpochStorageV8 TokensAddedToEpochRange."""
+TOKENS_ADDED = "TokensAddedToEpochRange(uint256,uint256,uint256,uint96,uint96)"   # shardId indexed; data = start, end, amount, rem
+
+
+def pca_txs(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int) -> set:
+    """Transactions in which the chain's PublishingConviction contract logged anything (a settlement, a sweep, a
+    PCA-covered publish): the TokensAddedToEpochRange events in them are a Publishing Conviction Account's committed
+    TRAC reaching the staker pool, not a publisher paying at the time. Gnosis logs thousands of CostCovered events, so
+    the scan uses the chain's smaller `pca_log_step`."""
     c = spec["chains"][ch]
-    t = topic("TokensAddedToEpochRange(uint256,uint256,uint256,uint96,uint96)")
-    ev = rpcs[ch].logs(addrs[ch][c["fee_storage"]], [t], lo, hi, c["log_step"])
+    if not c.get("pca"):
+        return set()
+    step = c.get("pca_log_step", c["log_step"])
+    return {x["transactionHash"] for x in rpcs[ch].logs(addrs[ch][c["pca"]], [], lo, hi, step)}
+
+
+def fee_split(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock, pca=()) -> tuple:
+    """({day: TRAC paid by publishers, on the day paid}, [(startEpoch, endEpoch, TRAC, tx)] of the PCA transactions)
+    from one scan of EpochStorageV8 TokensAddedToEpochRange (shardId indexed; data = start, end, tokenAmount, rem)."""
+    c = spec["chains"][ch]
+    ev = rpcs[ch].logs(addrs[ch][c["fee_storage"]], [topic(TOKENS_ADDED)], lo, hi, c["log_step"])
     days: dict = {}
+    ranges: list = []
     for x in ev:
         d = x["data"][2:]
         amount = int(d[128:192], 16) / 1e18                  # tokenAmount (third data word)
+        if x["transactionHash"] in pca:
+            ranges.append((int(d[0:64], 16), int(d[64:128], 16), amount, x["transactionHash"]))
+            continue
         day = clock.day(int(x["blockNumber"], 16))
         days[day] = days.get(day, 0.0) + amount
-    return days
+    return days, ranges
+
+
+def fee_events(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock, exclude=()) -> dict:
+    """{day: TRAC credited to the staker reward pool by publishers} — fee_split's first part."""
+    return fee_split(spec, rpcs, addrs, ch, lo, hi, clock, exclude)[0]
+
+
+def chronos(spec: dict, rpcs: dict, addrs: dict, ch: str) -> tuple:
+    """(startTime, epochLength) of the chain's Chronos: epoch e covers [start + (e-1)·L, start + e·L) (getCurrentEpoch
+    = 23 on 2026-11-30 with start 2025-01-14 00:00 UTC and L = 30 days: the 1-based reading checks)."""
+    c = addrs[ch][spec["chains"][ch]["chronos"]]
+    return int(rpcs[ch].eth_call(c, "startTime()"), 16), int(rpcs[ch].eth_call(c, "epochLength()"), 16)
+
+
+def pca_schedule(ranges: list, start: int, length: int) -> dict:
+    """{day: TRAC} — each PCA credit spread as the protocol books it: evenly over the epochs of its range, and each
+    epoch's share evenly over that epoch's days (an epoch is 30 whole UTC days from a midnight start). The whole term
+    is returned, future days included; a caller keeps the days it may store."""
+    out: dict = {}
+    per_day = 86400
+    for s, e, amount, _h in ranges:
+        n = e - s + 1
+        for ep in range(s, e + 1):
+            t0 = start + (ep - 1) * length
+            days = length // per_day
+            for k in range(days):
+                d = datetime.fromtimestamp(t0 + k * per_day, tz=timezone.utc).strftime("%Y-%m-%d")
+                out[d] = out.get(d, 0.0) + amount / n / days
+    return out
 
 
 def reward_events(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock) -> dict:
@@ -311,7 +364,7 @@ class OriginTrailChain:
         end = str((day0 - pd.Timedelta(days=1)).date())
         start = str((day0 - pd.Timedelta(days=window)).date())
         prices = self._prices if self._prices is not None else llama_prices(spec["coingecko_id"], start, end)
-        rows = {"fees": {}, "rewards": {}}
+        rows = {"fees": {}, "rewards": {}, "pca": {}}
         first = None
         for ch, c in spec["chains"].items():
             r = rpcs[ch]
@@ -319,11 +372,22 @@ class OriginTrailChain:
             lo = max(head - int(c["window_blocks"]), c.get("first_readable_block", 1))
             clock = Clock(r, lo, head, c["anchor_every"])
             first = max(first or clock.day(lo), clock.day(lo))
-            for key, fn in (("fees", fee_events), ("rewards", reward_events)):
-                for d, v in fn(spec, rpcs, addrs, ch, lo, head, clock).items():
-                    rows[key][d] = rows[key].get(d, 0.0) + v
+            # PCA settlements since the chain's first readable PCA block: booked on the protocol's epoch schedule
+            p0 = min(lo, c.get("pca_from_block", lo))         # a settlement long before the window still pays into it
+            txs = pca_txs(spec, rpcs, addrs, ch, p0, head)
+            fees, ranges = fee_split(spec, rpcs, addrs, ch, p0, head, Clock(r, p0, head, c["anchor_every"] * 4), txs)
+            for d, v in pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)).items():
+                rows["pca"][d] = rows["pca"].get(d, 0.0) + v
+            for d, v in fees.items():
+                rows["fees"][d] = rows["fees"].get(d, 0.0) + v
+            for d, v in reward_events(spec, rpcs, addrs, ch, lo, head, clock).items():
+                rows["rewards"][d] = rows["rewards"].get(d, 0.0) + v
         cal = pd.date_range(max(first, start), end)         # the days every chain's window covers
-        for key, metric, what in (("fees", "trac_publish_fees_tokens", "EpochStorageV8.TokensAddedToEpochRange"),
+        pv = [(d, rows["pca"].get(str(d.date()), 0.0)) for d in cal]
+        if pv:
+            out.add(tidy(pv, name, "trac_pca_schedule_tokens", f"{SOURCE}:{PCA_WHAT}{PCA_PARTIAL}", TIER), SOURCE, name,
+                    f"trac_pca_schedule_tokens: {len(pv)} days to {end} (issuer-funded, not outside demand)", TIER)
+        for key, metric, what in (("fees", "trac_publish_fees_tokens", FEE_WHAT),
                                   ("rewards", "trac_staker_rewards_tokens", "StakingV10.RewardsClaimed")):
             vals = [(d, rows[key].get(str(d.date()), 0.0)) for d in cal]
             if not vals:
@@ -366,6 +430,90 @@ def _eth_block_at(rpc: Rpc, ts: int) -> int:
     return b
 
 
+def fee_and_pca(spec: dict, rpcs: dict, addrs: dict, bounds: dict, clocks: dict) -> tuple:
+    """({chain: {day: outside fees}}, {chain: {day: PCA schedule}}) over each chain's (lo, hi) block bounds. A PCA
+    transaction's TokensAddedToEpochRange events are left out of the fees and booked on the protocol's epoch schedule
+    instead (R36: Gnosis PCA #1-11, 11 x ~1,000,000 TRAC settled 2026-07-09 — issuer-funded, not outside demand)."""
+    fees, pca = {}, {}
+    for ch in spec["chains"]:
+        txs = pca_txs(spec, rpcs, addrs, ch, *bounds[ch])
+        fees[ch], ranges = fee_split(spec, rpcs, addrs, ch, *bounds[ch], clocks[ch], txs)
+        pca[ch] = pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch))
+    return fees, pca
+
+
+def flow_rows(spec: dict, fees: dict, rewards: dict, pca: dict, start_day: dict, prices: dict, day0: str,
+              asof: str) -> list:
+    """[(metric, day, value, source)] — the daily fee, PCA-schedule and reward rows of the dump, day0..asof (no day
+    after the as-of is stored, the PCA schedule's later days included)."""
+    rows = []
+    px_src = "price[defillama_coins coingecko:origintrail]"
+    for key, metric, ev in (("fees", "trac_publish_fees_tokens", fees), ("pca", "trac_pca_schedule_tokens", pca),
+                            ("rewards", "trac_staker_rewards_tokens", rewards)):
+        what = {"fees": FEE_WHAT, "pca": PCA_WHAT, "rewards": "StakingV10.RewardsClaimed"}[key]
+        for d in pd.date_range(day0, asof):
+            ds = str(d.date())
+            part = [ch for ch in ("gnosis", "base") if start_day[ch] > ds]
+            if "gnosis" in part:
+                continue                                   # before V10's first event on Gnosis: nothing was read
+            v = sum(ev.get(ch, {}).get(ds, 0.0) for ch in spec["chains"])
+            src = f"{SOURCE}:{what}[base,gnosis]" + (
+                PCA_PARTIAL if key == "pca" else (f":PARTIAL[base not read before {start_day['base']}]" if part else ""))
+            rows.append((metric, ds, v, src))
+            if ds in prices and key != "pca":
+                if key == "fees":
+                    rows.append(("fees_usd", ds, v * prices[ds], f"{SOURCE}:{metric}*{px_src}"))
+                    rows.append(("revenue_usd", ds, v * prices[ds], f"{SOURCE}:{metric}*{px_src}"))
+                else:
+                    rows.append(("trac_staker_rewards_usd", ds, v * prices[ds], f"{SOURCE}:{metric}*{px_src}"))
+    return rows
+
+
+def refresh_flows(path: str) -> dict:
+    """R36: rewrite ONLY the fee / PCA-schedule rows of an existing dump (fixtures/real_origintrail.json), from fresh
+    event reads to its as-of and the dump's own price rows; every other row (rewards, supply, stake, market data,
+    prices) stays exactly as it was."""
+    from pathlib import Path
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    asof = payload["meta"]["asof"]
+    spec = config.PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]
+    rpcs = {ch: Rpc(c["rpc"]) for ch, c in spec["chains"].items()}
+    addrs = resolve(spec, rpcs)
+    end = int(datetime.strptime(asof, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()) + 86399
+    clocks, bounds = {}, {}
+    for ch, c in spec["chains"].items():
+        first = c["first_readable_block"] if ch == "base" else 46_800_000
+        clocks[ch] = Clock(rpcs[ch], first, rpcs[ch].head(), c["anchor_every"] * 2)
+        bounds[ch] = (first, clocks[ch].block_at(end))
+    fees, pca = fee_and_pca(spec, rpcs, addrs, bounds, clocks)
+    start_day = {ch: clocks[ch].day(bounds[ch][0]) for ch in spec["chains"]}
+    old = payload["metrics"]
+    flows = ("trac_publish_fees_tokens", "fees_usd", "revenue_usd", "trac_pca_schedule_tokens")
+    prices = {r["date"]: r["value"] for r in old if r["metric"] == "price_usd"}
+    day0 = min(r["date"] for r in old if r["metric"] == "trac_publish_fees_tokens")
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    new = [{"date": ds, "metric": m, "value": float(v), "source": src, "tier": TIER, "fetched_at": stamp}
+           for m, ds, v, src in flow_rows(spec, fees, {ch: {} for ch in spec["chains"]}, pca, start_day, prices, day0,
+                                          asof) if m in flows]
+    # in place: a row whose value is unchanged keeps its fetched_at; changed rows take the new value, source and stamp;
+    # rows that did not exist before (the PCA schedule) are appended — the dump's row order is kept
+    fresh = {(r["date"], r["metric"]): r for r in new}
+    out = []
+    for r in old:
+        k = (r["date"], r["metric"])
+        if r["metric"] not in flows:
+            out.append(r)
+        elif k in fresh:
+            n = fresh.pop(k)
+            out.append(r if (abs(n["value"] - r["value"]) <= 1e-9 * max(1.0, abs(r["value"]))
+                             and n["source"] == r["source"]) else n)
+    payload["metrics"] = out + sorted(fresh.values(), key=lambda r: (r["metric"], r["date"]))
+    payload["meta"]["counts"]["metrics"] = len(payload["metrics"])
+    payload["meta"]["r36_flows_refreshed_at"] = stamp
+    Path(path).write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
+    return payload
+
+
 def build_dump(asof: str, path: str, base_first_day: str = "2026-09-08") -> dict:
     """fixtures/real_origintrail.json from reads made NOW: every row is dated on or before `asof` (the 15 dumps' common
     as-of — a later row would move every frozen project's cells), read from the chain at that day's close, or from the
@@ -402,33 +550,17 @@ def build_dump(asof: str, path: str, base_first_day: str = "2026-09-08") -> dict
     cache = Path(os.environ.get("TOKEN_METRICS_OT_CACHE", "")) if os.environ.get("TOKEN_METRICS_OT_CACHE") else None
     if cache and cache.exists():                           # a re-run after a failed phase reuses the event reads
         c = json.loads(cache.read_text())
-        fees, rewards, start_day = c["fees"], c["rewards"], c["start_day"]
+        fees, rewards, start_day, pca = c["fees"], c["rewards"], c["start_day"], c.get("pca", {})
     else:
-        fees = {ch: fee_events(spec, rpcs, addrs, ch, *bounds[ch], clocks[ch]) for ch in spec["chains"]}
+        fees, pca = fee_and_pca(spec, rpcs, addrs, bounds, clocks)
         rewards = {ch: reward_events(spec, rpcs, addrs, ch, *bounds[ch], clocks[ch]) for ch in spec["chains"]}
         start_day = {ch: clocks[ch].day(bounds[ch][0]) for ch in spec["chains"]}
         if cache:
-            cache.write_text(json.dumps({"fees": fees, "rewards": rewards, "start_day": start_day}))
+            cache.write_text(json.dumps({"fees": fees, "rewards": rewards, "start_day": start_day, "pca": pca}))
     prices = llama_prices(spec["coingecko_id"], "2025-10-14", asof)
     day0 = min(min(d) for d in list(fees.values()) + list(rewards.values()) if d)
-    cal = pd.date_range(day0, asof)
-    for key, metric, ev in (("fees", "trac_publish_fees_tokens", fees), ("rewards", "trac_staker_rewards_tokens", rewards)):
-        what = "EpochStorageV8.TokensAddedToEpochRange" if key == "fees" else "StakingV10.RewardsClaimed"
-        for d in cal:
-            ds = str(d.date())
-            part = [ch for ch in ("gnosis", "base") if start_day[ch] > ds]
-            if "gnosis" in part:
-                continue                                   # before V10's first event on Gnosis: nothing was read
-            v = sum(ev[ch].get(ds, 0.0) for ch in spec["chains"])
-            src = f"{SOURCE}:{what}[base,gnosis]" + (f":PARTIAL[base not read before {start_day['base']}]" if part else "")
-            add(metric, ds, v, src)
-            if ds in prices:
-                if key == "fees":
-                    add("fees_usd", ds, v * prices[ds], f"{SOURCE}:{metric}*price[defillama_coins coingecko:origintrail]")
-                    add("revenue_usd", ds, v * prices[ds], f"{SOURCE}:{metric}*price[defillama_coins coingecko:origintrail]")
-                else:
-                    add("trac_staker_rewards_usd", ds, v * prices[ds],
-                        f"{SOURCE}:{metric}*price[defillama_coins coingecko:origintrail]")
+    for r in flow_rows(spec, fees, rewards, pca, start_day, prices, day0, asof):
+        add(*r)
     # ---- staked, at each day's close, only where every leg is readable
     for d in pd.date_range(base_first_day, asof):
         ds = str(d.date())
@@ -505,6 +637,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="OriginTrail (TRAC): write fixtures/real_origintrail.json from public-chain reads")
     ap.add_argument("--dump", metavar="PATH", default="fixtures/real_origintrail.json")
     ap.add_argument("--asof", default="2026-10-13", help="the 15 dumps' common as-of date")
+    ap.add_argument("--refresh-flows", action="store_true",
+                    help="R36: rewrite only the fee / PCA-schedule rows of the existing dump at --dump")
     a = ap.parse_args()
+    if a.refresh_flows:
+        out = refresh_flows(a.dump)
+        print(a.dump, out["meta"]["counts"])
+        raise SystemExit(0)
     out = build_dump(a.asof, a.dump)
     print(a.dump, out["meta"]["counts"])
