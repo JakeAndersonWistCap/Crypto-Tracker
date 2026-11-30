@@ -22,6 +22,11 @@ Blank cells are days Artemis has no figure for; they are left out and counted in
 LOCAL FILES ONLY — no network. The Artemis API (/asset) answered HTTP 410 without a key
 (2026-09-30); the route is RETIRED (Round G7 item 8, Jake 2026-10-19: no key will be bought). A key in .env is
 ignored and said once. The CSV is Ethereum's history; fetch/settlement_rebuild.py is the forward route.
+
+R36 LANE 2 (Jake 2026-11-30): the same importer reads the other exports declared in config.ARTEMIS_SERIES — Solana's
+P2P Transfer Volume (the P2P leg of its settlement, to 2026-08-25) and Burns Native (gross_burn_tokens before our own
+burn read, a declared handover; every day into the cross-check series). Those files ARE committed (data/artemis/, Jake's
+instruction); the Settlement Volume exports stay uncommitted (.gitignore).
 """
 from __future__ import annotations
 
@@ -86,12 +91,40 @@ def parse(path: Path, artemis_name: str) -> tuple[list[tuple], int] | str:
     return pts, int(blank.sum())
 
 
+def parse_column(path: Path, column: str) -> tuple[list[tuple], int] | str:
+    """R36: ([(date, value)], n_blank) from an export whose value column must be exactly `column`, or why it is refused
+    (the same rules as parse: a bad date, a non-number, a negative or a duplicated day refuses the whole file)."""
+    try:
+        df = pd.read_csv(path, encoding="utf-8-sig")
+    except Exception as e:  # noqa: BLE001
+        return f"{path.name} did not read as CSV: {e}"
+    cols = [str(c).strip().lstrip("﻿") for c in df.columns]
+    if len(cols) != 2 or cols[0] != "DateTime" or cols[1] != column:
+        return f"{path.name}: columns {cols}, not ['DateTime', {column!r}] — another series is never mixed in"
+    df.columns = ["DateTime", "value"]
+    dates = pd.to_datetime(df["DateTime"], errors="coerce", utc=True)
+    if dates.isna().any():
+        return f"{path.name}: {int(dates.isna().sum())} DateTime value(s) do not parse"
+    raw = df["value"]
+    blank = raw.isna() | (raw.astype(str).str.strip() == "")
+    vals = pd.to_numeric(raw.astype(str).str.replace(",", "", regex=False), errors="coerce")
+    if (~blank & vals.isna()).any():
+        return f"{path.name}: {int((~blank & vals.isna()).sum())} value(s) are not numbers"
+    if (vals[~blank] < 0).any():
+        return f"{path.name}: a negative value on {int((vals[~blank] < 0).sum())} day(s)"
+    days = dates.dt.tz_convert(None).dt.normalize()
+    if days[~blank].duplicated().any():
+        return f"{path.name}: {int(days[~blank].duplicated().sum())} duplicated day(s)"
+    return sorted(zip(days[~blank], vals[~blank].astype(float))), int(blank.sum())
+
+
 class ArtemisCSV:
     SOURCE = SOURCE
     TIER = TIER
 
-    def __init__(self, root: Path | None = None, **_ignored):
+    def __init__(self, root: Path | None = None, stored_long=None, **_ignored):
         self.root = Path(root) if root else ROOT
+        self.stored_long = stored_long          # R36: where our own read of a handed-over series starts
 
     def folders(self) -> list[Path]:
         """Where exports are looked for, in order: $TOKEN_METRICS_ARTEMIS_DIR if set, else the repo
@@ -160,5 +193,66 @@ class ArtemisCSV:
                    f"not the run's window); last date {age} day(s) ago"
                    + (f" — STALE beyond {spec['stale_after_days']} days: re-export" if age > spec["stale_after_days"] else ""))
             # ON THE CONSOLE TOO (Jake, 2026-09-30 17:21): the path, rows read and date range
+            log.info("artemis_csv %s: %s", name, msg)
+            out.add(frame, SOURCE, name, msg, TIER)
+        self.run_series(projects, out)
+
+    # ===== R36 LANE 2 (Jake 2026-11-30): THE OTHER EXPORTS — config.ARTEMIS_SERIES (Solana P2P transfer volume, burns).
+    # The same rules as above: the whole file every run, the exact column or nothing, a bad date / negative / non-number
+    # refuses the file. A series handed over to our own read (`handover_to`) is written into its metric only BEFORE our
+    # read's first stored day (the store decides; config `handover_on` when the store holds none) — the two never share
+    # a day; every day goes to the cross-check metric. A 0 where `zero_is_unknown` is a day not indexed: not stored.
+    def _first_own_day(self, name: str, metric: str, point: str):
+        from .base import _measuring_point                                  # noqa: PLC0415
+        st = self.stored_long
+        if st is None or getattr(st, "empty", True):
+            return None
+        g = st[(st["project"] == name) & (st["metric"] == metric)]
+        if g.empty:
+            return None
+        g = g[g["source"].astype(str).map(_measuring_point) == _measuring_point(point)]
+        return pd.to_datetime(g["date"]).min().normalize() if not g.empty else None
+
+    def run_series(self, projects: list[dict], out):
+        names = {p["name"] for p in projects}
+        for (name, _key), spec in getattr(config, "ARTEMIS_SERIES", {}).items():
+            if name not in names:
+                continue
+            path = next((d / spec["file"] for d in self.folders() if (d / spec["file"]).is_file()), None)
+            if path is None:
+                why = f"no Artemis export {spec['file']!r} in {', '.join(str(d) for d in self.folders())}"
+                out.skipped(SOURCE, name, f"{spec['metric']}: {why}", TIER)
+                out.gap(name, spec["metric"], reason=why, tiers_attempted="5",
+                        suggestion=f"Put Artemis's {spec['column']} export in data/artemis/ ({spec['file']}).")
+                continue
+            got = parse_column(path, spec["column"])
+            if isinstance(got, str):
+                out.fail(SOURCE, name, f"{spec['metric']}: {got}. NOTHING STORED.", TIER)
+                continue
+            pts, blank = got
+            zeros = [d for d, v in pts if v == 0] if spec.get("zero_is_unknown") else []
+            pts = [(d, v) for d, v in pts if d < today() and not (spec.get("zero_is_unknown") and v == 0)]
+            if not pts:
+                out.fail(SOURCE, name, f"{spec['metric']}: {path} holds no usable day", TIER)
+                continue
+            note = (f"{len(pts)} day(s) {pts[0][0].date()}..{pts[-1][0].date()}, {blank} blank"
+                    + (f", {len(zeros)} zero day(s) NOT stored (unknown, never 0: "
+                       f"{zeros[0].date()}..{zeros[-1].date()})" if zeros else ""))
+            main = pts
+            if spec.get("xcheck_metric"):
+                xf = tidy(pts, name, spec["xcheck_metric"], spec["label"], TIER)
+                out.add(xf, SOURCE, name, f"{spec['xcheck_metric']} = {spec['label']}: read {path} — {note} "
+                                          f"(cross-check, never summed)", TIER)
+            if spec.get("handover_to"):
+                own = self._first_own_day(name, spec["metric"], spec["handover_to"])
+                cut = own if own is not None else pd.Timestamp(spec["handover_on"])
+                main = [(d, v) for d, v in pts if d < cut]
+                note += (f"; into {spec['metric']} only before {cut.date()} ("
+                         + ("our own read's first stored day" if own is not None else "config handover_on")
+                         + f", declared handover to {spec['handover_to']}): {len(main)} day(s)")
+            if not main:
+                continue
+            frame = tidy(main, name, spec["metric"], spec["label"], TIER)
+            msg = f"{spec['metric']} = {spec['label']}: read {path} — {note}"
             log.info("artemis_csv %s: %s", name, msg)
             out.add(frame, SOURCE, name, msg, TIER)

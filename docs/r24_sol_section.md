@@ -1,5 +1,9 @@
 ## Solana (SOL) — R24, A1 Infrastructure + A4 Permanent burn (A3 does not apply)
 
+> **R36 lane 2 (2026-11-30):** settlement, burn and issuance history are now wired. Settlement is Artemis's P2P CSV to
+> 2026-08-25 plus DefiLlama DEX. Burns before our own read come from Artemis Burns Native. Issuance before our own read
+> comes from Trillium's epoch rewards. See docs/r36_solana_history.md. The table below is the R24 read.
+
 Read 2026-11-26 from the keyless public RPC (`api.mainnet-beta.solana.com`, via `fetch/solana.SolanaRPC`, methods added; tier
 `solana_rpc`) and DefiLlama. Dump: `fixtures/real_solana.json` (flag `asof_exempt`: a later read than the 2026-10-13 vintage the
 frozen projects are pinned to, so it does not set the build's as-of; `tests/real_dump.build_asof`). **Every chain read is

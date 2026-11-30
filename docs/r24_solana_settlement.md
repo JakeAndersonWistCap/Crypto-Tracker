@@ -1,6 +1,6 @@
 # Solana settlement volume: the P2P transfer leg (R24, 2026-11-26)
 
-**Status: `settlement: P2P transfer leg has no free source — Jake decides on billing`.** The settlement cell and the A1 key
+**Status (R36, 2026-11-30): SUPERSEDED — the P2P leg is Artemis's CSV export to 2026-08-25, then a labelled gap ("P2P source pending: Artemis stopped 2026-08-25"); docs/r36_solana_history.md.** Was: `settlement: P2P transfer leg has no free source — Jake decides on billing`. The settlement cell and the A1 key
 stay a labelled gap. Nothing billed was called; no authentication was used; no number below was measured by a query.
 
 Settlement volume (Artemis definition) = DEX volume + NFT trading + P2P transfers.

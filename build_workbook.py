@@ -12665,7 +12665,9 @@ def _settlement_end_text(name: str) -> str:
     src = g["source"].astype(str)
     reb, csv = g[src.str.startswith("derived:settlement_rebuild")], g[~src.str.startswith("derived:settlement_rebuild")]
     if reb.empty:
-        return ""
+        # R36 (Solana): a declared settlement gap after the series' last day is said beside the date
+        gap = (config.PROJECT_BY_NAME.get(name) or {}).get("settlement_gap")
+        return f'&" — after it: {gap}"' if gap else ""
     end = pd.to_datetime(csv["date"]).max() if not csv.empty else None
     v = SETTLEMENT_VALIDATION.get(name) or {}
     return (f'&" — Artemis CSV to {end.date() if end is not None else "?"}, then the rebuild (DEX + NFT + P2P) to '

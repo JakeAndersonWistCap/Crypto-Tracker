@@ -684,6 +684,17 @@ def settlement_key(groups: dict, project: str, back_days: int = 0) -> tuple[floa
         return None, "no trailing-365-day settlement volume series" + _settlement_forms_on(groups, project, c)
     if c.empty:
         return None, "no circulating supply series"
+    # R36 (Solana, Jake 2026-11-30): A LEG THAT STOPPED AT ITS SOURCE IS A LABELLED GAP — where the project declares one
+    # (config settlement_gap) and the settlement series has stopped (its last day more than SETTLEMENT_LIVE_DAYS before
+    # circulating's), the key as of now is that gap: never a figure carried forward from the series' last day
+    import config                                          # noqa: PLC0415
+    gap = (config.PROJECT_BY_NAME.get(project) or {}).get("settlement_gap")
+    if back_days == 0 and gap and (c.index.max() - s.index.max()).days > SETTLEMENT_LIVE_DAYS:
+        v, why = settlement_key(groups, project, back_days=-1)
+        last = (f"its last measurable value {v:+.1%} ({why}) is not carried forward" if v is not None
+                else f"at that day: {why}")
+        return None, f"{gap} — the settlement series stops {s.index.max().date()}; {last}"
+    back_days = max(back_days, 0)
     end = s.index.max() - pd.Timedelta(days=back_days)
     if end not in s.index:
         return None, (f"no trailing-365-day settlement volume on {end.date()} (the quarter's end); held from "

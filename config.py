@@ -52681,3 +52681,139 @@ for _u in UNAVAILABLE:
 declare_later_move("Aerodrome", "audit|CP Comparability|Max supply (tokens)", "none: tail emission, no hard cap",
                    "R32 lane C (Jake 2026-11-30): the closure names its reason on the cell — AERO mints a tail emission "
                    "(Minter.sol tailEmissionRate) and has no hard cap", "2026-11-30")
+
+
+# =====================================================================================================================
+# ===== R36 LANE 2 — SOLANA HISTORY (Jake 2026-11-30): Artemis CSV exports (P2P transfer volume, burns, total staked),
+# DefiLlama's full DEX history, and the issuance history by epoch (Trillium, keyless). docs/r36_solana_history.md.
+# =====================================================================================================================
+_R36S = "Jake 2026-11-30 (R36 lane 2, Solana)"
+# THE EXPORTS: committed in data/artemis/ (Jake's instruction; the Settlement Volume files stay uncommitted). Read at run
+# time by fetch/artemis.ArtemisCSV (the same importer, one more pass over ARTEMIS_SERIES), the whole file every run.
+# The value column must be exactly the named one; any other header stores nothing (one definition, never mixed).
+# Chain Spot Volume and Total Economic Activity were exported too and are NOT used anywhere (Jake).
+ARTEMIS_SERIES = {
+    ("Solana", "p2p"): {
+        "file": "Solana - P2P Transfer Volume.csv", "column": "Solana - P2P Transfer Volume",
+        "metric": "p2p_transfer_volume_usd", "label": "artemis:p2p_transfer_volume (CSV export, Jake 2026-11-30)",
+        "unit": "usd", "first_day": "2020-10-07", "last_day": "2026-08-25",
+        "why": "the P2P leg of settlement (DEX from DefiLlama + P2P from Artemis on the days both hold); Artemis's "
+               "series stops 2026-08-25 (the same day its Ethereum P2P stopped) — after it the leg is a labelled gap",
+    },
+    ("Solana", "burns"): {
+        "file": "Solana - Burns Native.csv", "column": "Solana - Burns Native",
+        "metric": "gross_burn_tokens", "label": "artemis:burns_native (CSV export, Jake 2026-11-30)",
+        "unit": "tokens", "first_day": "2020-03-16", "last_day": "2026-11-29",
+        # every day into the cross-check series; into gross_burn_tokens only BEFORE our own burn read's first stored
+        # day (the declared handover below) — the two are never on one day and never summed
+        "xcheck_metric": "solana_burn_artemis_tokens",
+        "handover_to": "derived:defillama_burned_fee_revenue/price",
+        "handover_on": "2025-11-27",      # our own read's first day in fixtures/real_solana.json; a live store decides
+        # A ZERO IS NOT A MEASURED BURN ON SOLANA: every block burns half its base fees (vote transactions included), so
+        # a day of 0 is a day Artemis did not index — unknown, never 0, not stored (2020-03-17..2020-10-06, 204 days)
+        "zero_is_unknown": True,
+        # the overlap, read 2026-11-30 on the 364 days both hold (2025-11-27..2026-11-25): never summed
+        "checked": {"days": 364, "ours_sol": 254_205.6, "artemis_sol": 266_837.6, "ratio": 0.953,
+                    "ratio_last_90d": 0.967, "daily_ratio_range": (0.778, 1.079), "daily_ratio_median": 0.952},
+    },
+}
+# Total Staked (Native): CROSS-CHECK ONLY, not stored (Jake). Against getVoteAccounts' activated stake:
+SOLANA_STAKE_XCHECK = {
+    "file": "Solana - Total Staked Native.csv", "column": "Solana - Total Staked (Native)", "decided": _R36S,
+    "checked": [
+        {"day": "2026-11-26", "artemis": 423_701_484.91, "ours": 423_675_927.0,
+         "ours_source": "solana_rpc:getVoteAccounts.activatedStake (stored, fixtures/real_solana.json)", "gap_pct": -0.006},
+        {"day": "2026-11-29 (Artemis) / 2026-11-30 21:27 UTC (ours, not stored)", "artemis": 424_553_872.33,
+         "ours": 424_590_317.02, "ours_source": "getVoteAccounts, current + delinquent", "gap_pct": 0.009},
+    ],
+    "verdict": "the same figure to 0.01% — Artemis's series is the chain's activated stake; not stored, nothing summed",
+}
+# Circulating: getSupply.circulating = the issuer's figure; CoinGecko's is the same number (cross-check only).
+SOLANA_CIRC_XCHECK = {
+    "decided": _R36S,
+    "getsupply_2026_11_30": 592_540_378.82, "coingecko_2026_11_30": 592.54e6,
+    "verdict": "equal to CoinGecko's reported precision (592.54M); the circulating cell keeps the issuer's figure",
+}
+METRICS["p2p_transfer_volume_usd"]["only_projects"] = tuple(dict.fromkeys(
+    (*METRICS["p2p_transfer_volume_usd"]["only_projects"], "Solana")))
+METRICS["solana_burn_artemis_tokens"] = {
+    "label": "SOL burned per day as Artemis reports it (Burns Native, CSV export, Jake 2026-11-30) — CROSS-CHECK of "
+             "gross_burn_tokens over the days our own read holds; its days before our read ARE gross_burn_tokens' "
+             "first leg (declared handover). Never summed with it",
+    "kind": "flow", "unit": "tokens", "archetypes": [4], "tiers": [5], "sanity_min": 0, "sanity_max": 1e6,
+    "only_projects": _SOL_ONLY}
+BURN_NOT_IN_NET[("Solana", "solana_burn_artemis_tokens")] = (
+    "Artemis's burn, a cross-check of gross_burn_tokens (its days before our own read are gross_burn_tokens' first leg) "
+    "— the same SOL, never summed with it")
+BURN_NOT_IN_NET[("Solana", "solana_burn_observed_tokens_per_day")] = (
+    "the chain's fall of total supply over a 45 s window, MODELLED to a day — a cross-check of gross_burn_tokens")
+# THE ISSUANCE HISTORY BY EPOCH (keyless): Trillium's epoch_data API (api.trillium.so, CC BY 4.0, "Fueled By Trillium")
+# serves, per epoch, the inflation rewards paid to validators and to delegators — the actual rewards the chain created,
+# summed from the reward records, not rate x supply. One call per epoch (~230 for a year). Each epoch's total is spread
+# over its own block-time span (its first block to the next epoch's first block) and summed per UTC day — the same
+# per-day basis as our own read (EpochRewards total ÷ the epoch's measured days); a day is stored only where held epochs
+# cover all of it. Public RPC routes were weighed and refused: getInflationReward is per account; the EpochRewards
+# sysvar holds only the latest epoch; getBlock rewards since partitioned rewards (SIMD-0118) are spread over hundreds of
+# blocks an epoch (tens of thousands of full-block calls a year). Backfill: solana_issuance_history.py.
+SOLANA_ISSUANCE_HISTORY = {
+    "project": "Solana", "metric": "gross_issuance_tokens",
+    "url": "https://api.trillium.so/epoch_data/{epoch}",
+    "field": "total_total_inflation_reward",
+    "parts": ("total_validator_inflation_rewards", "total_delegator_inflation_rewards"),
+    "label": "trillium:epoch_data.total_total_inflation_reward/epoch_span",
+    "user_agent": "token-metrics-check/1.0", "pause_s": 0.4,
+    "handover_to": "solana_rpc:EpochRewards.total_rewards/epoch_days",
+    # the check at the seam: our own EpochRewards read for epoch 1096 (2026-11-26) against Trillium's epoch 1096
+    "seam_check": {"epoch": 1096, "ours_sol": 61_874.88, "trillium_sol": 61_735.39, "gap_pct": -0.23,
+                   "note": "ours is the sysvar's total_rewards (the epoch's reward budget); Trillium sums what was paid "
+                           "to vote and stake accounts — the 0.23% is budget not paid out, never minted"},
+    "decided": _R36S,
+}
+SOURCE_REGISTER["api.trillium.so"] = {
+    "used_for": "R36: Solana's gross issuance history by epoch (epoch_data: validator + delegator inflation rewards)",
+    "paths": ["/epoch_data/{epoch}"],
+    "robots": "a public JSON API; ~240 calls once for the backfill, paced 0.4 s",
+    "terms": {"url": "https://legacy.trillium.so/pages/trillium-api-documentation.html#license",
+              "status": "CC BY 4.0, stated in every response (_Trillium_License); attribution 'Fueled By Trillium'"},
+    "licence": "CC BY 4.0", "key": None}
+PROJECT_BY_NAME["Solana"].setdefault("series_handover", {}).update({
+    "gross_burn_tokens": {
+        "ordered_points": ("artemis:burns_native (CSV export, Jake 2026-11-30)",
+                           "derived:defillama_burned_fee_revenue/price"),
+        "why": "Artemis's Burns Native before our own burn read's first stored day, then our own read (DefiLlama burned-"
+               "fee revenue ÷ the day's price, R24). The importer writes Artemis into gross_burn_tokens only before that "
+               "day, so the legs never share a day; the overlap is compared through solana_burn_artemis_tokens",
+        "declared": _R36S, "declared_on": "2026-11-30",
+        "overlap": {"a": "solana_burn_artemis_tokens", "a_label": "Artemis Burns Native",
+                    "b": "gross_burn_tokens", "b_point": "derived:defillama_burned_fee_revenue/price",
+                    "b_label": "our read: DefiLlama burned-fee revenue ÷ price",
+                    "tolerance_pct": 10.0, "min_days": 30,
+                    "if_not_passed": "two measuring points of one burn (Artemis counts SOL burned; ours converts "
+                                     "DefiLlama's USD at the day's price) — a change of basis at the seam, not a flow"},
+    },
+    "gross_issuance_tokens": {
+        "ordered_points": ("trillium:epoch_data.total_total_inflation_reward/epoch_span",
+                           "solana_rpc:EpochRewards.total_rewards/epoch_days"),
+        "why": "Trillium's per-epoch inflation rewards (paid) spread over each epoch's span before our own first read "
+               "(2026-11-26), then our EpochRewards read; the backfill writes only days before our first stored row",
+        "declared": _R36S, "declared_on": "2026-11-30",
+    },
+})
+# SETTLEMENT (A1 key): DEX (DefiLlama /overview/dexs/solana, from 2021-10-02) + P2P (Artemis CSV, to 2026-08-25) on the
+# days both hold — NEAR's rebuilt view (build_workbook._rebuilt_settlement_view). NFT is not in it (no free series).
+SOLANA_P2P_GAP = "P2P source pending: Artemis stopped 2026-08-25"
+PROJECT_BY_NAME["Solana"]["settlement_rebuild"] = {
+    "engine": "Artemis CSV", "days": 365,
+    "p2p_metric": "p2p_transfer_volume_usd", "dex_metric": "dex_volume_usd",
+    "label": "DefiLlama DEX + Artemis P2P (CSV to 2026-08-25); NFT not read",
+    "validation": "the P2P leg IS Artemis's own series; DEX is DefiLlama's, not Artemis's Dune dex.trades",
+    "decided": _R36S,
+}
+PROJECT_BY_NAME["Solana"]["settlement_gap"] = SOLANA_P2P_GAP + " (never 0, never carried; docs/r36_solana_history.md)"
+SOLANA_SETTLEMENT_GAP = SOLANA_P2P_GAP
+TRADING_THROUGHPUT["meaningful"]["Solana"] = (
+    "both, read apart: settlement = DefiLlama DEX + Artemis P2P to 2026-08-25 (" + SOLANA_P2P_GAP + "); "
+    "throughput = DefiLlama DEX only")
+TRADING_THROUGHPUT["chains"]["Solana"]["coverage"] = (
+    "DEX: DefiLlama /overview/dexs/solana (full history from 2021-10-02; read 2026-11-30). Perps: none read (paid "
+    "route). The P2P leg of settlement is Artemis's CSV to 2026-08-25 (R36)")
