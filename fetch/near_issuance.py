@@ -93,6 +93,35 @@ def walk(rpc, floor: pd.Timestamp, deadline: float | None = None, clock=time.mon
         start = int(rpc("validators", {"epoch_id": parent["header"]["epoch_id"]})["epoch_start_height"])
 
 
+def day_rows(archive, day, want=("gross_issuance_tokens", TREASURY_METRIC)) -> list[dict]:
+    """R32 B: ONE PAST DAY, for the catch-up — the epochs that began on `day`, walked back from the epoch of the next UTC
+    day's first block (archive.at; validators by epoch_id) on the archival RPC: the same walk and the same two figures
+    as the live read, the day COMPLETE (the walk passes below the day's start). Sources as live plus "[archival at block
+    N, day close]" (N = the day's closing block) and the `archive` marker. A day on which no epoch began stores
+    nothing (no mint that day is not a measured 0 the walk can prove — never written)."""
+    import config
+    day = pd.Timestamp(day).normalize()
+    nxt = archive.at(day + pd.Timedelta(days=1))
+    close = (int(nxt["prev_height"]) if nxt.get("prev_height") is not None
+             else int(archive.rpc("block", {"block_id": nxt["prev_hash"]})["header"]["height"]))
+    start = int(archive.rpc("validators", {"epoch_id": nxt["epoch_id"]})["epoch_start_height"])
+    eps, _cont, reached = walk(archive.rpc, day, None, start=start, treasury=TREASURY)
+    mine = [e for e in eps if e[0] == day]
+    if not reached or not mine:
+        return []
+    tag = f"[{len(mine)} epochs][archival at block {close}, day close]"
+    out = []
+    if "gross_issuance_tokens" in want:
+        out.append({"date": day, "project": "Near", "metric": "gross_issuance_tokens",
+                    "value": float(sum(e[1] for e in mine)),
+                    "source": config.mark_source(f"{SOURCE}:near_rpc:epoch_mint{tag}", "archive"), "tier": TIER})
+    if TREASURY_METRIC in want:
+        out.append({"date": day, "project": "Near", "metric": TREASURY_METRIC,
+                    "value": float(sum(e[3] for e in mine)),
+                    "source": config.mark_source(f"{SOURCE}:near_rpc:treasury_inflow{tag}", "archive"), "tier": TIER})
+    return out
+
+
 class NearIssuance:
     """Two passes a run: the TOP-UP from the current epoch back to the last stored day, then — with the budget left —
     the BACKFILL from where the last backfill stopped towards BACKFILL_DAYS ago. State in <cache>/near-issuance.json."""
@@ -138,7 +167,11 @@ class NearIssuance:
             through = now - pd.Timedelta(days=FIRST_PASS_DAYS) if first else pd.Timestamp(st["through"])
             top, cont, reached = walk(self.archive.rpc, through, deadline, treasury=TREASURY)
             epochs += top
-            if top and (reached or first):
+            # R32 B: a top-up the budget stopped ALSO moves `through` to its newest complete day. Before, it kept the
+            # old one, so a gap wider than one run's reach was re-walked from the head every run, stopped at the same
+            # epoch every time and never reached: its older days stayed holes for good. They are owed days now, and the
+            # catch-up reads each at the day's close (fetch/archive.near_past_catch_up, day_rows below).
+            if top:
                 st["through"] = str(max(e[0] for e in top).date())
             if first and (top or reached):
                 st["back_next"] = cont          # the backfill continues below where the first pass stopped

@@ -598,3 +598,117 @@ class NearNode:
                 f"{metric}={value:,.4f} — native NEAR summed over {len(accounts)} account(s) via "
                 f"view_account: {'; '.join(parts)}; inside [0, total_supply={supply:,.0f}]. A STOCK, "
                 f"not differenced." + (f" PARTIAL: {partial}" if partial else ""), TIER)
+
+
+# =====================================================================================================================
+# R32 B: THE PAST-DAY READ — each near_rpc series read again at a past day's CLOSING BLOCK on NEAR's archival RPC
+# =====================================================================================================================
+# The catch-up (fetch/archive.near_past_catch_up) fills an owed day of a series below with the SAME call its live read
+# makes at the head, at block_id = the day's closing block (the last block before the next UTC day's first block):
+# view_account balances, the staking pools' get_account, the protocol version and config. The source is the live
+# read's measuring point with "[archival at block N, day close]" and the `archive` marker. ALL OR NOTHING as live: one
+# account or pair that does not answer stores nothing for the day (a named hole, never 0, never carried).
+PAST_DAY_KINDS = ("near_view_account", "near_protocol_version", "near_protocol_config", "pool_stake", "liquid_set")
+
+
+def past_day_specs(p: dict) -> dict:
+    """{metric: (kind, read spec)} of the project's near_rpc series that have a past-day read."""
+    api = p.get("node_api") or {}
+    if api.get("kind") != KIND:
+        return {}
+    out = {}
+    for r in api.get("extra_reads") or []:
+        if r.get("kind") in PAST_DAY_KINDS and r.get("metric"):
+            out[r["metric"]] = (r["kind"], r)
+    for k in ("pool_stake", "liquid_set"):
+        if (api.get(k) or {}).get("metric"):
+            out[api[k]["metric"]] = (k, api[k])
+    return out
+
+
+def day_close_header(archive, day) -> dict:
+    """The header of `day`'s CLOSING block: the parent of the first block of the next UTC day (archive.at), checked to
+    lie inside the day."""
+    day = pd.Timestamp(day).normalize()
+    nxt = archive.at(day + pd.Timedelta(days=1))
+    hdr = archive.rpc("block", {"block_id": nxt["prev_hash"]})["header"]
+    lo = int(day.tz_localize("UTC").timestamp()) * 10 ** 9
+    t = int(hdr["timestamp"])
+    if not lo <= t < lo + 86_400 * 10 ** 9:
+        raise RuntimeError(f"the block before the next day's first ({nxt.get('height')}) is not inside {day.date()}")
+    return hdr
+
+
+def _tag(h) -> str:
+    return f"[archival at block {int(h)}, day close]"
+
+
+def past_day_row(p: dict, metric: str, kind: str, read: dict, hdr: dict, rpc) -> dict:
+    """One owed day of `metric` read at the closing block `hdr` through `rpc(method, params) -> result` (raises on a
+    JSON-RPC error). Returns the row; raises ValueError with why when nothing may be stored."""
+    api = p.get("node_api") or {}
+    h = int(hdr["height"])
+    scale = 10 ** int(api.get("yocto_exponent", 24))
+    supply = int(hdr["total_supply"]) / scale
+    day = pd.Timestamp(int(hdr["timestamp"]), unit="ns").normalize()
+
+    def row(value, src):
+        return {"date": day, "project": p["name"], "metric": metric, "value": float(value),
+                "source": config.mark_source(src, "archive"), "tier": TIER}
+
+    def bounded(value):
+        if not (0 <= value <= supply):
+            raise ValueError(f"{value:,.4f} is not inside [0, total_supply {supply:,.0f} at block {h}]")
+        return value
+
+    if kind in ("near_protocol_version", "near_protocol_config"):
+        res = rpc("EXPERIMENTAL_protocol_config", {"block_id": h})
+        if kind == "near_protocol_version":
+            v = parse_number((res or {}).get("protocol_version"))
+            if v is None:
+                raise ValueError(f"EXPERIMENTAL_protocol_config at block {h} gave no protocol_version")
+            return row(v, f"{SOURCE}:status.protocol_version[archival at block {h}, day close — "
+                          f"EXPERIMENTAL_protocol_config.protocol_version]")
+        raw = json_path_get({"result": res}, read["path"])
+        try:
+            num, den = (float(x) for x in raw)
+        except (TypeError, ValueError):
+            raise ValueError(f"EXPERIMENTAL_protocol_config at block {h} gave no [numerator, denominator] at "
+                             f"{read['path']}") from None
+        if den <= 0:
+            raise ValueError(f"{read['path']} at block {h} has a denominator {den}")
+        return row(num / den, f"{SOURCE}:protocol_config.{read['path'].split('.')[-1]}{_tag(h)}")
+    if kind == "pool_stake":
+        field, raw = read.get("field", "staked_balance"), 0
+        if not read.get("pairs"):
+            raise ValueError("no pairs declared")
+        for _owner, who, pool in read["pairs"]:
+            args = base64.b64encode(json.dumps({"account_id": who}).encode()).decode()
+            res = rpc("query", {"request_type": "call_function", "block_id": h, "account_id": pool,
+                                "method_name": read.get("method", "get_account"), "args_base64": args})
+            try:
+                raw += int(json.loads(bytes(res["result"]).decode())[field])
+            except (TypeError, ValueError, KeyError):
+                raise ValueError(f"{pool} get_account({who}) at block {h} gave no numeric {field}") from None
+        return row(bounded(raw / scale), f"{SOURCE}:pool_stake{_tag(h)}")
+    # view_account: the extra reads (amount, or amount + locked) and the liquid set (amount)
+    accounts = list(read.get("accounts") or ())
+    if not accounts:
+        raise ValueError("no accounts declared")
+    if kind == "liquid_set":
+        n_decl = read.get("point_accounts")
+        if len(set(accounts)) != len(accounts) or (n_decl is not None and int(n_decl) != len(accounts)):
+            raise ValueError(f"the account list does not match its measuring point {read.get('point')!r}")
+    fields = tuple(read.get("fields") or (read.get("field", "amount"),))
+    raw = 0
+    for acct in accounts:
+        res = rpc("query", {"request_type": "view_account", "account_id": acct, "block_id": h})
+        try:
+            raw += sum(int(str(res[f])) for f in fields)
+        except (TypeError, ValueError, KeyError):
+            raise ValueError(f"view_account {acct} at block {h} gave no numeric {'+'.join(fields)}") from None
+    value = bounded(raw / scale)
+    if kind == "liquid_set":
+        return row(value, f"{SOURCE}:{read.get('point') or 'liquid_set'}{_tag(h)}")
+    src = f"{SOURCE}:view_account{_tag(h)}"
+    return row(value, config.mark_source(src, "PARTIAL") if read.get("partial") else src)
