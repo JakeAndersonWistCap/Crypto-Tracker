@@ -107,8 +107,7 @@ ARCHETYPE_KEYS = {
 }
 
 # PARKED (P2a A8): shown greyed, outside the ranks, numbers visible; left out of the charts
-READER_PARKED = {"World Mobile": "PARKED — no further work on World Mobile until Jake reopens it (parked 2026-09-29); "
-                                 "its row is shown with its numbers, outside the ranks and the charts."}
+READER_PARKED: dict = {}   # R37 (Jake 2026-11-30): World Mobile unparked (was parked 2026-09-29)
 _AERO_PARK: dict = {}                       # this build's Aerodrome park reason (build_reader resets it with the as-of day)
 
 # STATE OF THE LAST BUILD — read by measuring_guard and the tests
