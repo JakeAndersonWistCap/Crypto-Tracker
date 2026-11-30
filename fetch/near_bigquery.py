@@ -109,8 +109,81 @@ NATIVE = "NEAR"
 WRAPPED = "wrap.near"
 
 
+# R32: the native leg's raw deposit string comes from ONE expression in sql/near/bigquery_p2p_daily.sql, on the line
+# marked `-- @native_deposit_expr`. config.NEAR_P2P_HISTORY['native_deposit_expr'] replaces it (e.g. an exact yocto
+# field once `near_p2p_history.py probe --sample` shows one); unset, the SQL file's own text is sent unchanged.
+P2P_SQL = "bigquery_p2p_daily.sql"
+DEPOSIT_MARK = "-- @native_deposit_expr"
+DEFAULT_DEPOSIT_EXPR = "JSON_VALUE(ra.args, '$.deposit')"
+_EXPR_OK = re.compile(r"[A-Za-z0-9_.,'$() \[\]]+")
+
+
+def native_deposit_expr() -> str:
+    """The configured expression for the native leg's raw deposit string (a STRING per receipt_actions row `ra`).
+    ValueError for anything but a plain expression (no comment, statement end, backtick or quote other than ')."""
+    import config                                          # noqa: PLC0415
+    e = str((getattr(config, "NEAR_P2P_HISTORY", {}) or {}).get("native_deposit_expr") or DEFAULT_DEPOSIT_EXPR).strip()
+    if not _EXPR_OK.fullmatch(e) or "--" in e:
+        raise ValueError(f"config NEAR_P2P_HISTORY['native_deposit_expr'] {e!r}: only a plain expression over `ra` "
+                         f"(letters, digits, _ . , ' $ ( ) [ ] and spaces)")
+    return e
+
+
+def with_deposit_expr(sql: str, expr: str) -> str:
+    """The P2P query with the marked `dep` expression replaced. ValueError unless exactly one line carries the mark
+    as code `<expr> AS dep`."""
+    lines = sql.splitlines()
+    hits = [i for i, ln in enumerate(lines) if DEPOSIT_MARK in ln and " AS dep" in ln.split("--", 1)[0]]
+    if len(hits) != 1:
+        raise ValueError(f"{P2P_SQL}: expected one code line `<expr> AS dep  {DEPOSIT_MARK}`, found {len(hits)}")
+    code = lines[hits[0]].split("--", 1)[0]
+    indent = code[:len(code) - len(code.lstrip())]
+    lines[hits[0]] = f"{indent}{expr} AS dep  {DEPOSIT_MARK}"
+    return "\n".join(lines) + ("\n" if sql.endswith("\n") else "")
+
+
 def _sql(name: str) -> str:
-    return (SQL_DIR / name).read_text()
+    text = (SQL_DIR / name).read_text()
+    if name == P2P_SQL:
+        text = with_deposit_expr(text, native_deposit_expr())
+    return text
+
+
+# R32: the native row's format columns (sql/near/bigquery_p2p_daily.sql), kept per day in the state's "native_fmt"
+# beside - never inside - st["days"] (whose every key is a token valued by _value). A day read before R32 has none
+# and values exactly as before.
+FMT_INT = ("n", "n_yocto", "n_display", "n_below_0001")
+FMT_STR = ("near_yocto", "near_display", "display_round_max_near")
+BELOW_STEP = Decimal("0.001")
+
+
+def native_fmt(r: dict) -> dict | None:
+    """The format record of a native-NEAR row, or None (a token row, or a row from the pre-R32 query / a CSV). Adds
+    the NAMED UPPER BOUND below_0001_max_near = n_below_0001 x 0.001 NEAR: what the '<0.001 NEAR' rows, counted as 0,
+    can add at most."""
+    if r.get("token") != NATIVE or r.get("n_display") is None:
+        return None
+    rec = {k: int(r[k]) for k in FMT_INT if r.get(k) is not None}
+    rec.update({k: str(r[k]) for k in FMT_STR if r.get(k) is not None})
+    rec["below_0001_max_near"] = str(rec.get("n_below_0001", 0) * BELOW_STEP)
+    return rec
+
+
+def fmt_note(rec: dict | None, p_near: float | None = None) -> str:
+    """The day's source-label suffix where its native amount uses display strings ('' when it does not, and for a day
+    read before R32)."""
+    if not rec or not (rec.get("n_display") or rec.get("n_below_0001")):
+        return ""
+    parts = []
+    if rec.get("n_display"):
+        parts.append(f"native NEAR: {rec['n_display']:,} of {rec.get('n', 0):,} deposits are DISPLAY strings rounded to "
+                     f"the decimals shown (at most {rec.get('display_round_max_near', '?')} NEAR off in all)")
+    if rec.get("n_below_0001"):
+        ub = Decimal(rec["below_0001_max_near"])
+        usd = f" (${float(ub) * p_near:,.2f} at the day's price)" if p_near else ""
+        parts.append(f"{rec['n_below_0001']:,} read '<0.001 NEAR', counted as 0: they add at most "
+                     f"{rec['n_below_0001']:,} x 0.001 = {ub} NEAR{usd}")
+    return "; ".join(parts)
 
 
 def hole_days(held, gap_from) -> list:
@@ -746,6 +819,8 @@ class NearBigQuery:
                 st["days"].setdefault(str(d.date()), {})
             for r in rows:
                 st["days"].setdefault(str(pd.Timestamp(r["day"]).date()), {})[r["token"]] = str(r["amount"])
+                if (fm := native_fmt(r)) is not None:                          # R32
+                    st.setdefault("native_fmt", {})[str(pd.Timestamp(r["day"]).date())] = fm
             prog.tick()                                      # saves st and prints the line
         if prog.done:
             prog.flush(final=True)
@@ -784,8 +859,11 @@ class NearBigQuery:
             return None
         billed = self._run_bytes - before
         got: dict = {}
+        fmts: dict = {}
         for r in rows:
             got.setdefault(str(pd.Timestamp(r["day"]).date()), {})[r["token"]] = str(r["amount"])
+            if (fm := native_fmt(r)) is not None:                              # R32
+                fmts[str(pd.Timestamp(r["day"]).date())] = fm
         want = set(days)
         outside = sorted(k for k in got if k not in want)
         short = [d for d in days if NATIVE not in got.get(d, {})]
@@ -800,6 +878,8 @@ class NearBigQuery:
             return None
         for d in days:
             st["days"][d] = got[d]
+            if d in fmts:
+                st.setdefault("native_fmt", {})[d] = fmts[d]
         rec = {"month": str(today().date())[:7], "on": str(today().date()), "d0": days[0], "d1": days[-1],
                "days": len(days), "billed_bytes": int(billed)}
         if oneshot:
@@ -1024,6 +1104,7 @@ class NearBigQuery:
         (counted as unpriced, NOT cached, so the next run that reaches DefiLlama re-values it and the store follows)."""
         near_px = self._stored(name, "price_usd")
         stored, unpriced, no_near, notes, why = [], 0, 0, [], {}
+        fmt_src: dict = {}                    # R32: day -> the source-label suffix for display-string deposits
         no_price_days = []
         self._down = set()                    # sources that failed this run: not asked again (R26)
         self._cg_t0, self._cg_spent = None, 0.0
@@ -1116,6 +1197,9 @@ class NearBigQuery:
                 why[key] = f"value {usd:,.4g} is beyond the sanity bound - NOT stored"
                 continue
             stored.append((day, usd))
+            note = fmt_note((st.get("native_fmt") or {}).get(key), p_near)      # R32: display-rounded native NEAR
+            if note:
+                fmt_src[day] = note
         st["unvalued"] = why
         self._save(st)
         if no_price_days:
@@ -1132,6 +1216,11 @@ class NearBigQuery:
                                           + (f"; {'; '.join(notes[:3])}" if notes else ""), TIER)
             return
         frame = tidy(stored, name, spec["p2p_metric"], f"{SOURCE}:p2p[{LABEL}]", TIER)
+        if fmt_src:                           # R32: the day's own label says its native NEAR is display-rounded
+            frame["source"] = [f"{SOURCE}:p2p[{LABEL}; {fmt_src[d]}]" if d in fmt_src else src
+                               for d, src in zip(frame["date"], frame["source"])]
+            notes.append(f"{len(fmt_src)} day(s) value native NEAR partly from display strings (rounded; '<0.001 NEAR' "
+                         f"counted 0 with a stated upper bound) - said on each day's source")
         out.add(frame, SOURCE, name,
                 f"{spec['p2p_metric']} = P2P transfers between non-contract accounts, native NEAR + NEP-141 "
                 f"({LABEL}); {len(frame)} day(s) {stored[0][0].date()}..{stored[-1][0].date()}; NEAR at the "
