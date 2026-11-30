@@ -47,6 +47,11 @@ unranked, MISSING, rule-3, blocked, history, not wired, n/a):
 then `DONE CHECK: <r> READY, <n> NOT READY, <p> PARKED`. --verbose lists every blocker under its project.
 Exit code 1 when any project is NOT READY, else 0. It writes nothing, fetches nothing and never opens the store.
 
+R36 — STALE SOURCES, a WARNING only (never a blocker, never in the counts): every series of a judged project whose latest
+stored point (the audit's Data sheet: Latest date, Source of latest point) is more than 7 days older than its expected
+cadence (expected_cadence) is listed after the total, its count appended to it:
+    <project> | <series> | <source> | last <date> | expected <cadence> | <n> days late
+
 Cells are found by HEADER TEXT (row 4) and project name (column A), never by position.
 """
 from __future__ import annotations
@@ -463,6 +468,95 @@ def judge_suspects(hits: list, project: str, already: list) -> list:
     return out
 
 
+# ============================================================================================ stale-source warning
+# R36 (overnight lane 6, Jake 2026-11-30: "Ethereum's Artemis settlement must be flagged now"): a WARNING, never a
+# blocker — it changes no READY / NOT READY count. Read from the audit's Data sheet (one row per series: its latest
+# stored date and the source of that point), so it works on the store build and on the dump builds alike. A series is
+# judged as a whole: a declared handover's successor with a later point moves the row's latest date and source, so a
+# source is named only while no later point from any source is stored.
+SOURCE_LATE_DAYS = 7                     # days past the expected cadence before a series is warned about
+DATA_SHEET = "Data"
+# Not judged: a value derived / modelled / declared at read time inherits its inputs' dates (the input is warned
+# about, once); a one-off is one event; a "<metric>@<period>" row is a frozen period view, not a live series.
+_NOT_A_READ = ("derived:", "modelled:", "declared:", "one_off:", "schedule:", "config:")
+_CUT_VIEW = "[cut at "                     # a read-time view cut at a lag-matched day (R5.3 *_lagm), not a read
+_CLOSED_STATUS = ("withdrawn", "orphaned")
+_CLOSED_NOTE = re.compile(r"\bCLOSED\b|\bRETIRED\b")
+STALE_SOURCES: list = []                 # the last check's warnings: (project, metric, source, last, cadence, late)
+
+
+def expected_cadence(project: str, metric: str, manual: bool = False) -> tuple[int, str]:
+    """(days, label): how old a series' newest point may be by its declared cadence. Daily by default; weekly reads 7
+    days (near_lockups_weekly); a monthly series config's monthly bound (45 days: the month plus the fortnight its
+    complete month takes to publish — Maple's monthly page rows; a periodic row is aged from its period's end); Artemis's
+    CSV settlement export, a DAILY series refreshed by a monthly manual export (RUNBOOK), 30 days; a hand entry the
+    manual-quarterly bound (120 days); a figure published per period (config.EVIDENCE_LADDER: EF's quarterly ESP report)
+    two periods — the next one and one to publish it; any other declared widening (epochs, programme cadences such as the
+    as-published Near payouts, a source's declared publishing lag) the build's own config.stale_after_days."""
+    import config                                                         # noqa: PLC0415
+    art = config.ARTEMIS_SETTLEMENT
+    if metric == art["metric"] and project in art.get("chains", ()):
+        return 30, "monthly CSV export"
+    if manual or config.is_manual_quarterly(project, metric):
+        return int(config.MANUAL_QUARTERLY_STALE_DAYS), "hand entry"
+    ev = (getattr(config, "EVIDENCE_LADDER", {}).get((project, metric)) or {}).get("periods") or ()
+    if ev:                     # a figure published per period (EF's quarterly ESP report): the next period + one to publish
+        last = max(ev, key=lambda x: x["to"])
+        n = (date.fromisoformat(last["to"]) - date.fromisoformat(last["from"])).days + 1
+        return 2 * n, "published per period"
+    gran = config.series_granularity(project, metric)
+    days = int(config.stale_after_days(project, metric, 1))
+    if gran == "weekly" and days == int(config.STALE_AFTER_DAYS_BY_GRANULARITY["weekly"]):
+        return 7, "weekly"
+    if gran == "monthly":
+        return days, "monthly"
+    return days, "daily" if days <= 1 else f"declared {days}d"
+
+
+def _closed(project: str, metric: str, status: str, note: str) -> bool:
+    import config                                                         # noqa: PLC0415
+    return bool(status in _CLOSED_STATUS or config.unavailable_for(project, metric)
+                or (project, metric) in getattr(config, "RETIRED_SERIES", {}) or _CLOSED_NOTE.search(note))
+
+
+def stale_sources(awb, asof: date, projects=None) -> list:
+    """[(project, metric, source, last date, cadence label, days late)] — every live series of a judged project whose
+    latest stored point is more than SOURCE_LATE_DAYS older than its expected cadence; the latest first."""
+    if awb is None or DATA_SHEET not in awb.sheetnames:
+        return []
+    rows = awb[DATA_SHEET].iter_rows(values_only=True)
+    ix = {str(h or "").strip(): i for i, h in enumerate(next(rows, ()))}
+    need = ("Project", "Metric", "Source (of latest point)", "Latest date", "Status", "Note")
+    if any(h not in ix for h in need):
+        return []
+    out = []
+    for r in rows:
+        p, m, src, last, st, note = (r[ix[h]] if ix[h] < len(r) else None for h in need)
+        p, m, src = str(p or "").strip(), str(m or "").strip(), str(src or "").strip()
+        if not (p and m and src and last) or "@" in m or src.startswith(_NOT_A_READ) or _CUT_VIEW in src:
+            continue
+        if projects is not None and p not in projects:
+            continue
+        try:
+            day = last.date() if hasattr(last, "date") else date.fromisoformat(str(last)[:10])
+        except ValueError:
+            continue
+        if _closed(p, m, str(st or ""), str(note or "")):
+            continue
+        import config                                                     # noqa: PLC0415
+        end = config.period_end(p, m, day).date()                         # a monthly row on the 1st stands for its month
+        cad, label = expected_cadence(p, m, manual=src == "manual" or str(st or "") == "manual")
+        late = (asof - end).days - cad
+        if late > SOURCE_LATE_DAYS:
+            out.append((p, m, src, day, f"{label} ({cad}d)", late))
+    return sorted(out, key=lambda x: (-x[5], x[0], x[1]))
+
+
+def format_stale_source(w) -> str:
+    p, m, src, day, cad, late = w
+    return f"{p} | {m} | {short(src, 70)} | last {day} | expected {cad} | {late} days late"
+
+
 # ============================================================================================ runner
 def asof_of(rwb, awb, override: str | None) -> date | None:
     if override:
@@ -500,6 +594,7 @@ def check(rwb, awb, asof: date) -> list:
         bl = [b for b in bl if b not in nv]
         bl.sort(key=lambda x: ORDER.get(x.cls, len(ORDER)))                 # the worst first; stable within a class
         results.append((n, "NOT READY" if bl else "READY", bl, ""))
+    STALE_SOURCES[:] = stale_sources(awb, asof, {n for n in names if n not in parked})   # R36: a warning only
     return results
 
 
@@ -554,7 +649,14 @@ def main(argv=None) -> int:
                 print(f"    [not verified - shown grey, not counted] {b.line()}")
             for line in HISTORY_FILLING_SEEN.get(name, ()):
                 print(f"    [history filling - shown grey, not counted] {line}")
-    print(f"DONE CHECK: {counts['READY']} READY, {counts['NOT READY']} NOT READY, {counts['PARKED']} PARKED")
+    n_ss = len(STALE_SOURCES)
+    print(f"DONE CHECK: {counts['READY']} READY, {counts['NOT READY']} NOT READY, {counts['PARKED']} PARKED"
+          + (f" — {n_ss} STALE-SOURCE warning(s), not counted" if n_ss else ""))
+    if n_ss:
+        print(f"STALE SOURCES (a warning, never a blocker): the latest stored point more than {SOURCE_LATE_DAYS} days "
+              "older than its expected cadence — project | series | source | last date | expected cadence | days late")
+        for w in STALE_SOURCES:
+            print("  " + format_stale_source(w))
     n_hf = sum(len(v) for v in HISTORY_FILLING_SEEN.values())
     if n_hf:
         print(f"HISTORY FILLING: {n_hf} cell(s) shown grey, not counted — --verbose lists them")
