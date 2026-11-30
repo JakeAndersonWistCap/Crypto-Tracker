@@ -13,6 +13,10 @@
                                                                  the native rows by deposit format (yocto / display),
                                                                  old vs new totals, plus a whole-row dump (its own read)
     python near_p2p_history.py probe --scan DAY,DAY,... [--yes]   R32: ONE billed read a day, yocto vs display sums
+    python near_p2p_history.py restate --from 2026-02-06 --to 2026-02-28 [--yes]  R33: ONE guarded billed read a day
+                                                                 of the whole P2P query; with --yes the state and the
+                                                                 store (a hole stored, a changed day RESTATED, declared
+                                                                 on its source); without, dry runs only (FITS or not)
 
 JAKE, 2026-11-24: "the archetype key and rank must not wait until late 2027 ... a backfill that runs in monthly chunks
 from 2026-12-01 within the 900 GB budget (stage 2 never automatic)". A1's key is the 1-year change of the trailing-365-day
@@ -32,13 +36,14 @@ RESUMABLE, NO DAY TWICE, NO PARTIAL DAY. The state is the days held (<logcache>/
 the days just before the hole-free run that ends at the newest held day, back to the first of that calendar month
 (a stub under 7 days is taken with the month before; never before the floor 2024-12-10, where the DEX leg starts). A
 chunk naming a held day is refused; a chunk is kept only whole - every day with its native-NEAR row - or not at all.
-Nothing here writes metrics.db: the next `python token_metrics.py --project Near` values and stores the days.
+Nothing here writes metrics.db (except `restate --yes`, R33): the next `python token_metrics.py --project Near` values and stores the days.
 """
 from __future__ import annotations
 
 import argparse
 import calendar
 import datetime as dt
+import math
 import re
 import sqlite3
 import sys
@@ -885,7 +890,7 @@ class _Say:
         pass
 
 
-def _guarded_read(nb, client, sql, params, spec, st, say, what, cap, yes, out_lines):
+def _guarded_read(nb, client, sql, params, spec, st, say, what, cap, yes, out_lines, info: dict | None = None):
     """ONE read through the tier's guarded path: dry run; refused unless it fits what the month's budget leaves after
     the top-up reserve AND `cap`; without `yes` the dry run only. Then NearBigQuery._run (backfill=True, hard_cap=cap:
     the per-query cap, the budget and the reserve are judged again, the job is capped at its dry run, the bytes go on
@@ -899,6 +904,8 @@ def _guarded_read(nb, client, sql, params, spec, st, say, what, cap, yes, out_li
     reserve, _rwhy = nb._reserve(spec, st)
     room = int(spec["monthly_budget_bytes"]) - used - (reserve or 0)
     fits = reserve is not None and est <= room and est <= cap
+    if info is not None:                              # R33: the restate table's size and FITS column
+        info.update(est=est, fits=fits)
     say_line(f"  {what}: dry run {est / 1e9:,.2f} GB (cap {cap / 1e9:,.0f} GB); {month} used {used / 1e9:,.1f} GB of "
              f"{int(spec['monthly_budget_bytes']) / 1e9:,.0f}, top-up reserve "
              + (f"{reserve / 1e9:,.1f} GB" if reserve is not None else "UNKNOWN (no top-up measured: refused)")
@@ -1088,13 +1095,237 @@ def cmd_probe_scan(spec_days: str, yes: bool) -> int:
     return 0
 
 
+# ----- restate (R33: display-format deposits re-read) -----------------------------------------------------------------
+RESTATE_ID = "R33"
+RESTATE_CAP_BYTES = SAMPLE_CAP_BYTES       # the whole P2P query for ONE day dry-runs at about 7.5 GB; over 10 GB refused
+RESTATE_REL_TOL = Decimal("1e-9")
+
+
+def _dec(x):
+    """A held amount as a finite Decimal, or None (the string 'None', a missing or unreadable amount)."""
+    try:
+        v = Decimal(str(x))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+    return v if v.is_finite() else None
+
+
+def same_read(old: dict | None, new: dict) -> bool:
+    """The re-read day equals what the state holds: the same token set, native NEAR within RESTATE_REL_TOL (relative)
+    and every other token's raw amount exactly. An unreadable or missing native amount is never 'the same'."""
+    from fetch.near_bigquery import NATIVE
+    if not old or NATIVE not in old or NATIVE not in new or set(old) != set(new):
+        return False
+    o, n = _dec(old[NATIVE]), _dec(new[NATIVE])
+    if o is None or n is None or abs(n - o) > RESTATE_REL_TOL * max(abs(o), abs(n)):
+        return False
+    return all(_dec(old[t]) is not None and _dec(old[t]) == _dec(new[t]) for t in new if t != NATIVE)
+
+
+def restate_action(old: dict | None, new: dict, stored_row) -> str:
+    """hole: the re-read has no native-NEAR row (unknown, never 0: nothing changes). unchanged: the same read and the
+    store holds the day. stored: the store holds no value for the day. restated: the store holds one and the read
+    differs (a declared revision)."""
+    from fetch.near_bigquery import NATIVE
+    if NATIVE not in new:
+        return "hole"
+    if stored_row is not None and same_read(old, new):
+        return "unchanged"
+    return "restated" if stored_row is not None else "stored"
+
+
+def _near_txt(x) -> str:
+    v = _dec(x)
+    return "none held" if v is None else f"{v:,.2f}"
+
+
+def _gb(b) -> str:
+    return "?" if b is None else f"{b / 1e9:,.2f}"
+
+
+def restate_label(old: dict | None, new: dict, fmt: dict | None) -> str:
+    """The source-label tag of a restated day (NearBigQuery._value adds it in brackets from st['restated'])."""
+    from fetch.near_bigquery import NATIVE
+    why = ("display-format deposits" if fmt and (fmt.get("n_display") or fmt.get("n_below_0001"))
+           else "re-read, no display-format deposit")
+    return (f"restated {RESTATE_ID}: old {_near_txt((old or {}).get(NATIVE))} -> new {_near_txt(new.get(NATIVE))} "
+            f"NEAR; {why}")
+
+
+def _share(fmt: dict | None) -> str:
+    if not fmt:
+        return "-"
+    y, s = _dec(fmt.get("near_yocto")) or Decimal(0), _dec(fmt.get("near_display")) or Decimal(0)
+    return f"{s / (y + s):.1%}" if (y + s) else "-"
+
+
+def write_restated(con, project: str, metric: str, frame, days: dict, run_id: str) -> list:
+    """ONE transaction: for every valued day of `frame` in `days` ({day: action}), every stored row of project/metric
+    dated that day (whatever its time part or source) is deleted and logged (console, Run Log), then the new row is
+    inserted - one value per day remains. Returns the lines logged."""
+    from store import utcnow
+    lines, now = [], utcnow()
+
+    def log_line(line):
+        lines.append(line)
+        con.execute("INSERT INTO run_log(run_id, ts, source, tier, project, rows, status, message) "
+                    "VALUES (?,?,?,?,?,?,?,?)", (run_id, now, f"restate:{RESTATE_ID}", None, project, 1, "ok",
+                                                 line[:2000]))
+    with con:
+        for r in frame.itertuples(index=False):
+            d = str(r.date)[:10]
+            if d not in days:
+                continue
+            for od, ov, osrc in con.execute("SELECT date, value, source FROM metrics WHERE project=? AND metric=? "
+                                            "AND substr(date, 1, 10)=?", (project, metric, d)).fetchall():
+                log_line(f"RESTATE {RESTATE_ID}: removed {project} / {metric} {od} "
+                         f"{'NULL' if ov is None else f'{float(ov):,.2f}'} ({osrc}) - replaced by the re-read")
+            con.execute("DELETE FROM metrics WHERE project=? AND metric=? AND substr(date, 1, 10)=?",
+                        (project, metric, d))
+            tier = None if r.tier is None or (isinstance(r.tier, float) and math.isnan(r.tier)) else int(r.tier)
+            con.execute("INSERT INTO metrics(date, project, metric, value, source, tier, fetched_at) "
+                        "VALUES (?,?,?,?,?,?,?)", (d, project, metric, float(r.value), str(r.source), tier, now))
+            log_line(f"RESTATE {RESTATE_ID}: {days[d]} {project} / {metric} {d} {float(r.value):,.2f} ({r.source})")
+    return lines
+
+
+def cmd_restate(db: Path, d_from: str, d_to: str, yes: bool, ctx=None) -> int:
+    """R33: re-read NEAR's P2P days d_from..d_to with the R32 dual-format parse. Per day ONE guarded billed read of the
+    whole P2P query (native + the state's token list; dry run first; NearBigQuery._run with backfill=True, so the
+    month's room after the top-up reserve applies, and hard_cap RESTATE_CAP_BYTES; refused if it does not fit; bytes
+    on the ledger). Without --yes: the dry runs only, per day size and FITS / DOES NOT FIT. With --yes, in the same
+    pass: the state's day (st['days'] + st['native_fmt']) and the store's p2p_transfer_volume_usd, valued by the tier's
+    own path (NearBigQuery.value_only over those days only): a hole is stored fresh; a stored day whose re-read differs
+    is RESTATED (st['restated'], the register NearBigQuery._value tags every later valuation from; the old row deleted,
+    logged, in the same transaction as the new one); an unchanged day is left alone. A day whose re-read has no
+    native-NEAR row stays a hole (unknown, never 0). Table printed and written to logs/near_restate.txt.
+    `ctx` = (config, nb, project, spec, client) for an offline check; else the real adapter and Jake's login."""
+    config, nb, p, spec = ctx[:4] if ctx else _near()
+    from fetch.base import FetchOutput
+    from fetch.near_bigquery import NATIVE, _sql, native_fmt
+    d0, d1 = _day(d_from), _day(d_to)
+    if d0 is None or d1 is None or d1 < d0:
+        print("restate: expected --from YYYY-MM-DD --to YYYY-MM-DD (from <= to)")
+        return 2
+    days = _days(d0, d1)
+    metric = config.NEAR_P2P_HISTORY["metric"]
+    out_lines = [f"NEAR P2P RESTATE {RESTATE_ID} - {d0}..{d1} ({len(days)} day(s)): ONE guarded read a day of the whole "
+                 f"P2P query (R32 dual-format parse); " + ("state and store updated" if yes else "DRY RUNS ONLY")]
+    print(out_lines[0])
+    client, why = (ctx[4], None) if ctx else nb._client(spec)
+    if client is None:
+        print(f"  NOT RUN - {why}")
+        return 2
+    sql = _sql(config.NEAR_P2P_HISTORY["sql"])
+    nb._guard_sql(sql, spec)
+    st = nb._load()
+    st.setdefault("ledger", {})
+    st.setdefault("days", {})
+    toks = list((st.get("tokens") or {}).get("list") or [])
+    if not toks:
+        print("  NOT RUN - no token census in the state (the daily run's P2P read makes it): the ft leg needs it")
+        return 2
+    import contextlib
+    with contextlib.ExitStack() as es:
+        if yes:                                        # a writer of the store: one at a time (storelock, runlock)
+            import storelock
+            from runlock import RunLock
+            es.enter_context(storelock.hold(f"near_p2p_history restate {d0}..{d1}", path=storelock.lock_path(db)))
+            es.enter_context(RunLock(db, f"near_p2p_history restate {d0}..{d1}"))
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            stored = _store_days(con, "Near", metric)
+        finally:
+            con.close()
+        say, table, touched = _Say(), [], {}
+        for d in days:
+            k = str(d)
+            info: dict = {}
+            old = st["days"].get(k)
+            old = dict(old) if old is not None else None
+            rows = _guarded_read(nb, client, sql, {"d0": d, "d1": d, "tokens": toks}, spec, st, say,
+                                 f"p2p restate {d}", RESTATE_CAP_BYTES, yes, out_lines, info)
+            rec = {"day": k, "est": info.get("est"), "old": (old or {}).get(NATIVE)}
+            if rows is None:
+                rec["action"] = (("dry run: " + ("FITS" if info.get("fits") else "DOES NOT FIT")) if not yes else
+                                 "refused: does not fit" if not info.get("fits") else "refused: the read failed or was held")
+                table.append(rec)
+                continue
+            got, fmt, outside = {}, None, []
+            for r in rows:
+                rd = str(_day(str(r["day"])[:10]))
+                if rd != k:
+                    outside.append(rd)
+                    continue
+                got[r["token"]] = str(r["amount"])
+                fmt = native_fmt(r) or fmt
+            rec.update(new=got.get(NATIVE), n=(fmt or {}).get("n"), share=_share(fmt))
+            if outside:
+                rec["action"] = f"refused: {len(outside)} row(s) outside the day, nothing kept"
+                table.append(rec)
+                continue
+            act = restate_action(old, got, stored.get(k))
+            rec["action"] = act if act != "hole" else "hole: no native-NEAR row (unknown, never 0), nothing changed"
+            if act in ("stored", "restated"):
+                st["days"][k] = got
+                if fmt is not None:
+                    st.setdefault("native_fmt", {})[k] = fmt
+                else:
+                    st.setdefault("native_fmt", {}).pop(k, None)
+                if act == "restated":
+                    st.setdefault("restated", {})[k] = {
+                        "id": RESTATE_ID, "on": str(_today()), "old_near": (old or {}).get(NATIVE),
+                        "new_near": got.get(NATIVE), "old_stored_usd": stored[k][0], "old_source": stored[k][1],
+                        "label": restate_label(old, got, fmt)}
+                nb._save(st)
+                touched[k] = act
+            table.append(rec)
+        # the valuation: the tier's own path (value_only -> _value) over the touched days only, then ONE transaction
+        log_lines = []
+        if touched:
+            from store import Store
+            store = Store(db)
+            try:
+                nb.stored_long = store.load_long()
+                out = FetchOutput()
+                nb.value_only([p], out, days=set(touched))
+                frame = out.frame()
+                run_id = f"restate-{RESTATE_ID}-{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}"
+                log_lines = write_restated(store.conn, "Near", metric, frame, touched, run_id)
+                valued = {str(x)[:10] for x in frame["date"]} if not frame.empty else set()
+            finally:
+                store.conn.close()
+            unv = nb._load().get("unvalued") or {}
+            for rec in table:
+                if rec["day"] in touched and rec["day"] not in valued:
+                    rec["action"] += " - state updated, NOT stored: " + str(unv.get(rec["day"], "not valued"))[:90]
+    for t in log_lines:
+        out_lines.append("  " + t)
+        print("  " + t)
+    hdr = f"  {'day':<12}{'GB':>7}{'rows':>10}{'display':>9}{'old NEAR':>20}{'new NEAR':>20}  action"
+    out_lines += ["", hdr]
+    print("\n" + hdr)
+    for r in table:
+        t = (f"  {r['day']:<12}{_gb(r['est']):>7}{_n(r.get('n')):>10}{r.get('share', '-'):>9}{_near_txt(r['old']):>20}"
+             f"{(_near_txt(r['new']) if 'new' in r else '-'):>20}  {r['action']}")
+        out_lines.append(t)
+        print(t)
+    path = ROOT / "logs" / "near_restate.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    print(f"  written to {path}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps", "probe"))
+    ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps", "probe", "restate"))
+    ap.add_argument("--from", dest="d_from", default="2026-02-06", help="restate: first day (R33)")
+    ap.add_argument("--to", dest="d_to", default="2026-02-28", help="restate: last day (R33)")
     ap.add_argument("--days", default="2026-02-14..2026-02-18", help="probe: YYYY-MM-DD..YYYY-MM-DD (dry runs only)")
     ap.add_argument("--sample", default=None, help="probe: ONE billed read of this day's native rows (R31)")
     ap.add_argument("--control", default="2026-02-19", help="probe --sample: the control day read the same way")
-    ap.add_argument("--yes", action="store_true", help="probe --sample / --scan: make the billed reads (else dry runs only)")
+    ap.add_argument("--yes", action="store_true", help="probe --sample / --scan, restate: make the billed reads (else dry runs only)")
     ap.add_argument("--no-detail", action="store_true", help="probe --sample: skip the whole-row dump (its own read)")
     ap.add_argument("--scan", default=None, help="probe: DAY,DAY,... ONE guarded billed read per day (R32): rows and "
                                                  "NEAR by deposit format, old vs new day total")
@@ -1109,6 +1340,8 @@ def main(argv=None) -> int:
         if a.sample:
             return cmd_probe_sample(a.sample, a.control, a.yes, detail=not a.no_detail)
         return cmd_probe(a.days)
+    if a.mode == "restate":
+        return cmd_restate(Path(a.db), a.d_from, a.d_to, a.yes)
     if a.mode == "gaps":
         return cmd_gaps(Path(a.db), a.gaps_dry)
     if a.mode == "plan":

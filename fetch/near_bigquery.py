@@ -1219,6 +1219,10 @@ class NearBigQuery:
         if fmt_src:                           # R32: the day's own label says its native NEAR is display-rounded
             frame["source"] = [f"{SOURCE}:p2p[{LABEL}; {fmt_src[d]}]" if d in fmt_src else src
                                for d, src in zip(frame["date"], frame["source"])]
+        rst = st.get("restated") or {}        # R33: a declared revision keeps its tag on every later valuation
+        if rst:
+            frame["source"] = [f"{src} [{rst[str(d.date())]['label']}]" if str(d.date()) in rst else src
+                               for d, src in zip(pd.to_datetime(frame["date"]), frame["source"])]
             notes.append(f"{len(fmt_src)} day(s) value native NEAR partly from display strings (rounded; '<0.001 NEAR' "
                          f"counted 0 with a stated upper bound) - said on each day's source")
         out.add(frame, SOURCE, name,
