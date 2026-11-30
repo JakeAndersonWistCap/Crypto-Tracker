@@ -37,6 +37,11 @@ native AS (
      AND ra.receipt_predecessor_account_id != ra.receipt_receiver_account_id
      AND c1.account_id IS NULL AND c2.account_id IS NULL
    GROUP BY 1, 2
+  -- R30: a day whose matched TRANSFER rows carry ANY deposit that does not parse emits NO native row (a named hole
+  -- downstream: 'no native-NEAR row', unknown, never 0). Without it SUM skips the unparsed deposits (an undercount)
+  -- and, when none parses, returns NULL: the row came back as amount NULL with n > 0 (stored as 'None' for
+  -- 2026-02-14..02-18). A day with zero matched rows already emits no row (GROUP BY over zero rows: zero groups).
+  HAVING COUNTIF(SAFE_CAST(JSON_VALUE(ra.args, '$.deposit') AS BIGNUMERIC) IS NULL) = 0
 ),
 ft AS (
   SELECT f.block_date AS day, f.contract_account_id AS token,

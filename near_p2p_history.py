@@ -6,6 +6,9 @@
     python near_p2p_history.py run                               the NEXT chunk - only under this month's dated approval
     python near_p2p_history.py gaps [--db metrics.db] [--dry-run]  R23, READ-ONLY: the missing P2P days since 2025-12-29,
                                                                  what they cost, the dry-run commands, settlement ranges
+    python near_p2p_history.py probe --days 2026-02-14..2026-02-18  R30, DRY RUNS ONLY (free): per day, plus one control
+                                                                 day each side, the bytes the native-NEAR leg and the
+                                                                 whole P2P query would scan, and a hole-or-quirk verdict
 
 JAKE, 2026-11-24: "the archetype key and rank must not wait until late 2027 ... a backfill that runs in monthly chunks
 from 2026-12-01 within the 900 GB budget (stage 2 never automatic)". A1's key is the 1-year change of the trailing-365-day
@@ -601,14 +604,131 @@ def cmd_gaps(db: Path, dry: bool = False) -> int:
     return 0
 
 
+# ----- probe (R30, dry runs only) -------------------------------------------------------------------------------------
+PARTITION_SQL = ("SELECT action_kind FROM `bigquery-public-data.crypto_near_mainnet_us.receipt_actions` "
+                 "WHERE block_date BETWEEN @d0 AND @d1")
+
+
+def native_leg_sql(sql: str) -> str:
+    """The P2P query cut to its `contracts` and `native` CTEs, selecting the native leg alone (same filters and tables,
+    so its dry run prices exactly the native leg). ValueError if the query no longer has that shape."""
+    lines = sql.splitlines()
+    cut = next((i for i, ln in enumerate(lines) if ln.strip().startswith("ft AS (")), None)
+    if cut is None or not any(ln.strip().startswith("native AS (") for ln in lines[:cut]):
+        raise ValueError("bigquery_p2p_daily.sql has no `native AS (` CTE before `ft AS (` - the probe cannot cut it")
+    head = "\n".join(lines[:cut]).rstrip()
+    if not head.endswith(","):
+        raise ValueError("bigquery_p2p_daily.sql: the native CTE is not followed by `,` before `ft AS (`")
+    return head[:-1] + "\nSELECT day, token, amount, n FROM native\n"
+
+
+def native_null_analysis(sql: str) -> dict:
+    """From the query TEXT alone: what a day with zero matched native rows gives, and when the amount can be NULL. Pure."""
+    code = [ln.split("--", 1)[0] for ln in sql.splitlines()]
+    s0 = next(i for i, ln in enumerate(code) if ln.strip().startswith("native AS ("))
+    s1 = next(i for i, ln in enumerate(code) if ln.strip().startswith("ft AS ("))
+    body = " ".join(" ".join(code[s0:s1]).upper().split())
+    flat = body.replace(" ", "")
+    sum_line = next((i + 1 for i in range(s0, s1) if "SUM(" in code[i].upper()), None)
+    grouped = "GROUP BY" in body
+    spine = "CROSS JOIN" in body or "GENERATE_DATE_ARRAY" in body or not grouped
+    guarded = "HAVING" in body and "ISNULL)=0" in flat
+    coalesced = "COALESCE(SUM" in flat or "IFNULL(SUM" in flat
+    zero = ("NO native row (GROUP BY over zero matched rows gives zero groups: an empty partition can never yield a "
+            "NULL amount)" if not spine else "a row from a date spine / literal (an empty partition WOULD give NULL)")
+    if coalesced:
+        null = "never NULL: the SUM is coalesced (an unknown read as 0 - against the rules)"
+    elif guarded:
+        null = (f"never NULL now: HAVING drops a day with any unparsed deposit (it reads 'no native-NEAR row', a named "
+                f"hole); before that guard, line {sum_line} SUM(SAFE_CAST(JSON_VALUE(ra.args, '$.deposit') AS "
+                f"BIGNUMERIC)) was NULL when the day had matched TRANSFER rows and none of their deposits parsed")
+    else:
+        null = (f"NULL when the day has >= 1 matched TRANSFER row but no deposit parses: line {sum_line} "
+                "SUM(SAFE_CAST(JSON_VALUE(ra.args, '$.deposit') AS BIGNUMERIC)) skips NULLs and a SUM of only NULLs "
+                "is NULL")
+    return {"sum_line": sum_line, "zero_rows": zero, "null": null, "guarded": guarded, "grouped": grouped}
+
+
+def probe_days(spec_days: str) -> list:
+    """'2026-02-14..2026-02-18' (or one day) -> [control day before, the days..., control day after]."""
+    a, _, b = spec_days.partition("..")
+    d0, d1 = _day(a), _day(b or a)
+    if d0 is None or d1 is None or d1 < d0:
+        raise ValueError(f"--days {spec_days!r}: expected YYYY-MM-DD..YYYY-MM-DD")
+    return _days(d0 - dt.timedelta(days=1), d1 + dt.timedelta(days=1))
+
+
+def probe_verdict(native_b: int, controls: list, held: bool, amount) -> str:
+    """One line from a day's native-leg dry-run bytes against the control days', and what the state holds."""
+    ref = sorted(c for c in controls if c)
+    med = ref[len(ref) // 2] if ref else 0
+    if native_b == 0 or (med and native_b < 0.05 * med):
+        return ("zero or near-zero bytes next to its neighbours => the partition is empty in the public dataset (a "
+                "HOLE); note an empty partition gives NO native row by construction, never a NULL amount")
+    if held and (amount is None or str(amount).strip().lower() in ("none", "null", "nan", "")):
+        return ("normal bytes but NULL amount => QUERY QUIRK: the partition holds TRANSFER rows and the leg matched "
+                "them, but no deposit parsed (SUM over only-NULL SAFE_CASTs after the filters), not a dataset hole")
+    return "normal bytes" + (" and a held amount: nothing wrong on this day" if held else "; the day is not in the state")
+
+
+def cmd_probe(spec_days: str) -> int:
+    """R30: FREE BigQuery DRY RUNS ONLY - every job config is asserted dry_run=True, use_query_cache=False before it is
+    sent; nothing here can bill. Per day: the receipt_actions partition, the native leg alone, the whole P2P query."""
+    config, nb, _p, spec = _near()
+    cfg = config.NEAR_P2P_HISTORY
+    from fetch.near_bigquery import _sql
+    full = _sql(cfg["sql"])
+    leg = native_leg_sql(full)
+    an = native_null_analysis(full)
+    days = probe_days(spec_days)
+    try:
+        st = nb._load()
+    except Exception:                                          # noqa: BLE001 - the state is optional here
+        st = {}
+    held = st.get("days") or {}
+    toks = list((st.get("tokens") or {}).get("list") or spec["seed_tokens"])
+    print(f"NEAR P2P PROBE - BigQuery DRY RUNS ONLY (free, nothing billed), {days[0]}..{days[-1]} "
+          f"({days[0]} and {days[-1]} are control days)")
+    print(f"  QUERY TEXT ({cfg['sql']}): a day with zero matched native rows gives {an['zero_rows']}.")
+    print(f"  NATIVE AMOUNT: {an['null']}.")
+    client, why = nb._client(spec)
+    if client is None:
+        print(f"  DRY RUNS NOT RUN - {why}")
+        return 2
+    bq = nb._bq
+
+    def dry(sql: str, d) -> int:
+        nb._guard_sql(sql, spec)
+        params = {"d0": d, "d1": d, "tokens": toks} if "@tokens" in sql else {"d0": d, "d1": d}
+        jc = bq.QueryJobConfig(dry_run=True, use_query_cache=False, query_parameters=nb._params(params))
+        assert jc.dry_run is True and jc.use_query_cache is False, "probe: only dry runs may be sent"
+        return int(client.query(sql, job_config=jc).total_bytes_processed or 0)
+
+    rows = [(d, dry(PARTITION_SQL, d), dry(leg, d), dry(full, d)) for d in days]
+    print(f"  {'day':<12}{'partition GB':>14}{'native leg GB':>15}{'whole query GB':>16}  held NEAR amount")
+    for d, pb, nbt, fb in rows:
+        h = held.get(str(d))
+        print(f"  {str(d):<12}{pb / 1e9:>14,.3f}{nbt / 1e9:>15,.3f}{fb / 1e9:>16,.3f}  "
+              + ("(day not in state)" if h is None else repr(h["NEAR"]) if "NEAR" in h else "(no native-NEAR row)"))
+    controls = [rows[0][2], rows[-1][2]]
+    for d, pb, nbt, fb in rows[1:-1]:
+        h = held.get(str(d))
+        print(f"  {d}: dry-run scans {nbt / 1e9:,.3f} GB for the native leg; "
+              + probe_verdict(nbt, controls, h is not None and "NEAR" in h, (h or {}).get("NEAR")))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps"))
+    ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps", "probe"))
+    ap.add_argument("--days", default="2026-02-14..2026-02-18", help="probe: YYYY-MM-DD..YYYY-MM-DD (dry runs only)")
     ap.add_argument("--chunks-per-month", type=int, default=None, help="plan: show this schedule only")
     ap.add_argument("--db", default=str(ROOT / "metrics.db"))
     ap.add_argument("--dry-run", action="store_true", dest="gaps_dry",
                     help="gaps: also BigQuery-dry-run each missing range (free; needs Jake's login)")
     a = ap.parse_args(argv)
+    if a.mode == "probe":
+        return cmd_probe(a.days)
     if a.mode == "gaps":
         return cmd_gaps(Path(a.db), a.gaps_dry)
     if a.mode == "plan":
