@@ -241,15 +241,24 @@ class DailyChecks:
             cls._defer = {"on": True, "marks": [], "dropped": set()}
 
     @classmethod
-    def discard_tier(cls, tier: str) -> int:
+    def discard_tier(cls, tier: str, keep=()) -> int:
+        """Drop the tier's buffered marks — all but `keep` (R30 item 1: tier_marks() taken before a timed-out tier's
+        frames were snapshotted, for an adapter whose frames are whole) — and refuse any it sets later."""
+        keep = set(keep or ())
         with cls._defer_lock:
             d = cls._defer
             if not d["on"]:
                 return 0
             d["dropped"].add(tier)
             before = len(d["marks"])
-            d["marks"] = [m for m in d["marks"] if m[3] != tier]
+            d["marks"] = [m for m in d["marks"] if m[3] != tier or m in keep]
             return before - len(d["marks"])
+
+    @classmethod
+    def tier_marks(cls, tier: str) -> list:
+        """The tier's buffered marks as they stand now (a snapshot)."""
+        with cls._defer_lock:
+            return [m for m in cls._defer["marks"] if m[3] == tier]
 
     last_dropped: list = []
 

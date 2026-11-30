@@ -1628,7 +1628,7 @@ def served_by(source: str, project: dict) -> set[str] | None:
             m.add("buyback_last_inflow_date")
     elif source == "coingecko":
         m = set(COINGECKO_METRICS) if project.get("coingecko_id") else set()
-    elif source in ("defillama", "defillama_tvl"):
+    elif source in ("defillama", "defillama_tvl", "defillama_rwa"):
         # G5 item 3: the fees tier and the TVL tier serve different metrics — a timeout is stamped on its own only
         m = set()
         if project.get("defillama_fees_slug") and source == "defillama":
@@ -1636,7 +1636,9 @@ def served_by(source: str, project: dict) -> set[str] | None:
         if project.get("defillama_protocol") and source == "defillama_tvl":
             m |= {"protocol_tvl_usd", "protocol_tvl_constant_price_usd"}
         if project.get("defillama_chain") and source == "defillama_tvl":
-            m |= {"tvl_usd", "stablecoin_supply_usd", "rwa_defillama_usd"}
+            m |= {"tvl_usd", "stablecoin_supply_usd"}
+        if project.get("defillama_chain") and source == "defillama_rwa":
+            m |= {"rwa_defillama_usd"}                       # R30: the RWA sum's own tier
     elif source == "chain" or source.startswith("chain@"):
         # PR4C.2: chain@<project> serves that project's contract reads only
         if source.startswith("chain@") and source.split("@", 1)[1] != name:

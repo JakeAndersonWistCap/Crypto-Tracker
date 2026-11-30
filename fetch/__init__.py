@@ -106,6 +106,10 @@ TIER_ORDER = [
     # G5 item 3: the slow full-history TVL payloads in their own concurrent tier (source stays "defillama")
     ("defillama_tvl", 1, lambda ctx: DefiLlama(known_absent=ctx["known_absent"],
                                                stored_long=ctx.get("stored_long"), part="tvl")),
+    # R30 item 1: the RWA sum (yields /pools + /protocols, 80 s on Jake's R30 run) in its own tier — first inside
+    # defillama_tvl it took most of that tier's budget before the per-project TVL reads (Pendle's core usage) began
+    ("defillama_rwa", 1, lambda ctx: DefiLlama(known_absent=ctx["known_absent"],
+                                               stored_long=ctx.get("stored_long"), part="rwa")),
     # G18-6: the weekly RWA turn (Plume's market share) in its own tier — at the end of the tvl tier it ran only when 40 s
     # were left, which the per-project downloads never left, and it said nothing (no Run Log line on Jake's 10-26 run)
     ("defillama_rwa_share", 1, lambda ctx: DefiLlama(known_absent=ctx["known_absent"],
@@ -2131,10 +2135,15 @@ def stored_fresh(last_dates: dict | None, asof=None) -> set:
 # paths, three revenue-wallet balances, two Foundation balances) on a free plan of 6 credits a minute — the 7th waits
 # ~54s for the window, so 60s cut it with 5 of 9 read and Near's series gapped. 180s = two pacing windows + requests,
 # with a third window of slack (nearblocks_daily_calls(), tested).
+# DEFILLAMA 150 -> 300, DEFILLAMA_TVL 150 -> 240, + DEFILLAMA_RWA 150 (R30 item 1, Jake's full run: "defillama" TIMED OUT
+# after 150 s — 43 calls, 65 s in requests, CAUSE: CODE — and Pendle's core usage went stale): budgets that fit the
+# work, and each of the four DefiLlama tiers (fees, per-project TVL, the RWA sum, the weekly RWA share) on its own
+# budget, so one slow call cannot cost another its frames. The fees and TVL tiers also stop themselves 10 s before
+# (fetch/llama.DefiLlama.run, cursor) and so hand back every frame and mark instead of being cut off.
 # BEACON_API 60 -> 180 (P4-Q4, 2026-11-03): beaconcha.in's v2 epoch backfill reads one epoch a second (the Free Trial /
 # Hobbyist rate): ~165 days a run, stopped 10 s before the budget so what was read is stored; the next run resumes.
 TIER_BUDGET_S = {
-    "schedule:config": 15, "solana_rpc": 240, "defillama": 150, "defillama_tvl": 150, "defillama_rwa_share": 150, "morpho_api": 60, "growthepie": 60,
+    "schedule:config": 15, "solana_rpc": 240, "defillama": 300, "defillama_tvl": 240, "defillama_rwa": 150, "defillama_rwa_share": 150, "morpho_api": 60, "growthepie": 60,
     "nearblocks": 180, "coingecko": 240, "price_history": 120, "hypercore_info": 60, "chainlink_fees": 180, "xref": 90, "xref_onchain": 150, "validatorqueue": 30, "beacon_api": 180, "treasury_bills": 60, "sky_ssr": 120, "sky_msc": 60, "fluid_buybacks": 60, "geodnet_feed": 60, "pendle_latent": 60, "wm_supply": 60, "near_issuance": 120, "business": 900, "share_vault": 60,
     # NEAR_RPC 90 -> 240 (R12.2, 2026-11-19): + the Foundation set's liquid NEAR, ~190 view_account calls (it stops
     # itself at its own budget_s and stores nothing short of every account), before the payout ledger (45 s)
@@ -2535,7 +2544,15 @@ def timeout_cause(stats: dict | None, budget: float, rpc: dict | None = None) ->
 def _abandon(name, st, budget) -> tuple:
     """Keep what the source produced before the cut-off; stop reading its output."""
     sub = st["sub"]
-    frames, stocks_dropped = _drop_stocks(list(sub.frames))
+    # R30 item 1: A SNAPSHOT, NOTHING LEFT BEHIND. The worker thread may still be appending, so the marks it set are
+    # snapshotted FIRST (a mark is set only after its frames were added) and then every frame added so far — all of
+    # them, never a tail. An adapter whose frames are whole when added (WHOLE_FRAMES: DefiLlama) keeps its stocks
+    # and those marks; any other keeps its flows and loses its stocks and marks (G11 E, G3 item 5), as before.
+    from .logcache import DailyChecks
+    whole = bool(getattr(st.get("adapter"), "WHOLE_FRAMES", False))
+    marks_kept = DailyChecks.tier_marks(name) if whole else []
+    snap = list(sub.frames)
+    frames, stocks_dropped = (snap, []) if whole else _drop_stocks(snap)
     kept = FetchOutput(frames=frames, log=list(sub.log), review=list(sub.review),
                        gaps=list(sub.gaps), staged=list(sub.staged), current=set(sub.current))
     waiting = [what for src, what, _ in inflight() if src == name]
@@ -2577,10 +2594,11 @@ def _abandon(name, st, budget) -> tuple:
     log.warning("tier %s TIMED OUT after %.0fs — abandoned (waiting on: %s; last phase: %s)", name, budget,
                 "; ".join(waiting) or "nothing registered", doing)
     # ITS DAILY MARKS ARE DROPPED (Round G3 item 5): a tier cut off mid-read has not stored what it marked as read
-    from .logcache import DailyChecks
-    dropped = DailyChecks.discard_tier(name)
+    dropped = DailyChecks.discard_tier(name, keep=marks_kept)
     if dropped:
         log.info("tier %s: %d daily-check mark(s) dropped with it — those reads run again next run", name, dropped)
+    if marks_kept:
+        log.info("tier %s: %d daily-check mark(s) kept — their frames were whole and are kept", name, len(marks_kept))
     # ...and it STOPS (Round G 1.2(d)): its next HTTP call or registered sleep raises, its log lines are dropped
     from .base import abandon_thread
     if st.get("thread") is not None:

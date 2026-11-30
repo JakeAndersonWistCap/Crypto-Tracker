@@ -25,6 +25,7 @@ log = logging.getLogger("token_metrics.fetch.llama")
 SOURCE = "defillama"
 TVL_STOP_FLOOR_S = 40.0           # the tvl tier stops before a project when less than this (or its slowest) is left
 TVL_CURSOR_KEY = "defillama_tvl:cursor"
+FEES_CURSOR_KEY = "defillama:cursor"     # R30 item 1: the fees tier resumes where it stopped, as the TVL tier does
 # Named here so the skip message and store.ABSENT_RECHECK_DAYS cannot drift apart in prose.
 ABSENT_RECHECK_NOTE = "14 days without an attempt (store.ABSENT_RECHECK_DAYS)"
 TIER = 1
@@ -221,6 +222,11 @@ class DefiLlama:
     # check (the headline reads); part="tvl": the multi-MB /protocol, chain TVL, stablecoin, DEX-volume and RWA reads,
     # tier "defillama_tvl". They run concurrently, each inside its own budget, and keep separate once-a-day marks.
     PARTS = ("fees", "tvl")
+    # R30 item 1: EVERY FRAME THIS ADAPTER ADDS IS WHOLE WHEN ADDED — one series read in full from its call(s), or a sum
+    # added only once every leg was read (_protocol_tvl_parts, rwa, rwa_share store complete days only). A stock in it is
+    # never a partial scan, so a timed-out DefiLlama tier keeps every frame it produced, stocks included, and the marks
+    # it set before the cut-off (fetch._abandon); G11 E's stock drop is for scans summed as they go.
+    WHOLE_FRAMES = True
 
     def __init__(self, known_absent: set | None = None, stored_long=None, part: str = "all"):
         self.part = part
@@ -1853,17 +1859,29 @@ class DefiLlama:
             self.rwa_share(projects, out, None if getattr(self, "unbounded", False)
                            else _time.monotonic() + _budget("defillama_rwa_share") - 10.0)
             return
+        if self.part == "rwa":
+            # R30 item 1: THE RWA SUM IN ITS OWN TIER (defillama_rwa). It ran first inside defillama_tvl (G7 4a) and its
+            # two listing calls (yields /pools 43 s, /protocols 37 s on Jake's R30 run) took 80 s of that tier's 140 s
+            # before the first per-project download: the per-project TVL reads (Pendle's protocol TVL, Near's DEX
+            # volume) got what was left. Now neither can cost the other its frames.
+            self.rwa(projects, window_days, out)
+            return
         # THE TVL TIER STOPS ITSELF AND KEEPS WHAT IT READ (Round G6 item 0d, Jake's G5 run 12:24: defillama_tvl timed
         # out at 150 s over 28 calls — /protocol/aerodrome 35.3 s, /protocol/uniswap 32.9 s — and an abandoned tier's
         # 26 daily marks were dropped, so every run started again from the first project). Before each project it
         # stops when less than the slowest project so far (at least TVL_STOP_FLOOR_S) is left; the projects done
         # keep their marks, and a saved cursor starts the next run at the first project not reached.
+        # R30 item 1 (Jake's full run: "defillama" TIMED OUT after 150 s, 43 calls, 65 s in requests — CAUSE: CODE): the
+        # FEES tier had no deadline and no cursor, so it was cut mid-project, its marks were dropped, and the next run
+        # started again at Bitcoin — the projects late in config order (Pendle is 27th of 30) were never reached. It
+        # now stops itself and resumes from its own cursor exactly as the TVL tier does.
         import time as _time
-        deadline = None
-        if self.part == "tvl" and not getattr(self, "unbounded", False):
+        deadline, tier_name = None, ("defillama" if self.part == "fees" else "defillama_tvl")
+        cursor_key = FEES_CURSOR_KEY if self.part == "fees" else TVL_CURSOR_KEY
+        if self.part in ("fees", "tvl") and not getattr(self, "unbounded", False):
             from . import _budget                                       # noqa: PLC0415
-            deadline = _time.monotonic() + _budget("defillama_tvl") - 10.0     # 10 s to hand back what it read
-            cur = self.daily.get(TVL_CURSOR_KEY) or ""
+            deadline = _time.monotonic() + _budget(tier_name) - 10.0     # 10 s to hand back what it read
+            cur = self.daily.get(cursor_key) or ""
             names = [p["name"] for p in projects]
             if cur in names:
                 i = names.index(cur)
@@ -1871,8 +1889,9 @@ class DefiLlama:
         # THE RWA SUM FIRST (Round G7 item 4a): one /protocols call once every chain has history — the per-project TVL
         # downloads after it can no longer starve it (Near / Plume rwa_defillama_usd went 11 days stale behind them).
         # A chain still without history keeps the costly per-protocol build at the end, where it always was.
+        # R30: only part="all" (an unbounded read) still does it here; the daily run has it in tier defillama_rwa.
         rwa_after = True
-        if self.part in ("all", "tvl"):
+        if self.part == "all":
             wanted = [p for p in projects if p.get("defillama_chain") and 1 in p["archetypes"]]
             if wanted and all(self._stored(p["name"], "rwa_defillama_usd") for p in wanted):
                 self.rwa(projects, window_days, out)
@@ -1909,14 +1928,14 @@ class DefiLlama:
                 self.daily.set(key + ":metrics", ",".join(sorted({m for f in frames for m in f["metric"].unique()})))
                 self.daily.done(key, self._today)
         if left_out:
-            self.daily.set(TVL_CURSOR_KEY, left_out[0])
+            self.daily.set(cursor_key, left_out[0])
             out.log.append(LogEntry(SOURCE, None, 0, "ok",
-                                    f"defillama_tvl: STOPPED before its budget — {len(left_out)} project(s) left for "
+                                    f"{tier_name}: STOPPED before its budget — {len(left_out)} project(s) left for "
                                     f"the next run, which starts at {left_out[0]}: {', '.join(left_out)} (slowest "
                                     f"project this run {slowest:.0f}s); the projects read keep their marks", TIER))
         elif deadline is not None:
-            self.daily.set(TVL_CURSOR_KEY, "")
-        if self.part in ("all", "tvl") and rwa_after and (deadline is None
+            self.daily.set(cursor_key, "")
+        if self.part == "all" and rwa_after and (deadline is None
                                                          or deadline - _time.monotonic() >= TVL_STOP_FLOOR_S):
             self.rwa(projects, window_days, out)
         if self.part == "all":
