@@ -1682,3 +1682,15 @@ def note_timeouts(gaps: list[dict], timed_out: dict, projects: list[dict] | None
         if hit:
             g["reason"] = (f"TIER TIMED OUT this run — {'; '.join(hit)} and was abandoned before "
                            f"this was read. {g.get('reason', '')}")
+
+
+# R32 lane C (Jake 2026-11-30): two series the Gap Report filed at P6 "uncovered" have code routes; registered here (the
+# registry for code adapters; sources.yaml is for pages read in a browser)
+G6_ADAPTER_ROUTES.update({
+    ("Maple", "ssf_net_outflow_tokens"): ("Maple's transparency feed: the Syrup Strategic Fund's monthly ssf_release "
+                                          "(fall in holdings + SYRUP bought, signed) — fetch/maple_transparency.py",
+                                          "maple_page"),
+    ("Near", "near_lockup_locked_staked_tokens"): ("the weekly lockup read: per lockup min(locked, its staking-pool "
+                                                   "deposit), summed — near_lockups_weekly.py (daily_run.ps1, weekly; "
+                                                   "--every-days 8 fallback)", "near_lockups_weekly"),
+})

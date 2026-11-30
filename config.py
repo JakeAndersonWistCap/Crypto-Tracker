@@ -52665,3 +52665,13 @@ DECLARED_NA_REASONS["Aethir"].append(
      "read_on": "2026-11-24", "decided": "Jake 2026-11-25 (R21b item 3: fee burns count in A3's key) — Round 28 item 3",
      "why": "nothing is bought: the fee share is claimed in ATH and destroyed; the burn is credited as revenue to holders "
             "(A3 key, burn_credited) and as A4's burn, so the buyback-destination column is n/a by design"})
+
+
+# ===== ROUND 32 LANE C (Jake 2026-11-30) =====
+# Aerodrome's Max supply cell names its reason (a declared frozen-cell move: "none available" -> the text below)
+for _u in UNAVAILABLE:
+    if _u.get("project") == "Aerodrome" and _u.get("metric") == "max_supply":
+        _u["cell_text"] = "none: tail emission, no hard cap"
+declare_later_move("Aerodrome", "audit|CP Comparability|Max supply (tokens)", "none: tail emission, no hard cap",
+                   "R32 lane C (Jake 2026-11-30): the closure names its reason on the cell — AERO mints a tail emission "
+                   "(Minter.sol tailEmissionRate) and has no hard cap", "2026-11-30")
