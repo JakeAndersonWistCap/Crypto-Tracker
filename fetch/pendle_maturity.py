@@ -82,6 +82,7 @@ MAX_POINTS = 1440             # historical-data returns at most 1440 points
 OVERLAP_DAYS = 2              # an incremental read restates the last days read (the newest point can move)
 HEADROOM_CU = 10              # never run a window down past this
 CALL_COST_MARKETS = 2
+CALL_COST_MARKET_DATA = 1     # one market's current data (a delisted market's spot read)
 MAX_CONSECUTIVE_FAILS = 5     # a host that fails this often in a row is left for the next run
 DAY_S = 86_400
 
@@ -468,6 +469,38 @@ class PendleMaturity:
                     + (f" ({never} never read)" if never else "") + (f" — stopped by {cut}" if cut else "")
                     + f"; {pacer.summary()}; {self.clock() - t0:.0f}s")
 
+        # A DELISTED LIVE MARKET HAS NO markets/all FIGURE: Pendle drops some unexpired markets from markets/all
+        # (sBOLD 1-0xeb60…, 2026-11-18) while they stay in the state, so `spot` never held them and the latest day
+        # refused. Its spot read comes from its own data endpoint — only when that figure is dated the latest
+        # complete day or later (an older figure would be a value carried forward), and only a number > 0.
+        listed_ids = {f"{m.get('chainId')}-{str(m.get('address') or '').lower()}" for m in listed}
+        spot_why: dict[str, str] = {}
+        for mid, rec in mk.items():
+            if (mid in listed_ids or mid in spot or _epoch(rec["expiry"]) <= self.wall()
+                    or span_start(rec) is None or (rec.get("through") or "") < str(last)
+                    or str(last) in (rec.get("pts") or {})):
+                continue
+            try:
+                j = self._get(pacer, f"{API}/v2/{rec['chain']}/markets/{rec['address']}/data", {},
+                              CALL_COST_MARKET_DATA, deadline)
+                ts = str((j or {}).get("timestamp") or "")
+                tvl = (j or {}).get("totalTvl")
+                sv = float(tvl.get("usd") if isinstance(tvl, dict) else tvl)
+            except BudgetExhausted as e:
+                spot_why[mid] = f"not in markets/all; its data endpoint not read ({e})"
+                continue
+            except Exception as e:  # noqa: BLE001 — no figure: the day keeps its refusal
+                spot_why[mid] = (f"not in markets/all; its data endpoint gave no figure "
+                                 f"({type(e).__name__}: {str(e)[:80]})")
+                continue
+            if not ts or _date(ts) < last:
+                spot_why[mid] = (f"not in markets/all; its data endpoint's figure (${sv:.4g}) is dated "
+                                 f"{ts[:10] or '?'}, before {last} — not carried forward")
+            elif not 0 < sv < float("inf"):
+                spot_why[mid] = f"not in markets/all; its data endpoint's figure ({sv}) is not a number > 0"
+            else:
+                spot[mid] = round(sv, 2)
+
         # ---------------------------------------------------------- the days
         ok, refused, pending = {}, {}, {}
         spot_used: list[str] = []
@@ -502,7 +535,8 @@ class PendleMaturity:
         if spot_used and last in ok:
             spot_src = f"{SRC} [spot read: {', '.join(u.split(' (')[0] for u in spot_used)} had no historical point]"
             note += (f" SPOT READ for {last}: {len(spot_used)} live market(s) had no historical point that day "
-                     f"({', '.join(spot_used[:5])}); their current markets/all totalTvl stands in (a stock read as of "
+                     f"({', '.join(spot_used[:5])}); their current totalTvl (markets/all, or a delisted market's "
+                     f"own data endpoint) stands in (a stock read as of "
                      f"now; only the latest complete day is ever read this way).")
         for m in METRICS:
             main = tidy([(_dt.datetime(x.year, x.month, x.day), ok[x][m]) for x in days
@@ -516,5 +550,7 @@ class PendleMaturity:
         if days[-1] >= last:
             self.daily.done(key, day)
         elif refused and max(refused) == last:
+            why = "; ".join(f"{k}: {v}" for k, v in spot_why.items())
             out.warn(SOURCE, name, f"tvl_maturity_*: yesterday ({last}) REFUSED — a live market served no point: "
-                                   f"{', '.join(refused[last][:5])}", TIER)
+                                   f"{', '.join(refused[last][:5])}" + (f" [no spot read: {why}]" if why else ""),
+                     TIER)
