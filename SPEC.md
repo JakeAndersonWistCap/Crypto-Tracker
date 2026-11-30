@@ -1921,6 +1921,19 @@ Jake: "the same rule applies to every vesting contract. A claim of tokens that h
 | The founders' relock | 152M modelled locked to 2027-11-21, out of circulating, its fall in (e) | out of the model: their MIP1 awards vested on chain 2025-06-11 (circulating once vested). `MORPHO_RELOCK` = Cohort 3's 67M only |
 | 11-20 export | circulating 890.2M; float 461.0M; (e) Q0 28.70M; total dilution 27.2% of float | 966.4M; 537.2M; 10.45M; 9.6% |
 
+### Round 22 — Aave and Pyth (Jake 2026-11-25, branch claude/aave-pyth), old → new
+- Aave: A3 labelled "paused since 19 Apr 2026" (unranked) — was unlabelled; the label clears itself when fetch/aave_chain.py
+  stores a swap-venue buy dated after 19 Apr (config.STATUS_CLEARS_ON_BUYS, refresh_status_on_buys at build start). A4
+  off (ARCHETYPE_OFF). New tier `aave_chain`: treasury (Ecosystem Reserve + Collector + TreasurySpoke + swapper +
+  TokenLogic), held buyback (AFC Safe AAVE + aAAVE), dead-address burn, stake (stkAAVE + AAVE inside staked BPT),
+  emission rate check, daily buys. Circulating = totalSupply − dead (treasury IN, off float) — was CoinGecko's
+  (16M − the Reserve). Emission schedule = the measured AssetConfigUpdated steps (531 → 390 → 300 → 220 → 150/day) —
+  was 150/day from 2026-08-28. docs/r22_aave.md.
+- Pyth: a project (A3, held; A2 off) — was STORE-ONLY (D7-1). New tier `pyth_chain`: the D7-1 stocks mapped onto
+  total / unvested / treasury / operator / INFERRED funders / held buyback; the stake inside circulating (per account
+  max(voting, OIS) − unvested, proved against the voting target and the OIS pool); the Council vault's buys and returns
+  (resumable scan, reconciled to the monthly reports). Circulating = supply − all unvested. docs/r22_pyth.md.
+
 ### Round 21b — lead: NEAR approval, beacon source, route-'none' buybacks (Jake 2026-11-25), old → new
 - NEAR's P2P history: no approval → Jake's dated approval given ahead for ONE named month (`for_month` 2026-12, approved
   2026-11-25, max_gb 337 = the month's room in the 1,000 GB budget); near_p2p_history.refusal reads `for_month`.
