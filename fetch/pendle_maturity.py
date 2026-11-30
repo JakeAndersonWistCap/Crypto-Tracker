@@ -26,6 +26,10 @@ UNKNOWN IS NEVER 0 (the business.strict_sum rule, per market span): a day on whi
 REFUSED for every bucket — never summed as 0 (a missing $200M market would move a bucket by $200M). A market that was
 read and served no point at all counts from the day after its listing (`timestamp`), so a listed market Pendle has no
 history for refuses its days rather than vanishing. The refusal names the markets.
+DELISTED AND SILENT (Jake's rule, R34): a live market absent from every page of markets/all read this run whose own
+data endpoint (/v2/{chain}/markets/{addr}/data) serves no point after its last served day leaves the sum from the day
+after that day — never carried forward, never stored as 0; the stored rows' source names it ('[dropped: …]'). Decided
+each run from what the API serves, so a relisted market (or a newer point) is counted again with no exclusion list.
 
 RESUMABLE (the Boros lesson, fetch/boros.py, 2026-10-14). A first read is every market alive in the window — a few
 hundred history calls — so each market's points are kept in a JSON state file (spec state_path) with the day it is
@@ -128,7 +132,29 @@ def span_start(m: dict) -> _dt.date | None:
     return _date(m["created"]) + _dt.timedelta(days=1)
 
 
-def split_day(markets: dict, day: _dt.date, spot: dict | None = None, used: list | None = None) -> tuple[str, object]:
+def _short_id(mid: str, hexchars: int) -> str:
+    c, _, a = mid.partition("-")
+    return f"{c}-{a[:2 + hexchars]}…" if a else mid
+
+
+def dropped_label(mid: str, d: dict) -> str:
+    """A dropped market as the cell's label names it: 'sBOLD 1-0xeb603c5a…: last served 2026-11-18, about $0'."""
+    v = d.get("usd")
+    about = ("about $0" if v is not None and abs(v) < 0.5 else
+             f"about ${v:,.0f}" if v is not None else "value not served")
+    return f"{d.get('name') or '?'} {_short_id(mid, 8)}: last served {d['last']}, {about}"
+
+
+def dropped_tag(drops: list) -> str:
+    """The stored rows' source annotation for the markets dropped that day (Jake's rule, R34):
+    ' [dropped: sBOLD (1-0xeb603c5a…) delisted, last served 2026-11-18 $1.0e-10]'."""
+    return " [dropped: " + "; ".join(
+        f"{d.get('name') or '?'} ({_short_id(mid, 8)}) delisted, last served {d['last']}"
+        + (f" ${d['usd']:.1e}" if d.get("usd") is not None else "") for mid, d in drops) + "]"
+
+
+def split_day(markets: dict, day: _dt.date, spot: dict | None = None, used: list | None = None,
+              dropped: dict | None = None) -> tuple[str, object]:
     """One day's verdict over every market:
         ("ok", {metric: usd})       every market live that day served a point — the buckets and their total
         ("refused", [names])        a live market read through the day has NO point on it — unknown, never 0
@@ -136,7 +162,10 @@ def split_day(markets: dict, day: _dt.date, spot: dict | None = None, used: list
     A refusal outranks pending: the day cannot be stored however the pending markets turn out.
     `spot` ({market id: current totalTvl}) is passed ONLY for the latest complete day: core usage is a stock read as
     of now, so a live market with no historical point that day is read from markets/all's current value instead of
-    refusing the day; each such market's label is appended to `used`. A market absent from `spot` still refuses."""
+    refusing the day; each such market's label is appended to `used`. A market absent from `spot` still refuses.
+    `dropped` ({market id: {"last": "YYYY-MM-DD", ...}}) — JAKE'S RULE (R34): a market Pendle no longer lists and
+    whose own data endpoint serves nothing after its last served day leaves the sum on every day AFTER that day
+    (never carried forward, never 0); on or before it, it counts from its historical points as any market."""
     sums = {b[0]: 0.0 for b in BUCKETS}
     refused, pending = [], []
     ds = str(day)
@@ -152,6 +181,8 @@ def split_day(markets: dict, day: _dt.date, spot: dict | None = None, used: list
             continue
         if day < start:
             continue                                            # not live yet
+        if dropped and mid in dropped and ds > dropped[mid]["last"]:
+            continue                                            # delisted, nothing served after its last day: out
         if ds > m["through"]:
             pending.append(label)
             continue
@@ -475,6 +506,7 @@ class PendleMaturity:
         # complete day or later (an older figure would be a value carried forward), and only a number > 0.
         listed_ids = {f"{m.get('chainId')}-{str(m.get('address') or '').lower()}" for m in listed}
         spot_why: dict[str, str] = {}
+        dropped: dict[str, dict] = {}
         for mid, rec in mk.items():
             if (mid in listed_ids or mid in spot or _epoch(rec["expiry"]) <= self.wall()
                     or span_start(rec) is None or (rec.get("through") or "") < str(last)
@@ -496,6 +528,15 @@ class PendleMaturity:
             if not ts or _date(ts) < last:
                 spot_why[mid] = (f"not in markets/all; its data endpoint's figure (${sv:.4g}) is dated "
                                  f"{ts[:10] or '?'}, before {last} — not carried forward")
+                if ts:
+                    # JAKE'S RULE (R34): absent from every page of markets/all read THIS run and its own data
+                    # endpoint's newest point is before the latest complete day — it drops out of the sum from the
+                    # day after its last served point. Evaluated every run from what the API serves: relisted, or a
+                    # newer point served, and it is counted again (no exclusion list is kept).
+                    served = max([_date(ts)] + [_date(x) for x in (rec.get("pts") or {})])
+                    if served < last:
+                        dropped[mid] = {"name": rec.get("name"), "last": str(served),
+                                        "usd": sv if sv == sv and abs(sv) < float("inf") else None}
             elif not 0 < sv < float("inf"):
                 spot_why[mid] = f"not in markets/all; its data endpoint's figure ({sv}) is not a number > 0"
             else:
@@ -507,7 +548,8 @@ class PendleMaturity:
         d = first
         while d <= last:
             # A SPOT READ IS VALID ONLY FOR THE LATEST COMPLETE DAY (yesterday): older days keep the refusal
-            verdict, val = split_day(mk, d, spot if d == last else None, spot_used if d == last else None)
+            verdict, val = split_day(mk, d, spot if d == last else None, spot_used if d == last else None,
+                                     dropped)
             {"ok": ok, "refused": refused, "pending": pending}[verdict][d] = val
             d += _dt.timedelta(days=1)
         if not ok:
@@ -538,12 +580,22 @@ class PendleMaturity:
                      f"({', '.join(spot_used[:5])}); their current totalTvl (markets/all, or a delisted market's "
                      f"own data endpoint) stands in (a stock read as of "
                      f"now; only the latest complete day is ever read this way).")
+        # JAKE'S RULE ON THE ROW: a day a dropped market was left out of names it on its source
+        src_of = {}
+        for x in days:
+            drops = sorted((mid, dd) for mid, dd in dropped.items() if str(x) > dd["last"]
+                           and days_to_expiry(mk[mid]["expiry"], x) > 0)
+            src_of[x] = (spot_src if spot_src and x == last else SRC) + (dropped_tag(drops) if drops else "")
+        if dropped:
+            dd_days = [x for x in days if "[dropped:" in src_of[x]]
+            note += (f" DROPPED (Jake's rule, R34: not in markets/all and nothing served after its last day — out of "
+                     f"the sum from the next day, never carried forward, never 0): "
+                     + "; ".join(dropped_label(mid, dd) for mid, dd in sorted(dropped.items()))
+                     + (f" — {len(dd_days)} stored day(s) {dd_days[0]}..{dd_days[-1]} without it." if dd_days else "."))
         for m in METRICS:
-            main = tidy([(_dt.datetime(x.year, x.month, x.day), ok[x][m]) for x in days
-                         if not (spot_src and x == last)], name, m, SRC, TIER)
-            if spot_src:
-                main = pd.concat([main, tidy([(_dt.datetime(last.year, last.month, last.day), ok[last][m])],
-                                             name, m, spot_src, TIER)], ignore_index=True)
+            main = pd.concat([tidy([(_dt.datetime(x.year, x.month, x.day), ok[x][m]) for x in days
+                                    if src_of[x] == s_], name, m, s_, TIER)
+                              for s_ in dict.fromkeys(src_of[x] for x in days)], ignore_index=True)
             out.add(main,
                     SOURCE, name, f"{m}: {len(days)} day(s) {days[0]}..{days[-1]}" + (f" — {note}" if m == TOTAL
                                                                                       else ""), TIER)

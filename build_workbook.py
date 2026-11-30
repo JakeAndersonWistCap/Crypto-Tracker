@@ -11075,7 +11075,8 @@ def _detail_spec(R: Refs, d: dict) -> tuple:
             return calc(f"{x}/86400+25569")
         return calc(x) if d.get("per_day") else pull(x)
     return (d["header"], build, _DETAIL_FMT[kind], "pull", False,
-            {"metric_fn": lambda n, _c=cells: (_c.get(n) or (None,))[0]})
+            {"metric_fn": lambda n, _c=cells: (_c.get(n) or (None,))[0],
+             "note_fn": lambda p, _c=cells: pendle_dropped_note(p["name"], (_c.get(p["name"]) or (None,))[0])})
 
 
 def _with_details(tab: str, specs: list[tuple], R: Refs) -> list[tuple]:
@@ -16136,6 +16137,34 @@ def _market_share_basis(p: dict) -> str:
     return v.get("na") and f"n/a — {v['na']}" or v["basis"]
 
 
+def pendle_dropped_note(name: str, metric: str | None) -> str:
+    """JAKE'S RULE (R34) ON THE CELL: a Pendle maturity series (tvl_maturity_*, core usage) whose latest stored day left
+    out a market Pendle no longer lists says which, with its last served day and value — read from that row's source
+    ('[dropped: …]', fetch/pendle_maturity.py). '' for any other series or a day with nothing dropped."""
+    if not metric or not str(metric).startswith("tvl_maturity_"):
+        return ""
+    g = _LAST_GROUPS.get((name, metric))
+    if g is None or getattr(g, "empty", True) or "source" not in g:
+        return ""
+    src = str(g.sort_values("date")["source"].iloc[-1])
+    m = re.search(r"\[dropped: ([^\]]*)\]", src)
+    if not m:
+        return ""
+    items = []
+    for part in m.group(1).split("; "):
+        x = re.match(r"(.*) \((.*?)…\) delisted, last served (\d{4}-\d{2}-\d{2})(?: \$(\S+))?$", part)
+        if not x:
+            items.append(part)
+            continue
+        v = float(x.group(4)) if x.group(4) else None
+        about = "value not served" if v is None else "about $0" if abs(v) < 0.5 else f"about ${v:,.0f}"
+        items.append(f"{x.group(1)} {x.group(2)}…: last served {x.group(3)}, {about}")
+    return ("DROPPED FROM THE SUM (Jake's rule, R34): " + "; ".join(items) + ". Pendle no longer lists it (absent "
+            "from every page of markets/all) and its own data endpoint serves no point after that day, so it is out "
+            "of the sum from the next day — never carried forward, never counted as 0. It comes back automatically "
+            "if Pendle relists it or serves a newer point.")
+
+
 def _business_metric(name: str, i: int) -> str | None:
     ms = config.BUSINESS_SLOTS.get(name) or ()
     return ms[i] if i < len(ms) else None
@@ -16178,7 +16207,8 @@ def _business_cols(R: Refs) -> list[tuple]:
     for i in range(config.BUSINESS_SLOT_COUNT):
         out += [(f"Business {i + 1} — series, unit, source", what(i), FMT_TEXT, "text"),
                 (BUSINESS_HEAD.format(i=i + 1), value(i), FMT_NUM, "calc", True,
-                 {"metric_fn": (lambda n, i=i: _business_metric(n, i))})]
+                 {"metric_fn": (lambda n, i=i: _business_metric(n, i)),
+                  "note_fn": (lambda p, i=i: pendle_dropped_note(p["name"], _business_metric(p["name"], i)))})]
     return out
 
 
