@@ -39,7 +39,7 @@ import pandas as pd
 
 import config
 
-from .base import Http, derive_flow_from_cumulative, point, today
+from .base import Http, derive_flow_from_cumulative, host_pace, point, today
 
 log = logging.getLogger("token_metrics.fetch.etherscan_supply")
 
@@ -71,6 +71,25 @@ class EtherscanSupply:
         r = ChainReader()
         return int(r.web3("ethereum").eth.get_balance(r.checksum(address)))
 
+    def _ethsupply2(self, spec: dict, key: str):
+        """R33: every Etherscan call waits on the ONE run-wide pacer for api.etherscan.io (config.EXPLORERS['etherscan']
+        rate_per_s, under the key's 3 calls a second; the explorer adapters share it), and a 'Max calls per sec rate
+        limit reached' answer is retried once after the pacer's next slot plus a second."""
+        import time as _t                                             # noqa: PLC0415
+        rate = min(float(config.EXPLORERS["etherscan"].get("rate_per_s") or 2.5), 2.5)
+        pace = host_pace(URL, rate)
+        body = None
+        for attempt in (1, 2):
+            pace.wait(HOST)
+            body = self.http.get(URL, params={"chainid": spec.get("chainid", 1), "module": "stats",
+                                              "action": "ethsupply2", "apikey": key})
+            text = f"{(body or {}).get('message', '')} {(body or {}).get('result', '')}" if isinstance(body, dict) else ""
+            if attempt == 1 and "rate limit" in text.lower():
+                _t.sleep(1.0)
+                continue
+            break
+        return body
+
     def run(self, projects: list[dict], window_days, out):
         when = today()
         for p in projects:
@@ -85,9 +104,7 @@ class EtherscanSupply:
                     out.unconfigured(SOURCE, name, f"{m}: no {spec['key_env']} in .env", TIER)
                 continue
             try:
-                body = self.http.get(URL, params={"chainid": spec.get("chainid", 1),
-                                                  "module": "stats", "action": "ethsupply2",
-                                                  "apikey": key})
+                body = self._ethsupply2(spec, key)
             except Exception as e:  # noqa: BLE001
                 msg = _scrub(e, key)
                 for m in metrics:
