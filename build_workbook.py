@@ -7379,7 +7379,12 @@ def _outflow_views(groups: dict) -> None:
             # A LEG THAT IS BLOCKED OR EMPTY BLOCKS THE CATEGORY, WITH ITS REASON (Jake's run on 3500042, item 24: CP
             # NET HOLDER YIELD read a bare n/a for Hyperliquid and NEAR while holder value was ok — a missing outflow
             # leg left no outflow row, so the formula errored silently). The outflow rows now say which leg and why.
-            why = [f"{m}: {_VIEW_BLOCKS[(name, m)]}" if (name, m) in _VIEW_BLOCKS else f"{m}: no rows stored"
+            # R39 (config.OUTFLOW_LEG_PENDING, keyed by project): an empty leg waiting on a named read says so, with its
+            # clear-by date (its config.SERIES_PENDING text), not a bare "no rows stored"
+            pend = (lambda m_: config.SERIES_PENDING.get((name, m_))
+                    if name in getattr(config, "OUTFLOW_LEG_PENDING", ()) else None)
+            why = [f"{m}: {_VIEW_BLOCKS[(name, m)]}" if (name, m) in _VIEW_BLOCKS else
+                   f"{m}: {pend(m) or 'no rows stored'}"
                    for m, leg in zip(ms, legs) if (name, m) in _VIEW_BLOCKS or leg.empty]
             if why:
                 for unit in ("tokens", "usd"):
@@ -11287,7 +11292,7 @@ def _coverage_guard(R: Refs, r: int, legs: list[tuple[str, str, str]], expr: str
         conds.append(f"IFERROR(AND(ISNUMBER({c}),{c}<{RATE_MIN_DAYS}),FALSE)")
         # the leg names its series and window (G10 3c: the audit dates a class C cell from the SHORT leg's first row)
         parts.append(f'"{lab} ({m}, {w}) covers "&IFERROR(IF(ISNUMBER({c}),{c},{n}),"?")&" days of a "&{n}&"-day window'
-                     f'{_holes_text(m, w)}"')
+                     f'{_holes_text(m, w)}"' + _coverage_pending_text(m))
     # every further leg against the first (two legs: exactly as before; Aerodrome's net absorption has three since
     # 2026-10-11 — buyback, gauge emissions, rebase)
     if same_span and len(legs) >= 2:
@@ -11328,6 +11333,15 @@ def _monthly_window_legs(legs: list, expr: str) -> tuple[list, str]:
         else:
             out.append((lab, m, w))
     return out, expr
+
+
+def _coverage_pending_text(metric: str) -> str:
+    """R39 (config.COVERAGE_PENDING, keyed by project and series): a short leg whose quarter is still filling from its
+    first read names its clear-by date in the coverage block, as its own string constant ('' otherwise, and on a
+    shifted Trajectory quarter)."""
+    name = _PROJECT["name"]
+    t = (getattr(config, "COVERAGE_PENDING", {}) or {}).get((name, metric)) if name and not _SHIFT["k"] else None
+    return ('&"' + t.replace('"', '""')[:240] + '"') if t else ""
 
 
 def _holes_text(metric: str, w: str) -> str:
@@ -11881,7 +11895,11 @@ def _circ_change_gap_text(p: dict) -> str:
     """Why the circulating change over Q0 is not measured on one basis (CIRC_CHANGE_GAPS), for the n/a text."""
     gaps = CIRC_CHANGE_GAPS.get(p["name"])
     if gaps is None:
-        return "no circulating supply series is held, so closing − opening circulating is not measured"
+        text = "no circulating supply series is held, so closing − opening circulating is not measured"
+        decl = (getattr(config, "CIRC_CHANGE_DECLARED_GAP", {}) or {}).get(p["name"]) or {}
+        if decl.get("when_no_series"):                 # R39 (Pyth): the declared, dated reason also with no series yet
+            text += " — " + decl["text"]
+        return text.replace('"', "'")
     if not gaps:
         return "the circulating change does not cover every day of the window"
     shown = "; ".join(f"{x.date()}: {why}" for x, why in gaps[:3]) + (f"; +{len(gaps) - 3} more" if len(gaps) > 3 else "")

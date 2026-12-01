@@ -1796,7 +1796,10 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
                    f"{greens} of {nums} numbers on this row come from GREEN cells.\n\nWorking: computed here from the "
                    "fills of this row's source cells (each named in its own comment).")
     else:
-        put_code(sh, row, C["conf"], "n/a", "No number on this row.")
+        # R39 (config.CONFIDENCE_PENDING, keyed by project): a row with no number because its series are not read yet
+        # says so, with the clear-by date
+        pend = (getattr(ctx.config, "CONFIDENCE_PENDING", {}) or {}).get(name)
+        put_code(sh, row, C["conf"], "n/a", "No number on this row." + (f" {pend}" if pend else ""))
     _what_changed(sh, ctx, row, C["changed"], p)
 
 
