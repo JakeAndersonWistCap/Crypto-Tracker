@@ -15668,7 +15668,11 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         ref = lambda at: f"'{at[0]}'!{at[1]}"  # noqa: E731
         s, b, x = ref(s_at), ref(b_at), ref(x_at)
         d = "0" if p["name"] in config.BUYING_PRESSURE_BY_DESIGN else ref(d_at)
-        no_s = f'IF({s}="","n/a — net float pressure: no outflow category on this project (no total dilution)",{s})'
+        pend_u = config.unlock_leg_pending(p["name"]) if not config.has_unlock_leg(p["name"]) else None
+        # R39 (keyed by config.UNLOCK_LEG_PENDING): the unlock leg exists, not measured — BLOCKED with its date
+        no_s = (f'IF({s}="","n/a — net float pressure: no outflow category on this project (no total dilution)",{s})'
+                if not pend_u else
+                f'IF({s}="","n/a — net float pressure: {pend_u[:190].replace(chr(34), chr(39))} (no total dilution)",{s})')
         # R21: + burns − bought tokens returned; a side that is not a number makes the net that side's own text
         tail = f"IF(ISNUMBER({b}),IF(ISNUMBER({x}),{d}+{b}-{s}-{x},{x}),{b})"
         if d == "0":
