@@ -93,6 +93,21 @@ def eth_overlap(con, csv: str | None) -> None:
             print("  P2P direct: no common day (our BigQuery P2P is not stored on the overlap)")
 
 
+def etherfi(con) -> None:
+    """R37 item 6: the buyback did not stop (docs/r37_etherfi_buyback.md). The stale line comes from the second leg
+    (programmatic_buyback_tokens, from 2026-09-03) having no rows, so build_workbook._buyback_leg_views leaves every day
+    from 2026-09-03 out. This shows whether the live store holds that leg."""
+    print("\n[Ether.fi buyback legs]")
+    for m in ("actual_buyback_tokens", "programmatic_buyback_tokens"):
+        df = _q(con, "SELECT source, MIN(date) lo, MAX(date) hi, COUNT(*) n, SUM(value) s FROM metrics WHERE "
+                     "project='Ether.fi' AND metric=? GROUP BY source", (m,))
+        if df.empty:
+            print(f"  {m}: NO ROWS" + ("  <- the cause of the stale line: every day from 2026-09-03 is left out"
+                                       if m == "programmatic_buyback_tokens" else ""))
+        for r in df.itertuples():
+            print(f"  {m} [{str(r.source)[:50]}]: {r.lo[:10]} .. {r.hi[:10]} ({r.n} rows, {r.s:,.0f} ETHFI)")
+
+
 def flags(con) -> None:
     today = pd.Timestamp.today().normalize()
     print(f"\n[review answers past their `until`, judged on {today.date()}]")
@@ -132,6 +147,7 @@ def main() -> int:
         settlement(con)
         near_feb(con)
         eth_overlap(con, a.eth_p2p_csv)
+        etherfi(con)
         flags(con)
     finally:
         con.close()
