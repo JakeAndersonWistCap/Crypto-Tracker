@@ -21,7 +21,8 @@ STORED (tier 2, project OriginTrail), per UTC day:
     trac_publish_fees_tokens       publishers' TRAC credited to the staker reward pool (sum of tokenAmount)
     fees_usd / revenue_usd         that x the day's price (DefiLlama's relay of CoinGecko's price)
     trac_staker_rewards_tokens     rewards that reached stakers (RewardsClaimed)
-    trac_staker_rewards_usd        that x the day's price — HOLDER VALUE paid to stakers out of fees (config.HOLDER_VALUE)
+    trac_staker_rewards_usd        that x the day's price — paid to stakers out of the reward pool; HOLDER VALUE credits
+                                   the share funded by publishers (config.HOLDER_VALUE extra_credit_share, R37)
 The same reads build fixtures/real_origintrail.json (`python -m fetch.origintrail --dump`), as of the build's common
 as-of date.
 """
@@ -46,7 +47,8 @@ TIER = 2
 # R36: what the two fee series read (the source text says it on every row)
 FEE_WHAT = "EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements]"
 PCA_WHAT = ("PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's "
-            "epoch range then over the epoch's 30 days:ISSUER-FUNDED, NOT OUTSIDE DEMAND")
+            "epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer "
+            "top-up, R37), NOT OUTSIDE DEMAND")
 PCA_PARTIAL_WHY = "[base PCA settlements before 2026-09-07 not readable on keyless RPCs]"
 UA = "token-metrics-check/1.0"
 RETRIES = 6
@@ -387,7 +389,7 @@ class OriginTrailChain:
         pv = [(d, rows["pca"].get(str(d.date()), 0.0)) for d in cal]
         if pv:
             out.add(tidy(pv, name, "trac_pca_schedule_tokens", config.mark_source(f"{SOURCE}:{PCA_WHAT}", "PARTIAL") + PCA_PARTIAL_WHY, TIER), SOURCE, name,
-                    f"trac_pca_schedule_tokens: {len(pv)} days to {end} (issuer-funded, not outside demand)", TIER)
+                    f"trac_pca_schedule_tokens: {len(pv)} days to {end} (PCA commitments, not outside demand)", TIER)
         for key, metric, what in (("fees", "trac_publish_fees_tokens", FEE_WHAT),
                                   ("rewards", "trac_staker_rewards_tokens", "StakingV10.RewardsClaimed")):
             vals = [(d, rows[key].get(str(d.date()), 0.0)) for d in cal]
@@ -434,7 +436,8 @@ def _eth_block_at(rpc: Rpc, ts: int) -> int:
 def fee_and_pca(spec: dict, rpcs: dict, addrs: dict, bounds: dict, clocks: dict) -> tuple:
     """({chain: {day: outside fees}}, {chain: {day: PCA schedule}}) over each chain's (lo, hi) block bounds. A PCA
     transaction's TokensAddedToEpochRange events are left out of the fees and booked on the protocol's epoch schedule
-    instead (R36: Gnosis PCA #1-11, 11 x ~1,000,000 TRAC settled 2026-07-09 — issuer-funded, not outside demand)."""
+    instead (Gnosis PCA #1-11, 11 x ~1,000,000 TRAC settled 2026-07-09 — R37: migrated V8 publisher balance + a
+    treasury top-up, config OriginTrail.pca_r37; not new outside demand)."""
     fees, pca = {}, {}
     for ch in spec["chains"]:
         txs = pca_txs(spec, rpcs, addrs, ch, *bounds[ch])

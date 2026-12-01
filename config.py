@@ -52981,6 +52981,124 @@ DECLARED_NA_REASONS.setdefault("OriginTrail", []).extend([
      "why": "no buyback exists: publishing fees go to the staker reward pool"},
 ])
 
+# ===== ROUND 37 — ORIGINTRAIL (TRAC): THE ELEVEN GNOSIS PCAs RE-TRACED (Jake 2026-12-01: "HOLD the issuer-funded call") ==
+# Evidence: docs/r37_origintrail_pca.md (read 2026-12-01 on rpc.gnosischain.com, Ethereum / Base publicnode eth_call,
+# eth.blockscout.com token transfers; the V10 launch plan: docs.origintrail.io/archive/v10-mainnet-release-timeline).
+# The plan: a 9 Apr 2026 00:00:01 UTC snapshot froze each publisher's accrued V8 publishing TRAC (committed, not yet
+# emitted to stakers); on 10 Apr it was "sent to publisher wallets" to be re-committed under V10 Publisher Conviction
+# (emitted over up to 2 years instead of 5). The chain shows that this migrated TRAC is ~42% of the eleven PCAs; the
+# other ~56% is a fresh top-up from a Trace Labs treasury chain that rounded each account to exactly 1,000,000 TRAC:
+#   (ii) 2,606,613.42  V8 GNOSIS ALLOCATION + the publisher's own: Gnosis V8 StakingStorage 0x03dbabd1…6386
+#        .transferStake(0x599c…3ee1, 2,467,346.42) on 2026-04-11 08:04 UTC (tx 0xc81483c6…19bf); 0x599c passed exactly
+#        that on 2026-04-20 to PCA minters #1 #5 #6 #9 #10 #11 (and #4 via 0x83256b51…), #1's surplus 73,381.5 to #2;
+#        plus 139,267 the same publisher already held (op-wallet sweeps on 2026-04-18/20; #6's 130,220 from 2025). That
+#        publisher (op wallets funded by 0xd660489e…5eaa; one of them paid 309,563 TRAC in 499,238 V8 publishes) took
+#        352,152 TRAC from 0x02cc95b3…2694 (a signer of the 7-of-12 MultiSigWallet 0x38681473…bbd4) and 24,600 from 0x599c
+#        (a signer of the 2-of-3 multisig that owns the V10 Hub — "Hub.owner = TracLabs multisig"): RELATED-PARTY.
+#   (i)  2,146,249.44  V8 NEUROWEB ALLOCATION (probable): released by the Snowbridge Agent (NeuroWeb -> Ethereum) to
+#        minters #2 #3 #11 on 2026-04-22 and bridged to Gnosis; the NeuroWeb-side sender is not read: publisher unnamed.
+#   (i)  89,743.17     CLASSIFICATION PENDING: two later Omnibridge arrivals to #11 (2026-05-08, 2026-06-27), the Ethereum
+#        sender not read (keyless Ethereum eth_getLogs is refused).
+#   (iii) 6,157,394.9  ISSUER-FUNDED TOP-UP: 0x23f07327…48a2 bridged it on 2026-05-08 out of 8,114,259 sent to it that hour
+#        by Ethereum MultiSigWallet 0x5624de5c…9283 (2-of-4; 0x23f0 is an owner), whose only inflow is 25,000,000 TRAC
+#        from 0x801e8f44…c100 on 2024-12-30, itself out of 85,000,000 from MultiSigWallet 0x38681473…bbd4 (7-of-12;
+#        0x801e is an owner), funded with 100,000,000 TRAC by 0x599c on 2020-05-03. Topped #2-#11 up to 1,000,000.
+# BASE PCA #1-4 (4 x 1,000,000) are NOT traced (keyless Base logs start 2026-09-07; base.blockscout answers 403): wired
+# as (i), CLASSIFICATION PENDING (0x23f0 also bridged 1,956,863.1 TRAC to Base on 2026-05-08 — stated, not asserted).
+# NO DOUBLE COUNT: the migrated TRAC was a V8 publishing fee paid before 9 Apr 2026; our fee history starts with V10
+# (Gnosis 2026-06-23, Base 2026-09-07) and no V8 fee series is stored for OriginTrail, and PCA transactions are kept out
+# of trac_publish_fees_tokens — so it is counted once, as the stakers' claims it funds. A future V8 fee backfill must
+# take these 4,613,595.86 TRAC out of either the V8 fees or the PCA schedule, never count both.
+# WIRED: holder value credits the share of the stakers' claims funded by (i) + (ii) TRAC — the reward pool cannot tell
+# one TRAC from another, so the claims are split pro rata by committed TRAC (outside fees, 41 TRAC in Q0, are ignored
+# in the share) — and RECORDS the (iii) share, never credited (LITMUS A: issuer-funded value is not holder value).
+# Fees / revenue stay outside demand only: every PCA stays apart in trac_pca_schedule_tokens (the migrated TRAC was a
+# V8-era fee, not new V10 demand; (ii) is related-party).
+_R37T = "R37 OriginTrail PCA lane (2026-12-01, read on chain)"
+_OT_GNO_PCA = (   # (id, minter, NFT owner now, mint tx, v8_gnosis, publisher_own, v8_neuroweb, pending, topup) TRAC
+    (1, "0x874d218e6d28534d7af5ff97674be65eda375b18", "0x2b81a8235036ccd5393d824b3abf29cdef5bdb8a",
+     "0x834f25b53eb98fc7b2941e11e2ae1a50e47654288c3631fa1947ea0f844676c3", 998_569.00, 1_431.04, 0, 0, 0),
+    (2, "0x60293a2dbd32e7423c41bdbd0d6872f74331a9b2", "0xbb772e0aac9dede3a257861af0a146f2aec508ea",
+     "0xb988fdbad0af7ba5affb3de4180c3e3d709e2501232534f336317ba8e412975a", 73_381.50, 0, 842_793.56, 0, 83_824.95),
+    (3, "0xf8499cea484178eec6f54c307f71c10480adc985", "0x449912213df7ded45ed0e63055267c26d6ad38bc",
+     "0xfaeb4bc86465b88f6f05409ca1b8b0f9ee2eb4e95451a767093ef48dc2ff7ef2", 0, 0, 706_144.03, 0, 293_856.00),
+    (4, "0x112c553d431e9581d70c0c3f9d284ebee64ff08b", "0x49c3d3fdcc19e0a879791f034f947c9d6dba4bc5",
+     "0xc18c92729abed31386cf238de772d98c90d36296b1e102767ac798fb63e0c3ba", 275_507.90, 377.94, 0, 0, 724_114.20),
+    (5, "0x48ed67c359e46d6ad9173de87d6e7f45b56de3a0", "0x9db9f1cb175e1673336ebe68ea964b9ec97b5948",
+     "0xf25c9989f577575a34487c0193dfa3575d593a96e88418b171248699a6b14811", 525_687.09, 409.86, 0, 0, 473_903.10),
+    (6, "0xf19fdc795c314f1934210c5e60c0703c16866f7b", "0xeb94d71f7f60d7481f03d11e4952fd09881b4d90",
+     "0x89edc91bb631510bb8496a4f95b73b91b175ec3b7035bfa5d3e406f40d819e25", 519_402.05, 130_730.17, 0, 0, 349_867.80),
+    (7, "0x22602fd384233b740d0b868d17953de573c10527", "0x22602fd384233b740d0b868d17953de573c10527",
+     "0xff49d8ecc6e41da8338f9f9fccca34e4324861e15deaf82fe44d6c379352cd25", 0, 0, 0, 0, 1_000_000.00),
+    (8, "0xc84590e61bb37dbafabb3fb14a314d7082ff3738", "0xc84590e61bb37dbafabb3fb14a314d7082ff3738",
+     "0xa369ece50b7b26e7577c0bef66b8af9e47b95ce54a610a02950e60cfcbe2e3da", 0, 0, 0, 0, 1_000_000.00),
+    (9, "0x3077f103bd9a7690c88767f6c073f286bd232317", "0x3077f103bd9a7690c88767f6c073f286bd232317",
+     "0x13fd833264d152d51229b4378920c243c7f0435779af59278be5479bf728e979", 48_977.34, 2_000.02, 0, 0, 949_022.65),
+    (10, "0xaf82f4ebc770b3d1938c1ee331dad7b22e7a89c5", "0xaf82f4ebc770b3d1938c1ee331dad7b22e7a89c5",
+     "0x1c568db723c0fdd215ec8b29a6ef377efc3ab6f1726b14f57d71f36cb1487250", 25_744.68, 4_317.98, 0, 0, 969_937.35),
+    (11, "0xb29ba00514a728119b42898b75b40dbf04d90833", "0xb29ba00514a728119b42898b75b40dbf04d90833",
+     "0x96dbfd17fa8f095501de7ea3533d99f5c6e8aecbeee7d7c65726c57a08b32967", 76.85, 0, 597_311.85, 89_743.17,
+     312_868.85),
+)
+_OT_BASE_PCA_PENDING = 4 * 1_000_000.0        # Base PCA #1-4 (R36 read): not traced — (i), classification pending
+_OT_CLS = {"ii": sum(r[4] + r[5] for r in _OT_GNO_PCA), "i": sum(r[6] for r in _OT_GNO_PCA),
+           "i_pending": sum(r[7] for r in _OT_GNO_PCA) + _OT_BASE_PCA_PENDING, "iii": sum(r[8] for r in _OT_GNO_PCA)}
+_OT_PCA_TOTAL = sum(_OT_CLS.values())
+PROJECT_BY_NAME["OriginTrail"]["pca_r37"] = {
+    "accounts": [{"id": r[0], "chain": "gnosis", "minter": r[1], "owner_now": r[2], "mint_tx": r[3],
+                  "tokens": {"ii_v8_gnosis_allocation": r[4], "ii_publisher_own": r[5], "i_v8_neuroweb_allocation": r[6],
+                             "i_pending_untraced_bridge": r[7], "iii_issuer_topup": r[8]}} for r in _OT_GNO_PCA],
+    "base_pending_tokens": _OT_BASE_PCA_PENDING,
+    "by_class": dict(_OT_CLS), "total": _OT_PCA_TOTAL,
+    "credited_share": (_OT_PCA_TOTAL - _OT_CLS["iii"]) / _OT_PCA_TOTAL,
+    "verdict": "MIXED: (ii) related-party migrated V8 publishing + (i) migrated V8 NeuroWeb publishing (publisher unnamed) "
+               "+ (i) classification pending (Base PCA #1-4, 89,743 TRAC of Gnosis #11) + (iii) issuer top-up — "
+               "supersedes pca_r36's all-issuer-funded verdict",
+    "read": _R37T}
+PROJECT_BY_NAME["OriginTrail"]["pca_r36"]["verdict"] = (
+    "SUPERSEDED by pca_r37 (R37): the 2,467,346.4 from 0x599c is the V8 Gnosis publishing allocation withdrawn from V8 "
+    "StakingStorage on 2026-04-11, not treasury TRAC; only the 0x23f0 top-ups (6,157,394.9) are issuer-funded")
+_OT_SHARE = PROJECT_BY_NAME["OriginTrail"]["pca_r37"]["credited_share"]
+HOLDER_VALUE["OriginTrail"]["extra_credit_share"] = {"trac_staker_rewards_usd": _OT_SHARE}
+HOLDER_VALUE["OriginTrail"]["extra_why"] = (
+    f"the rewards that reach TRAC stakers (StakingV10 RewardsClaimed, after the node operator fee and the protocol "
+    f"treasury fee, 0% in force), paid out of the reward pool — no emissions, TRAC's supply is fixed. Almost all of that "
+    f"pool is Publishing Conviction Account TRAC (R37, docs/r37_origintrail_pca.md): {_OT_SHARE:.2%} is CREDITED — "
+    f"migrated V8 publisher balance ({_OT_CLS['ii']:,.0f} related-party (ii), {_OT_CLS['i']:,.0f} (i)) and "
+    f"{_OT_CLS['i_pending']:,.0f} (i) CLASSIFICATION PENDING (Base PCA #1-4 and 89,743 on Gnosis, not traced); "
+    f"{1 - _OT_SHARE:.2%} is the Trace Labs treasury top-up ({_OT_CLS['iii']:,.0f}, (iii)), recorded, NOT credited. "
+    f"Claims are split pro rata by committed TRAC")
+METRICS["holder_value_other_usd"]["only_projects"] = tuple(dict.fromkeys(
+    (*METRICS["holder_value_other_usd"]["only_projects"], "OriginTrail")))
+METRICS["trac_pca_schedule_tokens"]["label"] = (
+    "TRAC from Publishing Conviction Accounts credited to the staker reward pool per day, on the protocol's own schedule "
+    "(each TokensAddedToEpochRange spread evenly over its epoch range, each epoch over its 30 days) — PCA COMMITMENTS, "
+    "MIXED (R37, config OriginTrail.pca_r37): Gnosis PCA #1-11 are ~42% migrated V8 publisher balance (the 9 Apr 2026 "
+    "snapshot; part related-party) and ~56% a Trace Labs treasury top-up to 1,000,000 each. Not in fees or revenue "
+    "(not new V10 outside demand); Base PCAs settled before 2026-09-07 not read")
+METRICS["trac_publish_fees_tokens"]["label"] = METRICS["trac_publish_fees_tokens"]["label"].replace(
+    "(R36: PCA #1-11, issuer-funded, stored apart as trac_pca_schedule_tokens)",
+    "(PCA #1-11: migrated V8 publisher balance + issuer top-up, R37; stored apart as trac_pca_schedule_tokens)")
+# THE STAKED LEG: the committed PCA TRAC sits in ConvictionStakingStorage (each mint moved 1,000,000 there), so the one
+# read is the stake AND the PCA commitments (Gnosis 11,000,000 + Base 4,000,000 of 94,767,673 on 2026-10-13)
+PROJECT_BY_NAME["OriginTrail"].setdefault("metric_labels", {})["locked_tokens"] = (
+    "Staked + PCA commitments (TRAC): V8 StakingStorage + V10 ConvictionStakingStorage balances, Base + Gnosis — the "
+    "ConvictionStakingStorage balance holds the Publishing Conviction Accounts' committed TRAC (15,000,000 at the "
+    "mints) beside the staking positions; NeuroWeb's V8 stake not read")
+PAYOUT_ABOVE_ONE["OriginTrail"] = (
+    "Can read far above 1 — real. Holder value is the credited share of the TRAC that REACHED stakers (StakingV10 "
+    "RewardsClaimed x the day's price); the revenue base is outside-demand publishing fees only. The stakers are paid "
+    "almost entirely from Publishing Conviction Accounts (Gnosis #1-11, 11 x ~1,000,000 TRAC, settled 2026-07-09, "
+    "streamed over epochs 19-42 to 2028-06-26), kept out of revenue: their migrated V8 publisher balance was a V8-era fee "
+    "(before our history) and the rest is a treasury top-up (R37), so claims dwarf the few TRAC of outside fees.")
+# UNIFORMITY. The cell read "nothing is paid to stakers" — untrue: stakers are paid (StakingV10 RewardsClaimed, 404,976
+# TRAC in Q0). Declared text only; NO `match`: done_check judges the cell as before (a real gap: no staker-yield series).
+DECLARED_NA_REASONS.setdefault("OriginTrail", []).append(
+    {"cols": ("UNIFORMITY",),
+     "text": "n/a — stakers ARE paid: StakingV10 RewardsClaimed (trac_staker_rewards_tokens) out of the reward pool, "
+             "almost all PCA commitments; the staker-yield series this ratio needs is not wired (checked: Gnosis/Base "
+             "StakingV10 logs, 2026-12-01)"})
+
 # =====================================================================================================================
 # ROUND 37 — WORLD MOBILE UNPARKED (Jake 2026-11-30, overnight lane 4): A2 Coordination with an A3 element (the buyback).
 # Reader: fetch/wm_stats.WmStats (tier wm_stats) — World Mobile's own statistics API (stats.worldmobilechain.com/api/v1),
