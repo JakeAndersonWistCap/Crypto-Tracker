@@ -225,3 +225,38 @@ on days before 2026-08-25, which CDP can no longer reach, so the overlap check f
 - CDP: terms on derived/published data, whether 2026-08-25 is still retained, whether a network-wide daily aggregate
   fits the 30-second limit. Bitquery: the USD field on Solana transfers. Allium: schema, coverage, terms, price.
   BigQuery Solana freshness (no credentials). Token Terminal, Goldsky, Substreams terms.
+
+## R37 (Jake 2026-12-01): Solana P2P after 2026-08-25
+
+**For now.** After 2026-08-25 the P2P leg stays a labelled gap: "P2P source pending: Artemis stopped 2026-08-25".
+Coinbase CDP is out because Jake has no credentials.
+
+**BigQuery freshness check (laptop).** This is the cheapest possible check: one free metadata read, then one capped
+query.
+1. `bq show --format=prettyjson bigquery-public-data:crypto_solana_mainnet_us.Blocks` reads metadata only and is
+   free. It returns `lastModifiedTime` (ms since epoch), `numRows` and `timePartitioning`.
+2. `SELECT MAX(block_timestamp) AS last_ts, COUNT(*) AS n FROM bigquery-public-data.crypto_solana_mainnet_us.Blocks
+   WHERE block_timestamp >= TIMESTAMP('2026-11-28')`. The partition filter keeps it to four days of one 8-byte
+   column, about 10–20 MB if current and 0 B if stale. It runs `--dry_run` first, then for real with
+   `--maximum_bytes_billed=50000000`, so it fails rather than bill more than 50 MB.
+   - **Current**: `last_ts` is within a day of the run. The next step is a dry run of the P2P query from
+     2026-06-01 to yesterday, sized against the 1 TiB free tier. Nothing paid beyond that without Jake's yes.
+   - **Stale**: `last_ts` is NULL and `n` = 0. That confirms the community reports that the dataset stopped updating
+     on 2025-03-31, so we rule it out.
+
+**Likely long-term source: Allium's free Solana institutional programme** (allium.so/solana). Jake may apply. If
+access lands we would use:
+- `stablecoins.metrics.volume_daily` for the stablecoin leg. It is daily, in USD and per chain; filter `chain =
+  'solana'`.
+- Solana token transfers (`solana.assets.transfers`, the table DefiLlama's Pump adapter reads) for the non-stablecoin
+  leg plus native SOL: `SUM(usd_amount)` by day, dropping program-owned senders/receivers and DEX-routed transfers so
+  that it is P2P and not swaps.
+
+What it would need:
+- the schema and column names checked once logged in;
+- an overlap calibration against the Artemis P2P CSV over 2026-06-01..2026-08-25: a labelled seam, never scaled; if
+  the gap is large or drifts month to month, don't join;
+- the programme's terms read for publishing/redistribution;
+- the query cost in credits.
+
+rwa.xyz's Solana stablecoin CSV is a stablecoin-only backup.
