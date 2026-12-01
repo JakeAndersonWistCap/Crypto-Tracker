@@ -5,6 +5,10 @@ Every GB figure is one the repo already records, with its source, or is marked E
 
 ## Answer first
 
+- **R38 (2026-12-01): NEAR's history backwards to the floor is planned in docs/r38_near_backfill.md.** It takes as
+  many chunks a month as fit after the daily reads and both reserves, using `plan --fit` and `chunks: "fit"`. The
+  floor is reached at the March 2027 run and the key forms at that run (data to 2027-02-28). All ESTIMATES at
+  7.54 GB a day. If Ethereum's history pieces run first, the floor moves to May 2027 and the key to 2027-03-31.
 - **The allowance is bigger than the repo assumes.** Google's free tier is 1 TiB a month = 1,099.5 GB in the
   ledger's units (decimal GB). The repo budgets 900 GB "of the free 1 TB". The untouched margin is 199.5 GB, not 100.
 - **Daily top-ups are small.** NEAR about 88 GB a month, Ethereum about 41 GB a month, small NEAR reads about 4 GB.

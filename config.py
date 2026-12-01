@@ -53711,3 +53711,34 @@ SOURCE_REGISTER.setdefault("www.kraken.com", {
     "paths": ["/prices/world-mobile-token"],
     "robots": "READ 2026-12-01: 'User-agent: * Disallow: /u/ Disallow: /lp/' — /prices/ allowed",
     "terms": {"url": "https://www.kraken.com/legal", "status": "one manual read for a citation"}})
+
+
+
+# ===== ROUND 38 — NEAR's P2P BACKFILL, BACKWARDS FROM 2025-12-28 TO THE FLOOR 2024-12-10 (lead, 2026-12-01) =====
+# docs/r38_near_backfill.md. No new metric, rule, SQL or limit: the same history command (near_p2p_history.py run), the
+# same calendar-month chunks newest first (next_chunk), the same floor, the 1,000 GB monthly budget inside the 1,099.5 GB
+# free tier, the 400 GB per-query cap, NEAR's top-up reserve and a dated approval each month (never automatic, R18).
+# WHAT R38 ADDS:
+#  1. THE OTHER DAILY READS ARE RESERVED TOO. Before R38 a history chunk was held only to budget - used - NEAR's top-up
+#     reserve, so it could take the room Ethereum's weekly P2P read (same ledger, itself a backfill under NEAR's reserve:
+#     fetch/eth_settlement) needs later in the month. A history chunk now also leaves days left x daily_reads x the 1.2
+#     margin (NearBigQuery._run extra_reserve). The daily run itself is unchanged.
+#  2. `chunks: "fit"` in a month's approval: `run` reads the next older chunk, then the next, while each one's own dry
+#     run fits that room and max_gb (the count is not fixed in advance). Without it the approval covers the schedule's
+#     count (BIGQUERY_SCHEDULE) or the number it names, as before.
+#  3. `plan --fit`: the month-by-month estimate to the floor; `dry-run` names the chunk after the daily run's window when
+#     the daily run still owes days of it (those are the daily run's, never history's) and says whether it fits.
+NEAR_P2P_HISTORY.update({
+    "daily_reads": {
+        "eth_weekly_gb": 9.48, "eth_every_days": 7,       # Ethereum's weekly P2P piece, measured (RUNBOOK P5-1.9 step 3)
+        "near_small_gb_per_day": 0.08,                     # circulating 0.01 a run (fixture run log 2026-10-01) + the
+                                                           # ex-Kai-Ching transactions ~0.07 a day (an expectation,
+                                                           # config comment 2026-10-02, not a measured bill)
+        "source": "docs/r19_bigquery_plan.md section 1 (every BigQuery consumer); the token census is already in "
+                  "NEAR's top-up reserve when it falls due (NearBigQuery._reserve)"},
+    "r38": {"decided": "lead 2026-12-01 (R38): extend the P2P history backwards from 2025-12-28 towards 2024-12-10, "
+                       "newest first, under the monthly budget and the top-up reserve, never starving the daily read",
+            "doc": "docs/r38_near_backfill.md",
+            "approval_fit": "Jake sets NEAR_P2P_HISTORY_APPROVAL chunks to 'fit' (with max_gb >= one chunk's dry run, "
+                            "e.g. 240) in a month's dated approval to let `run` take as many chunks as fit"},
+})
