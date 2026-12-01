@@ -22,7 +22,9 @@ def test_0_fluid_is_frozen_with_round_2s_moves_declared():
     assert len(pr2) == 11 and all(d["date"] == "2026-11-10" for d in pr2.values())
     rest = {k: d for k, d in moves.items() if k not in pr2}
     assert len(rest) == 18 and all(d["date"] == "2026-11-11" and d["why"].startswith("PR3B.1") for d in rest.values())
-    assert all(base[k] == pf._norm(d["to"]) for k, d in moves.items())          # the baseline holds every declared value
+    # THE FREEZE (2026-11-30) rewrote the baseline from one build: every recorded cell still in it holds its LATEST
+    # declared value (was: the round's own `to`, on every cell; 4 have since been renamed away and are not in it)
+    assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
 
 
 def test_1_maples_three_revenue_lines_follow_the_existing_buyback_credit():

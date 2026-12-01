@@ -30122,8 +30122,10 @@ def wire_probed_scans(state: dict | None = None, projects=None, open_routes: boo
         wired.append(key)
     # G2 ADDENDUM A7 (Jake 2026-10-18: OP Mainnet, BNB and Berachain enabled on his Alchemy app): every chain the probe
     # lists as served opens the Transfers route, also where no pre-wired scan waits for it — OP's existing scans
-    # (Ether.fi cashback_out_optimism) gain it AFTER their explorers (a fallback, never ahead of a log route)
-    for cid in sorted(alc_served):
+    # (Ether.fi cashback_out_optimism) gain it AFTER their explorers (a fallback, never ahead of a log route).
+    # Not with open_routes=False (pin_frozen_probe: "no fetch route is opened or closed"; it opened these, so PR4.0b's
+    # test passed only after an earlier build in the same process had opened them)
+    for cid in (sorted(alc_served) if open_routes else ()):
         troutes = EXPLORER_TRANSFER_ROUTES.setdefault(cid, [])
         if "alchemy" not in troutes:
             troutes.append("alchemy")

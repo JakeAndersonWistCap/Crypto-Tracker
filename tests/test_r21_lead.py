@@ -6,9 +6,17 @@ import trajectory
 
 
 def test_1_the_new_trend_row_is_declared_on_all_nine_frozen_projects():
-    for p in config.FROZEN_PROJECTS:
+    import json
+    import project_freeze as pf
+    # THE FREEZE (2026-11-30): the nine are the projects frozen at R21 (was: every FROZEN_PROJECTS entry); the five frozen
+    # at the freeze took the row into their own baselines, so it is no move of theirs
+    nine = [p for p, f in config.FROZEN_PROJECTS.items() if f["since"] < "2026-11-30"]
+    assert len(nine) == 9
+    for p in nine:
         k = [x for x in config.FROZEN_MOVES.get(p, {}) if "Trend — cp_nfp" in x]
         assert k, p
+    for p in set(config.FROZEN_PROJECTS) - set(nine):
+        assert any("Trend — cp_nfp" in x for x in json.loads(pf.baseline_path(p).read_text(encoding="utf-8"))), p
 
 
 def test_8_the_three_blocked_headlines_are_allowed_and_only_they():

@@ -316,7 +316,11 @@ def test_no_other_projects_rule_in_stock_can_be_pending():
         legs = tuple(spec.get("off_float", spec["legs"]))
         all_from = bool(legs) and set(legs) <= set(spec.get("off_float_from") or {})
         assert all_from == (name in ("Ethereum", "Aethir")), name          # was: Ethereum alone (before R20)
-    assert "Ethereum" not in config.FROZEN_PROJECTS and "Aethir" not in config.FROZEN_PROJECTS
+    # THE FREEZE (2026-11-30): Ethereum and Aethir are frozen since, each on its own baseline with nothing declared before
+    # it (was: neither frozen); no project frozen BEFORE the freeze can be pending
+    for name in ("Ethereum", "Aethir"):
+        assert config.FROZEN_PROJECTS[name]["since"] == "2026-11-30", name
+        assert all(m["date"] >= "2026-11-30" for m in config.FROZEN_MOVES.get(name, {}).values()), name
 
 
 def test_the_insider_share_of_stake_reads_the_foundations_validators():
@@ -544,4 +548,6 @@ def test_a_later_pass_takes_the_ordinary_handover_even_with_the_marker_in_the_st
 def test_the_fallback_is_ethereums_alone():
     with_fb = [k for k, v in config.HANDOVER_CONTINUATION.items() if v.get("fallback")]
     assert with_fb == [("Ethereum", "beacon_chain_eth")]
-    assert all(k[0] not in config.FROZEN_PROJECTS for k in with_fb)
+    # THE FREEZE (2026-11-30): Ethereum is frozen since, on its own baseline (the fallback inside it); no project frozen
+    # BEFORE the freeze has a fallback (was: no frozen project at all)
+    assert all(config.FROZEN_PROJECTS.get(k[0], {}).get("since", "9999") >= "2026-11-30" for k in with_fb)
