@@ -112,7 +112,7 @@ D = treasury top-up). Class: (i) migrated publisher balance, (ii) related-party 
 
 Full addresses and hashes: config `PROJECT_BY_NAME["OriginTrail"]["pca_r37"]["accounts"]`.
 
-Base PCA #1-4 (4 x 1,000,000; owners now 0x2409d90c..., 0xbbe5ef8e..., 0x08bacb6d..., 0x2e1eedce...): NOT traced
+Base PCA #1-4 (4 x 1,000,000; owners now 0x2409d90c..., 0xbbe5ef8e..., 0x08bacb6d..., 0x2e1eedce...): NOT traced in R37 (R38: traced, section R38.2)
 (Base logs before 2026-09-07 and base.blockscout are not reachable keyless). 0x23f0's 1,956,863.1 bridged to Base on
 2026-05-08 suggests top-ups there too (stated, not asserted).
 
@@ -190,6 +190,112 @@ The wired row is confirmed by rebuilding the workbook from the repo dumps (secti
 ## 8. Open
 
 - The NeuroWeb-side sender of C and the Ethereum sender of E (needs a NeuroWeb explorer / an Ethereum log read).
-- Base PCA #1-4 funding (needs Base logs before 2026-09-07).
+- ~~Base PCA #1-4 funding~~ - traced in R38 (section R38.2).
 - Reconcile A to the V8 Gnosis epoch pools at the snapshot (the V8 EpochStorage address on Gnosis).
 - Whether the PCAs' current owners (#1-6 moved on 2026-07-05) are the publishers or Trace Labs wallets.
+
+## R38 - the 58.95% explained and corrected; the four Base PCAs traced (2026-12-01)
+
+Read 2026-12-01, keyless: base.gateway.tenderly.co (already in config `origintrail_chain` Base RPC list) serves archive
+`eth_getLogs` in 1,000-block windows and archive `eth_call` - the route R37 lacked (publicnode keeps logs only from
+~2026-09-07, base.blockscout is Cloudflare-gated, mainnet.base.org answers 429). Code: config block "ROUND 38 -
+ORIGINTRAIL" (`PROJECT_BY_NAME["OriginTrail"]["pca_r38"]`); laptop re-check `trac_base_pca_trace.py`.
+
+### R38.1 How R37's 58.95% was computed - and why it was wrong
+
+R37 computed `credited_share = (total - (iii)) / total` over **committed TRAC pooled across both chains**:
+
+    total    = Gnosis 11,000,000.93 + Base 4,000,000 (assumed (i), "classification pending") = 15,000,000.93
+    (iii)    = 6,157,394.90 (Gnosis top-up only)
+    credited = 15,000,000.93 - 6,157,394.90 = 8,842,606.03  ->  8,842,606.03 / 15,000,000.93 = 0.58951
+
+It is not an emission-schedule weighting and not a weighting by claim source. The Gnosis-only figure the task quotes
+is (i)+(ii) = 2,146,249.44 + 89,743.17 + 2,467,346.42 + 139,267.00 = 4,842,606.03 = 44.02% of 11,000,000.93; the gap to
+58.95% is entirely the 4,000,000 Base TRAC credited without evidence. Two errors:
+
+1. **The Base 4,000,000 was an assumption** (unknown counted as credited). On chain it is 48.9% the same treasury top-up.
+2. **Claims are paid per chain.** A staker is paid out of the reward pool of the chain it stakes on, so Gnosis claims
+   are funded by Gnosis PCAs and Base claims by Base PCAs. Pooling commitments across chains weights the chains by
+   their commitments (73% / 27%), not by the claims actually in the key (83% / 17% in Q0).
+
+**Schedule check.** All 15 PCAs settled on 2026-07-09 (Gnosis 00:38-00:43 UTC; Base #1-4 00:00-00:12 UTC, blocks
+48,382,944-48,383,288, PublishingConviction 0xcc6deab8919d927b8682f35f0e4cdc39c33c3329), each ~1,000,000 TRAC on the
+same 12-window term. Every PCA's emission into any epoch is therefore proportional to its committed TRAC, so within a
+chain the class split of commitments IS the class split of the Q0 schedule; weighting by schedule changes nothing.
+
+### R38.2 The four Base PCAs
+
+DKGPublishingConvictionNFT on Base is the same address as on Gnosis (0xe07f3eed0b5c56dff27588bdcbb5c0efca1ace24;
+totalSupply 4). Each minter held exactly 1,000,000 TRAC the block before its mint (archive balanceOf) and the mint moved
+1,000,000 to ConvictionStakingStorage 0xdc4c66f9...1d.
+
+**A (Base). V8 Base allocation - 1,992,111.76 (ii).** On 2026-04-11 07:56 UTC 0x599c... called Base V8 StakingStorage
+0x57307c87e95a372c5d94bcc372bb7304505a739d `transferStake(0x599c..., 1,992,161.68)` (selector 0xdedac1ae; tx
+0xcf377616fbb3807fe23abdf9751e03cefef95c1f899a8c78e3ff1d3c059cac0a) - eight minutes before its Gnosis twin. On
+2026-04-20 13:05 it paid out: #4's minter 1,730,944.71 (0x7fa69d95...), #2's 105.87 (0xa2f93f90...), and #1's through
+0x2a02a529...8c4 256,753.30 (0x179f4dd1... -> 0xdc0cbca4...) and 0x83256b51...a37b 4,307.88 (the same relay as Gnosis
+source A; 0xabd881b0... -> 0x647fe3ec...). #4's minter passed 781,950.84 to #3's on 2026-05-08 20:34 (0x86d8b6a7...).
+49.92 of the withdrawal stayed with 0x599c.
+
+**B (Base). The publisher's own - 51,026.11 (ii).** 1,030.11 swept into #1 and #4 from five operational wallets
+(0xdd50379f... nonce 1,314,088; 0x2afac7ab... 487,459; 0xee2af289... 130,147; 0x79644236... 135,259; 0x44eee808... 4,821),
+each of which pays Base V8 StakingStorage in thousands of small transfers (V8 publishing wallets); and 49,996.00 that
+#4's minter already held - the rest of 600,000 TRAC that **0x599c sent it on 2024-07-05** (tx 0xe574e0fd...802b, its
+first TRAC). Same pattern as Gnosis source B (related-party publisher).
+
+**D (Base). Treasury top-up - 1,956,863.10 (iii).** 0x23f07327...48a2's Base leg of the 2026-05-08 bridge (R37 D) paid
+#1 738,918.90 (0x0e0b6cf8... + 0.90), #2 999,894.14 (0x12933981... + 0.01), #3 218,050.06 (0x1a216760...) between 20:38 and 20:42 UTC.
+Gnosis D + Base D = 6,157,394.90 + 1,956,863.10 = **8,114,258.00**: the whole 8,114,259 TRAC that MultiSigWallet 0x5624
+sent 0x23f0 that evening, less 1 TRAC.
+
+No (i) and nothing pending on Base. (Address-poisoning dust: a 0-TRAC transfer from #4's minter to the look-alike
+0x08bad0e9...587d is ignored.)
+
+| PCA | Minter | Owner now | Mint (UTC) / tx | A (ii) | B (ii) | D (iii) | Class |
+|---|---|---|---|---|---|---|---|
+| Base 1 | 0x4136f948...97e3 | 0x2409d90c...c1a5 (moved 2026-07-03) | 06-23 15:30 / 0x761f6d26... | 261,061.18 | 19.98 | 738,918.90 | 26% (ii), 74% (iii) |
+| Base 2 | 0xbbe5ef8e...ea13 | same | 06-23 15:31 / 0x33956963... | 105.87 | | 999,894.14 | 0.01% (ii), 99.99% (iii) |
+| Base 3 | 0x08bacb6d...587d | same | 06-23 17:25 / 0xe08ec907... | 781,950.84 | | 218,050.06 | 78% (ii), 22% (iii) |
+| Base 4 | 0xde25b73a...8b8e | 0x2e1eedce...1d08 (moved 2026-07-03) | 06-27 10:25 / 0x60b1283f... | 948,993.87 | 51,006.13 | | 100% (ii) |
+| **Base** | | | | **1,992,111.76** | **51,026.11** | **1,956,863.10** | **51.08% (ii), 48.92% (iii)** |
+
+### R38.3 The corrected share and key
+
+Q0 claims by chain: Base StakingV10 0x88da59bc2f76373190f2b46c89928b5d4ebcf910 `RewardsClaimed` 2026-09-08..10-13 =
+67,812.86 TRAC (495 events; none on 09-07; the dump reads Base from 09-07), so Gnosis = 404,975.82 - 67,812.86 =
+337,162.96.
+
+    Gnosis credited fraction = 4,842,606.03 / 11,000,000.93 = 0.440237
+    Base   credited fraction = 2,043,137.87 /  4,000,000.97 = 0.510784
+    credited share = (337,162.96 x 0.440237 + 67,812.86 x 0.510784) / 404,975.82
+                   = (148,431.6 + 34,637.7) / 404,975.82 = 0.45205
+
+(Pooled by commitments with Base traced it would be 6,885,743.90 / 15,000,001.90 = 0.45905; not wired - see R38.1.)
+
+| | R37 (wired before) | R38 (wired) |
+|---|---|---|
+| credited share | 58.95% | **45.20%** |
+| credited holder value, Q0 | $93,357 | **$71,589** |
+| net holder yield (A2 key) | 0.2591% | **0.1987%** (0.0019871, rebuilt from the repo dumps) |
+
+The (iii) total recorded, never credited, is now 8,114,258.0 TRAC (Gnosis + Base). A V8 fee backfill must now take
+A + C + A(Base) = 6,605,707.62 TRAC out of either the V8 fees or the PCA schedule, never count both.
+
+Still open: Gnosis #11's 89,743.17 (E, (i) pending - Ethereum sender), the NeuroWeb sender of C, the Base PCA
+schedule rows (not in the dump: a `--refresh-flows` against a Base route with archive logs would add them).
+
+### R38.4 Laptop re-check
+
+    python trac_base_pca_trace.py              # Alchemy Base, ALCHEMY_API_KEY from .env (fetch.chain.alchemy_url)
+    python trac_base_pca_trace.py --keyless    # the same through base.gateway.tenderly.co, no key (slower)
+
+Per PCA it prints the minter, mint tx and time, the owner now, the minter's TRAC inflows / outflows with a balance
+reconciliation, the opening balance's first funder (bisection on archive balanceOf), each funder followed back `--hops`
+levels (bridge mints resolved to their Ethereum sender through the L2StandardBridge DepositFinalized log), then
+`SOURCE <TRAC> -> <class> <why>` lines and `SUGGESTION #n: (ii) ..., (iii) ...`. Expected: the table above.
+
+Run here keyless on 2026-12-01 (`--keyless --hops 1`, ~40 min through the public endpoint): SUGGESTION #1 (ii)
+261,081.16 / (iii) 738,918.90; #2 (ii) 105.87 / (iii) 999,894.14; #3 (ii) 781,950.84 / (iii) 218,050.06; #4 (ii)
+1,000,000.00 (1,781,950.84 gross less the 781,950.84 passed to #3) - the table above, to the cent. The Alchemy route
+could not be smoke-tested from this container (the public demo key answered 429 to every call); its first run on the
+laptop is the check of that path.

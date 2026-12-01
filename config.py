@@ -53100,6 +53100,87 @@ DECLARED_NA_REASONS.setdefault("OriginTrail", []).append(
              "StakingV10 logs, 2026-12-01)"})
 
 # =====================================================================================================================
+# ROUND 38 — ORIGINTRAIL: THE FOUR BASE PCAs TRACED; THE CREDITED SHARE WEIGHTED BY CHAIN (2026-12-01, keyless).
+# docs/r37_origintrail_pca.md section R38. Read through base.gateway.tenderly.co (already in origintrail_chain's Base list),
+# which serves archive eth_getLogs in 1,000-block windows and archive eth_call; laptop re-check: trac_base_pca_trace.py.
+#   WHAT R37 WIRED: credited_share = (all PCA TRAC - (iii)) / all PCA TRAC = (15,000,000.93 - 6,157,394.90) /
+#   15,000,000.93 = 8,842,606.03 / 15,000,000.93 = 0.58951 — committed TRAC pooled over both chains, with Base #1-4
+#   (4,000,000) ASSUMED credited "(i) pending". Not a schedule weighting and not by claim source. Wrong on two counts:
+#   (1) the Base 4,000,000 was not evidence, and on chain it is 48.9% the same treasury top-up; (2) a staker is paid out
+#   of the reward pool of the chain it stakes on, so Gnosis claims are funded by Gnosis PCAs only and Base claims by Base
+#   PCAs only — the share must be weighted by where the claims were paid, not by pooled commitments.
+# BASE PCA #1-4 (DKGPublishingConvictionNFT 0xe07f3eed…ce24, same address as Gnosis; minted 2026-06-23..27):
+#   (ii) 1,992,111.76 V8 BASE ALLOCATION: Base V8 StakingStorage 0x57307c87…739d .transferStake(0x599c…3ee1,
+#        1,992,161.68) on 2026-04-11 07:56 UTC (tx 0xcf377616…ac0a; Gnosis's twin was 08:04 the same day); 0x599c paid it
+#        out on 2026-04-20 13:05: #4's minter 1,730,944.71 (which passed 781,950.84 to #3's minter on 05-08), #2 105.87,
+#        #1 via 0x2a02a529…8c4 256,753.30 and 0x83256b51…a37b 4,307.88 (the same relay as Gnosis source A).
+#   (ii) 51,026.11 PUBLISHER'S OWN: 1,030.11 swept from five V8 publishing op wallets (nonces 4,821-1,314,088; each pays
+#        Base V8 StakingStorage in thousands of small transfers) and #4's minter's own 49,996 left of 600,000 TRAC that
+#        0x599c sent it on 2024-07-05 (tx 0xe574e0fd…802b) — the Gnosis source-B pattern.
+#   (iii) 1,956,863.10 ISSUER TOP-UP: 0x23f0's Base leg of the 2026-05-08 bridge (out of 0x5624's 8,114,259), paid to
+#        #1 738,918.90, #2 999,894.14, #3 218,050.06 on 2026-05-08 20:38 — the same treasury chain as Gnosis source D.
+#   No (i) on Base. Owners now: #1 0x2409d90c… and #4 0x2e1eedce… (moved 2026-07-03), #2 #3 still the minter.
+# CLAIMS BY CHAIN (Q0 = 2026-07-16..2026-10-13, the dump's trac_staker_rewards_tokens = 404,975.82): Base StakingV10
+#   0x88da59bc…f910 RewardsClaimed 2026-09-08..10-13 = 67,812.86 TRAC (495 events; 0 on 09-07; the dump reads Base from
+#   09-07), so Gnosis = 337,162.96. Within a chain every PCA is ~1,000,000 TRAC on the same 12-window term, so its class
+#   split of committed TRAC is its class split of the schedule (all 15 settled 2026-07-09: Gnosis 00:38-00:43 UTC, Base
+#   #1-4 00:00-00:12 at blocks 48,382,944-48,383,288, PublishingConviction 0xcc6deab8…3329, lastSettledWindow 12).
+_R38T = "R38 OriginTrail Base PCA trace (2026-12-01, read on chain)"
+_OT_BASE_PCA = (   # (id, minter, NFT owner now, mint tx, v8_base_allocation (ii), publisher_own (ii), topup (iii)) TRAC
+    (1, "0x4136f948998e73abfe079632461e49443ba197e3", "0x2409d90cc7a486730f176fff4ca7c20f1ed6c1a5",
+     "0x761f6d26bb3cce19ec3b031c179946350ccbab280d7bdc5697fbed54bb813e86", 261_061.18, 19.98, 738_918.90),
+    (2, "0xbbe5ef8ec201677bbe3e4faabe73556b84a6ea13", "0xbbe5ef8ec201677bbe3e4faabe73556b84a6ea13",
+     "0x33956963e1a25f415b632a906be1d227db635d4e0983b8bcd8cac0b0cb4012cf", 105.87, 0, 999_894.14),
+    (3, "0x08bacb6d0abe9e470eea4513d6889c0d39ca587d", "0x08bacb6d0abe9e470eea4513d6889c0d39ca587d",
+     "0xe08ec907346fd069053abdd5fa9ba019e60eecbd3b9f3683662744486c5a480b", 781_950.84, 0, 218_050.06),
+    (4, "0xde25b73a7bdb51a0a6ecfc7fcdf45b8fbeb08b8e", "0x2e1eedce7976387d1d6d38f98be358c014641d08",
+     "0x60b1283f482aac9a7e678724e37b11a0902c39520c36b12fc41d9ace7c4a4f63", 948_993.87, 51_006.13, 0),
+)
+_OT_BASE_CLS = {"ii": sum(r[4] + r[5] for r in _OT_BASE_PCA), "i": 0.0, "i_pending": 0.0,
+                "iii": sum(r[6] for r in _OT_BASE_PCA)}
+_OT_GNO_CLS = {"ii": _OT_CLS["ii"], "i": _OT_CLS["i"], "i_pending": _OT_CLS["i_pending"] - _OT_BASE_PCA_PENDING,
+               "iii": _OT_CLS["iii"]}
+_OT_Q0_CLAIMS = {"gnosis": 404_975.82 - 67_812.86, "base": 67_812.86}     # TRAC, Q0, read 2026-12-01
+
+
+def _ot_credited(cls: dict) -> float:
+    return (cls["ii"] + cls["i"] + cls["i_pending"]) / sum(cls.values())
+
+
+_OT_CHAIN_SHARE = {"gnosis": _ot_credited(_OT_GNO_CLS), "base": _ot_credited(_OT_BASE_CLS)}
+_OT_SHARE = (sum(_OT_Q0_CLAIMS[c] * _OT_CHAIN_SHARE[c] for c in _OT_Q0_CLAIMS) / sum(_OT_Q0_CLAIMS.values()))
+_OT_ALL = {k: _OT_GNO_CLS[k] + _OT_BASE_CLS[k] for k in _OT_GNO_CLS}
+PROJECT_BY_NAME["OriginTrail"]["pca_r38"] = {
+    "base_accounts": [{"id": r[0], "chain": "base", "minter": r[1], "owner_now": r[2], "mint_tx": r[3],
+                       "tokens": {"ii_v8_base_allocation": r[4], "ii_publisher_own": r[5], "iii_issuer_topup": r[6]}}
+                      for r in _OT_BASE_PCA],
+    "by_class": {"gnosis": dict(_OT_GNO_CLS), "base": dict(_OT_BASE_CLS), "all": _OT_ALL},
+    "credited_by_chain": dict(_OT_CHAIN_SHARE), "q0_claims_tokens": dict(_OT_Q0_CLAIMS),
+    "credited_share": _OT_SHARE,
+    "credited_share_r37": PROJECT_BY_NAME["OriginTrail"]["pca_r37"]["credited_share"],
+    "method": "claims-weighted by chain: sum over chains of (that chain's Q0 RewardsClaimed x the non-(iii) share of "
+              "that chain's PCA TRAC) / all Q0 claims",
+    "verdict": "Base PCA #1-4 traced: 51.1% related-party (ii) (the V8 Base allocation 0x599c withdrew on 2026-04-11 + the "
+               "publisher's own), 48.9% issuer top-up (iii); no (i) and nothing pending on Base",
+    "read": _R38T}
+PROJECT_BY_NAME["OriginTrail"]["pca_r37"]["verdict"] += (
+    " — R38: Base PCA #1-4 traced (pca_r38); the credited share is now weighted by chain (pca_r38.credited_share)")
+HOLDER_VALUE["OriginTrail"]["extra_credit_share"] = {"trac_staker_rewards_usd": _OT_SHARE}
+HOLDER_VALUE["OriginTrail"]["extra_why"] = (
+    f"the rewards that reach TRAC stakers (StakingV10 RewardsClaimed, after the node operator fee and the protocol "
+    f"treasury fee, 0% in force), paid out of each chain's reward pool — no emissions, TRAC's supply is fixed. Almost "
+    f"all of that pool is Publishing Conviction Account TRAC (R37/R38, docs/r37_origintrail_pca.md). CREDITED: "
+    f"{_OT_SHARE:.2%} = Gnosis claims x {_OT_CHAIN_SHARE['gnosis']:.2%} + Base claims x {_OT_CHAIN_SHARE['base']:.2%} "
+    f"(Q0 claims {_OT_Q0_CLAIMS['gnosis']:,.0f} / {_OT_Q0_CLAIMS['base']:,.0f} TRAC), each chain's share being its "
+    f"migrated V8 publisher balance ({_OT_ALL['ii']:,.0f} related-party (ii), {_OT_ALL['i']:,.0f} (i), "
+    f"{_OT_ALL['i_pending']:,.0f} (i) classification pending on Gnosis #11); the Trace Labs treasury top-up "
+    f"({_OT_ALL['iii']:,.0f}, (iii)) is recorded, NOT credited")
+METRICS["trac_pca_schedule_tokens"]["label"] = METRICS["trac_pca_schedule_tokens"]["label"].replace(
+    "Base PCAs settled before 2026-09-07 not read",
+    "Base PCA #1-4 (51% related-party V8 Base allocation, 49% treasury top-up, R38) settled before 2026-09-07: their "
+    "schedule not read")
+
+# =====================================================================================================================
 # ROUND 37 — WORLD MOBILE UNPARKED (Jake 2026-11-30, overnight lane 4): A2 Coordination with an A3 element (the buyback).
 # Reader: fetch/wm_stats.WmStats (tier wm_stats) — World Mobile's own statistics API (stats.worldmobilechain.com/api/v1),
 # every series checked against the chain before it is stored; fetch/wm_supply.py (Koios / Base) unchanged beside it.
