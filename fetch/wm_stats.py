@@ -321,6 +321,14 @@ class WmStats:
 
         import config  # noqa: PLC0415
         api_ok = bool(getattr(config, "WM_STATS_API_ALLOWED", False))
+        if not api_ok:
+            # R37b (Jake 2026-12-01): the API stays off (robots.txt disallows /api/) and World Mobile is built from the
+            # chain by fetch/wm_chain.py (tier wm_chain) — the active path; this tier reads nothing while the switch is off
+            for m in METRICS:
+                out.mark_current(SOURCE, NAME, m, f"{m}: not read here — config.WM_STATS_API_ALLOWED is off "
+                                                  "(robots.txt disallows /api/); World Mobile is built from the chain "
+                                                  "(tier wm_chain)", TIER)
+            return
         stock("wm_buyback_held_tokens", self.held, "chain:balanceOf(buyback contract 0xDFb7 base+bsc, wallet 0x0b6e, "
                                                    "account 0x202d base+bsc)")
         if not api_ok:     # robots.txt disallows /api/ — the switch is Jake's (config.WM_STATS_API_ALLOWED)

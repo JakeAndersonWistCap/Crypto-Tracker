@@ -52994,7 +52994,7 @@ _wm = PROJECT_BY_NAME["World Mobile"]
 # no value in an index". The register's rule is that a robots-disallowed path is not used; Jake's R37 instruction names
 # this API. The switch below is that decision, ON per the instruction and recorded as a DECISION FOR JAKE: off, the tier
 # reads only the chain series (held buybacks, recovery mints / burns) and names the rest as not read.
-WM_STATS_API_ALLOWED = False   # Jake to decide: robots.txt disallows /api/ (repo rule: never route around robots.txt)
+WM_STATS_API_ALLOWED = False   # R37b (Jake 2026-12-01): stays OFF — robots.txt disallows /api/ (chain: wm_chain)
 SOURCE_REGISTER["stats.worldmobilechain.com"] = {
     "used_for": "R37: World Mobile's own statistics (supply, staking, buyback, buyback/monthly, buyback/purchases, "
                 "buyback/wallet, bridges, airnode-payouts, holders, chain) — fetch/wm_stats.py, about 6 calls a day",
@@ -53355,3 +53355,241 @@ OUTFLOW_CATEGORIES["Pyth"] = {"e": ["unlock_release_tokens"],
                               "basis": _R22 + ": (e) the genesis lockup and the other periodic vesting locks as they "
                                               "release (pyth_unvested_tokens); (b) PPR to publishers is not yet a stored "
                                               "series — a named gap; OIS (a) ended 22 Apr 2026 (y = 0)"}
+
+
+
+# =====================================================================================================================
+# ROUND 37b — WORLD MOBILE BUILT FROM THE CHAIN (Jake 2026-12-01). The stats API stays OFF (WM_STATS_API_ALLOWED False:
+# its robots.txt disallows /api/); every World Mobile series is built from the chain by fetch/wm_chain.py (tier
+# wm_chain), the ACTIVE path ("turn the switch on" = World Mobile is built and judged on this path). Evidence, the
+# measured split and the open items: docs/r37_world_mobile.md (§ R37b). Jake will ask World Mobile for an official feed.
+# =====================================================================================================================
+_R37B = "R37b (Jake 2026-12-01)"
+WM_CHAIN = {
+    "scan_from_block": 51_050_000,          # Base, 2026-09-07: the keyless RPC's log horizon (read 2026-12-01)
+    "buyback_contract": "0xDFb707d783D31C8E91114dE7Af55552e20335BEb",          # Base + BNB, owner 0x4f696c3e…2277
+    "buyback_safe": "0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3",               # Base, the buyback Safe
+    # THE REWARD-SOURCE RULE: a reward funded from these is revenue-funded holder value; from anything else, new supply
+    "revenue_sources": ("0xDFb707d783D31C8E91114dE7Af55552e20335BEb", "0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3"),
+    # the first Base block either revenue source moved WMTX (read 2026-12-01 from the scan start 51,050,000: the buyback
+    # contract's first WMTX transfer, 2026-11-16 13:06 UTC; the Safe's first inflow is block 62,002,758, 2026-11-24): a
+    # treasury balance opened before it cannot hold revenue-funded tokens
+    "revenue_sources_first_block": 58_219_948,
+    "reward_treasuries": (
+        {"name": "Premier Staking reward treasury", "address": "0x882a7408383200426b9a75992663d365a507dfec",
+         "pays": "pull", "why": "the Premier contract 0xD069…6795 pulls each reward from it by allowance (60 of the 93 "
+                                "Approvals to Premier, 2026-09-07..12-01); its outflows are rewards to stakers"},
+        {"name": "Locked Staking reward treasury", "address": "0x1178ba99eea0f605f854a3726be1879a6ba15a5d",
+         "pays": "pull", "why": "named on chain by Locked Staking 0xBD4f…02Ae's treasury event (topic 0x21eb5487); "
+                                "it approves the contract and pays stakers by allowance"},
+        {"name": "Core Staking (pays from its balance above stake)",
+         "address": "0x19705b7ef300ee4fe8da322038ca3e7871d66b8c",
+         "pays": "topup", "why": "Core holds stake and reward reserve together (a withdrawal event carries one "
+                                 "amount): its reward-pool top-ups — inflows with no Stake event — are the measured flow"},
+    ),
+    # issuer-side wallets: a transfer between them is not a reward
+    "issuer_side": ("0x0c78911473bfc3cca7e048a87497aefcf78b4969", "0x882a7408383200426b9a75992663d365a507dfec",
+                    "0x1178ba99eea0f605f854a3726be1879a6ba15a5d", "0x19705b7ef300ee4fe8da322038ca3e7871d66b8c",
+                    "0xd06977e1dbf5642c74c297ecd3af2b9b0d5e6795", "0xbd4f5d76ecb370e06095ffaf1cd485d9fd9f02ae",
+                    "0x54a04a316e2b74e7fcd562546b7d03d576f6fef8", "0x4ca424ca4d58ae133c3bc35fe5d4fa06e2857962",
+                    "0x03fb0f5caba1f02d6582f55839ac2cff29330254", "0x58f46f0e4ac2abc5715c58700ebd5e3d67c184a2",
+                    "0x0b6e6e040db8b03bfd82ec7b1b2f9a23a03ad8e3", "0xdfb707d783d31c8e91114de7af55552e20335beb"),
+    "staking_base_legs": (("core", "balance", "0x19705b7ef300ee4fe8da322038ca3e7871d66b8c"),
+                          ("premier", "balance", "0xD06977E1DBf5642C74C297ECd3AF2B9b0d5e6795"),
+                          ("network_builders", "balance", "0x4cA424ca4D58AE133c3Bc35fe5d4FA06e2857962"),
+                          ("vested", "supply", "0x54a04A316E2b74E7fcD562546b7D03D576F6FEF8")),
+    "held_addresses": (("base", "0xDFb707d783D31C8E91114dE7Af55552e20335BEb"),
+                       ("bsc", "0xDFb707d783D31C8E91114dE7Af55552e20335BEb"),
+                       ("base", "0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3"),
+                       ("base", "0x202dB9EE2d891E85880AB3e6eaEf5Ba6DaB81cf2"),
+                       ("bsc", "0x202dB9EE2d891E85880AB3e6eaEf5Ba6DaB81cf2")),
+    # chain -> (coin, address, decimals)
+    "stablecoin": {"base": ("USDC", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", 6),
+                   "bsc": ("USDT", "0x55d398326f99059fF775485246999027B3197955", 18)},
+    "recovery_minter": "0x03fb0f5caba1f02d6582f55839ac2cff29330254",
+    # its self-mints on or before this day are the snapshot re-issue of Ethereum holders (41,228,706.69 on 2026-09-22/23)
+    # — the declared restatement (SOURCE_RECLASSIFICATIONS total_supply_gross, G6), not new supply; the 18 after it are
+    "recovery_restatement_until": "2026-09-23",
+    "claim_contract": "0x58f46f0e4ac2abc5715c58700ebd5e3d67c184a2",
+    "reward_hub": "0x0c78911473bfc3cca7e048a87497aefcf78b4969",
+    # Cardano payment-script hashes (Koios script_info types in the doc)
+    # the two 2-of-3 native multisigs (signer key 1439074e… in both): 55,012,501.00 + 49,453,333.47 = 104,465,834.47
+    "cardano_multisig_2of3": ("bfe884dfc9ba88137a0cbce73a6ccdebb7d39a2d5ff204e70dc1a780",
+                              "a959ae721471c97aa44cd75a4c8770138424699f03cd8547be579ec6"),
+    # the signer family: the two above + the two other 2-of-3 multisigs on key 1439074e… (f531…, dc14…) + the four
+    # never-spent scripts sharing their stake credential (a765…, 1df4…, 5254…, d410…) — 265,370,453.99 (Koios
+    # asset_addresses, every holder bech32-decoded, read 2026-12-01; identical to 2026-11-30)
+    "cardano_signer_family": ("bfe884dfc9ba88137a0cbce73a6ccdebb7d39a2d5ff204e70dc1a780",
+                              "a959ae721471c97aa44cd75a4c8770138424699f03cd8547be579ec6",
+                              "f531d9f1c93b601f6721e3eacdd7e1016c38f22cf634ece26fe70790",
+                              "dc144da53e6a51eaec04fbda95e526b4d724188af12a901f9cb2ce05",
+                              "a765c006da9a90b0ea7f530ec50003b84a99842f55bc10dea7e8bea4",
+                              "1df477ff53bd42cf213c1d96a5de06059ab59b0e2660030379934f5b",
+                              "52540c2424368950b32933be205298e51d1b32662e7aced52916ee6c",
+                              "d4106472671d7e76f27b243d37276ee15fb2949932324f00be454d50"),
+    # the signer family against the released-but-not-circulating gap (Tokenomist released 1,118,000,000 − CoinGecko's
+    # circulating 851,874,782 = 266,125,218; the family 265.37M): it MATCHES (0.3%), so the family is the part of the
+    # released supply the circulating in use already leaves out — off the float without a subtraction. Subtracting it
+    # (or the 104.5M inside it) from CoinGecko's figure would take it off twice. True = it is inside the circulating in
+    # use, and comes off the float through RULE_IN (the switch, if World Mobile's feed shows otherwise).
+    "family_in_circulating": False,
+    "read_on": "2026-12-01",
+}
+
+
+def _wm_metric_b(name: str, label: str, kind: str, unit: str, smax: float, smin: float = 0.0, view_only=False) -> None:
+    METRICS[name] = {"label": label, "kind": kind, "unit": unit, "archetypes": [2, 3], "tiers": [2],
+                     "sanity_min": smin, "sanity_max": smax, "only_projects": _WM,
+                     **({"view_only": True} if view_only else {})}
+
+
+_wm_metric_b("wm_staking_base_tokens", "World Mobile: WMTX in the Base staking programmes other than Locked Staking — Core "
+             "+ Premier + Network Builders (balanceOf) + Vested (totalSupply), read on chain; a lock leg of the float "
+             "(R37b)", "stock", "tokens", 1.5e9)
+_wm_metric_b("wm_cardano_staking_tokens", "World Mobile: WMTx in Cardano staking (a monthly snapshot of wallets that stay "
+             "liquid; no contract or address) — NOT READ: no chain route; only the stats API (robots-disallowed) or an "
+             "official World Mobile feed gives it. A lock leg of the float: until read the free float is n/a (R37b)",
+             "stock", "tokens", 1.5e9)
+_wm_metric_b("wm_multisig_2of3_tokens", "World Mobile: WMTx at the two Cardano 2-of-3 native multisigs (bfe884df…, "
+             "a959ae72…; signer key 1439074e… in both) — 104.47M on 2026-11-30; INFERRED issuer treasury (R37b)",
+             "stock", "tokens", 5e8)
+_wm_metric_b("wm_signer_family_tokens", "World Mobile: WMTx at every Cardano script of the signer family (4 native "
+             "multisigs on key 1439074e… + 4 never-spent scripts on their stake credential) — 265.37M on 2026-11-30; it "
+             "matches the released-but-not-circulating gap (R37b)", "stock", "tokens", 1e9)
+for _c, _coin, _ch in (("base", "USDC", "Base"), ("bsc", "USDT", "BNB Chain")):
+    _wm_metric_b(f"wm_buyback_{_c}_tokens", f"World Mobile: WMTX bought per day on {_ch} — WMTX Transfer INTO the buyback "
+                 "contract 0xDFb7…5BEb, per complete UTC day (R37b)", "flow", "tokens", 1e8)
+    _wm_metric_b(f"wm_buyback_{_c}_usd", f"World Mobile: {_coin} spent on buybacks per day on {_ch} — {_coin} Transfer "
+                 "OUT of the buyback contract (R37b)", "flow", "usd", 1e8)
+_wm_metric_b("wm_reward_revenue_funded_tokens", "World Mobile: staking rewards paid on Base FUNDED BY REVENUE — the part of "
+             "each reward drawn (FIFO) from tokens its treasury received from the buyback contract or the buyback Safe: "
+             "revenue-funded holder value (the reward-source rule, R37b)", "flow", "tokens", 5e7)
+_wm_metric_b("wm_reward_new_supply_tokens", "World Mobile: staking rewards paid on Base that are NEW SUPPLY ON THE FLOAT — "
+             "drawn from treasury tokens that did not come from the buyback contract or Safe (a mint, the 29% node / "
+             "staking pool, another treasury); Core = its reward-pool top-ups (the reward-source rule, R37b)", "flow",
+             "tokens", 5e7)
+_wm_metric_b("wm_reward_untraced_tokens", "World Mobile: staking rewards whose funding is NOT TRACED (a treasury opening "
+             "balance after the revenue sources began, or a payment beyond the ledger) — never put in either class "
+             "(R37b)", "flow", "tokens", 5e7)
+_wm_metric_b("wm_recovery_new_supply_tokens", "World Mobile: the recovery minter's SELF-MINTS on Base (direct mint() to "
+             "0x03fb…0254, the '18 mints') less its transfers to the claim contract 0x58f4…84a2 that day (matched by "
+             "Ethereum migration burns) — NEW SUPPLY until matched (R37b; negative on a day that matches more than it "
+             "mints)", "flow", "tokens", 2e8, smin=-2e8)
+_wm_metric_b("wm_vesting_release_tokens", "World Mobile: the published vesting released per day — WM Community Fund 2% "
+             "(40M) in 48 monthly unlocks of 833,333.33 WMTX on the 7th (WM tokenomics; Tokenomist: next 2026-12-07) — "
+             "PARTIAL: the other scheduled ~95M (dates not public) not included (R37b)", "flow", "tokens", 1e8,
+             view_only=True)
+
+# THE FREE FLOAT (Jake's rule): circulating (CoinGecko, the circulating in use) − staked / locked (Locked Staking + the
+# Base programmes + CARDANO STAKING, not read) − issuer-held (the signer family is outside the circulating in use, see
+# family_in_circulating) − held buybacks. With Cardano staking unreadable on chain the float is n/a with its leg named —
+# never formed without it. The figure without that leg (an upper bound) is in the doc.
+CIRCULATING_ONCHAIN.setdefault("World Mobile", {})["free_float_lock_extra"] = ("wm_staking_base_tokens",
+                                                                              "wm_cardano_staking_tokens")
+if WM_CHAIN["family_in_circulating"]:
+    declare_rule_in("World Mobile", ("wm_signer_family_tokens",),
+                    "docs/r37_world_mobile.md check (d): the signer family (two 2-of-3 multisigs incl. the 104.5M) is "
+                    "an INFERRED issuer treasury, movable by its signers", off_float=("wm_signer_family_tokens",))
+HELD_BUYBACK_FLOAT["World Mobile"]["why"] = (
+    _R37B + ": WMTX bought by the buyback contract 0xDFb7…5BEb stays in it (Base + BNB) and the buyback Safe 0x0b6e…d8e3 "
+            "holds what it received — issuer-held, off the free float (read on chain, wm_chain)")
+
+# NEW SUPPLY (the outflow categories): (a) staking rewards that are new supply (the reward-source rule; Base measured,
+# Cardano rewards not read); (e) the published vesting released + the recovery self-mints not matched by Ethereum burns.
+# The 4,998,601 mint of 2026-10-07 to the reward hub 0x0c78…4969 funds the reward treasuries: it reaches holders as (a)
+# when paid, so it is not counted again in (e).
+OUTFLOW_CATEGORIES["World Mobile"] = {
+    "a": ("wm_reward_new_supply_tokens",),
+    "e": ("wm_vesting_release_tokens", "wm_recovery_new_supply_tokens"),
+    "basis": _R37B + ": (a) staking rewards on Base not funded by the buyback contract / Safe (FIFO over each reward "
+                     "treasury's inflows; Core = top-ups) — Cardano staking rewards are not read (no payer found on "
+                     "chain, check b); (e) WM Community Fund vesting on the published schedule (PARTIAL) + the Base "
+                     "recovery self-mints net of the claim-contract transfers matched by Ethereum migration burns",
+    "pending": "Cardano staking rewards (a): no chain route; the official feed Jake is requesting"}
+
+
+def _wm_vesting_periods(first: str = "2024-01-07", last: str = "2027-07-07", amount: float = 40_000_000 / 48) -> list:
+    """The WM Community Fund's monthly unlocks on the 7th — the span CERTAIN under the published terms (24-month lockup,
+    48 monthly unlocks) for either start anchor on file (TGE 2021-07..08, World Mobile's TGE archive; genesis
+    2021-12-23, Tokenomist), each a cliff on its day with the days between declared 0 (the leg releases nothing else)."""
+    import pandas as _pd
+    out, days = [], list(_pd.date_range(first, last, freq="MS") + _pd.Timedelta(days=6))
+    for i, d in enumerate(days):
+        out.append({"from": str(d.date()), "to": str(d.date()), "value": amount,
+                    "quote": "WM Community Fund monthly unlock (2% / 48)"})
+        if i + 1 < len(days):
+            out.append({"from": str((d + _pd.Timedelta(days=1)).date()),
+                        "to": str((days[i + 1] - _pd.Timedelta(days=1)).date()), "value": 0.0,
+                        "quote": "between unlocks: 0"})
+    return out
+
+
+EVIDENCE_LADDER[("World Mobile", "wm_vesting_release_tokens")] = {
+    "step": "MECHANISM × PUBLISHED BASE",
+    "mechanism": "World Mobile tokenomics: WM Community Fund 2.0% — 24-month lockup, then 48 monthly unlocks "
+                 "(allocation_table, faq.worldmobiletoken.com / the whitepaper's Table I)",
+    "source": "Tokenomist (tokenomist.ai/world-mobile-token, read 2026-12-01): next unlock 2026-12-07, 833,333.33 WMTX "
+              "to the WM Community Fund (its schema text names the WM Operations Fund — a conflict on the page); "
+              "released 1,118,000,000 (55.90%), 95,000,000 scheduled, 39.35% TBD; schedule 'extends into 2028' — "
+              "PARTIAL: only the Community Fund's certain span 2024-01-07..2027-07-07 is declared",
+    "url": "https://tokenomist.ai/world-mobile-token", "read_on": "2026-12-01", "tier": 3,
+    "spread": "each monthly unlock on its day (the 7th), 0 between",
+    "periods": _wm_vesting_periods()}
+
+# THE SUPPLY CAP: 2,000,000,000 (Kraken's WMTX page 'Circulating supply 852M of 2B', read 2026-12-01; Tokenomist
+# total = max = 2,000,000,000; the Ethereum contract's ERC20Capped). Third-party claims of a 2.58B supply / inflation are
+# not used (Jake 2026-12-01).
+_wm["max_supply_declared"]["also"] = (
+    "Kraken (kraken.com/prices/world-mobile-token, read 2026-12-01: 'Circulating supply 42.6% 852M of 2B') and Tokenomist "
+    "(total = max = 2,000,000,000, read 2026-12-01) — the cap; third-party 2.58B inflation claims are ignored (" + _R37B
+    + ")")
+
+# THE AIRNODE PAYOUTS — an A2 SUPPLIER PAYMENT, COMPANY-STATED (Jake 2026-12-01). Read only from the stats API (2026-11-30,
+# before the switch was turned off), so they are kept as a MANUAL entry with the source labelled and the API is not
+# called again: manual_overrides.csv (wm_airnode_payouts_usd, 2026-09-30 and 2026-10-31).
+_wm["r37"]["a2_demand_candidate"].update({
+    "status": "A2 SUPPLIER PAYMENT — company-stated, a manual entry (manual_overrides.csv), not customer revenue and not "
+              "in the A2 key", "decided": _R37B,
+    "manual": {"2026-09-30": 329_160.22, "2026-10-31": 341_610.04}})
+_wm["r37"]["staking_rewards"] = (
+    _R37B + ": THE REWARD-SOURCE RULE — a reward funded from the buyback contract or the buyback Safe is revenue-funded "
+            "holder value (wm_reward_revenue_funded_tokens); from the 29% node / staking pool or another treasury, new "
+            "supply on the float (wm_reward_new_supply_tokens, outflow (a)). Measured per transfer, FIFO over each "
+            "reward treasury's inflows (fetch/wm_chain.py)")
+_wm["r37"]["recovery_mints"] = (
+    _R37B + ": the 18 self-mints of the recovery minter 0x03fb…0254 (39,902,887.30 WMTX, 2026-10-05..11-30) are new "
+            "supply until matching Ethereum burns are found; matched so far: 1,024,976.67 it sent to the claim contract "
+            "(whose 1,082,542.79 of inflows equal the Ethereum migration burns to the token)")
+METRICS["wm_airnode_payouts_usd"]["label"] = (
+    "World Mobile: AirNode operator payouts per month ($ stablecoin), dated the month's last day — COMPANY-STATED, a "
+    "manual entry (manual_overrides.csv; read once 2026-11-30, the API is off): an A2 SUPPLIER PAYMENT, not customer "
+    "revenue, not in any key (R37b)")
+METRICS["wm_airnode_payouts_usd"]["tiers"] = [2, 3]
+# the series only the stats API gave are not read while it is off: their labels say what replaces them (no rows kept)
+_WM_API_ONLY = {"wm_staking_other_tokens": "wm_staking_base_tokens + wm_cardano_staking_tokens (not read)",
+                "wm_onchain_supply_tokens": "total_supply_gross + wmtx_cardano_supply_tokens (the option-B view)",
+                "wm_holders_count": "none (no keyless all-chain holder count)",
+                "wm_buyback_tokens": "wm_buyback_base_tokens + wm_buyback_bsc_tokens",
+                "wm_buyback_usd": "wm_buyback_base_usd + wm_buyback_bsc_usd",
+                "wm_staking_reward_outflow_tokens": "wm_reward_*_tokens (Base; Cardano not read)",
+                "wm_staking_rewards_paid_cum_tokens": "none"}
+for _m, _by in _WM_API_ONLY.items():
+    if _m in METRICS:
+        METRICS[_m]["label"] += (" — NOT READ while config.WM_STATS_API_ALLOWED is off (robots.txt); from the chain "
+                                 "instead: " + _by)
+SOURCE_REGISTER["stats.worldmobilechain.com"]["robots"] += (
+    "; R37b (Jake 2026-12-01): NOT USED — WM_STATS_API_ALLOWED stays False; World Mobile is built from the chain")
+SOURCE_REGISTER["stats.worldmobilechain.com"]["used_for"] = (
+    "nothing since R37b (the API is off); the AirNode payouts read once on 2026-11-30 are a manual entry")
+SOURCE_REGISTER.setdefault("tokenomist.ai", {
+    "used_for": "R37b: World Mobile's next unlock / released / scheduled figures, read once by hand for the vesting "
+                "citation (EVIDENCE_LADDER wm_vesting_release_tokens) — no automated reader",
+    "paths": ["/world-mobile-token"],
+    "robots": "READ 2026-12-01: 'User-Agent: * Allow: / Disallow: /cdn-cgi/' (named AI crawlers allowed too; CCBot and a "
+              "few others disallowed); automated extraction is governed by its terms §7.3 — the API / CSV is not used",
+    "terms": {"url": "https://tokenomist.ai/terms", "status": "one manual read for a citation"}})
+SOURCE_REGISTER.setdefault("www.kraken.com", {
+    "used_for": "R37b: the WMTX supply cap as Kraken shows it ('852M of 2B'), read once by hand for a citation",
+    "paths": ["/prices/world-mobile-token"],
+    "robots": "READ 2026-12-01: 'User-agent: * Disallow: /u/ Disallow: /lp/' — /prices/ allowed",
+    "terms": {"url": "https://www.kraken.com/legal", "status": "one manual read for a citation"}})

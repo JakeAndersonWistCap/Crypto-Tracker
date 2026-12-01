@@ -1,5 +1,193 @@
 # R37 — World Mobile (WMTX) unparked: A2 Coordination with an A3 element
 
+## R37b — World Mobile built from the chain (Jake 2026-12-01)
+
+Jake's decisions, 2026-12-01: the stats API stays OFF (`config.WM_STATS_API_ALLOWED = False`; robots.txt disallows
+`/api/`, and the repo never routes around robots.txt) and EVERY series is built from the chain or another permitted
+public source. "Turning the switch on" = World Mobile is built and judged on that chain path: `fetch/wm_chain.py` (tier
+`wm_chain`, config block "ROUND 37b", `config.WM_CHAIN`) is the active path; `fetch/wm_stats.py` reads nothing while
+the API switch is off. Jake will ask World Mobile for an official feed. Read 2026-12-01 ~09:30–12:30 UTC, keyless:
+public RPCs (Base `base-rpc.publicnode.com`, BNB `bsc-rpc.publicnode.com`, Ethereum `ethereum-rpc.publicnode.com`),
+Koios (Cardano), Tokenomist and Kraken public pages; User-Agent `token-metrics-check/1.0`. Nothing from the API is used
+except the AirNode figures, kept as a labelled company-stated manual entry (below). The dump
+`fixtures/real_world_mobile.json` is rewritten: the 198 `wm_stats` rows are dropped, 654 `wm_chain` rows added, as-of
+2026-12-01 (`asof_exempt`).
+
+**Keyless horizons (read 2026-12-01):** Base logs are served from block ~51,000,000 (2026-09-07; earlier answers
+"Archive requests require a personal token"), so Base flows start 2026-09-08. Ethereum logs from 2026-09-30 (block
+26,086,570). BNB logs about a day back — and beyond that the RPC answers an EMPTY LIST, not an error, so a BNB day is
+read only when every 10k-block chunk holds at least one WMTX Transfer (the canary); otherwise NOT READ. BNB archive state
+(`eth_call` at an old block) is refused too. base.blockscout.com sits behind a Cloudflare challenge (not used).
+
+### What each series is built from
+
+| Series | Built from | Value | Treatment |
+|---|---|---|---|
+| Circulating | CoinGecko (unchanged; World Mobile publishes none) | 851,874,782 (2026-11-30) | the circulating in use |
+| Total / max supply | `total_supply_gross` (Base + BNB + Arbitrum + Solana on chain) + `wmtx_cardano_supply_tokens` (Koios) — the option-B view replaces the API's `totalOnChains`; cap 2,000,000,000 | — | cap: Ethereum ERC20Capped, Kraken ("852M of 2B", kraken.com/prices/world-mobile-token), Tokenomist (total = max = 2B); third-party 2.58B inflation claims ignored |
+| Locked Staking | `locked_tokens` (wm_supply: Base 0xBD4f…02Ae + Cardano script, unchanged) | 43,972,137.79 | off the float |
+| Base staking programmes | `wm_staking_base_tokens` = Core 54,396,067.34 + Premier 13,335,785.98 + Network Builders 1,339,737.79 (balanceOf) + Vested 1,206,564.22 (totalSupply) | 70,278,155.34 | off the float |
+| Cardano staking | `wm_cardano_staking_tokens` — NOT READ: a monthly snapshot of wallets that stay liquid (MiCA whitepaper: no lock, Cardano "monthly snapshot"); no contract, no address (check (d): it is not in any Cardano script) | unknown | off the float by rule — so the free float is **n/a** with this leg named, never formed without it |
+| Held buybacks | `wm_buyback_held_tokens` = balanceOf: buyback contract 0xDFb707d783D31C8E91114dE7Af55552e20335BEb Base 291,286.98 + BNB 278,518.17, buyback Safe 0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3 8,337,974.00, old account 0x202d…1cf2 Base 30,590.18 + BNB 38,307.88 | 8,976,677.21 (12-01) | off the float (HELD_BUYBACK_FLOAT) |
+| Buybacks per day, Base | `wm_buyback_base_tokens` / `_usd`: WMTX Transfer INTO 0xDFb7, USDC Transfer OUT of it, per complete UTC day | 270,280.65 WMTX for $4,191.20, 2026-11-16..11-30 (= the contract's purchases; the first WMTX it moved on Base is block 58,219,948, 2026-11-16 13:06 UTC) | stored per day |
+| Buybacks per day, BNB | `wm_buyback_bsc_tokens` / `_usd` (USDT) | history 2026-11-11..11-30 NOT READ (beyond the keyless horizon); forward from the first daily run | the stock (278,518.17 held) is read |
+| Cardano 2-of-3 multisigs | `wm_multisig_2of3_tokens` (Koios `credential_utxos`, scripts bfe884dfc9ba…1a780 + a959ae721471…79ec6) | 104,465,834.47 | outside the circulating in use (below) |
+| Signer family | `wm_signer_family_tokens` (8 scripts, `config.WM_CHAIN["cardano_signer_family"]`) | 265,370,453.99 | outside the circulating in use (below) |
+| Staking rewards (Base), split | `wm_reward_revenue_funded_tokens` / `wm_reward_new_supply_tokens` / `wm_reward_untraced_tokens` — the reward-source rule (below) | 0 / 2,090,068.10 / 0 (2026-09-08..11-30) | new supply → outflow (a); revenue-funded → holder value |
+| Staking rewards (Cardano) | not read — no payer on chain (check (b)) | unknown | named in outflow (a)'s `pending` |
+| Recovery mints | `wm_recovery_mint_tokens` (every direct `mint()` on Base), `wm_recovery_new_supply_tokens` (self-mints − matched) | self-mints 39,902,887.30 − matched 1,024,976.67 = **38,877,910.63** | new supply, outflow (e) |
+| Ethereum burns | `wm_recovery_burn_tokens` (Transfer to 0x0 on the deprecated contract, 2026-09-30..11-30) | 1,082,542.79 | the matching test |
+| Vesting | `wm_vesting_release_tokens` (EVIDENCE_LADDER: published schedule, PARTIAL) | 833,333.33 on the 7th of each month | new supply when released, outflow (e) |
+| AirNode payouts | `wm_airnode_payouts_usd` — manual_overrides.csv, company-stated | 2026-09 $329,160.22, 2026-10 $341,610.04 | A2 SUPPLIER PAYMENT, labelled; not customer revenue, not in any key |
+| Holders | none (the API's count is not read; no keyless all-chain count) | — | — |
+
+### The reward-source rule — implemented and measured
+
+Rule (Jake): a staking reward funded from the buyback contract or the buyback Safe is revenue-funded holder value; a
+reward from the 29% node / staking pool or another treasury is new supply on the float. Code: `fetch/wm_chain.py`
+`classify` (revenue iff the tokens came from `WM_CHAIN["revenue_sources"]` = 0xDFb7…5BEb, 0x0b6e…d8e3) and `fifo_draw`
+(each reward is drawn oldest-first from its treasury's own inflow lots; a treasury's balance at the scan start is one
+opening lot — new supply when the scan starts before the revenue sources' first transfer, block 58,219,948, so nothing
+from them can be in it; otherwise "untraced", never put in either class).
+
+The reward treasuries, found on chain (Base, 2026-09-07..12-01):
+
+| Programme | Pays from | Evidence | Inflows traced | Rewards measured |
+|---|---|---|---|---|
+| Premier Staking 0xD069…6795 | treasury 0x882a7408383200426b9a75992663d365a507dfec (pull by allowance) | 60 of the 93 Approvals to Premier are from it | opening 160,839.98 (before block 58.2M: new supply) + 200,000 from 0x0c78…4969 | 85,854.82 paid to 60 stakers |
+| Locked Staking 0xBD4f…02Ae | treasury 0x1178ba99eea0f605f854a3726be1879a6ba15a5d (pull) | the contract's treasury event (topic 0x21eb5487) names it | 10 from 0x882a, 100,000 from 0x3e35…b751 (09-13), 2,000,000 from 0x0c78 | 5,136.24 paid |
+| Core Staking 0x1970…6b8c | its own balance above stake | a withdrawal event carries one amount (principal + reward together) | top-ups = inflows with no Stake event: 2,000,000 from 0x0c78 on 2026-10-09 | the top-ups (2,000,000) |
+
+**Upstream:** 0x0c78911473bfc3cca7e048a87497aefcf78b4969 (the reward hub) has ONE inflow — the direct `mint()` of
+4,998,601 WMTX on 2026-10-07 by the recovery minter — and paid it on: Core 2,000,000, Locked treasury 2,000,000, 0x3957…3222
+768,481 (→ 0x46ee…, a programme not identified), Premier treasury 200,000, Vested Staking 30,000. **Measured split
+2026-09-08..11-30: revenue-funded 0; new supply 2,090,068.10; untraced 0.** No reward treasury received a single token
+from the buyback contract or the Safe (the Safe has made NO outflow at all). The 4,998,601 mint is not counted again in
+(e): it reaches holders through (a) when paid.
+
+**Flag for Jake:** the buyback Safe 0x0b6e…d8e3 is not purely bought tokens — of its 8,337,974.00, 4,769,198.00 came
+from a recovery self-mint (2026-11-26, from 0x03fb…0254) and 3,568,776.00 in 15 transfers from 0x5b4d69ebe3597d047fca56b2c0cf99af7d96237b
+(itself funded 3,568,776 by 0x63d9e5db… on 2026-11-24 and 19,153.48 by the recovery minter). Under the rule as given, a
+reward the Safe paid would count as revenue-funded although 57% of its stock is newly minted. It has paid nothing, so
+nothing is mis-credited today; one more hop (classify the Safe's own inflows) would close it — a decision for Jake.
+
+### The Base self-mints (the "18 mints, 39.9M") against Ethereum burns
+
+The recovery minter 0x03fb0f5caba1f02d6582f55839ac2cff29330254 minted itself 18 times (2026-10-05..11-30) =
+39,902,887.30 WMTX, and holds 0 now. Where it went (every transfer read): 0x72d4efe7…76a4 12,840,322.35; 0x0d070796…92fe
+11,142,105.59; 0x4ea63c96…c53b 5,411,820.18; the buyback Safe 0x0b6e… 4,769,198.00; 0x0529ea58…53b7 2,496,023.13;
+0x3e35737e…b751 1,158,916.92; 0x4ff1d40f…09a1 1,039,794.73; **the claim contract 0x58f46f0e4ac2abc5715c58700ebd5e3d67c184a2
+1,024,976.67** (6 transfers, 11-10..11-30, each the same amount as a self-mint of that day); 0x5b4d… 19,153.48; two dust
+transfers (address-poisoning zero-value transfers ignored).
+
+**Matching burns, looked for:** every Ethereum burn 2026-09-30..11-30 (Transfer to 0x0 on 0xDBB5…39D7, the migration
+contract 0xfb66…1a78 and the ERC-4337 EntryPoint) totals **1,082,542.79**, and the claim contract's inflows total
+**1,082,542.79** to the cent: 57,566.12 by direct `mint()` to it (10-27..11-05) + 1,024,976.67 from the minter. So the
+claim contract pays out exactly what Ethereum holders burned. **Matched: 1,024,976.67 of the 18 self-mints. Unmatched,
+new supply: 38,877,910.63.** No other Ethereum burn exists to match the rest (Ethereum's deprecated supply is not burned).
+The self-mints of 2026-09-22/23 (41,228,706.69, the snapshot re-issue) stay the declared restatement (G6,
+`recovery_restatement_until`), not new supply. Treatment: `wm_recovery_new_supply_tokens` = self-mints − the minter's
+transfers to the claim contract, per day (outflow (e)); a later burn-matched transfer lowers it on its day.
+
+### The 2-of-3 multisigs, the signer family and the released-but-not-circulating gap
+
+Koios (every WMTx holder bech32-decoded, 16,039 addresses, read 2026-12-01): unchanged from 2026-11-30 — the two 2-of-3
+multisigs hold 104,465,834.47; the signer family (the two + f531d9f1… 31,040,821.57 + dc144da5… 8,525,108.21 + the four
+never-spent scripts a765c006… 50,000,000, 1df477ff… 50,000,000, 52540c24… 20,000,000, d4106472… 1,338,689.74) holds
+**265,370,453.99**.
+
+Tokenomist (tokenomist.ai/world-mobile-token, read 2026-12-01): released 1,118,000,000 (55.90% of 2B); CoinGecko's
+circulating 851,874,782; **released − circulating = 266,125,218. The family = 265,370,453.99: it matches within 754,764
+(0.28%).** So the family is the part of the released supply that the circulating in use already leaves out: ALL of it
+(the 104.5M included) is off the float — and it must not be subtracted again from CoinGecko's figure (that would take it
+off twice). `WM_CHAIN["family_in_circulating"] = False`; if World Mobile's feed shows the family inside its circulating,
+flip it to True and the family comes off the float through RULE_IN (`wm_signer_family_tokens`). Attribution stays
+INFERRED (no primary source labels the scripts).
+
+### Vesting — the published schedule
+
+Sources: World Mobile's tokenomics (faq.worldmobiletoken.com, "Token metrics and distribution"; the allocation table on
+file, `allocation_table`): WM Community Fund 2.0% (40,000,000), 24-month lockup then 48 monthly unlocks = 833,333.33 a
+month; WM Operations Fund 18% (6-month lockup, 72 monthly); Advisors 5.9% (12 + 24); Co-founders & Team 19.25%.
+Tokenomist (read 2026-12-01, data "version 0, last updated 2026-10-06", "listed by PlumAI — estimated"): next unlock
+**2026-12-07, 833,333.33 WMTX to the WM Community Fund** (the page's FAQ text; its schema text names the WM Operations Fund —
+a conflict on the page), released 1,118,000,000, scheduled-locked 95,000,000 (4.75%), TBD 39.35% (= Node
+Operators/Staking 29% + Partnerships 7.85% + Early Staking 2.5%), "the full unlock schedule extends into 2028". The
+per-date schedule is not on the public page (Tokenomist's API/CSV is gated by its terms §7.3 — not used).
+
+Wired (`EVIDENCE_LADDER[("World Mobile", "wm_vesting_release_tokens")]`, PARTIAL): the Community Fund's 833,333.33 on
+the 7th of each month over the span that is certain under the published terms for either start anchor on file (TGE
+2021-07..08, World Mobile's TGE archive; genesis 2021-12-23, Tokenomist): 2024-01-07..2027-07-07, 0 between. Future days
+are not flows until they pass. NOT included: the other ~84–95M scheduled (Operations Fund remainder and any 2028 cliffs) —
+dates not public; named on the series. Released tokens go to the WM Community Fund (an issuer wallet): new supply when
+released, still off the float until they leave it.
+
+### The free float and new supply (as of 2026-12-01)
+
+| | Tokens |
+|---|---|
+| Circulating in use (CoinGecko, 2026-11-30) | 851,874,782 |
+| − Locked Staking | 43,972,137.79 |
+| − Base staking programmes | 70,278,155.34 |
+| − Cardano staking | **not read** |
+| − held buybacks | 8,976,677.21 |
+| − signer family (incl. the 104.5M) | 0 — already outside the circulating in use |
+| **Free float** | **n/a** (Cardano staking leg); without that leg the figure would be ≤ 728,647,811.66 — an upper bound, not shown in any cell |
+
+New supply 2026-09-08..11-30 (the readable span; Q0 is 09-02..11-30 / 12-01): (a) staking rewards that are new supply
+2,090,068.10; (e) recovery self-mints net 38,877,910.63 + Community Fund vesting 1,666,666.67 (10-07, 11-07; the 09-07
+release falls before the Base horizon) = 40,544,577.30. Revenue-funded rewards: 0.
+
+### The BNB buyback funding trace (needs Jake's Etherscan key)
+
+`wm_bnb_usdt_trace.py` (repo root, standalone, read-only): reads ETHERSCAN_API_KEY from `.env`, calls Etherscan v2
+(`api.etherscan.io/v2/api`, chainid 56), never prints the key (any URL is cut after `/v2/`), and prints (1) every USDT
+transfer INTO 0xDFb7…5BEb (date, from, amount, bscscan tx link), the sum, the purchases out, the balance and the
+difference from the implied 13,001.5 USDT; (2) for each funder, its own USDT inflows in the 30 days before its first
+funding tx, largest first, with contract/EOA. Run on the laptop:
+
+    python wm_bnb_usdt_trace.py
+    python wm_bnb_usdt_trace.py --hops-days 90      # if a funder shows no inflow in 30 days
+    python wm_bnb_usdt_trace.py --chain base        # the same for Base (USDC, implied ≈ 13,101.0)
+
+If Etherscan answers that the key's plan does not cover chainid 56, the script says so and stops.
+
+### Commands (Jake's store)
+
+    python -m fetch.wm_chain --history 2026-09-08 --history-eth 2026-09-30   # once: the chain series from the horizons
+    python token_metrics.py                                                    # daily: tier wm_chain reads the new days
+
+The daily tier keeps its cursors (buybacks per chain, rewards with the FIFO lots, recovery, burns) in daily-checks.json;
+a BNB day the keyless RPC no longer serves is logged NOT READ and skipped (never 0), so BNB buyback days are measured
+only when the run reads them within about a day.
+
+### done_check on the WM-only build of the rewritten dump (as-of 2026-12-01)
+
+Built from `fixtures/real_world_mobile.json` alone (the shared-build recipe: fresh store, `TOKEN_METRICS_STORE_VALUES=1`,
+no recalculation, `config.pin_frozen_probe()`), then `python done_check.py --reader … --audit … --verbose`. World Mobile
+is judged (not parked) and reads **NOT READY, 31 blockers** (29 on the R37 dump):
+
+| Blocker | Why | What clears it |
+|---|---|---|
+| Rank / archetype key (A2: customer revenue per token emitted) n/a, Protocol revenue, Revenue growth, Revenue ÷ market cap | no customer revenue series — the AirNode payouts are a SUPPLIER payment (Jake), not revenue | World Mobile's revenue figure (the official feed) |
+| Free float and everything on it — Net float pressure, Buying pressure on float, Total dilution % of float / tokens a year (Summary + Comparison) | `wm_cardano_staking_tokens` not read: Cardano staking has no chain address | the official feed (Cardano staking total), or a chain route if World Mobile names one |
+| Holder value yield, Net holder yield, Payout ratio | `holder_value_revenue_usd` not formed: the buyback is measured per day on Base only (BNB history beyond the keyless horizon), so the buyback $ is not wired into holder value yet; revenue-funded rewards measured 0 | BNB buyback days from the daily run (or Jake's Etherscan trace), then wire `actual_buyback_*` |
+| Net supply change, % a year / 90 days | the dump's as-of is 2026-12-01 and CoinGecko's last circulating row is 2026-11-30 — a dump-boundary effect (0.0 on the 11-30 dump); the daily run reads CoinGecko on the day | the next daily run |
+| rule-3: Subsidy cover / Leakage (no (b) series), A2 total dilution not formed on its tab, Burned ÷ (emissions + unlocks), CP Unlocks Q0 (no non-circulating wallet set), UNIFORMITY (no staker yield) | the mechanisms' series are not declared for World Mobile | (b): the AirNode supplier payment is fiat, not tokens — a declared n/a for Jake |
+| Insider share of stake | no issuer wallet list (the signer family is INFERRED) | World Mobile naming its wallets |
+| S13 Fees / Revenue / Holder revenue / Holder share "not yet split" | the S13 split is not built for any project | (all projects) |
+
+What the build now shows for World Mobile (CP Comparability): Dilution (a) 1.07% of circulating a year, (e) 20.68%,
+TOTAL DILUTION 21.75% of circulating, 17.52% of market cap; Outflow (a) $219,833 a year, (e) $3,120,968 a year; held
+buybacks 8,976,677.21; free float n/a (the Cardano staking leg named). free_float `check_workbook` / `check_nets` /
+`check_burns` on the build: 0 / 0 / 0; sanity hits for World Mobile: none.
+
+## R37 (2026-11-30) — the first lane, kept for the record
+
+Everything below was read on 2026-11-30 with the stats API on. Since R37b (above) the API is OFF and none of its
+figures is used, except the AirNode payouts (a labelled company-stated manual entry). The chain checks below (a)-(d)
+stand as evidence.
+
 Jake, 2026-11-30 (overnight lane 4). Read 2026-11-30 ~21:15–22:00 UTC, keyless only: World Mobile's statistics API
 (`stats.worldmobilechain.com/api/v1`), Koios (Cardano), public RPCs (Base `base-rpc.publicnode.com`, BNB
 `bsc-rpc.publicnode.com`, Ethereum `ethereum-rpc.publicnode.com` / `eth.drpc.org`, Arbitrum), User-Agent
