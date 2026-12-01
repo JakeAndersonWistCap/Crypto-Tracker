@@ -231,8 +231,9 @@ on days before 2026-08-25, which CDP can no longer reach, so the overlap check f
 **For now.** After 2026-08-25 the P2P leg stays a labelled gap: "P2P source pending: Artemis stopped 2026-08-25".
 Coinbase CDP is out because Jake has no credentials.
 
-**BigQuery freshness check (laptop).** This is the cheapest possible check: one free metadata read, then one capped
-query.
+**BigQuery freshness check (laptop): `python solana_bq_freshness.py`.** This is the cheapest possible check: free
+metadata reads, then one capped query. The script finds the blocks table by name and avoids PowerShell's quoting
+of `bq` arguments. The equivalent `bq` steps:
 1. `bq show --format=prettyjson bigquery-public-data:crypto_solana_mainnet_us.Blocks` reads metadata only and is
    free. It returns `lastModifiedTime` (ms since epoch), `numRows` and `timePartitioning`.
 2. `SELECT MAX(block_timestamp) AS last_ts, COUNT(*) AS n FROM bigquery-public-data.crypto_solana_mainnet_us.Blocks
