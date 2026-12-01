@@ -54093,3 +54093,124 @@ FLOAT_BUYING_BOUGHT: dict = {"World Mobile": "wm_buyback_bought_tokens"}
 # day without our total — option C needs total_supply_gross and Cardano on the same day — is a hole, never CoinGecko's
 # FDV after ours (which the guard reads as the two legs OVERLAPPING: "measuring point changed")
 FDV_COINGECKO_BEFORE_ONLY = {"World Mobile"}
+
+
+# =====================================================================================================================
+# ROUND 39 — SOLANA (Jake 2026-12-01: Solana's done-check cells). docs/r39_solana.md has the per-cell table. Every date
+# below is a REVIEW DATE proposed in R39 for Jake to confirm, not a promise from a source:
+#   SOL_REVIEW_BY  Jake's decisions listed in docs/r39_solana.md (Allium application for P2P, the stake history before
+#                  2026-11-26, the unlock leg, the staker-yield route, the insider list, the S13 split)
+# The date comes FIRST in every text (a cell's comment can be cut; done_check reads the date from what is shown).
+# =====================================================================================================================
+_R39S = "R39 (proposed, Jake to confirm)"
+SOL_REVIEW_BY = "2027-01-31"
+_SOL_BLOCKED = f"BLOCKED, clears by {SOL_REVIEW_BY} (review date)"
+
+# (1) A3 — P2P AFTER 2026-08-25: THE BIGQUERY ROUTE IS DROPPED (Jake R39: the method costs ~314 GB a day, and the 187
+# days 2026-05-28..2026-11-30 do not fit the 1,000 GB a month ledger; even the Token Transfers-only variant, 19.27 GB a
+# day, is 3,603.5 GB — docs/r39_solana.md § P2P cost). The leg stays a labelled gap, never 0, never carried. The free
+# source candidate is Allium's free programme; Jake has NOT applied yet, so the source is PENDING. The text sits inside
+# an Excel formula string on the NRR date column (build_workbook._settlement_gap_text): kept under ~170 characters.
+SOLANA_P2P_GAP = (f"{_SOL_BLOCKED} — P2P source pending (Allium free programme, not applied yet); Artemis stopped "
+                  "2026-08-25; BigQuery dropped (R39)")
+SOLANA_SETTLEMENT_GAP = SOLANA_P2P_GAP
+PROJECT_BY_NAME["Solana"]["settlement_gap"] = SOLANA_P2P_GAP
+TRADING_THROUGHPUT["meaningful"]["Solana"] = (
+    "both, read apart: settlement = DefiLlama DEX + Artemis P2P to 2026-08-25 (" + SOLANA_P2P_GAP + "); "
+    "throughput = DefiLlama DEX only")
+SOLANA_P2P_ROUTES = {
+    "bigquery": {"status": "DROPPED", "decided": "Jake 2026-12-01 (R39)",
+                 "why": "~314 GB a day for the full method (SPL token transfers + native SOL system transfers); the 187 "
+                        "days 2026-05-28..2026-11-30 (90 calibration + 97 gap) do not fit the 1,000 GB a month ledger",
+                 "costed_variant": {"what": "Token Transfers only (SPL), no native SOL leg", "gb_per_day": 19.27,
+                                    "days": 187, "gb_total": 3603.49,
+                                    "fits": "after NEAR's backfill (docs/r38_near_backfill.md) and NEAR's daily reads: "
+                                            "2 days in Dec 2026, 7 Jan, 9 Feb, 0 Mar, then ~44 a month — done at the "
+                                            "July 2027 run, by which time the gap has grown ~240 days; a forward "
+                                            "daily read alone is ~578-597 GB a month (ESTIMATE; not run)"}},
+    "allium": {"status": "PENDING SOURCE", "what": "Allium's free programme (the provider behind DefiLlama's Solana "
+                                                   "fees adapter)", "applied": False,
+               "review_by": SOL_REVIEW_BY,
+               "why_date": "two months for Jake to apply and hear back; the P2P gap, the A1 key and its rank clear when a "
+                           "free source is wired (the key then forms from 2026-11-27, the first day with circulating a "
+                           "year back)"},
+}
+
+# (2) A4 — OUTFLOWS: SOLANA'S INFLATION REWARDS ARE WIRED (the series already stored: gross_issuance_tokens — Trillium's
+# per-epoch validator + delegator inflation rewards to 2026-11-25, then our EpochRewards read; R36). The category follows
+# Ethereum's R20 decision for an A1 proof-of-stake chain (Jake 2026-11-24: validator issuance is the supply-side
+# incentive (b) — the protocol paying the suppliers of block space), so SUBSIDY COVER (fees ÷ $ issuance), LEAKAGE (ii),
+# TOTAL DILUTION and NET FLOAT PRESSURE form from it. PROPOSED R39 (Jake to confirm the category; (a) would leave subsidy
+# cover with no (b) series). Counted once: nothing in (a). Gross: ~10.6% of the stake (44.80M of 423.68M SOL on
+# 2026-11-26) sits in the issuer's non-circulating lockups, whose rewards stay outside circulating until the lockup ends
+# — counted at issuance, an upper bound on float dilution while the unlock leg (below) is not measured.
+OUTFLOW_CATEGORIES["Solana"] = {
+    "b": ("gross_issuance_tokens",),
+    "basis": "inflation rewards paid to validators and delegators (gross_issuance_tokens: Trillium epoch_data, then "
+             "our EpochRewards read) are Solana's supply-side incentive (b) — the protocol paying the suppliers of "
+             "block space, as Ethereum (R20); counted once, nothing in (a). Gross: rewards to the ~10.6% of stake in "
+             "non-circulating lockups are counted at issuance. No demand-side reward (c) or protocol grant in SOL (d) "
+             "is paid by the protocol (" + _R39S + ")",
+    "pending": "(e) unlocks: the lockup releases out of getSupply.nonCirculating are not measured — " + _SOL_BLOCKED}
+for _c in ("tokens", "usd"):
+    METRICS[f"outflow_b_{_c}"]["only_projects"] = tuple(dict.fromkeys(
+        (*METRICS[f"outflow_b_{_c}"]["only_projects"], "Solana")))
+FLOW_LINE_EVIDENCE[("Solana", "Outflows beside: security emissions (a)")] = {
+    "verdict": "included_in", "line": "Incentives paid beside: supply side (b)",
+    "evidence": "Solana's inflation rewards (validators + delegators) are counted in (b), as Ethereum's issuance (R20); "
+                "the same SOL is not also counted as security emissions (a) (" + _R39S + ")",
+    "source": "config.OUTFLOW_CATEGORIES['Solana'] ; https://docs.anza.xyz/implemented-proposals/staking-rewards ; "
+              "https://api.trillium.so/epoch_data/{epoch}",
+    "read_on": "2026-11-30"}
+
+# (3) BUYING PRESSURE ON FLOAT: nothing is bought — Solana burns 50% of every base fee by protocol rule (no purchase
+# behind it); the burn is on BURNS ON FLOAT. A declared 0, as Ethereum's (R21). Holder value still credits the burn.
+BUYING_ZERO_DECLARED["Solana"] = ("0 — nothing is bought on the market (no buyback programme); Solana burns 50% of "
+                                  "each base fee by protocol rule, which is on the burns line (" + _R39S + ")")
+
+# (4) THE UNLOCK LEG EXISTS, NOT MEASURED: getSupply.nonCirculating holds stake accounts with a lockup in force (738
+# accounts, 16.49M SOL on 2026-11-26, unlocking monthly to 2028+, R24) — releases happen. The stock is read forward-only
+# from 2026-11-26 (solana_noncirculating_tokens); its falls are not wired as unlock_release_tokens (a fall nets the
+# rewards the locked stake earns, and whose lockups they are is not on chain — SOLANA_FTX_GAP). Jake decides the route.
+UNLOCK_LEG_PENDING["Solana"] = (
+    _SOL_BLOCKED + " — Solana's unlock leg: stake accounts with a lockup in force (738, 16.49M SOL on 2026-11-26, "
+    "monthly to 2028+) release out of getSupply.nonCirculating; that stock is read from 2026-11-26 but its falls are "
+    "not wired as unlocks (they net the locked stake's rewards) — Jake decides the route (" + _R39S + ")")
+
+# (5) UNIFORMITY: Solana DOES pay stakers (inflation rewards to validators and delegators, gross_issuance_tokens). What is
+# missing is the staker-yield route: no VALIDATOR_YIELD is declared for Solana. The existing method "issuance_share"
+# (annualised issuance x 1.0 ÷ staked SOL, solana_staked_tokens) would form it — proposed, not wired (it adds the A1
+# validator-yield cells; Jake decides). Staked SOL is read forward-only from 2026-11-26.
+CP_PENDING_TEXT[("Solana", "UNIFORMITY")] = (
+    "n/a — " + _SOL_BLOCKED + ": Solana pays stakers (inflation rewards to validators and delegators, "
+    "gross_issuance_tokens) but the staker yield is not formed — no VALIDATOR_YIELD route is declared; PROPOSED: the "
+    "existing issuance_share method (annualised issuance ÷ staked SOL, read from 2026-11-26), Jake decides")
+SOL_VALIDATOR_YIELD_PROPOSED = {"method": "issuance_share", "issuance_metric": "gross_issuance_tokens", "share": 1.0,
+                                "stake_metric": "solana_staked_tokens", "status": "PROPOSED, not wired", "decided": _R39S}
+
+# (6) THE FREE FLOAT ON A DAY BEFORE THE FIRST STAKE READ (free_float.views, keyed by (project, component)): staked SOL
+# is read forward-only from 2026-11-26 — the public RPC serves no past stake — so no float forms on an earlier day (the
+# repo dumps are pinned to 2026-10-13). Artemis's Total Staked (Native) export matches getVoteAccounts to 0.01% but is a
+# cross-check only (Jake, R36), and the non-circulating stake has no history at all.
+FLOAT_PENDING = {
+    ("Solana", "solana_staked_circulating_tokens"): (
+        _SOL_BLOCKED + ": staked SOL is read only from 2026-11-26 (the RPC serves no past stake); an earlier day "
+        "needs a stake history (Artemis's, cross-check only, R36) — Jake decides")}
+
+# (7) INSIDER SHARE OF STAKE: the shared pattern (World Mobile's, R38b).
+INSIDER_SHARE_ROUTES["Solana"] = {
+    "stake": "native stake accounts (getVoteAccounts activated stake; staker / withdraw authorities per stake account)",
+    "checked": "no issuer-side wallet list on file: the Solana Foundation's transparency page is dated 2020 with no "
+               "wallet attribution (SOLANA_FOUNDATION_GAP); the lockup stake accounts' owners are not on chain "
+               "(SOLANA_FTX_GAP)",
+    "docs": "none naming the Solana Foundation's / Solana Labs' / early investors' stake or withdraw authorities",
+    "needed": "the Foundation's, Solana Labs' and insiders' stake / withdraw authorities, crossed with the stake",
+    "cell": (INSIDER_LIST_NEEDED + _SOL_BLOCKED + " — no first-party list of the Solana Foundation's, Solana Labs' "
+             "or insiders' stake / withdraw authorities (Foundation page 2020, no wallets)")}
+
+# (8) S13 — THE THREE REVENUE LINES: the shared pattern. No REVENUE_SPLIT route is declared for Solana.
+NOT_YET_SPLIT_PENDING["Solana"] = (
+    "n/a — " + _SOL_BLOCKED + ": Solana's three revenue lines (fees, revenue, holder revenue) are stored from DefiLlama "
+    "(fees_usd, revenue_usd = the burned base fees, holders_revenue_usd) but not yet checked against the protocol's "
+    "own split (50% base-fee burn; the leader's 50% and all priority fees since SIMD-0096); no REVENUE_SPLIT route "
+    "is declared")

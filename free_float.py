@@ -221,7 +221,12 @@ def views(groups: dict, asof) -> None:
                 bad = [b for b in bad if not b.startswith("rule_in_off_float_tokens")]
                 bad.append("rule_in_off_float_tokens (issuer / treasury): a declared issuer-side leg holds no row "
                            f"({', '.join((config.RULE_IN.get(name) or {}).get('off_float') or ())})")
-            MISSING[name] = ("n/a — free float: a component is not read — " + "; ".join(bad or ["not formed"]))[:480]
+            # R39 (config.FLOAT_PENDING, keyed by (project, component)): a component known to be read only from a later
+            # day says so FIRST, with its clear-by date — only where that component is among the ones not read
+            pend = [t for (n_, m_), t in getattr(config, "FLOAT_PENDING", {}).items()
+                    if n_ == name and any(b.startswith(m_) for b in bad)]
+            MISSING[name] = ("n/a — " + "".join(f"{t} — " for t in pend) + "free float: a component is not read — "
+                             + "; ".join(bad or ["not formed"]))[:480]
         if len(ff) > 1:
             MOVES[name] = movements(p, groups, ff, {k: v.reindex(ff.index) for k, v in comps.items()},
                                     circ.reindex(ff.index))
