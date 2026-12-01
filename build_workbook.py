@@ -7434,9 +7434,15 @@ def _holder_value_views(groups: dict) -> None:
                 # recorded as treasury-funded — a day with a buyback that is not revenue-funded credits 0)
                 other[d] = other.get(d, 0.0) + float(v)
                 credit.setdefault(d, 0.0)
-        for e in extra:
+        # R37 (config HOLDER_VALUE extra_credit_share — OriginTrail): a declared payout funded partly from outside
+        # revenue is credited at its declared revenue-funded share; the rest is RECORDED, never credited
+        shares = spec.get("extra_credit_share") or {}
+        for m_, e in zip(spec.get("distributed_extra", ()), extra):
+            s_ = float(shares.get(m_, 1.0))
             for d, v in e.items():
-                credit[d] = credit.get(d, 0.0) + float(v)
+                credit[d] = credit.get(d, 0.0) + float(v) * s_
+                if s_ < 1.0:
+                    other[d] = other.get(d, 0.0) + float(v) * (1.0 - s_)
         for d, v in burn_usd.items():
             credit[d] = credit.get(d, 0.0) + float(v)
         for m in spec.get("illiquid_less", ()):
