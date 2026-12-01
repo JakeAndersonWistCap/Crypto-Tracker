@@ -2845,3 +2845,16 @@ ROUND 3:
 | Treatments | PROJECT_BY_NAME["World Mobile"]["r37"] | staking rewards = outflow from issuer holdings (not issuance); recovery mints = new supply net of burns; AirNode payouts = labelled A2 candidate |
 | Checks, decisions | docs/r37_world_mobile.md | (a) recovery mints vs burns, (b) Cardano reward payer, (c) buyback funding, (d) Cardano script holdings |
 | Dump | fixtures/real_world_mobile.json | asof_exempt, run-id rewrite (R24 pattern) |
+
+## R37b — World Mobile built from the chain (Jake 2026-12-01)
+
+| Item | Where | What |
+|---|---|---|
+| API | config.WM_STATS_API_ALLOWED = False | stays off (robots.txt disallows /api/); fetch/wm_stats.py reads nothing while it is off |
+| Active path | fetch/wm_chain.py (tier wm_chain), config.WM_CHAIN | every series from the chain: Base staking legs, held buybacks, Cardano multisigs (Koios), buybacks per day (Base; BNB within the keyless log horizon, canary-checked), rewards split by funding, recovery self-mints net of matched burns |
+| Reward-source rule | wm_chain.classify / fifo_draw | a reward funded from the buyback contract or Safe = revenue-funded holder value; anything else = new supply on the float (outflow a); FIFO over each reward treasury's inflows; Core = top-ups |
+| Free float | CIRCULATING_ONCHAIN free_float_lock_extra | Locked Staking + Base programmes + Cardano staking (not readable on chain: float n/a, leg named); the signer family (incl. the 104.5M) is outside the circulating in use (matches released − circulating), WM_CHAIN family_in_circulating |
+| New supply | OUTFLOW_CATEGORIES["World Mobile"] | (a) new-supply rewards; (e) Community Fund vesting (EVIDENCE_LADDER, PARTIAL) + recovery self-mints net of the claim-contract transfers |
+| AirNode | manual_overrides.csv wm_airnode_payouts_usd | company-stated A2 supplier payment, 2026-09 and 2026-10, labelled; not in any key |
+| BNB funding trace | wm_bnb_usdt_trace.py | standalone, ETHERSCAN_API_KEY from .env, Etherscan v2 chainid 56; Jake runs it |
+| Evidence | docs/r37_world_mobile.md § R37b | |

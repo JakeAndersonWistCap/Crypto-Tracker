@@ -1,22 +1,23 @@
 {
  "meta": {
   "project": "World Mobile",
-  "asof": "2026-11-30",
-  "dumped_at": "2026-11-30T22:04:07.077504+00:00",
+  "asof": "2026-12-01",
+  "dumped_at": "2026-12-01T10:40:16Z",
   "git_commit": "c9cca8a",
   "db": "<scratch>/wmrun/metrics.db",
   "days": 400,
   "metrics_filter": [],
   "counts": {
-   "metrics": 3125,
+   "metrics": 3581,
    "review_queue": 3,
-   "manual_overrides": 3,
+   "manual_overrides": 5,
    "run_log": 39,
    "gap_report": 11,
    "manual_references": 3
   },
-  "asof_exempt": "R37: read 2026-11-30, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). The stats-API and chain series start 2026-11-30 (recovery mints / burns from 2026-09-30; buybacks, staking rewards and AirNode payouts carry the API's own history).",
-  "run_id_note": "gap_report / run_log rows carry the run id 20261013T211210Z-072f49 of the newest 2026-10-13 vintage (was ['20261130T215847Z-322954']): the store reads the gap report of the LATEST run id, so a newer id would drop every other dump's gap rows from the build"
+  "asof_exempt": "R37b: read 2026-12-01, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). World Mobile is built from the chain (tier wm_chain): every row the stats API gave (source wm_stats, read 2026-11-30) is dropped \u2014 the API is robots-disallowed and stays off; the AirNode payouts are kept as a company-stated manual entry. Base flows from 2026-09-08 (the keyless RPC's log horizon), Ethereum burns from 2026-09-30.",
+  "run_id_note": "gap_report / run_log rows carry the run id 20261013T211210Z-072f49 of the newest 2026-10-13 vintage (was ['20261130T215847Z-322954']): the store reads the gap report of the LATEST run id, so a newer id would drop every other dump's gap rows from the build",
+  "r37b_rewrite": "198 wm_stats rows dropped, 654 wm_chain rows added (2026-12-01T10:40:16Z)"
  },
  "metrics": [
   {
@@ -23420,1588 +23421,5236 @@
    "fetched_at": "2026-11-30T22:02:47Z"
   },
   {
-   "date": "2025-10-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 184490.48,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-08",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-11-30",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 190720.98,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-09",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-12-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 200302.18,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-10",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-01-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 221115.88,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-11",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-02-28",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 255778.08,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-12",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-03-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 269461.38,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-13",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-04-30",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 295805.55,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-14",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-05-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 307035.16,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-15",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-06-30",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 311010.65,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-16",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-07-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 318185.07,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-17",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-08-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 321987.5,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "date": "2026-09-18",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-09-30",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 329160.22,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-31",
-   "metric": "wm_airnode_payouts_usd",
-   "value": 341610.04,
-   "source": "wm_stats:airnode-payouts.months[ended]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-11-30",
-   "metric": "wm_buyback_held_tokens",
-   "value": 8947258.310397,
-   "source": "wm_stats:chain:balanceOf(buyback contract 0xDFb7 base+bsc, wallet 0x0b6e, account 0x202d base+bsc)",
+   "date": "2026-11-01",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-11",
-   "metric": "wm_buyback_tokens",
-   "value": 11.863408,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-13",
-   "metric": "wm_buyback_tokens",
-   "value": 11.988908,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-16",
-   "metric": "wm_buyback_tokens",
-   "value": 19.064622999999997,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 12.653372,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-17",
-   "metric": "wm_buyback_tokens",
-   "value": 585.7610850000001,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 585.761085,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "wm_buyback_base_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-19",
-   "metric": "wm_buyback_tokens",
-   "value": 38265.575262,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 19091.011101000004,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-20",
-   "metric": "wm_buyback_tokens",
-   "value": 38623.923953000005,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 18930.418284,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-21",
-   "metric": "wm_buyback_tokens",
-   "value": 40349.605712,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 19983.543615,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-22",
-   "metric": "wm_buyback_tokens",
-   "value": 40373.950475000005,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 20075.248483,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-23",
-   "metric": "wm_buyback_tokens",
-   "value": 39734.640083000006,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 19995.618270000003,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-24",
-   "metric": "wm_buyback_tokens",
-   "value": 39458.576026,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 19546.702568999997,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-25",
-   "metric": "wm_buyback_tokens",
-   "value": 51873.203517,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 25836.225702999996,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-26",
-   "metric": "wm_buyback_tokens",
-   "value": 51726.24428700001,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 25816.770443999998,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-27",
-   "metric": "wm_buyback_tokens",
-   "value": 50708.780893999996,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 24937.915492,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-28",
-   "metric": "wm_buyback_tokens",
-   "value": 50912.58755499999,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 25309.154295,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-29",
-   "metric": "wm_buyback_tokens",
-   "value": 50145.175842,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 24674.789272,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-30",
-   "metric": "wm_buyback_tokens",
-   "value": 47585.309071,
-   "source": "wm_stats:buyback/monthly.byDay.wmtx[chain-checked]",
+   "metric": "wm_buyback_base_tokens",
+   "value": 25484.841118999997,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-31",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-11",
-   "metric": "wm_buyback_usd",
-   "value": 0.2,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-13",
-   "metric": "wm_buyback_usd",
-   "value": 0.2,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-16",
-   "metric": "wm_buyback_usd",
-   "value": 0.30000000000000004,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.2,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-17",
-   "metric": "wm_buyback_usd",
+   "metric": "wm_buyback_base_usd",
    "value": 9.510537,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "wm_buyback_base_usd",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-19",
-   "metric": "wm_buyback_usd",
-   "value": 600.0,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 300.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-20",
-   "metric": "wm_buyback_usd",
-   "value": 599.9999999999999,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 300.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-21",
-   "metric": "wm_buyback_usd",
-   "value": 595.937521,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 295.937521,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-22",
-   "metric": "wm_buyback_usd",
-   "value": 600.0,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 300.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-23",
-   "metric": "wm_buyback_usd",
-   "value": 594.3445305256491,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 299.99999999999994,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-24",
-   "metric": "wm_buyback_usd",
-   "value": 600.0,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 300.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-25",
-   "metric": "wm_buyback_usd",
-   "value": 800.0,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 400.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-26",
-   "metric": "wm_buyback_usd",
-   "value": 800.0,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 400.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-27",
-   "metric": "wm_buyback_usd",
-   "value": 794.4874690000001,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 394.48746900000003,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-28",
-   "metric": "wm_buyback_usd",
-   "value": 800.0,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 400.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-29",
-   "metric": "wm_buyback_usd",
-   "value": 791.0602330000003,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 391.060233,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-30",
-   "metric": "wm_buyback_usd",
-   "value": 744.3874241601219,
-   "source": "wm_stats:buyback/monthly.byDay.usd",
+   "metric": "wm_buyback_base_usd",
+   "value": 400.00000000000006,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-11-30",
-   "metric": "wm_holders_count",
-   "value": 78791.0,
-   "source": "wm_stats:holders.total",
+   "date": "2026-12-01",
+   "metric": "wm_buyback_held_tokens",
+   "value": 8976677.206049,
+   "source": "wm_chain:chain:balanceOf(buyback contract 0xDFb7 base+bsc, buyback Safe 0x0b6e, account 0x202d base+bsc)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-11-30",
-   "metric": "wm_onchain_supply_tokens",
-   "value": 960666302.3592119,
-   "source": "wm_stats:supply.totalOnChains[chain-checked]",
+   "date": "2026-12-01",
+   "metric": "wm_multisig_2of3_tokens",
+   "value": 104465834.47,
+   "source": "wm_chain:koios:credential_utxos[the two 2-of-3 multisigs]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-09-30",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-01",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-02",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-03",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-04",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-05",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-06",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-07",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-08",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-09",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-10",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-11",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-12",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-13",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-14",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-15",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-16",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-17",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-18",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-19",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-20",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-21",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-22",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-23",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-24",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-25",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-26",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-27",
    "metric": "wm_recovery_burn_tokens",
    "value": 111.909,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-28",
    "metric": "wm_recovery_burn_tokens",
    "value": 120.19551000000001,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-29",
    "metric": "wm_recovery_burn_tokens",
    "value": 15.236985,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-30",
    "metric": "wm_recovery_burn_tokens",
    "value": 2077.474018,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-31",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-01",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-02",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-03",
    "metric": "wm_recovery_burn_tokens",
    "value": 55241.297962000004,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-04",
    "metric": "wm_recovery_burn_tokens",
    "value": 17627.613512,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-05",
    "metric": "wm_recovery_burn_tokens",
    "value": 7837.43124,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-06",
    "metric": "wm_recovery_burn_tokens",
    "value": 5973.358513,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-07",
    "metric": "wm_recovery_burn_tokens",
    "value": 11209.775187,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-08",
    "metric": "wm_recovery_burn_tokens",
    "value": 88.703,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-09",
    "metric": "wm_recovery_burn_tokens",
    "value": 16288.070999,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-10",
    "metric": "wm_recovery_burn_tokens",
    "value": 32646.407839,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-11",
    "metric": "wm_recovery_burn_tokens",
    "value": 52938.004518999995,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-12",
    "metric": "wm_recovery_burn_tokens",
    "value": 48049.998,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-13",
    "metric": "wm_recovery_burn_tokens",
    "value": 28972.835863,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-14",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-15",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-16",
    "metric": "wm_recovery_burn_tokens",
    "value": 4914.427838,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-17",
    "metric": "wm_recovery_burn_tokens",
    "value": 123268.440712,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-18",
    "metric": "wm_recovery_burn_tokens",
    "value": 75893.469272,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-19",
    "metric": "wm_recovery_burn_tokens",
    "value": 58874.089925,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-20",
    "metric": "wm_recovery_burn_tokens",
    "value": 59317.854626,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-21",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-22",
    "metric": "wm_recovery_burn_tokens",
    "value": 47437.217966,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-23",
    "metric": "wm_recovery_burn_tokens",
    "value": 95235.956257,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-24",
    "metric": "wm_recovery_burn_tokens",
    "value": 137854.067149,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-25",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-26",
    "metric": "wm_recovery_burn_tokens",
    "value": 69757.517799,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-27",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-28",
    "metric": "wm_recovery_burn_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-29",
    "metric": "wm_recovery_burn_tokens",
    "value": 130791.43430699999,
-   "source": "wm_stats:chain:ethereum:Transfer(to 0x0)",
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "wm_recovery_burn_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 23276831.334,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 17951875.36,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-09-30",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-01",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-02",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-03",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-04",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-05",
    "metric": "wm_recovery_mint_tokens",
    "value": 10.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-06",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-07",
    "metric": "wm_recovery_mint_tokens",
    "value": 4998601.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-08",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-09",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-10",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-11",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-12",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-13",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-14",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-15",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-16",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-17",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-18",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-19",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-20",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-21",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-22",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-23",
    "metric": "wm_recovery_mint_tokens",
    "value": 12840322.350937,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-24",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-25",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-26",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-27",
    "metric": "wm_recovery_mint_tokens",
    "value": 111.909,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-28",
    "metric": "wm_recovery_mint_tokens",
    "value": 120.19551,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-29",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-30",
    "metric": "wm_recovery_mint_tokens",
    "value": 11142105.591699,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-31",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-01",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-02",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-03",
    "metric": "wm_recovery_mint_tokens",
    "value": 2092.711003,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-04",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-05",
    "metric": "wm_recovery_mint_tokens",
    "value": 55241.297962,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-06",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-07",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-08",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-09",
    "metric": "wm_recovery_mint_tokens",
    "value": 1039794.733005,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-10",
    "metric": "wm_recovery_mint_tokens",
    "value": 1217941.876219,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-11",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-12",
    "metric": "wm_recovery_mint_tokens",
    "value": 2629657.5354770003,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-13",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-14",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-15",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-16",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-17",
    "metric": "wm_recovery_mint_tokens",
    "value": 48126.311294,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-18",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-19",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-20",
    "metric": "wm_recovery_mint_tokens",
    "value": 262950.427747,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-21",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-22",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-23",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-24",
    "metric": "wm_recovery_mint_tokens",
    "value": 203557.278214,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-25",
    "metric": "wm_recovery_mint_tokens",
    "value": 1803606.726,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-26",
    "metric": "wm_recovery_mint_tokens",
    "value": 6572804.726,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-27",
    "metric": "wm_recovery_mint_tokens",
    "value": 1803606.725,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-28",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T21:58:38Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-29",
    "metric": "wm_recovery_mint_tokens",
    "value": 0.0,
-   "source": "wm_stats:chain:base:mint()[tx to token, 0x40c10f19]",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-30",
-   "metric": "wm_staking_other_tokens",
-   "value": 369506366.279757,
-   "source": "wm_stats:supply.locked.totalWmtxLocked[Base legs chain-checked]",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 338403.019255,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-10-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 57301.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-08",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-11-04",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1308872.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-09",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-11-30",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 41874.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-10",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-12-02",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1289494.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-11",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2025-12-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 27184.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-12",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-01-02",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1279703.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-13",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
-   "date": "2026-01-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 44485.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "date": "2026-09-14",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-02-02",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1279029.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-02-28",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 241837.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-03-03",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1351134.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-03-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 31679.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-04-10",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 827024.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-04-30",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 36586.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-05-11",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1378699.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-05-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 18958.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-06-02",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1365175.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-06-30",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 17443.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-07-06",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1354124.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-07-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 58790.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-08-06",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1413184.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
-  },
-  {
-   "date": "2026-08-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 171358.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
-   "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-09-15",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1301462.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-09-30",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 13042.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 10.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-07",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1208379.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 12840322.350937,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 11142105.591699,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-10-31",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1747192.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-07",
-   "metric": "wm_staking_reward_outflow_tokens",
-   "value": 1246641.0,
-   "source": "wm_stats:staking[cardano.epochs+core.periods]",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 1039794.733005,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 1158916.923768,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 2496023.125119,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 19153.475431,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-22",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 1566.249364999996,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 1803606.726,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 6572804.726,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 1803606.725,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-28",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-29",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-30",
-   "metric": "wm_staking_rewards_paid_cum_tokens",
-   "value": 25807112.0,
-   "source": "wm_stats:staking.total_paid_rewards[cardano+core+premier]",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter \u2212 its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
-   "fetched_at": "2026-11-30T22:02:47Z"
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 142.442803,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1074.66862,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 2167.938017,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 446.849188,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 560.816764,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 5236.717583000001,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 10.820497,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 572.000242,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 725.998075,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 778.910525,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 33.94762,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 67.415834,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 271.874667,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 2000000.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1805.4647140000002,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 507.912914,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 61.653995,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 864.107034,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 143.368552,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1783.329345,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 212.899653,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 251.142779,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 79.068411,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 2503.266585,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 2586.355697,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 879.726747,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-31",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 90.777727,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 224.015951,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1859.469647,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 124.035279,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 56.83835599999999,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 557.544981,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 202.905224,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 4238.987584,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 246.667086,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 225.440328,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 10402.129266,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 100.417007,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1096.0739019999999,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1409.103254,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-22",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 598.893115,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1942.585877,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 183.008557,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 758.45354,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 9190.893384,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-28",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 22312.550879000002,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-29",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 10092.116295,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 386.493263,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-31",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-22",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-28",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-29",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-10-31",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-22",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-28",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-29",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over each reward treasury's inflows, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "wm_signer_family_tokens",
+   "value": 265370453.98891202,
+   "source": "wm_chain:koios:credential_utxos[the signer family, 8 scripts]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "wm_staking_base_tokens",
+   "value": 70278155.339757,
+   "source": "wm_chain:chain:base[core+premier+network_builders balanceOf, vested totalSupply]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:40:16Z"
   },
   {
    "date": "2026-11-30",
@@ -25091,6 +28740,22 @@
    "value": 1600000.0,
    "source_note": "Users in a 24-hour window (1.6M), World Mobile's own reporting, Mar 2026. ** DISAGREES WITH THE FEBRUARY FIGURE ON FILE and neither is preferred: 3,000,000 daily active users (2026-02) against 1,600,000 in 24h (2026-03) is a LATER date with a LOWER number, so growth does not explain it. Either two different measures wearing similar words, or one is wrong; nothing on file decides. ** The later one is seeded because a series takes the most recent observation; the earlier is kept in config.py World Mobile.operating_reference so the disagreement stays visible.",
    "entered_on": "2026-09-22"
+  },
+  {
+   "date": "2026-09-30",
+   "project": "World Mobile",
+   "metric": "wm_airnode_payouts_usd",
+   "value": 329160.22,
+   "source_note": "AirNode operator payouts for September 2026 ($, stablecoin) - COMPANY-STATED: World Mobile's own figure, read once on 2026-11-30 from its statistics service (airnode-payouts) before that service was switched off for robots.txt; not re-read, not verified on chain (the stablecoin route is not published). An A2 SUPPLIER PAYMENT (World Mobile paying the operators who supply coverage), NOT customer revenue and not in the A2 key (R37b, Jake 2026-12-01; docs/r37_world_mobile.md)",
+   "entered_on": "2026-12-01"
+  },
+  {
+   "date": "2026-10-31",
+   "project": "World Mobile",
+   "metric": "wm_airnode_payouts_usd",
+   "value": 341610.04,
+   "source_note": "AirNode operator payouts for October 2026 ($, stablecoin) - COMPANY-STATED: World Mobile's own figure, read once on 2026-11-30 from its statistics service (airnode-payouts) before that service was switched off for robots.txt; not re-read, not verified on chain (the stablecoin route is not published). An A2 SUPPLIER PAYMENT (World Mobile paying the operators who supply coverage), NOT customer revenue and not in the A2 key (R37b, Jake 2026-12-01; docs/r37_world_mobile.md)",
+   "entered_on": "2026-12-01"
   }
  ],
  "run_log": [

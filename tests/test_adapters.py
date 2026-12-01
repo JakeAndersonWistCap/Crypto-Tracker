@@ -8157,7 +8157,9 @@ def test_world_mobiles_two_user_counts_disagree_and_neither_is_quietly_dropped()
         .read_text(encoding="utf-8").splitlines() if not line.startswith("#"))
         if r["project"] == "World Mobile"]
     seeded = {r["metric"]: r for r in rows}
-    assert set(seeded) == {"supply_units", "active_addresses", "utilisation_pct"}
+    # R37b (Jake 2026-12-01): + the AirNode payouts, a company-stated A2 supplier payment kept as a manual entry
+    assert set(seeded) == {"supply_units", "active_addresses", "utilisation_pct", "wm_airnode_payouts_usd"}
+    assert "COMPANY-STATED" in seeded["wm_airnode_payouts_usd"]["source_note"]
     assert seeded["active_addresses"]["date"] == "2026-03-01", "the later observation is the stored one"
     assert "DISAGREES WITH THE FEBRUARY FIGURE" in seeded["active_addresses"]["source_note"]
     # AND THE TWO '+' FIGURES ARE FLOORS, said in as many words on both.
