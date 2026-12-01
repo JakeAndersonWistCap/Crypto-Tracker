@@ -12341,11 +12341,11 @@ def _published_unlock_column() -> tuple:
     (config.CIRCULATING_SCHEDULE), next 12 months, beside supplier emissions — the schedule counts every unlock
     (team, investors, ecosystem), not only rewards. Blank where no schedule is published."""
     def build(r, p):
-        ch = config.circulating_schedule_change(p["name"], pd.Timestamp.today())
+        ch = config.circulating_schedule_change(p["name"], _BUILD_ASOF.get("day") or pd.Timestamp.today())
         return ch["next"][2] if ch and ch.get("next") else ""
 
     def note(p):
-        ch = config.circulating_schedule_change(p["name"], pd.Timestamp.today())
+        ch = config.circulating_schedule_change(p["name"], _BUILD_ASOF.get("day") or pd.Timestamp.today())
         if not ch:
             return None
         spec = config.CIRCULATING_SCHEDULE[p["name"]]
@@ -18770,6 +18770,9 @@ def _with_park_note(p: dict, asof) -> dict:
     return dict(p, notes="\n".join(x for x in (why, p.get("notes", "")) if x))
 
 
+_BUILD_ASOF: dict = {}
+
+
 def build_workbook(store, path: Path | str, run_id: str | None = None,
                    asof: pd.Timestamp | None = None, only: list[str] | None = None, previous="auto",
                    reader_path: Path | str | None = None) -> Path:
@@ -18835,6 +18838,7 @@ def build_workbook(store, path: Path | str, run_id: str | None = None,
             fetch_status = fetch_status[fetch_status["project"].isin(keep)]
     overrides_n = int(long["is_manual"].sum()) if not long.empty else 0
     asof = asof or pd.Timestamp.now('UTC').tz_localize(None).normalize()
+    _BUILD_ASOF["day"] = pd.Timestamp(asof).normalize()   # the freeze (2026-12-01): cells read the build's as-of, not today
     # P2c-3: a parked project's full statement heads its Notes on every audit tab (the reader shows one plain sentence)
     _SCOPE = [_with_park_note(p, asof) for p in _SCOPE]
     # THE CONTINUITY GUARD (Phase 1 review 2026-10-12, item 1): the previous run's snapshot — read automatically only for
