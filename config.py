@@ -54093,3 +54093,66 @@ FLOAT_BUYING_BOUGHT: dict = {"World Mobile": "wm_buyback_bought_tokens"}
 # day without our total — option C needs total_supply_gross and Cardano on the same day — is a hole, never CoinGecko's
 # FDV after ours (which the guard reads as the two legs OVERLAPPING: "measuring point changed")
 FDV_COINGECKO_BEFORE_ONLY = {"World Mobile"}
+
+
+# =====================================================================================================================
+# ROUND 39 — ORIGINTRAIL (TRAC): THE DONE-CHECK CELLS (Jake 2026-12-01, live list as-of 2026-12-01 + the repo-dump list
+# as-of 2026-10-13). docs/r39_origintrail.md has the per-cell table. Every date below is a REVIEW DATE set in R39 for Jake
+# to confirm, not a promise from OriginTrail / Trace Labs:
+#   TRAC_LAPTOP_BY  one laptop fetch of OriginTrail (`python token_metrics.py --project OriginTrail`): the origintrail_chain
+#                   tier stores locked_tokens, the publishing fees (fees_usd / revenue_usd) and the staker claims (the
+#                   holder value view's input) — the route exists (fetch/origintrail.py, R24) and holds 2026-06-23..
+#                   2026-10-13 in the repo dump; Jake's live store has no row of them (his 2026-12-01 list)
+#   TRAC_LIST_BY    Jake's decision on an OriginTrail issuer wallet list (non-circulating set / insiders) and on the
+#                   S13 split; nothing first-party lists either
+# DefiLlama has NO OriginTrail adapter (read 2026-12-01, keyless: api.llama.fi/protocols — 9,147 protocols — and
+# /overview/fees — 3,359 — hold no OriginTrail / TRAC / DKG entry; api.llama.fi has no robots.txt), so the chain route is
+# the only revenue route; config keeps defillama_fees_slug None.
+# =====================================================================================================================
+_R39_OT = "R39 (Jake 2026-12-01)"
+TRAC_LAPTOP_BY = "2026-12-08"
+TRAC_LIST_BY = "2027-01-31"
+_TRAC_LAPTOP_DATE = f"BLOCKED, clears by {TRAC_LAPTOP_BY} (review date)"
+_TRAC_LIST_DATE = f"BLOCKED, clears by {TRAC_LIST_BY} (review date)"
+_TRAC_LAPTOP = ("OriginTrail's own chain route (fetch/origintrail.py, tier origintrail_chain: keyless Base + Gnosis "
+                "RPCs) has stored no row here yet; one laptop fetch, python token_metrics.py --project OriginTrail, "
+                "stores it (each run reads ~14 days back)")
+
+# (1) B1 / B2 / B3 — THE CHAIN SERIES NOT IN THE STORE YET -> BLOCKED WITH THE LAPTOP DATE (build_workbook.
+# _series_pending_blocks; free_float names the leg with it). A stored row clears each by itself, so the repo dump (which
+# holds them) is unchanged. holder_value_revenue_usd is the existing view (HOLDER_VALUE distributed_extra
+# trac_staker_rewards_usd x extra_credit_share 0.45205, R38) — no row is invented: its input is what is missing.
+for _m in ("locked_tokens", "trac_publish_fees_tokens", "fees_usd", "revenue_usd", "trac_staker_rewards_tokens",
+           "trac_staker_rewards_usd"):
+    SERIES_PENDING[("OriginTrail", _m)] = f"{_TRAC_LAPTOP_DATE} — {_m}: " + _TRAC_LAPTOP
+for _m in ("holder_value_revenue_usd", "holder_value_other_usd"):
+    SERIES_PENDING[("OriginTrail", _m)] = (
+        f"{_TRAC_LAPTOP_DATE} — {_m} is the view trac_staker_rewards_usd x the credited share "
+        f"({HOLDER_VALUE['OriginTrail']['extra_credit_share']['trac_staker_rewards_usd']:.2%}, R38); its input "
+        "trac_staker_rewards_usd: " + _TRAC_LAPTOP)
+
+# (2) B4 — THE UNLOCK LEG EXISTS, NOT MEASURED (was rule 3: "no non-circulating wallet set"). TRAC's supply is fixed
+# (ZERO_NEW_SUPPLY), so unlocks are its only possible outflow, and they happen: the Trace Labs treasury chain (R37:
+# MultiSigWallet 0x38681473…bbd4 -> 0x801e8f44…c100 -> MultiSigWallet 0x5624de5c…9283 -> 0x23f07327…48a2) released
+# 8,114,259 TRAC on 2026-05-08 into the PCA top-ups. CoinGecko's circulating 447,274,118 leaves 52,725,882 TRAC outside;
+# no first-party list says which wallets hold it, and the traced chain holds only 2,147,143 TRAC on Ethereum on
+# 2026-12-01 (eth_call balanceOf at block 26,537,455: 0x5624 2,025,741; 0x23f0 121,402; 0x3868, 0x801e, 0x599c 0).
+UNLOCK_LEG_PENDING["OriginTrail"] = (
+    _TRAC_LIST_DATE + " — OriginTrail's unlock leg: TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in "
+    "wallets no first-party list names (the traced Trace Labs treasury chain, R37, holds 2,147,143 on Ethereum on "
+    "2026-12-01 and released 8,114,259 on 2026-05-08); needed: Jake's decision on the issuer wallet set")
+
+# (3) E / S13 — the shared pattern (World Mobile's): n/a, BLOCKED, the same date. No REVENUE_SPLIT route on file.
+NOT_YET_SPLIT_PENDING["OriginTrail"] = (
+    "n/a — " + _TRAC_LIST_DATE + ": OriginTrail's three revenue lines (fees, revenue, holder revenue) are not split: "
+    "fees and revenue are one chain series (publishers' TRAC into the staker reward pool x price, PCA settlements kept "
+    "out), and the holder line (staker claims, 45.2% credited, R38) is paid almost wholly from the PCA commitments kept "
+    "out of fees — the split needs Jake's decision on whether the PCA schedule's migrated V8 publisher TRAC is fee "
+    "revenue; no REVENUE_SPLIT route is on file")
+
+# (4) INSIDER SHARE — the shared pattern: INSIDER_LIST_NEEDED + the date.
+INSIDER_SHARE_ROUTES.setdefault("OriginTrail", {})["cell"] = (
+    INSIDER_LIST_NEEDED + _TRAC_LIST_DATE + " — no first-party OriginTrail / Trace Labs insider wallet list; the "
+    "Trace Labs-linked wallets traced in R37/R38 (the Hub multisig signer 0x599c…3ee1, the treasury chain 0x3868… -> "
+    "0x5624… -> 0x23f0…, the PCA minters and owners) are not a declared list; needed: Jake's decision on it, then "
+    "those wallets crossed with the stakers of StakingStorage + ConvictionStakingStorage (Base, Gnosis)")

@@ -212,11 +212,13 @@ def views(groups: dict, asof) -> None:
             for lab, ms in legs:
                 for m in ms:
                     s = carried(m)
+                    # R39 (keyed by config.SERIES_PENDING): a leg waiting on a named read says so, its date first
+                    pend = config.SERIES_PENDING.get((name, m))
                     if s is None:
-                        bad.append(f"{m} ({lab}): no rows stored")
+                        bad.append(f"{m} ({lab}): " + (pend or "no rows stored"))
                     elif pd.isna(s.iloc[-1]):
-                        bad.append(f"{m} ({lab}): last read {last_read[m].date()}, not within its limit on "
-                                   f"{asof.date()}")
+                        bad.append(f"{m} ({lab}): " + (f"{pend} — " if pend else "") + f"last read "
+                                   f"{last_read[m].date()}, not within its limit on {asof.date()}")
             if "rule_in_off_float_tokens" in sp["issuer"] and (name, "rule_in_off_float_tokens") not in groups:
                 bad = [b for b in bad if not b.startswith("rule_in_off_float_tokens")]
                 bad.append("rule_in_off_float_tokens (issuer / treasury): a declared issuer-side leg holds no row "

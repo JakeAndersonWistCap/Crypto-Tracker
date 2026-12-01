@@ -950,6 +950,12 @@ def blank_reason(p: dict, src: Src | None, col: Col) -> tuple[str, str]:
                        f"wallet set is declared for {name}, so the unlock leg is not measured here — unknown, not zero. "
                        "The emissions alone are this tab's emissions column; every outflow together (security "
                        "emissions, incentives, grants, unlocks) is Summary's total dilution.")
+    if ("TOTAL DILUTION" in h or col.header.startswith("Total dilution")) and not config.has_unlock_leg(name) \
+            and config.unlock_leg_pending(name):
+        # R39 (keyed by config.UNLOCK_LEG_PENDING): no outflow series is formed, but the unlock leg exists and is not
+        # measured — BLOCKED with its clear-by date (the date first), never "no outflow has a series"
+        return "n/a", (config.unlock_leg_pending(name) + f" — so {name}'s total dilution is not formed: its only "
+                       "outflow is the unlock leg, which is not measured — unknown, not zero.")
     if "TOTAL DILUTION" in h or col.header.startswith("Total dilution"):
         return "n/a", (f"No outflow (security emissions, incentives, grants or unlocks) has a series for {name}, so "
                        "total dilution is not formed.")
