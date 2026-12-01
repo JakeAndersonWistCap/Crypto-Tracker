@@ -436,7 +436,13 @@ def test_g4_7b_answered_rows_leave_the_open_queue_and_say_the_decision():
          "source": "chain", "tier": 2}])
     wb = openpyxl.Workbook()
     ws = wb.active
-    bw.write_review_queue(ws, rv, "r")
+    # the answers are dated: judged on a day inside their window (the locked_tokens answer runs to 2026-11-30), not on
+    # the wall clock — an expired answer is never renewed, so the test must not depend on today
+    _ra = config.review_answered
+    import pytest as _pt
+    with _pt.MonkeyPatch.context() as mp:
+        mp.setattr(config, "review_answered", lambda row, on=None: _ra(row, on=on or "2026-11-20"))
+        bw.write_review_queue(ws, rv, "r")
     assert bw.BOARD_INPUTS["review_open"]["Ether.fi"] == 1          # only the 10-24 row is open
     text = [str(c.value) for row in ws.iter_rows() for c in row if c.value is not None]
     assert any(t.startswith("ANSWERED — not open (2)") for t in text)
