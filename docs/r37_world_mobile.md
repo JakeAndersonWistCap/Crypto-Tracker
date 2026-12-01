@@ -1,5 +1,124 @@
 # R37 — World Mobile (WMTX) unparked: A2 Coordination with an A3 element
 
+## R38 — the Alchemy route and Jake's two decisions (Jake 2026-12-01)
+
+**Why.** Jake's laptop run `python -m fetch.wm_chain --history 2026-09-08 --history-eth 2026-09-30` stored the stocks
+(`wm_staking_base_tokens`, `wm_buyback_held_tokens`, `wm_multisig_2of3_tokens`, `wm_signer_family_tokens`) and
+`wm_recovery_burn_tokens` (66 rows) but failed `wm_buyback_base`, `wm_buyback_bsc`, `wm_reward_*` and `wm_recovery`
+(Base): HTTP 429 from mainnet.base.org / base-rpc.publicnode.com, HTTP 525 from eth.llamarpc.com, BNB chunks beyond the
+free RPC's log horizon. `wm_bnb_usdt_trace.py` failed too: Etherscan v2's free plan refused BNB Chain.
+
+**The route (code: `fetch/wm_chain.py`, config block "ROUND 38").** Every Base / BNB Chain / Ethereum history read now
+goes to Alchemy (`base-mainnet`, `bnb-mainnet`, `eth-mainnet` `.g.alchemy.com/v2/<key>`), the key being
+`ALCHEMY_API_KEY` from `.env` through the repo's one loader (`fetch.chain.alchemy_endpoint` / `alchemy_key_problem`;
+`python -m fetch.wm_chain` now loads `.env` itself, as `token_metrics.py` does). Alchemy's Free tier serves `eth_getLogs`
+over 10 blocks a call (`config.ALCHEMY_GETLOGS_MAX_RANGE`, from Alchemy's own error body) — about 400,000 calls for
+the Base history — so every Transfer read uses `alchemy_getAssetTransfers` instead (category `erc20`, one token, from /
+to one address, 1,000 a page, paged by `pageKey`; Base, BNB and Ethereum are on Alchemy's Transfers API list,
+`config.TRANSFER_FIRST_CHAINS`). Shape checked on 2026-12-01 against Alchemy's public demo key on Base (USDC into the
+buyback contract: `uniqueId …:log:N`, `rawContract.value`, `metadata.blockTimestamp`); the demo key answered 429 to
+everything else, so no figure below was read through it. The zero address is not a Transfers-API filter (it is the
+API's default for an unset side), so the mint read (Base) and the burn read (Ethereum) take every transfer of the token
+in the range and keep those from / to 0x0. Core's Stake check reads the top-up's receipt instead of a log scan. 429s are
+retried with backoff and each call is paced to the plan's compute units (`fetch.base.Http`). The BNB canary is gone
+(Alchemy serves BNB history), and `--history` now applies to BNB too. Messages pass `fetch.chain.redact_urls`; no URL
+is printed past `/v2/`; User-Agent `token-metrics-check/1.0`.
+
+* **No `ALCHEMY_API_KEY`:** every flow logs `NOT READ — ALCHEMY_API_KEY is not set …` (never 0); the latest-state
+  stocks still try the keyless list.
+* **BNB Chain not enabled on the key's app:** Alchemy answers that the network is not enabled; the run logs
+  `wm_buyback_bsc: … NOT READ — Alchemy answered that bnb-mainnet is not enabled for this key's app (…): the bsc leg
+  stays UNTRACED`, the BNB cursor does not move, and the days are read once the network is on.
+
+**Decision 1 — the 104.5M.** The two 2-of-3 multisigs (104,465,834.47) sit inside the 265,370,453.99 signer group, and
+the group is already the ~266M gap between Tokenomist's released (1,118,000,000) and the circulating in use
+(851,874,782 = 266,125,218). They stay OFF the free float and are NOT subtracted again (`WM_CHAIN["family_in_circulating"]
+= False`, unchanged). Labelled **inferred** on the free float and issuer-held cells (`config.FREE_FLOAT_CAVEAT["World
+Mobile"]`, said by `build_workbook._free_float_note`) and on both series' labels, "until World Mobile's feed says
+whether their circulating figure includes the group". No figure changes.
+
+**Decision 2 — the reward-source rule, sharpened.** Only tokens the buyback Safe 0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3
+or the buyback contract 0xDFb707d783D31C8E91114dE7Af55552e20335BEb BOUGHT with a stablecoin count as revenue-funded; the
+Safe's 4,769,198.00 recovery self-mint (2026-11-26) never does, and nothing else does either. Implemented in
+`WmChain.rewards`: each revenue source and each pull treasury keeps its own FIFO lot ledger, every event of all of them
+is booked in one chain order, and a transfer between two of them carries the sender's drawn lots to the receiver (so a
+reward paid from tokens the Safe passed to a treasury is split by what the Safe held). A lot entering a revenue source is
+`revenue` only when the same transaction moves a stablecoin OUT of that source (`_purchases`; Base: USDC,
+`WM_CHAIN["purchase_stablecoins"]` — no other Base stablecoin address is on file, none is guessed); everything else —
+the self-mint, the 0x5b4d… transfers without a stablecoin leg, a mint, the node / staking pool, another treasury — is
+`new_supply`. Core top-ups are split the same way. A revenue source's own sends to a wallet outside the issuer side are
+drawn from its ledger but are not counted as rewards (none is identified as one). The ledger state carries
+`"rule": "r38"`; a state from the R37b rule is reopened from `scan_from_block`. Checked on a synthetic ledger (a
+self-mint lot of 100 and a bought lot of 50 in the Safe, 120 sent to the Premier treasury, 110 paid out, 30 Safe → Core
+top-up): 100 new supply + 40 revenue-funded.
+
+What this changes in the stored figures: nothing yet. R37b measured revenue-funded rewards 0 (no reward treasury ever
+received from the buyback contract or the Safe, and the Safe has made no outflow), and the rule only narrows what can
+be revenue-funded. The fixture is unchanged: no value read keyless changed.
+
+**Laptop, in order** (each prints one `alchemy <network>: key from .env (not shown)` line per network first):
+
+1. `python -m fetch.wm_chain --history 2026-09-08 --history-eth 2026-09-30` — `ok` lines for `wm_buyback_base_tokens` /
+   `_usd` (Base, 2026-09-08..yesterday; 270,280.65 WMTX for $4,191.20 over 11-16..11-30 per R37b), `wm_buyback_bsc_*`
+   (or the plain `bnb-mainnet is not enabled` NOT READ), the three `wm_reward_*` series (R37b keyless: 0 / 2,090,068.10 /
+   0 over 09-08..11-30), `wm_recovery_mint_tokens` and `wm_recovery_new_supply_tokens` (R37b: 38,877,910.63 net), the
+   burns again, then `rows stored: N`.
+2. `python wm_bnb_usdt_trace.py` — USDT into 0xDFb7…5BEb on BNB, line by line (date, from, amount, bscscan tx link), then
+   `funded … | spent on purchases (out) … | balance now …` and the difference against the implied ~13,001.5, then each
+   funder's own USDT sources one hop back. Or the plain not-enabled message and stop.
+
+## R38b — World Mobile's done-check cells (Jake 2026-12-01)
+
+Jake's live done_check (1 Dec): World Mobile the only NOT READY project, 41 cells. Each is now computed, or reads a code
+whose reason carries an allowed class and a clear-by date (`done_check.classify`: BLOCKED + a date on or after the
+as-of). Config block "ROUND 38b". The two dates are REVIEW DATES set here for Jake to confirm — not promises from World
+Mobile: `WM_LAPTOP_BY` = 2026-12-08 (the laptop's Alchemy history run and re-dump), `WM_FEED_BY` = 2027-01-31 (Jake's
+request to World Mobile for an official feed). Every text puts the date first, so a cut comment still carries it.
+
+| Cell(s) | Cause | Fix | What Jake must supply |
+|---|---|---|---|
+| Master / A3 / Trajectory FDV ($), Master / A3 Fees ÷ FDV — BROKEN measuring_point_changed | FDV = price x total_supply (option C from the first day total_supply_gross and Cardano are both held; CoinGecko's 2B before), and CoinGecko's own FDV filled any LATER day ours did not form (a hole in either leg, or the as-of day before its price) — CoinGecko after ours, which the guard reads as the declared legs overlapping. Reproduced on the dump plus a synthetic option-C history with a 7-day Cardano hole: exactly these five cells BROKEN | `FDV_COINGECKO_BEFORE_ONLY`: CoinGecko's FDV only before our first total (the declared order); `series_handover` total_supply (coingecko → derived:option_c) and fdv_usd declared 2026-12-01, composition change = the 2B cap → option C (a SERIES BREAK on the Trajectory). On the same synthetic store: FDV ok | nothing (confirm on the live build) |
+| Summary FDV / Comparison Fees ÷ FDV — history, no clear-by date | the same FDV row, through its history note | same fix (the value forms) | nothing |
+| Regression guard: A2 FREE FLOAT, A2 SUPPLY TRAJECTORY, CP FREE FLOAT | a value last run (the stats-API float), n/a now: the float waited on `wm_cardano_staking_tokens` (not readable) | the cause fixed, the guard untouched: Cardano staking is an EXPLICIT 0 deduction (below), so the float forms (728,647,811.66 on the dump build = circulating 851,874,782 − Locked Staking 43,972,137.79 − Base programmes 70,278,155.34 − held buybacks 8,976,677.21) | nothing |
+| Summary / Comparison Net float pressure, Buying pressure on float | the float; then `float_buying_tokens` no rows | `FLOAT_BUYING_BOUGHT`: buying = `wm_buyback_bought_tokens` (WMTX the buyback contract bought with a stablecoin, Base + BNB, on the days both are read); until BNB is read: BLOCKED, clears by 2026-12-08 | the laptop run (Alchemy, BNB enabled on the app) |
+| Summary / Comparison Total dilution % of float, Total dilution tokens a year | the float | computed (25.42% of the float a year on the dump build: rewards (a) + vesting + recovery self-mints (e)) | nothing |
+| Summary / Comparison Dilution % of market cap, Net holder yield — blocked (wm_reward_new_supply_tokens no value) | the laptop's reward read failed (429s) | the Alchemy route (R38); until stored: `SERIES_PENDING`, BLOCKED, clears by 2026-12-08 (on the dump build, which holds the R37b keyless read, dilution % of market cap is computed) | the laptop run |
+| Summary / Comparison Holder value yield, Payout ratio, Net holder yield | `holder_value_revenue_usd` no rows | `HOLDER_VALUE["World Mobile"]`: credited = `wm_buyback_revenue_usd` = USDC (Base) + USDT (BNB) the buyback contract spent on WMTX, on the days both chains are read — bought with a stablecoin only; the Safe's 4.77M self-mint never counts; until BNB is read: BLOCKED, clears by 2026-12-08 | the laptop run |
+| Summary Protocol revenue, Revenue growth; Comparison Revenue ÷ market cap; Summary Archetype key (customer_revenue_usd gap); Summary Rank "unranked, no date" | no revenue series: DefiLlama has no World Mobile adapter; the AirNode payouts are a supplier payment, not revenue | `SERIES_PENDING` revenue_usd / fees_usd / customer_revenue_usd: BLOCKED, clears by 2027-01-31 (the feed); the rank carries the key's date | World Mobile's official revenue feed (or a primary revenue figure) |
+| Comparison Fees / Revenue / Holder revenue (S13), Holder share — "not yet split" (not an allowed code) | no REVENUE_SPLIT for World Mobile | `NOT_YET_SPLIT_PENDING`: code n/a, BLOCKED, clears by 2027-01-31 | the feed |
+| Comparison Subsidy cover (x) (+8 audit cells), Leakage (ii) — rule-3 "no supply-side incentive (b)" | the default text names an absent mechanism; World Mobile does pay suppliers — in stablecoin | `CP_PENDING_TEXT` SUBSIDY COVER: the AirNode payouts ($329,160.22 Sep, $341,610.04 Oct, company-stated) are stablecoin, an A2 supplier payment, NOT a WMTX outflow, so they do not fit (b); whether WMTX from the 29% pool reaches AirNode / EarthNode operators is for the feed — BLOCKED, clears by 2027-01-31 | the feed (operator rewards in WMTX, if any) |
+| A2 / A3 Total dilution % of float a year, A3 Burned ÷ (emissions + unlocks), CP Unlocks Q0 — rule-3 "no non-circulating wallet set" | the unlock leg exists (a published vesting) but no wallet set is measured | `UNLOCK_LEG_PENDING`: the non-circulating wallets are not settled (the signer group INFERRED); only the Community Fund vesting is published (wm_vesting_release_tokens, outflow e) — BLOCKED, clears by 2027-01-31 | the issuer wallet list (proposal below) |
+| CP UNIFORMITY — rule-3 "nothing is paid to stakers" (wrong: World Mobile pays staking rewards) | default text | `CP_PENDING_TEXT` UNIFORMITY: stakers are paid (Core / Premier / Locked on Base, Cardano holding rewards); the staker yield is not formed — Base rewards after the laptop run, the Cardano payer not on chain — BLOCKED, clears by 2027-01-31 | the laptop run; the feed (Cardano rewards) |
+| Comparison Insider share — "MISSING E - needs issuer wallet list (Jake)" | no wallet list decided | the list is PROPOSED below (not wired); the cell: BLOCKED, clears by 2027-01-31 | Jake's decision on the list |
+| Summary Net supply change, % a year and 90 days (dump build only; not on Jake's list) | the dump's circulating ends 2026-11-30 and the build's as-of is 12-01 (the as-of day holds no reading); a build at 11-30 forms both | none: a dump-vintage artefact; the live store reads the as-of day | nothing |
+
+**Cardano staking, an explicit 0 (Jake R38b).** World Mobile's Cardano holding rewards are a monthly snapshot of WMTx
+held in the holder's own wallet; nothing is locked. On file: `staking_terms` (World Mobile's MiCA whitepaper,
+https://worldmobiletoken.com/mica_whitepaper_wmtx.pdf, read 2026-09-15: Cardano "monthly snapshot", no lock period) and
+check (d) of R37b (Koios: the programme's WMTx sit in no Cardano script). The "verified wallet" wording is Jake's; the
+worldmobiletoken.com staking pages answered HTTP 403 to this tool on 2026-12-01 and were not read. The float's lock leg
+is `locked_tokens` + `wm_staking_base_tokens`; the reason is on the free float / issuer-held cell notes
+(`FREE_FLOAT_CAVEAT`), beside decision 1 (the signer group: inferred, not subtracted).
+
+**Proposed issuer wallet list (NOT wired; for Jake's decision).**
+
+| Wallet | Chain | Evidence |
+|---|---|---|
+| script bfe884dfc9ba88137a0cbce73a6ccdebb7d39a2d5ff204e70dc1a780 | Cardano | 2-of-3 native multisig, signer key 1439074e…; 55,012,501.00 WMTx (Koios, 2026-12-01) |
+| script a959ae721471c97aa44cd75a4c8770138424699f03cd8547be579ec6 | Cardano | 2-of-3 native multisig, same signer key; 49,453,333.47 |
+| scripts f531d9f1c93b601f6721e3eacdd7e1016c38f22cf634ece26fe70790, dc144da53e6a51eaec04fbda95e526b4d724188af12a901f9cb2ce05 | Cardano | the two other 2-of-3 multisigs on key 1439074e…; 31,040,821.57 and 8,525,108.21 |
+| scripts a765c006da9a90b0ea7f530ec50003b84a99842f55bc10dea7e8bea4, 1df477ff53bd42cf213c1d96a5de06059ab59b0e2660030379934f5b, 52540c2424368950b32933be205298e51d1b32662e7aced52916ee6c, d4106472671d7e76f27b243d37276ee15fb2949932324f00be454d50 | Cardano | never-spent scripts on the multisigs' stake credential; 50M, 50M, 20M, 1,338,689.74 (the group: 265,370,453.99 = the released-but-not-circulating gap within 0.3%) |
+| buyback Safe 0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3 | Base | holds 8,337,974.00: 4,769,198.00 recovery self-mint (2026-11-26) + 3,568,776.00 from 0x5b4d69ebe3597d047fca56b2c0cf99af7d96237b |
+| buyback contract 0xDFb707d783D31C8E91114dE7Af55552e20335BEb | Base + BNB | the purchases (stablecoin out, WMTX in); owner 0x4f696c3e…2277 |
+| old buyback account 0x202dB9EE2d891E85880AB3e6eaEf5Ba6DaB81cf2 | Base + BNB | held WMTX (R37b held buybacks) |
+| recovery minter 0x03fb0f5caba1f02d6582f55839ac2cff29330254 | Base | the direct mint() caller; 18 self-mints, 39,902,887.30; holds 0 |
+| self-mint recipients 0x72d4efe7…76a4 (12,840,322.35), 0x0d070796…92fe (11,142,105.59), 0x4ea63c96…c53b (5,411,820.18), 0x0529ea58…53b7 (2,496,023.13), 0x3e35737e…b751 (1,158,916.92), 0x4ff1d40f…09a1 (1,039,794.73), 0x5b4d69ebe3597d047fca56b2c0cf99af7d96237b (19,153.48) | Base | received the minter's self-mints (R37b; the truncated addresses are not on file in full — to be written out from the chain before wiring) |
+| reward hub 0x0c78911473bfc3cca7e048a87497aefcf78b4969; reward treasuries 0x882a7408383200426b9a75992663d365a507dfec, 0x1178ba99eea0f605f854a3726be1879a6ba15a5d; claim contract 0x58f46f0e4ac2abc5715c58700ebd5e3d67c184a2 | Base | issuer-side (`WM_CHAIN["issuer_side"]`): the hub received the 4,998,601 mint and funds the treasuries |
+
+Rebuilt from the repo dump (fixtures/real_world_mobile.json, as-of 2026-12-01): 31 blockers before R38b, 2 after (the
+two net-supply cells above, a dump-vintage artefact). The live store has rows the dump does not (total_supply_gross,
+the as-of day's circulating), so the live done_check is the confirmation.
+
 ## R37b — World Mobile built from the chain (Jake 2026-12-01)
 
 Jake's decisions, 2026-12-01: the stats API stays OFF (`config.WM_STATS_API_ALLOWED = False`; robots.txt disallows
@@ -70,6 +189,8 @@ from a recovery self-mint (2026-11-26, from 0x03fb…0254) and 3,568,776.00 in 1
 (itself funded 3,568,776 by 0x63d9e5db… on 2026-11-24 and 19,153.48 by the recovery minter). Under the rule as given, a
 reward the Safe paid would count as revenue-funded although 57% of its stock is newly minted. It has paid nothing, so
 nothing is mis-credited today; one more hop (classify the Safe's own inflows) would close it — a decision for Jake.
+**Decided in R38 (above):** only tokens the Safe / the buyback contract bought with a stablecoin are revenue-funded;
+the self-mint portion never is.
 
 ### The Base self-mints (the "18 mints, 39.9M") against Ethereum burns
 
