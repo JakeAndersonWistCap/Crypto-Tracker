@@ -15077,12 +15077,15 @@ def _cp_float(R: Refs, r, p: dict) -> str:
 def _free_float_note(p: dict) -> str:
     """The comment on a free float cell: what the one series subtracts for this project (free_float.PARTS)."""
     pt = free_float.PARTS.get(p["name"]) or {}
+    # R38: a project's own word on what the float leaves out WITHOUT a subtraction (config.FREE_FLOAT_CAVEAT)
+    cav = config.FREE_FLOAT_CAVEAT.get(p["name"], "")
     if not pt:
-        return ""
+        return cav
     return ("FREE FLOAT (R20, Jake 2026-11-24) = circulating_supply_used − staked / locked / earning ("
             f"{pt['staked_locked']}) − issuer, foundation and treasury holdings ({pt['issuer_treasury']}) − held "
             f"buybacks ({pt['held_buybacks']}). One series per day (free_float_tokens), read by every tab; a day a "
-            "component is not read holds no value. Its daily movements are on the Flows sheet.")
+            "component is not read holds no value. Its daily movements are on the Flows sheet."
+            + (f"\n\n{cav}" if cav else ""))
 
 
 def _rule_in_views(groups: dict) -> None:

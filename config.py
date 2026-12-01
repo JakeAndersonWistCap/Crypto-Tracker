@@ -53711,3 +53711,69 @@ SOURCE_REGISTER.setdefault("www.kraken.com", {
     "paths": ["/prices/world-mobile-token"],
     "robots": "READ 2026-12-01: 'User-agent: * Disallow: /u/ Disallow: /lp/' — /prices/ allowed",
     "terms": {"url": "https://www.kraken.com/legal", "status": "one manual read for a citation"}})
+
+
+# =====================================================================================================================
+# ROUND 38 — WORLD MOBILE: THE ALCHEMY ROUTE AND JAKE'S TWO DECISIONS (Jake 2026-12-01). docs/r37_world_mobile.md § R38.
+# (1) fetch/wm_chain.py reads every Base / BNB / Ethereum history through Alchemy (ALCHEMY_API_KEY from .env;
+#     alchemy_getAssetTransfers — the Free tier's eth_getLogs serves 10 blocks a call, ALCHEMY_GETLOGS_MAX_RANGE). His
+#     keyless run of 2026-12-01 stored the stocks and the Ethereum burns but failed every other flow (HTTP 429 from
+#     mainnet.base.org / base-rpc.publicnode.com, 525 from eth.llamarpc.com, BNB past the free RPC's log horizon). No
+#     key: NOT READ with the reason; BNB Chain not enabled on the key's app: the BNB leg NOT READ, UNTRACED.
+# (2) Decision 1: the 104.5M in the two 2-of-3 multisigs sit inside the 265.37M signer group, which is already the ~266M
+#     gap between Tokenomist's released and the circulating in use — OFF the free float, NOT subtracted again; labelled
+#     INFERRED on the float cells until World Mobile's feed says whether their circulating figure includes the group.
+# (3) Decision 2 (the reward-source rule, sharpened): only tokens the buyback Safe / the buyback contract BOUGHT with a
+#     stablecoin (USDC on Base, USDT on BNB) are revenue-funded; the Safe's 4,769,198.00 recovery self-mint
+#     (2026-11-26) — and anything else — is new supply.
+# =====================================================================================================================
+_R38 = "R38 (Jake 2026-12-01)"
+# A PROJECT'S OWN WORD ON WHAT ITS FREE FLOAT LEAVES OUT WITHOUT A SUBTRACTION, said on the free float / issuer-held
+# cells (build_workbook._free_float_note). Text only: it changes no figure.
+FREE_FLOAT_CAVEAT: dict = {}
+WM_CHAIN["family_in_circulating_basis"] = "inferred"
+WM_CHAIN["family_inferred_until"] = ("World Mobile's feed says whether their circulating figure includes the signer "
+                                     "group")
+FREE_FLOAT_CAVEAT["World Mobile"] = (
+    "INFERRED (" + _R38 + ", decision 1): the signer group — 8 Cardano scripts on key 1439074e…, 265,370,453.99 WMTx "
+    "(wm_signer_family_tokens), the 104,465,834.47 in the two 2-of-3 multisigs (wm_multisig_2of3_tokens) inside it — is "
+    "OFF the free float and NOT subtracted here: it is inferred to be the ~266M gap between Tokenomist's released "
+    "1,118,000,000 and the circulating in use 851,874,782 (= 266,125,218; the group matches within 0.3%), so the "
+    "circulating in use already leaves it out and a subtraction would take it off twice. Inferred until World Mobile's "
+    "feed says whether their circulating figure includes the group (config.WM_CHAIN family_in_circulating = False).")
+# THE PURCHASE TEST (decision 2): a WMTX inflow to a revenue source is BOUGHT when the same transaction moves one of
+# these stablecoins OUT of that source (fetch.wm_chain._purchases). Base: USDC only (no other Base stablecoin address is
+# on file — none is guessed).
+WM_CHAIN["purchase_stablecoins"] = {"base": (WM_CHAIN["stablecoin"]["base"][1],)}
+METRICS["wm_multisig_2of3_tokens"]["label"] += (
+    " — inside the signer group: off the free float, NOT subtracted (INFERRED until World Mobile's feed says whether "
+    "their circulating figure includes the group; " + _R38 + ")")
+METRICS["wm_signer_family_tokens"]["label"] += (
+    " — off the free float, NOT subtracted (INFERRED: already outside the circulating in use, until World Mobile's feed "
+    "says whether their circulating figure includes the group; " + _R38 + ")")
+METRICS["wm_reward_revenue_funded_tokens"]["label"] = (
+    "World Mobile: staking rewards paid on Base FUNDED BY REVENUE — the part of each reward drawn (FIFO, lots carried "
+    "across every issuer-side wallet they pass through) from tokens the buyback contract or the buyback Safe BOUGHT "
+    "with a stablecoin (USDC out of the same source in the same transaction): revenue-funded holder value (the "
+    "reward-source rule, " + _R38 + ")")
+METRICS["wm_reward_new_supply_tokens"]["label"] = (
+    "World Mobile: staking rewards paid on Base that are NEW SUPPLY ON THE FLOAT — drawn from tokens no revenue source "
+    "bought with a stablecoin: the Safe's 4.77M recovery self-mint, a mint, the 29% node / staking pool, another "
+    "treasury, any transfer without a stablecoin leg; Core = its reward-pool top-ups, split the same way (the "
+    "reward-source rule, " + _R38 + ")")
+OUTFLOW_CATEGORIES["World Mobile"]["basis"] = (
+    _R37B + ", " + _R38 + ": (a) staking rewards on Base not drawn from tokens the buyback contract / Safe bought with a "
+    "stablecoin (FIFO over the issuer-side ledgers; the Safe's recovery self-mint is new supply; Core = top-ups) — "
+    "Cardano staking rewards are not read (no payer found on chain, check b); (e) WM Community Fund vesting on the "
+    "published schedule (PARTIAL) + the Base recovery self-mints net of the claim-contract transfers matched by "
+    "Ethereum migration burns")
+_wm["r37"]["staking_rewards"] = (
+    _R38 + ": THE REWARD-SOURCE RULE — only tokens the buyback contract or the buyback Safe BOUGHT with a stablecoin are "
+           "revenue-funded holder value (wm_reward_revenue_funded_tokens); the Safe's 4,769,198.00 recovery self-mint, "
+           "the 29% node / staking pool, other treasuries and anything without a stablecoin leg are new supply on the "
+           "float (wm_reward_new_supply_tokens, outflow (a)). Measured per transfer, FIFO over the issuer-side "
+           "ledgers, through Alchemy (fetch/wm_chain.py)")
+_wm["r37"]["signer_group"] = (
+    _R38 + ": the 104.5M (two 2-of-3 multisigs) inside the 265.37M signer group = the ~266M released-but-not-"
+           "circulating gap — off the free float, not subtracted again; INFERRED until World Mobile's feed says whether "
+           "their circulating figure includes the group")

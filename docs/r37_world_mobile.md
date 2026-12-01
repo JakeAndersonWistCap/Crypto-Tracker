@@ -1,5 +1,74 @@
 # R37 — World Mobile (WMTX) unparked: A2 Coordination with an A3 element
 
+## R38 — the Alchemy route and Jake's two decisions (Jake 2026-12-01)
+
+**Why.** Jake's laptop run `python -m fetch.wm_chain --history 2026-09-08 --history-eth 2026-09-30` stored the stocks
+(`wm_staking_base_tokens`, `wm_buyback_held_tokens`, `wm_multisig_2of3_tokens`, `wm_signer_family_tokens`) and
+`wm_recovery_burn_tokens` (66 rows) but failed `wm_buyback_base`, `wm_buyback_bsc`, `wm_reward_*` and `wm_recovery`
+(Base): HTTP 429 from mainnet.base.org / base-rpc.publicnode.com, HTTP 525 from eth.llamarpc.com, BNB chunks beyond the
+free RPC's log horizon. `wm_bnb_usdt_trace.py` failed too: Etherscan v2's free plan refused BNB Chain.
+
+**The route (code: `fetch/wm_chain.py`, config block "ROUND 38").** Every Base / BNB Chain / Ethereum history read now
+goes to Alchemy (`base-mainnet`, `bnb-mainnet`, `eth-mainnet` `.g.alchemy.com/v2/<key>`), the key being
+`ALCHEMY_API_KEY` from `.env` through the repo's one loader (`fetch.chain.alchemy_endpoint` / `alchemy_key_problem`;
+`python -m fetch.wm_chain` now loads `.env` itself, as `token_metrics.py` does). Alchemy's Free tier serves `eth_getLogs`
+over 10 blocks a call (`config.ALCHEMY_GETLOGS_MAX_RANGE`, from Alchemy's own error body) — about 400,000 calls for
+the Base history — so every Transfer read uses `alchemy_getAssetTransfers` instead (category `erc20`, one token, from /
+to one address, 1,000 a page, paged by `pageKey`; Base, BNB and Ethereum are on Alchemy's Transfers API list,
+`config.TRANSFER_FIRST_CHAINS`). Shape checked on 2026-12-01 against Alchemy's public demo key on Base (USDC into the
+buyback contract: `uniqueId …:log:N`, `rawContract.value`, `metadata.blockTimestamp`); the demo key answered 429 to
+everything else, so no figure below was read through it. The zero address is not a Transfers-API filter (it is the
+API's default for an unset side), so the mint read (Base) and the burn read (Ethereum) take every transfer of the token
+in the range and keep those from / to 0x0. Core's Stake check reads the top-up's receipt instead of a log scan. 429s are
+retried with backoff and each call is paced to the plan's compute units (`fetch.base.Http`). The BNB canary is gone
+(Alchemy serves BNB history), and `--history` now applies to BNB too. Messages pass `fetch.chain.redact_urls`; no URL
+is printed past `/v2/`; User-Agent `token-metrics-check/1.0`.
+
+* **No `ALCHEMY_API_KEY`:** every flow logs `NOT READ — ALCHEMY_API_KEY is not set …` (never 0); the latest-state
+  stocks still try the keyless list.
+* **BNB Chain not enabled on the key's app:** Alchemy answers that the network is not enabled; the run logs
+  `wm_buyback_bsc: … NOT READ — Alchemy answered that bnb-mainnet is not enabled for this key's app (…): the bsc leg
+  stays UNTRACED`, the BNB cursor does not move, and the days are read once the network is on.
+
+**Decision 1 — the 104.5M.** The two 2-of-3 multisigs (104,465,834.47) sit inside the 265,370,453.99 signer group, and
+the group is already the ~266M gap between Tokenomist's released (1,118,000,000) and the circulating in use
+(851,874,782 = 266,125,218). They stay OFF the free float and are NOT subtracted again (`WM_CHAIN["family_in_circulating"]
+= False`, unchanged). Labelled **inferred** on the free float and issuer-held cells (`config.FREE_FLOAT_CAVEAT["World
+Mobile"]`, said by `build_workbook._free_float_note`) and on both series' labels, "until World Mobile's feed says
+whether their circulating figure includes the group". No figure changes.
+
+**Decision 2 — the reward-source rule, sharpened.** Only tokens the buyback Safe 0x0b6e6E040dB8b03BFd82ec7B1b2F9A23A03ad8e3
+or the buyback contract 0xDFb707d783D31C8E91114dE7Af55552e20335BEb BOUGHT with a stablecoin count as revenue-funded; the
+Safe's 4,769,198.00 recovery self-mint (2026-11-26) never does, and nothing else does either. Implemented in
+`WmChain.rewards`: each revenue source and each pull treasury keeps its own FIFO lot ledger, every event of all of them
+is booked in one chain order, and a transfer between two of them carries the sender's drawn lots to the receiver (so a
+reward paid from tokens the Safe passed to a treasury is split by what the Safe held). A lot entering a revenue source is
+`revenue` only when the same transaction moves a stablecoin OUT of that source (`_purchases`; Base: USDC,
+`WM_CHAIN["purchase_stablecoins"]` — no other Base stablecoin address is on file, none is guessed); everything else —
+the self-mint, the 0x5b4d… transfers without a stablecoin leg, a mint, the node / staking pool, another treasury — is
+`new_supply`. Core top-ups are split the same way. A revenue source's own sends to a wallet outside the issuer side are
+drawn from its ledger but are not counted as rewards (none is identified as one). The ledger state carries
+`"rule": "r38"`; a state from the R37b rule is reopened from `scan_from_block`. Checked on a synthetic ledger (a
+self-mint lot of 100 and a bought lot of 50 in the Safe, 120 sent to the Premier treasury, 110 paid out, 30 Safe → Core
+top-up): 100 new supply + 40 revenue-funded.
+
+What this changes in the stored figures: nothing yet. R37b measured revenue-funded rewards 0 (no reward treasury ever
+received from the buyback contract or the Safe, and the Safe has made no outflow), and the rule only narrows what can
+be revenue-funded. The fixture is unchanged: no value read keyless changed.
+
+**Laptop, in order** (each prints one `alchemy <network>: key from .env (not shown)` line per network first):
+
+1. `python -m fetch.wm_chain --history 2026-09-08 --history-eth 2026-09-30` — `ok` lines for `wm_buyback_base_tokens` /
+   `_usd` (Base, 2026-09-08..yesterday; 270,280.65 WMTX for $4,191.20 over 11-16..11-30 per R37b), `wm_buyback_bsc_*`
+   (or the plain `bnb-mainnet is not enabled` NOT READ), the three `wm_reward_*` series (R37b keyless: 0 / 2,090,068.10 /
+   0 over 09-08..11-30), `wm_recovery_mint_tokens` and `wm_recovery_new_supply_tokens` (R37b: 38,877,910.63 net), the
+   burns again, then `rows stored: N`.
+2. `python wm_bnb_usdt_trace.py` — USDT into 0xDFb7…5BEb on BNB, line by line (date, from, amount, bscscan tx link), then
+   `funded … | spent on purchases (out) … | balance now …` and the difference against the implied ~13,001.5, then each
+   funder's own USDT sources one hop back. Or the plain not-enabled message and stop.
+
+## R37b — World Mobile built from the chain (Jake 2026-12-01)
+
 ## R37b — World Mobile built from the chain (Jake 2026-12-01)
 
 Jake's decisions, 2026-12-01: the stats API stays OFF (`config.WM_STATS_API_ALLOWED = False`; robots.txt disallows
@@ -70,6 +139,8 @@ from a recovery self-mint (2026-11-26, from 0x03fb…0254) and 3,568,776.00 in 1
 (itself funded 3,568,776 by 0x63d9e5db… on 2026-11-24 and 19,153.48 by the recovery minter). Under the rule as given, a
 reward the Safe paid would count as revenue-funded although 57% of its stock is newly minted. It has paid nothing, so
 nothing is mis-credited today; one more hop (classify the Safe's own inflows) would close it — a decision for Jake.
+**Decided in R38 (above):** only tokens the Safe / the buyback contract bought with a stablecoin are revenue-funded;
+the self-mint portion never is.
 
 ### The Base self-mints (the "18 mints, 39.9M") against Ethereum burns
 
