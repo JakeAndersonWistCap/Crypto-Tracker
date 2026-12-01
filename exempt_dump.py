@@ -7,8 +7,8 @@ A dump read today is a later vintage than the 2026-10-13 dumps the frozen projec
     in meta.run_id_note.
 Nothing else in the dump changes: no value, date or source is touched.
 
-    python exempt_dump.py --project Aave
-    python exempt_dump.py --project Pyth
+    python dump_fixture.py --project Aave     # writes dumps/real_aave.json (git-ignored)
+    python exempt_dump.py --project Aave      # reads dumps/real_aave.json, writes fixtures/real_aave.json (exempt)
 """
 from __future__ import annotations
 
@@ -39,16 +39,22 @@ def vintage_run_id(skip: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", required=True)
-    ap.add_argument("--path", default=None, help="default: tests/real_dump.dump_path(project)")
+    ap.add_argument("--src", default=None, help="the dump to read (default: dumps/real_<project>.json, where "
+                                                "dump_fixture.py writes; else the fixture itself)")
+    ap.add_argument("--path", default=None, help="the fixture to write (default: tests/real_dump.dump_path(project), "
+                                                 "i.e. fixtures/real_<project>.json)")
     a = ap.parse_args()
-    if a.path:
-        path = Path(a.path)
-    else:
-        from real_dump import dump_path
-        path = dump_path(a.project, None)
-    if not path.exists():
-        raise SystemExit(f"{path} not found - run `python dump_fixture.py --project {a.project}` first")
-    pl = json.loads(path.read_text(encoding="utf-8"))
+    from real_dump import dump_path
+    path = Path(a.path) if a.path else dump_path(a.project, None)
+    if a.src:
+        src = Path(a.src)
+    else:                    # R38: dump_fixture.py writes dumps/ (git-ignored); the build reads fixtures/
+        src = ROOT / "dumps" / path.name
+        if not src.exists():
+            src = path
+    if not src.exists():
+        raise SystemExit(f"{src} not found - run `python dump_fixture.py --project {a.project}` first")
+    pl = json.loads(src.read_text(encoding="utf-8"))
     meta = pl.setdefault("meta", {})
     vid = vintage_run_id(path)
     old = sorted({r.get("run_id") for t in ("gap_report", "run_log") for r in pl.get(t) or [] if r.get("run_id")})
@@ -59,10 +65,20 @@ def main() -> int:
     meta["asof_exempt"] = (f"R37: read {meta.get('asof')}, later than the 2026-10-13 vintage of the other dumps; it must "
                            f"not set the build's as-of (tests/real_dump.build_asof). Same treatment as Solana's (R24).")
     meta["run_id_note"] = (f"gap_report / run_log rows carry the run id {vid} of the newest 2026-10-13 vintage (was "
-                           f"{old[:3]}{' ...' if len(old) > 3 else ''}): the store reads the gap report of the LATEST run id, so a newer id would drop "
-                           f"every other dump's gap rows from the build")
-    path.write_text(json.dumps(pl, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{path.name}: asof {meta.get('asof')} marked asof_exempt; {len(old)} run id(s) -> {vid}; "
+                           f"{old[:3]}{' ...' if len(old) > 3 else ''}): the store reads the gap report of the LATEST "
+                           f"run id, so a newer id would drop every other dump's gap rows from the build")
+    # R38: never leave a non-exempt dump in fixtures/ — write beside it, read it back, check, then replace
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(pl, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    back = json.loads(tmp.read_text(encoding="utf-8"))
+    bad = [r.get("run_id") for t in ("gap_report", "run_log") for r in back.get(t) or []
+           if r.get("run_id") and r["run_id"] != vid]
+    if not (back.get("meta") or {}).get("asof_exempt") or bad:
+        tmp.unlink()
+        raise SystemExit(f"REFUSED: the rewritten dump is not exempt ({len(bad)} run id(s) not {vid}); "
+                         f"{path.name} left as it was")
+    tmp.replace(path)
+    print(f"{src} -> {path}: asof {meta.get('asof')} marked asof_exempt; {len(old)} run id(s) -> {vid}; "
           f"{len(pl.get('metrics') or [])} metric rows unchanged")
     return 0
 
