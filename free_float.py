@@ -121,6 +121,10 @@ def views(groups: dict, asof) -> None:
         circ_raw = bw._daily(g_c).dropna()
         if circ_raw.empty or circ_raw.index.min() > asof:
             MISSING[name] = "n/a — free float: circulating_supply_used holds no row"
+            # R39 (Pyth): where config.SERIES_PENDING names the read circulating waits on, its clear-by date with it
+            pend = config.SERIES_PENDING.get((name, "circulating_supply_used"))
+            if pend:
+                MISSING[name] += " — " + pend
             continue
         days = pd.date_range(circ_raw.index.min(), asof)
         last_read: dict = {}

@@ -54108,7 +54108,8 @@ FDV_COINGECKO_BEFORE_ONLY = {"World Mobile"}
 # DefiLlama has NO OriginTrail adapter (read 2026-12-01, keyless: api.llama.fi/protocols — 9,147 protocols — and
 # /overview/fees — 3,359 — hold no OriginTrail / TRAC / DKG entry; api.llama.fi has no robots.txt), so the chain route is
 # the only revenue route; config keeps defillama_fees_slug None.
-# ==============================================================================================================_R39_OT = "R39 (Jake 2026-12-01)"
+# =====================================================================================================================
+_R39_OT = "R39 (Jake 2026-12-01)"
 TRAC_LAPTOP_BY = "2026-12-08"
 TRAC_LIST_BY = "2027-01-31"
 _TRAC_LAPTOP_DATE = f"BLOCKED, clears by {TRAC_LAPTOP_BY} (review date)"
@@ -54155,6 +54156,9 @@ INSIDER_SHARE_ROUTES.setdefault("OriginTrail", {})["cell"] = (
     "Trace Labs-linked wallets traced in R37/R38 (the Hub multisig signer 0x599c…3ee1, the treasury chain 0x3868… -> "
     "0x5624… -> 0x23f0…, the PCA minters and owners) are not a declared list; needed: Jake's decision on it, then "
     "those wallets crossed with the stakers of StakingStorage + ConvictionStakingStorage (Base, Gnosis)")
+
+
+# =====================================================================================================================
 # ROUND 39 — SOLANA (Jake 2026-12-01: Solana's done-check cells). docs/r39_solana.md has the per-cell table. Every date
 # below is a REVIEW DATE proposed in R39 for Jake to confirm, not a promise from a source:
 #   SOL_REVIEW_BY  Jake's decisions listed in docs/r39_solana.md (Allium application for P2P, the stake history before
@@ -54273,6 +54277,9 @@ NOT_YET_SPLIT_PENDING["Solana"] = (
     "(fees_usd, revenue_usd = the burned base fees, holders_revenue_usd) but not yet checked against the protocol's "
     "own split (50% base-fee burn; the leader's 50% and all priority fees since SIMD-0096); no REVENUE_SPLIT route "
     "is declared")
+
+
+# =====================================================================================================================
 # ROUND 39 — AAVE (Jake 2026-12-01: C1 FDV measuring point, C2 the blocked net holder yield, C3 the stake read, C4 / E the
 # n/a cells). docs/r39_aave.md has the per-cell table, the reads and the laptop commands. Every date below is a REVIEW
 # date proposed in R39 for Jake to confirm, never a promise from Aave:
@@ -54383,3 +54390,158 @@ INSIDER_SHARE_ROUTES.setdefault("Aave", {}).update({
               "log scan: Alchemy, laptop)",
     "cell": (INSIDER_LIST_NEEDED + _AAVE_REVIEW_DATE + " — no first-party list of Aave Labs / founder / service-"
              "provider staker addresses; the DAO wallets and the Aave Labs grant recipient hold 0 stkAAVE")})
+
+
+# =====================================================================================================================
+# ROUND 39 — PYTH (Jake 2026-12-01: Pyth's done-check cells). Every flagged cell is computed, or reads a code whose reason
+# carries an allowed class: BLOCKED / history with a clear-by date, or a declared n/a with its source. docs/r39_pyth.md
+# has the per-cell table. The dates are REVIEW DATES set in R39 for Jake to confirm, not promises:
+#   PYTH_REDUMP_BY   the laptop re-dump of Pyth (fixtures/real_pyth.json holds only the 17 store-only D7-1 stock lines)
+#   PYTH_QUARTER_BY  a full quarter of fetch/pyth_chain.py's own reads: the R22 code's first run on Jake's store is no
+#                    earlier than 2026-12-01 (the store's Pyth runs up to 2026-12-01 10:03 UTC were store-only, SPEC D7-1)
+#                    + 90 days, one day of slack
+#   PYTH_DECISION_BY the shared R39 review date (as World Mobile's WM_FEED_BY): Jake's decisions on Pyth's open routes
+# A date LATER than the clear-by is never written into a cell's text (done_check reads the latest date in it): the
+# genesis lockup's last tranche is named here and in the doc only.
+# =====================================================================================================================
+_R39P = "R39 (Jake 2026-12-01)"
+PYTH_REDUMP_BY = "2026-12-08"
+PYTH_QUARTER_BY = "2027-03-02"
+PYTH_DECISION_BY = "2027-01-31"
+_PYTH_REDUMP_DATE = f"BLOCKED, clears by {PYTH_REDUMP_BY} (review date)"
+_PYTH_QUARTER_DATE = f"BLOCKED, clears by {PYTH_QUARTER_BY} (review date)"
+_PYTH_DECISION_DATE = f"BLOCKED, clears by {PYTH_DECISION_BY} (review date)"
+_PYTH_FIRST_RUN = ("fetch/pyth_chain.py from the R22 code's first run on Jake's store (no earlier than 2026-12-01; the "
+                   "Pyth runs before it stored only the D7-1 stock lines, which carry none of the mapped series)")
+
+# (1) SERIES WITH NO PYTH ROW IN THIS BUILD -> BLOCKED WITH A CLEAR-BY DATE (build_workbook._series_pending_blocks; the
+# reader's period cells). On the repo build these are dump artefacts: the dump was taken before the R22 code's first
+# run. On Jake's store each has rows from that run, and the text never shows (a stored row clears it by itself).
+_PYTH_DUMP = ("no Pyth row in this build. The repo's Pyth dump (fixtures/real_pyth.json, dumped 2026-12-01) holds only "
+              "the 17 store-only D7-1 stock lines; CoinGecko, DefiLlama and fetch/pyth_chain.py read Pyth from the R22 "
+              "code's first run on Jake's store — the laptop re-dump (python dump_fixture.py --project Pyth; python "
+              "exempt_dump.py --project Pyth) carries them")
+for _m in ("price_usd", "market_cap_usd", "fdv_usd", "revenue_usd", "fees_usd", "locked_tokens",
+           "circulating_supply_used"):
+    SERIES_PENDING[("Pyth", _m)] = f"{_PYTH_REDUMP_DATE} — {_m}: " + _PYTH_DUMP
+
+# (2) OUTFLOW (e) — THE UNLOCK RELEASES (Jake R39 D2). (e) = unlock_release_tokens, the daily falls of
+# pyth_unvested_tokens (UNLOCK_STOCKS: the genesis lockup's 379 PeriodicVestingAfterListing accounts + the other
+# periodic vesting locks, PPR and grants — read on chain 2026-11-25, docs/r22_pyth.md §2). It waits for READS, not for an
+# unlock: the other locks vest continuously, so (e) has a value from the second day of reads; a rate needs 7 covered
+# days (RATE_MIN_DAYS), and a cell that sets (e) against another leg over the quarter (net holder yield, dilution % of
+# market cap, net float pressure) needs (e) over the same ~90 days. THE SCHEDULE ON FILE (PYTH_STOCKS / CIRCULATING_ONCHAIN
+# ["Pyth"]["method"], read on chain 2026-11-25): four equal steps of the genesis lockup at the listing time 2023-05-20
+# 14:00 UTC + 1/2/3/4 x 365 days (Jake's "15% at TGE Nov 2023, then 6, 18, 30, 42 months"); the last, 2,154,583,334.00
+# PYTH, releases 2027-05-19 14:00 UTC — a lump inside (e) that quarter (the docs' figure is 2.125B; the 29,583,334 more
+# on chain is unexplained by any primary source). The other locks release through ~Oct 2027.
+OUTFLOW_LEG_PENDING = {"Pyth"}         # build_workbook._outflow_views: an empty leg reads its SERIES_PENDING text
+SERIES_PENDING[("Pyth", "unlock_release_tokens")] = (
+    _PYTH_QUARTER_DATE + " — unlock_release_tokens (outflow (e)) = the daily falls of pyth_unvested_tokens (the genesis "
+    "lockup + the other periodic vesting locks, PPR and grants), read by " + _PYTH_FIRST_RUN + ". A fall needs two days' "
+    "reads and a rate 7 covered days; a cell that sets (e) against a full quarter of another leg needs 90 days of reads. "
+    "It waits for reads, not for an unlock: the other locks vest continuously (docs/r22_pyth.md §2)")
+SERIES_PENDING[("Pyth", "pyth_unvested_tokens")] = (
+    _PYTH_QUARTER_DATE + " — pyth_unvested_tokens: read by " + _PYTH_FIRST_RUN)
+# the short leg's coverage block while (e)'s quarter fills (build_workbook._coverage_pending_text; one string constant)
+COVERAGE_PENDING: dict = {}
+for _m in ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"):
+    COVERAGE_PENDING[("Pyth", _m)] = (f" — {_PYTH_QUARTER_DATE}: (e) is read from 2026-12-01 at the earliest "
+                                      "(fetch/pyth_chain.py), so its quarter fills from then")
+
+# (3) NET SUPPLY CHANGE (Jake R39 D1) — history too short, the Hyperliquid route (CIRC_CHANGE_DECLARED_GAP, R7D 1c).
+# The two bases: CoinGecko's circulating (its own figure = supply − 2,125,000,000, the docs' last tranche; its history
+# market cap ÷ price, 'coingecko:mcap/price') and ours (CIRCULATING_ONCHAIN: the mint's supply − every unvested PYTH;
+# 217.2M = 2.8% lower on 2026-11-25). They never meet in circulating_supply_used: once our on-chain figure has a day,
+# CoinGecko never stands in (P2d-3b, config.circulating_onchain_only) — so the window's OPENING day holds no reading on
+# our basis (the first is pyth_chain's first run), which the cell names as "not measured on one basis". No existing route
+# puts the window on one basis: CoinGecko on both days would undo the decided point (ratios_use "onchain", R22; P2d-3b);
+# ours cannot be read on the opening day (the public RPC serves current state; the vesting accounts keep no history); a
+# declared handover needs both bases measured on one day inside the window (NEAR's seam, R13, is NEAR's code) and would
+# make most of the quarter's change CoinGecko's market cap ÷ price. `when_no_series`: the same text where no circulating
+# series is held yet (the repo dump). AN OPTION FOR JAKE (not done): the store's D7-1 lines since 2026-10-27 hold the same
+# legs pyth_chain maps (pyth_mint_supply_tokens; pyth_unvested_genesis_tokens + pyth_unvested_other_tokens) — mapped onto
+# total_supply / pyth_unvested_tokens for those days, our basis would start 2026-10-27 and this clear by 2027-01-25.
+CIRC_CHANGE_DECLARED_GAP["Pyth"] = {
+    "first_stored": "2026-12-01", "clear_by": PYTH_QUARTER_BY, "decided": "proposed " + _R39P + " (Jake to confirm)",
+    "when_no_series": True,
+    "text": "history too short — " + _PYTH_QUARTER_DATE + ": Pyth's circulating on its decided basis (the mint's "
+            "supply − every unvested PYTH, R22) is read by fetch/pyth_chain.py from the R22 code's first run (no "
+            "earlier than 2026-12-01), so the window's opening day holds no reading on it; CoinGecko's figure is another "
+            "basis and never stands in (P2d-3b), and no public source holds the vesting accounts' history. A full quarter "
+            "on our basis forms then",
+    "source": "docs/r22_pyth.md §2 (read on chain 2026-11-25); fixtures/real_pyth.json run_log (store-only D7-1 runs to "
+              "2026-12-01 10:03 UTC)"}
+
+# (4) HOLDER VALUE (A3, held): measured in tokens, not wired in $ — Jake's decision (buyback_route: treasury_inflow with
+# no holding address; the funding changes inside the year: OP-PIP-87 monthly buys with a third of the Treasury's
+# non-PYTH balance, then OP-PIP-136's revenue share from the first V2 transfer, 2026-09-30).
+SERIES_PENDING[("Pyth", "holder_value_revenue_usd")] = (
+    _PYTH_DECISION_DATE + " — holder_value_revenue_usd: Pyth's held buyback is measured in tokens (actual_buyback_tokens: "
+    "fetch/pyth_chain.py's scan of the Council vault, from 2025-12-05) but its $ credit is not wired: config's buyback "
+    "route for Pyth is treasury_inflow with no holding address declared, and the funding changes inside the year "
+    "(OP-PIP-87: a third of the Treasury's non-PYTH balance a month; OP-PIP-136: the DAO's revenue share, first V2 "
+    "transfer 2026-09-30). Needed: Jake's decision on the wiring (each day's bought PYTH x that day's price, credited "
+    "by its funding)")
+
+# (5) CP TEXTS THAT SAID A MECHANISM IS ABSENT (rule 3). Subsidy cover / Leakage (ii): Pyth pays publishers (PPR) — the
+# (b) series is not stored (OUTFLOW_CATEGORIES["Pyth"] basis: a named gap).
+CP_PENDING_TEXT[("Pyth", "SUBSIDY COVER")] = (
+    "n/a — " + _PYTH_DECISION_DATE + ": Pyth's supply-side incentive (b) is Publisher Rewards (PPR), paid monthly by "
+    "Douro Labs' paying wallet through the distribution wallet GiipfV… from the 22% Publisher Rewards allocation (25% "
+    "spot, 75% locked a year in staking-program vesting accounts, CO-PIP-137) — not a stored series (a named gap, "
+    "OUTFLOW_CATEGORIES); the locked 75% is inside pyth_unvested_tokens and reaches (e) as it vests. Route: the "
+    "distribution wallet's transfers to publishers (Douro's monthly reports carry the tx links); Jake decides whether "
+    "to read it (A2 is off by his decision, R22). docs/r22_pyth.md §6")
+# UNIFORMITY: Pyth HAS staking with rewards — OIS — and its reward pool ran out; a declared n/a with its source
+DECLARED_NA_REASONS["Pyth"] = [
+    {"cols": ("UNIFORMITY",),
+     "text": "n/a — Pyth's staker yield is 0 since 2026-04-22, so whole-token ÷ staker yield divides by 0: Oracle "
+             "Integrity Staking paid rewards until its reward pool ran out on 22 Apr 2026 (OP-PIP-103 set the end); "
+             "y = 0 on chain since (pyth_ois_reward_rate_y, read every run); CO-PIP-139 made OIS legacy, unstake-only; "
+             "governance staking pays no reward",
+     "match": "so whole-token ÷ staker yield divides by 0",
+     "source": "https://forum.pyth.network/t/2479 ('The OIS reward pool depleted on April 22, 2026'); OIS pool config "
+               "BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL y = 0 (docs/r22_pyth.md §3)",
+     "read_on": "2026-11-25", "decided": "proposed " + _R39P + " (Jake to confirm)"},
+    # REVENUE GROWTH 'lumpy' (Jake R39 D3): Pyth's revenue lands as monthly transfers — by design, at the periods named
+    {"cols": ("Revenue growth",),
+     "text": "lumpy by design: Pyth's revenue lands as monthly transfers — DefiLlama's pyth-pro adapter books Douro "
+             "Labs' transfers to the DAO / Council on the day they land — so a window carried by one or two such days "
+             "measures when they fell, not a trend (LUMPY_SHARE)",
+     "match": "at these periods the cell reads 'lumpy'",
+     "source": "DefiLlama dimension-adapters fees/pyth-pro/index.ts @ dfbf631 (docs/r22_pyth.md §5); Douro Labs' "
+               "monthly reports",
+     "read_on": "2026-11-25", "decided": "proposed " + _R39P + " (Jake to confirm)"},
+]
+LUMPY_FLOWS[("Pyth", "revenue_usd")] = {
+    "underlying_cadence": "monthly",
+    "observed_cadence": "daily",
+    "why": "DefiLlama's pyth-pro adapter books Douro Labs' monthly USDC / PYTH transfers to the DAO / Council on the day "
+           "they land (grossed up at 60/40); Entropy and Core fees are small and daily — a few days carry each month",
+    "source": "DefiLlama dimension-adapters fees/pyth-pro/index.ts @ dfbf631 (docs/r22_pyth.md §5)",
+    "recorded_on": "2026-12-01",
+}
+
+# (6) THE THREE REVENUE LINES (S13): not split — no REVENUE_SPLIT is declared for Pyth (World Mobile's pattern).
+NOT_YET_SPLIT_PENDING["Pyth"] = (
+    "n/a — " + _PYTH_DECISION_DATE + ": Pyth's three revenue lines (fees, revenue, holder revenue) are not split — no "
+    "REVENUE_SPLIT is declared for Pyth. The series exist (DefiLlama's parent 'pyth' fees_usd and revenue_usd; the "
+    "Council's held buyback in tokens) but the revenue line is the adapter's 60/40 gross-up of Douro's transfers, not "
+    "checked against Douro's monthly reports (LaaS is 90/10), and holder revenue waits on the holder-value wiring — "
+    "Jake's decision on the split's basis (docs/r22_pyth.md §5)")
+
+# (7b) CONFIDENCE (share green): a row with no number (the repo dump) says why, with its date (reader, keyed)
+CONFIDENCE_PENDING: dict = {"Pyth": _PYTH_REDUMP_DATE + " — every Pyth series this row reads has " + _PYTH_DUMP}
+
+# (7) INSIDER SHARE (World Mobile's pattern): the issuer-side wallets are on file; they are not crossed with the stakers.
+INSIDER_SHARE_ROUTES["Pyth"] = {
+    "stake": "PYTH staked inside circulating (locked_tokens: governance + OIS positions, max per stake account)",
+    "checked": "the issuer-side wallets on file (CIRCULATING_ONCHAIN / RULE_IN Pyth), not crossed with stake owners",
+    "docs": "none naming the genesis-lockup holders",
+    "needed": "Jake's insider list, then the stake accounts' owners crossed with it",
+    "cell": INSIDER_LIST_NEEDED + _PYTH_DECISION_DATE + " — Pyth's issuer-side wallets are on file (DAO Treasury, "
+            "Community Council, Douro Labs' paying wallet and the PPR wallet, the two INFERRED funders, the Council "
+            "vault: RULE_IN Pyth) but no stake account's owner is crossed with them, and no primary source names the "
+            "genesis lockup's 379 holders as insiders; needed: Jake's list, then fetch/pyth_chain.py's position owners "
+            "crossed with it"}
