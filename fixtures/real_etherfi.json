@@ -8,13 +8,14 @@
   "days": 400,
   "metrics_filter": [],
   "counts": {
-   "metrics": 10839,
+   "metrics": 10874,
    "review_queue": 394,
    "manual_overrides": 0,
    "run_log": 3878,
    "gap_report": 1,
    "manual_references": 2
-  }
+  },
+  "r38_note": "R38 decision 3 (Jake 2026-12-01, a DECLARED MOVE): programmatic_buyback_tokens added for 2026-09-08..2026-10-12 (35 days, every day; 0 on a day with no fill) \u2014 the Programmatic Buybacks Safe 0x43F4cA92\u2026 + EthfiBuyback 0xa7b1d3a0\u2026, ETHFI in from CoW GPv2Settlement in a tx where the holder pays another token out (the scan's swap attribution), read from eth.blockscout.com v2 on 2026-12-01; the same method gives 4,772,370.78 ETHFI for 2026-09-08..11-30, Jake's store holds 4,772,371 (84 rows). The dump's as-of stays 2026-10-13."
  },
  "metrics": [
   {
@@ -86728,6 +86729,286 @@
    "source": "coingecko",
    "tier": 1,
    "fetched_at": "2026-10-13T16:22:38Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "programmatic_buyback_tokens",
+   "value": 162.1664061754,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "programmatic_buyback_tokens",
+   "value": 0.0,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "programmatic_buyback_tokens",
+   "value": 0.0,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "programmatic_buyback_tokens",
+   "value": 15520.4953620038,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "programmatic_buyback_tokens",
+   "value": 34292.3989366315,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "programmatic_buyback_tokens",
+   "value": 64131.5859125834,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "programmatic_buyback_tokens",
+   "value": 69276.4503696151,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "programmatic_buyback_tokens",
+   "value": 70790.604960712,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "programmatic_buyback_tokens",
+   "value": 45220.6075624737,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "programmatic_buyback_tokens",
+   "value": 60098.6836669566,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "programmatic_buyback_tokens",
+   "value": 33595.6915284768,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "programmatic_buyback_tokens",
+   "value": 68144.8271349851,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "programmatic_buyback_tokens",
+   "value": 0.0,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "programmatic_buyback_tokens",
+   "value": 9693.1838642161,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "programmatic_buyback_tokens",
+   "value": 44789.6240649443,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "programmatic_buyback_tokens",
+   "value": 56253.50622008,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "programmatic_buyback_tokens",
+   "value": 50861.9749599873,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "programmatic_buyback_tokens",
+   "value": 38017.9624523234,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "programmatic_buyback_tokens",
+   "value": 36153.458493274,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "programmatic_buyback_tokens",
+   "value": 21838.6577018422,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "programmatic_buyback_tokens",
+   "value": 42976.6324364289,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "programmatic_buyback_tokens",
+   "value": 41140.4217563997,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "programmatic_buyback_tokens",
+   "value": 38849.6130918598,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "programmatic_buyback_tokens",
+   "value": 52096.1637549846,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "programmatic_buyback_tokens",
+   "value": 49697.9501503895,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "programmatic_buyback_tokens",
+   "value": 72145.7066965786,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "programmatic_buyback_tokens",
+   "value": 40600.5498905349,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "programmatic_buyback_tokens",
+   "value": 43581.9542596628,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "programmatic_buyback_tokens",
+   "value": 28158.3423308731,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "programmatic_buyback_tokens",
+   "value": 57138.673049322,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "programmatic_buyback_tokens",
+   "value": 62522.8409664895,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "programmatic_buyback_tokens",
+   "value": 43345.9199409576,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "programmatic_buyback_tokens",
+   "value": 48365.0671743973,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "programmatic_buyback_tokens",
+   "value": 41868.4385767248,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "programmatic_buyback_tokens",
+   "value": 54438.1086533412,
+   "source": "explorer:programmatic_buyback_inflow",
+   "tier": 2,
+   "fetched_at": "2026-12-01T13:00:00Z"
   }
  ],
  "review_queue": [

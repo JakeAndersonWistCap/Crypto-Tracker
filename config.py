@@ -53711,3 +53711,56 @@ SOURCE_REGISTER.setdefault("www.kraken.com", {
     "paths": ["/prices/world-mobile-token"],
     "robots": "READ 2026-12-01: 'User-agent: * Disallow: /u/ Disallow: /lp/' — /prices/ allowed",
     "terms": {"url": "https://www.kraken.com/legal", "status": "one manual read for a citation"}})
+
+# ===== R38 DECISION 3 (Jake 2026-12-01): ETHER.FI'S PROGRAMMATIC BUYBACK LEG JOINS THE BUYBACK SERIES — A DECLARED MOVE.
+# The R14 join (BUYBACK_LEGS) was wired, but the 2026-10-13 dump held no programmatic_buyback_tokens rows, so every day
+# from 2026-09-03 was left out and the series read "stale since 2026-09-02" (docs/r37_etherfi_buyback.md). The dump now
+# holds the leg for 2026-09-08..2026-10-12 (fixtures/real_etherfi.json meta.r38_note: the scan's method on the chain,
+# which gives Jake's store total to the token for 09-08..11-30). These cells move with it, and only these.
+_R38_ETHERFI_WHY = ("R38 decision 3 (Jake 2026-12-01): the programmatic buyback leg (Safe 0x43F4cA92… + EthfiBuyback "
+                    "0xa7b1d3a0…, CoW purchases paid on as card cashback) joins actual_buyback_* from 2026-09-03 (R14 "
+                    "BUYBACK_LEGS) — buying pressure, never holder value; a declared move")
+_R38_ETHERFI_MOVES = {
+    "audit|A3 Revenue Buyback|Actual buyback Q0 ($) — observed": 1277853.96,
+    "audit|A3 Revenue Buyback|Actual buyback Q0 (tokens) — observed": 1928800.02,
+    "audit|A3 Revenue Buyback|BURNED ÷ (EMISSIONS + UNLOCKS) (x) = BURNED buyback ÷ (emissions + unlocks), per covered day, at the emission rate IN FORCE — a reference (A3's rank key until Round 20)": 0.0,
+    "audit|A3 Revenue Buyback|BUYING PRESSURE ON FLOAT, % a year = revenue-funded buying, held or paid out (tokens, annualised) ÷ free float — the demand side of net float pressure; a burned buyback is a burn (R21)": 0.00857275234,
+    "audit|A3 Revenue Buyback|Buyback status": "wallet buyback silent since 2026-09-02; programmatic buyback active (1.3M ETHFI/30d, last 2026-10-12) — paid on as cashback, not credited",
+    "audit|A3 Revenue Buyback|Coverage ratio = actual buyback ÷ revenue (>1 ⇒ treasury-funded)": 0.126068925,
+    "audit|A3 Revenue Buyback|Data flags (stale / manual / missing)": "<absent>",
+    "audit|A3 Revenue Buyback|Detail — Actual buyback Q0 DISTRIBUTED to CARD USERS (tokens; the programme's cashback — not stakers, not retired, not holder value)": 1435768.26,
+    "audit|A3 Revenue Buyback|Detail — Programmatic buyback Q0 (tokens) — BOUGHT, paid on as cashback, NOT credited to holders": 1435768.26,
+    "audit|A3 Revenue Buyback|Implied − actual ($)": "n/a — Share Q0 (trailing window): n/a — no share of revenue to buyback documented for this window (declared in config)",
+    "audit|A3 Revenue Buyback|RETIREMENT ÷ DILUTION (x) = RETIRED buyback ÷ (emissions + unlocks), per covered day — 1.0 is the crossover": 0.0,
+    "audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "audit|A3 Revenue Buyback|Trend — a3_burned_vs_new_supply (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · – · STEP CHANGE at Q0 (rolling T12M)",
+    "audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "audit|A3 Revenue Buyback|Trend — a3_fdv_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "audit|A3 Revenue Buyback|Trend — a3_net_absorption (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "audit|A3 Revenue Buyback|Trend — a3_retire_vs_dilution (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · – · STEP CHANGE at Q0 (rolling T12M)",
+    "audit|A3 Revenue Buyback|Trend — a3_retired_tokens (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "audit|A3 Revenue Buyback|of which BOUGHT on-chain (DEX fills; Q0, purchases allocated first) — the rest transferred in": 1.0,
+    "audit|CP Comparability|BUYING PRESSURE ON FLOAT, % a year = revenue-funded buying, held or paid out (tokens, annualised) ÷ free float — the demand side of net float pressure; a burned buyback is a burn (R21)": 0.00857275234,
+    "audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap": 0.00781970623,
+    "audit|Master|Actual buyback Q0 ($) — observed": 1277853.96,
+    "audit|Master|Buyback status": "wallet buyback silent since 2026-09-02; programmatic buyback active (1.3M ETHFI/30d, last 2026-10-12) — paid on as cashback, not credited",
+    "audit|Master|Data flags (stale / manual / missing)": "<absent>",
+    "audit|Master|Trend — master_actual_buyback_q0_observed (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": "SERIES BREAK 2026-09-03 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "reader|A3 Revenue Buyback|Actual buyback, 90 days (tokens)": 1928800.02,
+    "reader|A3 Revenue Buyback|Actual buyback, last 90 days": 1277853.96,
+    "reader|A3 Revenue Buyback|Burned ÷ (emissions + unlocks)": 0.0,
+    "reader|A3 Revenue Buyback|Buyback status": "wallet buyback silent since 2026-09-02; programmatic buyback active (1.3M ETHFI/30d, last 2026-10-12) — paid on as cashb",
+    "reader|A3 Revenue Buyback|Buyback ÷ revenue (x)": 0.126068925,
+    "reader|A3 Revenue Buyback|Buying pressure on float, % a year": 0.00857275234,
+    "reader|A3 Revenue Buyback|Quarter change: FDV retirement": "blocked",
+    "reader|A3 Revenue Buyback|Quarter change: net absorption": "blocked",
+    "reader|A3 Revenue Buyback|Quarter change: retired %": "blocked",
+    "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), change": "blocked",
+    "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), latest": 0.0,
+    "reader|A3 Revenue Buyback|Retired ÷ (emissions + unlocks)": 0.0,
+    "reader|Comparison|Buying pressure on float, % a year": 0.00857275234,
+    "reader|Summary|Buying pressure on float, % a year": 0.00857275234,
+    "reader|Summary|Confidence (share green)": 0.625
+}
+for _k, _to in _R38_ETHERFI_MOVES.items():
+    declare_later_move("Ether.fi", _k, _to, _R38_ETHERFI_WHY, "2026-12-01")
