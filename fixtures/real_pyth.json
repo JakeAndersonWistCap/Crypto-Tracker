@@ -1,0 +1,4507 @@
+{
+ "meta": {
+  "project": "Pyth",
+  "asof": "2026-12-01",
+  "dumped_at": "2026-12-01T12:45:51.320453+00:00",
+  "git_commit": "76abb09",
+  "db": "metrics.db",
+  "days": 400,
+  "metrics_filter": [],
+  "counts": {
+   "metrics": 476,
+   "review_queue": 0,
+   "manual_overrides": 0,
+   "run_log": 67,
+   "gap_report": 0,
+   "manual_references": 0
+  },
+  "asof_exempt": "R37: read 2026-12-01, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). Same treatment as Solana's (R24).",
+  "run_id_note": "gap_report / run_log rows carry the run id 20261013T211210Z-072f49 of the newest 2026-10-13 vintage (was ['20261102T092758Z-395016', '20261102T152404Z-8125f4', '20261103T084959Z-44ef20'] ...): the store reads the gap report of the LATEST run id, so a newer id would drop every other dump's gap rows from the build"
+ },
+ "metrics": [
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 1384697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 462233891]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 1384697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 462501294]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 1384697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 462831635]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 1384697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 464546348]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 1384697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 464840247]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5804697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 465406449]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5804697.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 465590805]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 466109901]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 467433546]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 467606441]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 468118555]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 468634152]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 469004974]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 469231211]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 469879617]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 470289430]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 470481148]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 470993263]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 471396164]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 471878367]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 472027080]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 472973249]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 473362499]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 473750365]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 474171323]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 5350342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 474610870]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 4930342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 475817136]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_community_council_pyth_tokens",
+   "value": 4930342.563871,
+   "source": "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g[owner GKuPcXtNRJwZGrJ8tV25jSbLHZe71BUdUXVzjGLXkSt9; slot 476124964]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 66649.061019,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[2 open DCA account(s): 93suurAn3WiyEyrkgZiLujtaH3qiybTFBSvW35ccrQrT 8,511.278170; G1wnaWMJ7VTRnryBHvxNwWmwUDD5yUNBmLvZkRK1mPcT 58,137.782849; slot 462233905]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 32614.867595,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[2 open DCA account(s): 93suurAn3WiyEyrkgZiLujtaH3qiybTFBSvW35ccrQrT 500.663642; G1wnaWMJ7VTRnryBHvxNwWmwUDD5yUNBmLvZkRK1mPcT 32,114.203953; slot 462501308]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 462831650]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 464546362]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 464840262]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 609524.73,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 609,524.730000; slot 465406463]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 595855.47,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 595,855.470000; slot 465590819]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 557954.34,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 557,954.340000; slot 466109915]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 459784.2,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 459,784.200000; slot 467433560]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 446736.27,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 446,736.270000; slot 467606456]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 408835.14,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 408,835.140000; slot 468118569]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 370934.01,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 370,934.010000; slot 468634165]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 342974.16,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 342,974.160000; slot 469004988]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 326198.25,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 326,198.250000; slot 469231226]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 278355.84,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 278,355.840000; slot 469879631]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 247910.67,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 247,910.670000; slot 470289445]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 233620.08,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 233,620.080000; slot 470481162]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 195718.95,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 195,718.950000; slot 470993278]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 165895.11,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 165,895.110000; slot 471396179]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 129857.97,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 129,857.970000; slot 471878381]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 118674.03,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 118,674.030000; slot 472027095]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 48463.74,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 48,463.740000; slot 472973263]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 19882.56,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[1 open DCA account(s): CFTUKLYzb9otgLjhLnkvLJQBwwvmt96MXagPwyBNqjnu 19,882.560000; slot 473362513]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 473750379]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 474171338]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 474610883]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 475817152]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_council_dca_open_usdc",
+   "value": 0.0,
+   "source": "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2[0 open DCA account(s): none; slot 476124977]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 14189674.708613,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 462233887]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 14656714.246998,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 462501289]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 15110488.295558,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 462831631]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 0.0,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 464546343]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 0.0,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 464840243]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 178802.513383,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 465406444]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 382479.016675,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 465590800]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 970996.57741,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 466109896]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 2509482.361642,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 467433541]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 2709369.075461,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 467606436]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 3279429.2412,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 468118550]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 3861494.689688,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 468634148]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 4284924.256957,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 469004968]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 4547260.266972,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 469231208]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 5388293.688648,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 469879611]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 5950620.1838,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 470289425]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 6215323.404983,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 470481143]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 6920337.308128,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 470993258]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 7464712.636341,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 471396160]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 8165855.684834,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 471878363]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 8402375.539374,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 472027075]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 9822513.35954,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 472973244]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 10377740.641361,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 473362494]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 10785571.859155,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 473750360]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 0.0,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 474171318]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 0.0,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 474610865]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 0.0,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 475817133]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_council_pyth_tokens",
+   "value": 0.0,
+   "source": "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 476124960]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 462233889]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 462501291]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 462831633]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 464546346]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 464840245]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 465406447]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 465590803]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 466109898]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 467433544]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 467606438]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 468118552]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 468634150]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 469004971]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 469231210]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 469879613]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 470289427]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 470481146]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 470993261]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 471396162]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 471878365]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 472027075]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 472973247]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 473362496]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 473750362]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 474171320]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 474610868]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 475817135]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_council_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n[owner GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2; slot 476124962]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 462233894]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 462501296]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 462831638]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 464546350]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 464840250]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 465406451]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 465590808]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 466109903]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 467433549]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 15885913.447,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 467606443]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16569810.139,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 468118558]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16519810.14,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 468634155]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 469004975]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 469231213]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 469879619]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 470289432]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 470481150]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 470993266]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 471396167]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 471878370]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 472027080]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 472973251]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 473362502]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 473750367]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 474171325]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 474610873]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 475817140]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_douro_pyth_tokens",
+   "value": 16019810.141,
+   "source": "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 476124966]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_douro_usdc",
+   "value": 8968.040129,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 462233896]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_douro_usdc",
+   "value": 8968.040129,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 462501298]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_douro_usdc",
+   "value": 8968.040129,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 462831639]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_douro_usdc",
+   "value": 8968.040129,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 464546353]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_douro_usdc",
+   "value": 8968.040129,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 464840253]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745836,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 465406454]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745836,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 465590810]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745836,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 466109905]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745836,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 467433551]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745836,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 467606445]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 468118561]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 468634157]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 469004978]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 469231217]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 469879622]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 470289435]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 470481151]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 470993268]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 471396170]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 471878372]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 472027085]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 472973253]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 473362503]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 473750370]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 474171327]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 474610875]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 475817142]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_douro_usdc",
+   "value": 11548.745936,
+   "source": "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf[owner 2ru31e9g8RF2mSSNgTQ11QMb166NE6LJccmBqGJM8xxy; slot 476124969]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 462233898]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 462501301]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 462831641]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 464546355]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 464840255]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 465406456]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 465590813]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 466109908]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 467433554]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 467606448]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 468118562]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 468634160]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 469004980]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 469231218]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 469879625]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 470289437]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 470481153]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 470993270]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 471396172]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 471878375]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 472027085]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 472973255]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 473362505]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 473750372]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 474171329]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34416632.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 474610877]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34499965.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 475817144]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_funder_cewsb_pyth_tokens",
+   "value": 34499965.001,
+   "source": "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7[owner CeWsBRksDcuVd9quoNZNT2Hvr9ei7uxEqGBoWwr5JRhu; slot 476124971]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 462233900]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 462501303]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 462831644]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 464546358]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 464840257]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 465406458]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 465590815]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 466109910]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 467433555]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 31389650.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 467606451]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 24060143.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 468118565]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 468634162]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 469004982]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 469231221]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 469879627]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 470289440]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 470481157]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23726810.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 470993272]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 471396175]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 471878377]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 472027090]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 472973258]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 473362508]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 473750375]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 474171332]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 474610880]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 475817146]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_funder_e6nab_pyth_tokens",
+   "value": 23393581.0,
+   "source": "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx[owner E6nAbv4qnxRi4X4uBJuPZjFJJ9VNdsYr7R5KZ6eDHtge; slot 476124973]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114446379.263919,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2964; prev epoch 1,116,601,382.225368; delta -261,292.095909; slot 462233912]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114446379.263919,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2964; prev epoch 1,116,601,382.225368; delta -260,197.945757; slot 462501314]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114168776.119127,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2965; prev epoch 1,114,446,379.263919; delta -3,657.743950; slot 462831652]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114168776.119127,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2965; prev epoch 1,114,446,379.263919; delta -153,233.367349; slot 464546365]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114168776.119127,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2965; prev epoch 1,114,446,379.263919; delta -186,196.072154; slot 464840264]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114168776.119127,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2965; prev epoch 1,114,446,379.263919; delta -277,395.147252; slot 465406468]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113893255.267408,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2966; prev epoch 1,114,168,776.119127; delta -292,902.809491; slot 465590822]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113893255.267408,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2966; prev epoch 1,114,168,776.119127; delta -618,187.386072; slot 466109919]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113893255.267408,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2966; prev epoch 1,114,168,776.119127; delta -730,837.703421; slot 467433565]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113893255.267408,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2966; prev epoch 1,114,168,776.119127; delta -723,089.049248; slot 467606461]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113893255.267408,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2966; prev epoch 1,114,168,776.119127; delta -726,148.392528; slot 468118574]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta -87,311.664438; slot 468634171]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta -188,837.995607; slot 469004993]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta -239,181.906849; slot 469231231]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta -275,523.641000; slot 469879636]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta 1,669,946.022550; slot 470289450]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta 1,668,215.473754; slot 470481167]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113174366.660249,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2967; prev epoch 1,113,893,255.267408; delta 1,643,131.880000; slot 470993282]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114802334.696795,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2968; prev epoch 1,113,174,366.660249; delta 180,303.906280; slot 471396183]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114802334.696795,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2968; prev epoch 1,113,174,366.660249; delta 131,490.802376; slot 471878386]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114802334.696795,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2968; prev epoch 1,113,174,366.660249; delta 118,868.955577; slot 472027099]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114802334.696795,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2968; prev epoch 1,113,174,366.660249; delta 76,211.407977; slot 472973267]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114802334.696795,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2968; prev epoch 1,113,174,366.660249; delta 129,244.171560; slot 473362516]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1114802334.696795,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2968; prev epoch 1,113,174,366.660249; delta -1,279,410.193474; slot 473750380]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113655393.281784,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2969; prev epoch 1,114,802,334.696795; delta -175,855.415971; slot 474171340]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113655393.281784,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2969; prev epoch 1,114,802,334.696795; delta -170,088.626293; slot 474610887]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113655393.281784,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2969; prev epoch 1,114,802,334.696795; delta -400,264.970128; slot 475817155]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_gov_staked_tokens",
+   "value": 1113655393.281784,
+   "source": "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV[locked; epoch 2969; prev epoch 1,114,802,334.696795; delta -408,852.060456; slot 476124980]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958880.24148,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 462233881]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958880.24148,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 462501283]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958880.225906,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 462831625]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958851.851315,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 464546338]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958841.049755,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 464840238]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958836.21027,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 465406439]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958834.564388,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 465590796]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958833.072182,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 466109890]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958827.350595,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 467433537]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958827.350595,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 467606432]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958824.677649,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 468118546]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958818.518677,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 468634144]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958730.55248,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 469004964]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958730.446224,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 469231202]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958726.115,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 469879608]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958725.981285,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 470289419]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958725.976437,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 470481137]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958717.391249,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 470993252]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958715.842728,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 471396156]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958705.315256,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 471878357]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958665.315256,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 472027067]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958592.046719,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 472973239]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958541.892653,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 473362488]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958541.892647,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 473750355]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958541.869444,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 474171313]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958541.73467,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 474610860]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999958540.644777,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 475817128]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_mint_supply_tokens",
+   "value": 9999957742.393923,
+   "source": "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3[slot 476124956]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 462233916]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 462501319]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 462831656]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 464546368]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 464840268]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 465406472]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 465590828]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 466109923]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 467433569]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 467606466]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 468118577]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 468634175]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 469004998]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 469231235]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 469879640]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 470289455]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 470481172]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 470993287]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 471396188]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 471878389]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 472027104]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 472973270]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 473362520]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 473750386]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 474171345]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 474610892]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 475817159]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_ois_reward_rate_y",
+   "value": 0.0,
+   "source": "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL[y, u64 as stored; slot 476124985]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 671239783.876362,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,884,596.315475 + self 35,355,187.560887; pending deltas -294,456.242301 / 0.000000; epoch 2964; 134 publisher pools; claimable 84,834.191564; slot 462233914]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 671239783.876362,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,884,596.315475 + self 35,355,187.560887; pending deltas -321,792.485905 / 0.000000; epoch 2964; 134 publisher pools; claimable 84,834.191564; slot 462501316]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670793573.613291,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,438,386.052404 + self 35,355,187.560887; pending deltas -6,853.630395 / 0.000000; epoch 2965; 134 publisher pools; claimable 84,834.191564; slot 462831654]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670793573.613291,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,438,386.052404 + self 35,355,187.560887; pending deltas -88,266.355574 / 0.000000; epoch 2965; 134 publisher pools; claimable 84,834.191564; slot 464546367]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670793573.613291,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,438,386.052404 + self 35,355,187.560887; pending deltas -106,733.264101 / 0.000000; epoch 2965; 134 publisher pools; claimable 84,834.191564; slot 464840266]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670793573.613291,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,438,386.052404 + self 35,355,187.560887; pending deltas -196,523.921613 / 0.000000; epoch 2965; 134 publisher pools; claimable 84,834.191564; slot 465406470]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670520120.854639,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,164,933.293752 + self 35,355,187.560887; pending deltas -1,144.159330 / 0.000000; epoch 2966; 134 publisher pools; claimable 84,834.191564; slot 465590826]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670520120.854639,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,164,933.293752 + self 35,355,187.560887; pending deltas -6,468.003260 / 0.000000; epoch 2966; 134 publisher pools; claimable 84,834.191564; slot 466109921]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670520120.854639,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,164,933.293752 + self 35,355,187.560887; pending deltas -109,080.900478 / 0.000000; epoch 2966; 134 publisher pools; claimable 84,834.191564; slot 467433567]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670520120.854639,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,164,933.293752 + self 35,355,187.560887; pending deltas -113,745.652544 / 0.000000; epoch 2966; 134 publisher pools; claimable 84,834.191564; slot 467606463]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670520120.854639,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,164,933.293752 + self 35,355,187.560887; pending deltas -145,589.509117 / 0.000000; epoch 2966; 134 publisher pools; claimable 84,834.191564; slot 468118575]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -93,054.751956 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 468634173]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -101,205.795906 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 469004995]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -101,547.905746 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 469231233]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -224,571.526885 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 469879638]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -349,833.766994 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 470289452]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -484,602.780286 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 470481169]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 670368917.851338,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 635,013,730.290451 + self 35,355,187.560887; pending deltas -488,284.258987 / 0.000000; epoch 2967; 134 publisher pools; claimable 84,834.191564; slot 470993285]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669878631.892217,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,523,444.331330 + self 35,355,187.560887; pending deltas -43,443.120619 / 0.000000; epoch 2968; 134 publisher pools; claimable 84,834.191564; slot 471396185]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669878631.892217,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,523,444.331330 + self 35,355,187.560887; pending deltas -295,744.993328 / 0.000000; epoch 2968; 134 publisher pools; claimable 84,834.191564; slot 471878388]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669878631.892217,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,523,444.331330 + self 35,355,187.560887; pending deltas -296,812.993328 / 0.000000; epoch 2968; 134 publisher pools; claimable 84,834.191564; slot 472027099]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669878631.892217,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,523,444.331330 + self 35,355,187.560887; pending deltas -414,845.559150 / 0.000000; epoch 2968; 134 publisher pools; claimable 84,834.191564; slot 472973268]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669878631.892217,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,523,444.331330 + self 35,355,187.560887; pending deltas -422,119.255169 / 0.000000; epoch 2968; 134 publisher pools; claimable 84,834.191564; slot 473362518]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669878631.892217,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,523,444.331330 + self 35,355,187.560887; pending deltas -436,186.943592 / 0.000000; epoch 2968; 134 publisher pools; claimable 84,834.191564; slot 473750383]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669441804.25675,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,086,616.695863 + self 35,355,187.560887; pending deltas -1,669.572700 / 0.000000; epoch 2969; 134 publisher pools; claimable 84,834.191564; slot 474171342]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669441804.25675,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,086,616.695863 + self 35,355,187.560887; pending deltas -27,544.261096 / 0.000000; epoch 2969; 134 publisher pools; claimable 84,834.191564; slot 474610889]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669441804.25675,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,086,616.695863 + self 35,355,187.560887; pending deltas -139,595.826995 / 0.000000; epoch 2969; 134 publisher pools; claimable 84,834.191564; slot 475817157]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_ois_staked_tokens",
+   "value": 669441804.25675,
+   "source": "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb[delegated 634,086,616.695863 + self 35,355,187.560887; pending deltas -143,894.313237 / 0.000000; epoch 2969; 134 publisher pools; claimable 84,834.191564; slot 476124982]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 462233903]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 462501306]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 462831647]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 464546360]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 464840260]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 465406460]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 465590817]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 466109913]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 467433556]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 467606453]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 468118567]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 468634163]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 469004985]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 469231224]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 469879629]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 470289442]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 470481160]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 470993275]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 471396177]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 471878379]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 472027091]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 472973260]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 473362510]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 473750377]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 474171335]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 474610881]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 475817149]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_ois_unclaimed_tokens",
+   "value": 84834.191564,
+   "source": "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT[owner BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL; slot 476124975]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 41088354.294652,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 462233882]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 41088354.294652,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 462501283]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 41088354.294652,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 462831626]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 56198842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 464546338]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 56198842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 464840238]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 465406439]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 465590796]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 466109891]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 467433538]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 467606432]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 468118546]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 468634144]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 469004964]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 469231202]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 469879608]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 470289419]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 470481139]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 470993252]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 471396155]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 471878357]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 472027070]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 472973239]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 473362489]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 51523842.59021,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 473750355]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 62309414.449365,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 474171313]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 62309414.449365,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 474610861]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 62309414.449365,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 475817128]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_treasury_pyth_tokens",
+   "value": 62309414.449365,
+   "source": "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 476124956]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 462233885]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 462501285]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 462831628]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 464546341]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 464840240]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 465406442]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 465590798]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 466109893]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 467433539]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_treasury_usdc",
+   "value": 0.0,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 467606433]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 468118549]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 468634146]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 469004967]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 469231205]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 469879610]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 470289421]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 470481141]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 470993256]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 471396158]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 471878360]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 472027070]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 472973242]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 473362492]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 473750358]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 474171316]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 474610863]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 475817130]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_treasury_usdc",
+   "value": 19576.581011,
+   "source": "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe[owner Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak; slot 476124958]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-10-27 22:08 UTC; list time 1684591200; slot 462233921]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-10-28 13:57 UTC; list time 1684591200; slot 462501324]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-10-29 09:32 UTC; list time 1684591200; slot 462831660]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-02 15:30 UTC; list time 1684591200; slot 464546374]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-03 08:59 UTC; list time 1684591200; slot 464840274]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-04 18:42 UTC; list time 1684591200; slot 465406478]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-05 05:41 UTC; list time 1684591200; slot 465590833]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-06 12:29 UTC; list time 1684591200; slot 466109928]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-09 19:23 UTC; list time 1684591200; slot 467433574]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-10 05:41 UTC; list time 1684591200; slot 467606468]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-11 12:11 UTC; list time 1684591200; slot 468118582]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-12 18:58 UTC; list time 1684591200; slot 468634181]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-13 17:10 UTC; list time 1684591200; slot 469005002]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-14 06:42 UTC; list time 1684591200; slot 469231238]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-15 21:25 UTC; list time 1684591200; slot 469879644]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-16 21:53 UTC; list time 1684591200; slot 470289460]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-17 09:20 UTC; list time 1684591200; slot 470481177]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-18 15:59 UTC; list time 1684591200; slot 470993292]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-19 16:04 UTC; list time 1684591200; slot 471396193]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-20 20:53 UTC; list time 1684591200; slot 471878396]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-21 05:47 UTC; list time 1684591200; slot 472027108]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-23 14:10 UTC; list time 1684591200; slot 472973276]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-24 13:33 UTC; list time 1684591200; slot 473362526]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-25 12:42 UTC; list time 1684591200; slot 473750391]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-26 13:51 UTC; list time 1684591200; slot 474171350]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-27 16:05 UTC; list time 1684591200; slot 474610897]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-11-30 15:45 UTC; list time 1684591200; slot 475817165]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_unvested_genesis_tokens",
+   "value": 2154583334.002472,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 2; 379 account(s), 350 with an unvested balance, 0 malformed excluded; at 2026-12-01 10:03 UTC; list time 1684591200; slot 476124990]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-10-27 22:08 UTC; slot 462233923]",
+   "tier": 2,
+   "fetched_at": "2026-10-27T22:08:19Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-10-28 13:57 UTC; slot 462501325]",
+   "tier": 2,
+   "fetched_at": "2026-10-28T13:57:10Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-10-29 09:32 UTC; slot 462831664]",
+   "tier": 2,
+   "fetched_at": "2026-10-29T09:32:18Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-02 15:30 UTC; slot 464546376]",
+   "tier": 2,
+   "fetched_at": "2026-11-02T15:30:52Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-03 08:59 UTC; slot 464840276]",
+   "tier": 2,
+   "fetched_at": "2026-11-03T08:59:09Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-04 18:42 UTC; slot 465406480]",
+   "tier": 2,
+   "fetched_at": "2026-11-04T18:42:49Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193766254.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-05 05:41 UTC; slot 465590835]",
+   "tier": 2,
+   "fetched_at": "2026-11-05T05:41:03Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193703754.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-06 12:29 UTC; slot 466109930]",
+   "tier": 2,
+   "fetched_at": "2026-11-06T12:29:55Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193703754.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-09 19:23 UTC; slot 467433577]",
+   "tier": 2,
+   "fetched_at": "2026-11-09T19:23:33Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 193703754.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 882 account(s), 867 with an unvested balance, 3 malformed excluded; at 2026-11-10 05:41 UTC; slot 467606472]",
+   "tier": 2,
+   "fetched_at": "2026-11-10T05:41:32Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198462332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 910 account(s), 895 with an unvested balance, 3 malformed excluded; at 2026-11-11 12:11 UTC; slot 468118584]",
+   "tier": 2,
+   "fetched_at": "2026-11-11T12:11:05Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198712332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-12 18:58 UTC; slot 468634183]",
+   "tier": 2,
+   "fetched_at": "2026-11-12T18:58:53Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198712332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-13 17:10 UTC; slot 469005005]",
+   "tier": 2,
+   "fetched_at": "2026-11-13T17:10:43Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198712332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-14 06:42 UTC; slot 469231241]",
+   "tier": 2,
+   "fetched_at": "2026-11-14T06:42:13Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198712332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-15 21:25 UTC; slot 469879648]",
+   "tier": 2,
+   "fetched_at": "2026-11-15T21:25:59Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198712332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-16 21:53 UTC; slot 470289462]",
+   "tier": 2,
+   "fetched_at": "2026-11-16T21:53:36Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 198712332.274998,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-17 09:20 UTC; slot 470481178]",
+   "tier": 2,
+   "fetched_at": "2026-11-17T09:20:03Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 197295152.94166,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-18 15:59 UTC; slot 470993294]",
+   "tier": 2,
+   "fetched_at": "2026-11-18T15:59:01Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 191733726.941656,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-19 16:04 UTC; slot 471396195]",
+   "tier": 2,
+   "fetched_at": "2026-11-19T16:04:54Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.941656,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-20 20:53 UTC; slot 471878398]",
+   "tier": 2,
+   "fetched_at": "2026-11-20T20:53:59Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.941656,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-21 05:47 UTC; slot 472027108]",
+   "tier": 2,
+   "fetched_at": "2026-11-21T05:47:46Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-23 14:10 UTC; slot 472973278]",
+   "tier": 2,
+   "fetched_at": "2026-11-23T14:10:38Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-24 13:33 UTC; slot 473362528]",
+   "tier": 2,
+   "fetched_at": "2026-11-24T13:33:23Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-25 12:42 UTC; slot 473750393]",
+   "tier": 2,
+   "fetched_at": "2026-11-25T12:42:42Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-26 13:51 UTC; slot 474171353]",
+   "tier": 2,
+   "fetched_at": "2026-11-26T13:51:22Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187646221.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-27 16:05 UTC; slot 474610898]",
+   "tier": 2,
+   "fetched_at": "2026-11-27T16:05:42Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187583721.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-11-30 15:45 UTC; slot 475817167]",
+   "tier": 2,
+   "fetched_at": "2026-11-30T15:45:20Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "pyth_unvested_other_tokens",
+   "value": 187583721.899989,
+   "source": "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ[lock tag 1; 911 account(s), 896 with an unvested balance, 3 malformed excluded; at 2026-12-01 10:03 UTC; slot 476124993]",
+   "tier": 2,
+   "fetched_at": "2026-12-01T10:03:34Z"
+  }
+ ],
+ "review_queue": [],
+ "manual_overrides": [],
+ "run_log": [
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T10:03:34Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T09:09:29Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-30T15:45:20Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-30T12:36:45Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-30T08:45:01Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-30T08:06:31Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T16:05:42Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T15:35:00Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T12:25:56Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T11:41:08Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T11:09:46Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T09:30:19Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-27T08:53:00Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-26T13:51:22Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-26T13:19:41Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-26T06:21:23Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-26T05:46:36Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-25T12:42:42Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-25T11:55:46Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-25T09:11:46Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-24T13:33:23Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-24T12:01:24Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-23T14:10:38Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-23T13:54:34Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-23T13:37:52Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-23T08:56:14Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-23T08:28:16Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-21T05:47:46Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 15s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-20T20:53:59Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 10s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-20T14:16:02Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-20T09:25:01Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-19T16:04:54Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-19T14:19:28Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-19T14:09:43Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-19T08:55:39Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-18T15:59:01Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-18T09:40:07Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-17T09:20:03Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 10s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-17T08:31:57Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 12s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-16T21:53:36Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-16T17:58:30Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 10s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-16T13:16:28Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 11s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-16T06:23:54Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 11s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-16T05:44:39Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 10s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-15T21:25:59Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-14T06:42:13Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 11s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-14T05:47:34Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 11s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-13T17:10:43Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 10s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-13T08:34:20Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-12T18:58:53Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 11s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-12T12:17:44Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 10s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-11T12:11:05Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-11T10:46:34Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-10T05:41:32Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-09T19:23:33Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-09T08:37:29Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-09T07:50:49Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-06T12:29:55Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-06T12:14:43Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-06T12:04:10Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-05T05:41:03Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-04T18:42:49Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 19 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-04T09:01:48Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-04T08:45:58Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-03T08:59:09Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-02T15:30:52Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-11-02T09:36:38Z",
+   "source": "pyth_stocks",
+   "tier": 2,
+   "project": "Pyth",
+   "rows": 17,
+   "status": "ok",
+   "message": "17 STOCK line(s) stored, 0 not read — 18 RPC call(s), 0 HTTP 429(s), 9s (store only, SPEC D7-1)"
+  }
+ ],
+ "gap_report": [],
+ "manual_references": []
+}
