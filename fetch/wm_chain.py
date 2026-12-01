@@ -593,6 +593,8 @@ class WmChain(WmStats):
 
 
 if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     # One read into the store the run uses ($TOKEN_METRICS_DB), through the run's own collector and upsert:
     #   python -m fetch.wm_chain --history 2026-09-08 --history-eth 2026-09-30
     # ALCHEMY_API_KEY comes from .env (the repo root), as for token_metrics.py; it is never printed.

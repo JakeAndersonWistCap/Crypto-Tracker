@@ -244,6 +244,15 @@ def buying_views(groups: dict) -> None:
                 if groups.get((name, m)) is not None and not groups[(name, m)].empty]
         cust = config.BUYING_CUSTOMERS_F1.get(name)
         cust = cust if cust and groups.get((name, cust)) is not None and not groups[(name, cust)].empty else None
+        # R38b (config.FLOAT_BUYING_BOUGHT): tokens bought with a stablecoin, held then paid out — buying every day
+        bought = config.FLOAT_BUYING_BOUGHT.get(name)
+        if bought and groups.get((name, bought)) is not None and not groups[(name, bought)].empty:
+            v = bw._daily(groups[(name, bought)])
+            groups[(name, "float_buying_tokens")] = bw._as_stored(pd.DataFrame(
+                {"date": v.index, "project": name, "metric": "float_buying_tokens", "value": v.values, "tier": 2,
+                 "source": f"derived:float_buying[{bought}: bought with a stablecoin (config.FLOAT_BUYING_BOUGHT)]"}),
+                groups[(name, bought)].columns)
+            continue
         if not legs and not cust:
             continue
         frames = [bw._daily(groups[(name, m)]) for m in legs]

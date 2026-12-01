@@ -938,6 +938,11 @@ def blank_reason(p: dict, src: Src | None, col: Col) -> tuple[str, str]:
             return "by design", (f"{name} returns no revenue-funded value to holders — no buyback, revenue-funded burn "
                                  "or distribution is credited — so there is no payout to divide by revenue.")
     if ("TOTAL DILUTION" in h or col.header.startswith("Total dilution")) and "outflows" not in h \
+            and not config.has_unlock_leg(name) and config.unlock_leg_pending(name):
+        # R38b: the unlock leg exists but is not measured — BLOCKED with its clear-by date, never "no wallet set"
+        return "n/a", ("Not formed on this tab: its total dilution is emissions + unlocks, and the unlock leg is not "
+                       "measured — unknown, not zero. " + config.unlock_leg_pending(name))
+    if ("TOTAL DILUTION" in h or col.header.startswith("Total dilution")) and "outflows" not in h \
             and not config.has_unlock_leg(name):
         # PR1.S9 (Jake 2026-11-05: Sky's A3 / A4 cells said "no outflow has a series" beside 183M of emissions): the
         # A-tab's total dilution is emissions + unlocks, and it is left empty where no unlock leg is measured
@@ -1363,8 +1368,10 @@ def _period_formula_cell(sh: Sheet, ctx: Ctx, row: int, col: Col, name: str, met
     drow = ctx.A.data_row(f"{name}|{metric}")
     where = f"audit file, Data!A{drow} ({name}|{metric})" if drow else f"the stored series {name}|{metric}"
     if L is None:
-        return put_code(sh, row, col, "n/a", f"No daily {label} series is held for {name}, so there is no change over "
-                        f"the selected period.\n\nWorking: {where}.")
+        import config                                      # noqa: PLC0415
+        pend = config.SERIES_PENDING.get((name, metric))   # R38b: a series not read yet says so, with its clear-by date
+        return put_code(sh, row, col, "n/a", (f"{pend}\n\n" if pend else "") + f"No daily {label} series is held for "
+                        f"{name}, so there is no change over the selected period.\n\nWorking: {where}.")
     mon = _monthly_growth_cell(sh, ctx, row, col, name, metric, kind, label, fill, where)
     if mon is not None:
         return mon
@@ -3124,8 +3131,9 @@ def _write_comparison(sh: Sheet, ctx: Ctx, keys: dict) -> None:
                                 f"{mc.num:,.0f}.\n\nWorking: Summary's revenue (audit file, Master, Revenue Q0 and its "
                                 f"Data coverage); {mc.where}.")
                 else:
-                    put_code(sh, row, col, "n/a", "No annualised revenue or no market cap for this project (see "
-                             "Summary).")
+                    pend = ctx.config.SERIES_PENDING.get((name, "revenue_usd"))   # R38b: its clear-by date
+                    put_code(sh, row, col, "n/a", (f"{pend}\n\n" if pend and not isinstance(rv, (int, float)) else "")
+                             + "No annualised revenue or no market cap for this project (see Summary).")
             elif src == "@stake_tbill":
                 head = ("Spread over the 3-month T-bill: Staker yield — validator" if arch == 1 else
                         "Spread over the 3-month T-bill: Staker yield — protocol, tokens")

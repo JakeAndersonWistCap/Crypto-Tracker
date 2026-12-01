@@ -53777,3 +53777,156 @@ _wm["r37"]["signer_group"] = (
     _R38 + ": the 104.5M (two 2-of-3 multisigs) inside the 265.37M signer group = the ~266M released-but-not-"
            "circulating gap — off the free float, not subtracted again; INFERRED until World Mobile's feed says whether "
            "their circulating figure includes the group")
+
+
+# =====================================================================================================================
+# ROUND 38b — WORLD MOBILE'S DONE-CHECK CELLS (Jake 2026-12-01: World Mobile the only NOT READY project, 41 cells on his
+# live check). Every flagged cell is computed, or reads a code whose reason carries an allowed class and a clear-by date
+# (done_check.classify: BLOCKED + a date on or after the as-of). docs/r37_world_mobile.md § R38b has the per-cell table.
+# The dates below are REVIEW DATES set in R38b for Jake to confirm, not promises from World Mobile:
+#   WM_LAPTOP_BY  the laptop's Alchemy history run (`python -m fetch.wm_chain --history 2026-09-08 ...`) and the re-dump
+#   WM_FEED_BY    Jake's request to World Mobile for an official feed (circulating basis, Cardano staking, revenue)
+# =====================================================================================================================
+_R38B = "R38b (Jake 2026-12-01)"
+WM_LAPTOP_BY = "2026-12-08"
+WM_FEED_BY = "2027-01-31"
+# the date comes FIRST in every text: a cell's comment can be cut, and done_check reads the date from what is shown
+_WM_FEED_DATE = f"BLOCKED, clears by {WM_FEED_BY} (review date)"
+_WM_LAPTOP_DATE = f"BLOCKED, clears by {WM_LAPTOP_BY} (review date)"
+_WM_FEED = ("Jake is asking World Mobile for an official feed; nothing primary or company-stated on file gives it")
+_WM_LAPTOP = ("read through Alchemy on the laptop (python -m fetch.wm_chain --history 2026-09-08 --history-eth "
+              "2026-09-30; the keyless RPCs failed)")
+
+# (1) CARDANO STAKING IS AN EXPLICIT ZERO DEDUCTION (Jake R38b): World Mobile's Cardano holding rewards are a monthly
+# snapshot of WMTx held in the holder's own wallet — nothing is locked or moved. On file: staking_terms (World Mobile's
+# MiCA whitepaper, worldmobiletoken.com/mica_whitepaper_wmtx.pdf, read 2026-09-15: "monthly snapshot" on Cardano, no
+# lock period) and R37b check (d) (Koios, every WMTx holder decoded: the programme's tokens are in no Cardano script).
+# The "verified wallet" wording is Jake's (relayed R38b); worldmobiletoken.com's staking pages answered HTTP 403 to this
+# tool on 2026-12-01 and were not read. The lock leg is locked_tokens (Locked Staking, Base + Cardano) + the Base
+# programmes (wm_staking_base_tokens); wm_cardano_staking_tokens leaves the float's sum.
+CIRCULATING_ONCHAIN["World Mobile"]["free_float_lock_extra"] = ("wm_staking_base_tokens",)
+WM_CARDANO_STAKING_ZERO = (
+    "Cardano staking: an EXPLICIT 0 deduction (" + _R38B + "): World Mobile's Cardano holding rewards are a monthly "
+    "snapshot of WMTx held in the holder's own wallet — nothing is locked (MiCA whitepaper, "
+    "https://worldmobiletoken.com/mica_whitepaper_wmtx.pdf, read 2026-09-15: 'monthly snapshot', no lock period; R37b "
+    "check (d): the programme's WMTx sit in no Cardano script)")
+FREE_FLOAT_CAVEAT["World Mobile"] = WM_CARDANO_STAKING_ZERO + "\n\n" + FREE_FLOAT_CAVEAT["World Mobile"]
+METRICS["wm_cardano_staking_tokens"]["label"] = (
+    "World Mobile: WMTx in Cardano staking — not a deduction from the free float: " + WM_CARDANO_STAKING_ZERO)
+
+# (2) FDV / TOTAL SUPPLY — THE DECLARED MEASURING-POINT CHANGE. World Mobile's total supply is option C (G7 0a: the chains
+# read + Cardano + the Ethereum holders' supply awaiting re-issue, build_workbook._wm_total_supply_views) from the first
+# day total_supply_gross and wmtx_cardano_supply_tokens are both stored; before it the stored total is CoinGecko's
+# (the 2,000,000,000 cap). FDV = price x that total, and CoinGecko's own FDV on a day with no total of ours — so both
+# series change measuring point at option C's first day. Declared here (the guard still refuses an overlap).
+_wm.setdefault("series_handover", {})["total_supply"] = {
+    "ordered_points": ("coingecko", "derived:option_c"),
+    "why": "CoinGecko's total (the 2B cap) before option C's first day; option C after (G7 0a, Jake 2026-10-19)",
+    "composition_change": "a STEP, not dilution: CoinGecko reads the 2,000,000,000 cap; option C is the WMTX on the chains "
+                          "read + Cardano WMTx + the Ethereum supply awaiting re-issue (total_supply_with_cardano_tokens "
+                          "beside it)",
+    "declared": "2026-12-01", "decided": _R38B}
+_wm["series_handover"]["fdv_usd"] = {
+    "ordered_points": ("coingecko", "derived:price_x_total_supply[coingecko]",
+                       "derived:price_x_total_supply[derived:option_c]"),
+    "why": "price x total_supply across the option-C handover; CoinGecko's own FDV before our first total (as "
+           "GLOBAL_SERIES_HANDOVER fdv_usd)",
+    "composition_change": "the total supply: CoinGecko's 2B cap before, option C after — a SERIES BREAK on the Trajectory",
+    "declared": "2026-12-01", "decided": _R38B}
+
+# (3) HOLDER VALUE (Jake R38b, decision 2): the revenue-funded buyback = the stablecoin the buyback contract SPENT on WMTX
+# (USDC out of 0xDFb7…5BEb on Base, USDT out of it on BNB: a purchase with a stablecoin, by construction), summed on the
+# days BOTH chains are read — never one chain standing for both. The Safe's 4.77M recovery self-mint is never in it (it
+# is no purchase); the Safe has made no stablecoin purchase on file. Credited as a payout to holders (the bought WMTX is
+# held, then paid to stakers — the MiCA whitepaper: revenue buys WMTX "distributed as rewards to node operators and
+# stakers").
+DECLARED_SUM_VIEWS: dict = {}
+DECLARED_SUM_VIEWS[("World Mobile", "wm_buyback_revenue_usd")] = ("wm_buyback_base_usd", "wm_buyback_bsc_usd")
+_wm_metric_b("wm_buyback_revenue_usd", "World Mobile: the revenue-funded buyback, $ per day — stablecoin spent by the "
+             "buyback contract on WMTX, Base (USDC) + BNB Chain (USDT), on the days both chains are read; credited as "
+             "holder value (" + _R38B + ")", "flow", "usd", 1e8, view_only=True)
+HOLDER_VALUE["World Mobile"] = {
+    "distributed_extra": ("wm_buyback_revenue_usd",),
+    "extra_why": "the stablecoin the buyback contract spent on WMTX (Base USDC + BNB USDT, wm_buyback_revenue_usd): "
+                 "bought tokens only; the Safe's recovery self-mint never counts (" + _R38B + ")"}
+
+# (4) SERIES NOT READ YET -> BLOCKED WITH A CLEAR-BY DATE (build_workbook._series_pending_blocks): a series with no row
+# reads this, never a bare "no rows stored". A row stored clears it by itself.
+SERIES_PENDING: dict = {}
+for _m in ("wm_buyback_base_usd", "wm_buyback_bsc_usd", "wm_buyback_base_tokens", "wm_buyback_bsc_tokens",
+           "wm_reward_new_supply_tokens", "wm_reward_revenue_funded_tokens", "wm_reward_untraced_tokens",
+           "wm_recovery_new_supply_tokens", "wm_recovery_mint_tokens"):
+    SERIES_PENDING[("World Mobile", _m)] = f"{_WM_LAPTOP_DATE} — {_m}: " + _WM_LAPTOP
+SERIES_PENDING[("World Mobile", "wm_buyback_revenue_usd")] = (
+    _WM_LAPTOP_DATE + " — the revenue-funded buyback needs BOTH chains on the same days (wm_buyback_base_usd + "
+    "wm_buyback_bsc_usd), " + _WM_LAPTOP + "; if Alchemy's app has BNB Chain off, the BNB leg stays untraced and this "
+    "stays blocked")
+SERIES_PENDING[("World Mobile", "holder_value_revenue_usd")] = SERIES_PENDING[("World Mobile", "wm_buyback_revenue_usd")]
+for _m in ("revenue_usd", "fees_usd", "customer_revenue_usd"):
+    SERIES_PENDING[("World Mobile", _m)] = (
+        f"{_WM_FEED_DATE} — {_m}: World Mobile's revenue is not published per day (DefiLlama tracks no World Mobile "
+        "adapter; the AirNode payouts on file are an A2 supplier payment, not revenue). " + _WM_FEED)
+
+# (5) CP AND KEY TEXTS THAT SAID A MECHANISM IS ABSENT, WHERE IT IS NOT (rule 3): World Mobile pays stakers, has a
+# published vesting and pays AirNode operators — what is missing is the measurement, said with its clear-by date.
+CP_PENDING_TEXT: dict = {
+    ("World Mobile", "SUBSIDY COVER"): (
+        "n/a — " + _WM_FEED_DATE + ": World Mobile's supply-side incentive (b) in WMTX is not traced — the AirNode operator payouts on "
+        "file are stablecoin ($329,160.22 Sep 2026, $341,610.04 Oct 2026; company-stated, manual): an A2 supplier "
+        "payment, not a WMTX outflow; whether WMTX from the 29% node / staking pool reaches AirNode or EarthNode "
+        "operators is for the feed. " + _WM_FEED),
+    ("World Mobile", "UNIFORMITY"): (
+        "n/a — " + _WM_FEED_DATE + ": World Mobile pays stakers (Core, Premier and Locked Staking on Base; Cardano "
+        "holding rewards) but the staker yield is not formed yet: the Base rewards (wm_reward_*) are to be "
+        + _WM_LAPTOP + " (" + _WM_LAPTOP_DATE + "); the Cardano reward payer is not on chain — " + _WM_FEED),
+}
+UNLOCK_LEG_PENDING: dict = {
+    "World Mobile": (
+        _WM_FEED_DATE + " — World Mobile's unlock leg: its non-circulating wallets are not settled (the signer group is "
+        "INFERRED, R38) and only the WM Community Fund vesting is published (wm_vesting_release_tokens, PARTIAL, outflow "
+        "(e) on Summary's total dilution); " + _WM_FEED)}
+
+
+def cp_pending_text(project_name: str, head: str) -> str | None:
+    """R38b: a project's BLOCKED text (with its clear-by date) for a CP cell whose default text names an absent
+    mechanism that exists for the project."""
+    return CP_PENDING_TEXT.get((project_name, head))
+
+
+def unlock_leg_pending(project_name: str) -> str | None:
+    """R38b: the BLOCKED text (with its clear-by date) of a project whose unlock leg exists but is not measured."""
+    return UNLOCK_LEG_PENDING.get(project_name)
+
+
+# (6) THE THREE REVENUE LINES (S13): not split — World Mobile publishes no revenue series. An n/a with its date.
+NOT_YET_SPLIT_PENDING: dict = {
+    "World Mobile": ("n/a — " + _WM_FEED_DATE + ": World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue "
+                     "series — DefiLlama tracks no World Mobile adapter and the company publishes none per day; " + _WM_FEED)}
+_not_yet_split_text_r38 = not_yet_split_text
+
+
+def not_yet_split_text(project_name: str) -> str:   # noqa: F811 — R38b: a project's pending text first
+    return NOT_YET_SPLIT_PENDING.get(project_name) or _not_yet_split_text_r38(project_name)
+
+
+# (7) INSIDER SHARE: the wallet list is PROPOSED in docs/r37_world_mobile.md § R38b, not wired (Jake decides).
+INSIDER_SHARE_ROUTES["World Mobile"]["cell"] = (
+    INSIDER_LIST_NEEDED + _WM_FEED_DATE + " — a World Mobile issuer wallet list is PROPOSED (docs/r37_world_mobile.md § R38b: the two "
+    "2-of-3 multisigs, the signer group, the buyback Safe and contract, the recovery minter and its self-mint "
+    "recipients), not wired; needed: Jake's decision on it, then those wallets crossed with the stakers")
+
+
+# (8) BUYING PRESSURE ON FLOAT (R21's demand side) — the WMTX the buyback contract BOUGHT with a stablecoin (Base +
+# BNB, on the days both chains are read), held then paid to stakers: buying, every day (decision 2: bought with a
+# stablecoin = revenue-funded). free_float.buying_views adds it.
+DECLARED_SUM_VIEWS[("World Mobile", "wm_buyback_bought_tokens")] = ("wm_buyback_base_tokens", "wm_buyback_bsc_tokens")
+_wm_metric_b("wm_buyback_bought_tokens", "World Mobile: WMTX bought per day by the buyback contract with a stablecoin, "
+             "Base + BNB Chain, on the days both chains are read — the buying line of net float pressure (" + _R38B
+             + ")", "flow", "tokens", 1e8, view_only=True)
+SERIES_PENDING[("World Mobile", "wm_buyback_bought_tokens")] = SERIES_PENDING[("World Mobile", "wm_buyback_revenue_usd")]
+SERIES_PENDING[("World Mobile", "float_buying_tokens")] = SERIES_PENDING[("World Mobile", "wm_buyback_revenue_usd")]
+FLOAT_BUYING_BOUGHT: dict = {"World Mobile": "wm_buyback_bought_tokens"}
+# (9) FDV ON ONE ORDER (R38b): CoinGecko's own FDV stands in only BEFORE our first total (the declared handover); a later
+# day without our total — option C needs total_supply_gross and Cardano on the same day — is a hole, never CoinGecko's
+# FDV after ours (which the guard reads as the two legs OVERLAPPING: "measuring point changed")
+FDV_COINGECKO_BEFORE_ONLY = {"World Mobile"}

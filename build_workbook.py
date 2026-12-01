@@ -5589,6 +5589,38 @@ def _derived_leg_views(groups: dict) -> None:
                  "source": "derived:leg[" + " ".join(f"{k:+g}x{m}" for m, k in terms) + "]"}), cols)
 
 
+def _declared_sum_views(groups: dict) -> None:
+    """R38b (config.DECLARED_SUM_VIEWS): a series that is the sum of stored series, on the days EVERY input is held —
+    a day one input is not read has no value (never one input standing for the sum)."""
+    names = {p["name"] for p in scoped_projects()}
+    for (name, metric), inputs in config.DECLARED_SUM_VIEWS.items():
+        if name not in names:
+            continue
+        parts = [_daily(groups.get((name, m))) for m in inputs]
+        if any(s.empty for s in parts):
+            continue
+        idx = parts[0].index
+        for s in parts[1:]:
+            idx = idx.intersection(s.index)
+        if idx.empty:
+            continue
+        v = sum(s.reindex(idx) for s in parts)
+        cols = groups[(name, inputs[0])].columns
+        groups[(name, metric)] = _as_stored(pd.DataFrame(
+            {"date": v.index, "project": name, "metric": metric, "value": v.values, "tier": 2,
+             "source": "derived:sum[" + "+".join(inputs) + "]"}), cols)
+
+
+def _series_pending_blocks(groups: dict) -> None:
+    """R38b (config.SERIES_PENDING): a series with no row that is waiting on a named read reads BLOCKED with that read
+    and its clear-by date, not a bare "no rows stored". A stored row clears it by itself."""
+    names = {p["name"] for p in scoped_projects()}
+    for (name, metric), why in config.SERIES_PENDING.items():
+        g = groups.get((name, metric))
+        if name in names and (g is None or g.empty) and (name, metric) not in _VIEW_BLOCKS:
+            _VIEW_BLOCKS[(name, metric)] = why
+
+
 def _rule_addback_inside(name: str, swc: dict | None) -> bool:
     """R9.2: the project is on the rule and its switch is an add-back IN FORCE — the added-back wallets are already
     inside the set the rule counts in circulating (so they are not added again, and they leave the float once)."""
@@ -6329,6 +6361,10 @@ def _fdv_views(groups: dict) -> None:
             # P5-1C.A3: never a REBUILT CoinGecko FDV day (price x its max) — that is CoinGecko's basis, not the FDV's
             rest = cgd[~cgd["date"].isin(both)
                        & ~cgd["source"].astype(str).map(_measuring_point).map(config.is_supply_rebuild_point)]
+            if name in config.FDV_COINGECKO_BEFORE_ONLY and len(both):
+                # R38b (World Mobile): CoinGecko's FDV fills only the days BEFORE our first total — the declared
+                # handover's order; a later day without our total is a hole, never CoinGecko's FDV in its place
+                rest = rest[rest["date"] < both.min()]
             if not rest.empty:
                 view = pd.concat([view, rest.assign(metric="fdv_usd")[view.columns.intersection(rest.columns)]],
                                  ignore_index=True).sort_values("date")
@@ -9076,6 +9112,7 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
     _ccip_fee_overlap_view(groups)      # G9 K4: CCIP 2.0 fees with Base from the message detail, Arbitrum the check
     _pendle_rate_check(groups)          # G9 N: each Pendle gauge chain's log scan against its sampled rates
     _revenue_from_fees_views(groups)    # G9 N: Plume's revenue = the fees its RewardDistributor receives
+    _declared_sum_views(groups)   # R38b: a declared sum of stored series on the days every input is held
     _holder_value_views(groups)   # Phase 2: revenue-funded holder value, credited vs recorded (LITMUS A)
     _revenue_to_holders_views(groups)   # A3's numerator — credited holder value, the fee burn included (R21b)
     _gross_burn_day_priced_usd_views(groups, asof)    # PR1B.3: $ burn = each day's burn x that day's price, the holder-value basis
@@ -9104,6 +9141,7 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
     _theatre_flag_views(groups, asof)   # R14.B: the financial-theatre flag (config.THEATRE_FLAG), read by CP
     _ending_schedule_views(groups)      # R15: an ending schedule's own falls and its 365 days ahead
     _subsidy_route_end_views(groups, asof)   # R15: a subsidy-targeting route that ended stores no zero, reads STALE
+    _series_pending_blocks(groups)    # R38b: a series not read yet reads BLOCKED with its clear-by date (config)
     COVERED_SETS.clear()
     MEASURED_VS_MODELLED.clear()
     COVERED_SETS.update(_covered_day_sets(groups))   # D6-1: the days each daily flow's rows cover
@@ -12189,6 +12227,7 @@ def a3_burned_note(p: dict) -> str:
           "emissions = " + " + ".join(([f"{lg['rate']} (the rate in force, ÷ days a year)"] if lg["rate"] else [])
                                       + lg["emissions"]))
     un = ("unlocks = unlock_release_tokens (the falls of the non-circulating wallets)" if lg["unlocks"] else
+          config.unlock_leg_pending(name) or          # R38b: the leg exists, not measured — BLOCKED with its date
           "no unlock leg: no non-circulating wallet set is declared for this project (config.unlock_stock_metrics)")
     halt = config.buyback_halt_text(name)          # PR2.3: a halted programme's key is a measured 0, dated
     return (halt + "\n\n" if halt else "") + (
@@ -15455,6 +15494,10 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
                 decl = config.declared_na_text(p["name"], "SUBSIDY COVER")
                 if decl:
                     return decl
+                # R38b: the mechanism exists but is not measured — BLOCKED with its clear-by date
+                pend = config.cp_pending_text(p["name"], "SUBSIDY COVER")
+                if pend:
+                    return pend
                 # NEVER A BLANK (alignment round C3): say what the project's outflows are instead
                 held = [c for c in config.OUTFLOW_CATEGORY_NAMES if config.outflow_metrics(p["name"], c)]
                 return ("n/a — no supply-side incentive (b) series on file; outflows held: "
@@ -15864,6 +15907,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
                         f'"n/a — the staker yield is not a number in this window"),'
                         f'"n/a — the staker yield is not a number in this window")')
         return (config.declared_na_text(p["name"], "UNIFORMITY")       # PR1B.5: a declared reason, with its source
+                or config.cp_pending_text(p["name"], "UNIFORMITY")     # R38b: stakers are paid, the yield not formed
                 or "n/a — no staker yield on this project (nothing is paid to stakers)")
 
     def non_stakers(r, p):
@@ -15918,6 +15962,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
          {"metric": "emissions_tokens", "note_fn": lambda p: config.EMISSIONS_ARE_INCENTIVE_SPEND.get(p["name"], "")}),
         ("Unlocks Q0 (tokens) — releases from the non-circulating wallets",
          lambda r, p: (pull(R.D(r, "unlock_release_tokens", "q0")) if config.has_unlock_leg(p["name"])
+                       else ("n/a — " + config.unlock_leg_pending(p["name"])) if config.unlock_leg_pending(p["name"])
                        else "n/a — no non-circulating wallet set on this project (config.unlock_stock_metrics)"),
          FMT_NUM, "pull", False, {"metric": "unlock_release_tokens"}),
         # ---- SUPPLY LAYERS (item 1) ----
