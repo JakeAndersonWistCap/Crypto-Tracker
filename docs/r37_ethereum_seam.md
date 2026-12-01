@@ -32,3 +32,16 @@ Drift, for the record: Artemis's P2P share of its own settlement rose from 0.80â
 rebuild year with an Artemis year (r19 plan, already said on the cell).
 
 Artemis P2P, 365 days to 2026-08-25: $6,088.2bn.
+
+## R38 (Jake's store, 2026-12-01)
+
+- **Confirmed:** our BigQuery P2P (`eth_settlement:bigquery:p2p`, Artemis method rebuilt) is stored for every day
+  2026-05-28..2026-11-29 (186 of 186). On the 90 common days with Artemis's P2P CSV it reads **$1,436.7bn vs
+  $1,339.4bn = +7.27%**, as implied above (+7.2%). Artemis's `settlement_volume_usd` ends 2026-08-25.
+- **`python token_metrics.py --seed eth_p2p_validation` is redundant now. It is dropped from the laptop block.**
+  - It reads only the weeks with an unheld day (`EthP2PBigQuery.pieces`: complete Monday..Sunday weeks from
+    2026-05-28 holding a day without an ETH row). With 186 of 186 days held there are none, and the validation
+    window is already done.
+  - So it would run two dry runs (free), read nothing (0 GB), and print the store-only weekly validation of the
+    rebuild against Artemis's settlement to 2026-08-25 (every complete week within Â±10%).
+  - The routine daily run keeps doing the weekly top-up (the newest complete week).
