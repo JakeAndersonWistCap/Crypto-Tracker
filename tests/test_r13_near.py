@@ -139,6 +139,13 @@ def test_1_the_approval_alone_does_not_start_it_from_the_daily_run(stage, capsys
 
 def test_1_the_command_alone_does_not_start_it_and_both_together_do(stage, capsys, monkeypatch):
     coi, day_list, started = stage
+    # a month-bound approval (R14): judged on a fixed mid-month day, so "older than the day list" never crosses a month
+    # boundary on the 1st (the wall clock is not the subject here)
+    pin = pd.Timestamp("2026-11-15").date()
+    monkeypatch.setattr(sys.modules[__name__], "_today", lambda: pin)
+    _ref = config.near_stage2_refusal
+    monkeypatch.setattr(config, "near_stage2_refusal",
+                        lambda ec, today, s1, approval=None: _ref(ec, pin, s1, approval))
     _save_day_list(day_list, str(_today()))
     monkeypatch.setattr(sys, "argv", ["check_offline_items.py", "near_stage2"])
     coi.main()                                                                  # the command, no approval
