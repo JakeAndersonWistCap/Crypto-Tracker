@@ -338,7 +338,8 @@ class NearBigQuery:
         return int(client.query(sql, job_config=cfg).total_bytes_processed or 0)
 
     def _run(self, client, what: str, sql: str, params: dict, spec: dict, st: dict, out, name: str,
-             backfill: bool = False, topup_days: int = 0, hard_cap: int | None = None, billed: bool = False):
+             backfill: bool = False, topup_days: int = 0, hard_cap: int | None = None, billed: bool = False,
+             extra_reserve: int = 0, extra_why: str = ""):
         """Rows, or None with the reason logged. Dry run, budget, then the job capped at its dry run.
         A BACKFILL query may only spend what the month's top-up reserve leaves (_reserve).
         R12.5: `hard_cap` is the condition a one-off read was approved under (bytes): a dry run over it is NOT RUN,
@@ -346,7 +347,10 @@ class NearBigQuery:
         R22: `billed` is the one-shot billed history (bigquery_backfill.py, only once Jake's billing is confirmed on):
         the free tier's monthly budget and the top-up reserve do not hold it (its own 4 TB total does, through
         hard_cap), and its bytes go to st["ledger_billed"], not the free-tier ledger, so the daily reads keep their
-        month."""
+        month.
+        R38: `extra_reserve` (bytes) is held back beside the top-up reserve for a BACKFILL — a NEAR history chunk passes
+        the rest of the month's OTHER daily reads on the same ledger (Ethereum's weekly P2P read, NEAR's small reads),
+        so history never takes the room those need; `extra_why` says how it was computed."""
         try:
             est = self._dry(client, sql, params, spec)
         except Exception as e:  # noqa: BLE001
@@ -372,11 +376,13 @@ class NearBigQuery:
             if reserve is None:
                 out.skipped(SOURCE, name, f"{what}: BACKFILL HELD — {why}", TIER)
                 return None
-            room = int(spec["monthly_budget_bytes"]) - used - reserve
+            room = int(spec["monthly_budget_bytes"]) - used - reserve - int(extra_reserve or 0)
             if est > room:
+                more = (f" and the other daily reads' reserve ({int(extra_reserve) / 1e9:,.1f} GB: {extra_why})"
+                        if extra_reserve else "")
                 out.skipped(SOURCE, name, f"{what}: BACKFILL HELD — dry run {est / 1e9:,.1f} GB is more than the "
                                           f"{max(room, 0) / 1e9:,.1f} GB left for backfill after the top-up reserve "
-                                          f"({reserve / 1e9:,.1f} GB: {why}); resumes next month", TIER)
+                                          f"({reserve / 1e9:,.1f} GB: {why}){more}; resumes next month", TIER)
                 return None
         if not billed and used + est > int(spec["monthly_budget_bytes"]):
             out.skipped(SOURCE, name, f"{what}: dry run {est / 1e9:,.1f} GB would take {month} to "
@@ -825,7 +831,8 @@ class NearBigQuery:
         if prog.done:
             prog.flush(final=True)
 
-    def history_chunk(self, client, spec, st, out, name, d0, d1, hard_cap: int, billed: bool = False) -> dict | None:
+    def history_chunk(self, client, spec, st, out, name, d0, d1, hard_cap: int, billed: bool = False,
+                      extra_reserve: int = 0, extra_why: str = "") -> dict | None:
         """R18 (Jake 2026-11-24): ONE CHUNK OF P2P HISTORY BEFORE THE STORED RUN — the same SQL and token list as the
         daily read, over [d0, d1], as a BACKFILL (the month's budget, the per-query cap and the top-up reserve apply)
         under `hard_cap`, the bytes the month's approval allows. NEVER CALLED BY run(): only near_p2p_history.py's
@@ -853,7 +860,8 @@ class NearBigQuery:
         before = self._run_bytes
         rows = self._run(client, what, _sql("bigquery_p2p_daily.sql"),
                          {"d0": pd.Timestamp(d0).date(), "d1": pd.Timestamp(d1).date(), "tokens": toks}, spec, st, out,
-                         name, backfill=True, hard_cap=int(hard_cap), billed=billed)
+                         name, backfill=True, hard_cap=int(hard_cap), billed=billed,
+                         extra_reserve=0 if billed else int(extra_reserve or 0), extra_why=extra_why)
         oneshot = billed
         if rows is None:
             return None

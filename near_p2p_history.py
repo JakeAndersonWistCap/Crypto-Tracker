@@ -3,7 +3,11 @@
 
     python near_p2p_history.py plan     [--chunks-per-month 1]   the plan table from the state and config. No network.
     python near_p2p_history.py dry-run                           the NEXT chunk's BigQuery dry run: bytes only, free
-    python near_p2p_history.py run                               the NEXT chunk - only under this month's dated approval
+    python near_p2p_history.py run                               the NEXT chunk - only under this month's dated approval;
+                                                                 R38: with `chunks: "fit"` in it, the next older chunks
+                                                                 one after another while each fits the month's room
+    python near_p2p_history.py plan --fit [--used-gb 119.4]      R38: newest first back to the floor, as many chunks a
+                                                                 month as fit after the daily reads and the reserves
     python near_p2p_history.py gaps [--db metrics.db] [--dry-run]  R23, READ-ONLY: the missing P2P days since 2025-12-29,
                                                                  what they cost, the dry-run commands, settlement ranges
     python near_p2p_history.py probe --days 2026-02-14..2026-02-18  R30, DRY RUNS ONLY (free): per day, plus one control
@@ -144,6 +148,34 @@ def reserve_gb(today: dt.date, topup_gb_per_day: float, margin: float) -> float:
     return (last - today.day) * float(topup_gb_per_day) * float(margin)
 
 
+def daily_reads_gb_per_day(cfg: dict) -> float:
+    """R38: what the daily run reads on the same ledger besides NEAR's P2P top-up (which _reserve already holds), GB a
+    day: Ethereum's weekly P2P read spread over its week, plus NEAR's small daily reads. 0 when not declared."""
+    d = cfg.get("daily_reads") or {}
+    every = float(d.get("eth_every_days") or 7)
+    return float(d.get("eth_weekly_gb") or 0.0) / every + float(d.get("near_small_gb_per_day") or 0.0)
+
+
+def daily_reads_reserve_gb(today, cfg: dict, margin: float) -> float:
+    """R38: the room a history chunk leaves for the rest of the month's OTHER daily reads (beside NEAR's top-up
+    reserve): days left after today x daily_reads_gb_per_day x the margin — the same shape as the top-up reserve."""
+    d = _day(today)
+    last = calendar.monthrange(d.year, d.month)[1]
+    return (last - d.day) * daily_reads_gb_per_day(cfg) * float(margin)
+
+
+def next_history_chunk(held, today, floor, min_days: int = 7, window_days: int = 365):
+    """R38: (chunk, after_window) — the chunk the history command takes next. While the daily run still owes days
+    inside its own trailing window (window_holes), those days are the DAILY run's, never history's: the history chunk
+    is then the one before the window's first day, and after_window is True (`run` still waits for the daily run).
+    Otherwise it is next_chunk(held)."""
+    if window_holes(held, today, window_days):
+        lo = _day(today) - dt.timedelta(days=int(window_days))
+        older = [d for d in ({_day(x) for x in held} - {None}) if d < lo]
+        return chunk_before(lo, _day(floor), min_days, max(older) if older else None), True
+    return next_chunk(held, floor, min_days), False
+
+
 def refusal(explicit_command: bool, today, approval: dict, chunk, gb: float, done_this_month: int,
             cfg: dict) -> str | None:
     """None when the chunk may start, else why not (one line, with what to approve and the GB). `explicit_command` is
@@ -186,6 +218,10 @@ def refusal(explicit_command: bool, today, approval: dict, chunk, gb: float, don
         return (f"the chunk {what} is over the {float(cap):,.1f} GB the approval allows (max_gb) — a new decision "
                 f"for Jake; {ask}")
     allowed = a.get("chunks", cfg.get("chunks_per_month", 1))
+    if allowed == "fit":
+        # R38: the approval covers as many chunks as fit this month: each one's own dry run is held to the month's room
+        # (budget - used - NEAR's top-up reserve - the other daily reads' reserve) and to max_gb by the adapter
+        return None
     if allowed is None:
         # R20 (Jake 2026-11-24): an approval that names no count covers the COMBINED SCHEDULE's count for its month
         # (config.BIGQUERY_SCHEDULE: 1, 2, 2, 3 ...); a month outside the schedule keeps chunks_per_month
@@ -220,11 +256,11 @@ def combined_plan(r0, cfg: dict, margin: float = 1.2, max_query_gb: float = 400.
 
 
 def plan(r0, cfg: dict, budget_gb: float = 900.0, margin: float = 1.2, max_query_gb: float = 400.0,
-         chunks_per_month: int | None = None, months_cap: int = 60) -> dict:
+         chunks_per_month: int | None = None, months_cap: int = 60, to_floor: bool = False) -> dict:
     """The schedule from a stored run that starts at r0: one row a run-month from cfg.first_run_month, the run on the 1st.
     A month takes up to `chunks_per_month` chunks while each fits what the month has left: budget - the top-up reserve -
     cfg.other_gb (what else the ledger is known to carry: every month, and named months) - the chunks already taken, and the per-query cap. It
-    stops once the key has formed. Returns {"rows", "formed_on", "without", "total_gb"}; a row is {"run_month", "run_on",
+    stops once the key has formed (R38: `to_floor` keeps going to the floor). Returns {"rows", "formed_on", "without", "total_gb"}; a row is {"run_month", "run_on",
     "chunks": [(d0, d1, days, gb)], "gb", "room_gb", "left_gb", "r0", "key_on"}."""
     r0 = _day(r0)
     floor, kd = _day(cfg["floor"]), int(cfg["key_days"])
@@ -233,7 +269,7 @@ def plan(r0, cfg: dict, budget_gb: float = 900.0, margin: float = 1.2, max_query
     without = r0 + dt.timedelta(days=kd)
     formed, rows = without, []
     for _ in range(int(months_cap)):
-        if r0 + dt.timedelta(days=kd) <= R - dt.timedelta(days=1):
+        if not to_floor and r0 + dt.timedelta(days=kd) <= R - dt.timedelta(days=1):
             break                                              # formed on the data the run of R already holds
         other = cfg.get("other_gb") or {}
         room = (float(budget_gb) - reserve_gb(R, cfg["topup_gb_per_day"], margin) - float(other.get("every_month", 0))
@@ -241,7 +277,7 @@ def plan(r0, cfg: dict, budget_gb: float = 900.0, margin: float = 1.2, max_query
         took, spent = [], 0.0
         # R20: a month's count from the combined schedule (cfg.chunks_by_month) unless the caller fixed one
         per_m = per if chunks_per_month is not None else int((cfg.get("chunks_by_month") or {}).get(f"{R:%Y-%m}", per))
-        while len(took) < per_m and r0 + dt.timedelta(days=kd) > R - dt.timedelta(days=1):
+        while len(took) < per_m and (to_floor or r0 + dt.timedelta(days=kd) > R - dt.timedelta(days=1)):
             c = chunk_before(r0, floor, int(cfg["min_chunk_days"]))
             if c is None:
                 break
@@ -261,6 +297,23 @@ def plan(r0, cfg: dict, budget_gb: float = 900.0, margin: float = 1.2, max_query
     while rows and not rows[-1]["chunks"]:
         rows.pop()                                             # trailing months that read nothing
     return {"rows": rows, "formed_on": formed, "without": without, "total_gb": sum(r["gb"] for r in rows)}
+
+
+def fit_plan(r0, cfg: dict, budget_gb: float, margin: float = 1.2, max_query_gb: float = 400.0,
+             first_month: str | None = None, used_gb: float = 0.0, window_owed_gb: float = 0.0) -> dict:
+    """R38: NEAR's history newest first back to the floor, AS MANY whole chunks a month as fit. A month's room =
+    budget - NEAR's top-up reserve (days left after the 1st x topup_gb_per_day x margin) - the other daily reads
+    (days left x daily_reads_gb_per_day x margin) - in the first month, what the ledger has already used and what the
+    daily run still owes inside its own window. Ethereum's HISTORY pieces are not in it (they are their own command,
+    run by hand; a month that runs them has that much less room — the ledger decides at run time)."""
+    first = str(first_month or cfg["first_run_month"])
+    R, other = dt.date.fromisoformat(first + "-01"), {}
+    for _ in range(60):                                          # each month's own length
+        other[f"{R:%Y-%m}"] = daily_reads_reserve_gb(R, cfg, margin)
+        R = _next_month(R)
+    other[first] += float(used_gb) + float(window_owed_gb)
+    return plan(r0, {**cfg, "first_run_month": first, "other_gb": other, "chunks_by_month": {}}, budget_gb, margin,
+                max_query_gb, chunks_per_month=99, to_floor=True)
 
 
 def plan_lines(p: dict) -> list:
@@ -320,7 +373,23 @@ def _status(cfg: dict, st: dict, today: dt.date) -> tuple:
 
 
 # ----- commands -------------------------------------------------------------------------------------------------------
-def cmd_plan(per: int | None) -> int:
+def _ledger_gb(st: dict, today: dt.date) -> float:
+    return int((st.get("ledger") or {}).get(f"{today:%Y-%m}", 0)) / 1e9
+
+
+def _history_room(nb, spec: dict, st: dict, cfg: dict, today: dt.date) -> tuple:
+    """R38: (room_gb or None, reserve_gb, other_gb, how) — what a history chunk may take this month by the ledger in the
+    state: budget - used - NEAR's top-up reserve (the adapter's own _reserve) - the other daily reads' reserve.
+    room None when the top-up reserve is not known yet (the adapter then holds every backfill)."""
+    reserve, how = nb._reserve(spec, st)
+    other = daily_reads_reserve_gb(today, cfg, float(spec["topup_reserve_margin"]))
+    if reserve is None:
+        return None, None, other, how
+    room = int(spec["monthly_budget_bytes"]) / 1e9 - _ledger_gb(st, today) - reserve / 1e9 - other
+    return room, reserve / 1e9, other, how
+
+
+def cmd_plan(per: int | None, fit: bool = False, used_gb: float | None = None) -> int:
     config, nb, _p, spec = _near()
     cfg = config.NEAR_P2P_HISTORY
     st = nb._load()
@@ -334,17 +403,38 @@ def cmd_plan(per: int | None) -> int:
     else:
         print(f"  held: {len(held)} day(s); the hole-free run starts {r0}; the key forms on {key_forms_on(held)} as it stands")
     budget = int(spec["monthly_budget_bytes"]) / 1e9
+    margin, maxq = float(spec["topup_reserve_margin"]), int(spec["max_bytes_per_query"]) / 1e9
+    if fit:
+        # R38: from this month (or the first run month), the daily run's own window first, then as many whole chunks
+        # a month as fit — newest first to the floor
+        first = max(f"{today:%Y-%m}", str(cfg["first_run_month"]))
+        used = _ledger_gb(st, today) if used_gb is None else float(used_gb)
+        owed = window_holes(held, today, int(spec["days"])) if held else []
+        lo = today - dt.timedelta(days=int(spec["days"]))
+        start = min(r0, lo) if owed else r0
+        owed_gb = len(owed) * float(cfg["est_gb_per_day"])
+        if not held:                                   # no state here: the window chunk the plan already names
+            owed_gb = float((cfg.get("other_gb") or {}).get(first, 0.0))
+        print(f"\n  R38 — AS MANY CHUNKS A MONTH AS FIT, newest first to the floor {cfg['floor']} (budget {budget:,.0f} GB; "
+              f"{first} has used {used:,.1f} GB"
+              + (f"; the daily run still owes {len(owed)} day(s) of its own window, about {owed_gb:,.1f} GB, "
+                 f"so history starts before {start}" if owed else "") + ")")
+        print(f"  each month's room = {budget:,.0f} - NEAR's top-up reserve ({cfg['topup_gb_per_day']} GB a day x "
+              f"{margin:g} x days left) - the other daily reads ({daily_reads_gb_per_day(cfg):.3f} GB a day x {margin:g} "
+              f"x days left: Ethereum's weekly P2P read, NEAR's small reads); history at {cfg['est_gb_per_day']} GB a "
+              f"day — an ESTIMATE before 2025-11-28, each chunk's own free dry run replaces it")
+        for line in plan_lines(fit_plan(start, cfg, budget, margin, maxq, first, used, owed_gb)):
+            print(line)
+        return 0
     if not per:
         print(f"\n  THE COMBINED SCHEDULE (R20, config.BIGQUERY_SCHEDULE; budget "
               f"{config.BIGQUERY_SCHEDULE['budget_gb']:,.0f} GB, Ethereum's scheduled history taken out of each month):")
-        for line in plan_lines(combined_plan(r0, cfg, float(spec["topup_reserve_margin"]),
-                                             int(spec["max_bytes_per_query"]) / 1e9)):
+        for line in plan_lines(combined_plan(r0, cfg, margin, maxq)):
             print(line)
     for n in ([per] if per else [1, 2, 3]):
         print(f"\n  {n} chunk(s) a month — {cfg['est_gb_per_day']} GB a day of history ({cfg['est_source']}); top-up "
               f"{cfg['topup_gb_per_day']} GB a day x {spec['topup_reserve_margin']}; budget {budget:,.0f} GB:")
-        for line in plan_lines(plan(r0, cfg, budget, float(spec["topup_reserve_margin"]),
-                                    int(spec["max_bytes_per_query"]) / 1e9, n)):
+        for line in plan_lines(plan(r0, cfg, budget, margin, maxq, n)):
             print(line)
     if not held:
         print("\n  NEXT: the daily run's own P2P read comes first (`python token_metrics.py --project Near`)")
@@ -358,10 +448,14 @@ def cmd_dry_run() -> int:
     config, nb, _p, spec = _near()
     cfg = config.NEAR_P2P_HISTORY
     st = nb._load()
-    held, c, gb = _status(cfg, st, _today())
+    today = _today()
+    held = list((st.get("days") or {}))
+    c, after_window = (next_history_chunk(held, today, cfg["floor"], int(cfg["min_chunk_days"]), int(spec["days"]))
+                       if held else (None, False))
     if c is None:
         print("NOTHING TO DRY-RUN — no P2P day is held yet, or the history is held back to the floor " + cfg["floor"])
         return 0
+    gb = est_gb(c[0], c[1], cfg["est_gb_per_day"])
     client, why = nb._client(spec)
     if client is None:
         print(f"NOT RUN — {why}")
@@ -370,7 +464,20 @@ def cmd_dry_run() -> int:
     toks = (st.get("tokens") or {}).get("list") or list(spec["seed_tokens"])
     n = nb._dry(client, _sql(cfg["sql"]), {"d0": c[0], "d1": c[1], "tokens": toks}, spec)
     print(f"DRY RUN (free, nothing billed) p2p HISTORY {c[0]}..{c[1]}: {n / 1e9:,.2f} GB (the estimate was {gb:,.1f} GB)")
+    owed_gb = 0.0
+    if after_window:
+        holes = window_holes(held, today, int(spec["days"]))
+        owed_gb = len(holes) * float(cfg["est_gb_per_day"])
+        print(f"  first: the daily run owes {len(holes)} day(s) of its own window ({holes[0]}..{holes[-1]}, about "
+              f"{owed_gb:,.1f} GB, an estimate) — `python token_metrics.py --project Near` reads them; `run` waits "
+              f"for that")
     print("  " + nb._quota_line(spec, st))
+    room, _res, other, _how = _history_room(nb, spec, st, cfg, today)
+    if room is not None:
+        room -= owed_gb
+        print(f"  R38 room for history this month: {max(room, 0):,.1f} GB (after the other daily reads' reserve "
+              f"{other:,.1f} GB" + (f" and the daily run's window, about {owed_gb:,.1f} GB" if owed_gb else "")
+              + f") — this chunk {'FITS' if n / 1e9 <= room else 'DOES NOT FIT: it waits for next month'}")
     print(f"  to run it: approve at least {int(n / 1e9) + 1} GB (config.NEAR_P2P_HISTORY_APPROVAL max_gb), then `{cfg['command']}`")
     return 0
 
@@ -382,52 +489,61 @@ def cmd_run(db: Path, explicit: bool = True) -> int:
     st.setdefault("ledger", {})
     st.setdefault("days", {})
     today = _today()
-    held, c, gb = _status(cfg, st, today)
-    if not held:
-        print("NEAR P2P HISTORY NOT RUN — no P2P day is held in the state: the daily run's own read comes first "
-              "(`python token_metrics.py --project Near`). Nothing billed.")
-        return 0
-    why = refusal(explicit, today, config.NEAR_P2P_HISTORY_APPROVAL, c, gb, done_in_month(st, today), cfg)
-    if why is not None:
-        print(f"NEAR P2P HISTORY NOT RUN — {why}. Nothing billed; no BigQuery call was made.")
-        return 0
-    holes = window_holes(held, today, int(spec["days"]))
-    if holes:
-        print(f"NEAR P2P HISTORY NOT RUN — the daily run still owes {len(holes)} day(s) inside its own 365-day window "
-              f"({holes[0]}..{holes[-1]}); it reads them first (`python token_metrics.py --project Near`). Nothing billed.")
-        return 0
-    try:
-        gaps = store_gaps(db, c[0], c[1])
-    except sqlite3.Error as e:
-        print(f"NEAR P2P HISTORY NOT RUN — the store {db} could not be read ({e}): the chunk's days cannot be checked "
-              f"for NEAR's price and the DEX leg. Nothing billed.")
-        return 0
-    if gaps:
-        print("NEAR P2P HISTORY NOT RUN — the store holds no "
-              + " and no ".join(f"{m} on {len(v)} of the chunk's days ({v[0]}..{v[-1]})" for m, v in gaps.items())
-              + f": the chunk {c[0]}..{c[1]} would bill about {gb:,.1f} GB and form no settlement day there. Run "
-                "`python token_metrics.py --project Near` and look again. Nothing billed.")
-        return 0
-    a = config.NEAR_P2P_HISTORY_APPROVAL
-    print(f"APPROVED by {a['approved_by']} on {a['approved_on']} up to {float(a['max_gb']):,.1f} GB a chunk "
-          f"(config.NEAR_P2P_HISTORY_APPROVAL) and started by its command: p2p HISTORY {c[0]}..{c[1]}")
-    client, why = nb._client(spec)
-    if client is None:
-        print(f"NOT RUN — {why}")
-        return 2
-    from fetch.base import FetchOutput
-    out = FetchOutput()
-    res = nb.history_chunk(client, spec, st, out, p["name"], c[0], c[1], int(float(a["max_gb"]) * 1e9))
-    for e in out.log:
-        print(f"  {e.status}: {e.message}")
-    print("  " + nb._quota_line(spec, st))
-    if res is None:
-        return 1
-    held2 = list(st["days"])
-    print(f"KEPT {res['days']} day(s) {res['d0']}..{res['d1']}, {res['billed'] / 1e9:,.2f} GB billed. The stored run "
-          f"now starts {run_start(held2)}; the key forms on {key_forms_on(held2, cfg['key_days'])} once "
-          f"`python token_metrics.py --project Near` has valued and stored these days.")
-    return 0
+    kept = 0
+    while True:                                   # R38: the next older chunk while the approval covers it and it fits
+        held, c, gb = _status(cfg, st, today)
+        if not held:
+            print("NEAR P2P HISTORY NOT RUN — no P2P day is held in the state: the daily run's own read comes first "
+                  "(`python token_metrics.py --project Near`). Nothing billed.")
+            return 0
+        why = refusal(explicit, today, config.NEAR_P2P_HISTORY_APPROVAL, c, gb, done_in_month(st, today), cfg)
+        if why is not None:
+            print(f"NEAR P2P HISTORY {'STOPS' if kept else 'NOT RUN'} — {why}. "
+                  f"{'No further BigQuery call.' if kept else 'Nothing billed; no BigQuery call was made.'}")
+            return 0
+        holes = window_holes(held, today, int(spec["days"]))
+        if holes:
+            print(f"NEAR P2P HISTORY NOT RUN — the daily run still owes {len(holes)} day(s) inside its own 365-day "
+                  f"window ({holes[0]}..{holes[-1]}); it reads them first (`python token_metrics.py --project Near`). "
+                  f"Nothing billed.")
+            return 0
+        try:
+            gaps = store_gaps(db, c[0], c[1])
+        except sqlite3.Error as e:
+            print(f"NEAR P2P HISTORY NOT RUN — the store {db} could not be read ({e}): the chunk's days cannot be "
+                  f"checked for NEAR's price and the DEX leg. Nothing billed.")
+            return 0
+        if gaps:
+            print("NEAR P2P HISTORY NOT RUN — the store holds no "
+                  + " and no ".join(f"{m} on {len(v)} of the chunk's days ({v[0]}..{v[-1]})" for m, v in gaps.items())
+                  + f": the chunk {c[0]}..{c[1]} would bill about {gb:,.1f} GB and form no settlement day there. Run "
+                    "`python token_metrics.py --project Near` and look again. Nothing billed.")
+            return 0
+        a = config.NEAR_P2P_HISTORY_APPROVAL
+        print(f"APPROVED by {a['approved_by']} on {a['approved_on']} up to {float(a['max_gb']):,.1f} GB a chunk "
+              f"(config.NEAR_P2P_HISTORY_APPROVAL) and started by its command: p2p HISTORY {c[0]}..{c[1]}")
+        client, why = nb._client(spec)
+        if client is None:
+            print(f"NOT RUN — {why}")
+            return 2
+        from fetch.base import FetchOutput
+        out = FetchOutput()
+        # R38: beside NEAR's top-up reserve, the rest of the month's OTHER daily reads stay reserved
+        other = daily_reads_reserve_gb(today, cfg, float(spec["topup_reserve_margin"]))
+        res = nb.history_chunk(client, spec, st, out, p["name"], c[0], c[1], int(float(a["max_gb"]) * 1e9),
+                               extra_reserve=int(other * 1e9),
+                               extra_why=f"days left x {daily_reads_gb_per_day(cfg):.3f} GB a day x "
+                                         f"{float(spec['topup_reserve_margin']):g} (config.NEAR_P2P_HISTORY daily_reads)")
+        for e in out.log:
+            print(f"  {e.status}: {e.message}")
+        print("  " + nb._quota_line(spec, st))
+        if res is None:
+            return 0 if kept else 1
+        kept += 1
+        held2 = list(st["days"])
+        print(f"KEPT {res['days']} day(s) {res['d0']}..{res['d1']}, {res['billed'] / 1e9:,.2f} GB billed. The stored "
+              f"run now starts {run_start(held2)}; the key forms on {key_forms_on(held2, cfg['key_days'])} once "
+              f"`python token_metrics.py --project Near` has valued and stored these days.")
 
 
 # ----- gaps (R23, read-only) ------------------------------------------------------------------------------------------
@@ -1330,6 +1446,9 @@ def main(argv=None) -> int:
     ap.add_argument("--scan", default=None, help="probe: DAY,DAY,... ONE guarded billed read per day (R32): rows and "
                                                  "NEAR by deposit format, old vs new day total")
     ap.add_argument("--chunks-per-month", type=int, default=None, help="plan: show this schedule only")
+    ap.add_argument("--fit", action="store_true", help="plan: R38, as many chunks a month as fit, back to the floor")
+    ap.add_argument("--used-gb", type=float, default=None,
+                    help="plan --fit: this month's ledger use so far (default: the state's ledger)")
     ap.add_argument("--db", default=str(ROOT / "metrics.db"))
     ap.add_argument("--dry-run", action="store_true", dest="gaps_dry",
                     help="gaps: also BigQuery-dry-run each missing range (free; needs Jake's login)")
@@ -1345,7 +1464,7 @@ def main(argv=None) -> int:
     if a.mode == "gaps":
         return cmd_gaps(Path(a.db), a.gaps_dry)
     if a.mode == "plan":
-        return cmd_plan(a.chunks_per_month)
+        return cmd_plan(a.chunks_per_month, fit=a.fit, used_gb=a.used_gb)
     if a.mode == "dry-run":
         return cmd_dry_run()
     return cmd_run(Path(a.db), explicit=True)
