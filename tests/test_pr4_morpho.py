@@ -35,9 +35,12 @@ def test_0a_maple_is_frozen_with_round_3_and_3bs_moves_declared(built):
     assert config.FROZEN_PROJECTS["Maple"]["baseline"] == "tests/fixtures/frozen_maple.json"
     base = json.loads(pf.baseline_path("Maple").read_text(encoding="utf-8"))
     moves = config.frozen_moves_before_r9("Maple")        # R9.2's moves (the rule) are their own record
-    assert len(base) == 360 and len(moves) == 46
+    # THE FREEZE (2026-11-30) rewrote the baseline from one build (was 360 cells); the round-3 / 3B record stays in config
+    assert len(base) == 377 and len(moves) == 46
     assert all(d["date"] == "2026-11-11" and d["why"].startswith(("PR3.", "PR3B.")) for d in moves.values())
-    assert all(base[k] == pf._norm(d["to"]) for k, d in moves.items())     # the baseline holds every declared value
+    # every recorded cell still in the rewritten baseline holds its LATEST declared value (was: the round's own `to`, on
+    # every cell; a cell renamed away since is not in it)
+    assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
     now = pf.cells(built["audit"], built["reader"], "Maple")
     assert pf.undeclared(base, now, config.FROZEN_MOVES["Maple"]) == []       # every round's record, R9.2's included
 

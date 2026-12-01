@@ -82,7 +82,10 @@ def test_5_the_headers_name_f_and_the_allowance_follows():
 def test_1_ether_fi_is_frozen_with_its_own_baseline_and_no_earlier_record():
     import json
     import project_freeze as pf
-    assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"}
+    # THE FREEZE (2026-11-30): five more frozen on their own baselines (was: == FROZEN_BEFORE_R16 | {"Ether.fi"})
+    new = {p for p, f in config.FROZEN_PROJECTS.items() if f["since"] == "2026-11-30"}
+    assert new == {"Chainlink", "GEODNET", "Ethereum", "Near", "Aethir"}
+    assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"} | new
     base = json.loads(pf.baseline_path("Ether.fi").read_text(encoding="utf-8"))
     assert len(base) > 250 and all(k.startswith(("audit|", "reader|")) for k in base)
     # (R17, speed mode: the "no move declared yet" record pin is dropped — R17.A3 declared Ether.fi's first moves)

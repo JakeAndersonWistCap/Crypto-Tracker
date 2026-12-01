@@ -128,12 +128,14 @@ def test_b_sky_and_hyperliquid_are_frozen_with_their_rounds_moves_on_record():
     # R16: then Ether.fi (was: FROZEN_PROJECTS == FROZEN_BEFORE_R13 | {"Aerodrome"})
     assert set(config.FROZEN_BEFORE_R16) == set(config.FROZEN_BEFORE_R13) | {"Aerodrome"}
     assert len(config.FROZEN_BEFORE_R7D) == 5
-    for p, n, rounds in (("Sky", 482, {"R6", "R7B", "R7C"}), ("Hyperliquid", 616, {"R7", "R7B", "R7C", "R7D"})):
+    # THE FREEZE (2026-11-30) rewrote both baselines from one build (were 482 / 616 cells)
+    for p, n, rounds in (("Sky", 499, {"R6", "R7B", "R7C"}), ("Hyperliquid", 633, {"R7", "R7B", "R7C", "R7D"})):
         base = json.loads(pf.baseline_path(p).read_text(encoding="utf-8"))
         moves = config.frozen_moves_before_r9(p)          # R9.2's moves (the rule) are their own record
         assert len(base) == n and len(moves) > 200
         assert all(d["why"] and d["date"] and "from" in d for d in moves.values())
-        assert all(base[k] == pf._norm(d["to"]) for k, d in moves.items())      # the baseline holds every declared value
+        # every recorded cell still in the rewritten baseline holds its LATEST declared value (was: the round's `to`)
+        assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
         assert {d["why"].split(" ")[0] for d in moves.values()} == rounds
         assert pf.undeclared(base, base, moves) == []
     # the freeze holds from here: a frozen dump is never refreshed again

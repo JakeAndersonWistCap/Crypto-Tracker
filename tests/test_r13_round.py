@@ -189,14 +189,20 @@ def test_a_aerodrome_is_frozen_with_its_rounds_moves_on_record():
     import project_freeze as pf
     # R16: Ether.fi frozen after Aerodrome (was: FROZEN_BEFORE_R13 | {"Aerodrome"})
     assert set(config.FROZEN_BEFORE_R16) == set(config.FROZEN_BEFORE_R13) | {"Aerodrome"} and len(config.FROZEN_BEFORE_R13) == 7
-    assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"}
+    # THE FREEZE (2026-11-30): five more frozen on their own baselines (was: == FROZEN_BEFORE_R16 | {"Ether.fi"})
+    new = {p for p, f in config.FROZEN_PROJECTS.items() if f["since"] == "2026-11-30"}
+    assert new == {"Chainlink", "GEODNET", "Ethereum", "Near", "Aethir"}
+    assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"} | new
     base = json.loads(pf.baseline_path("Aerodrome").read_text(encoding="utf-8"))
     # R16: later rounds' declarations (R16's renamed headers and moves) are left out — the R13 record is 45 cells
     rec = {k: m for k, m in config.FROZEN_MOVES["Aerodrome"].items() if not str(m.get("why", "")).startswith(("R16", "R17", "R18", "R20", "R21", "R28"))}   # R20, R21, R28 (Aerodrome max supply) added
-    assert len(base) == 365 and len(rec) == 45
-    # the record ends on the baseline: every recorded cell's `to` is the frozen value, so nothing is undeclared today
+    # THE FREEZE rewrote the baseline from one build (was 365 cells)
+    assert len(base) == 499 and len(rec) == 45
+    # the record ends on the baseline: every recorded cell still in the rewritten baseline holds its LATEST declared value
+    # (was: every cell's own `to`, absent included — a cell renamed away since is not in the new baseline)
     for k, m in rec.items():
-        assert pf._norm(m["to"]) == base.get(k, "<absent>"), k
+        if k in base:
+            assert pf._norm((m.get("then") or [m])[-1]["to"]) == base[k], k
         assert m["why"].startswith("R") and m["date"] == "2026-11-19"
     assert pf.undeclared(base, dict(base), rec) == []
     # and a later, undeclared change of a frozen Aerodrome cell is caught

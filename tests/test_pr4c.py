@@ -151,6 +151,8 @@ def test_5_morpho_is_frozen_with_round_4_4b_and_4cs_moves_declared(built):
     moves = config.frozen_moves_before_r9("Morpho")       # R9.2's moves (the rule) are their own record
     assert len(base) > 250 and moves
     assert all(d["why"].startswith(("PR4.", "PR4B.", "PR4C.", "PR4F.")) for d in moves.values())   # PR4F.2 moves
-    assert all(base[k] == pf._norm(d["to"]) for k, d in moves.items() if k in base)
+    # THE FREEZE (2026-11-30) rewrote the baseline from one build: a recorded cell in it holds its LATEST declared value
+    # (was: the round's own `to`)
+    assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
     now = pf.cells(built["audit"], built["reader"], "Morpho")
     assert pf.undeclared(base, now, config.FROZEN_MOVES["Morpho"]) == []      # every round's record, R9.2's included

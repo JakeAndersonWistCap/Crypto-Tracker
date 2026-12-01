@@ -62,7 +62,11 @@ def test_no_burn_series_no_inferred_line_and_no_other_project_is_touched():
     assert set(config.S13_INFERRED) == {G}
     for m in ("s13_revenue_inferred_usd", "s13_fees_inferred_usd"):
         assert config.METRICS[m]["only_projects"] == (G,) and config.METRICS[m]["view_only"] is True
-    assert set(config.FROZEN_PROJECTS).isdisjoint(config.S13_INFERRED)
+    # THE FREEZE (2026-11-30): GEODNET is frozen itself now, on its own baseline (which holds the inferred lines) and with
+    # nothing declared before it; no project frozen BEFORE the freeze has an inferred line (was: no frozen project has one)
+    assert {p for p, f in config.FROZEN_PROJECTS.items() if f["since"] < "2026-11-30"}.isdisjoint(config.S13_INFERRED)
+    assert config.FROZEN_PROJECTS[G]["since"] == "2026-11-30"
+    assert all(m["date"] >= "2026-11-30" for m in config.FROZEN_MOVES.get(G, {}).values())
 
 
 # =============================================================================== what the lines say they are

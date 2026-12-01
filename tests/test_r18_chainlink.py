@@ -145,7 +145,10 @@ def test_2_the_reserve_leaves_the_effective_float_once():
     is the only project declared so — no other project's formula changes."""
     holds = [n for n, s in config.RULE_IN.items() if "buyback_fund_balance" in (s.get("off_float") or ())]
     assert holds == [CL]
-    assert not set(holds) & set(config.FROZEN_PROJECTS)
+    # THE FREEZE (2026-11-30): Chainlink is frozen since, on its own baseline (this formula inside it); no project frozen
+    # BEFORE the freeze holds the Reserve in its off-float (was: no frozen project at all)
+    assert not set(holds) & {p for p, f in config.FROZEN_PROJECTS.items() if f["since"] < "2026-11-30"}
+    assert config.FROZEN_PROJECTS[CL]["since"] == "2026-11-30"
     # on the dump: 1,000,000,000 − staked 42,525,190.83 − (Reserve 6,204,681.79 + the 33 233,150,000.10) = 718,120,127
     eff = 1e9 - _dump_series("locked_tokens").iloc[-1] - (_dump_series("buyback_fund_balance").iloc[-1]
                                                           + _dump_series("noncirculating_holding_tokens").iloc[-1])
@@ -586,9 +589,12 @@ def test_1_the_release_stays_on_the_statement_as_a_memo_and_the_reference_reads_
 
 # ===================================================================== nothing frozen moves
 def test_nothing_declared_here_touches_a_frozen_project():
-    assert CL not in config.FROZEN_PROJECTS
+    # THE FREEZE (2026-11-30): Chainlink is frozen since, on its own baseline, with nothing declared before it (was: CL not
+    # in FROZEN_PROJECTS); what this round declared touches no project frozen BEFORE the freeze
+    assert config.FROZEN_PROJECTS[CL]["since"] == "2026-11-30"
+    assert all(m["date"] >= "2026-11-30" for m in config.FROZEN_MOVES.get(CL, {}).values())
     assert set(config.RELEASE_PAID_LATER) == {CL}
-    for n in config.FROZEN_PROJECTS:
+    for n in (p for p, f in config.FROZEN_PROJECTS.items() if f["since"] < "2026-11-30"):
         assert "insider_stake" not in (config.PROJECT_BY_NAME[n].get("reward_vault_rates") or {})
     new = ("issuer_path_holding_tokens", "reward_vault_balance_tokens", "insider_stake_principal_tokens",
            "node_operator_payments_tokens", "node_payments_release_tokens", "issuer_exchange_outflow_tokens",
