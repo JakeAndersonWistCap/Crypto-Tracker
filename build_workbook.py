@@ -11287,7 +11287,7 @@ def _coverage_guard(R: Refs, r: int, legs: list[tuple[str, str, str]], expr: str
         conds.append(f"IFERROR(AND(ISNUMBER({c}),{c}<{RATE_MIN_DAYS}),FALSE)")
         # the leg names its series and window (G10 3c: the audit dates a class C cell from the SHORT leg's first row)
         parts.append(f'"{lab} ({m}, {w}) covers "&IFERROR(IF(ISNUMBER({c}),{c},{n}),"?")&" days of a "&{n}&"-day window'
-                     f'{_holes_text(m, w)}"')
+                     f'{_holes_text(m, w)}"' + _leg_pending_text(m))
     # every further leg against the first (two legs: exactly as before; Aerodrome's net absorption has three since
     # 2026-10-11 — buyback, gauge emissions, rebase)
     if same_span and len(legs) >= 2:
@@ -11301,6 +11301,20 @@ def _coverage_guard(R: Refs, r: int, legs: list[tuple[str, str, str]], expr: str
     if bare:            # nested inside gated()/circular_gated(), which supply the IFERROR and "="
         return f"IF(OR({','.join(conds)}),{msg},{expr})"
     return f"=IF(OR({','.join(conds)}),{msg},IFERROR({expr},{NA}))"
+
+
+def _leg_pending_text(metric: str) -> str:
+    """R39 (config.COVERAGE_LEG_PENDING, keyed by project and leg): '&" — <why, with its clear-by date>"' after a short
+    leg's coverage in a BLOCKED-unequal-coverage text, where the project declares why that leg is short and when it
+    clears; '' for every other project and leg (and on a shifted Trajectory quarter, as _holes_text). Its own string
+    constant: Excel caps one at 255 characters."""
+    name = _PROJECT["name"]
+    if not name or _SHIFT["k"]:
+        return ""
+    why = (getattr(config, "COVERAGE_LEG_PENDING", {}) or {}).get((name, metric))
+    if not why:
+        return ""
+    return '&" — ' + why[:240].replace('"', '""') + '"'
 
 
 def _monthly_window_legs(legs: list, expr: str) -> tuple[list, str]:
