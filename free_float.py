@@ -213,7 +213,9 @@ def views(groups: dict, asof) -> None:
                 for m in ms:
                     s = carried(m)
                     if s is None:
-                        bad.append(f"{m} ({lab}): no rows stored")
+                        # R39 (config.SERIES_PENDING, keyed by project): a component not read yet says so with its
+                        # clear-by date, never a bare "no rows stored"; a project with no entry reads as before
+                        bad.append(f"{m} ({lab}): " + (config.SERIES_PENDING.get((name, m)) or "no rows stored"))
                     elif pd.isna(s.iloc[-1]):
                         bad.append(f"{m} ({lab}): last read {last_read[m].date()}, not within its limit on "
                                    f"{asof.date()}")

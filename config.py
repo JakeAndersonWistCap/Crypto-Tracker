@@ -54093,3 +54093,116 @@ FLOAT_BUYING_BOUGHT: dict = {"World Mobile": "wm_buyback_bought_tokens"}
 # day without our total — option C needs total_supply_gross and Cardano on the same day — is a hole, never CoinGecko's
 # FDV after ours (which the guard reads as the two legs OVERLAPPING: "measuring point changed")
 FDV_COINGECKO_BEFORE_ONLY = {"World Mobile"}
+
+
+# =====================================================================================================================
+# ROUND 39 — AAVE (Jake 2026-12-01: C1 FDV measuring point, C2 the blocked net holder yield, C3 the stake read, C4 / E the
+# n/a cells). docs/r39_aave.md has the per-cell table, the reads and the laptop commands. Every date below is a REVIEW
+# date proposed in R39 for Jake to confirm, never a promise from Aave:
+#   AAVE_LAPTOP_BY  Jake's next run with the R22 reader (fetch/aave_chain.py) storing, the store checks in the doc, the
+#                   total-supply history step (archive_backfill) if he approves it, and a re-dump of fixtures/real_aave.json
+#   AAVE_REVIEW_BY  the decisions and research rounds (Merit $ series, a staker-yield route, an insider list, S13)
+# =====================================================================================================================
+_R39A = "proposed R39 (Jake to confirm)"
+AAVE_LAPTOP_BY = "2026-12-08"
+AAVE_REVIEW_BY = "2027-01-31"
+# the date comes FIRST in every text: a cell's comment can be cut, and done_check reads the date from what is shown
+_AAVE_LAPTOP_DATE = f"BLOCKED, clears by {AAVE_LAPTOP_BY} (review date)"
+_AAVE_REVIEW_DATE = f"BLOCKED, clears by {AAVE_REVIEW_BY} (review date)"
+_AAVE_R22_DUMP = ("read on chain by fetch/aave_chain.py since R22 (keyless); the 2026-10-13 dump predates it — Jake's "
+                  "next run stores it, then a re-dump")
+
+# (1) C1 — TOTAL SUPPLY AND FDV CHANGE MEASURING POINT ONCE, DECLARED. R22 made Aave on-chain first
+# (TOTAL_SUPPLY_ONCHAIN_FIRST, Jake 2026-11-25): from the first run with it, total_supply is AAVE.totalSupply() on
+# Ethereum (chain:ethereum:token, contracts["token"]) and CoinGecko's total goes to total_supply_coingecko; before it the
+# stored total is CoinGecko's. FDV = price x that total (build_workbook._fdv_views), CoinGecko's own FDV before our first
+# total. OLD: CoinGecko's total_supply 16,000,000 (every stored row, 2026-09-11..10-15). NEW: totalSupply() =
+# 16,000,000.000000 AAVE (read 2026-12-01, block 26,537,447, ethereum-rpc.publicnode.com; R22: same at 26,492,057). The
+# supply basis does not move (0.000%); FDV moves only with the price. Reproduced on a scratch store (the dump + the
+# 2026-12-01 reads): "CP Comparability | Total supply (tokens)" BROKEN — measuring_point_changed (chain:ethereum:token,
+# coingecko); FDV's trend SERIES BREAK 2026-12-01. Not reproducible from the repo dump alone (no chain row in it).
+PROJECT_BY_NAME["Aave"].setdefault("series_handover", {})["total_supply"] = {
+    "ordered_points": ("coingecko", "chain:ethereum:token"),
+    "why": "CoinGecko's total supply, then from the first R22 run AAVE.totalSupply() on Ethereum (on-chain first, "
+           "TOTAL_SUPPLY_ONCHAIN_FIRST, Jake 2026-11-25)",
+    "composition_change": "none in quantity: CoinGecko's total is 16,000,000 on every stored day (2026-09-11..10-15) and "
+                          "totalSupply() is 16,000,000.000000 (block 26,537,447, 2026-12-01; no mint function, R22)",
+    # the switch date (TOTAL_SUPPLY_ONCHAIN_FIRST decided_on), so the archive's pre-handover label is unchanged
+    "declared": "2026-11-25", "decided": _R39A}
+PROJECT_BY_NAME["Aave"]["series_handover"]["fdv_usd"] = {
+    "ordered_points": ("coingecko", "derived:price_x_total_supply[coingecko]",
+                       "derived:price_x_total_supply[chain:ethereum:token]"),
+    "why": "price x total_supply across R22's on-chain-first switch: CoinGecko's total (16,000,000) before, "
+           "AAVE.totalSupply() on Ethereum (16,000,000.000000) after; CoinGecko's own FDV before our first total (as "
+           "GLOBAL_SERIES_HANDOVER fdv_usd)",
+    "composition_change": "none in quantity: both totals are 16,000,000 AAVE; CoinGecko's own FDV is its price x 16M at "
+                          "its timestamp (2026-12-01: $1,575,445,279 vs ours 98.47 x 16M = $1,575,520,000, +0.005%)",
+    "declared": "2026-12-01", "decided": _R39A}
+# CoinGecko's own FDV only BEFORE our first total (R38b's hook): a later day without a total of ours (a chain-tier
+# timeout — the dump's run log shows "chain TIER TIMED OUT after 240s" on 11-06, 11-11, 11-12) is a hole, never
+# CoinGecko's FDV after ours, which the guard reads as the two legs OVERLAPPING ("measuring point changed")
+FDV_COINGECKO_BEFORE_ONLY.add("Aave")
+
+# (2) C2 — NET HOLDER YIELD, DILUTION % OF MARKET CAP AND THE A3 KEY are BLOCKED on unequal coverage, and the short leg is
+# NOT holder value: it is the outflows. (e) unlocks = the DECLARED ZERO (UNLOCK_DECLARED_ZERO["Aave"], AaveToken.sol: no
+# vesting), formed only on days total_supply is held (build_workbook._unlock_declared_zero_view: "never where the total
+# itself is unread") — CoinGecko's run days only (9 rows 2026-09-11..09-21 + 10-15; holes from 09-22: Jake's "latest
+# 2026-09-22"), then the chain read daily. (a) = the stkAAVE emission schedule (schedule:config): this store's rows start
+# 2026-08-28 (written before R22 restated the steps from 2025-06-05); the schedule tier rewrites its whole window on the
+# next run. Clears: (a) on the next run; (e) when total_supply covers the 90 days — the laptop's archive_backfill of
+# Aave's total_supply (an existing route, see the doc; needs Jake's decision on CoinGecko's pre-switch rows), else by
+# itself 90 days after the first daily chain total. build_workbook._leg_pending_text adds this after the leg's coverage.
+COVERAGE_LEG_PENDING: dict = {}
+for _m in ("outflow_e_usd", "unlock_release_tokens"):
+    COVERAGE_LEG_PENDING[("Aave", _m)] = (
+        _AAVE_LAPTOP_DATE + ": no AAVE unlocks (a declared 0, AaveToken.sol), formed only on days total_supply is held "
+        "(CoinGecko run days, then the chain read); the laptop's archive_backfill of total_supply fills the window")
+for _m in ("outflow_a_usd", "emissions_tokens"):
+    COVERAGE_LEG_PENDING[("Aave", _m)] = (
+        _AAVE_LAPTOP_DATE + ": the stkAAVE emissions are R22's measured schedule from 2025-06-05; the stored "
+        "schedule:config rows start 2026-08-28 (written before R22) — the next run rewrites the window")
+
+# (3) SERIES NOT IN THIS STORE YET (R38b's hook; free_float names a missing component with it, R39): the R22 stocks and
+# the holder value built from R22's buy scan. A stored row clears each by itself.
+SERIES_PENDING[("Aave", "locked_tokens")] = (
+    _AAVE_LAPTOP_DATE + " — AAVE staked = AAVE.balanceOf(stkAAVE) + the AAVE in staked BPT, " + _AAVE_R22_DUMP
+    + " (2,484,809.16 AAVE at block 26,537,386, 2026-12-01, not stored)")
+SERIES_PENDING[("Aave", "aave_held_buyback_tokens")] = (
+    _AAVE_LAPTOP_DATE + " — the bought AAVE held in the AFC Safe (AAVE + aAAVE), " + _AAVE_R22_DUMP)
+SERIES_PENDING[("Aave", "treasury_holding_tokens")] = (
+    _AAVE_LAPTOP_DATE + " — the DAO's AAVE (Ecosystem Reserve, Collector, TreasurySpoke, swapper, TokenLogic safe), "
+    + _AAVE_R22_DUMP)
+SERIES_PENDING[("Aave", "holder_value_revenue_usd")] = (
+    _AAVE_LAPTOP_DATE + " — Aave's holder value is the buy scan (actual_buyback_tokens, AAVE / aAAVE into the DAO's "
+    "wallets from a swap venue; paused since 19 Apr 2026, a measured 0 on scanned days), " + _AAVE_R22_DUMP)
+
+# (4) C4 — TEXTS THAT SAID A MECHANISM IS ABSENT, WHERE IT IS NOT (rule 3)
+CP_PENDING_TEXT[("Aave", "SUBSIDY COVER")] = (
+    "n/a — " + _AAVE_REVIEW_DATE + ": Aave pays supply-side incentives (b) — Merit (ACI, from Collector allowances to "
+    "the Merit Ahab Safe 0xAA24…594e, AIP 492), the Aave Liquidity Committee (~$125,000 per 30 days, forum t/25597) "
+    "and Merkl campaigns — in GHO, stablecoins and aTokens, not in AAVE (none found in 2026; research/aave/dossier.md "
+    "§1.10). No $ series of them is stored; its route (funding updates or a Merkl read) is Jake's decision")
+CP_PENDING_TEXT[("Aave", "UNIFORMITY")] = (
+    "n/a — " + _AAVE_REVIEW_DATE + ": Aave pays stakers — stkAAVE emissions of 150 AAVE/day from the Ecosystem Reserve "
+    "(assets(stkAAVE).emissionPerSecond x 86,400 = 150.0, block 26,537,386, 2026-12-01; R22's schedule), emissions-"
+    "funded, not revenue. The staker yield (rewards ÷ staked) has no yield route for Aave (VALIDATOR_YIELD / "
+    "PROTOCOL_YIELD), so the ratio is not formed; adding one is Jake's decision")
+
+# (5) E — THE THREE REVENUE LINES (S13), World Mobile's pattern: n/a with its date and the true reason
+NOT_YET_SPLIT_PENDING["Aave"] = (
+    "n/a — " + _AAVE_REVIEW_DATE + ": Aave's three revenue lines (fees, revenue, holder revenue) are not split: "
+    "DefiLlama 'aave' serves all three (fees_usd, revenue_usd, holders_revenue_usd are stored) but no REVENUE_SPLIT "
+    "route is declared for Aave — which line each is, and the holder line's basis (DefiLlama's holders revenue, $0 "
+    "after 2026-06-24, or the on-chain buy scan, paused since 19 Apr 2026), is Aave's own S13 round")
+
+# (6) INSIDER SHARE, World Mobile's pattern: no first-party list, said with its date
+INSIDER_SHARE_ROUTES.setdefault("Aave", {}).update({
+    "stake": "stkAAVE 0x4da2…70f5 + stkABPT + stkAAVE/wstETH BPTv2 (holders by Transfer logs)",
+    "checked": "the DAO's wallets (Ecosystem Reserve, Collector, TreasurySpoke, swapper, TokenLogic safe, AFC Safe) and "
+               "the Aave Labs grant recipient: 0 stkAAVE (research/aave/dossier.md, read 2026-10-27)",
+    "docs": "bgd-labs/aave-address-book (protocol and DAO contracts only); no Aave Labs / founder / service-provider "
+            "staker list published",
+    "needed": "the Aave Labs, founder and service-provider staker addresses, crossed with stkAAVE holders (a Transfer-"
+              "log scan: Alchemy, laptop)",
+    "cell": (INSIDER_LIST_NEEDED + _AAVE_REVIEW_DATE + " — no first-party list of Aave Labs / founder / service-"
+             "provider staker addresses; the DAO wallets and the Aave Labs grant recipient hold 0 stkAAVE")})
