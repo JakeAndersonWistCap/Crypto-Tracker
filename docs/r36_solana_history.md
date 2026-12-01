@@ -70,3 +70,20 @@ first stored read.
    past end date, but it would still be stale.
 3. **Burn handover tolerance.** Recommend keeping ±10% per day and NOT PASSED as the honest description. Our read
    runs 4.7% below Artemis over the year.
+
+## R37 — why the burns overlap reads NOT PASSED at a 0.953 sum ratio (Jake 2026-12-01)
+
+The check (`build_workbook.handover_overlap`, the same one every declared handover uses) is **per day, worst day**:
+it passes only if at least `min_days` (30) common days exist AND **every** common day's gap is within ±10%. The 0.953
+is the ratio of the two 364-day SUMS, which the check never tests. On the 364 common days (2025-11-27..2026-11-25):
+mean daily gap −4.77% (sd 3.65 pts), **20 days outside ±10%**, worst −22.16% on 2026-02-05 (others: 01-31 −17.2%,
+10-26 −14.7%, 02-22 −14.5%, 01-18 −13.7%). The outliers cluster on volatile-price days, which fits our leg's basis
+(DefiLlama's USD ÷ the day's price) against Artemis's SOL count.
+
+Not a bug. Checked: (1) the dates line up. Same-day comparison gives the tightest fit (worst 22.2%, 20 days out);
+shifting ours a day either way makes it much worse (worst 49.7% / 76.2%, 77–78 days out). (2) By month our sum is
+0.928–0.991 of Artemis's, rising over time (Nov-2026 0.991). (3) The worst 7-day window is −12.0%.
+
+Fix made: only the cell text. The Solana spec sets `report_sums`, so the cell now also says the sum ratio, the mean
+daily gap and how many days broke ±10%, and that the test is per day. The ±10% bound, the per-day rule and the
+NOT PASSED verdict are unchanged.

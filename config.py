@@ -52853,7 +52853,7 @@ PROJECT_BY_NAME["Solana"].setdefault("series_handover", {}).update({
         "overlap": {"a": "solana_burn_artemis_tokens", "a_label": "Artemis Burns Native",
                     "b": "gross_burn_tokens", "b_point": "derived:defillama_burned_fee_revenue/price",
                     "b_label": "our read: DefiLlama burned-fee revenue ÷ price",
-                    "tolerance_pct": 10.0, "min_days": 30,
+                    "tolerance_pct": 10.0, "min_days": 30, "report_sums": True,
                     "if_not_passed": "two measuring points of one burn (Artemis counts SOL burned; ours converts "
                                      "DefiLlama's USD at the day's price) — a change of basis at the seam, not a flow"},
     },

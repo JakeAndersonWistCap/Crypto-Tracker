@@ -2653,6 +2653,13 @@ def handover_overlap(groups: dict, project: str, spec: dict) -> dict:
             per_day = (f"; mean gap {gap.mean():+.2f}% — worst days "
                        + ", ".join(f"{d.strftime('%Y-%m-%d')} {gap[d]:+.2f}%" for d in worst5)
                        + (f"; {len(outside)} day(s) outside ±{tol:g}%" if outside else ""))
+    if spec.get("report_sums") and not span:   # R37 (Solana burns): the test is EVERY day within ±tol, so a sum ratio
+        # inside ±tol can sit beside NOT PASSED — the cell says both, and how many days broke it; the bound is unchanged
+        out["mean_gap"], out["sum_ratio"] = float(gap.mean()), float(b[common].sum() / a[common].sum())
+        out["days_outside"] = int((gap.abs() > tol).sum())
+        per_day = (f"; summed over the {len(common)} days {lb} is {out['sum_ratio']:.3f}x {la}, mean daily gap "
+                   f"{gap.mean():+.2f}%; {out['days_outside']} day(s) outside ±{tol:g}% (the test is per day: every "
+                   f"common day must be within ±{tol:g}%, not the sum)")
     out["text"] = (f"OVERLAP CHECK {'PASSED' if out['passed'] else 'NOT PASSED'}: {lb} vs {la} on "
                    f"{len(common)} common day(s){on} — {last.date()}: {b[last]:,.6g} vs {a[last]:,.6g} "
                    f"({gap[last]:+.2f}%); worst {gap[worst]:+.2f}% on {worst.date()}{per_day}; "
