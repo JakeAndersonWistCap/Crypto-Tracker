@@ -54545,3 +54545,133 @@ INSIDER_SHARE_ROUTES["Pyth"] = {
             "vault: RULE_IN Pyth) but no stake account's owner is crossed with them, and no primary source names the "
             "genesis lockup's 379 holders as insiders; needed: Jake's list, then fetch/pyth_chain.py's position owners "
             "crossed with it"}
+
+
+# ===== ROUND 40 — FROZEN (Jake 2026-12-02: items 4, 5 and 10 approved; docs/r40_frozen.md) =====
+# ITEM 4. NEAR'S REVISABLE WINDOW TO 2027-04-30, NARROWED AND WIDENED (docs/r39_show_me.md F5). The P2P history lands in
+# monthly chunks over the Jan-Mar 2027 runs (Apr if December takes one chunk; docs/r38_near_backfill.md). The old pattern
+# lapsed 2026-12-31, and (a) it also freed six DefiLlama DEX / perps throughput cells the backfill never touches, and
+# (b) it missed the two A1 keys the backfill moves. It now covers 21 cells on the baseline (tests/fixtures/frozen_near.json):
+# the 19 settlement / P2P / NRR cells that are not throughput or DEX volume, plus reader Summary "Archetype key" and reader
+# A1 "Key: change vs previous quarter". After the last chunk: rewrite the NEAR baseline (Jake's call) and let it lapse.
+_R40FZ_NEAR_WHY = ("NEAR's P2P leg (p2p_transfer_volume_usd) is backfilled backwards to the floor 2024-12-10 in monthly "
+                   "chunks over the Jan-Mar 2027 runs (Apr if December took one chunk; docs/r38_near_backfill.md); each "
+                   "chunk moves the settlement / NRR cells and their forms-on dates and, at the floor, NEAR's A1 key")
+FROZEN_REVISABLE["Near"] = [{
+    "pattern": r"(?i)^(?!.*throughput)(?!.*DEX volume).*(p2p|settlement|\bNRR\b)"
+               r"|^reader\|Summary\|Archetype key$|^reader\|A1 Infrastructure\|Key: change vs previous quarter$",
+    "series": "p2p_transfer_volume_usd (the settlement / NRR cells built on it, and NEAR's A1 key)",
+    "why": _R40FZ_NEAR_WHY, "until": "2027-04-30",
+    "decided": "Jake 2026-12-02 (R40 item 4: extend to 2027-04-30 with the 21-cell pattern of R39 F5)",
+    "was": {"pattern": r"(?i)p2p|settlement|\bNRR\b", "until": "2026-12-31"}}]
+
+# ITEM 5. ETHER.FI: sETHFI IS ADDITIVE ACROSS CHAINS. It moves by burn-and-mint through the vault's LayerZero Teller
+# (docs/r39_show_me.md F2): a bridged share is burned on Ethereum and minted on the L2, and the mainnet lockbox and Teller
+# hold 0 sETHFI. The SAME five legs R14.4's stake view reads (MULTICHAIN_STAKE) now also replace the project's own
+# series, from the first day every leg and the Accountant rate are held:
+#   locked_tokens            = Ethereum + Arbitrum + Base + Optimism + Scroll shares
+#   locked_tokens_underlying = those shares x the Accountant's getRate()
+# Before that day the stored mainnet reads stand (a declared handover, below). No new method: the existing view
+# (build_workbook._multichain_stake_views) writes them from the legs it already reads, so the stake is never summed twice.
+_R40FZ_EF_DECIDED = "Jake 2026-12-02 (R40 item 5: sETHFI is additive across chains; sum the five chains' shares)"
+MULTICHAIN_STAKE["Ether.fi"]["into"] = {
+    "locked_tokens": ("shares", "derived:sethfi_shares_five_chains"),
+    "locked_tokens_underlying": ("staked", MULTICHAIN_STAKE["Ether.fi"]["points"][1])}
+_EF14["series_handover"]["locked_tokens"] = {
+    "ordered_points": ("chain:ethereum:sethfi_shares", "derived:sethfi_shares_five_chains"),
+    "why": "R40 item 5: sETHFI shares on all five chains (burn-and-mint, additive: R39 F2) from the first day every L2 "
+           "leg and the Accountant rate are stored; before that day, the mainnet sETHFI.totalSupply() read",
+    "composition_change": "WIDENS: + the Arbitrum / Base / Optimism / Scroll shares (29.58M on 2026-12-01: 84.04M -> "
+                          "113.63M shares)",
+    "declared": "2026-12-02", "decided": _R40FZ_EF_DECIDED}
+_EF14["series_handover"]["locked_tokens_underlying"] = {
+    "ordered_points": ("chain:ethereum:sethfi", MULTICHAIN_STAKE["Ether.fi"]["points"][1]),
+    "why": "R40 item 5: the five chains' sETHFI shares x the vault Accountant's getRate() (one vault, one rate on every "
+           "chain) from the first day every leg is stored; before that day, ETHFI.balanceOf(sETHFI) on Ethereum",
+    "composition_change": "WIDENS and changes basis: the ETHFI the mainnet vault holds (106.52M on 2026-12-01) -> all "
+                          "five chains' shares x the Accountant rate (113.63M x 1.2072 = 137.17M ETHFI, which also "
+                          "counts the vault's strategy positions)",
+    "declared": "2026-12-02", "decided": _R40FZ_EF_DECIDED}
+# The share read is now a declared leg of a whole figure, so it is not partial: the Review Queue's supply_partial row on
+# locked_tokens stops. contracts.sethfi (the mainnet ETHFI.balanceOf read, stored as locked_tokens_underlying) keeps its
+# flag, because that stored read is still mainnet-only.
+_EF14["contracts"]["sethfi_shares"]["supply_is_partial"] = False
+_EF14["contracts"]["sethfi_shares"]["partial_reason_was"] = _EF14["contracts"]["sethfi_shares"].pop("partial_reason", None)
+_EF14["contracts"]["sethfi_shares"]["r40_note"] = (
+    "R40 item 5 (Jake 2026-12-02): this is the mainnet leg of locked_tokens = the five chains' shares (MULTICHAIN_STAKE "
+    "into). E4's 'not summed' is superseded by R39 F2 (burn-and-mint: the L2 shares are additive)")
+
+# ITEM 10. THE REVIEW QUEUE ANSWERS THAT EXPIRED 2026-11-30, RENEWED WITH THE CORRECTED WORDING (docs/r38_review_renewals.md,
+# docs/r39_show_me.md F1; store values from Jake's r38_review_rows.py --days 3 of 2026-12-02). Appended: the expired
+# entries stay on record, and config.review_answered skips them by `until`. NOT RENEWED (docs/r40_frozen.md):
+#  - Ether.fi locked_tokens supply_partial: item 5 above drops the flag, so the row is no longer raised;
+#  - Uniswap circulating_supply onchain_vs_coingecko: the old entry asked for a re-check by 11-30 against CoinGecko's live
+#    figure; neither that nor Jake's store row is readable here. Renew after Jake's paste-back.
+# UNTIL: 2027-03-31 (one quarter: standing labels whose cause is structural); Aethir's circulating 2027-01-31 (ours moves
+# to a new schedule row every month, and the answer holds only while CoinGecko stays on the May 2026 row).
+_R40FZ_UNTIL = "2027-03-31"
+_R40FZ_DECIDED = "Jake 2026-12-02 (R40 item 10: renew with the corrected wording of R39 F1)"
+REVIEW_ANSWERED.extend([{**e, "decided": _R40FZ_DECIDED} for e in (
+    {"project": "Ether.fi", "metric": "locked_tokens_underlying", "reason": "supply_partial", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "a standing PARTIAL label on the STORED read: ETHFI.balanceOf(sETHFI) on Ethereum only (106,517,317 on "
+            "2026-12-01). It leaves out the ETHFI the four L2 sETHFI vaults hold (25,973,266 on 2026-12-01, R39 F2). From "
+            "R40 the workbook's locked_tokens_underlying is the five chains' shares x the Accountant rate from the first "
+            "day every leg is held (113,626,144 x 1.2072 = 137.2M ETHFI on 2026-12-01); the label stays on the fetch read"},
+    {"project": "Aethir", "metric": "circulating_supply", "reason": "onchain_vs_coingecko", "until": "2027-01-31",
+     "decision": "ACCEPT",
+     "why": "both are Aethir's published EMISSION SCHEDULE: ours 25,544,173,917 on 2026-12-01 is the Dec 2026 row of "
+            "docs.aethir.com ath-circulating-supply (the dashboard's athCirculatingSupply; Nov 24,798,862,034); "
+            "CoinGecko's 20,128,764,593 is the May 2026 row, unchanged since May (Jake's store 2026-11-29..12-01): "
+            "+26.90%. Neither is an on-chain measurement; ours stands. If CoinGecko leaves 20,128,764,593 or ours leaves "
+            "a schedule row, this answer no longer describes the pair: re-read (r38_review_rows.py)"},
+    {"project": "Aethir", "metric": "locked_tokens_wrapper", "reason": "supply_partial", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "a standing PARTIAL label: ATH in the Ethereum staking wrapper only (826,103,366 on 2026-12-01; read on chain "
+            "that day 826,104,594, equal to veAethir.totalSupply()). It EXCLUDES the EigenLayer ATH Vault 0x3cFc… "
+            "(totalDeposited 766,214,393 = eATH 550.4M on Ethereum + 215.8M on Arbitrum; strategy 773.3M ATH, read "
+            "2026-12-01), still NOT WIRED: which of its figures is 'staked' is not established"},
+    {"project": "Aethir", "metric": "total_supply", "reason": "supply_partial", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "a standing PARTIAL label on the 42,000,000,000 read on Ethereum (2026-12-01). Arbitrum's 2,926,955,935 is "
+            "backed by the Axelar escrow (2,926,966,323). Solana's 18,438,555,445 has no identified Ethereum escrow, so "
+            "42bn is the Ethereum figure, not a proven all-chain total"},
+    {"project": "World Mobile", "metric": "total_supply_gross", "reason": "out_of_bounds", "until": _R40FZ_UNTIL,
+     "decision": "REJECT",
+     "why": "rejected correctly: the Arbitrum + BNB + Base + Solana sum 309,857,600 (2026-12-01), even with Cardano's "
+            "650,808,703, is 960.7M, below the curve floor 1.42bn. The un-reissued legitimate Ethereum supply (G6-1a: "
+            "1,013,930,149 before the exploit less the re-issue) sits outside every leg. Withheld until World Mobile "
+            "publishes its re-issue ledger / official feed (R37b) or Jake decides G6-1a. Never a lower floor"},
+    {"project": "World Mobile", "metric": "total_supply_gross", "reason": "supply_partial", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "a standing PARTIAL label: Arbitrum + BNB + Base + Solana only (309,857,600 on 2026-12-01). Cardano-native "
+            "WMTx (650,808,703, read separately as wmtx_cardano_supply_tokens) and the un-reissued legitimate Ethereum "
+            "supply (G6-1a) are outside it. The figure is REJECTED by its bound (the out_of_bounds row) and not stored"},
+    {"project": "Hyperliquid", "metric": "gross_burn_tokens", "reason": "supply_partial", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "a standing PARTIAL label on a LEG: the Assistance Fund's buy-and-burn only (burned, R21b; 24,074.95 HYPE on "
+            "2026-12-01). The whole burn is total_burn_tokens = this + the Core burns (3,299.17 on 12-01) + the HyperEVM "
+            "zero-address priority fees (375.33 on 12-01; 323,333 HYPE cumulative). The HyperEVM base-fee burn has no "
+            "address and is not read"},
+    {"project": "Maple", "metric": "treasury_holding_tokens_chain", "reason": "supply_partial", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "a standing PARTIAL label: SYRUP at the daoMultisig 0xd6d4…a196 only (42,290,111 on 2026-12-01, unchanged "
+            "since 2026-10-13). Maple's transparency page is the primary treasury figure (77,660,000 on the 10-13 dump; "
+            "80,600,000 on 2026-10-26 in Jake's store); the page counts wallets Maple does not name, so this one address "
+            "is a labelled reference"},
+    {"project": "GEODNET", "metric": "circulating_supply", "reason": "flat_supply", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "CoinGecko's GEODNET circulating is a rarely updated figure: on the 2026-10-13 dump it sat at 462,370,402.62 "
+            "from 10-05 to 10-11 and stepped to 460,548,399.54 on 10-12 (the old answer's '462,548,399.54' misprinted "
+            "it). config.MOVES_DAILY says GEODNET's circulating moves daily (~100K GEOD released from the mining "
+            "wallets), so each flat day raises this row. CoinGecko's figure is recorded, never the judge: GEODNET's "
+            "circulating is on-chain, established on the bridge reconciliation (CIRCULATING_ONCHAIN, ratios_use onchain)"},
+    {"project": "Near", "metric": "circulating_supply", "reason": "impossible_relation", "until": _R40FZ_UNTIL,
+     "decision": "ACCEPT",
+     "why": "the KNOWN PROVIDER ISSUE (OPEN_QUESTIONS, answered 2026-09-28): CoinGecko's own circulating and total, from "
+            "one response, cross by a few dozen NEAR. On the 2026-10-13 dump: circulating 1,308,578,114 against total "
+            "1,308,578,092 on 10-10 (+22, 1.7e-8); the queue row of 10-12 reads 1,308,756,943 against 1,308,756,891 "
+            "(+52, 4.0e-8); on 10-12 and 10-13 the stored pair is the other way round. The check's tolerance stays zero "
+            "(an identity). Neither CoinGecko figure judges a NEAR cell: NEAR's circulating is the lockup rule "
+            "(CIRCULATING_ONCHAIN first_party, no CoinGecko fallback). A gap beyond a few hundred NEAR is not this issue"},
+)])

@@ -5346,6 +5346,23 @@ def _multichain_stake_views(groups: dict) -> None:
         cols = next(g.columns for (n_, _m), g in groups.items() if n_ == name and g is not None and not g.empty)
         v = pd.concat(parts, ignore_index=True)
         groups[(name, spec["metric"])] = _as_stored(v.assign(project=name, metric=spec["metric"], tier=2), cols)
+        # R40 item 5 (Jake 2026-12-02, config MULTICHAIN_STAKE[...]["into"]): the same five-chain legs ALSO replace the
+        # project's own share / asset series from the first day every leg is held (a declared handover, series_handover);
+        # the stored rows before that day stand. Computed from the legs read above, so the stake is never summed twice.
+        into = spec.get("into") or {}
+        if into and idx is not None and len(idx):
+            shares = sum(s.reindex(idx) for s in legs[:-1])
+            vals = {"shares": shares, "staked": shares * legs[-1].reindex(idx)}
+            for target, (kind, point) in into.items():
+                g = groups.get((name, target))
+                dates = idx
+                if g is not None and not g.empty and not pd.api.types.is_datetime64_any_dtype(g["date"]):
+                    dates = idx.strftime("%Y-%m-%d")
+                add = _as_stored(pd.DataFrame({"date": dates, "project": name, "metric": target,
+                                               "value": vals[kind].values, "tier": 2, "source": point}), cols)
+                if g is not None and not g.empty:
+                    add = pd.concat([g[pd.to_datetime(g["date"]) < idx.min()], add], ignore_index=True)
+                groups[(name, target)] = add
 
 
 def _set_sum_views(groups: dict) -> None:
