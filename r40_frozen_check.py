@@ -75,8 +75,11 @@ def main() -> None:
         return (t / n) if t is not None and n else None
 
     rv, a_, b_ = rate("revenue_total_usd"), rate("outflow_a_usd"), rate("outflow_b_usd")
-    for label, den in (("as now: (b) = MPC payouts", b_),
-                       ("alternative: (b) = validator rewards (a) + MPC payouts", (a_ + b_) if a_ is not None
+    # R41 decision 9: on a workbook built from R41 on, outflow_b_usd IS validator rewards + MPC payouts and there is no
+    # outflow_a_usd row (the first line is then the decided figure; the other two print "not found")
+    for label, den in (("as built: (b) = outflow_b_usd (R41 on: validator rewards + MPC payouts; before: MPC payouts)",
+                        b_),
+                       ("pre-R41 workbook: (b) = validator rewards (a) + MPC payouts", (a_ + b_) if a_ is not None
                         and b_ is not None else None),
                        ("validator rewards alone (a bound only: MPC adds to it)", a_)):
         if rv is None or den is None or den == 0:

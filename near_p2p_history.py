@@ -17,6 +17,12 @@
                                                                  the native rows by deposit format (yocto / display),
                                                                  old vs new totals, plus a whole-row dump (its own read)
     python near_p2p_history.py probe --scan DAY,DAY,... [--yes]   R32: ONE billed read a day, yocto vs display sums
+    python near_p2p_history.py ledger                            R41, READ-ONLY: the ONE shared BigQuery ledger (NEAR +
+                                                                 Ethereum + every other reader of near-bq.json) by month,
+                                                                 with the dated corrections; writes nothing
+    python near_p2p_history.py coverage [--db metrics.db]        R41, READ-ONLY: p2p_transfer_volume_usd, dex_volume_usd,
+                                                                 price_usd and the settlement days (both legs) - first,
+                                                                 last, count, holes - and the forms-on dates
     python near_p2p_history.py restate --from 2026-02-06 --to 2026-02-28 [--yes]  R33: ONE guarded billed read a day
                                                                  of the whole P2P query; with --yes the state and the
                                                                  store (a hole stored, a changed day RESTATED, declared
@@ -381,6 +387,7 @@ def _history_room(nb, spec: dict, st: dict, cfg: dict, today: dt.date) -> tuple:
     """R38: (room_gb or None, reserve_gb, other_gb, how) — what a history chunk may take this month by the ledger in the
     state: budget - used - NEAR's top-up reserve (the adapter's own _reserve) - the other daily reads' reserve.
     room None when the top-up reserve is not known yet (the adapter then holds every backfill)."""
+    nb._sync_ledger(st)                                # R41: the shared ledger, every writer's bytes
     reserve, how = nb._reserve(spec, st)
     other = daily_reads_reserve_gb(today, cfg, float(spec["topup_reserve_margin"]))
     if reserve is None:
@@ -544,6 +551,124 @@ def cmd_run(db: Path, explicit: bool = True) -> int:
         print(f"KEPT {res['days']} day(s) {res['d0']}..{res['d1']}, {res['billed'] / 1e9:,.2f} GB billed. The stored "
               f"run now starts {run_start(held2)}; the key forms on {key_forms_on(held2, cfg['key_days'])} once "
               f"`python token_metrics.py --project Near` has valued and stored these days.")
+
+
+# ----- R41: the shared ledger and the store's coverage (read-only) -----------------------------------------------------
+def cmd_ledger() -> int:
+    """R41 (fix 13), READ-ONLY: the one shared ledger in <logcache>/near-bq.json, month by month. The state is loaded
+    as every reader loads it (the dated corrections of config.BQ_LEDGER_CORRECTIONS applied in memory) and NEVER saved:
+    the file is written by the next BigQuery run, not by this command."""
+    config, nb, _p, spec = _near()
+    from fetch.near_bigquery import ledger_corrections
+    raw = nb._disk() or {}
+    st = nb._load()
+    budget = int(spec["monthly_budget_bytes"]) / 1e9
+    print(f"BIGQUERY LEDGER (one shared ledger: NEAR P2P / top-ups / history, Ethereum P2P, every reader of the state) "
+          f"- {nb._path()} - READ-ONLY, nothing written")
+    print(f"  budget {budget:,.0f} GB a month (free tier 1,099.5 GB)")
+    led, raw_led = st.get("ledger") or {}, raw.get("ledger") or {}
+    for m in sorted(set(led) | set(raw_led)):
+        a, b = int(raw_led.get(m, 0)) / 1e9, int(led.get(m, 0)) / 1e9
+        print(f"  {m}: {b:,.2f} GB used" + (f"  (the file reads {a:,.2f} GB; corrected on the next run's load)"
+                                          if abs(a - b) > 1e-9 else "") + f"; left {budget - b:,.2f} GB")
+    billed = raw.get("ledger_billed") or {}
+    for m in sorted(billed):
+        print(f"  {m}: {int(billed[m]) / 1e9:,.2f} GB on the one-shot BILLED history (outside the free-tier ledger)")
+    for c in ledger_corrections():
+        rec = (st.get("ledger_corrections") or {}).get(str(c["id"]))
+        on_file = str(c["id"]) in (raw.get("ledger_corrections") or {})
+        print(f"\n  CORRECTION {c['id']} ({c.get('decided')}): {c['month']} set to {float(c['set_gb']):,.2f} GB as of "
+              f"{c.get('as_of')}\n    = {c.get('parts')}\n    why: {c.get('why')}")
+        if rec is None:
+            print(f"    NOT APPLIED: the file's {c['month']} figure, "
+                  f"{int(raw_led.get(c['month'], 0)) / 1e9:,.2f} GB, is below every line the runs printed "
+                  f"({', '.join(f'{x:g}' for x in c.get('lines_gb') or ())} GB) - nothing is guessed; paste this back")
+            continue
+        print(f"    {'RECORDED in the file' if on_file else 'applied in memory (recorded by the next BigQuery run)'}: "
+              f"the file read {rec['state_was_gb']:,.2f} GB = the {rec['matched_line_gb']:g} GB line + "
+              f"{rec['after_line_gb']:,.2f} GB billed after it -> {rec['set_gb']:,.2f} + {rec['after_line_gb']:,.2f} = "
+              f"{(rec['set_gb'] + rec['after_line_gb']):,.2f} GB")
+    # the held days the two tiers keep in the same file: before R41 a stale whole-state write by one tier could drop the
+    # other's (NEAR's 2025-12-02..12-28 if Ethereum's copy was written last) - the next daily run would read them again
+    print("\n  HELD DAYS IN THE STATE (what the next run treats as read):")
+    for lab, days in (("NEAR P2P (days)", (raw.get("days") or {})),
+                      ("Ethereum P2P (eth_p2p.days)", ((raw.get("eth_p2p") or {}).get("days") or {}))):
+        for line in _coverage_lines(lab, [d for d in (_day(x) for x in days) if d is not None]):
+            print("  " + line)
+    month = f"{_today():%Y-%m}"
+    reserve, how = nb._reserve(spec, st)
+    used = int(led.get(month, 0)) / 1e9
+    if reserve is not None:
+        cfg = config.NEAR_P2P_HISTORY
+        other = daily_reads_reserve_gb(_today(), cfg, float(spec["topup_reserve_margin"]))
+        print(f"\n  {month}: used {used:,.2f} GB; NEAR top-up reserve {reserve / 1e9:,.1f} GB ({how}); the other daily "
+              f"reads {other:,.1f} GB -> room for NEAR history {max(budget - used - reserve / 1e9 - other, 0):,.1f} GB")
+    else:
+        print(f"\n  {month}: used {used:,.2f} GB; top-up reserve UNKNOWN ({how})")
+    return 0
+
+
+def _coverage_lines(name: str, days: list) -> list:
+    if not days:
+        return [f"  {name}: NO ROWS"]
+    ds = sorted(days)
+    holes = [d for d in _days(ds[0], ds[-1]) if d not in set(ds)]
+    out = [f"  {name}: first {ds[0]}, last {ds[-1]}, {len(ds)} day(s) held, {len(holes)} hole(s)"]
+    if holes:
+        runs, a = [], holes[0]
+        for x, y in zip(holes, holes[1:] + [None]):
+            if y is None or (y - x).days != 1:
+                runs.append(f"{a}..{x}" if a != x else f"{a}")
+                a = y
+        out.append("    holes: " + ", ".join(runs[:40]) + (" ..." if len(runs) > 40 else ""))
+    return out
+
+
+def cmd_coverage(db: Path, project: str = "Near") -> int:
+    """R41 (fix 11), READ-ONLY (metrics.db opened mode=ro): the two settlement legs, the price and the settlement days
+    (a day only where DEX and P2P both hold), with r0 (the hole-free run back from the newest settlement day) and the
+    forms-on dates as the build computes them (reader._settlement_forms_on / build_workbook._settlement_history_marker,
+    R41's read lag included)."""
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        got = {}
+        for m in ("p2p_transfer_volume_usd", "dex_volume_usd", "price_usd", "circulating_supply"):
+            got[m] = sorted({dt.date.fromisoformat(r[0]) for r in con.execute(
+                "SELECT DISTINCT substr(date,1,10) FROM metrics WHERE project=? AND metric=? AND value IS NOT NULL",
+                (project, m))})
+    finally:
+        con.close()
+    print(f"{project} SETTLEMENT COVERAGE - {db} (read-only)")
+    for m in ("p2p_transfer_volume_usd", "dex_volume_usd", "price_usd", "circulating_supply"):
+        for line in _coverage_lines(m, got[m]):
+            print(line)
+    both = sorted(set(got["p2p_transfer_volume_usd"]) & set(got["dex_volume_usd"]))
+    for line in _coverage_lines("settlement days (DEX and P2P both held)", both):
+        print(line)
+    if not both:
+        return 0
+    r0, last = run_start(both), both[-1]
+    s_day, k_day = r0 + dt.timedelta(days=364), r0 + dt.timedelta(days=729)
+    print(f"  hole-free run back from {last}: r0 {r0} ({(last - r0).days + 1} days)")
+    w0 = last - dt.timedelta(days=364)
+    missing = [d for d in _days(w0, last) if d not in set(both)]
+    print(f"  the 365-day window ending {last} ({w0}..{last}) misses {len(missing)} day(s)"
+          + (f": {', '.join(str(d) for d in missing[:10])}" + (" ..." if len(missing) > 10 else "") if missing else
+             " - the sum forms"))
+    import pandas as pd
+    import reader
+    px = got["price_usd"][-1] if got["price_usd"] else None
+    ci = got["circulating_supply"][-1] if got["circulating_supply"] else None
+    for lab, f_day, ref, rl in (("365-day sum (NRR on settlement)", s_day, px, "price_usd"),
+                                ("1-year key", k_day, ci, "circulating_supply")):
+        if ref is None:
+            print(f"  {lab}: data day {f_day}; no {rl} row - no date")
+            continue
+        on = pd.Timestamp(reader.forms_on_when_read(project, pd.Timestamp(f_day), pd.Timestamp(last),
+                                                    pd.Timestamp(ref))).date()
+        print(f"  {lab}: its data day is {f_day}; {rl} is held to {ref}; it forms on {on}"
+              + (f" (read lag {(ref - last).days} day(s): R41)" if on != f_day else ""))
+    return 0
 
 
 # ----- gaps (R23, read-only) ------------------------------------------------------------------------------------------
@@ -1016,7 +1141,7 @@ def _guarded_read(nb, client, sql, params, spec, st, say, what, cap, yes, out_li
         print(t)
     est = nb._dry(client, sql, params, spec)
     month = str(dt.date.today())[:7]
-    used = int(st["ledger"].get(month, 0))
+    used = nb.month_used(st, month)                   # R41: the shared ledger (every writer's bytes)
     reserve, _rwhy = nb._reserve(spec, st)
     room = int(spec["monthly_budget_bytes"]) - used - (reserve or 0)
     fits = reserve is not None and est <= room and est <= cap
@@ -1435,7 +1560,7 @@ def cmd_restate(db: Path, d_from: str, d_to: str, yes: bool, ctx=None) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps", "probe", "restate"))
+    ap.add_argument("mode", choices=("plan", "dry-run", "run", "gaps", "probe", "restate", "ledger", "coverage"))
     ap.add_argument("--from", dest="d_from", default="2026-02-06", help="restate: first day (R33)")
     ap.add_argument("--to", dest="d_to", default="2026-02-28", help="restate: last day (R33)")
     ap.add_argument("--days", default="2026-02-14..2026-02-18", help="probe: YYYY-MM-DD..YYYY-MM-DD (dry runs only)")
@@ -1463,6 +1588,10 @@ def main(argv=None) -> int:
         return cmd_restate(Path(a.db), a.d_from, a.d_to, a.yes)
     if a.mode == "gaps":
         return cmd_gaps(Path(a.db), a.gaps_dry)
+    if a.mode == "ledger":
+        return cmd_ledger()
+    if a.mode == "coverage":
+        return cmd_coverage(Path(a.db))
     if a.mode == "plan":
         return cmd_plan(a.chunks_per_month, fit=a.fit, used_gb=a.used_gb)
     if a.mode == "dry-run":
@@ -1474,7 +1603,7 @@ if __name__ == "__main__":
     import progress                                    # stdout line-buffered when piped (2026-10-11)
     progress.line_buffered()
     try:
-        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
     sys.exit(main())
