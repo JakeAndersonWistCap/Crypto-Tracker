@@ -22,6 +22,9 @@ SERIES = ("locked_tokens", "trac_publish_fees_tokens", "fees_usd", "revenue_usd"
 
 
 def main() -> int:
+    import sys                                   # noqa: PLC0415
+    if hasattr(sys.stdout, "reconfigure"):      # R40: utf-8 on Windows PowerShell 5.1 (cp1252 crashed on '\u2212')
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--db", default="metrics.db")
     a = ap.parse_args()

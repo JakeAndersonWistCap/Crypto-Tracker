@@ -41,6 +41,9 @@ def _tables(con) -> set[str]:
 
 
 def main() -> None:
+    import sys                                   # noqa: PLC0415
+    if hasattr(sys.stdout, "reconfigure"):      # R40: utf-8 on Windows PowerShell 5.1 (cp1252 crashed on '\u2212')
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--db", default="metrics.db")
     ap.add_argument("--days", type=int, default=5, help="stored days to print per series (default 5)")

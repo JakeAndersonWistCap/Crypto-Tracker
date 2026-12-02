@@ -54545,3 +54545,70 @@ INSIDER_SHARE_ROUTES["Pyth"] = {
             "vault: RULE_IN Pyth) but no stake account's owner is crossed with them, and no primary source names the "
             "genesis lockup's 379 holders as insiders; needed: Jake's list, then fetch/pyth_chain.py's position owners "
             "crossed with it"}
+
+# =====================================================================================================================
+# ROUND 40 — SOLANA (Jake 2026-12-02, live done_check as-of 2026-12-02). docs/r39_solana.md § R40. Dates are REVIEW dates:
+#   _R40SOL_LAPTOP_BY  the laptop steps in the doc (the burn fill below; the issuance history if Jake approves its write)
+#   SOL_REVIEW_BY      (R39, 2027-01-31) Jake's decisions — Allium for P2P, the stake history, unlocks, staker yield
+# =====================================================================================================================
+_R40SOL = "Jake 2026-12-02 (R40)"
+_R40SOL_LAPTOP_BY = "2026-12-08"
+_R40SOL_LAPTOP = f"BLOCKED, clears by {_R40SOL_LAPTOP_BY} (review date)"
+
+# (1) BURNS — THE DECLARED HANDOVER, KEYED TO ITS DAY. Live store (Jake's r39 check, 2026-12-02): gross_burn_tokens and
+# actual_buyback_tokens = artemis:burns_native only, 2020-03-16..2025-11-26; revenue_usd / holders_revenue_usd run to
+# 2026-11-30. The 2026-12-01 run skipped the derivation ("the metric already has a figure this run") because the
+# Artemis CSV rows — every one dated before the handover — sat in the frame. The handover day is now on the declaration
+# (the ARTEMIS_SERIES day, 2025-11-27): fetch._derive_chain_burn and history_derive._chain_burn treat earlier-leg rows
+# dated before it as that leg, convert from the day on only and never on a day the earlier leg holds; the importer never
+# writes Artemis on or after it. Same method (DefiLlama burned-fee revenue ÷ the day's price, R24), no new series.
+PROJECT_BY_NAME["Solana"]["series_handover"]["gross_burn_tokens"]["handover_on"] = \
+    ARTEMIS_SERIES[("Solana", "burns")]["handover_on"]
+# the daily run fills the derived leg over the whole stored span of revenue and price from the handover day (as NEAR's
+# and Ethereum's chain burn): every run, rows only where absent or different
+HISTORY_DERIVED[("Solana", "gross_burn_tokens")] = "chain_burn"
+
+# (3) LIVE CELLS BLOCKED ON UNEQUAL COVERAGE (R39 hooks, keyed by project and leg; the date first). The burn fill clears
+# the holder-value / burn legs (and the STALE notes); the issuance leg (b) clears with the Trillium history.
+_R40SOL_BURN_LEG = (_R40SOL_LAPTOP + ": the burn's own leg from 2025-11-27 (DefiLlama burned-fee revenue ÷ price, R24) "
+                    "is not stored yet — the store ends 2025-11-26 (Artemis leg); the laptop fill lands it (R40)")
+for _m in ("holder_value_revenue_usd", "gross_burn_tokens", "actual_buyback_usd", "actual_buyback_tokens"):
+    COVERAGE_LEG_PENDING[("Solana", _m)] = _R40SOL_BURN_LEG
+_R40SOL_ISS_LEG = (_R40SOL_LAPTOP + ": (b) = gross_issuance_tokens, stored from 2026-12-01 only (EpochRewards read); "
+                   "Trillium's per-epoch history (solana_issuance_history.py, R36) fills the quarter on the laptop")
+for _m in ("outflow_b_usd", "outflow_b_tokens", "gross_issuance_tokens", "gross_issuance_day_priced_usd"):
+    COVERAGE_LEG_PENDING[("Solana", _m)] = _R40SOL_ISS_LEG
+
+# (3b) THE BUYBACK STATUS (Config & Sources): Solana's buyback route is the fee burn (buyback_destination burn); with no
+# burn row in Q0 the default read "no buyback programme declared" — false. The truth, dated, until the fill lands (then
+# the cell reads "active (measured Q0)" by itself).
+DECLARED_NO_BUYBACK_REASON["Solana"] = (
+    _R40SOL_LAPTOP + " — Solana's buyback route is its protocol fee burn (50% of each base fee destroyed, read as the "
+    "buyback); this quarter's burn rows are not stored yet: the Artemis leg ends 2025-11-26 and our own leg from "
+    "2025-11-27 lands with the laptop fill (R40)")
+
+# (3c) THE A1 KEY AND ITS RANK: the Flows tab blocks Solana (PR1.S12) on a Q0 residual whose named causes are legs short of
+# the quarter (build_workbook.flow_blocks appends this, keyed). The key also needs P2P after 2026-08-25 (R39 date).
+FLOW_BLOCK_PENDING: dict = {"Solana": (
+    f"{_SOL_BLOCKED} — Solana's Q0 flow legs are short of the quarter: the burn (store ends 2025-11-26; our leg from "
+    f"2025-11-27 lands with the laptop fill by {_R40SOL_LAPTOP_BY}) and issuance (stored from 2026-12-01; Trillium "
+    "history on the laptop); the key also waits on P2P (Allium, applied 2026-12-02, pending)")}
+
+# (4) CATEGORY (b) = GROSS ISSUANCE: CONFIRMED (Jake 2026-12-02, R40) — R39 had proposed it.
+OUTFLOW_CATEGORIES["Solana"]["basis"] = OUTFLOW_CATEGORIES["Solana"]["basis"].replace(
+    "(" + _R39S + ")", "(confirmed, " + _R40SOL + ")")
+OUTFLOW_CATEGORIES["Solana"]["decided"] = _R40SOL
+FLOW_LINE_EVIDENCE[("Solana", "Outflows beside: security emissions (a)")]["evidence"] = (
+    FLOW_LINE_EVIDENCE[("Solana", "Outflows beside: security emissions (a)")]["evidence"].replace(
+        "(" + _R39S + ")", "(confirmed, " + _R40SOL + ")"))
+FLOW_LINE_EVIDENCE[("Solana", "Outflows beside: security emissions (a)")]["decided"] = _R40SOL
+
+# (5) P2P: Jake applied to Allium's free Solana programme on 2026-12-02 — pending. BigQuery stays dropped.
+SOLANA_P2P_GAP = (f"{_SOL_BLOCKED} — P2P source pending (Allium free programme, applied 2026-12-02, pending); Artemis "
+                  "stopped 2026-08-25; BigQuery dropped (R39)")
+SOLANA_SETTLEMENT_GAP = SOLANA_P2P_GAP
+PROJECT_BY_NAME["Solana"]["settlement_gap"] = SOLANA_P2P_GAP
+TRADING_THROUGHPUT["meaningful"]["Solana"] = (
+    "both, read apart: settlement = DefiLlama DEX + Artemis P2P to 2026-08-25 (" + SOLANA_P2P_GAP + "); "
+    "throughput = DefiLlama DEX only")
+SOLANA_P2P_ROUTES["allium"].update({"status": "APPLIED, PENDING", "applied": "2026-12-02", "decided": _R40SOL})

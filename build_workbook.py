@@ -18434,9 +18434,13 @@ def flow_blocks(rows: list[dict], explained: dict | None = None) -> dict:
                 abs(res - float(ex["amount_tokens"])) <= FLOW_RESIDUAL_LIMIT * abs(opening):
             continue
         st = str((lines.get("Status") or {}).get("Q0") or "")
+        # R40 (config.FLOW_BLOCK_PENDING, keyed by project): why the block stands and its clear-by date, right after the
+        # block's own sentence; '' for every other project
+        pend = (getattr(config, "FLOW_BLOCK_PENDING", {}) or {}).get(name)
         out[name] = (f"FLOWS BLOCK (PR1.S12): the Q0 token-flow residual is {pct:+.2%} of opening, beyond "
                      f"±{FLOW_RESIDUAL_LIMIT:.1%}, and no quantified explanation is declared (config "
-                     f"FLOW_RESIDUAL_EXPLAINED) — not green, not ranked until it is. Flows tab: {st[:300]}")
+                     f"FLOW_RESIDUAL_EXPLAINED) — not green, not ranked until it is."
+                     + (f" {pend}." if pend else "") + f" Flows tab: {st[:300]}")
     return out
 
 

@@ -245,10 +245,12 @@ class ArtemisCSV:
                                           f"(cross-check, never summed)", TIER)
             if spec.get("handover_to"):
                 own = self._first_own_day(name, spec["metric"], spec["handover_to"])
-                cut = own if own is not None else pd.Timestamp(spec["handover_on"])
+                # R40 (Jake 2026-12-02): never on or after the DECLARED day either — a later own first row (a store
+                # whose own leg is still being filled) must not let Artemis into the own leg's span
+                cut = min(own, pd.Timestamp(spec["handover_on"])) if own is not None else pd.Timestamp(spec["handover_on"])
                 main = [(d, v) for d, v in pts if d < cut]
                 note += (f"; into {spec['metric']} only before {cut.date()} ("
-                         + ("our own read's first stored day" if own is not None else "config handover_on")
+                         + ("our own read's first stored day" if own is not None and own == cut else "config handover_on")
                          + f", declared handover to {spec['handover_to']}): {len(main)} day(s)")
             if not main:
                 continue

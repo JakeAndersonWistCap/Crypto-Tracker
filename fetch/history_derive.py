@@ -108,6 +108,19 @@ def _usd(out, h, p) -> int:
                  "actual_buyback_tokens x price_usd on each row's own date")
 
 
+def later_leg_cut(name: str, metric: str, point: str):
+    """R40 (Solana, Jake 2026-12-02): (the handover day, the earlier legs' measuring points) where `point` is a LATER
+    leg of the series' declared handover AND the declaration names its day (`handover_on`); None for every other
+    project and series. Rows of an earlier leg dated before that day are that leg, not "a figure this run": the later
+    leg is derived from the day on, never on a day the earlier leg holds (never both on one day)."""
+    hand = config.declared_handover(name, metric) or {}
+    cut = hand.get("handover_on")
+    pts = [_measuring_point(str(x)) for x in hand.get("ordered_points") or ()]
+    if not cut or point not in pts or pts.index(point) == 0:
+        return None
+    return pd.Timestamp(cut).normalize(), tuple(pts[:pts.index(point)])
+
+
 def _chain_burn(out, h, p) -> int:
     name = p["name"]
     decl = config.chain_burn_from_revenue(name)
@@ -118,6 +131,20 @@ def _chain_burn(out, h, p) -> int:
     burn = _series(h, name, "gross_burn_tokens")
     measured = burn[~burn["source"].astype(str).map(_measuring_point).isin((BURN_SOURCE, RULE_SOURCE))]
     rev = _series(h, name, "revenue_usd")
+    later = later_leg_cut(name, "gross_burn_tokens", BURN_SOURCE)
+    if later:
+        # R40 (Solana): this derivation is the LATER leg of a declared handover with a named day — it fills from that
+        # day on, never before it and never on a day the earlier leg holds; it stands down if the earlier leg (or a
+        # third point) holds a row on or after the day
+        early = measured["source"].astype(str).map(_measuring_point).isin(later[1]) & (measured["date"] < later[0])
+        if len(measured) and not early.all():
+            bad = measured[~early]
+            _say(out, name, 0, f"gross_burn_tokens history NOT RUN — {len(bad)} stored row(s) of another point on or "
+                               f"after the declared handover day {later[0].date()} or outside it "
+                               f"({str(bad['source'].iloc[0])[:80]}, {bad['date'].min().date()}..{bad['date'].max().date()})")
+            return 0
+        rev = rev[(rev["date"] >= later[0]) & ~rev["date"].isin(set(measured["date"]))]
+        measured = measured.iloc[0:0]
     if len(measured):
         # A MEASURED BURN TAKES OVER, BUT ONLY FROM ITS FIRST DAY (Ethereum, 2026-09-29). Where the
         # project DECLARES this derivation as the history leg of a handover to the measured burn,

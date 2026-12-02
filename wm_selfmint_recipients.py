@@ -33,6 +33,8 @@ ON_FILE = (("0x72d4efe7", "76a4", 12_840_322.35), ("0x0d070796", "92fe", 11_142_
 
 
 def main(argv=None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):      # R40: utf-8 on Windows PowerShell 5.1 (cp1252 crashed on '\u2212')
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--from-date", default="2026-09-20", help="first UTC day read (default 2026-09-20)")
     a = ap.parse_args(argv)
