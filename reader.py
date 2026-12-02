@@ -1390,6 +1390,11 @@ def _period_formula_cell(sh: Sheet, ctx: Ctx, row: int, col: Col, name: str, met
         # PR4.2: both windows a MEASURED 0 (Morpho's revenue while the fee switch is off) — the cell keeps its code
         # (n/a, a reader code), and its comment says why: 0 ÷ 0 is no growth (done_check reads the declared reason)
         extra = "\n\n".join(x for x in (f"Where both windows read 0: {zz}", extra) if x)
+    gp = (getattr(ctx.config, "PERIOD_GROWTH_PENDING", None) or {}).get((name, metric))
+    if gp:
+        # R41 (fix 12): a series stored too briefly for two full periods says when they are held (its dated reason; the
+        # cell keeps the formula and reads n/a until then)
+        extra = "\n\n".join(x for x in (f"Where it reads n/a: {gp}", extra) if x)
     if kind == "flow":                                  # PR1B.10a: a lumpy window at a fixed period reads "lumpy"
         body, lnote = period_lumpy_formula(ctx, name, metric, body)
         extra = "\n\n".join(x for x in (lnote, extra) if x)

@@ -55041,3 +55041,58 @@ _R41WM_CIRC_STALE = (
 CELL_QUALIFIERS = globals().get("CELL_QUALIFIERS") or {}
 for _m in ("circulating_supply_used", "circulating_supply"):
     CELL_QUALIFIERS[("World Mobile", _m)] = _R41WM_CIRC_STALE
+
+# =====================================================================================================================
+# ROUND 41 — SMALL (Jake 2026-12-02: decisions 4, 5, 6, 8, 10; fix 12). docs/r41_small.md. Names prefixed _R41SM_.
+# Decision 10 (Ether.fi's three sETHFI references re-based to the five-chain basis) is in independent_references.csv and
+# references.REFERENCE_ROW_BASIS; decision 5 (OriginTrail's tier budget 360 s confirmed) is the comment on
+# fetch.TIER_BUDGET_S["origintrail_chain"].
+# =====================================================================================================================
+_R41SM = "Jake 2026-12-02 (R41)"
+
+# (4) AAVE: the token's verification (R40 item 7: contracts["token"]["verified"] = 2026-12-02, aave.com/docs/resources/
+# addresses) and the net-supply-change clear-by 2027-03-01 are CONFIRMED.
+PROJECT_BY_NAME["Aave"]["contracts"]["token"]["decided"] = _R41SM + ": the verification of R40 item 7 confirmed"
+CIRC_CHANGE_DECLARED_GAP["Aave"]["decided"] = _R41SM
+
+# (8) UNISWAP: the onchain_vs_coingecko answer (expired 2026-11-30) RENEWED with corrected wording — Jake's store raised
+# no Uniswap onchain_vs_coingecko row since 2026-11-25 (per Jake's R41 prompt; r40_frozen_check.py section 3, output not
+# uploaded). The expired entry stays on record.
+REVIEW_ANSWERED.append({
+    "project": "Uniswap", "metric": "circulating_supply", "reason": "onchain_vs_coingecko", "until": "2027-03-31",
+    "decision": "ACCEPT", "decided": _R41SM + " (decision 8: renew, no flags since 2026-11-25)",
+    "why": "ours stands: total − 0x…dEaD − the Timelock − the docs' distributor / vesting wallets (three balanceOf reads; "
+           "623,751,257 at block 26,348,366, 2026-11-05). CoinGecko documents its basis as total − the UNI Timelock only, "
+           "but its figure also leaves out the Uniswap Foundation's wallet (11,564,112.20 UNI) and the proposal-82 Aera "
+           "vault (2,698,414.40), 14,262,527 UNI in all (PR1B.4, config.COINGECKO_CIRC_BASIS, matched day by day "
+           "09-11..11-09). From 2026-11-02 the check compares LIKE FOR LIKE: those two wallets come out of ours before "
+           "the comparison; the 2% tolerance is unchanged. No row since 2026-11-25 on Jake's store (R41). A row again "
+           "means CoinGecko moved off that basis: re-read the pair, do not renew blind"})
+
+# (6) SOLANA: the Trillium issuance history write is APPROVED (Jake runs `python solana_issuance_history.py --days 400
+# --write`). It stores gross_issuance_tokens for the days BEFORE our first EpochRewards row (2026-12-01): each day whole
+# epochs cover, back ~400 days, to 2026-11-30 (docs/r41_small.md has the keyless read). The (b)-leg cells then hold a
+# full quarter and compute on the next build (`python token_metrics.py --no-fetch`, or the next daily run) — so the R40
+# review date 2026-12-08 stays; only the wording changes (the write is approved, no longer "if Jake approves").
+_R41SM_SOL_ISS = (_R40SOL_LAPTOP + ": (b) = gross_issuance_tokens, read by us from 2026-12-01 (EpochRewards); the days "
+                  "before are Trillium's per-epoch history (solana_issuance_history.py, R36), whose store write Jake "
+                  "approved 2026-12-02 (R41) — after it and the next build (b) holds the quarter and this computes")
+for _m in ("outflow_b_usd", "outflow_b_tokens", "gross_issuance_tokens", "gross_issuance_day_priced_usd"):
+    COVERAGE_LEG_PENDING[("Solana", _m)] = _R41SM_SOL_ISS
+FLOW_BLOCK_PENDING["Solana"] = FLOW_BLOCK_PENDING["Solana"].replace(
+    "issuance (stored from 2026-12-01; Trillium history on the laptop)",
+    f"issuance (stored from 2026-12-01; the Trillium history before it, write approved R41, by {_R40SOL_LAPTOP_BY})")
+
+# (12) ORIGINTRAIL REVENUE GROWTH. Live: "n/a: history, no clear-by date (latest 2026-12-01 < as-of)". The cell is
+# reader._period_formula_cell's flow growth: the sum over the selected period (Summary B2, default 90D) to the last day
+# held ÷ the same number of days before − 1, every day of both windows held. revenue_usd is fetch/origintrail.py's
+# 30-day keyless read (Base logs are served ~31 days back), stored 2026-11-02..2026-12-01 on Jake's store (per his R41
+# prompt); each daily run adds a day and rewrites its 30-day window (a missed run is healed within 30 days). Two full
+# 90-day periods are held when the series reaches 2026-11-02 + 179 days = 2027-04-30, i.e. from the 2027-05-01 run.
+# reader._period_formula_cell reads this keyed hook (new in R41) into the cell's comment.
+_R41SM_TRAC_GROWTH_BY = "2027-05-01"
+PERIOD_GROWTH_PENDING: dict = {("OriginTrail", "revenue_usd"): (
+    f"history too short — BLOCKED, clears by {_R41SM_TRAC_GROWTH_BY} (review date): OriginTrail's revenue_usd is stored "
+    "from 2026-11-02 (fetch/origintrail.py's keyless 30-day read; Base logs are served only ~31 days back, so no "
+    "earlier day can be read), one day more each run; two full 90-day periods (the default selected period) are held "
+    "on 2027-04-30, the 2027-05-01 run")}
