@@ -235,7 +235,7 @@ def bigquery_rows(anc: dict) -> list[dict]:
     st = nb._load()
     st.setdefault("ledger", {})
     month = str(pd.Timestamp.now("UTC").date())[:7]
-    used = int(st["ledger"].get(month, 0))
+    used = nb.month_used(st, month)                   # R41: the shared ledger (every writer's bytes)
     print(f"BIGQUERY: dry run {est / 1e9:,.2f} GB; {month} so far {used / 1e9:,.1f} of "
           f"{int(bq_spec['monthly_budget_bytes']) / 1e9:,.0f} GB; per-query cap {sp['max_bytes_per_query'] / 1e9:,.0f} GB")
     if est > int(sp["max_bytes_per_query"]):

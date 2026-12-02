@@ -650,6 +650,24 @@ def status_label_cells(sh, row: int, key_col, rank_col, name: str, arch: int) ->
 SETTLEMENT_LIVE_DAYS = 7     # R17: a settlement series whose last day is within this of circulating's is still read
 
 
+def forms_on_when_read(project: str, forms, read_to, ref_last):
+    """R41 (config.HISTORY_FILLING["read_lag_projects"], keyed by project; NEAR): the day a still-filling figure forms,
+    when its data day is already due but not yet read. `forms` is the DATA day the window first completes on (r0 + 364
+    or + 729); `read_to` the series' last day; `ref_last` the reference series' last day (price / circulating). Where
+    forms is after read_to (not formed) and on or before ref_last (the calendar has reached it, the series has not), it
+    forms on the run that reads that day: forms + the series' current reading lag (ref_last - read_to). Otherwise, and
+    for every other project, `forms` unchanged. Without it, NEAR's backfilled leg (r0 2025-12-02) made the date
+    2026-12-01 - a day before the 2026-12-02 as-of while the series was read to 2026-11-30 - and the cell read MISSING."""
+    import config                                          # noqa: PLC0415
+    if project not in ((getattr(config, "HISTORY_FILLING", {}) or {}).get("read_lag_projects") or ()):
+        return forms
+    f, r, ref = pd.Timestamp(forms), pd.Timestamp(read_to), pd.Timestamp(ref_last)
+    lag = int((ref - r).days)
+    if lag <= 0 or f <= r or f > ref:
+        return forms
+    return f + pd.Timedelta(days=lag)
+
+
 def _settlement_forms_on(groups: dict, project: str, circ: pd.Series) -> str:
     """R17: for a project with NO 365-day settlement sum yet — the dates on which it and its 1-year change first form,
     from the daily settlement series as stored: held without a hole from day r0 to its last day, the 365-day sum first
@@ -667,10 +685,12 @@ def _settlement_forms_on(groups: dict, project: str, circ: pd.Series) -> str:
         if (r0 - prev).days != 1:
             break
         r0 = prev
+    s_on = forms_on_when_read(project, r0 + pd.Timedelta(days=364), d.index.max(), circ.index.max())     # R41
+    k_on = forms_on_when_read(project, r0 + pd.Timedelta(days=729), d.index.max(), circ.index.max())
     return (f": the daily settlement series is held without a hole from {r0.date()}, so the 365-day sum first forms "
-            f"on {(r0 + pd.Timedelta(days=364)).date()} and its 1-year change (two years of history) on "
-            f"{(r0 + pd.Timedelta(days=729)).date()} — earlier only if the days before {r0.date()} are backfilled "
-            + history_marker(730, d.index.max(), r0 + pd.Timedelta(days=729)))
+            f"on {pd.Timestamp(s_on).date()} and its 1-year change (two years of history) on "
+            f"{pd.Timestamp(k_on).date()} — earlier only if the days before {r0.date()} are backfilled "
+            + history_marker(730, d.index.max(), k_on))
 
 
 def settlement_key(groups: dict, project: str, back_days: int = 0) -> tuple[float | None, str]:

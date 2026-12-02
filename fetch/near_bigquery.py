@@ -206,6 +206,113 @@ import threading as _threading
 _STATE_LOCK = _threading.RLock()
 
 
+# ----- R41 (NEAR lane, fix 13): ONE SHARED LEDGER ---------------------------------------------------------------------
+# The NEAR and Ethereum P2P tiers run concurrently in one process and share <logcache>/near-bq.json. Each loaded the
+# whole state at its start and wrote the whole state back, so the last writer's copy won: on 2026-12-02 NEAR's line
+# read "month used 326.6 GB" (119.4 + 201.99 + 5.16) and Ethereum's, right after, 137.5 GB (119.4 + 18.11) - each
+# without the other's bytes; the true December figure is 344.66 GB. Every state dict a reader loads is now registered
+# with the version it was loaded (or last saved) as; a save merges it into the file as it stands then:
+#   - the ledger by DELTA: the file's month + this copy's own bookings since its base - no writer's bytes are lost;
+#   - every other top-level key 3-way: a key this copy did not change takes the file's value (another writer's days are
+#     never overwritten with a stale copy), a key it changed keeps its own.
+# `month_used` syncs a copy's ledger with the file before a budget decision, so the room is judged on every writer's
+# bytes. A dated manual correction (config.BQ_LEDGER_CORRECTIONS) is applied once, on load, and recorded in the state's
+# "ledger_corrections" (the record is the audit trail; `python near_p2p_history.py ledger` prints it).
+_BASES: dict = {}                       # id(state dict) -> (the dict, its base snapshot)
+
+
+def _snap(x):
+    return json.loads(json.dumps(x))
+
+
+def _register(st: dict) -> None:
+    with _STATE_LOCK:
+        _BASES[id(st)] = (st, _snap(st))
+
+
+def _base_of(st: dict):
+    b = _BASES.get(id(st))
+    return b[1] if b is not None and b[0] is st else None
+
+
+def ledger_corrections() -> list:
+    import config                                          # noqa: PLC0415
+    return list(getattr(config, "BQ_LEDGER_CORRECTIONS", None) or ())
+
+
+def correction_delta(c: dict, current_bytes: int) -> dict | None:
+    """The record one dated correction makes on a ledger month that reads `current_bytes`, or None when it does not
+    apply. The state's figure must match one of the month-used figures the runs printed (`lines_gb`, to 0.05 GB) or
+    exceed it: it is then that line plus whatever was billed after it (current - line), and the correction sets the
+    month to `set_gb` plus that. A figure below every line is NOT corrected (never guessed): the ledger command says so."""
+    cur = int(current_bytes) / 1e9
+    lines = sorted((float(x) for x in c.get("lines_gb") or ()), reverse=True)
+    hit = next((x for x in lines if cur >= x - 0.05), None)
+    if hit is None:
+        return None
+    after = 0.0 if abs(cur - hit) <= 0.05 else cur - hit
+    target = int(round((float(c["set_gb"]) + after) * 1e9))
+    return {"month": c["month"], "set_gb": float(c["set_gb"]), "state_was_gb": round(cur, 3), "matched_line_gb": hit,
+            "after_line_gb": round(after, 3), "delta_bytes": target - int(current_bytes),
+            "as_of": c.get("as_of"), "why": c.get("why"), "parts": c.get("parts"), "decided": c.get("decided"),
+            "applied_on": str(today().date())}
+
+
+def apply_corrections(st: dict) -> list:
+    """Apply, in memory, every config correction the state has not recorded yet. Returns the ids applied."""
+    done = st.setdefault("ledger_corrections", {})
+    led = st.setdefault("ledger", {})
+    out = []
+    for c in ledger_corrections():
+        cid = str(c["id"])
+        if cid in done:
+            continue
+        rec = correction_delta(c, int(led.get(c["month"], 0)))
+        if rec is None:
+            continue
+        led[c["month"]] = int(led.get(c["month"], 0)) + rec["delta_bytes"]
+        done[cid] = rec
+        out.append(cid)
+    if not done:
+        st.pop("ledger_corrections", None)
+    return out
+
+
+def _merged_ledger(st: dict, base: dict, disk: dict) -> tuple[dict, dict]:
+    """(ledger, corrections) = the file's + this copy's own change since its base. A correction this copy applied that
+    the file already records (another writer saved it first) is not added twice."""
+    mine = {m: int(v) for m, v in (st.get("ledger") or {}).items()}
+    cs, cb, cd = ((st.get("ledger_corrections") or {}), (base.get("ledger_corrections") or {}),
+                  (disk.get("ledger_corrections") or {}))
+    for cid, rec in cs.items():
+        if cid not in cb and cid in cd:
+            mine[rec["month"]] = mine.get(rec["month"], 0) - int(rec.get("delta_bytes") or 0)
+    bl, dl = (base.get("ledger") or {}), (disk.get("ledger") or {})
+    ledger = {m: int(dl.get(m, 0)) + mine.get(m, 0) - int(bl.get(m, 0)) for m in {*dl, *mine, *bl}}
+    return ledger, {**cs, **cd}
+
+
+def merge_state(st: dict, base: dict, disk: dict) -> dict:
+    """The state to write: `st` (this copy) merged into `disk` (the file now), judged against `base` (what this copy
+    was loaded / last saved as). Pure."""
+    out = {}
+    for k in {*st, *disk}:
+        if k in ("ledger", "ledger_corrections"):
+            continue
+        if k in st:
+            if k in base and _snap(st[k]) == base[k]:          # unchanged here: the file's value (or its deletion)
+                if k in disk:
+                    out[k] = disk[k]
+            else:
+                out[k] = st[k]
+        elif k not in base and k in disk:                      # added by another writer
+            out[k] = disk[k]
+    out["ledger"], corr = _merged_ledger(st, base, disk)
+    if corr:
+        out["ledger_corrections"] = corr
+    return out
+
+
 class NearBigQuery:
     SOURCE = SOURCE
     TIER = TIER
@@ -231,9 +338,40 @@ class NearBigQuery:
 
     def _load(self) -> dict:
         try:
+            st = json.loads(self._path().read_text())
+        except (OSError, ValueError):
+            st = {"ledger": {}, "tokens": None, "days": {}, "prices": {}, "dry_on": None}
+        _register(st)                                    # R41: the version this copy merges against on save
+        apply_corrections(st)                            # R41: a dated manual correction, once (config)
+        return st
+
+    def _disk(self) -> dict | None:
+        try:
             return json.loads(self._path().read_text())
         except (OSError, ValueError):
-            return {"ledger": {}, "tokens": None, "days": {}, "prices": {}, "dry_on": None}
+            return None
+
+    def _sync_ledger(self, st: dict) -> None:
+        """R41: st's ledger brought up to the file's (every other writer's bytes) plus this copy's own unsaved
+        bookings, before a budget decision. Nothing is written."""
+        with _STATE_LOCK:
+            base = _base_of(st)
+            disk = self._disk()
+            if base is None or disk is None:
+                return
+            ledger, corr = _merged_ledger(st, base, disk)
+            st.setdefault("ledger", {}).clear()
+            st["ledger"].update(ledger)
+            if corr:
+                st.setdefault("ledger_corrections", {}).update(corr)
+            # from here this copy's own change is st - the file's ledger (its corrections included)
+            base["ledger"] = _snap(disk.get("ledger") or {})
+            base["ledger_corrections"] = _snap(disk.get("ledger_corrections") or {})
+
+    def month_used(self, st: dict, month: str | None = None) -> int:
+        """R41: the month's bytes on the shared ledger (every writer's), synced from the file first."""
+        self._sync_ledger(st)
+        return int((st.get("ledger") or {}).get(month or str(today().date())[:7], 0))
 
     def _save(self, st: dict) -> None:
         p = self._path()
@@ -245,11 +383,20 @@ class NearBigQuery:
         # crashes over it - if every try fails the state stays as it was on disk and the next save writes it again
         import threading, time, uuid                                  # noqa: PLC0415, E401, F811
         with _STATE_LOCK:
+            # R41: merged into the file as it stands now (the ledger by delta, other keys 3-way) - see merge_state
+            base, disk = _base_of(st), self._disk()
+            body = st if base is None or disk is None else merge_state(st, base, disk)
             tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.{uuid.uuid4().hex[:6]}.tmp")
-            tmp.write_text(json.dumps(st))
+            tmp.write_text(json.dumps(body))
             for i in range(8):
                 try:
                     os.replace(tmp, p)
+                    if body is not st:                   # this copy's ledger now reads the file's
+                        st.setdefault("ledger", {}).clear()
+                        st["ledger"].update(body["ledger"])
+                        if body.get("ledger_corrections"):
+                            st.setdefault("ledger_corrections", {}).update(body["ledger_corrections"])
+                    _register(st)
                     return
                 except OSError:
                     time.sleep(0.15 * (i + 1))
@@ -362,7 +509,7 @@ class NearBigQuery:
             st["topup_bytes"] = {"bytes": est / topup_days, "on": str(today().date()),
                                  "source": f"top-up dry run ({topup_days} day(s))"}
         month = str(today().date())[:7]
-        used = int(st["ledger"].get(month, 0))
+        used = self.month_used(st, month)                 # R41: the shared ledger, every writer's bytes
         if est > int(spec["max_bytes_per_query"]):
             out.skipped(SOURCE, name, f"{what}: dry run {est / 1e9:,.1f} GB is over the per-query cap "
                                       f"{int(spec['max_bytes_per_query']) / 1e9:,.0f} GB — NOT RUN", TIER)
@@ -452,7 +599,7 @@ class NearBigQuery:
 
     def _quota_line(self, spec: dict, st: dict) -> str:
         month = str(today().date())[:7]
-        budget, used = int(spec["monthly_budget_bytes"]), int(st["ledger"].get(month, 0))
+        budget, used = int(spec["monthly_budget_bytes"]), self.month_used(st, month)    # R41: the shared ledger
         reserve, how = self._reserve(spec, st)
         line = (f"QUOTA {month}: {self._run_bytes / 1e9:,.2f} GB billed this run (backfill "
                 f"{self._backfill_bytes / 1e9:,.2f} GB); month used {used / 1e9:,.1f} GB; remaining "
@@ -806,7 +953,7 @@ class NearBigQuery:
                 # month with 60 GB left still reads 7 hole days instead of holding a 31-day chunk whole; the dry run
                 # and the budget/reserve/per-query checks in _run still decide, so no cap moves
                 reserve, _why = self._reserve(spec, st)
-                room = int(spec["monthly_budget_bytes"]) - int(st["ledger"].get(str(today().date())[:7], 0)) \
+                room = int(spec["monthly_budget_bytes"]) - self.month_used(st) \
                     - int(reserve or 0)
                 fit = int(room // (float(hcfg.get("est_gb_per_day", 7.54)) * 1e9)) if reserve is not None else 0
                 if fit < 1:

@@ -175,3 +175,68 @@ January run, Jake needs to extend `until` (e.g. to the finish month) or declare 
 - NEAR's GB a day before 2025-11-28: every figure in the tables is 7.54 a day, an ESTIMATE.
 - Whether the store holds NEAR's `price_usd` and `dex_volume_usd` on every day back to 2024-12-10. `run` checks this
   and refuses a chunk without them, so nothing bills for days that would form no settlement.
+
+## R41 (2026-12-02): the plan from the new starting point
+
+Facts are per Jake's R41 prompt (output not uploaded). After the gcloud re-auth, the daily run stored the P2P days
+2025-12-02..2025-12-28 (201.99 GB) and a top-up (5.16 GB). The top-up is taken here to bring the held days to
+2026-12-01. That is an inference: `python near_p2p_history.py coverage` prints the real first and last days. December's
+true use is **344.66 GB** (see "The ledger" below). It is not the 326.6 GB that NEAR's quota line printed.
+
+**Held now (state and store):** 2025-12-02..2026-12-01, hole-free (365 days). This gives r0 = 2025-12-02:
+
+- The daily run's own window is full. On 2026-12-02 it is 2025-12-02..2026-12-01, so `window_holes` = none.
+- The 365-day sum's data day is 2026-12-01 (r0 + 364). The NRR forms as soon as the store holds that day (fix 11 below).
+- The key, without history, would form on 2027-12-01 (r0 + 729).
+- **The next history chunk is 2025-11-01..2025-12-01** (31 days, 233.7 GB ESTIMATE). 2025-12-01 has left the daily
+  window, and `chunk_before` adds that 1-day stub to November.
+
+**The month's room.** The code computes it as budget − used − NEAR's top-up reserve − the other daily reads' reserve.
+`fit_plan` counts the reserves from the 1st of the month:
+
+- December: 1,000 − 344.66 − 102.2 − 51.6 = **501.5 GB**.
+- On 2026-12-02 itself the reserves are 29 days × 2.84 × 1.2 = 98.8 GB and 29 × 1.434 × 1.2 = 49.9 GB, which gives
+  506.4 GB.
+- January to March are unchanged from R38: 846.1, 861.5 and 846.1 GB.
+
+**`plan --fit` from here** (the code's own `fit_plan` on these facts; every GB is an ESTIMATE at 7.54 GB a day; each
+chunk's free dry run replaces it):
+
+| Run month | Chunks (newest first) | Days | GB | Room | Left | Held from (r0) | Key forms |
+|---|---|---|---|---|---|---|---|
+| 2026-12 | 2025-11-01..2025-12-01 (233.7), 2025-10 (233.7) | 62 | 467.5 | 501.5 | 34.0 | 2025-10-01 | 2027-09-30 |
+| 2027-01 | 2025-09 (226.2), 2025-08 (233.7), 2025-07 (233.7) | 92 | 693.7 | 846.1 | 152.4 | 2025-07-01 | 2027-06-30 |
+| 2027-02 | 2025-06 (226.2), 2025-05 (233.7), 2025-04 (226.2) | 91 | 686.1 | 861.5 | 175.4 | 2025-04-01 | 2027-03-31 |
+| 2027-03 | 2025-03 (233.7), 2025-02 (211.1), 2025-01 (233.7), 2024-12-10..31 (165.9) | 112 | 844.5 | 846.1 | 1.6 | **2024-12-10** | **at the run (data to 2027-02-28)** |
+
+The total is 2,691.8 GB over 12 chunks. The floor is reached at the **March 2027** run, and the key forms at that run.
+
+- **If December takes one chunk.** This is the approval as it stands: `chunks` None, which is the schedule's 1, with
+  `max_gb` 337. The split is then 1, 3, 3, 3, 2. Jan: 2025-10/09/08. Feb: 2025-07/06/05. Mar: 2025-04/03/02 (671.1 GB).
+  Apr: 2025-01 + 2024-12-10..31 (399.6 GB). The key still forms at the March 2027 run, because r0 reaches 2025-02-01,
+  which is on or before 2027-02-28 − 729. The floor is then reached at the April run. FROZEN_REVISABLE["Near"]
+  (until 2027-04-30) covers both cases.
+- **What the wrong ledger would have done.** On NEAR's 137.5 GB line (Ethereum's lost-update copy), December's room
+  would read 708.6 GB, and `plan --fit` would schedule three chunks (693.7 GB). That would take December to about
+  1,038 GB, over the 1,000 GB budget. This is why the planner now reads the shared, corrected ledger.
+
+**The ledger (fix 13).** There is one ledger, `near-bq.json` `ledger`, and every reader books into it. NEAR's tiers,
+Ethereum's tier, `settlement_extend.py`, `staked_eth_rebuild.py` and `near_p2p_history.py` all go through
+`NearBigQuery._run` or the state's ledger.
+
+- **The cause of the two figures.** The NEAR and Ethereum tiers run concurrently. Each wrote its own whole copy of the
+  state. NEAR's copy said 119.4 + 201.99 + 5.16 = 326.6 GB. Ethereum's said 119.4 + 18.11 = 137.5 GB.
+- **The fix.** A save now merges into the file as it stands. The ledger merges by delta, and other keys merge 3-way,
+  so a stale copy no longer overwrites another tier's held days either. Budget decisions sync the ledger first.
+- **The December correction.** It is a dated entry, `config.BQ_LEDGER_CORRECTIONS` r41-2026-12: 119.4 + 201.99 + 5.16
+  + 18.11 = 344.66 GB. It is applied once, at the next load, and recorded in the state's `ledger_corrections`.
+  `python near_p2p_history.py ledger` prints it (read-only).
+
+**Jake's commands (read-only, in this order):**
+1. `python near_p2p_history.py ledger`: prints the shared ledger and the correction record (paste back).
+2. `python near_p2p_history.py coverage`: prints P2P, DEX, price and settlement coverage, with r0 and the forms-on dates
+   (paste back).
+3. `python near_p2p_history.py plan --fit`: prints the table above from the state, planned on the corrected ledger.
+4. `python near_p2p_history.py dry-run`: the free dry run of 2025-11-01..2025-12-01.
+5. Then, as R38: Jake's dated December approval. Set `chunks: "fit"` to take the second chunk, with `max_gb` ≥ that
+   chunk's dry run. Then run `run`.

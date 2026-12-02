@@ -13714,7 +13714,7 @@ def _settlement_history_marker(groups: dict, p: dict) -> str:
         if (r0 - prev).days != 1:
             break
         r0 = prev
-    forms = r0 + pd.Timedelta(days=364)
+    forms = reader.forms_on_when_read(p["name"], r0 + pd.Timedelta(days=364), days[-1], px.index.max())    # R41
     return reader.history_marker(365, days[-1], forms) + " "
 
 

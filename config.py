@@ -54916,3 +54916,109 @@ PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["gnosis"]["window_
 # Base's block-time anchors every 50,000 blocks (was 25,000; ~10,000 s apart at 0.2 s): the 30-day window read on
 # 2026-12-02 gave the same day totals, to the token, at 25,000 and at 50,000, in ~230 fewer block-time reads
 PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["base"]["anchor_every"] = 50_000
+
+
+# ===== ROUND 41 — NEAR (Jake 2026-12-02: decision 9 approved; decision 7, fixes 11 and 13; docs/r38_near_backfill.md
+# "R41" and docs/r41_near.md) =====
+# DECISION 9 (APPROVED): NEAR's category (b) = validator rewards + the HSP-007 MPC payouts, as Ethereum (R20) and Solana
+# (R40) put their validator issuance in (b) — the protocol paying the suppliers of block space. The validator rewards
+# (near_validator_rewards_tokens: the epoch mint less the treasury's 1/10, G9 L3) MOVE from (a) to (b): (a) holds no
+# series, so total dilution (the sum of the categories) counts the same tokens once. SUBSIDY COVER = revenue_total_usd ÷
+# $ (validator rewards + MPC payouts) per covered day, LEAKAGE (ii) = max(0, 1 − cover). Live (r40_frozen_check on Jake's
+# store, per Jake's R41 prompt, output not uploaded): cover 7.8519x -> 0.2046x, leakage (ii) 0 -> 0.7954. NEAR is FROZEN:
+# every cell this moves on the repo-dump build is declared below (declare_later_move, 2026-12-02).
+_R41NEAR_DECIDED = "Jake 2026-12-02 (R41 decision 9: NEAR (b) = validator rewards + HSP-007 MPC payouts)"
+_R41NEAR_B_WAS = dict(OUTFLOW_CATEGORIES["Near"])
+OUTFLOW_CATEGORIES["Near"] = {
+    **{k: v for k, v in OUTFLOW_CATEGORIES["Near"].items() if k != "a"},
+    "b": ("near_validator_rewards_tokens", "near_mpc_operator_payouts_tokens"),
+    "basis": "(b) = the validator rewards (near_validator_rewards_tokens: the epoch mint less the protocol treasury's "
+             "1/10, G9 L3 — the treasury's 1/10 is line m, near_treasury_mint_tokens) + the HSP-007 payouts to the MPC "
+             "node operators (House of Stake's published ledger, each transaction read on chain; paid by NF Finance's "
+             "nf-payments accounts, monthly in arrears) — NEAR's supply-side incentive, as Ethereum's and Solana's "
+             "validator issuance (" + _R41NEAR_DECIDED + "). The validator rewards WERE category (a), security "
+             "emissions: the series moved, it is counted once; nothing is in (a). (b) forms on the days both legs hold "
+             "(the MPC leg ends at the last Payout Execution Report) and counts AS PUBLISHED in total dilution and net "
+             "holder yield (Jake 2026-11-19, config.OUTFLOW_AS_PUBLISHED), revisable for 45 days. (e) = releases from "
+             "lockup.near + contributors.near (the accounts NEAR's own circulating method subtracts)",
+    "decided": _R41NEAR_DECIDED, "was": {k: _R41NEAR_B_WAS.get(k) for k in ("a", "b")}}
+for _c in ("tokens", "usd"):
+    METRICS[f"outflow_b_{_c}"]["only_projects"] = tuple(dict.fromkeys(
+        (*METRICS[f"outflow_b_{_c}"]["only_projects"], "Near")))
+    METRICS[f"outflow_a_{_c}"]["only_projects"] = tuple(
+        n for n in METRICS[f"outflow_a_{_c}"]["only_projects"] if n != "Near")
+FLOW_LINE_EVIDENCE[("Near", "Outflows beside: security emissions (a)")] = {
+    "verdict": "included_in", "line": "Incentives paid beside: supply side (b)",
+    "evidence": "NEAR's validator rewards (the epoch mint less the treasury's 1/10) are counted in (b) with the HSP-007 "
+                "MPC payouts, as Ethereum's issuance (R20) and Solana's inflation rewards (R40); the same NEAR is not "
+                "also counted as security emissions (a) (" + _R41NEAR_DECIDED + ")",
+    "source": "config.OUTFLOW_CATEGORIES['Near'] ; https://nomicon.io/Economics/Economics",
+    "read_on": "2026-12-02", "decided": _R41NEAR_DECIDED}
+OUTFLOW_INCOMPLETE[("Near", "b")] = (
+    "(b) is the validator rewards + the HSP-007 payouts; the payouts are published monthly in arrears: no row after the "
+    "last Payout Execution Report (the next report publishes the transactions of the days since), so (b) forms to that "
+    "report — counted as published, revisable for 45 days (R12.1)")
+OUTFLOW_AS_PUBLISHED[("Near", "b")]["why"] = (
+    "(b) = validator rewards + the HSP-007 payouts, formed on the days both hold; House of Stake publishes each month's "
+    "payouts in the next Payout Execution Report (up to about 45 days behind), so a later report can add payments to "
+    "days this figure already covers")
+
+# FIX 11. NRR ON SETTLEMENT VOLUME read MISSING [D] after the backfill (it read "history filling, forms on 2026-12-28"
+# before). The settlement series (DEX + P2P, a day only where both hold) is now held without a hole from r0 =
+# 2025-12-02, so the 365-day sum's data day is r0 + 364 = 2026-12-01 — a day BEFORE the 2026-12-02 as-of, while the
+# series is read to an earlier day (the sum has not formed: the window ending on the last day held still needs
+# 2025-12-01). reader.history_filling drops a marker whose date is before the as-of, so the cell lost its label. For
+# NEAR the marker now carries the day that data day is READ: r0 + 364 + the series' current reading lag (price's last
+# day − the series' last day), only while the data day is due and unread (reader.forms_on_when_read). The rule itself
+# (window >= 12 months, read within 7 days, forming day not passed) is unchanged; a stopped series still gets no date.
+HISTORY_FILLING["read_lag_projects"] = ("Near",)
+
+# FIX 13. ONE SHARED BIGQUERY LEDGER (fetch/near_bigquery: merge_state / month_used — the NEAR and Ethereum tiers wrote
+# whole copies of near-bq.json over each other). December 2026 is corrected once, on the first load after this commit,
+# by this DATED MANUAL ENTRY (recorded in the state's "ledger_corrections"; `python near_p2p_history.py ledger` prints
+# it). The arithmetic (per Jake's R41 prompt, output not uploaded):
+#   119.4 GB  used before the 2026-12-02 evening runs (both lines' own arithmetic: 326.6 − 201.99 − 5.16 = 119.45 and
+#             137.5 − 18.11 = 119.39; the R38 doc's 119.4 of 2026-12-01)
+# + 201.99 GB NEAR P2P, 2025-12-02..2025-12-28 (the daily run's window)
+# +   5.16 GB NEAR top-up
+# +  18.11 GB Ethereum P2P
+# = 344.66 GB  (the NEAR line said 326.6 = without Ethereum's 18.11; the Ethereum line 137.5 = without NEAR's 207.15)
+# The state's December figure is whichever line's copy was written last (+ anything billed after it): the correction
+# sets 344.66 + (the state's figure − that line). A figure below both lines is not touched (never guessed).
+BQ_LEDGER_CORRECTIONS = [{
+    "id": "r41-2026-12", "month": "2026-12", "set_gb": 344.66, "lines_gb": (326.6, 137.5),
+    "as_of": "2026-12-02 (after the evening's daily run: NEAR backfill + top-up, then Ethereum)",
+    "parts": "119.4 used before + 201.99 NEAR P2P 2025-12-02..12-28 + 5.16 NEAR top-up + 18.11 Ethereum P2P = 344.66 GB",
+    "why": "the NEAR and Ethereum tiers each wrote their own copy of the state: NEAR's line read 326.6 GB, Ethereum's "
+           "137.5 GB; neither counted the other's bytes",
+    "decided": "Jake 2026-12-02 (R41 fix 13: one shared ledger, December corrected to the true figure)"}]
+
+# DECISION 7 (Ethereum's FROZEN_REVISABLE window, until 2026-12-31): LEFT TO LAPSE — nothing restates Ethereum's
+# settlement history after 2026-08-25 any more. The EthP2PBigQuery fill of 2026-08-26.. landed: 186 of 186 days
+# 2026-05-28..2026-11-29 held on 2026-12-01 (docs/r37_ethereum_seam.md R38), so EthP2PBigQuery.pieces finds no week with
+# an unread day; the daily tier now only adds the newest complete week (new days, not a restatement); the --seed
+# eth_p2p_validation was ruled redundant (R38); settlement_extend.py backfill reads weeks BEFORE 2026-05-28 only, where
+# the settlement series is Artemis's CSV (the declared handover, from 2026-08-26), so no settlement / NRR cell moves.
+# Nothing changed here.
+# DECISION 9's DECLARED MOVES on NEAR's frozen baseline (tests/fixtures/frozen_near.json): the five cells the move
+# (a) -> (b) changes on the repo-dump build (as of 2026-10-13; r8build of 2026-12-02, every other frozen project 0
+# moved). SUBSIDY COVER, LEAKAGE (ii) and the Comparison's Subsidy cover / Leakage (ii) do NOT move on the dump: the MPC
+# leg holds no row there, so they keep their "no rows stored" n/a (before and after). Live (per Jake's R41 prompt,
+# output not uploaded) they move 7.8519x -> 0.2046x and 0 -> 0.7954; the freeze compare runs on the dumps only.
+_R41NEAR_WHY = ("R41 decision 9 (Jake 2026-12-02): NEAR's validator rewards move from category (a) into (b) beside the "
+                "HSP-007 MPC payouts, as Ethereum's and Solana's validator issuance; (a) holds no series, so its "
+                "columns are absent and (b)'s source names both legs")
+for _k, _to in (
+        ("audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ circulating", "<absent>"),
+        ("audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ free float", "<absent>"),
+        ("audit|CP Comparability|Outflow (a) security emissions — $ a year (each day's tokens x that day's price, "
+         "annualised)", "<absent>"),
+        ("audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's "
+         "price, annualised) ÷ average market cap over the window",
+         "n/a — outflow (b) = near_validator_rewards_tokens+near_mpc_operator_payouts_tokens has no value in this "
+         "window: BLOCKED — outflow (b) is not formed: near_mpc_operator_payouts_tokens: no rows stored"),
+        ("audit|CP Comparability|Outflow categories — basis and what has no series yet (config OUTFLOW_CATEGORIES)",
+         "(b) near_validator_rewards_tokens+near_mpc_operator_payouts_tokens, (e) unlock_release_tokens; "
+         + OUTFLOW_CATEGORIES["Near"]["basis"] + "; PENDING — PARTIAL (e): the lockup CONTRACTS' releases "
+         "(near_lockup_release_tokens) join (e) once the weekly lockup read has two readings — one so far (2026-10-11)")):
+    declare_later_move("Near", _k, _to, _R41NEAR_WHY, "2026-12-02")

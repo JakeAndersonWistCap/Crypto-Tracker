@@ -51,10 +51,11 @@ def _b_groups(ledger_to="2026-11-05"):
 
 
 def test_1_the_payouts_are_summed_into_dilution_and_only_near_counts_a_category_as_published(scope):
-    assert bw._cp_cats(NEAR) == ["a", "b", "e"]                                 # was ["a", "e"] (R11.5)
+    # R41 decision 9 (Jake 2026-12-02): the validator rewards moved from (a) into (b) beside the MPC payouts
+    assert bw._cp_cats(NEAR) == ["b", "e"]                      # was ["a", "b", "e"] (R12), ["a", "e"] (R11.5)
     assert set(config.OUTFLOW_AS_PUBLISHED) == {("Near", "b")}
     assert config.OUTFLOW_AS_PUBLISHED[("Near", "b")]["revisable_days"] == 45
-    assert config.OUTFLOW_AS_PUBLISHED[("Near", "b")]["metric"] == config.outflow_metrics("Near", "b")[0]
+    assert config.OUTFLOW_AS_PUBLISHED[("Near", "b")]["metric"] in config.outflow_metrics("Near", "b")
     # no other project's categories moved: nothing is left out of anyone's dilution, nobody else is as published
     assert not config.DILUTION_LEAVES_OUT
     for p in config.PROJECTS:
@@ -77,10 +78,11 @@ def test_1_the_days_after_the_last_report_are_not_yet_published_never_zero(scope
     assert (st["ok"], st["last"], st["lag"], st["days"]) == (True, "2026-11-05", 12, 78)
     assert st["max_lag"] == config.stale_after_days("Near", "outflow_b_usd", 7) == 64
     assert bw.as_published_cats(NEAR) == ["b"]
-    # the figure is what is published so far: 78 covered days of the 90, two payouts — per covered day, annualised
+    # the figure is what is published so far: 78 covered days of the 90 (R41 decision 9: (b) = the validator rewards +
+    # the payouts, a day only where both hold) — the rewards on those 78 days plus two payouts, per covered day, annualised
     win = b[b.index > pd.Timestamp("2026-11-17") - pd.Timedelta(days=90)]
-    assert len(win) == 78 and win.sum() == 2 * 4_600.0
-    assert win.sum() / len(win) * 365 == pytest.approx(43_051.28, abs=0.01)
+    assert len(win) == 78 and win.sum() == 78 * 80_000.0 + 2 * 4_600.0
+    assert win.sum() / len(win) * 365 == pytest.approx(29_243_051.28, abs=0.01)
 
 
 def test_1_a_ledger_older_than_its_cadence_is_not_counted_as_published(scope):
