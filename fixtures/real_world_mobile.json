@@ -1,32 +1,24 @@
 {
  "meta": {
   "project": "World Mobile",
-  "asof": "2026-12-01",
-  "dumped_at": "2026-12-01T17:02:05.399895+00:00",
-  "git_commit": "ffca18e",
+  "asof": "2026-12-02",
+  "dumped_at": "2026-12-02T21:24:02.188852+00:00",
+  "git_commit": "8b0be76",
   "db": "metrics.db",
   "days": 400,
   "metrics_filter": [],
   "counts": {
-   "metrics": 4375,
-   "review_queue": 531,
-   "manual_overrides": 3,
-   "run_log": 1671,
-   "gap_report": 11,
+   "metrics": 4415,
+   "review_queue": 539,
+   "manual_overrides": 5,
+   "run_log": 1847,
+   "gap_report": 12,
    "manual_references": 3
   },
-  "asof_exempt": "R37: read 2026-12-01, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). Same treatment as Solana's (R24).",
+  "asof_exempt": "R37: read 2026-12-02, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). Same treatment as Solana's (R24).",
   "run_id_note": "gap_report / run_log rows carry the run id 20261013T211210Z-072f49 of the newest 2026-10-13 vintage (was ['20261102T092758Z-395016', '20261102T152404Z-8125f4', '20261103T084959Z-44ef20'] ...): the store reads the gap report of the LATEST run id, so a newer id would drop every other dump's gap rows from the build"
  },
  "metrics": [
-  {
-   "date": "2025-10-27",
-   "metric": "circulating_supply",
-   "value": 776442610.0336386,
-   "source": "coingecko:mcap/price",
-   "tier": 2,
-   "fetched_at": "2026-09-29T20:05:11Z"
-  },
   {
    "date": "2025-10-28",
    "metric": "circulating_supply",
@@ -2588,6 +2580,14 @@
    "fetched_at": "2026-09-12T08:49:31Z"
   },
   {
+   "date": "2026-09-13",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T20:55:08Z"
+  },
+  {
    "date": "2026-09-14",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -2626,6 +2626,22 @@
    "source": "coingecko",
    "tier": 1,
    "fetched_at": "2026-09-18T11:06:17Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T20:55:08Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T20:55:08Z"
   },
   {
    "date": "2026-09-21",
@@ -2668,6 +2684,22 @@
    "fetched_at": "2026-09-25T08:49:39Z"
   },
   {
+   "date": "2026-09-26",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T20:55:08Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
+  },
+  {
    "date": "2026-09-28",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -2698,6 +2730,30 @@
    "source": "coingecko",
    "tier": 1,
    "fetched_at": "2026-10-01T13:38:23Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
   },
   {
    "date": "2026-10-05",
@@ -2796,6 +2852,14 @@
    "fetched_at": "2026-10-16T13:42:51Z"
   },
   {
+   "date": "2026-10-17",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
+  },
+  {
    "date": "2026-10-18",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -2844,6 +2908,14 @@
    "fetched_at": "2026-10-23T13:25:37Z"
   },
   {
+   "date": "2026-10-24",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
+  },
+  {
    "date": "2026-10-25",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -2884,6 +2956,30 @@
    "fetched_at": "2026-10-29T09:32:05Z"
   },
   {
+   "date": "2026-10-30",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T16:25:13Z"
+  },
+  {
+   "date": "2026-10-31",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
+  },
+  {
    "date": "2026-11-02",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -2922,6 +3018,22 @@
    "source": "coingecko",
    "tier": 1,
    "fetched_at": "2026-11-06T12:29:41Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
   },
   {
    "date": "2026-11-09",
@@ -3028,6 +3140,14 @@
    "fetched_at": "2026-11-21T05:47:21Z"
   },
   {
+   "date": "2026-11-22",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
+  },
+  {
    "date": "2026-11-23",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -3068,6 +3188,22 @@
    "fetched_at": "2026-11-27T16:05:24Z"
   },
   {
+   "date": "2026-11-28",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
+  },
+  {
+   "date": "2026-11-29",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-02T12:49:54Z"
+  },
+  {
    "date": "2026-11-30",
    "metric": "circulating_supply",
    "value": 851874782.0,
@@ -3084,12 +3220,12 @@
    "fetched_at": "2026-12-01T10:03:21Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "circulating_supply_implied",
-   "value": 776442610.0336386,
-   "source": "coingecko:mcap/price",
+   "date": "2026-12-02",
+   "metric": "circulating_supply",
+   "value": 851874782.0,
+   "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-10-12T15:57:16Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2025-10-28",
@@ -6273,7 +6409,7 @@
    "value": 851874782.0,
    "source": "coingecko:mcap/price",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -6281,7 +6417,7 @@
    "value": 851874782.0,
    "source": "coingecko:mcap/price",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-12-01",
@@ -6289,7 +6425,15 @@
    "value": 851874782.0,
    "source": "coingecko:mcap/price",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "circulating_supply_implied",
+   "value": 852070557.3601094,
+   "source": "coingecko:mcap/price",
+   "tier": 1,
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-09-23",
@@ -6844,6 +6988,14 @@
    "fetched_at": "2026-12-01T10:03:21Z"
   },
   {
+   "date": "2026-12-02",
+   "metric": "fdv_usd",
+   "value": 30681471.0,
+   "source": "coingecko",
+   "tier": 1,
+   "fetched_at": "2026-12-02T21:17:45Z"
+  },
+  {
    "date": "2026-10-19",
    "metric": "locked_tokens",
    "value": 36878283.53,
@@ -7114,6 +7266,14 @@
    "source": "wm_supply:locked_staking[base+cardano]",
    "tier": 2,
    "fetched_at": "2026-12-01T09:09:13Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "locked_tokens",
+   "value": 44690911.159731,
+   "source": "wm_supply:locked_staking[base+cardano]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-10-19",
@@ -7388,6 +7548,14 @@
    "fetched_at": "2026-12-01T09:09:13Z"
   },
   {
+   "date": "2026-12-02",
+   "metric": "locked_tokens_base",
+   "value": 9535836.85,
+   "source": "wm_supply:chain:base:balanceOf(0xBD4f5D76ecb370e06095FFaF1CD485D9FD9f02Ae)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-10-19",
    "metric": "locked_tokens_cardano",
    "value": 29556739.39,
@@ -7660,12 +7828,12 @@
    "fetched_at": "2026-12-01T09:09:13Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "market_cap_usd",
-   "value": 118348716.30256088,
-   "source": "coingecko",
-   "tier": 1,
-   "fetched_at": "2026-10-12T15:57:16Z"
+   "date": "2026-12-02",
+   "metric": "locked_tokens_cardano",
+   "value": 35155074.309731,
+   "source": "wm_supply:koios:address_assets[addr1w9l52766gs8…]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2025-10-28",
@@ -10849,7 +11017,7 @@
    "value": 13347558.268388502,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -10857,15 +11025,23 @@
    "value": 13231375.465488927,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-12-01",
    "metric": "market_cap_usd",
-   "value": 13249666.426186841,
+   "value": 13162000.246953217,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "market_cap_usd",
+   "value": 13068385.91881288,
+   "source": "coingecko",
+   "tier": 1,
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-09-11",
@@ -11380,12 +11556,12 @@
    "fetched_at": "2026-12-01T10:03:21Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "own_chain_active_addresses",
-   "value": 27.0,
-   "source": "blockscout_stats:activeAccounts",
+   "date": "2026-12-02",
+   "metric": "max_supply",
+   "value": 2000000000.0,
+   "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-10-19T17:15:01Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2025-10-28",
@@ -14353,7 +14529,7 @@
    "value": 22.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-03",
@@ -14361,7 +14537,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-04",
@@ -14369,7 +14545,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-05",
@@ -14377,7 +14553,7 @@
    "value": 27.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-06",
@@ -14385,7 +14561,7 @@
    "value": 22.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-07",
@@ -14393,7 +14569,7 @@
    "value": 22.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-08",
@@ -14401,7 +14577,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-09",
@@ -14409,7 +14585,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-10",
@@ -14417,7 +14593,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-11",
@@ -14425,7 +14601,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-12",
@@ -14433,7 +14609,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-13",
@@ -14441,7 +14617,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-14",
@@ -14449,7 +14625,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-15",
@@ -14457,7 +14633,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-16",
@@ -14465,7 +14641,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-17",
@@ -14473,7 +14649,7 @@
    "value": 24.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-18",
@@ -14481,7 +14657,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-19",
@@ -14489,7 +14665,7 @@
    "value": 24.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-20",
@@ -14497,7 +14673,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-21",
@@ -14505,7 +14681,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-22",
@@ -14513,7 +14689,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-23",
@@ -14521,7 +14697,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-24",
@@ -14529,7 +14705,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-25",
@@ -14537,7 +14713,7 @@
    "value": 25.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-26",
@@ -14545,7 +14721,7 @@
    "value": 23.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-27",
@@ -14553,7 +14729,7 @@
    "value": 24.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-28",
@@ -14561,7 +14737,7 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-29",
@@ -14569,7 +14745,7 @@
    "value": 26.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -14577,15 +14753,15 @@
    "value": 21.0,
    "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "own_chain_fees_native_tokens",
-   "value": 12341.163308175,
-   "source": "blockscout_stats:txnsFee",
+   "date": "2026-12-01",
+   "metric": "own_chain_active_addresses",
+   "value": 21.0,
+   "source": "blockscout_stats:activeAccounts",
    "tier": 1,
-   "fetched_at": "2026-10-19T17:15:01Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2025-10-28",
@@ -17553,7 +17729,7 @@
    "value": 16944.39692556,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-03",
@@ -17561,7 +17737,7 @@
    "value": 15908.22569388,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-04",
@@ -17569,7 +17745,7 @@
    "value": 17131.08531654,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-05",
@@ -17577,7 +17753,7 @@
    "value": 16861.946325315,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-06",
@@ -17585,7 +17761,7 @@
    "value": 16166.86510647,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-07",
@@ -17593,7 +17769,7 @@
    "value": 15464.597822115,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-08",
@@ -17601,7 +17777,7 @@
    "value": 32393.99020416,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-09",
@@ -17609,7 +17785,7 @@
    "value": 16819.93997151,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-10",
@@ -17617,7 +17793,7 @@
    "value": 15909.303127965,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-11",
@@ -17625,7 +17801,7 @@
    "value": 16347.68728515,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-12",
@@ -17633,7 +17809,7 @@
    "value": 17593.57850991,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-13",
@@ -17641,7 +17817,7 @@
    "value": 15982.43214867,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-14",
@@ -17649,7 +17825,7 @@
    "value": 17446.79798355,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-15",
@@ -17657,7 +17833,7 @@
    "value": 16327.36826175,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-16",
@@ -17665,7 +17841,7 @@
    "value": 16910.0270703,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-17",
@@ -17673,7 +17849,7 @@
    "value": 16199.858985765,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-18",
@@ -17681,7 +17857,7 @@
    "value": 17230.67603868,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-19",
@@ -17689,7 +17865,7 @@
    "value": 17521.935954315,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-20",
@@ -17697,7 +17873,7 @@
    "value": 16774.78849137,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-21",
@@ -17705,7 +17881,7 @@
    "value": 16514.48680245,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-22",
@@ -17713,7 +17889,7 @@
    "value": 17320.24469487,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-23",
@@ -17721,7 +17897,7 @@
    "value": 15168.588693375,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-24",
@@ -17729,7 +17905,7 @@
    "value": 15844.986905085,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-25",
@@ -17737,7 +17913,7 @@
    "value": 17157.23704344,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-26",
@@ -17745,7 +17921,7 @@
    "value": 16967.402822955,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-27",
@@ -17753,7 +17929,7 @@
    "value": 17454.043936875,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-28",
@@ -17761,7 +17937,7 @@
    "value": 16350.48396462,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-29",
@@ -17769,7 +17945,7 @@
    "value": 16331.65036893,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -17777,15 +17953,15 @@
    "value": 15715.81091106,
    "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "own_chain_tx_count",
-   "value": 62810.0,
-   "source": "blockscout_stats:newTxns-newBlocks",
+   "date": "2026-12-01",
+   "metric": "own_chain_fees_native_tokens",
+   "value": 17086.60697523,
+   "source": "blockscout_stats:txnsFee",
    "tier": 1,
-   "fetched_at": "2026-10-19T17:15:01Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2025-10-28",
@@ -20753,7 +20929,7 @@
    "value": 87728.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-03",
@@ -20761,7 +20937,7 @@
    "value": 82382.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-04",
@@ -20769,7 +20945,7 @@
    "value": 88657.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-05",
@@ -20777,7 +20953,7 @@
    "value": 87306.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-06",
@@ -20785,7 +20961,7 @@
    "value": 83704.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-07",
@@ -20793,7 +20969,7 @@
    "value": 80050.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-08",
@@ -20801,7 +20977,7 @@
    "value": 167607.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-09",
@@ -20809,7 +20985,7 @@
    "value": 86970.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-10",
@@ -20817,7 +20993,7 @@
    "value": 82337.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-11",
@@ -20825,7 +21001,7 @@
    "value": 84602.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-12",
@@ -20833,7 +21009,7 @@
    "value": 91020.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-13",
@@ -20841,7 +21017,7 @@
    "value": 82728.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-14",
@@ -20849,7 +21025,7 @@
    "value": 90304.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-15",
@@ -20857,7 +21033,7 @@
    "value": 84205.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-16",
@@ -20865,7 +21041,7 @@
    "value": 87536.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-17",
@@ -20873,7 +21049,7 @@
    "value": 83831.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-18",
@@ -20881,7 +21057,7 @@
    "value": 89185.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-19",
@@ -20889,7 +21065,7 @@
    "value": 90636.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-20",
@@ -20897,7 +21073,7 @@
    "value": 86808.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-21",
@@ -20905,7 +21081,7 @@
    "value": 85471.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-22",
@@ -20913,7 +21089,7 @@
    "value": 89651.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-23",
@@ -20921,7 +21097,7 @@
    "value": 78515.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-24",
@@ -20929,7 +21105,7 @@
    "value": 82013.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-25",
@@ -20937,7 +21113,7 @@
    "value": 88801.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-26",
@@ -20945,7 +21121,7 @@
    "value": 87861.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-27",
@@ -20953,7 +21129,7 @@
    "value": 90366.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-28",
@@ -20961,7 +21137,7 @@
    "value": 84594.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-29",
@@ -20969,7 +21145,7 @@
    "value": 84565.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -20977,15 +21153,15 @@
    "value": 81351.0,
    "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-12-01T09:09:13Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "price_usd",
-   "value": 0.15242429353205325,
-   "source": "coingecko",
+   "date": "2026-12-01",
+   "metric": "own_chain_tx_count",
+   "value": 88406.0,
+   "source": "blockscout_stats:newTxns-newBlocks",
    "tier": 1,
-   "fetched_at": "2026-10-12T15:57:16Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2025-10-28",
@@ -24169,7 +24345,7 @@
    "value": 0.015668450986483718,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -24177,15 +24353,23 @@
    "value": 0.015532066149939074,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-12-01",
    "metric": "price_usd",
-   "value": 0.015553537569312435,
+   "value": 0.015450627868161518,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "price_usd",
+   "value": 0.015337210992598358,
+   "source": "coingecko",
+   "tier": 1,
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-09-11",
@@ -24700,12 +24884,12 @@
    "fetched_at": "2026-12-01T10:03:21Z"
   },
   {
-   "date": "2025-10-27",
-   "metric": "volume_usd",
-   "value": 5039925.477023872,
+   "date": "2026-12-02",
+   "metric": "total_supply",
+   "value": 2000000000.0,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-10-12T15:57:16Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2025-10-28",
@@ -27889,7 +28073,7 @@
    "value": 40663.86222857066,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-11-30",
@@ -27897,7 +28081,15 @@
    "value": 43212.5684729851,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-01T10:03:21Z"
+   "fetched_at": "2026-12-02T21:17:45Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "volume_usd",
+   "value": 37604.89775155935,
+   "source": "coingecko",
+   "tier": 1,
+   "fetched_at": "2026-12-02T21:17:45Z"
   },
   {
    "date": "2026-09-08",
@@ -28572,6 +28764,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-01",
+   "metric": "wm_buyback_base_tokens",
+   "value": 25349.302342000003,
+   "source": "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-09-08",
    "metric": "wm_buyback_base_usd",
    "value": 0.0,
@@ -29244,6 +29444,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-01",
+   "metric": "wm_buyback_base_usd",
+   "value": 400.0,
+   "source": "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-09-08",
    "metric": "wm_buyback_bsc_tokens",
    "value": 0.0,
@@ -29914,6 +30122,14 @@
    "source": "wm_chain:chain:bsc:Transfer(WMTX into 0xDFb7)",
    "tier": 2,
    "fetched_at": "2026-12-01T16:54:14Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "wm_buyback_bsc_tokens",
+   "value": 25828.500454,
+   "source": "wm_chain:chain:bsc:Transfer(WMTX into 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-09-08",
@@ -30589,11 +30805,27 @@
   },
   {
    "date": "2026-12-01",
+   "metric": "wm_buyback_bsc_usd",
+   "value": 400.0,
+   "source": "wm_chain:chain:bsc:Transfer(USDT out of 0xDFb7)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
+   "date": "2026-12-01",
    "metric": "wm_buyback_held_tokens",
    "value": 8991300.606676,
    "source": "wm_chain:chain:balanceOf(buyback contract 0xDFb7 base+bsc, buyback Safe 0x0b6e, account 0x202d base+bsc)",
    "tier": 2,
    "fetched_at": "2026-12-01T16:54:14Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "wm_buyback_held_tokens",
+   "value": 9019206.655472,
+   "source": "wm_chain:chain:balanceOf(buyback contract 0xDFb7 base+bsc, buyback Safe 0x0b6e, account 0x202d base+bsc)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-12-01",
@@ -30602,6 +30834,14 @@
    "source": "wm_chain:koios:credential_utxos[the two 2-of-3 multisigs]",
    "tier": 2,
    "fetched_at": "2026-12-01T16:54:14Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "wm_multisig_2of3_tokens",
+   "value": 104465834.47,
+   "source": "wm_chain:koios:credential_utxos[the two 2-of-3 multisigs]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-09-30",
@@ -31098,6 +31338,14 @@
    "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
    "tier": 2,
    "fetched_at": "2026-12-01T16:54:14Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "wm_recovery_burn_tokens",
+   "value": 114662.000292,
+   "source": "wm_chain:chain:ethereum:Transfer(to 0x0)",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-09-08",
@@ -31772,6 +32020,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-01",
+   "metric": "wm_recovery_mint_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-09-08",
    "metric": "wm_recovery_new_supply_tokens",
    "value": 0.0,
@@ -32442,6 +32698,14 @@
    "source": "wm_chain:chain:base[self-mints by the recovery minter − its transfers to the claim contract (matched by Ethereum migration burns)]",
    "tier": 2,
    "fetched_at": "2026-12-01T16:54:14Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "wm_recovery_new_supply_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base[self-mints by the recovery minter − its transfers to the claim contract (matched by Ethereum migration burns)]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-09-08",
@@ -33116,6 +33380,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-01",
+   "metric": "wm_reward_new_supply_tokens",
+   "value": 1095.685074,
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over the issuer-side ledgers, revenue = bought with a stablecoin by the buyback contract / Safe, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-09-08",
    "metric": "wm_reward_revenue_funded_tokens",
    "value": 0.0,
@@ -33788,6 +34060,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-01",
+   "metric": "wm_reward_revenue_funded_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[revenue; FIFO over the issuer-side ledgers, revenue = bought with a stablecoin by the buyback contract / Safe, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-09-08",
    "metric": "wm_reward_untraced_tokens",
    "value": 0.0,
@@ -34458,6 +34738,14 @@
    "source": "wm_chain:chain:base:rewards[untraced; FIFO over the issuer-side ledgers, revenue = bought with a stablecoin by the buyback contract / Safe, config.WM_CHAIN]",
    "tier": 2,
    "fetched_at": "2026-12-01T16:54:14Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "wm_reward_untraced_tokens",
+   "value": 0.0,
+   "source": "wm_chain:chain:base:rewards[untraced; FIFO over the issuer-side ledgers, revenue = bought with a stablecoin by the buyback contract / Safe, config.WM_CHAIN]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   },
   {
    "date": "2026-12-01",
@@ -34468,6 +34756,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-02",
+   "metric": "wm_signer_family_tokens",
+   "value": 265370453.988912,
+   "source": "wm_chain:koios:credential_utxos[the signer family, 8 scripts]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-12-01",
    "metric": "wm_staking_base_tokens",
    "value": 70287262.282757,
@@ -34476,6 +34772,14 @@
    "fetched_at": "2026-12-01T16:54:14Z"
   },
   {
+   "date": "2026-12-02",
+   "metric": "wm_staking_base_tokens",
+   "value": 70194508.292115,
+   "source": "wm_chain:chain:base[core+premier+network_builders balanceOf, vested totalSupply]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-10-19",
    "metric": "wmt_legacy_supply_tokens",
    "value": 2000000000.0,
@@ -34748,6 +35052,14 @@
    "fetched_at": "2026-12-01T09:09:13Z"
   },
   {
+   "date": "2026-12-02",
+   "metric": "wmt_legacy_supply_tokens",
+   "value": 2000000000.0,
+   "source": "wm_supply:koios:asset_info[1d7f33bd…worldmobiletoken]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
+  },
+  {
    "date": "2026-10-19",
    "metric": "wmtx_cardano_supply_tokens",
    "value": 650795981.305422,
@@ -35018,6 +35330,14 @@
    "source": "wm_supply:koios:asset_info[e5a42a1a…WorldMobileTokenX]",
    "tier": 2,
    "fetched_at": "2026-12-01T09:09:13Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "wmtx_cardano_supply_tokens",
+   "value": 650808702.582289,
+   "source": "wm_supply:koios:asset_info[e5a42a1a…WorldMobileTokenX]",
+   "tier": 2,
+   "fetched_at": "2026-12-02T16:06:05Z"
   }
  ],
  "review_queue": [
@@ -42985,6 +43305,126 @@
    "tier": 2,
    "prior_date": null,
    "basis": null
+  },
+  {
+   "run_id": "20261202T124915Z-9e3d22",
+   "ts": "2026-12-02T16:06:26Z",
+   "project": "World Mobile",
+   "metric": "total_supply_gross",
+   "date": "2026-12-02",
+   "value": 309857599.776923,
+   "prior_value": null,
+   "reason": "supply_partial",
+   "action": "stored_flagged",
+   "source": "chain:sum(arbitrum:token_arbitrum+bsc:token_bsc+base:token_base+solana:token_solana):PARTIAL",
+   "tier": 2,
+   "prior_date": null,
+   "basis": null
+  },
+  {
+   "run_id": "20261202T124915Z-9e3d22",
+   "ts": "2026-12-02T16:06:26Z",
+   "project": "World Mobile",
+   "metric": "total_supply_gross",
+   "date": "2026-12-02",
+   "value": 309857599.776923,
+   "prior_value": null,
+   "reason": "out_of_bounds",
+   "action": "rejected",
+   "source": "chain:sum(arbitrum:token_arbitrum+bsc:token_bsc+base:token_base+solana:token_solana):PARTIAL",
+   "tier": 2,
+   "prior_date": null,
+   "basis": null
+  },
+  {
+   "run_id": "20261202T124915Z-9e3d22",
+   "ts": "2026-12-02T16:06:26Z",
+   "project": "World Mobile",
+   "metric": "wm_reward_new_supply_tokens",
+   "date": "2026-12-01",
+   "value": 1095.685074,
+   "prior_value": 386.493263,
+   "reason": "change_threshold",
+   "action": "stored_flagged",
+   "source": "wm_chain:chain:base:rewards[new_supply; FIFO over the issuer-side ledgers, revenue = bought with a stablecoin by the buyback contract / Safe, config.WM_CHAIN]",
+   "tier": 2,
+   "prior_date": "2026-11-30",
+   "basis": "the previous stored row of this series, dated 2026-11-30"
+  },
+  {
+   "run_id": "20261202T124915Z-9e3d22",
+   "ts": "2026-12-02T16:06:26Z",
+   "project": "World Mobile",
+   "metric": "wm_recovery_mint_tokens",
+   "date": "2026-12-01",
+   "value": 0.0,
+   "prior_value": 338403.019255,
+   "reason": "change_threshold",
+   "action": "stored_flagged",
+   "source": "wm_chain:chain:base:mint()[tx to token, 0x40c10f19]",
+   "tier": 2,
+   "prior_date": "2026-11-30",
+   "basis": "the previous stored row of this series, dated 2026-11-30"
+  },
+  {
+   "run_id": "20261202T162457Z-183cec",
+   "ts": "2026-12-02T16:52:26Z",
+   "project": "World Mobile",
+   "metric": "total_supply_gross",
+   "date": "2026-12-02",
+   "value": 309857599.776923,
+   "prior_value": null,
+   "reason": "supply_partial",
+   "action": "stored_flagged",
+   "source": "chain:sum(arbitrum:token_arbitrum+bsc:token_bsc+base:token_base+solana:token_solana):PARTIAL",
+   "tier": 2,
+   "prior_date": null,
+   "basis": null
+  },
+  {
+   "run_id": "20261202T162457Z-183cec",
+   "ts": "2026-12-02T16:52:26Z",
+   "project": "World Mobile",
+   "metric": "total_supply_gross",
+   "date": "2026-12-02",
+   "value": 309857599.776923,
+   "prior_value": null,
+   "reason": "out_of_bounds",
+   "action": "rejected",
+   "source": "chain:sum(arbitrum:token_arbitrum+bsc:token_bsc+base:token_base+solana:token_solana):PARTIAL",
+   "tier": 2,
+   "prior_date": null,
+   "basis": null
+  },
+  {
+   "run_id": "20261202T205448Z-6ccebd",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "total_supply_gross",
+   "date": "2026-12-02",
+   "value": 309857599.776923,
+   "prior_value": null,
+   "reason": "supply_partial",
+   "action": "stored_flagged",
+   "source": "chain:sum(arbitrum:token_arbitrum+bsc:token_bsc+base:token_base+solana:token_solana):PARTIAL",
+   "tier": 2,
+   "prior_date": null,
+   "basis": null
+  },
+  {
+   "run_id": "20261202T205448Z-6ccebd",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "total_supply_gross",
+   "date": "2026-12-02",
+   "value": 309857599.776923,
+   "prior_value": null,
+   "reason": "out_of_bounds",
+   "action": "rejected",
+   "source": "chain:sum(arbitrum:token_arbitrum+bsc:token_bsc+base:token_base+solana:token_solana):PARTIAL",
+   "tier": 2,
+   "prior_date": null,
+   "basis": null
   }
  ],
  "manual_overrides": [
@@ -43011,9 +43451,1785 @@
    "value": 1600000.0,
    "source_note": "Users in a 24-hour window (1.6M), World Mobile's own reporting, Mar 2026. ** DISAGREES WITH THE FEBRUARY FIGURE ON FILE and neither is preferred: 3,000,000 daily active users (2026-02) against 1,600,000 in 24h (2026-03) is a LATER date with a LOWER number, so growth does not explain it. Either two different measures wearing similar words, or one is wrong; nothing on file decides. ** The later one is seeded because a series takes the most recent observation; the earlier is kept in config.py World Mobile.operating_reference so the disagreement stays visible.",
    "entered_on": "2026-09-22"
+  },
+  {
+   "date": "2026-09-30",
+   "project": "World Mobile",
+   "metric": "wm_airnode_payouts_usd",
+   "value": 329160.22,
+   "source_note": "AirNode operator payouts for September 2026 ($, stablecoin) - COMPANY-STATED: World Mobile's own figure, read once on 2026-11-30 from its statistics service (airnode-payouts) before that service was switched off for robots.txt; not re-read, not verified on chain (the stablecoin route is not published). An A2 SUPPLIER PAYMENT (World Mobile paying the operators who supply coverage), NOT customer revenue and not in the A2 key (R37b, Jake 2026-12-01; docs/r37_world_mobile.md)",
+   "entered_on": "2026-12-01"
+  },
+  {
+   "date": "2026-10-31",
+   "project": "World Mobile",
+   "metric": "wm_airnode_payouts_usd",
+   "value": 341610.04,
+   "source_note": "AirNode operator payouts for October 2026 ($, stablecoin) - COMPANY-STATED: World Mobile's own figure, read once on 2026-11-30 from its statistics service (airnode-payouts) before that service was switched off for robots.txt; not re-read, not verified on chain (the stablecoin route is not published). An A2 SUPPLIER PAYMENT (World Mobile paying the operators who supply coverage), NOT customer revenue and not in the A2 key (R37b, Jake 2026-12-01; docs/r37_world_mobile.md)",
+   "entered_on": "2026-12-01"
   }
  ],
  "run_log": [
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wmtx_cardano_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wmt_legacy_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "locked_tokens_base: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "locked_tokens_cardano: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "locked_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_onchain_supply_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_other_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_held_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_usd: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_reward_outflow_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_rewards_paid_cum_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_airnode_payouts_usd: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_holders_count: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_mint_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_burn_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_base_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_held_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_multisig_2of3_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_signer_family_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_base_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_base_usd: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_bsc_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_bsc_usd: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_reward_revenue_funded_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_reward_new_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_reward_untraced_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_mint_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_burn_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_new_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "derived",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "emissions_tokens: the curve is evaluated at whatever t the observed total_supply_gross implies, and total_supply_gross produced nothing this run. Not a separate gap: see total_supply_gross."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "source": "derived",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "emissions_tokens: it is the change in total_supply_gross, which produced nothing this run. Not a separate gap: see total_supply_gross."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "price_history",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "price history: checked today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "token (ethereum): DEPRECATED from 2026-09-20 — not read or summed. not read from 2026-09-20 (G6 item 1, Jake 2026-10-19): the 500,479,231.217272 counterfeit WMTX was minted on Ethereum from 03:38:23 UTC that day, so every read on or after it carries it; World Mobile deprecated Ethereum WMTx on 2026-09-25 and re-issues eligible holders on Base"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component arbitrum:token_arbitrum=93,778.5640"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component bsc:token_bsc=50,216,800.7050"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component base:token_base=257,060,767.3167"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component solana:token_solana=2,486,253.191273 (raw 2486253191273 / 10^6, getTokenSupply via solana-mainnet.g.alchemy.com)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:57Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "total_supply_gross=309,857,599.7769 from 4 components: arbitrum:token_arbitrum 93,778.5640 + bsc:token_bsc 50,216,800.7050 + base:token_base 257,060,767.3167 + solana:token_solana 2,486,253.1913 [PARTIAL]"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "defillama",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "no defillama_fees_slug — not tracked by DefiLlama"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "own_chain_tx_count: newOperationalTxns already read today (2026-12-02)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "own_chain_active_addresses: activeAccounts already read today (2026-12-02)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "own_chain_fees_native_tokens: txnsFee already read today (2026-12-02)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:price"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:market cap"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:volume"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:implied supply"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:supply/fdv (batched /coins/markets)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:56Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "volume_usd: the row dated 2026-12-02 is TODAY and was NOT STORED. A daily flow from this provider is published from the moment the day starts and is near-empty rather than proportional, so it would sit inside every trailing-window figure until the next run. The window is trailing, so tomorrow's run fetches this day complete."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:26Z",
+   "source": "derived",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "emissions_tokens: the curve is evaluated at whatever t the observed total_supply_gross implies, and total_supply_gross produced nothing this run. Not a separate gap: see total_supply_gross."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:26Z",
+   "source": "derived",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "emissions_tokens: it is the change in total_supply_gross, which produced nothing this run. Not a separate gap: see total_supply_gross."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wmtx_cardano_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wmt_legacy_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "locked_tokens_base: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "locked_tokens_cardano: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "locked_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_onchain_supply_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_other_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_held_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_usd: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_reward_outflow_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_rewards_paid_cum_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_airnode_payouts_usd: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_holders_count: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_mint_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_burn_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_base_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_held_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_multisig_2of3_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_signer_family_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_base_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_base_usd: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_bsc_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_bsc_usd: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_reward_revenue_funded_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_reward_new_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_reward_untraced_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_mint_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_burn_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_new_supply_tokens: read today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:25Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "volume_usd: the row dated 2026-12-02 is TODAY and was NOT STORED. A daily flow from this provider is published from the moment the day starts and is near-empty rather than proportional, so it would sit inside every trailing-window figure until the next run. The window is trailing, so tomorrow's run fetches this day complete."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "price_history",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "price history: checked today already"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "token (ethereum): DEPRECATED from 2026-09-20 — not read or summed. not read from 2026-09-20 (G6 item 1, Jake 2026-10-19): the 500,479,231.217272 counterfeit WMTX was minted on Ethereum from 03:38:23 UTC that day, so every read on or after it carries it; World Mobile deprecated Ethereum WMTx on 2026-09-25 and re-issues eligible holders on Base"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component arbitrum:token_arbitrum=93,778.5640"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component bsc:token_bsc=50,216,800.7050"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component base:token_base=257,060,767.3167"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component solana:token_solana=2,486,253.191273 (raw 2486253191273 / 10^6, getTokenSupply via solana-mainnet.g.alchemy.com)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:21Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "total_supply_gross=309,857,599.7769 from 4 components: arbitrum:token_arbitrum 93,778.5640 + bsc:token_bsc 50,216,800.7050 + base:token_base 257,060,767.3167 + solana:token_solana 2,486,253.1913 [PARTIAL]"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "defillama",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "no defillama_fees_slug — not tracked by DefiLlama"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "own_chain_tx_count: newOperationalTxns already read today (2026-12-02)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "own_chain_active_addresses: activeAccounts already read today (2026-12-02)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "own_chain_fees_native_tokens: txnsFee already read today (2026-12-02)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:price"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:market cap"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:volume"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 3,
+   "status": "ok",
+   "message": "world-mobile-token:implied supply"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:52:20Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:supply/fdv (batched /coins/markets)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:26Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:26Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:26Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:26Z",
+   "source": "derived",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "emissions_tokens: the curve is evaluated at whatever t the observed total_supply_gross implies, and total_supply_gross produced nothing this run. Not a separate gap: see total_supply_gross."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:26Z",
+   "source": "derived",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "emissions_tokens: it is the change in total_supply_gross, which produced nothing this run. Not a separate gap: see total_supply_gross."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wmtx_cardano_supply_tokens: 650,808,702.582289"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wmt_legacy_supply_tokens: 2,000,000,000.000000"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "locked_tokens_base: 9,535,836.850000"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "locked_tokens_cardano: 35,155,074.309731"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_supply",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "locked_tokens = Base 9,535,836.85 + Cardano 35,155,074.31 = 44,690,911.16 (World Mobile Locked Staking, both contracts named in its 2026-08-10 post)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_onchain_supply_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_other_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_held_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_buyback_usd: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_reward_outflow_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_staking_rewards_paid_cum_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_airnode_payouts_usd: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_holders_count: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_mint_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_stats",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "wm_recovery_burn_tokens: not read here — config.WM_STATS_API_ALLOWED is off (robots.txt disallows /api/); World Mobile is built from the chain (tier wm_chain)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_staking_base_tokens: 70,194,508.29 (core 54,162,420.30; premier 13,485,785.98; network_builders 1,339,737.79; vested 1,206,564.22 (Cardano staking: no chain address — not read))"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_buyback_held_tokens: 9,019,206.66 (base:0xDFb7…5BEb 308,714.41; bsc:0xDFb7…5BEb 303,620.19; base:0x0b6e…d8e3 8,337,974.00; base:0x202d…1cf2 30,590.18; bsc:0x202d…1cf2 38,307.88)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_multisig_2of3_tokens: 104,465,834.47 (2 address(es), 4 UTxO(s) at 2 script(s))"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_signer_family_tokens: 265,370,453.99 (8 address(es), 13 UTxO(s) at 8 script(s))"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_buyback_base_tokens: 1 day(s), 25,349.30 base blocks 64464122-64896121 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_buyback_base_usd: 1 day(s), 400.00 base blocks 64464122-64896121 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_buyback_bsc_tokens: 1 day(s), 25,828.50 bsc blocks 136706447-136898355 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_buyback_bsc_usd: 1 day(s), 400.00 bsc blocks 136706447-136898355 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_reward_revenue_funded_tokens: 1 day(s), 0.00 revenue source 0xdfb7…5beb opened at block 51050000: 0.00 (untraced); revenue source 0x0b6e…d8e3 opened at block 51050000: 0.00 (untraced); Premier Staking reward treasury opened at block 51050000: 160,839.98 (new_supply); Locked Staking reward treasury opened at block 51050000: 0.00 (new_supply); bought with a stablecoin: 0xdfb7…5beb 94 tx, 0x0b6e…d8e3 0 tx"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_reward_new_supply_tokens: 1 day(s), 1,095.69 revenue source 0xdfb7…5beb opened at block 51050000: 0.00 (untraced); revenue source 0x0b6e…d8e3 opened at block 51050000: 0.00 (untraced); Premier Staking reward treasury opened at block 51050000: 160,839.98 (new_supply); Locked Staking reward treasury opened at block 51050000: 0.00 (new_supply); bought with a stablecoin: 0xdfb7…5beb 94 tx, 0x0b6e…d8e3 0 tx"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_reward_untraced_tokens: 1 day(s), 0.00 revenue source 0xdfb7…5beb opened at block 51050000: 0.00 (untraced); revenue source 0x0b6e…d8e3 opened at block 51050000: 0.00 (untraced); Premier Staking reward treasury opened at block 51050000: 160,839.98 (new_supply); Locked Staking reward treasury opened at block 51050000: 0.00 (new_supply); bought with a stablecoin: 0xdfb7…5beb 94 tx, 0x0b6e…d8e3 0 tx"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_recovery_mint_tokens: 1 day(s), 0.00 base blocks 64464122-64896121 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_recovery_new_supply_tokens: 1 day(s), 0.00 base blocks 64464122-64896121 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:25Z",
+   "source": "wm_chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "wm_recovery_burn_tokens: 1 day(s), 114,662.00 ethereum blocks 26531542-26538707 (Alchemy Transfers API)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "defillama",
+   "tier": 1,
+   "project": null,
+   "rows": 0,
+   "status": "ok",
+   "message": "defillama: STOPPED before its budget — 4 project(s) left for the next run, which starts at Ether.fi: Ether.fi, Aethir, Plume, Fluid (slowest project this run 158s); the projects read keep their marks"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "defillama",
+   "tier": 1,
+   "project": null,
+   "rows": 0,
+   "status": "ok",
+   "message": "defillama_tvl: STOPPED before its budget — 4 project(s) left for the next run, which starts at Ether.fi: Ether.fi, Aethir, Plume, Fluid (slowest project this run 111s); the projects read keep their marks"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 30,
+   "status": "ok",
+   "message": "own_chain_tx_count = newTxns-newBlocks (30 day(s) 2026-11-02..2026-12-01)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 30,
+   "status": "ok",
+   "message": "own_chain_active_addresses = activeAccounts (30 day(s) 2026-11-02..2026-12-01)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "blockscout_stats",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 30,
+   "status": "ok",
+   "message": "own_chain_fees_native_tokens = txnsFee (WMTX; 30 day(s) 2026-11-02..2026-12-01)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:price"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:market cap"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:volume"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:implied supply"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 4,
+   "status": "ok",
+   "message": "world-mobile-token:supply/fdv (batched /coins/markets)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "volume_usd: the row dated 2026-12-02 is TODAY and was NOT STORED. A daily flow from this provider is published from the moment the day starts and is near-empty rather than proportional, so it would sit inside every trailing-window figure until the next run. The window is trailing, so tomorrow's run fetches this day complete."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "price_history",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "skipped",
+   "message": "price history: every day from the first series that needs a price (2025-09-12) to CoinGecko's first price has a price_usd"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "token (ethereum): DEPRECATED from 2026-09-20 — not read or summed. not read from 2026-09-20 (G6 item 1, Jake 2026-10-19): the 500,479,231.217272 counterfeit WMTX was minted on Ethereum from 03:38:23 UTC that day, so every read on or after it carries it; World Mobile deprecated Ethereum WMTx on 2026-09-25 and re-issues eligible holders on Base"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component arbitrum:token_arbitrum=93,778.5640"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component bsc:token_bsc=50,216,800.7050"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component base:token_base=257,060,767.3167"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply_gross component solana:token_solana=2,486,253.191273 (raw 2486253191273 / 10^6, getTokenSupply via solana-mainnet.g.alchemy.com)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:23Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "World Mobile",
+   "rows": 1,
+   "status": "ok",
+   "message": "total_supply_gross=309,857,599.7769 from 4 components: arbitrum:token_arbitrum 93,778.5640 + bsc:token_bsc 50,216,800.7050 + base:token_base 257,060,767.3167 + solana:token_solana 2,486,253.1913 [PARTIAL]"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T16:06:22Z",
+   "source": "defillama",
+   "tier": 1,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "no defillama_fees_slug — not tracked by DefiLlama"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T12:35:52Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T12:35:52Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T12:35:52Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T09:16:03Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T09:16:03Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T09:16:03Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T19:02:34Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T19:02:34Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T19:02:34Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:49:03Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:49:03Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:49:03Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:38:11Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:38:11Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:38:11Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:17:41Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:17:41Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-01T18:17:41Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "World Mobile",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
   {
    "run_id": "20261013T211210Z-072f49",
    "ts": "2026-12-01T10:03:38Z",
@@ -59728,7 +61944,7 @@
  "gap_report": [
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "total_supply_gross",
    "tiers_attempted": "2",
@@ -59739,7 +61955,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "[config] revenue-to-buyback split",
    "tiers_attempted": "1",
@@ -59750,7 +61966,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "actual_buyback_tokens",
    "tiers_attempted": "1, 2, 3, 4",
@@ -59761,7 +61977,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "buyback_fund_balance",
    "tiers_attempted": "2",
@@ -59772,7 +61988,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "emissions_tokens",
    "tiers_attempted": "1, 3, 4",
@@ -59783,51 +61999,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
-   "project": "World Mobile",
-   "metric": "fees_usd",
-   "tiers_attempted": "1, 3",
-   "reason": "NOT TRACKED BY DEFILLAMA — checked 2026-09-23, not a missing config field. DefiLlama's own adapter repositories (DefiLlama/dimension-adapters, DefiLlama/DefiLlama-Adapters) carry no adapter under any of world-mobile, worldmobile, world-mobile-token, wmtx, world-mobile-chain, worldmobiletoken.",
-   "suggestion": "Nothing to add here. If World Mobile publishes this figure itself, a sources.yaml entry for World Mobile/fees_usd is the route; otherwise this metric has no source and that is the settled answer.",
-   "priority": 5,
-   "priority_label": "P5 answered"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
-   "project": "World Mobile",
-   "metric": "holders_revenue_usd",
-   "tiers_attempted": "1",
-   "reason": "NOT TRACKED BY DEFILLAMA — checked 2026-09-23, not a missing config field. DefiLlama's own adapter repositories (DefiLlama/dimension-adapters, DefiLlama/DefiLlama-Adapters) carry no adapter under any of world-mobile, worldmobile, world-mobile-token, wmtx, world-mobile-chain, worldmobiletoken.",
-   "suggestion": "Nothing to add here. If World Mobile publishes this figure itself, a sources.yaml entry for World Mobile/holders_revenue_usd is the route; otherwise this metric has no source and that is the settled answer.",
-   "priority": 5,
-   "priority_label": "P5 answered"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
-   "project": "World Mobile",
-   "metric": "protocol_tvl_usd",
-   "tiers_attempted": "1",
-   "reason": "NOT TRACKED BY DEFILLAMA — checked 2026-09-23, not a missing config field. DefiLlama's own adapter repositories (DefiLlama/dimension-adapters, DefiLlama/DefiLlama-Adapters) carry no adapter under any of world-mobile, worldmobile, world-mobile-token, wmtx, world-mobile-chain, worldmobiletoken.",
-   "suggestion": "Nothing to add here. If World Mobile publishes this figure itself, a sources.yaml entry for World Mobile/protocol_tvl_usd is the route; otherwise this metric has no source and that is the settled answer.",
-   "priority": 5,
-   "priority_label": "P5 answered"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
-   "project": "World Mobile",
-   "metric": "revenue_usd",
-   "tiers_attempted": "1, 3",
-   "reason": "NOT TRACKED BY DEFILLAMA — checked 2026-09-23, not a missing config field. DefiLlama's own adapter repositories (DefiLlama/dimension-adapters, DefiLlama/DefiLlama-Adapters) carry no adapter under any of world-mobile, worldmobile, world-mobile-token, wmtx, world-mobile-chain, worldmobiletoken.",
-   "suggestion": "Nothing to add here. If World Mobile publishes this figure itself, a sources.yaml entry for World Mobile/revenue_usd is the route; otherwise this metric has no source and that is the settled answer.",
-   "priority": 5,
-   "priority_label": "P5 answered"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "treasury_holding_tokens",
    "tiers_attempted": "2, 3",
@@ -59838,12 +62010,67 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-01T10:03:38Z",
+   "ts": "2026-12-02T21:17:58Z",
    "project": "World Mobile",
    "metric": "customer_revenue_usd",
    "tiers_attempted": "3",
    "reason": "entry disabled in sources.yaml — EMPTY STUB, no url on file yet",
    "suggestion": "Complete the entry in sources.yaml (url, method, and anchor or json_path), then set enabled: true",
+   "priority": 6,
+   "priority_label": "P6 uncovered"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "fees_usd",
+   "tiers_attempted": "1, 3",
+   "reason": "LISTED BY DEFILLAMA, NOT USED — checked: world-mobile-token on 2026-12-02: World Mobile Chain gas fees from 2026-08-02 (holders revenue 0) — the L2's gas, not World Mobile's revenue; absent on the 2026-09-23 check of the adapter repos (back-filled since)",
+   "suggestion": "Nothing to wire until Jake decides whether world-mobile-token is World Mobile's fees_usd source.",
+   "priority": 6,
+   "priority_label": "P6 uncovered"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "holders_revenue_usd",
+   "tiers_attempted": "1",
+   "reason": "LISTED BY DEFILLAMA, NOT USED — checked: world-mobile-token on 2026-12-02: World Mobile Chain gas fees from 2026-08-02 (holders revenue 0) — the L2's gas, not World Mobile's revenue; absent on the 2026-09-23 check of the adapter repos (back-filled since)",
+   "suggestion": "Nothing to wire until Jake decides whether world-mobile-token is World Mobile's holders_revenue_usd source.",
+   "priority": 6,
+   "priority_label": "P6 uncovered"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "protocol_tvl_usd",
+   "tiers_attempted": "1",
+   "reason": "LISTED BY DEFILLAMA, NOT USED — checked: world-mobile-token on 2026-12-02: World Mobile Chain gas fees from 2026-08-02 (holders revenue 0) — the L2's gas, not World Mobile's revenue; absent on the 2026-09-23 check of the adapter repos (back-filled since)",
+   "suggestion": "Nothing to wire until Jake decides whether world-mobile-token is World Mobile's protocol_tvl_usd source.",
+   "priority": 6,
+   "priority_label": "P6 uncovered"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "revenue_usd",
+   "tiers_attempted": "1, 3",
+   "reason": "LISTED BY DEFILLAMA, NOT USED — checked: world-mobile-token on 2026-12-02: World Mobile Chain gas fees from 2026-08-02 (holders revenue 0) — the L2's gas, not World Mobile's revenue; absent on the 2026-09-23 check of the adapter repos (back-filled since)",
+   "suggestion": "Nothing to wire until Jake decides whether world-mobile-token is World Mobile's revenue_usd source.",
+   "priority": 6,
+   "priority_label": "P6 uncovered"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-02T21:17:58Z",
+   "project": "World Mobile",
+   "metric": "wm_cardano_staking_tokens",
+   "tiers_attempted": "2",
+   "reason": "no source configured for this metric",
+   "suggestion": "Add a source for World Mobile/wm_cardano_staking_tokens.",
    "priority": 6,
    "priority_label": "P6 uncovered"
   }
