@@ -1046,6 +1046,28 @@ def seed_pyth_stocks(st, log) -> int:
     return read_pyth_stocks(st, log, fetch.new_run_id())
 
 
+def no_fetch_asof(st, scope: list[dict]):
+    """R40 (lane MISC, item 2): a --no-fetch build's as-of is the NEWEST day the store holds a circulating_supply
+    reading for ANY in-scope project (never later than today, UTC) — not the wall clock. A rebuild run after midnight
+    UTC and before that day's fetch was dated to a day nothing had been read for yet, so every 90-day net supply change
+    read 'n/a — the circulating change does not cover every day of the window' (89 of 90 days). The newest day of ANY
+    project, not the oldest of all: a project whose circulating stopped earlier still shows its own gap. A fetching run
+    is unchanged (it reads today's rows, so this is today), as is the repo-dump build (it passes its pinned as-of).
+    The same rule as a1_break_check's default ('the newest stored date'), on the one series every project reads daily.
+    Returns (as-of, why)."""
+    import pandas as pd                                     # noqa: PLC0415
+    today = pd.Timestamp.now("UTC").tz_localize(None).normalize()
+    names = {p["name"] for p in scope}
+    days = [d for (proj, m), d in st.last_dates().items() if m == "circulating_supply" and proj in names and d]
+    if not days:
+        return today, "no circulating_supply row in scope: today (UTC)"
+    newest = min(pd.Timestamp(str(max(days))[:10]).normalize(), today)
+    if newest == today:
+        return today, "today (UTC): today's circulating readings are stored"
+    return newest, (f"the newest day any in-scope project has a circulating reading (today, {today.date()}, has none "
+                    f"yet: this rebuild ran before today's fetch)")
+
+
 def render_scope(args, log) -> list[dict]:
     """Which projects the workbook draws: the run's default scope (portfolio.txt, or --all) even when --project
     narrowed the FETCH (Round G 1.9). A --project name outside that scope is drawn too."""
@@ -1407,7 +1429,9 @@ def _main(args, log) -> int:
         scope = render_scope(args, log)
         log.info("--no-fetch: rebuilding %s from the store, fetching nothing (%d project(s))",
                  WORKBOOK.name, len(scope))
-        build_workbook(st, AUDIT_WORKBOOK, only=[p["name"] for p in scope], reader_path=WORKBOOK)
+        asof, why = no_fetch_asof(st, scope)
+        log.info("--no-fetch: as-of %s — %s", asof.date(), why)
+        build_workbook(st, AUDIT_WORKBOOK, asof=asof, only=[p["name"] for p in scope], reader_path=WORKBOOK)
         log.info("wrote %s and %s%s", WORKBOOK, AUDIT_WORKBOOK, _reader_note())
         _highlights_report(log)
         st.close()

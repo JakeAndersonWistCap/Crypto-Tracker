@@ -54815,3 +54815,104 @@ _wm["r37"]["recovery_mints"] = (
             "decision (docs/r40_world_mobile_hack.md)")
 OUTFLOW_CATEGORIES["World Mobile"]["basis"] = OUTFLOW_CATEGORIES["World Mobile"]["basis"].replace(
     "net of the claim-contract transfers", "net of the transfers to the migration payout wallet 0x58f4…84a2 (an EOA)")
+
+# =====================================================================================================================
+# ROUND 40 — MISC (lane MISC, 2026-12-02: items 7 Aave, 8 Pyth, 9 OriginTrail; item 2, the --no-fetch as-of, is
+# token_metrics.no_fetch_asof). docs/r40_misc.md has the reads, the before / after and the laptop commands.
+# =====================================================================================================================
+# (7) AAVE. Jake 2026-12-02 confirmed R39's total_supply / fdv_usd handover (CoinGecko -> AAVE.totalSupply() on
+# Ethereum) and approved the archive backfill of total_supply. WHY LIVE FDV STOPS AT 2026-10-18: Jake's re-dump at
+# 8210301 (fixtures/real_aave.json, rows to 12-01) holds NO chain:ethereum:token total_supply row at all — the chain
+# tier never read it: its run log says "token: address unverified, read skipped" (fetch/chain.py, the verification gate:
+# contracts["token"]["verified"] was None). R22 made Aave on-chain first, so CoinGecko's total went to
+# total_supply_coingecko from then on, and total_supply's last row is CoinGecko's 2026-10-15; FDV = price x that total,
+# carried forward within its age limit (3 days) -> 2026-10-18; CoinGecko's own FDV fills only the days BEFORE our first
+# total (FDV_COINGECKO_BEFORE_ONLY, R39), so nothing after. The archive backfill runs the SAME gate (fetch/archive.py
+# builds fetch.chain.Chain per day), so the backfill alone would refuse every day too. The address is checked against
+# Aave's own docs: aave.com/docs/resources/addresses lists AAVE = 0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9 (read
+# 2026-12-02, keyless; robots.txt allows /docs) — the address on file — so the verification date is set. From the next
+# run the chain tier stores totalSupply() daily, and the backfill fills the history.
+_R40M = "Jake 2026-12-02 (R40)"
+PROJECT_BY_NAME["Aave"]["contracts"]["token"].update({
+    "verified": "2026-12-02", "provenance": "protocol docs", "confidence": "protocol docs",
+    "source_url": "https://aave.com/docs/resources/addresses"})
+for _m in ("total_supply", "fdv_usd"):
+    PROJECT_BY_NAME["Aave"]["series_handover"][_m]["decided"] = _R40M
+# WHAT THE CHAIN TOTAL ALSO STARTS: Aave's circulating on its decided basis (CIRCULATING_ONCHAIN["Aave"], R22: ratios_use
+# "onchain") is formed on the days total_supply AND fetch/aave_chain.py's stocks (burn_address_balance,
+# treasury_holding_tokens) are all stored — the stocks from 2026-12-01 (Jake's re-dump), the chain total from this
+# round's read / backfill. From then CoinGecko's circulating never stands in (P2d-3b, as Pyth's R39 D1), so the net supply
+# change's window has no opening reading on our basis until a quarter of it is stored: shown on a scratch store (the
+# dump + the backfill + the 12-01 chain total, docs/r40_misc.md) as "n/a — closing − opening circulating is not measured
+# on one basis over the window (2026-09-03: no circulating reading on 2026-09-02 (the opening))", no allowed reason. The
+# Hyperliquid / Pyth route (CIRC_CHANGE_DECLARED_GAP): a dated reason. Clear-by = the first day with every leg
+# (2026-12-01, once the approved backfill has filled total_supply that day) + 90 days. If the backfill is NOT run, the
+# first day is the first run after this round and the date moves with it.
+AAVE_CIRC_QUARTER_BY = "2027-03-01"
+CIRC_CHANGE_DECLARED_GAP["Aave"] = {
+    "first_stored": "2026-12-01", "clear_by": AAVE_CIRC_QUARTER_BY, "decided": "proposed R40 (Jake to confirm)",
+    "text": f"history too short — BLOCKED, clears by {AAVE_CIRC_QUARTER_BY} (review date): Aave's circulating on its "
+            "decided basis (totalSupply() less the burned and DAO balances read by fetch/aave_chain.py, R22) is formed "
+            "from the first day all its legs are stored, 2026-12-01, so the window's opening day holds no reading on it; "
+            "CoinGecko's figure is another basis and never stands in (P2d-3b). A full quarter on our basis forms then",
+    "source": "fixtures/real_aave.json (Jake's re-dump at 8210301: aave_chain stocks from 2026-12-01); "
+              "CIRCULATING_ONCHAIN['Aave'] (R22)"}
+
+# (8) PYTH. Jake 2026-12-02: no derived on-chain backfill (the D7-1 lines are not mapped onto total_supply /
+# pyth_unvested_tokens). D1 (net supply change) and D2 (outflow (e)) clear one quarter after fetch/pyth_chain.py's FIRST
+# STORED DAY, 2026-12-01 (Jake's store: total_supply / pyth_unvested_tokens / locked_tokens from pyth_chain 2026-12-01)
+# + 90 days = 2027-03-01 (was R39's 2027-03-02: "no earlier than 12-01" + 90 + a day of slack). The R39 texts are
+# rebuilt here with the date; nothing else in them changes but the first day, now known.
+# THE OPEN QUESTION TO PYTH (no date in it: a date in a cell's text is read as its clear-by): the genesis lockup's last
+# tranche reads 2,154,583,334.00 PYTH on chain (PYTH_STOCKS, read 2026-11-25) against the 2.125B in Pyth's docs — the
+# 29,583,334 more on chain is explained by no primary source. Neither figure is chosen; it is said on the unlock /
+# dilution texts (outflow (e)).
+PYTH_QUARTER_BY = "2027-03-01"
+_PYTH_QUARTER_DATE = f"BLOCKED, clears by {PYTH_QUARTER_BY} (review date)"
+_R40P_FIRST = "fetch/pyth_chain.py from its first stored day, 2026-12-01"
+_R40P_OPEN_Q = "open question to Pyth: last genesis tranche 2,154,583,334 PYTH on chain vs 2.125B in its docs"
+SERIES_PENDING[("Pyth", "unlock_release_tokens")] = (
+    _PYTH_QUARTER_DATE + " — " + _R40P_OPEN_Q + " (29.58M apart, no figure chosen) — unlock_release_tokens (outflow "
+    "(e)) = the daily falls of pyth_unvested_tokens (the genesis lockup + the other periodic vesting locks, PPR and "
+    "grants), read by " + _R40P_FIRST + ". A fall needs two days' reads and a rate 7 covered days; a cell that sets (e) "
+    "against a full quarter of another leg needs 90 days of reads. It waits for reads, not for an unlock: the other "
+    "locks vest continuously (docs/r22_pyth.md §2)")
+SERIES_PENDING[("Pyth", "pyth_unvested_tokens")] = (
+    _PYTH_QUARTER_DATE + " — pyth_unvested_tokens: read by " + _R40P_FIRST + "; " + _R40P_OPEN_Q)
+for _m in ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"):
+    COVERAGE_PENDING[("Pyth", _m)] = (f" — {_PYTH_QUARTER_DATE}: (e) is read from 2026-12-01 (fetch/pyth_chain.py), so "
+                                      f"its quarter fills then; {_R40P_OPEN_Q}")
+CIRC_CHANGE_DECLARED_GAP["Pyth"].update({
+    "clear_by": PYTH_QUARTER_BY,
+    "decided": _R40M + ": no derived on-chain backfill; the clear-by is the first pyth_chain day + 90",
+    "text": "history too short — " + _PYTH_QUARTER_DATE + ": Pyth's circulating on its decided basis (the mint's "
+            "supply − every unvested PYTH, R22) is read by " + _R40P_FIRST + ", so the window's opening day holds no "
+            "reading on it; CoinGecko's figure is another basis and never stands in (P2d-3b), and no public source holds "
+            "the vesting accounts' history. A full quarter on our basis forms then"})
+# PAYOUT RATIO / DILUTION % OF MARKET CAP (live: "blocked: no clear-by date — BLOCKED — unequal coverage: holder value
+# (holder_value_revenue_usd, q0) covers 8 days … revenue … 89 days"): the short leg is holder value, whose only stored
+# input is the Council-vault scan's actual_buyback_tokens (pyth_chain:council_vault, 2026-11-23..11-30 on Jake's store);
+# its earlier days and its $ credit by funding are R39's holder-value decision (SERIES_PENDING holder_value_revenue_usd,
+# PYTH_DECISION_BY 2027-01-31). build_workbook._leg_pending_text adds this after the leg's coverage.
+COVERAGE_LEG_PENDING[("Pyth", "holder_value_revenue_usd")] = (
+    f"BLOCKED, clears by {PYTH_DECISION_BY} (review date): Pyth holder value has only the days fetch/pyth_chain.py's "
+    "Council-vault scan has stored (from 2026-11-23); its earlier days and its $ credit by funding wait on Jake's "
+    "holder-value decision (R39)")
+
+# (9) ORIGINTRAIL. Jake's 2026-12-02 run: "OriginTrail fee / reward logs: NOT STORED — eth_getLogs: HTTP Error 429". The
+# 429 was the LAST Base fallback's (mainnet.base.org) answer; the cause is the first: publicnode (the one keyless Base
+# endpoint serving 50,000-block log ranges) now refuses blocks older than about a month as archive requests (403 "Archive
+# requests require a personal token"; its oldest served block 51,503,906 = 2026-09-19 on 2026-12-02), and the Base PCA
+# scan started at pca_from_block 51,000,000 (2026-09-07). Tenderly's keyless cap is 1,000 blocks, Blast's 10 (Alchemy's
+# Free tier: the same 10 — no use for a log scan); Alchemy serves no Gnosis (fetch.chain.ALCHEMY_HOSTS). So: the Base
+# scans cover the read window only (no pca_from_block; no Base PCA settlement since 2026-09-19 — 26,716 PCA transactions
+# read, none with a TokensAddedToEpochRange event — and R36 found the four Base PCAs settled before 2026-09-07), and the
+# window is the 30 days (fetch/origintrail.py finds the first block of its first day; window_blocks is only how far back
+# to look: Base ~31 days at 0.2 s blocks, Gnosis ~32 days at 5 s). Gnosis keeps its PCA scan from 46,800,000
+# (rpc.gnosischain.com serves it).
+PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["base"].pop("pca_from_block", None)
+PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["base"]["window_blocks"] = 13_400_000
+PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["gnosis"]["window_blocks"] = 560_000
+# Base's block-time anchors every 50,000 blocks (was 25,000; ~10,000 s apart at 0.2 s): the 30-day window read on
+# 2026-12-02 gave the same day totals, to the token, at 25,000 and at 50,000, in ~230 fewer block-time reads
+PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["base"]["anchor_every"] = 50_000
