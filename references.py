@@ -731,6 +731,11 @@ def check(groups: dict, headline=None, projects: set[str] | None = None, rows: l
             out.append(base | {"ours": None, "status": "NOT WIRED", "route": how,
                                "detail": f"NOT WIRED — reference check: {why}"})
             continue
+        off_basis = row_off_basis(key, route, groups, at)
+        if off_basis:
+            out.append(base | {"ours": ours, "status": "MISSING", "route": how,
+                               "detail": f"MISSING [D — ROUTE NOT FILLED] — NOT ON THE REFERENCE'S BASIS: {off_basis}"})
+            continue
         stale = not_refreshed(r, key, route, groups, at)
         if stale:
             out.append(base | {"ours": ours, "status": "MISSING", "route": how,
@@ -764,6 +769,41 @@ REFERENCE_BASIS = {
                                      "schedule basis (source merkl_campaigns) are the campaign's amount"),
 }
 _READ_ON = re.compile(r"\bread (\d{4}-\d{2}-\d{2})")
+
+# R41 (Jake 2026-12-02, decision 10): A REFERENCE RE-BASED ACROSS A DECLARED HANDOVER IS GRADED ONLY AGAINST A ROW ON ITS
+# OWN BASIS. Ether.fi's three sETHFI references are now the five chains' shares (x the Accountant rate), R40 item 5's
+# basis; a stored row from the old point (mainnet only, before the seam — every row of the 2026-10-13 dump) measures
+# something else, so it is a GAP on that store (MISSING, not graded), never VERIFIED or BROKEN. Applies to a "last" route
+# only: the one compared row's source must start with the basis. (project, reference) -> (source prefix, what it is).
+_R41_EF_SHARES = "the five chains' sETHFI shares (Ethereum + Arbitrum + Base + Optimism + Scroll)"
+_R41_EF_SEAM = ("R40 item 5's basis; the compared row is from before the seam (the first day every L2 leg and the "
+                "Accountant rate are stored) — `python archive_backfill.py --run --project Ether.fi` moves the seam back")
+REFERENCE_ROW_BASIS = {
+    ("Ether.fi", "sethfi_vault_assets"): ("derived:sethfi_stake_five_chains_x_rate",
+                                          f"{_R41_EF_SHARES} x the Accountant rate, {_R41_EF_SEAM}"),
+    ("Ether.fi", "g6_sethfi_vault_ethfi"): ("derived:sethfi_stake_five_chains_x_rate",
+                                            f"{_R41_EF_SHARES} x the Accountant rate, {_R41_EF_SEAM}"),
+    ("Ether.fi", "g6_sethfi_shares"): ("derived:sethfi_shares_five_chains", f"{_R41_EF_SHARES}, {_R41_EF_SEAM}"),
+}
+
+
+def row_off_basis(key: tuple, route: tuple, groups: dict, at) -> str:
+    """'' unless REFERENCE_ROW_BASIS names this reference and the row a "last" route compares carries another source."""
+    want = REFERENCE_ROW_BASIS.get(key)
+    if not want or route[0] != "last":
+        return ""
+    s = _series(groups, key[0], route[1])
+    if s is None:
+        return ""
+    same_day = s[s.date == at]
+    x = same_day if not same_day.empty else s[s.date <= at + pd.Timedelta(days=SAMPLE_LAG_DAYS)]
+    if x.empty:
+        return ""
+    src = str(x.source.iloc[-1])
+    if src.startswith(want[0]):
+        return ""
+    return (f"the compared row ({route[1]} {x.date.iloc[-1]:%Y-%m-%d}) is stored from {src}, not {want[0]} — the "
+            f"reference is {want[1]}")
 
 
 def _window_rows(route: tuple, groups: dict, project: str, at) -> "pd.DataFrame | None":
