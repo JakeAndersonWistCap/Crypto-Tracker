@@ -2174,7 +2174,10 @@ TIER_BUDGET_S = {
     "aave_chain": 240, "pyth_chain": 900,
     "aero_v3": 240,
     "aero_v3_epoch": 240,              # R8 item 2: stops itself at 200 s (fetch.aero_v3.EPOCH_BUDGET_S), scan saved
-    "scrape": 240, "dune": 420, "ultrasound": 60, "plume_staking": 180, "origintrail_chain": 240, "plume_claims": 180, "blockscout_stats": 90,
+    "scrape": 240, "dune": 420, "ultrasound": 60, "plume_staking": 180, "plume_claims": 180, "blockscout_stats": 90,
+    # R40: OriginTrail's 30-day window keyless, Base and Gnosis side by side — measured 165-236 s on 2026-12-02 (the slow
+    # runs waiting out publicnode 429s); 240 s left no margin (was 240; the window it read was ~4 days on Base)
+    "origintrail_chain": 360,
     # one candle call per perp market a day, paced to Hyperliquid's 1200 weight/min (~50 calls/min);
     # the adapter stops itself at 540s and resumes next run, storing only fully-read days
     "hl_candles": 600,

@@ -50,6 +50,11 @@ PCA_WHAT = ("PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpoc
             "epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer "
             "top-up, R37), NOT OUTSIDE DEMAND")
 PCA_PARTIAL_WHY = "[base PCA settlements before 2026-09-07 not readable on keyless RPCs]"
+# R40: the daily read's Base scan covers its window only (publicnode, the one keyless Base endpoint that serves 50,000-block
+# log ranges, now refuses blocks older than about a month as archive requests: 51,503,906 = 2026-09-19 was its oldest on
+# 2026-12-02). No Base PCA settlement was found from 2026-09-19 to 2026-12-02 (26,716 PCA transactions, none with a
+# TokensAddedToEpochRange event), so the schedule read is the same today; the label says what is read
+PCA_WINDOW_WHY = "[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]"
 UA = "token-metrics-check/1.0"
 RETRIES = 6
 
@@ -76,6 +81,7 @@ class Rpc:
         self.urls = [urls] if isinstance(urls, str) else list(urls)
         self.pace = pace
         self._post = post or self._http_post
+        self._pre: list = []          # R40: (addresses, lo, hi, logs) read once by prefetch(), served by logs()
 
     @staticmethod
     def _http_post(url: str, body: dict):
@@ -84,8 +90,17 @@ class Rpc:
         return json.load(urllib.request.urlopen(req, timeout=60))
 
     def call(self, method: str, params: list):
-        last = None
+        # R40 (Jake's 2026-12-02 run: "eth_getLogs: HTTP Error 429"): the error raised names EVERY endpoint's own last
+        # answer (host only) — that 429 was the last fallback's (mainnet.base.org); publicnode had refused the range as
+        # an archive request (403), tenderly's keyless cap is 1,000 blocks, Blast's 10. A round in which an endpoint
+        # answered a rate limit waits as the repo's other readers do (fetch.base: AdaptivePacer.limited classifies it;
+        # the server's Retry-After where it sends one, never past MAX_RETRY_WAIT_S), else the 1.5 s x round as before.
+        from urllib.parse import urlsplit  # noqa: PLC0415
+
+        from .base import MAX_RETRY_WAIT_S, AdaptivePacer, retry_after  # noqa: PLC0415
+        errs: dict = {}
         for i in range(RETRIES):
+            asked = 0.0
             for url in self.urls:
                 try:
                     r = self._post(url, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
@@ -94,15 +109,21 @@ class Rpc:
                         if "revert" in msg.lower() or "execution" in msg.lower():
                             raise RuntimeError("reverted: " + msg[:120])
                         raise ConnectionError(msg[:120])
+                    if r.get("result") is None and method == "eth_getBlockByNumber":
+                        # R40: publicnode answers null for a block older than its ~31 days (pruned); the next endpoint
+                        # (tenderly serves old headers) is asked instead of failing the window's first-day search
+                        raise ConnectionError(f"block {params[0]} not served (null)")
                     if self.pace:
                         time.sleep(self.pace)
                     return r["result"]
                 except RuntimeError:
                     raise
                 except Exception as e:  # noqa: BLE001 — retried, then raised
-                    last = e
-            time.sleep(1.5 * (i + 1))
-        raise ConnectionError(f"{method}: {str(last)[:160]}")
+                    errs[url] = e
+                    if AdaptivePacer.limited(e):
+                        asked = max(asked, retry_after((getattr(e, "headers", None) or {}).get("Retry-After")) or 0.0)
+            time.sleep(min(max(1.5 * (i + 1), asked), MAX_RETRY_WAIT_S))
+        raise ConnectionError(f"{method}: " + "; ".join(f"{urlsplit(u).netloc}: {str(e)[:110]}" for u, e in errs.items()))
 
     def head(self) -> int:
         return int(self.call("eth_blockNumber", []), 16)
@@ -119,7 +140,22 @@ class Rpc:
     def balance_of(self, token: str, holder: str, block=None) -> float:
         return int(self.eth_call(token, "balanceOf(address)", [holder], block), 16) / 1e18
 
+    def prefetch(self, addresses: list, lo: int, hi: int, step: int) -> None:
+        """R40: ONE eth_getLogs pass over [lo, hi] for several contracts at once (an address list, no topic filter);
+        logs() then serves any of them inside that range from it. The same logs as one scan per contract, in a third of
+        the calls: on Base a 30-day window is ~230 calls of 50,000 blocks, and three scans of it did not fit in 240 s."""
+        self._pre.append(({a.lower() for a in addresses}, lo, hi, self._scan(list(addresses), [], lo, hi, step)))
+
     def logs(self, address: str, topics: list, lo: int, hi: int, step: int) -> list:
+        for addrs, plo, phi, got in self._pre:
+            if address.lower() in addrs and plo <= lo and hi <= phi:
+                return [x for x in got if x["address"].lower() == address.lower()
+                        and lo <= int(x["blockNumber"], 16) <= hi
+                        and all(t is None or (len(x["topics"]) > k and x["topics"][k].lower() == t.lower())
+                                for k, t in enumerate(topics))]
+        return self._scan(address, topics, lo, hi, step)
+
+    def _scan(self, address, topics: list, lo: int, hi: int, step: int) -> list:
         out, a = [], lo
         while a <= hi:
             b = min(a + step - 1, hi)
@@ -369,26 +405,48 @@ class OriginTrailChain:
         prices = self._prices if self._prices is not None else llama_prices(spec["coingecko_id"], start, end)
         rows = {"fees": {}, "rewards": {}, "pca": {}}
         first = None
-        for ch, c in spec["chains"].items():
+
+        def one(ch, c):
+            """(the chain's first day, {day: fees}, {day: PCA schedule}, {day: rewards}) — one chain's reads."""
             r = rpcs[ch]
             head = r.head()
             lo = max(head - int(c["window_blocks"]), c.get("first_readable_block", 1))
+            # R40: THE WINDOW STARTS AT THE FIRST BLOCK OF ITS FIRST DAY (00:00 UTC), found on the chain (Clock.block_at)
+            # — window_blocks is only how far back to look. Was: head − window_blocks, which on Base's 0.2 s blocks was
+            # ~4 days, its first day read from mid-day
+            t0 = int(pd.Timestamp(start, tz="UTC").timestamp())
+            if r.ts(lo) < t0:
+                lo = Clock(r, lo, head, max(1, (head - lo) // 16)).block_at(t0)
             clock = Clock(r, lo, head, c["anchor_every"])
-            first = max(first or clock.day(lo), clock.day(lo))
             # PCA settlements since the chain's first readable PCA block: booked on the protocol's epoch schedule
             p0 = min(lo, c.get("pca_from_block", lo))         # a settlement long before the window still pays into it
+            if p0 == lo:
+                # R40: every scan of this chain covers the window only (Base: config ROUND 40 — MISC drops its
+                # pca_from_block) — one pass over the three contracts, on the window's clock
+                r.prefetch([addrs[ch][n] for n in (c.get("pca"), c["fee_storage"], c["staking"]) if n], lo, head,
+                           c["log_step"])
             txs = pca_txs(spec, rpcs, addrs, ch, p0, head)
-            fees, ranges = fee_split(spec, rpcs, addrs, ch, p0, head, Clock(r, p0, head, c["anchor_every"] * 4), txs)
-            for d, v in pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)).items():
-                rows["pca"][d] = rows["pca"].get(d, 0.0) + v
-            for d, v in fees.items():
-                rows["fees"][d] = rows["fees"].get(d, 0.0) + v
-            for d, v in reward_events(spec, rpcs, addrs, ch, lo, head, clock).items():
-                rows["rewards"][d] = rows["rewards"].get(d, 0.0) + v
+            fees, ranges = fee_split(spec, rpcs, addrs, ch, p0, head,
+                                     clock if p0 == lo else Clock(r, p0, head, c["anchor_every"] * 4), txs)
+            return (clock.day(lo), fees, pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)),
+                    reward_events(spec, rpcs, addrs, ch, lo, head, clock))
+
+        # R40: THE CHAINS ARE READ SIDE BY SIDE (each has its own endpoints and clock): Base's 30-day window alone is
+        # ~230 log calls and ~470 block-time reads; one chain after the other took 230-255 s of the tier's 240 s
+        from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+        with ThreadPoolExecutor(max_workers=len(spec["chains"])) as ex:
+            futs = [ex.submit(one, ch, c) for ch, c in spec["chains"].items()]
+            got = [f.result() for f in futs]           # a chain that failed raises here: both chains or nothing
+        for day1, fees, pca, rewards in got:
+            first = max(first or day1, day1)
+            for key, part in (("fees", fees), ("pca", pca), ("rewards", rewards)):
+                for d, v in part.items():
+                    rows[key][d] = rows[key].get(d, 0.0) + v
         cal = pd.date_range(max(first, start), end)         # the days every chain's window covers
         pv = [(d, rows["pca"].get(str(d.date()), 0.0)) for d in cal]
         if pv:
-            out.add(tidy(pv, name, "trac_pca_schedule_tokens", config.mark_source(f"{SOURCE}:{PCA_WHAT}", "PARTIAL") + PCA_PARTIAL_WHY, TIER), SOURCE, name,
+            why = PCA_PARTIAL_WHY if spec["chains"].get("base", {}).get("pca_from_block") else PCA_WINDOW_WHY
+            out.add(tidy(pv, name, "trac_pca_schedule_tokens", config.mark_source(f"{SOURCE}:{PCA_WHAT}", "PARTIAL") + why, TIER), SOURCE, name,
                     f"trac_pca_schedule_tokens: {len(pv)} days to {end} (PCA commitments, not outside demand)", TIER)
         for key, metric, what in (("fees", "trac_publish_fees_tokens", FEE_WHAT),
                                   ("rewards", "trac_staker_rewards_tokens", "StakingV10.RewardsClaimed")):
