@@ -136,6 +136,9 @@ def flags(con) -> None:
 
 
 def main() -> int:
+    import sys                                   # noqa: PLC0415
+    if hasattr(sys.stdout, "reconfigure"):      # R40: utf-8 on Windows PowerShell 5.1 (cp1252 crashed on '\u2212')
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--db", default=str(ROOT / "metrics.db"))
     ap.add_argument("--eth-p2p-csv", default=None)

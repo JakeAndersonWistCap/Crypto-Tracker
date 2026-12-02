@@ -1420,7 +1420,23 @@ def _derive_chain_burn(out: FetchOutput, projects: list[dict], stored_long=None)
                         "gross_burn_tokens: derived by the protocol rule (fees x burned share in force) in the "
                         "history step; DefiLlama's revenue is a cross-check only, never converted.", tier=2)
             continue
-        if (name, "gross_burn_tokens") in have:
+        # R40 (Solana, Jake 2026-12-02): THE EARLIER LEG OF A DECLARED HANDOVER IS NOT "A FIGURE THIS RUN" AFTER ITS DAY.
+        # Where this derivation is the LATER leg and the declaration names the day (series_handover handover_on), rows of
+        # the earlier leg dated before that day (Artemis's Burns Native CSV, to 2025-11-26) do not stand it down: it
+        # converts from the day on, never on a day the earlier leg holds. Every other project: unchanged.
+        from .history_derive import later_leg_cut, BURN_SOURCE as _BURN_PT       # noqa: PLC0415
+        from .base import _measuring_point                                       # noqa: PLC0415
+        later = later_leg_cut(name, "gross_burn_tokens", _BURN_PT)
+        early_days: set = set()
+        if later and (name, "gross_burn_tokens") in have:
+            g = frame[(frame.project == name) & (frame.metric == "gross_burn_tokens")]
+            gd = pd.to_datetime(g["date"]).dt.normalize()
+            early = (g["source"].astype(str).map(_measuring_point).isin(later[1]) & (gd < later[0])).to_numpy()
+            if early.all():
+                early_days = set(gd)
+            else:
+                later = None                     # a row on or after the day: the measured figure stands, as before
+        if (name, "gross_burn_tokens") in have and not early_days:
             # THE CROSS-CHECK (Ethereum, A9): the derivation stands down, and says what it would
             # have read for the latest priced revenue day beside the measured flow.
             xc = ""
@@ -1452,8 +1468,12 @@ def _derive_chain_burn(out: FetchOutput, projects: list[dict], stored_long=None)
         share = decl.get("share_of_fees")
         tol = float(decl.get("share_tolerance") or 0.001)
         rows, unpriced, off_ratio = [], [], []
+        before_cut = 0
         for r in rev.sort_values("date").itertuples(index=False):
             day = str(r.date)[:10]
+            if later and (pd.Timestamp(day) < later[0] or pd.Timestamp(day) in early_days):
+                before_cut += 1                  # the earlier leg's span (R40): never both on one day
+                continue
             # ===== THE RATIO GATE IS A TRIPWIRE ON THE METHODOLOGY, NOT A CHECK ON THE FIGURE. =====
             # NEAR's revenue IS fees * 0.7, so this can only fail if DefiLlama CHANGES that split
             # — at which point revenue stops being the burn and the derivation must stop with it.
@@ -1522,7 +1542,11 @@ def _derive_chain_burn(out: FetchOutput, projects: list[dict], stored_long=None)
                 SOURCE_DERIVED, name,
                 f"gross_burn_tokens = revenue_usd / price_usd on each day's own price "
                 f"({len(rows)} row(s)) — derived from DefiLlama burned-fee revenue "
-                f"({decl['components']})", 2)
+                f"({decl['components']})"
+                + (f"; the declared handover's later leg, from {later[0].date()} only ({before_cut} revenue day(s) "
+                   f"before it or on an earlier-leg day not converted; this run's {len(early_days)} earlier-leg "
+                   f"row(s) end {max(early_days).date()})" if later and early_days else
+                   f"; the declared handover's later leg, from {later[0].date()} only" if later else ""), 2)
 
         # ** THE SANITY BAND, WHICH ETHEREUM DOES NOT MEET. ** Raised, not resolved: the adapter
         # is unambiguous about what the number is, so the derivation runs; the disagreement with

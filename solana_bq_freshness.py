@@ -51,6 +51,8 @@ def _tcol(t) -> str:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):      # R40: utf-8 on Windows PowerShell 5.1 (cp1252 crashed on '\u2212')
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--used-gb", type=float, default=None,
                     help="BigQuery GB already used this month (e.g. 119.4) for the budget line")
