@@ -40,15 +40,19 @@ def test_0a_wm_total_is_option_c_and_option_b_is_its_own_row(monkeypatch):
                                                             "chain:sum(...)"),
               ("World Mobile", "wmtx_cardano_supply_tokens"): _rows("World Mobile", "wmtx_cardano_supply_tokens",
                                                                     days[1:], 650_795_981.305422, "wm_supply:koios"),
-              ("World Mobile", "total_supply"): _rows("World Mobile", "total_supply", days, 2e9, "coingecko", 3)}
+              ("World Mobile", "total_supply"): _rows("World Mobile", "total_supply", days, 2e9, "coingecko", 3),
+              # R41 (decision 1): the re-issue confirmed is the running sum of the Base re-issues to that day
+              ("World Mobile", "wm_recovery_reissued_cum_tokens"): _rows("World Mobile", "wm_recovery_reissued_cum_tokens",
+                                                                         days, 41_228_706.694, "derived:cap_excess")}
+    ho = 20_541_984.314020       # R41 (decision 2): hack-origin WMTX bridged out via CCIP, out of the chains' sum once
     monkeypatch.setattr(bw, "scoped_projects", lambda: [wm])
     bw._wm_total_supply_views(groups)
     b = groups[("World Mobile", "total_supply_with_cardano_tokens")]
-    assert list(b["value"]) == [pytest.approx(269_379_304.50 + 650_795_981.305422)]       # B: one day, both legs read
+    assert list(b["value"]) == [pytest.approx(269_379_304.50 + 650_795_981.305422 - ho)]   # B: one day, both legs read
     t = groups[("World Mobile", "total_supply")].set_index("date")
     c = t.loc[pd.Timestamp("2026-10-19")]
-    assert c["value"] == pytest.approx(269_379_304.50 + 650_795_981.305422 + 1_013_930_149.415209)
-    assert spec["label"] in c["source"] and "46,227,317.694" in c["source"]
+    assert c["value"] == pytest.approx(269_379_304.50 + 650_795_981.305422 - ho + 1_013_930_149.415209 - 41_228_706.694)
+    assert spec["label"] in c["source"] and "wm_recovery_reissued_cum_tokens" in c["source"]
     assert t.loc[pd.Timestamp("2026-10-18"), "source"] == "coingecko"         # the day before C's first keeps its row
     assert list(groups[("World Mobile", "total_supply_coingecko")]["value"]) == [2e9, 2e9]
     # the published snapshot total replaces the inferred leg once one exists
@@ -57,7 +61,7 @@ def test_0a_wm_total_is_option_c_and_option_b_is_its_own_row(monkeypatch):
     groups.pop(("World Mobile", "total_supply_coingecko"))
     bw._wm_total_supply_views(groups)
     c = groups[("World Mobile", "total_supply")].set_index("date").loc[pd.Timestamp("2026-10-19")]
-    assert c["value"] == pytest.approx(269_379_304.50 + 650_795_981.305422 + 900_000_000.0)
+    assert c["value"] == pytest.approx(269_379_304.50 + 650_795_981.305422 - ho + 900_000_000.0 - 41_228_706.694)
     assert "published snapshot total" in c["source"]
 
 

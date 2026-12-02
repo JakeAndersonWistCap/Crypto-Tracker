@@ -2,6 +2,9 @@
 
 Lane WORLD MOBILE, items 1 and 6 (Jake 2026-12-02). Read and written 2026-12-02.
 
+**R41 (2026-12-02): Jake approved decisions 1–3 and they are wired — see "R41" at the end. Where the R40 text below
+says "not wired" / "Jake decides", the R41 section supersedes it.**
+
 - **Item 1 (the hack).** Show, don't wire. Nothing in this commit changes a World Mobile number. The only config change
   for item 1 is a label fix for 0x58f4…84a2 (d).
 - **Item 6 (the buyback's funding basis).** Approved by Jake and wired. It is a text and basis change only: the credited
@@ -394,3 +397,189 @@ All under /tmp/claude-0/-home-user-Crypto-Tracker/e84ff2c6-8546-5133-82ff-742643
 | `s/t8.py`, `s/t16.py` | The CCIP outflow |
 | `s/t14.py` | The contract's shape |
 | `build_wm.py`, `cells.py` | The WM-only builds |
+
+---
+
+# R41 — Jake's three decisions, wired (2026-12-02)
+
+Lane WORLD MOBILE, decisions 1, 2 and 3 (all APPROVED by Jake). Read and written 2026-12-02. Jake's two R41 uploads did
+not reach this session: anything about his live store below is "per Jake's R41 prompt (output not uploaded)" or is
+left to the laptop command in § R41.5.
+
+- **Config:** one block, "ROUND 41 — WORLD MOBILE", at the very end of config.py. No earlier config line edited; values
+  are overridden inside the block.
+- **Shared code (keyed, World Mobile only):** `build_workbook._cap_excess_views` (new; runs only for entries in
+  `config.CAP_EXCESS_VIEWS`), `build_workbook._wm_total_supply_views` (two new spec keys, `reissue_cum_metric` and
+  `hack_origin`, only World Mobile's option C spec has them), `build_workbook.confidence_for` (reads
+  `config.CELL_QUALIFIERS[(project, metric)]`, World Mobile's two circulating series only). No frozen project's cell can
+  move: none of the three hooks has an entry for any other project.
+- **Test pin updated** (it tripped on this change, as expected): `tests/test_round_g7.py::test_0a_wm_total_is_option_c…`
+  now expects option B net of the hack-origin and option C's re-issue as the running sum. tests/test_round_g7.py passes
+  (35), and the World Mobile tests of g6/g8/g10–g13/g17/pr1d_fdv/review_3500042/fix_round_3 pass (6 selected).
+- **New read-only laptop script:** `wm_r41_store_check.py`.
+
+## R41.1 Decision 1 — all 20 recovery-minter mints are a MIGRATION, with a guard
+
+**What is wired.**
+
+- `OUTFLOW_CATEGORIES["World Mobile"]["e"]` = `wm_vesting_release_tokens` + **`wm_recovery_reissue_excess_tokens`**
+  (was `+ wm_recovery_new_supply_tokens`). The self-mint series stays stored as a record; nothing reads it into (e).
+- **The guard** (`CAP_EXCESS_VIEWS[("World Mobile", "recovery_reissue")]`, view `_cap_excess_views`):
+  - `wm_recovery_reissued_cum_tokens` = the running sum, from 2026-09-20, of every direct Base `mint()`
+    (`wm_recovery_mint_tokens`: the 20 recovery-minter mints + the 57,566.11 minted straight to the migration payout
+    wallet 0x58f4…84a2), **less the 4,998,601 reward-hub mint of 2026-10-07** (it funds staking rewards and is outflow
+    (a) when paid — counting it here too would count it twice).
+  - `wm_recovery_reissue_excess_tokens` = the day's rise of max(0, that running sum − **1,013,930,149.415209**, the
+    legitimate Ethereum supply at block 26,016,081). It is 0 while the re-issues stay within the snapshot, and the
+    excess counts as new supply (e) **on the day it happens** (a dated, labelled leg).
+  - **Unknown is never 0:** a day of `wm_recovery_mint_tokens` missing on or after 2026-09-20 is a hole — the guard has
+    no value from that day, and outflow (e) with it. A synthetic check (scratch `r41wm/optc_test.py`) gives: a hole on
+    09-25 → no value from 09-25; a 1,000,000,000 mint on 09-30 → an excess of exactly 27,298,557.278791 on 09-30
+    (= 41,228,706.694 + 1e9 − 1,013,930,149.415209).
+- On the dump: the running sum to 2026-11-30 is **81,189,160.108322** (= R40's "every Base recovery mint"), headroom
+  **932,740,989.306887**, excess **0**.
+
+**OPEN QUESTION TO WORLD MOBILE (kept, not settled by the decision):** which exchanges and pools do the unmatched
+re-issues restore? 53,412,382.10 WMTX in all:
+
+| # | Date | WMTX | Went to |
+|---|---|---|---|
+| 1 | 09-22 | 23,276,831.334 | 0xb0a3…4411 → 21,500,000 to the exchange hot wallet 0xab78…e1bc |
+| 2 | 09-23 | 17,951,875.36 | 0x8aa4…df4d → Safe 0xa9f9…7dfd, WMTX/WETH pool 0x18c7…86e2, two EOAs |
+| 5 (part) | 10-30 | 5,732,060.49 | 0x0d07…92fe (exchange hot wallet; its own 5,410,045.10 is matched) |
+| 6 | 11-09 | 1,039,794.733005 | 0x4ff1…09a1 → the WMTX/WETH pool 0x18c7 |
+| 15–17, 19 | 11-24..11-27 | 5,411,820.177 | 0x4ea6…c53b (holds it all) |
+
+**Before / after on the repo dump** (WM-only builds of fixtures/real_world_mobile.json, as-of 2026-12-01; scratch
+`r41wm/build_wm.py`; BEFORE = the R40 treatment, AFTER = this commit; AFTER equals R40's "all self-mints out" column to
+the last digit):
+
+| Cell | Before | After |
+|---|---|---|
+| CP Dilution (e) ÷ circulating | 20.68% | **0.85%** |
+| CP Dilution (e) ÷ free float | 24.18% | 0.99% |
+| CP TOTAL DILUTION ÷ circulating | 21.75% | **1.92%** |
+| CP TOTAL DILUTION ÷ free float (Summary / Comparison "Total dilution, % of float") | 25.43% | 2.24% |
+| CP Outflow (e), $ a year | $3,120,968.11 | **$159,255.31** |
+| Dilution, % of market cap (CP, Summary, Comparison) | 17.54% | 1.99% |
+| **Net holder yield** (CP, Summary, Comparison) | −17.35% | **−1.80%** |
+| Net float pressure | −25.10% | −1.92% |
+| Summary "Total dilution, tokens a year" | 185,257,685 | 16,323,907 |
+| A3 Revenue to holders ÷ new supply (key) | 0.0109 | 0.0961 |
+| Total supply, FDV, circulating, free float, holder value yield (0.191%) | — | unchanged |
+
+What remains in (e) is the WM Community Fund vesting. done_check on both builds: **World Mobile READY** (0 blockers;
+3 stale-source warnings, unchanged: the manual supply_units / utilisation_pct / active_addresses).
+
+## R41.2 Decision 2 — the CCIP outflow: hack-origin, not supply
+
+**Checked on chain first (keyless, 2026-12-02): nothing burned, froze or blocked it on the destination chains.**
+
+| Check | Result |
+|---|---|
+| The outflow (Ethereum, blocks 26,016,102..26,019,720, 09-20 03:42..15:47 UTC) | 1,917 pool burns in 1,913 transactions, 133 senders, **20,606,101.805305** |
+| Backed by the senders' own snapshot balances (each sender's balance at block 26,016,081, allocated to its earliest sends) | **64,117.491285** |
+| **Hack-origin (unbacked)** | **20,541,984.314020**. Jake's 20,541,984.81 used the rounded 64,117; exact is 0.495980 lower |
+| WMTX contract on Arbitrum, BNB, Base (`r41wm/shape.py`) | The Ethereum code on all three (13,854 bytes, not a proxy). Selectors: mint, burn, burnFrom, grantRole, cap — **no pause, blacklist or freeze**; `paused()` reverts. burnFrom needs the holder's allowance |
+| Solana mint WMTXyY…puRH (`r41wm/sol.py`) | It has a freeze authority (GoFoFfED…zYpbf), but **0 of 552 token accounts are frozen**; supply 2,486,253.191273 |
+| Arbitrum, every WMTX Transfer to 0x0 / 0x…dEaD from 2026-09-20 to now (`r41wm/burns.py arbitrum`) | 50 burns, 5,728,629.60, **all by 0xf32c…8f05 = CCIP BurnMintTokenPool 1.5.1**: bridged onward, not destroyed. No other burn |
+| Base, BNB: the same scan | **Not completed keyless** (publicnode BNB refuses old log ranges; Base answered 429s). Base was rebuilt exactly to 2026-10-19 in G7 0a from CCIP mints/burns + the direct mints only, so no other burn to then |
+| CCIP back into Ethereum after the outflow | One OffRamp mint, 50,000 at block 26,016,371 (legitimate, R40). None since (to block 26,541,669) |
+| CCIP pool rate limits | Not read: a rate limit caps the flow, it removes nothing that already crossed |
+| World Mobile's incident post (re-read 2026-12-02) | Says nothing of the bridged tokens: "WMTx on Base, BNB Chain and Cardano was not affected"; MEXC / Bitpanda transactions under review, "funds … may remain on hold" (an exchange hold, not an on-chain freeze) |
+
+**Per chain (first hop, all 1,913 receipts read; `r41wm/lanes.py`):**
+
+| First hop | Transactions | Sent | Backed | Hack-origin |
+|---|---|---|---|---|
+| BNB Chain | 807 | 7,212,542.96 | 6,049.06 | 7,206,493.90 |
+| Arbitrum | 71 | 6,319,126.43 | 58,051.46 | 6,261,074.98 |
+| Base | 711 | 3,601,396.68 | 16.98 | 3,601,379.70 |
+| Solana | 322 | 3,423,197.03 | 0 | 3,423,197.03 |
+| BNB Chain + Base | 2 | 49,838.71 | 0 | 49,838.71 |
+| **Total** | 1,913 | 20,606,101.81 | 64,117.49 | **20,541,984.31** |
+
+Where they went after the first hop is not traced (Arbitrum holds 93,778.56 now: 5.73M left it through its CCIP pool).
+
+**Every place a chain sum is formed, and what was done:**
+
+1. `total_supply_gross` (the fetch layer's sum of Arbitrum + BNB + Base, + Solana from 2026-09-29; Ethereum out from
+   2026-09-20). It is a **raw chain read**, stored only inside its bound [1.42bn, 2bn] — so today never (≈0.31bn). It
+   stays the raw read (changing a stored measurement would be a change of measuring point); its World Mobile label now
+   says it INCLUDES the 20,541,984.31 and where it is taken out.
+2. **Option B** (`total_supply_with_cardano_tokens` = gross + Cardano): **the hack-origin is subtracted here, once.**
+   Per day: 17,118,787.287466 from 2026-09-20 (Solana's first-hop 3,423,197.03 is not in the sum before Solana joins
+   it), 20,541,984.314020 from 2026-09-29. The source names it: "hack-origin bridged out via CCIP".
+3. **Option C** (`total_supply` = B + the Ethereum leg): inherits B's subtraction. Its Ethereum leg is now
+   max(0, 1,013,930,149.415209 − the running Base re-issues to that day) (decision 1; was − a constant 0).
+4. `emissions_tokens`' old d(total_supply_gross) rows (09-23..29): stored deltas, not re-derived; a constant leaves a
+   delta unchanged. No other view sums the chains.
+
+**Never subtracted twice — the arithmetic.** The Ethereum leg is the snapshot at block 26,016,081, *before* the first
+hack mint; the 20,541,984.31 is hack-minted WMTX that left Ethereum *after* it, so it is not in that leg. It is in the
+chains only, and leaves them once (in B). A day ≥ 2026-09-29, illustrated with R39's fresh chain read (gross
+309,857,599.78; Cardano 650,808,703; the dump's re-issues 81,189,160.11):
+
+    C = 309,857,599.78 + 650,808,703 − 20,541,984.31 + (1,013,930,149.42 − 81,189,160.11)
+      = 940,124,318.47 (B) + 932,740,989.31 (Ethereum awaiting re-issue) = 1,872,865,307.77
+
+Each re-issued WMTX is counted once (on Base, not also in the Ethereum leg). Synthetic check: `r41wm/optc_test.py`.
+**On the dump nothing moves**: `total_supply_gross` has no row, so B and C never form (total supply = CoinGecko's cap).
+
+**OPEN QUESTION TO WORLD MOBILE:** the 64,117.49 that IS backed was bridged by legitimate holders after the snapshot —
+it is on the chains AND in the snapshot leg until re-issued. Do those senders get a Base re-issue too? Not subtracted.
+
+## R41.3 Decision 3 — circulating labelled STALE (text only)
+
+`config.CELL_QUALIFIERS[("World Mobile", "circulating_supply_used" / "circulating_supply")]` puts on every
+circulating cell (audit Master / A2 / A3 / CP, reader A2 / A3, as "AMBER — a real number, qualified"):
+
+> STALE ISSUER FIGURE (R41 (Jake 2026-12-02), decision 3): the circulating in use is CoinGecko's World Mobile figure,
+> 851,874,782 WMTX, read every day and UNCHANGED since 2026-04-22 — through the exploit (2026-09-20), Ethereum's
+> deprecation and every Base re-issue; kept as the issuer's figure. OPEN QUESTION TO WORLD MOBILE: an official
+> circulating figure (the feed Jake is requesting; review 2027-01-31)
+
+**How done_check was handled.** `done_check._STALE` = `STALE\b[^\n]*?\blast (?:point|read)\s+(\d{4}-\d{2}-\d{2})`: a
+"STALE … last point/last read <date>" note on one line blocks when the date is more than 3 days before the as-of. That
+would be **false** here: CoinGecko is read every day (its newest reading is the as-of), it is the *figure* that has not
+moved. So the label says "UNCHANGED since 2026-04-22" and never uses "last point" / "last read". It does not trip the
+blocker, and that is the correct outcome. (Dump: the stored figure is 851,874,782 every day 2026-04-22..12-01; on Jake's
+store "unchanged since 2026-04-22" is per Jake's R41 prompt — the laptop script prints the run.)
+
+## R41.4 Clear-by dates
+
+None new. The two SERIES_PENDING texts of the new series reuse `WM_LAPTOP_BY` 2026-12-08 (R38b: the laptop's Alchemy
+history run; they show only if `wm_recovery_mint_tokens` has no row at all). The circulating label names the review
+date `WM_FEED_BY` 2027-01-31 (R38b: Jake's request for World Mobile's official feed) — on a number, not a code.
+
+## R41.5 Jake's laptop command (read-only)
+
+    python wm_r41_store_check.py
+
+(`--db path\to\metrics.db` if not in the folder; `--asof YYYY-MM-DD` to pin the as-of, default the newest
+circulating day.) It opens metrics.db read-only, prints [1] the guard's inputs (wm_recovery_mint_tokens from 09-20:
+rows, **missing days**, running sum, headroom, excess), [2] whether total_supply_gross / option C ever formed, [3] the
+circulating figure's flat run; then copies the store to a temp folder (sqlite backup) and builds World Mobile alone
+from the **copy** twice — BEFORE (R40 treatment) and AFTER (R41) — and prints every Dilution (e) / TOTAL DILUTION /
+Outflow (e) / net holder yield / dilution % of market cap / total supply / FDV / circulating cell, before and after
+("*" = moved). Takes a few minutes; utf-8 stdout. **Paste back the whole output.** Tested here on the dump's store: the
+same numbers as the table in R41.1.
+
+## R41.6 Freeze blockers for World Mobile
+
+- **No failing test from this change** (the one pin it tripped is updated to the approved behaviour, above).
+- **Live store, guard holes (the one real risk).** If Jake's `wm_recovery_mint_tokens` misses a day on or after
+  2026-09-20, the guard (correctly) has no value from it, and outflow (e) — so Dilution (e), TOTAL DILUTION, net holder
+  yield, dilution % of market cap — has no value for those days. Section [1] of the laptop output says "days missing:
+  0" or names them. If any: re-run `python -m fetch.wm_chain --history 2026-09-08 …` for those days before the freeze.
+- **No known non-deterministic cell; no undated n/a added.** The new circulating qualifier is text (AMBER) on a number.
+- **Not done (no cell depends on it):** the Base and BNB non-pool burn scans from 2026-09-20 (keyless RPCs refused);
+  the onward routes of the hack-origin tokens after their first hop.
+
+## R41 scratch (keyless, reproducible)
+
+/tmp/claude-0/-home-user-Crypto-Tracker/e84ff2c6-8546-5133-82ff-742643596bbf/scratchpad/r41wm/: `backed.py` (the
+backed / unbacked split), `lanes.py` (+ `receipts.json`, every first hop), `shape.py` (the destination contracts),
+`sol.py` (Solana accounts, frozen state), `burns.py` (+ `burns_arbitrum.json`), `arb_dest.py` (the Arbitrum burner is
+the CCIP pool), `optc_test.py` (option B / C and the guard, synthetic), `build_wm.py` (+ `b_before/`, `b_after/`, each
+with `done.txt`), `laptop_test.txt` (the laptop script run on the dump's store).

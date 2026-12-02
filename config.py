@@ -54916,3 +54916,128 @@ PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["gnosis"]["window_
 # Base's block-time anchors every 50,000 blocks (was 25,000; ~10,000 s apart at 0.2 s): the 30-day window read on
 # 2026-12-02 gave the same day totals, to the token, at 25,000 and at 50,000, in ~230 fewer block-time reads
 PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["base"]["anchor_every"] = 50_000
+
+# =====================================================================================================================
+# ROUND 41 — WORLD MOBILE (Jake 2026-12-02, decisions 1, 2 and 3 APPROVED). docs/r40_world_mobile_hack.md § R41.
+# (1) ALL 20 Base mints of the recovery minter 0x03fb…0254 are a MIGRATION (the re-issue of pre-exploit Ethereum
+#     balances), not new supply (e). GUARD: the Base re-issues run against the legitimate snapshot supply
+#     1,013,930,149.415209 (Ethereum totalSupply at block 26,016,081); any excess is new supply (e), on its day.
+# (2) The WMTX CCIP bridged out of Ethereum after the snapshot and NOT backed by the senders' own snapshot balances is
+#     hack-origin, not supply: taken out of the chains' sum ONCE (option B; option C = B + the Ethereum leg).
+# (3) CoinGecko's circulating (the issuer figure in use) is labelled a STALE ISSUER FIGURE on the circulating cells
+#     (text only), with an open question to World Mobile.
+# Nothing above this block is edited; values are overridden here. Shared code: build_workbook._cap_excess_views (new,
+# driven by CAP_EXCESS_VIEWS), _wm_total_supply_views (spec keys reissue_cum_metric / hack_origin, World Mobile only),
+# confidence_for (CELL_QUALIFIERS, keyed by project and metric).
+# =====================================================================================================================
+_R41WM = "R41 (Jake 2026-12-02)"
+_R41WM_SNAPSHOT = 1_013_930_149.415209          # Ethereum totalSupply at block 26,016,081 (re-read R40, rebuilt from logs)
+_R41WM_CAP_FROM = "2026-09-20"                  # the exploit / snapshot day: re-issues count from it
+
+# ---- (1) THE RE-ISSUE GUARD (build_workbook._cap_excess_views) ----
+# The running sum of every direct Base mint() (wm_recovery_mint_tokens: the 20 recovery-minter mints + the direct mints
+# to the migration payout wallet 0x58f4…84a2) from 2026-09-20, LESS the 4,998,601 minted to the reward hub 0x0c78…4969 on
+# 2026-10-07 — not a re-issue: it funds the staking rewards and reaches holders as outflow (a) when paid, so it is not
+# counted again here. A day of wm_recovery_mint_tokens not held from 2026-09-20 on is a hole: the guard has no value
+# from it (unknown, never 0), and outflow (e) with it.
+CAP_EXCESS_VIEWS = globals().get("CAP_EXCESS_VIEWS") or {}
+CAP_EXCESS_VIEWS[("World Mobile", "recovery_reissue")] = {
+    "input": "wm_recovery_mint_tokens", "from": _R41WM_CAP_FROM, "cap": _R41WM_SNAPSHOT,
+    "less": {"2026-10-07": 4_998_601.0},
+    "cum_metric": "wm_recovery_reissued_cum_tokens", "excess_metric": "wm_recovery_reissue_excess_tokens",
+    "decided": _R41WM + ", decision 1 APPROVED"}
+_wm_metric_b("wm_recovery_reissued_cum_tokens", "World Mobile: Base re-issues of pre-exploit Ethereum balances, RUNNING "
+             "SUM from 2026-09-20 — every direct mint() on Base (the 20 recovery-minter mints + the direct mints to the "
+             "migration payout wallet 0x58f4…84a2) less the 4,998,601 reward-hub mint of 2026-10-07 (outflow (a) when "
+             "paid); a MIGRATION, not new supply, up to the snapshot supply 1,013,930,149.415209; also option C's "
+             "re-issue confirmed (" + _R41WM + ")", "stock", "tokens", 2.1e9, view_only=True)
+_wm_metric_b("wm_recovery_reissue_excess_tokens", "World Mobile: NEW SUPPLY (e) from the re-issue guard — the day's rise "
+             "of max(0, Base re-issues so far − the legitimate snapshot supply 1,013,930,149.415209 at Ethereum block "
+             "26,016,081); 0 while the re-issues stay within it (" + _R41WM + ", decision 1)", "flow", "tokens", 2.1e9,
+             view_only=True)
+for _m in ("wm_recovery_reissued_cum_tokens", "wm_recovery_reissue_excess_tokens"):
+    SERIES_PENDING[("World Mobile", _m)] = (
+        f"{_WM_LAPTOP_DATE} — {_m}: formed from wm_recovery_mint_tokens (every day from 2026-09-20), " + _WM_LAPTOP)
+OUTFLOW_CATEGORIES["World Mobile"]["e"] = ("wm_vesting_release_tokens", "wm_recovery_reissue_excess_tokens")
+OUTFLOW_CATEGORIES["World Mobile"]["basis"] = (
+    _R37B + ", " + _R38 + ", " + _R41WM + ": (a) staking rewards on Base not drawn from tokens the buyback contract / Safe "
+    "bought with a stablecoin (FIFO over the issuer-side ledgers; the Safe's recovery self-mint is new supply; Core = "
+    "top-ups) — Cardano staking rewards are not read (no payer found on chain, check b); (e) WM Community Fund vesting "
+    "on the published schedule (PARTIAL) + the RE-ISSUE GUARD: all 20 Base mints of the recovery minter are a MIGRATION "
+    "(the re-issue of pre-exploit Ethereum balances, decision 1), not new supply; only Base re-issues beyond the "
+    "legitimate snapshot supply 1,013,930,149.415209 (Ethereum block 26,016,081) count, on their day "
+    "(wm_recovery_reissue_excess_tokens)")
+METRICS["wm_recovery_new_supply_tokens"]["label"] = (
+    "World Mobile: the recovery minter's SELF-MINTS on Base less its transfers to the migration payout wallet "
+    "0x58f4…84a2 (an EOA) — a RECORD only since " + _R41WM + " (decision 1: all 20 recovery-minter mints are a "
+    "MIGRATION, not new supply; outflow (e) reads the re-issue guard wm_recovery_reissue_excess_tokens instead)")
+_wm["r37"]["recovery_mints"] = (
+    _R41WM + ", decision 1: all 20 Base mints of the recovery minter 0x03fb…0254 (81,131,594.00 WMTX, 2026-09-22..11-30; "
+             "+ 57,566.11 minted straight to the migration payout wallet) are a MIGRATION — the re-issue of pre-exploit "
+             "Ethereum balances — not new supply (e). 27.78M match snapshot balances to the token; the rest went to "
+             "exchanges, pools and Safes (OPEN QUESTION TO WORLD MOBILE: which exchanges and pools they restore — "
+             "docs/r40_world_mobile_hack.md § R41). Guard: re-issues beyond the snapshot supply 1,013,930,149.415209 "
+             "are new supply (e)")
+
+# ---- (2) HACK-ORIGIN WMTX BRIDGED OUT OF ETHEREUM VIA CCIP AFTER THE SNAPSHOT (option B, and so option C) ----
+# Read on chain 2026-12-02 (keyless; docs § R41): 1,917 CCIP pool burns on Ethereum, blocks 26,016,102..26,019,720
+# (2026-09-20 03:42..15:47 UTC), 133 senders, 20,606,101.805305 WMTX; the senders' own balances at the snapshot block
+# 26,016,081 back at most 64,117.491285 of it — HACK-ORIGIN: 20,541,984.314020 (Jake's 20,541,984.81 used the rounded
+# 64,117). Nothing removed it on the destination chains (checked 2026-12-02): the WMTX contracts on Arbitrum / BNB /
+# Base have the Ethereum code (13,854 bytes, not a proxy) with no pause, blacklist or freeze function (burnFrom needs the
+# holder's allowance); Solana's freeze authority has frozen no WMTX account (552 accounts, 0 frozen); no CCIP release
+# came back to Ethereum after the outflow (one 50,000 OffRamp mint at block 26,016,371, legitimate); World Mobile's
+# incident post says nothing of the bridged tokens. So they sit inside the destination chains' totalSupply
+# (total_supply_gross: Arbitrum + BNB + Base from 2026-09-20, + Solana from 2026-09-29) and come out of option B here.
+# Solana joins the sum on 2026-09-29 (series_handover total_supply_gross): before it, the part that went to Solana first
+# is not in the sum and is not subtracted (first hop, by each burn's CCIP OnRamp destChainSelector).
+# NEVER TWICE: option C = B + the Ethereum leg, and the Ethereum leg is the SNAPSHOT (block 26,016,081) less the Base
+# re-issues — the 20,541,984.31 was minted after the snapshot (the hack mints), so it is not in that leg: it leaves the
+# chains' sum once and nothing else. The 64,117.49 that IS backed stays in the chains (legitimate holders' tokens) — and
+# is also in the snapshot leg until re-issued: an OPEN QUESTION TO WORLD MOBILE (do senders who bridged after the
+# snapshot get a re-issue?), not subtracted.
+_R41WM_HACK_ORIGIN = 20_541_984.314020
+# FIRST HOP of every one of the 1,913 transactions (all receipts read; the OnRamp's destChainSelector), the senders'
+# snapshot balances allocated to their earliest sends: chain -> (transactions, sent, backed, unbacked = hack-origin).
+# Where the tokens went AFTER the first hop is not traced (Arbitrum holds 93,778.56 now; Solana 2,486,253.19).
+_R41WM_LANES = {
+    "BNB Chain": (807, 7_212_542.959891, 6_049.055081, 7_206_493.904810),
+    "Arbitrum": (71, 6_319_126.431817, 58_051.456105, 6_261_074.975712),
+    "Base": (711, 3_601_396.680996, 16.980099, 3_601_379.700897),
+    "Solana": (322, 3_423_197.026554, 0.0, 3_423_197.026554),
+    "BNB Chain + Base": (2, 49_838.706047, 0.0, 49_838.706047),
+}
+_R41WM_HACK_ORIGIN_SOLANA = _R41WM_LANES["Solana"][3]   # not in the chains' sum before Solana joins it (2026-09-29)
+_wm["total_supply_option_c"]["hack_origin"] = {
+    "steps": [("2026-09-20", _R41WM_HACK_ORIGIN - _R41WM_HACK_ORIGIN_SOLANA), ("2026-09-29", _R41WM_HACK_ORIGIN)],
+    "label": f"{_R41WM_HACK_ORIGIN:,.6f} WMTX hack-origin, bridged out via CCIP on 2026-09-20 after the snapshot and not "
+             f"backed by the senders' snapshot balances; " + _R41WM + ", decision 2",
+    "per_chain_first_hop": _R41WM_LANES}
+# (1) again, for option C: the re-issue confirmed on Base is the running sum of the re-issues to that day (was a constant 0)
+_wm["total_supply_option_c"]["reissue_cum_metric"] = "wm_recovery_reissued_cum_tokens"
+_wm["total_supply_option_c"]["recovery_mints_note"] = (
+    _R41WM + ": the Base re-issues are subtracted from the snapshot as they happen (decision 1: a migration), so each "
+    "re-issued WMTX is counted once — on Base; the chains' sum is net of the 20,541,984.31 hack-origin WMTX bridged out "
+    "via CCIP (decision 2)")
+_wm.setdefault("metric_labels", {})["total_supply_gross"] = (
+    _wm["metric_labels"].get("total_supply_gross", METRICS["total_supply_gross"]["label"])
+    + ". INCLUDES 20,541,984.31 HACK-ORIGIN WMTX bridged out of Ethereum via CCIP after the snapshot (not supply): taken "
+      "out once where a total is formed from it — option B (total_supply_with_cardano_tokens) and so option C (" + _R41WM
+    + ", decision 2)")
+METRICS["total_supply_with_cardano_tokens"]["label"] += (
+    " — NET of the 20,541,984.31 hack-origin WMTX bridged out of Ethereum via CCIP after the snapshot (" + _R41WM
+    + ", decision 2)")
+
+# ---- (3) CIRCULATING: CoinGecko's figure, kept as the issuer figure, labelled STALE (text only) ----
+# CoinGecko's World Mobile circulating has read 851,874,782 every day since 2026-04-22 (repo dump to 2026-12-01; Jake's
+# R41 prompt: unchanged on his store — output not uploaded). It is READ daily, so a "STALE — last point <date>" note
+# (done_check._STALE: the blocker for a series whose newest reading is >3 days old) would be false: the reading is
+# fresh, the FIGURE is static. The label says that, without the "last point / last read <date>" form.
+_R41WM_CIRC_STALE = (
+    "STALE ISSUER FIGURE (" + _R41WM + ", decision 3): the circulating in use is CoinGecko's World Mobile figure, "
+    "851,874,782 WMTX, read every day and UNCHANGED since 2026-04-22 — through the exploit (2026-09-20), Ethereum's "
+    "deprecation and every Base re-issue; kept as the issuer's figure. OPEN QUESTION TO WORLD MOBILE: an official "
+    "circulating figure (the feed Jake is requesting; review " + WM_FEED_BY + ")")
+CELL_QUALIFIERS = globals().get("CELL_QUALIFIERS") or {}
+for _m in ("circulating_supply_used", "circulating_supply"):
+    CELL_QUALIFIERS[("World Mobile", _m)] = _R41WM_CIRC_STALE

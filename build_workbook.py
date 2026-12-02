@@ -2802,6 +2802,11 @@ def confidence_for(project: str, metric: str, row: dict, asof: pd.Timestamp) -> 
     inc = config.incentive_caveat(project, metric)
     if inc:
         why.append(inc)
+    # R41 (config.CELL_QUALIFIERS, keyed by (project, metric)): a declared qualifier said on the figure (World Mobile's
+    # circulating: CoinGecko's issuer figure unchanged since 2026-04-22) — text only, the figure is unchanged
+    q = (getattr(config, "CELL_QUALIFIERS", {}) or {}).get((project, metric))
+    if q:
+        why.append(q)
     m_org = re.search(r"\[(organic window \(post-Points-Season-2\)[^\]]*)\]", str(row.get("source") or ""))
     if m_org:
         why.append(f"{m_org.group(1)} — the full year, incentive period included, is network_reserve_ratio_incl_incentive")
@@ -5628,6 +5633,45 @@ def _declared_sum_views(groups: dict) -> None:
              "source": "derived:sum[" + "+".join(inputs) + "]"}), cols)
 
 
+def _cap_excess_views(groups: dict) -> None:
+    """R41 (config.CAP_EXCESS_VIEWS, keyed by project — World Mobile): a re-issue counted against a fixed cap. From the
+    spec's `from` day, cum = the running sum of the input series (less the declared non-re-issue amounts on their days),
+    stored as `cum_metric`; the excess over the cap enters per day as `excess_metric` (= the day's rise of
+    max(0, cum − cap); 0 while the cap holds). Before `from` both are 0. A day not held at or after `from` is a hole:
+    no value on it or after it (the running sum is unknown from there — never a smaller one)."""
+    names = {p["name"] for p in scoped_projects()}
+    for (name, _key), spec in (getattr(config, "CAP_EXCESS_VIEWS", {}) or {}).items():
+        if name not in names:
+            continue
+        s = _daily(groups.get((name, spec["input"])))
+        if s.empty:
+            continue
+        frm, cap = pd.Timestamp(spec["from"]), float(spec["cap"])
+        less = {pd.Timestamp(d): float(v) for d, v in (spec.get("less") or {}).items()}
+        s = s.sort_index()
+        days, cum_v, exc_v, run, prev_exc = [], [], [], 0.0, 0.0
+        for d, v in s.items():
+            if d >= frm:
+                want = days[-1] + pd.Timedelta(days=1) if days and days[-1] >= frm else frm
+                if d != want or pd.isna(v):
+                    break                                 # a hole at or after `from`: the running sum is unknown
+                run += float(v) - less.get(d, 0.0)
+            exc = max(0.0, run - cap)
+            days.append(d)
+            cum_v.append(run)
+            exc_v.append(exc - prev_exc)
+            prev_exc = exc
+        if not days:
+            continue
+        cols = groups[(name, spec["input"])].columns
+        src = (f"derived:cap_excess[{spec['input']} from {spec['from']}"
+               + (" less " + ", ".join(f"{d} {v:,.6f}" for d, v in (spec.get('less') or {}).items()) if spec.get("less") else "")
+               + f"; cap {cap:,.6f}]")
+        for metric, vals in ((spec["cum_metric"], cum_v), (spec["excess_metric"], exc_v)):
+            groups[(name, metric)] = _as_stored(pd.DataFrame(
+                {"date": days, "project": name, "metric": metric, "value": vals, "tier": 2, "source": src}), cols)
+
+
 def _series_pending_blocks(groups: dict) -> None:
     """R38b (config.SERIES_PENDING): a series with no row that is waiting on a named read reads BLOCKED with that read
     and its clear-by date, not a bare "no rows stored". A stored row clears it by itself."""
@@ -6875,9 +6919,20 @@ def _wm_total_supply_views(groups: dict) -> None:
             continue
         cols = groups[(name, "total_supply_gross")].columns
         b = both["g"] + both["c"]
+        # R41 (config spec "hack_origin", keyed by World Mobile): WMTX that left Ethereum through CCIP after the
+        # snapshot and is not backed by its senders' snapshot balances is hack-origin, not supply — taken out of the
+        # chains' sum ONCE, here (option B; C adds the Ethereum leg to B). Per day, the amount in force on that day
+        # (`steps`: [(from day, amount)], the chains summed that day); none before the first step.
+        ho = spec.get("hack_origin") or {}
+        ho_less = pd.Series(0.0, index=b.index)
+        for d0, amt in ho.get("steps", ()):
+            ho_less[b.index >= pd.Timestamp(d0)] = float(amt)
+        b = b - ho_less
+        ho_txt = (f" − hack-origin bridged out via CCIP ({ho.get('label', '')})" if ho else "")
         groups[(name, "total_supply_with_cardano_tokens")] = _as_stored(pd.DataFrame({
             "date": b.index, "project": name, "metric": "total_supply_with_cardano_tokens", "value": b.values, "tier": 1,
-            "source": "derived:total_supply_gross+wmtx_cardano_supply_tokens[option B: the chains read]"}), cols)
+            "source": [("derived:total_supply_gross+wmtx_cardano_supply_tokens[option B: the chains read"
+                        + (ho_txt + f" {x:,.6f}" if x else "") + "]") for x in ho_less.values]}), cols)
         if spec.get("snapshot_total") is not None:
             leg = float(spec["snapshot_total"]) - float(spec["reissue_confirmed"])
             how = (f"World Mobile's published snapshot total {float(spec['snapshot_total']):,.6f} ({spec.get('snapshot_source')})"
@@ -6889,6 +6944,20 @@ def _wm_total_supply_views(groups: dict) -> None:
                    f"{spec['recovery_mints_note']}")
         after = b.index >= pd.Timestamp(spec["from"])
         c = b + leg * after
+        # R41 (spec "reissue_cum_metric", World Mobile): the re-issue confirmed on Base is the running sum of the Base
+        # re-issues to that day (build_workbook._cap_excess_views), not a constant: the Ethereum leg = max(0, the
+        # snapshot − the re-issues so far). A day after the exploit without that sum is no value (never the constant).
+        if spec.get("reissue_cum_metric"):
+            cum = _daily(groups.get((name, spec["reissue_cum_metric"]))).reindex(b.index)
+            base = float(spec["snapshot_total"] if spec.get("snapshot_total") is not None else spec["eth_pre_exploit"])
+            eth = (base - cum).clip(lower=0.0)
+            c = b.where(~after, b + eth)
+            keep = ~after | cum.notna().values
+            how = (f"{spec['label']}: max(0, {base:,.6f} (Ethereum totalSupply at block {int(spec['eth_block']):,}"
+                   + (f"; World Mobile's published snapshot total, {spec.get('snapshot_source')}"
+                      if spec.get("snapshot_total") is not None else "")
+                   + f") − the Base re-issues to that day, {spec['reissue_cum_metric']}); {spec['recovery_mints_note']}")
+            b, c, after = b[keep], c[keep], after[keep]
         view = pd.DataFrame({"date": b.index, "project": name, "metric": "total_supply", "value": c.values, "tier": 1,
                              "source": [f"derived:option_c[{how}]" if a else "derived:option_c[before the exploit: "
                                         "Ethereum inside total_supply_gross]" for a in after]})
@@ -9096,6 +9165,7 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
     _net_common_views(groups)     # AFTER the issuance views it differences
     _first_party_history_views(groups)   # fix round 2, H1: Aethir's table / Plume's mirror before the first read
     _total_supply_net_views(groups)   # Round G2 D2/L3: total supply = our total net of what is burned (FDV reads it)
+    _cap_excess_views(groups)         # R41: World Mobile's re-issues against the snapshot cap (option C, outflow (e))
     _wm_total_supply_views(groups)    # Round G7 0a: World Mobile's total = option C, option B its own row
     _modelled_lock_views(groups)  # PR4C.1: Morpho's relocked MORPHO, modelled, before circulating subtracts it
     _difference_views(groups)     # R7B.B1: e.g. Sky's endowments' liquid SKY, before the floats read it
