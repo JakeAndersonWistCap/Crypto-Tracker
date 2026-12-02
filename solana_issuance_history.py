@@ -108,6 +108,8 @@ def first_own_day(db_path) -> pd.Timestamp | None:
 
 
 def main(argv=None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):          # R40: Windows PowerShell 5.1 prints cp1252 otherwise
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--days", type=int, default=400, help="how far back to read (calendar days before today)")
     ap.add_argument("--write", action="store_true", help="store the days before our own first read")
