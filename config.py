@@ -54742,3 +54742,76 @@ TRADING_THROUGHPUT["meaningful"]["Solana"] = (
     "both, read apart: settlement = DefiLlama DEX + Artemis P2P to 2026-08-25 (" + SOLANA_P2P_GAP + "); "
     "throughput = DefiLlama DEX only")
 SOLANA_P2P_ROUTES["allium"].update({"status": "APPLIED, PENDING", "applied": "2026-12-02", "decided": _R40SOL})
+
+
+# =====================================================================================================================
+# ROUND 40 — WORLD MOBILE (Jake 2026-12-02, lane WORLD MOBILE: items 1 and 6). docs/r40_world_mobile_hack.md.
+# Item 6 (APPROVED by Jake): the BNB buyback's funding is wired as COMPANY-STATED revenue-funded, the funder UNTRACED.
+# Item 1 (the hack): SHOW, DO NOT WIRE — the recovery self-mints' treatment ("migration, not new supply") is Jake's
+# decision; nothing below changes a World Mobile number. Only a label fix: 0x58f4…84a2 is an EOA (the migration payout
+# wallet), not a "claim contract". The config key WM_CHAIN["claim_contract"] keeps its name (fetch/wm_chain.py reads it).
+# =====================================================================================================================
+_R40WM = "R40 (Jake 2026-12-02)"
+
+# ---- ITEM 6: THE BUYBACK'S FUNDING — COMPANY-STATED REVENUE, FUNDER UNTRACED (Jake approved R40; the R39 F3 sketch) ----
+# The credit itself does not change (R38b already credits wm_buyback_revenue_usd: stablecoin the buyback contract spent
+# on WMTX); what is added is its BASIS, said on every cell that reads it. The amounts stay contract reads (tier 2); the
+# funding basis is a separate claim — company-stated — never a tier.
+_R40WM_STATEMENT = ("World Mobile's MiCA whitepaper G.13 / G.15 (https://worldmobiletoken.com/mica_whitepaper_wmtx.pdf, "
+                    "read 2026-09-17): network revenue buys WMTX, which is distributed as rewards to node operators and "
+                    "stakers")
+WM_BUYBACK_FUNDING = {
+    "basis": "company-stated",
+    "statement": _R40WM_STATEMENT,
+    "traced": {
+        "bsc": "13,001.00 USDT into the buyback contract 0xDFb7…5BEb on BNB Chain from two EOAs, one of them "
+               "exchange-like — NOT traced to a World Mobile revenue wallet (wm_bnb_usdt_trace.py, Jake's laptop "
+               "2026-12-01, relayed in R39; the funders' addresses are in his output, not in the repo)",
+        "base": "the USDC funding of 0xDFb7…5BEb on Base is NOT READ (implied ≈ 13,101.0 USDC: balance + spent)"},
+    "not_claimed": ("that the 13,001.00 USDT is World Mobile revenue on chain; that the exchange-like EOA is World "
+                    "Mobile's or any named exchange's; that the Base USDC came from revenue; that any customer revenue "
+                    "series exists; that the buyback Safe's 4,769,198 recovery self-mint is holder value"),
+    "until": "a funding transaction traces to a World Mobile revenue wallet, or World Mobile's official feed says so",
+    "decided": _R40WM + ": item 6 APPROVED — wire as company-stated revenue-funded, funder untraced",
+    "dated": "2026-12-02",
+}
+_R40WM_FUNDING_WHY = (
+    "REVENUE-FUNDED AS COMPANY-STATED (" + _R40WM_STATEMENT + "); the FUNDER IS UNTRACED — BNB: 13,001.00 USDT from two "
+    "EOAs, one exchange-like (not traced to World Mobile revenue); Base: the USDC funding is not read (" + _R40WM
+    + ", item 6)")
+HOLDER_VALUE["World Mobile"]["extra_why"] = (
+    "the stablecoin the buyback contract spent on WMTX (Base USDC + BNB USDT, wm_buyback_revenue_usd; contract reads, "
+    "tier 2) — " + _R40WM_FUNDING_WHY + "; bought tokens only — the buyback Safe's recovery self-mint never counts "
+    "(" + _R38B + ")")
+# dated from the first buyback day on file (2026-11-11, BNB): config.holder_funding reads 'revenue' with this why. A
+# 'revenue' period changes no figure (holder_funding's default is revenue): it names the basis on the funding note.
+HOLDER_VALUE["World Mobile"]["funding"] = [("2026-11-11", None, "revenue", _R40WM_FUNDING_WHY)]
+METRICS["wm_buyback_revenue_usd"]["label"] += " — funding COMPANY-STATED (MiCA G.13/G.15), funder UNTRACED (" + _R40WM + ")"
+METRICS["wm_buyback_bsc_usd"]["label"] += (
+    " — funded by 13,001.00 USDT from two EOAs (one exchange-like), funder UNTRACED; revenue-funded as company-stated "
+    "(" + _R40WM + ")")
+
+# ---- ITEM 1d: 0x58f4…84a2 IS AN EOA — THE MIGRATION PAYOUT WALLET, NOT A "CLAIM CONTRACT" (label / text fix only) ----
+# Read 2026-12-02 (keyless Base RPC): eth_getCode = 0x (no code), nonce 20. Its 70 WMTX payouts (2026-10-27..11-30,
+# 1,082,542.787998) each go to an Ethereum holder at the SAME address, for EXACTLY that address's balance at the
+# pre-exploit snapshot block 26,016,081 and exactly what that address burned on the deprecated Ethereum contract —
+# the recovery portal's "burn it, and receive the same amount at the same address".
+WM_CHAIN["claim_contract_label"] = (
+    "the migration payout wallet 0x58f46f0e4ac2abc5715c58700ebd5e3d67c184a2 — an EOA (no code on Base, nonce 20; read "
+    "2026-12-02), not a contract: it pays each Ethereum holder who burned on the deprecated contract the same amount at "
+    "the same address on Base (70 payouts = each payee's snapshot balance and burn, to the token)")
+METRICS["wm_recovery_new_supply_tokens"]["label"] = (
+    "World Mobile: the recovery minter's SELF-MINTS on Base (direct mint() to 0x03fb…0254, the '18 mints') less its "
+    "transfers to the migration payout wallet 0x58f4…84a2 that day (an EOA, not a contract; matched by Ethereum "
+    "migration burns) — NEW SUPPLY until matched (R37b; " + _R40WM + ": label fixed; whether the self-mints are a "
+    "migration rather than new supply is Jake's open decision, docs/r40_world_mobile_hack.md; negative on a day that "
+    "matches more than it mints)")
+_wm["r37"]["recovery_mints"] = (
+    _R37B + ": the 18 self-mints of the recovery minter 0x03fb…0254 (39,902,887.30 WMTX, 2026-10-05..11-30) are new "
+            "supply until matching Ethereum burns are found; matched so far: 1,024,976.67 it sent to the migration "
+            "payout wallet 0x58f4…84a2 (an EOA — " + _R40WM + " label fix), whose 1,082,542.79 of inflows equal the "
+            "Ethereum migration burns to the token. " + _R40WM + ": 27.72M of the 18 match pre-exploit Ethereum "
+            "balances at the snapshot block 26,016,081 — a migration on that evidence; the treatment is Jake's open "
+            "decision (docs/r40_world_mobile_hack.md)")
+OUTFLOW_CATEGORIES["World Mobile"]["basis"] = OUTFLOW_CATEGORIES["World Mobile"]["basis"].replace(
+    "net of the claim-contract transfers", "net of the transfers to the migration payout wallet 0x58f4…84a2 (an EOA)")
