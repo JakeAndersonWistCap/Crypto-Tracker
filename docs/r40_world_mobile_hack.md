@@ -363,7 +363,19 @@ The key `WM_CHAIN["claim_contract"]` keeps its name, because `fetch/wm_chain.py`
 
 ## Not done / open
 
-- **The CCIP lane split** of the 20.6M is read for the largest transactions only (below). The rest is not read.
+- **The CCIP lane split of the 20.6M** is read for the 150 largest transactions only. They cover 15,342,615.62
+  (74.5%), by each receipt's OnRamp event (`destChainSelector`):
+
+  | Destination | Transactions | WMTX |
+  |---|---|---|
+  | Arbitrum | 25 | 5,999,372.79 |
+  | BNB Chain | 54 | 5,353,443.95 |
+  | Solana | 42 | 2,370,364.92 |
+  | Base | 26 | 1,569,595.26 |
+  | BNB Chain + Base | 2 | 49,838.71 |
+
+  The other 25.5% is not read. Arbitrum's `totalSupply` is only 93,778.56 now, so most of what reached Arbitrum has
+  moved on (bridged again or burned). Where it went is not traced.
 - **The 12,183,675.40 unmatched self-mints, and the 09-22/23 mints, are not matched address by address.** Exchanges and
   pools need the exchanges' Ethereum wallet sets, and no label source is used. World Mobile's re-issue ledger (the
   official feed) settles it.
