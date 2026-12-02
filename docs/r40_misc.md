@@ -272,6 +272,12 @@ python done_check.py --verbose > logs\done.txt
 
 **Paste back:** `logs\done.txt`.
 
+## Repo-dump build (r8build, as-of 2026-10-13)
+
+- **Freeze compare:** all 14 frozen projects have 0 undeclared changes.
+- **done_check:** Aave, Pyth and OriginTrail all read READY.
+- **Tests:** tests/test_r22_aave.py and tests/test_r22_pyth.py pass (26 tests).
+
 ## Not done / open
 
 - **Aave's net supply change** date (2027-03-01) is a proposal: `CIRC_CHANGE_DECLARED_GAP["Aave"]`, proposed R40.
