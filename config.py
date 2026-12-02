@@ -55202,3 +55202,29 @@ for _k, _to in (
          + OUTFLOW_CATEGORIES["Near"]["basis"] + "; PENDING — PARTIAL (e): the lockup CONTRACTS' releases "
          "(near_lockup_release_tokens) join (e) once the weekly lockup read has two readings — one so far (2026-10-11)")):
     declare_later_move("Near", _k, _to, _R41NEAR_WHY, "2026-12-02")
+
+# =====================================================================================================================
+# ROUND 41 — LEAD (2026-12-02). World Mobile's DefiLlama record and revenue texts: R38b said "DefiLlama tracks no World
+# Mobile adapter" (true on 2026-09-23, the listing check). Read 2026-12-02: api.llama.fi/protocols and
+# /overview/fees list "World Mobile Token" (slug world-mobile-token); /summary/fees/world-mobile-token serves daily
+# fees from 2026-08-02 (back-filled) — World Mobile CHAIN gas fees paid in WMTX, $22,705 over 30 days, revenue $22,631
+# (gas less the ETH paid on Base to settle), holders revenue 0. That is the L2's gas, not World Mobile's telecom /
+# AirNode revenue, so it is NOT wired: whether it is World Mobile's revenue source is Jake's decision. The texts now
+# say what was checked, with dates (SPEC rule 13, tests/test_round_g9::test_n3).
+# =====================================================================================================================
+_R41LEAD_WM_LLAMA = ("DefiLlama world-mobile-token (read 2026-12-02: World Mobile Chain gas fees in WMTX from 2026-08-02, "
+                     "$22,705 over 30 days, holders revenue 0 — the chain's gas, not the company's revenue; not wired, "
+                     "Jake decides)")
+PROJECT_BY_NAME["World Mobile"]["defillama_listing_checked"] = {
+    "status": "listed_not_used", "slug": "world-mobile-token", "checked_on": "2026-12-02",
+    "note": "World Mobile Chain gas fees from 2026-08-02 (holders revenue 0) — the L2's gas, not World Mobile's revenue; "
+            "absent on the 2026-09-23 check of the adapter repos (back-filled since)",
+    "was": PROJECT_BY_NAME["World Mobile"].get("defillama_listing_checked")}
+for _m in ("revenue_usd", "fees_usd", "customer_revenue_usd"):
+    SERIES_PENDING[("World Mobile", _m)] = (
+        f"{_WM_FEED_DATE} — {_m}: World Mobile's revenue is not published per day — checked: " + _R41LEAD_WM_LLAMA
+        + "; the MiCA whitepaper (read 2026-09-15: no revenue series); the AirNode payouts on file are an A2 supplier "
+          "payment, not revenue. " + _WM_FEED)
+NOT_YET_SPLIT_PENDING["World Mobile"] = (
+    "n/a — " + _WM_FEED_DATE + ": World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue "
+    "series — checked: " + _R41LEAD_WM_LLAMA + "; the company publishes none per day; " + _WM_FEED)

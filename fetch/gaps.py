@@ -653,6 +653,13 @@ def _tier_note(project: dict, metric: str, scrape_entries: dict) -> tuple[str, s
                 # not listed, and the next person repeats the search. Where the check has been
                 # done and recorded, the row says so and names what was tried.
                 checked = project.get("defillama_listing_checked") or {}
+                if checked.get("status") == "listed_not_used":
+                    # R41: DefiLlama lists the project, but what it measures is not this metric's quantity; the
+                    # choice of source is Jake's, recorded with the read date — never "not tracked"
+                    return (f"LISTED BY DEFILLAMA, NOT USED — checked: {checked.get('slug')} on "
+                            f"{checked.get('checked_on')}: {checked.get('note')}",
+                            f"Nothing to wire until Jake decides whether {checked.get('slug')} is "
+                            f"{name}'s {metric} source.")
                 if checked.get("status") == "absent":
                     return (f"NOT TRACKED BY DEFILLAMA — checked {checked.get('checked_on')}, not "
                             f"a missing config field. DefiLlama's own adapter repositories "
