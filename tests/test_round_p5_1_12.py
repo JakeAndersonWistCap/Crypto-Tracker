@@ -10,7 +10,7 @@ import json
 import math
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -54,6 +54,11 @@ def test_a_later_429_is_recorded_and_the_longer_wait_wins(tmp_path, monkeypatch)
 
 def test_no_request_is_sent_to_a_host_in_cooldown(tmp_path, monkeypatch):
     monkeypatch.setenv("TOKEN_METRICS_LOGCACHE", str(tmp_path))
+    # FREEZE round (2026-12-03): the test declares its own cooldown, ending a day from now. It used to lean on the
+    # real config entry for beaconcha.in, whose declared wait ended 2026-12-01T15:02:02Z — after that the host is
+    # rightly called again and the test failed on the calendar, not on the code. The rule under test is unchanged.
+    until = (datetime.now(tz=timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    monkeypatch.setitem(config.HOST_COOLDOWN, "beaconcha.in", {"until": until, "why": "test: a declared cooldown"})
     h = base.Http(retries=0)
     sent = []
     monkeypatch.setattr(h.s, "post", lambda *a, **k: sent.append(a) or (_ for _ in ()).throw(AssertionError("sent")))

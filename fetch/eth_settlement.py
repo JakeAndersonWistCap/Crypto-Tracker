@@ -276,7 +276,12 @@ class EthP2PBigQuery(NearBigQuery):
         day answered while the public dataset had landed only part of it (no ETH row: every Ethereum day moves ETH)
         was "held" for good, never asked again, and valued to nothing. Such a day is asked again by the next weekly
         top-up; a day whose ETH row is held is never re-read."""
-        return {d for d, toks in (e.get("days") or {}).items() if isinstance(toks, dict) and "ETH" in toks}
+        held = {d for d, toks in (e.get("days") or {}).items() if isinstance(toks, dict) and "ETH" in toks}
+        # FREEZE round (2026-12-03): days whose P2P row the STORE already holds from this tier's own BigQuery read, while
+        # the state lost the day's token answer (the pre-R41 last-writer save on the shared state file). They count as
+        # read so they are not billed again; they are never re-valued (no token answer is cached for them), so the
+        # stored row stands as read. Filled only by eth_p2p_state_rebuild.py from the store's rows.
+        return held | {str(d)[:10] for d in (e.get("store_held") or ())}
 
     @staticmethod
     def pieces(held: set, p2p: dict, now: pd.Timestamp) -> list[tuple[pd.Timestamp, pd.Timestamp]]:
