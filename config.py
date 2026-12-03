@@ -55409,3 +55409,47 @@ _FREEZE3_WHY = ("the freeze (Jake 2026-12-03: 'freeze'): done_check 20 READY, 0 
 for _p, _f in (("World Mobile", "frozen_world_mobile.json"), ("Pyth", "frozen_pyth.json"), ("Aave", "frozen_aave.json")):
     FROZEN_PROJECTS[_p] = {"baseline": f"tests/fixtures/{_f}", "since": "2026-12-03", "why": _FREEZE3_WHY}
     FROZEN_MOVES.setdefault(_p, {})
+
+
+# =====================================================================================================================
+# ROUND 42 — LANE HE (Hyperliquid, Ether.fi, Leaderboard prep)
+# docs/r42_lane_he.md. No new metric, route or source: two labels (metric_labels), the Business TVL change read on the
+# TVL it sits beside (reader._tvl_metric = Master's rule), and the declared moves that makes.
+# =====================================================================================================================
+# TASK 5 — WHAT HYPERLIQUID'S $2.34B TVL MEASURES (read keyless 2026-12-03, api.llama.fi, UA token-metrics-check/1.0;
+# defillama.com/robots.txt "Allow: /"). tvl_usd is DefiLlama's CHAIN TVL of "Hyperliquid L1" (defillama_chain;
+# /v2/historicalChainTvl/Hyperliquid L1: 2.370B 12-01, 2.385B 12-02) — the DeFi deposited in apps on HyperCore +
+# HyperEVM in DefiLlama's default view, which leaves out bridges, CEXs and liquid staking. It holds Hyperliquid's own
+# Earn (~1.48B), HLP (~0.16B) and spot book (~0.11B) and third-party apps (HyperLend, Morpho, ...), but NOT the
+# Hyperliquid Bridge (~5.6B: the USDC traders deposit from Arbitrum as margin). protocol_tvl_usd is the PARENT listing
+# "Hyperliquid" (/protocol/hyperliquid: Bridge + Earn + HLP + Spot Orderbook on Arbitrum + Hyperliquid L1, 7.36B on
+# 12-02) — the exchange's own TVL ($7.31B in Jake's live workbook). Master's TVL, which Business "TVL" copies, is the
+# chain TVL for an A1 name that is a chain (G11 C4) and Hyperliquid is one, so $2.34B is the right figure for that cell;
+# the labels say which TVL each series is, and Master's TVL cell carries its label (build_workbook note_fn).
+_hl = PROJECT_BY_NAME["Hyperliquid"]
+_hl.setdefault("metric_labels", {}).update({
+    "tvl_usd": "Chain TVL — DefiLlama's 'Hyperliquid L1' chain: DeFi deposited in apps on HyperCore + HyperEVM "
+               "(Hyperliquid's own Earn, HLP and spot book, and third-party apps), DefiLlama's default view without "
+               "bridges, CEXs or liquid staking — NOT the USDC traders hold in the Hyperliquid Bridge. The exchange's "
+               "own TVL is protocol_tvl_usd, about 3x this (R42)",
+    "protocol_tvl_usd": "Protocol TVL — DefiLlama's parent listing 'Hyperliquid': Bridge (USDC deposited from Arbitrum, "
+                        "the traders' margin: about 3/4 of it) + Earn + HLP + Spot Orderbook — the exchange's own TVL (R42)",
+})
+# THE DEFECT, AND ITS DECLARED MOVES. Business "TVL" copies Master's TVL (the chain's, above), but the cells beside it
+# chose their series by the PRIMARY archetype (reader._tvl_metric: A3 first -> protocol_tvl_usd), so Hyperliquid's row
+# showed the chain TVL with the protocol TVL's change (+41% over 90D on the dumps; the chain's own is +80%, the A1 tab's
+# "TVL change, selected period" 0.802189116). reader._tvl_metric now applies Master's rule; only these four Hyperliquid
+# cells move on the 2026-10-13 build (every other frozen project: 0 cells moved).
+_R42_HL_TVL_WHY = ("R42 lane HE task 5: Business TVL's change cells read the TVL beside them (the chain's: Master's rule, "
+                   "G11 C4) — they read the protocol TVL by Hyperliquid's primary archetype (A3); a chain's TVL has no "
+                   "constant-price basis ('by design'); a declared move")
+for _k, _to in {"reader|Business|TVL change, selected period": 0.802189116,
+                "reader|Business|TVL change at constant prices": "by design",
+                "reader|Business|TVL change, start-of-window prices": "by design",
+                "reader|Summary|What changed": "over 90D: Price +24% · Revenue +24% · Fees +15% · TVL +80% · "}.items():
+    declare_later_move("Hyperliquid", _k, _to, _R42_HL_TVL_WHY, "2026-12-03")
+# TASK 6 (Ether.fi fees, 90 days: ours $34.38M vs DefiLlama $39.87M) — NO CHANGE: no defect. Ours is the S13 FEES line,
+# the parent's fees LESS the Cash cashback (FEES_NET, R14 decision 7 / R15), over the build's window (as-of − 90, as-of]
+# with today unstored: 89 days 2026-09-05..12-02 = 39,270,661 − 4,887,566 = 34,383,095 (DefiLlama read 2026-12-03).
+# DefiLlama's 39,873,654 is the gross parent over 90 days 09-04..12-02. Gap 5,490,559 = the cashback 4,887,566 + the
+# day 09-04 602,993. docs/r42_lane_he.md.
