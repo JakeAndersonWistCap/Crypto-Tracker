@@ -190,6 +190,9 @@ The wired row is confirmed by rebuilding the workbook from the repo dumps (secti
 ## 8. Open
 
 - The NeuroWeb-side sender of C and the Ethereum sender of E (needs a NeuroWeb explorer / an Ethereum log read).
+  - R42b (2026-12-03): E is read on Ethereum. 16,033.50 came from 0x599c… and 73,709.67 came from NeuroWeb through
+    0xa344…. 0x599c… also paid the Ethereum gas of the three wallets that received C. The NeuroWeb-side sender is still
+    not read. See docs/freeze_origintrail.md, "othub reconcile and PCA funders (R42b)".
 - ~~Base PCA #1-4 funding~~ - traced in R38 (section R38.2).
 - Reconcile A to the V8 Gnosis epoch pools at the snapshot (the V8 EpochStorage address on Gnosis).
 - Whether the PCAs' current owners (#1-6 moved on 2026-07-05) are the publishers or Trace Labs wallets.
