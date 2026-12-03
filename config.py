@@ -55446,3 +55446,12 @@ GUARD_REBASELINE_RECORD = {
                                                   "now": "explorer:programmatic_buyback_inflow",
                                                   "decided": "Jake 2026-12-03 (freeze, decision 1; R7C precedent)"},
 }
+
+# (4) THE FREEZE, SOLANA (Jake 2026-12-03 evening: "Freeze Solana alone after the gate"). Its re-dump b056cbc restored the
+# history (catch-up circulating 2026-07-15..10-13 91 of 91 days; DEX from 2021-10-02, P2P from 2020-10-07, burns from
+# 2020-03-16). OriginTrail stays held: four free-float guard lines wait for the circulating and locked-token fills.
+FROZEN_PROJECTS["Solana"] = {
+    "baseline": "tests/fixtures/frozen_solana.json", "since": "2026-12-03",
+    "why": "the freeze (Jake 2026-12-03: 'freeze'; Solana on its re-dump b056cbc): done_check 19 READY on Jake's store "
+           "(17:54 run); the full gate on f42b530"}
+FROZEN_MOVES.setdefault("Solana", {})
