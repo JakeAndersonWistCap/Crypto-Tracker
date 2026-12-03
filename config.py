@@ -55409,3 +55409,88 @@ _FREEZE3_WHY = ("the freeze (Jake 2026-12-03: 'freeze'): done_check 20 READY, 0 
 for _p, _f in (("World Mobile", "frozen_world_mobile.json"), ("Pyth", "frozen_pyth.json"), ("Aave", "frozen_aave.json")):
     FROZEN_PROJECTS[_p] = {"baseline": f"tests/fixtures/{_f}", "since": "2026-12-03", "why": _FREEZE3_WHY}
     FROZEN_MOVES.setdefault(_p, {})
+
+
+# =====================================================================================================================
+# ROUND 42 — LANE GA (GEODNET, Aerodrome)
+# docs/r42_lane_ga.md. Names prefixed _R42GA_. Read 2026-12-03, keyless: Polygon (polygon.gateway.tenderly.co logs,
+# polygon-bor-rpc.publicnode.com state), Solana (api.mainnet-beta.solana.com), Base (base-rpc.publicnode.com).
+# =====================================================================================================================
+# (TASK 3b) GEODNET'S BUYBACK-BURN GEOD IS BOUGHT ON THE MARKET, NOT MOVED FROM THE TREASURY. Traced over Q0
+# (2026-09-04..2026-12-03, Polygon blocks 93,149,744..98,416,898). The Q0 unlock (9,449,999.99) and the Q0 burn
+# (9,350,001) are near-equal by COINCIDENCE — the two flows do not meet:
+#   UNLOCK: Ecosystem Safe 0x3A6906E4… 7,500,000 (block 97,039,580, tx 0x83e3c400…) and Vendor / Marketing 0x82146CF0…
+#     1,950,000 (block 95,032,675, tx 0xe8fd59f8…), both to 0x61257c07… (an owner of the 2-of-3 Safes, GEODNET_RULE_READ),
+#     which sent 20.5M in Q0 into Wormhole NTT (0x6762157b… -> custody 0x2006B446…) to Solana recipients BXsYXwka…
+#     (5,000,000, tx 0x41eac386…) and GopdKjKg… (6,000,000, tx 0xe8234041…); those pay out 20,000 every few days to
+#     5sgFJxh1…, 7.5M to 44P5Ct5J… (via Gvm1F12g…), 761,035 x 2 to 25okPKwi… — never to a burner. (The Mining Safe also
+#     sent 4,000,000 to 0x61257c07… in Q0: inside pool_release_tokens, which counts every non-burn send out of the pot.)
+#   BURN, SOLANA (6,335,001 into the burn account 5SBfxBdq… in Q0, 102 transfers): 6,065,000 from Dp3vwCtB… (90),
+#     270,000 from 464qRNoJ… (11), 1 from CZXBPWeU…. Dp3vwCtB…'s GEOD arrives every ~4 hours in swaps signed by
+#     gasBidSWW5zm… that take it out of Raydium CLMM (program CAMMCzo5…: vault owners 3RA4PDZA…, BkX9RSHo…) and Orca
+#     Whirlpool (whirLbMi…: ig9EkJ63…, FsPFkRRT…) pools — DEX purchases (sampled 30 of its 1,000 transactions of
+#     2026-11-26..12-03, every one a pool-to-Dp3vw swap of 600-1,130 GEOD). 464qRNoJ…'s 270,000 is not traced.
+#   BURN, POLYGON (3,225,000.11 to 0x…dEaD in Q0, 85 transfers of 20-65K): all from 0x51e3d441… (an EOA, nonce
+#     3,888,762 — a high-volume hot wallet: 150 senders, 192 recipients in Q0). Its Q0 inflows (27.05M) come from exchange
+#     routes (Gate.io's hot wallet 0x0D070796… -> 0x20f5d964… 4.19M; a 7.9M-POL wallet 0x1157a207… -> 0xe4f22bb2… 3.54M;
+#     a loop 0xe92e6504… -> 0x0d4d4296… -> 0x576b81f0…) and NONE from any of the seven tokenomics wallets, the staking
+#     wallet or the NTT custody.
+# So the burn is market-bought GEOD (GEODNET: "80% of data revenue … buying and burning"); the USD that paid for it is not
+# readable on chain (bought on an exchange / with the swapper's own balance): revenue-funded as company-stated. Holder
+# value (LITMUS A) stays credited — no treasury period. The finding is named on the funding note, as World Mobile's R40
+# 'revenue' period (a revenue period changes no figure: config.holder_funding's default is revenue).
+_R42GA_DATE = "2026-12-03"
+_R42GA_BURN_WHY = (
+    "R42 on-chain trace of Q0 (2026-09-04..12-03): the burned GEOD is BOUGHT — Solana 6,335,001 (66%) from a wallet fed "
+    "by Raydium CLMM / Orca Whirlpool swaps; Polygon 3,225,000 (34%) from a hot wallet fed from exchange routes (Gate.io); "
+    "none from GEODNET's treasury wallets. The Q0 unlock (Ecosystem 7.5M + Vendor 1.95M) went to a Safe owner and over "
+    "the bridge to Solana, not to a burner — near-equal to the burn by coincidence. Funding currency: company-stated "
+    "(80% of data revenue), not readable on chain")
+GEODNET_R42_BURN_TRACE = {
+    "read_on": _R42GA_DATE, "window": ("2026-09-04", "2026-12-03"), "polygon_blocks": (93_149_744, 98_416_898),
+    "burn_polygon": {"tokens": 3_225_000.11, "transfers": 85, "from": "0x51e3d44172868acc60d68ca99591ce4230bc75e0",
+                     "example_txs": ("0x3d8a2488c44c826514b5e8eeeff040bdc1226794b01542832c602284601d6195",
+                                     "0x714f571d414f2491afb76831ee647572df4ea1095a9e80d564048fcc3abc5fb3")},
+    "burn_solana": {"tokens": 6_335_001, "transfers": 102, "account": "5SBfxBdqsCM1SJZGQkf9Y74EFmUfzs8LGDjBZUjZGnED",
+                    "from": {"Dp3vwCtBzEXM3HkwNSEiEoHrEjbcohX2Nur5qqyiXehG": 6_065_000,
+                             "464qRNoJJj1WWA4itPT5uYutmXVHg1yQetwyzeCPyzcU": 270_000},
+                    "funded_by": "Raydium CLMM (CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK) and Orca Whirlpool "
+                                 "(whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc) pool vaults, swaps signed by "
+                                 "gasBidSWW5zmGrkjTsHoTVnALg6YKSEnqLR8DqoapK1",
+                    "example_txs": ("31hkuUmmNpu3Sbay8nYAGWg3ZpvqzEpnFa1oHvEvsgAqK9VgJmwMF2eowAv5aPpxVAemm8DtjCtVZtRhcirQ9QWe",
+                                    "2pz78YZgZ3Rk1n1K3PJeWLeHSbtYYbmXCh6MnHvQRqtuThdkDJn6VKEhNH66oMBUqJSyrKMdJF7y7cSuAoig5cGE")},
+    "unlock": {"tokens": 9_450_000, "to": "0x61257c071ed39f3cdadf775d4b4bd6cddbc4f59f",
+               "legs": {"Ecosystem 0x3A6906E4…": (7_500_000,
+                                                  "0x83e3c400c3b425f19a13d51bf2a6dbd3cc684ea296f2c2443459902aba8647ba"),
+                        "Vendor / Marketing 0x82146CF0…": (1_950_000,
+                                                          "0xe8fd59f8cfe8fa87d49a1e09982917c72cee26f2bd7c88b4e22658c37f7d7431")},
+               "then": "Wormhole NTT to Solana (20.5M from 0x61257c07… in Q0), paid on to non-burner wallets"},
+    "verdict": "market-bought; revenue-funded as company-stated; no treasury-funded burn found"}
+HOLDER_VALUE.setdefault("GEODNET", {})["funding"] = [("2026-09-04", "2026-12-03", "revenue", _R42GA_BURN_WHY)]
+FROZEN_MOVES.setdefault("GEODNET", {})
+declare_later_move("GEODNET", "audit|CP Comparability|Holder value funding by period (config HOLDER_VALUE)",
+                   "2026-09-04..2026-12-03: revenue — " + _R42GA_BURN_WHY,
+                   "R42 lane GA (task 3b): the burn's on-chain source named on the funding note (market-bought, no "
+                   "treasury period); no figure moves", _R42GA_DATE)
+
+# (TASK 3a) GEODNET'S NET SUPPLY CHANGE IS RIGHT; THE 10.9M SUM ADDS A LEG THAT IS NOT A CIRCULATING CHANGE. Nothing
+# changes. Circulating (R22) = total − burned − the Mining pot (Mining Safe + Mining distribution wallet), so its change
+# is the pot's fall − the burn = pool_release_tokens (emissions_tokens) − gross_burn_tokens + an edge term (the release is
+# stamped the day it is paid, the stock read at the day's end, and the release's last day lags the stock). The unlock
+# leg (e) reads the Ecosystem + four allocation wallets, which R22 counts IN circulating (off the float): a release from
+# them moves the FREE FLOAT, never circulating (Flows tab: it is on the Free float statement, not the Token flow one).
+# Dump (as-of 2026-10-13): 11,785,498.67 − 9,805,000 = 1,980,498.67; closing − opening 2,161,123.98; residual 180,625.31
+# (+0.02% of opening: OK). Jake's live Q0: 10.77M − 9.35M = 1.42M against +2.13M: residual ~0.71M (+0.09%), the same
+# edge term — the laptop check in docs/r42_lane_ga.md prints it from the store.
+GEODNET_R42_SUPPLY_RECONCILIATION = {
+    "decided": "no change (R42 lane GA): Net supply change = closing − opening circulating is right",
+    "identity": "Δ circulating = pool_release_tokens − gross_burn_tokens + edge (release day-stamp and read lag)",
+    "outside": "unlock_release_tokens (Ecosystem + Team + Investor + Vendor/Marketing + Public sale): in circulating "
+               "since R17/R22 — a float move, not a circulating one",
+    "dump": {"release": 11_785_498.67, "burn": 9_805_000, "net_change": 2_161_123.98, "residual": 180_625.31}}
+
+# (TASK 4) AERODROME'S v3 VOTER EPOCHS: fetch/aero_v3.py _epoch reads the v3 deploy block's header before the boundary
+# search (code change, no config). Cause: the boundary search started at block 0; base-rpc.publicnode.com refuses
+# pre-deploy headers without a token (HTTP 403), R10.A2 then dropped it for eth_getBlockByNumber for the whole run, and
+# mainnet.base.org alone answered HTTP 429 — "voter epoch: mainnet.base.org: gave up after 5 attempts". No frozen cell
+# moves: the dumps (as-of 2026-10-13) hold no v3 epoch.
