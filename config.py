@@ -55409,3 +55409,44 @@ _FREEZE3_WHY = ("the freeze (Jake 2026-12-03: 'freeze'): done_check 20 READY, 0 
 for _p, _f in (("World Mobile", "frozen_world_mobile.json"), ("Pyth", "frozen_pyth.json"), ("Aave", "frozen_aave.json")):
     FROZEN_PROJECTS[_p] = {"baseline": f"tests/fixtures/{_f}", "since": "2026-12-03", "why": _FREEZE3_WHY}
     FROZEN_MOVES.setdefault(_p, {})
+
+
+# ROUND 42 — LANE UM (Uniswap, Maple)
+# docs/r42_lane_um.md. Chain reads 2026-12-03 keyless (ethereum-rpc.publicnode.com; eth.blockscout.com /api/v2, robots
+# allows it), User-Agent token-metrics-check/1.0. Names prefixed _R42UM_.
+#
+# UNISWAP (item 1): NO CHANGE. The 12.3M of outflow (e) in Q0 is the 2020 airdrop merkle distributor's claims
+# (0x090D4613…256e; 12,257,360 UNI by 30,202 addresses, 2026-10-11..11-02, P4-Q9 trace) — already a DECLARED dated
+# one-off (ONE_OFF_DILUTION_NOTES["Uniswap"], P5-1.7) and, by P5-1C.B1 (Jake 2026-11-04, ONE_OFFS_IN_RATES), kept IN
+# every rate and annualised like a recurring flow — the same treatment the 100M burn gets. No existing hook counts a
+# one-off once inside an annualised figure (ONE_OFFS_IN_RATES off only moves one_off_flows burns, never a release), so
+# "counted once, not annualised" is a new reading rule: Jake decides (docs/r42_lane_um.md § 1b). The distributor held
+# 208,882.76 UNI on 2026-12-03 (balanceOf, publicnode, block ~26,551,070): the claims cannot repeat at that scale.
+#
+# MAPLE (item 2): THE RECAPITALIZATION MINTS ARE TREASURY ISSUANCE, COUNTED ON RELEASE AS (e) — said in the basis cell.
+# Every mint since 2024-09 is SYRUP from 0x0 to MapleTreasury 0xa9466EaB… (registry set, out of circulating), moved on
+# days later to the daoMultisig 0xd6d4Bcde… (contracts.treasury, out of circulating); circulating moves only when SYRUP
+# leaves those wallets — unlock_release_tokens, outflow (e) (FLOW_RELEASE_LEGS["Maple"]: their falls, mints added
+# back). The 2026-10-09 mint (23,197,507.49, tx 0x3bab89ef…, block 26,155,422) went to the treasury, then to the
+# daoMultisig on 2026-10-13 (tx 0xd628a262…), which sent 4,000,000 on to 0x9e786E5E… the same day: that 4.0M is the
+# (e) release of 2026-10-13. MINTING STOPPED, THE READ DID NOT BREAK: issuer_mint_tokens is no fetch — it is the declared
+# event list ISSUER_MINTS["Maple"] (last event 2026-10-09); RecapitalizationModule.currentIssuanceRate() = 0 and SYRUP
+# totalSupply() = 1,267,875,000.00 on 2026-12-03 (unchanged since 2026-10-10), and Blockscout lists no mint to the
+# treasury after 2026-10-09. No day is missing; nothing to refill.
+_R42UM_MAPLE_WHY = ("R42 lane UM (2026-12-03): the outflow basis says the recapitalization mints are treasury issuance, "
+                    "counted on release as (e) — read on chain 2026-12-03; a text-only move, no figure changes")
+_R42UM_MAPLE_MINTS_NOTE = (
+    "; SYRUP MINTS (MIP-009/010 recapitalization, config.ISSUER_MINTS) are NOT dilution when minted: each claim lands in "
+    "MapleTreasury 0xa9466EaB… and moves on to the daoMultisig 0xd6d4Bcde… — both out of circulating — so it counts "
+    "only on release from them, in (e) unlock_release_tokens (2026-10-09 mint 23,197,507.49 -> treasury -> daoMultisig "
+    "2026-10-13, of which 4,000,000 left that day = (e)); issuance rate 0, totalSupply 1,267,875,000 unchanged since "
+    "2026-10-10 (on chain, read 2026-12-03)")
+OUTFLOW_CATEGORIES["Maple"]["basis"] += _R42UM_MAPLE_MINTS_NOTE
+_R42UM_BASIS_KEY = "audit|CP Comparability|Outflow categories — basis and what has no series yet (config OUTFLOW_CATEGORIES)"
+declare_later_move(
+    "Maple", _R42UM_BASIS_KEY,
+    "(a) emissions_tokens, (b) drips_rewards_tokens, (e) unlock_release_tokens; MIP-009 staker inflation (stSYRUP) is "
+    "(a) — ended by MIP-019 (Nov 2025); Drips (b) paid SYRUP out of syrupDrip 0x509712F3… and stopped accruing "
+    "2025-12-31 (final claims to 2026-02-18, maple-docs drips-rewards.md) — drips_rewards_tokens (round 3 W4); Merkl "
+    "incentives are partner-funded (Maple funded 8,398 syrupUSDC, no SYRUP campaigns)" + _R42UM_MAPLE_MINTS_NOTE,
+    _R42UM_MAPLE_WHY, "2026-12-03")
