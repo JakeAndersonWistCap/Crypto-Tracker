@@ -25,6 +25,10 @@ STORED (tier 2, project OriginTrail), per UTC day:
                                    the share funded by publishers (config.HOLDER_VALUE extra_credit_share, R37)
 The same reads build fixtures/real_origintrail.json (`python -m fetch.origintrail --dump`), as of the build's common
 as-of date.
+
+R42 (Jake 2026-12-03): locked_tokens' HISTORY is read by archive_backfill.py (stake_backfill below) — the same four
+balances at each past day's first block, the same source text marked `archive`. That pass alone asks a keyed endpoint
+first where .env holds one (BASE_RPC_URL / the Alchemy key; GNOSIS_RPC_URL if set), then the keyless ones.
 """
 from __future__ import annotations
 
@@ -74,6 +78,15 @@ def topic(sig: str) -> str:
 
 
 # ============================================================================================== RPC
+HUB_LOOKUPS = ("getContractAddress(string)", "getAssetStorageAddress(string)")
+
+
+def _hub_arg(name: str) -> str:
+    """The ABI encoding of one string argument (the Hub's lookups take the contract's name)."""
+    return (hex(32)[2:].rjust(64, "0") + hex(len(name))[2:].rjust(64, "0")
+            + name.encode().hex().ljust(((len(name) + 31) // 32) * 64, "0"))
+
+
 class Rpc:
     """JSON-RPC over HTTPS with retries. `urls` are tried in order; no key is ever added or printed."""
 
@@ -166,9 +179,8 @@ class Rpc:
 
     def hub(self, hub: str, name: str) -> str:
         """The Hub's address for a contract name: getContractAddress, else getAssetStorageAddress (the storages)."""
-        data = (hex(32)[2:].rjust(64, "0") + hex(len(name))[2:].rjust(64, "0")
-                + name.encode().hex().ljust(((len(name) + 31) // 32) * 64, "0"))
-        for fn in ("getContractAddress(string)", "getAssetStorageAddress(string)"):
+        data = _hub_arg(name)
+        for fn in HUB_LOOKUPS:
             try:
                 r = self.call("eth_call", [{"to": hub, "data": sel(fn) + data}, "latest"])
                 a = "0x" + r[-40:]
@@ -324,6 +336,22 @@ def staked_at(spec: dict, rpcs: dict, addrs: dict, blocks: dict) -> dict:
     return out
 
 
+STAKE_METRIC = "locked_tokens"
+STAKE_PARTIAL_WHY = "[NeuroWeb V8 stake not read]"
+
+
+def stake_legs(stk: dict) -> str:
+    return "; ".join(f"{ch} {n} {v:,.2f}" for ch, c in stk.items() for n, v in c.items())
+
+
+def stake_source(stk: dict, archive: bool = False) -> str:
+    """locked_tokens' source text, formed HERE for the live read, the dumper and the archive backfill (R42) alike: the
+    legs in the bracket, PARTIAL and its reason. One measuring point, origintrail_chain:balanceOf (the bracket and the
+    markers are stripped by fetch.base._measuring_point); a reading at a past day's first block carries `archive`."""
+    src = config.mark_source(f"{SOURCE}:balanceOf[{stake_legs(stk)}]", "PARTIAL") + STAKE_PARTIAL_WHY
+    return config.mark_source(src, "archive") if archive else src
+
+
 def treasury(spec: dict, rpcs: dict, addrs: dict) -> dict:
     out = {}
     for ch, c in spec["chains"].items():
@@ -380,10 +408,9 @@ class OriginTrailChain:
         # 1. THE STAKE: one read of four balances; stored only when every leg answered
         stk = staked_at(spec, rpcs, addrs, {})
         total = sum(v for c in stk.values() for v in c.values())
-        legs = "; ".join(f"{ch} {n} {v:,.2f}" for ch, c in stk.items() for n, v in c.items())
-        out.add(point(name, "locked_tokens", total,
-                      config.mark_source(f"{SOURCE}:balanceOf[{legs}]", "PARTIAL") + "[NeuroWeb V8 stake not read]",
-                      TIER, day0), SOURCE, name, f"locked_tokens = {total:,.2f} TRAC ({legs}); NeuroWeb V8 stake not read", TIER)
+        legs = stake_legs(stk)
+        out.add(point(name, STAKE_METRIC, total, stake_source(stk), TIER, day0), SOURCE, name,
+                f"locked_tokens = {total:,.2f} TRAC ({legs}); NeuroWeb V8 stake not read", TIER)
         # 2. THE FEES AND THE STAKERS' REWARDS: both chains or nothing (a day with one chain missing is not a day read)
         try:
             self._flows(name, spec, rpcs, addrs, window, out)
@@ -460,6 +487,332 @@ class OriginTrailChain:
                 if uv:
                     out.add(tidy(uv, name, um, f"{SOURCE}:{metric}*price[defillama_coins coingecko:{spec['coingecko_id']}]",
                                  TIER), SOURCE, name, f"{um}: {len(uv)} days", TIER)
+
+
+# ============================================================================================== R42: the stake at past blocks
+# ARCHIVE BACKFILL OF locked_tokens (Jake 2026-12-03, approved: "the same balance-at-block read the backfill already
+# does for Aave, pointed at new contracts, not a new method"). archive_backfill.py calls stake_backfill: the live read
+# above (TRAC.balanceOf of the V8 StakingStorage and the V10 ConvictionStakingStorage, Base + Gnosis) made at the FIRST
+# BLOCK OF EACH PAST UTC DAY (fetch.archive.DayBlocks, the boundary every archive read uses), newest day first, with
+# the live rows' source text + `archive`.
+#   * ONE MEASURING POINT. The same four legs and the same text (stake_source): origintrail_chain:balanceOf.
+#   * THE ADDRESS VALID THEN. Each storage contract is resolved through the chain's Hub AT THE DAY'S BLOCK (hub_at) —
+#     never today's address read back in time.
+#   * WHOLE OR NOT AT ALL, NEVER 0. A day is stored only when all four legs answered a 32-byte number through an
+#     endpoint that passed the STATE CONTROL at that block (the token's totalSupply() there is a positive number). An
+#     empty answer ("0x"), an error, a pruned block: the day keeps no row and is named.
+#   * BEFORE A LEG EXISTED. Where the Hub at a day's block names no such contract (ConvictionStakingStorage before V10)
+#     the four-leg sum does not exist yet: nothing is stored for that day or any earlier one — a narrower sum would be
+#     another composition — and the series' start is recorded (fetch.archive.record_series_start), as the generic
+#     backfill does for a contract with no code.
+#   * NEVER AN OVERWRITE; refused where the stored neighbours were read from another measuring point.
+# ENDPOINTS (archive_urls), per chain, in this order: <CHAIN>_RPC_URL from .env (Base: BASE_RPC_URL, else the Alchemy
+# key's Base URL — fetch.chain.rpc_endpoints; Gnosis: GNOSIS_RPC_URL if one is set — Alchemy is not wired for Gnosis,
+# fetch.chain.ALCHEMY_HOSTS), then the keyless public endpoints (config.DEFAULT_RPC, then this reader's own list). Each
+# chain's day is read whole from ONE endpoint. Only hosts are ever printed.
+class StateNotServed(ConnectionError):
+    """The endpoint does not serve the chain's STATE at the block asked (pruned, refused, or answering nothing)."""
+
+
+def _word(x, what: str) -> int:
+    """A 32-byte eth_call answer as an integer. An empty or malformed answer ("0x", None — what a node without the
+    state may give) is NOT a number: ConnectionError, so the day keeps no row. Never read as 0."""
+    if not (isinstance(x, str) and x.startswith("0x") and len(x) == 66):
+        raise ConnectionError(f"{what}: empty or malformed answer {str(x)[:24]!r} (not a number, never read as 0)")
+    return int(x, 16)
+
+
+def hub_at(rpc: Rpc, hub: str, name: str, block: int) -> str | None:
+    """The address the Hub held for `name` AT `block` — or None where the Hub ANSWERED that it holds none: each lookup
+    reverts ("execution reverted", the Hub's own error for an unknown name) or returns the zero address. Anything else
+    (empty data, a timeout, an RPC error) raises ConnectionError: unknown, not absent."""
+    data = _hub_arg(name)
+    for fn in HUB_LOOKUPS:
+        try:
+            r = rpc.call("eth_call", [{"to": hub, "data": sel(fn) + data}, hex(block)])
+        except RuntimeError as e:
+            if "revert" not in str(e).lower().replace("reverted: ", "", 1):
+                raise ConnectionError(f"Hub {fn} at block {block}: {str(e)[:100]}") from None
+            continue
+        if _word(r, f"Hub {fn} at block {block}"):
+            return "0x" + r[-40:]
+    return None
+
+
+def stake_at_block(c: dict, rpc: Rpc, block: int) -> tuple:
+    """One chain's staked TRAC at `block`, read whole through ONE endpoint: ({contract: TRAC}, "") with each storage
+    contract at the address the Hub held at that block, or (None, why) where the Hub named no such contract there.
+    StateNotServed: the endpoint failed the control (the token's totalSupply() at the block is not a positive number).
+    ConnectionError: a leg did not answer a number."""
+    try:
+        supply = _word(rpc.eth_call(c["token"], "totalSupply()", block=block), "totalSupply()")
+    except (ConnectionError, RuntimeError) as e:
+        raise StateNotServed(str(e)[:160]) from None
+    if supply <= 0:
+        raise StateNotServed(f"the token's totalSupply() reads 0 at block {block}")
+    out = {}
+    for n in c["stake_contracts"]:
+        a = hub_at(rpc, c["hub"], n, block)
+        if a is None:
+            return None, f"{n} is not in the Hub ({c['hub'][:10]}…) at block {block:,}"
+        try:
+            out[n] = _word(rpc.eth_call(c["token"], "balanceOf(address)", [a], block), f"balanceOf({n})") / 1e18
+        except RuntimeError as e:
+            raise ConnectionError(f"balanceOf({n}) at block {block}: {str(e)[:100]}") from None
+    return out, ""
+
+
+def stake_history(project: dict, have, first_day, last_day, endpoints: dict, block_of, deadline: float | None = None,
+                  write=None, clock=time.monotonic) -> dict:
+    """locked_tokens at the first block of each UTC day from `last_day` back to `first_day`, newest first (the rules
+    above). `have`: the days already stored — never read again. `endpoints`: {chain: [(host, Rpc), ...]}, each Rpc ONE
+    endpoint, in order of preference; one that fails the state control is dropped for the rest of the pass (older
+    blocks are older still). `block_of(chain, day)`: the day's first block. `write(frame)`: called with each day's
+    one-row frame as it lands; returns why it refused the row, else "".
+    Returns {"rows", "why", "start": (the series' first day, why) | None, "unread": {day: why}, "served": {chain:
+    [hosts]}, "dropped": {chain: {host: why}}}."""
+    from .chain import redact_urls                         # noqa: PLC0415
+    name, spec = project["name"], spec_of(project)
+    first_day, day = pd.Timestamp(first_day).normalize(), pd.Timestamp(last_day).normalize()
+    res = {"rows": [], "why": f"reached {first_day.date()}", "start": None, "unread": {},
+           "served": {ch: [] for ch in spec["chains"]}, "dropped": {ch: {} for ch in spec["chains"]}}
+    one_day = pd.Timedelta(days=1)
+    while day >= first_day:
+        key = str(day.date())
+        if key in have:
+            day -= one_day
+            continue
+        if deadline is not None and clock() > deadline:
+            res["why"] = f"time budget spent at {key}; re-run to continue (stored days are skipped)"
+            break
+        stk, absent, bad, stop = {}, "", "", ""
+        for ch, c in spec["chains"].items():
+            try:
+                blk = int(block_of(ch, day))
+            except Exception as e:  # noqa: BLE001 — unknown, never 0: the day keeps no row
+                bad = f"{ch}: the day's first block was not found ({str(redact_urls(e))[:140]})"
+                break
+            got, last = None, ""
+            for host, rpc in endpoints[ch]:
+                if host in res["dropped"][ch]:
+                    continue
+                try:
+                    got = stake_at_block(c, rpc, blk)
+                except StateNotServed as e:
+                    res["dropped"][ch][host] = f"no state at block {blk:,} ({key}): {str(redact_urls(e))[:120]}"
+                    continue
+                except (ConnectionError, RuntimeError) as e:
+                    last = f"{host}: {str(redact_urls(e))[:140]}"
+                    continue
+                if host not in res["served"][ch]:
+                    res["served"][ch].append(host)
+                break
+            if got is None:
+                if all(h in res["dropped"][ch] for h, _ in endpoints[ch]):
+                    stop = (f"stopped at {key}: no endpoint serves {ch} state at block {blk:,} — "
+                            + "; ".join(f"{h}: {w}" for h, w in res["dropped"][ch].items()))
+                else:
+                    bad = f"{ch} at block {blk:,}: {last or 'not read'}"
+                break
+            if got[0] is None:
+                absent = f"{ch} {got[1]}"
+                break
+            stk[ch] = got[0]
+        if stop:
+            res["why"] = stop
+            break
+        if absent:
+            begin = str((day + one_day).date())
+            res["start"] = (begin, f"{absent} ({key}) — not deployed before {begin}")
+            res["why"] = f"not available before {begin}"
+            break
+        if bad:
+            res["unread"][key] = bad
+        else:
+            total = sum(v for c in stk.values() for v in c.values())
+            frame = point(name, STAKE_METRIC, total, stake_source(stk, archive=True), TIER, day)
+            refused = write(frame) if write is not None else ""
+            if refused:
+                res["why"] = f"REFUSED at {key}: {refused}"
+                break
+            res["rows"].append(frame.iloc[0])
+        day -= one_day
+    return res
+
+
+def archive_urls(chain: str, c: dict) -> list:
+    """The endpoints a chain's past blocks are asked of, most preferred first: fetch.chain.rpc_endpoints (the keyed
+    <CHAIN>_RPC_URL / the Alchemy key's URL from .env, then config.DEFAULT_RPC), then this reader's own keyless list.
+    RPC_<CHAIN> in the environment means exactly those and nothing else, as everywhere."""
+    import os                                              # noqa: PLC0415
+
+    from .chain import rpc_endpoints                       # noqa: PLC0415
+    urls = rpc_endpoints(chain)
+    if not os.environ.get(f"RPC_{chain.upper()}", "").strip():
+        urls += list(c["rpc"])
+    return list(dict.fromkeys(urls))
+
+
+def _counted_post(url: str, body: dict):
+    """Rpc's HTTP post with every Alchemy request counted towards the month and paced to its limit (alchemy_usage)."""
+    from . import alchemy_usage                            # noqa: PLC0415
+    alchemy_usage.record(url, body.get("method"))
+    alchemy_usage.pace(url, body.get("method"))
+    return Rpc._http_post(url, body)
+
+
+class _Headers:
+    """What fetch.archive.DayBlocks asks of a web3 — eth.get_block(n)["timestamp"] — answered by this reader's Rpc."""
+
+    def __init__(self, rpc: Rpc):
+        self.eth, self._rpc = self, rpc
+
+    def get_block(self, n) -> dict:
+        return {"timestamp": self._rpc.ts(int(n))}
+
+
+def first_block_at(ts_of, target: int, hi: int, hi_ts: int) -> int:
+    """The first block stamped at or after `target` (UTC seconds), searched DOWN from block `hi` (stamped hi_ts >=
+    target: the next day's first block, or the head). Bracketed from the block time just below `hi`, then narrowed by
+    interpolation with a bisection every third step — every step a header read, the answer exact. The same block
+    fetch.archive.DayBlocks.at finds; it brackets from the block time at the HEAD, which on Base (2 s blocks until
+    November 2026, 0.2 s since) starts ten times too far back and cost ~40 header reads a day on a keyless endpoint."""
+    if hi_ts < target:
+        raise ValueError(f"block {hi} is stamped before {target}: not an upper bound")
+    lo, lo_ts, span = hi, hi_ts, 2_000
+    while lo_ts >= target:
+        if lo <= 1:
+            return 1
+        nxt = max(lo - span, 1)
+        t = ts_of(nxt)
+        per_block = max((lo_ts - t) / (lo - nxt), 1e-3)
+        hi, hi_ts = (nxt, t) if t >= target else (hi, hi_ts)
+        lo, lo_ts = nxt, t
+        span = max(int((lo_ts - target) / per_block * 1.05) + 16, span * 2)
+    n = 0
+    while hi - lo > 1:
+        n += 1
+        guess = (lo + int((target - lo_ts) * (hi - lo) / (hi_ts - lo_ts)) if n % 3 and hi_ts > lo_ts
+                 else (lo + hi) // 2)
+        guess = min(max(guess, lo + 1), hi - 1)
+        t = ts_of(guess)
+        lo, lo_ts, hi, hi_ts = (guess, t, hi, hi_ts) if t < target else (lo, lo_ts, guess, t)
+    return hi
+
+
+def _day_ranges(days) -> str:
+    """'2026-06-27..2026-12-01, 2026-12-03' — consecutive days folded, both ends in full (a window can cross a year)."""
+    out, run = [], []
+    for d in sorted({pd.Timestamp(x).normalize() for x in days}):
+        if run and d - run[-1] == pd.Timedelta(days=1):
+            run.append(d)
+            continue
+        if run:
+            out.append(run)
+        run = [d]
+    if run:
+        out.append(run)
+    return ", ".join(str(r[0].date()) if len(r) == 1 else f"{r[0].date()}..{r[-1].date()}" for r in out)
+
+
+def stake_backfill(store, project: dict, budget_s: float, run: bool = True, days: int | None = None,
+                   endpoints: dict | None = None, block_of=None, clock=time.monotonic) -> list:
+    """archive_backfill.py's OriginTrail pass: the lines to print. run=False is the PLAN (the store only, no network):
+    how many days of the window hold a locked_tokens row and which are still to read. run=True reads them
+    (stake_history) within `budget_s`, writing each day as it lands — only keys that hold nothing."""
+    from . import archive as ar                            # noqa: PLC0415
+    from .alchemy_usage import is_alchemy                  # noqa: PLC0415
+    from .base import LONG_COLUMNS                         # noqa: PLC0415
+    from .chain import redact_urls, rpc_host               # noqa: PLC0415
+    name, spec = project["name"], spec_of(project)
+    cfg = config.ORIGINTRAIL_STAKE_ARCHIVE
+    days = int(days or cfg.get("days") or ar.ARCHIVE_DAYS)
+    end = today()
+    last, first = end - pd.Timedelta(days=1), end - pd.Timedelta(days=days)
+    s0 = ar.series_starts().get((name, STAKE_METRIC))
+    if s0:
+        first = max(first, pd.Timestamp(s0["from"]))
+    stored = pd.read_sql_query("SELECT date, source FROM metrics WHERE project=? AND metric=? ORDER BY date",
+                               store.conn, params=(name, STAKE_METRIC))
+    stored["date"] = pd.to_datetime(stored["date"]).dt.normalize()
+    have = {str(d.date()) for d in stored["date"]}
+    window = [str(d.date()) for d in pd.date_range(first, last)] if first <= last else []
+    owed = [d for d in window if d not in have]
+    label = f"OriginTrail staked TRAC {name}/{STAKE_METRIC}"
+    lines = [f"{label}: {len(window) - len(owed)} of {len(window)} day(s) stored in {first.date()}..{last.date()}"
+             + (f" (the series starts {s0['from']}: {s0.get('why', '')})" if s0 else "")
+             + f"; {len(owed)} day(s) to read" + (f" ({_day_ranges(owed)})" if owed else "")
+             + " — TRAC in StakingStorage + ConvictionStakingStorage on Base + Gnosis at each day's first block"]
+    if not run or not owed:
+        return lines
+
+    def wait(u: str) -> float:                             # Alchemy is paced by its compute units (alchemy_usage)
+        return 0.0 if is_alchemy(u) else float(cfg["keyless_wait_s"])
+    urls = {ch: archive_urls(ch, c) for ch, c in spec["chains"].items()} if None in (endpoints, block_of) else {}
+    if endpoints is None:
+        endpoints = {ch: [(rpc_host(u), Rpc(u, pace=wait(u), post=_counted_post)) for u in urls[ch]] for ch in urls}
+    clocks = {}
+    if block_of is None:
+        heads: dict = {}
+        for ch in urls:                                    # a header is no state: any of the chain's endpoints
+            headers = Rpc(urls[ch], pace=wait(urls[ch][0]), post=_counted_post)
+            clocks[ch] = (ar.DayBlocks(_Headers(headers), ch), headers)
+
+        def block_of(ch, day):
+            # the archive's own cache of day boundaries (archive-blocks-<chain>.json: a day found by any archive read
+            # costs no call); a day it does not hold is searched down from the next day's boundary (first_block_at)
+            db, headers = clocks[ch]
+            day = pd.Timestamp(day).normalize()
+            key = str(day.date())
+            if key not in db.known:
+                hi = db.known.get(str((day + pd.Timedelta(days=1)).date()))
+                if hi is None:
+                    if ch not in heads:
+                        heads[ch] = headers.head()
+                    hi = heads[ch]
+                db.known[key] = first_block_at(headers.ts, int(day.tz_localize("UTC").timestamp()), hi, headers.ts(hi))
+            return db.known[key]
+
+    def land(frame) -> str:
+        nonlocal stored
+        r = frame.iloc[0]
+        when = pd.Timestamp(r["date"]).normalize()
+        lo, hi = config.sanity_bounds(name, STAKE_METRIC, when)
+        if (lo is not None and r["value"] < lo) or (hi is not None and r["value"] > hi):
+            return f"{r['value']:,.4f} is outside the declared bound [{lo}, {hi}]"
+        ok, why = ar.neighbours_agree(stored, when, r["source"])
+        why = why if not ok else ar.breaks_handover_order(name, STAKE_METRIC, stored, when, r["source"])
+        if why:
+            return why
+        ar._write_new(store, frame[LONG_COLUMNS])
+        stored = pd.concat([stored, pd.DataFrame([{"date": when, "source": r["source"]}])]).sort_values("date")
+        return ""
+
+    t0 = clock()
+    try:
+        res = stake_history(project, have, first, last, endpoints, block_of, deadline=t0 + budget_s, write=land,
+                            clock=clock)
+    finally:
+        for db, _h in clocks.values():
+            db.save()
+    got = [str(pd.Timestamp(r["date"]).date()) for r in res["rows"]]
+    lines.append(f"{label}: {len(got)} row(s) written over {len(got)} day(s)"
+                 + (f" ({_day_ranges(got)})" if got else "") + f" in {clock() - t0:.0f}s — {res['why']}")
+    for ch in spec["chains"]:
+        lines.append(f"{label}: {ch} served by {', '.join(res['served'][ch]) or 'no endpoint'}"
+                     + "".join(f"; {h} dropped — {w}" for h, w in res["dropped"][ch].items()))
+    if res["unread"]:
+        k = sorted(res["unread"])
+        lines.append(f"NOT WRITTEN {name}/{STAKE_METRIC}: {len(k)} day(s) ({_day_ranges(k)}) — "
+                     f"{str(redact_urls(res['unread'][k[-1]]))[:240]} (never 0, never carried; re-run to retry)")
+    if res["start"]:
+        begin, why = res["start"]
+        dec = config.ARCHIVE_SERIES_START.get((name, STAKE_METRIC)) or {}
+        if dec.get("from") != begin:
+            ar.record_series_start(name, STAKE_METRIC, begin, why)
+        lines.append(f"COMPLETE FROM {begin}: {name}/{STAKE_METRIC} — {why} (a pre-deployment absence, not a failure; "
+                     f"earlier days are not read, never a narrower sum)")
+    return lines
 
 
 # ============================================================================================== the dump
@@ -637,9 +990,7 @@ def build_dump(asof: str, path: str, base_first_day: str = "2026-09-08") -> dict
             log.info("locked_tokens %s not read: %s", ds, str(e)[:100])
             continue
         total = sum(v for c in stk.values() for v in c.values())
-        legs = "; ".join(f"{ch} {n} {v:,.2f}" for ch, c in stk.items() for n, v in c.items())
-        add("locked_tokens", ds, total,
-            config.mark_source(f"{SOURCE}:balanceOf[{legs}]", "PARTIAL") + "[NeuroWeb V8 stake not read]")
+        add(STAKE_METRIC, ds, total, stake_source(stk))
     # ---- supply: the Ethereum token at each day's close (fixed: constant, but each day is its own read)
     eth = rpcs["ethereum"]
     tok = spec["ethereum"]["token"]
