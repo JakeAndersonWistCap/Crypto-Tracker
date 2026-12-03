@@ -246,7 +246,8 @@ def test_b_the_guard_reads_broken_on_a_headline_that_lost_its_number_and_no_allo
     rows = coverage_audit.regression_rows([("Near", "headline_lost", detail)], on="2026-11-19")
     assert [r["Status"] for r in rows] == ["BROKEN"] and rows[0]["Tab"] == "Regression guard"
     # the leg is in the sum by decision (R12.1), and no entry of the allow-list is Near's after its 2026-10-20 one
-    assert config.outflow_metrics("Near", "b") == ("near_mpc_operator_payouts_tokens",)
+    # R41 decision 9 (Jake 2026-12-02, approved): (b) = validator rewards + MPC payouts (was: the MPC payouts alone)
+    assert "near_mpc_operator_payouts_tokens" in config.outflow_metrics("Near", "b")
     live = [a for a in config.REGRESSION_ALLOWLIST if a["project"] == "Near"
             and pd.Timestamp(a["until"]) >= pd.Timestamp("2026-11-19")]
     assert live == []

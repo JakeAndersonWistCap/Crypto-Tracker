@@ -110,11 +110,14 @@ def test_a_blocked_or_empty_outflow_leg_blocks_the_category_with_its_reason(monk
     groups = {("Near", "unlock_release_tokens"): df,
               ("Near", "price_usd"): df.assign(metric="price_usd"),
               ("Near", "gross_issuance_tokens"): df.assign(metric="gross_issuance_tokens")}
-    bw._treasury_split_views(groups)     # G9 L3: (a) is the mint less the treasury's share — a blocked mint blocks it
+    # G9 L3: the validator rewards are the mint less the treasury's share — a blocked mint blocks them. R41 decision 9
+    # (Jake 2026-12-02, approved): they are in (b) with the MPC payouts, (a) holds no series (was: outflow (a) blocked)
+    bw._treasury_split_views(groups)
     bw._outflow_views(groups)
-    assert ("Near", "outflow_a_usd") not in groups
-    assert bw._VIEW_BLOCKS[("Near", "outflow_a_usd")].startswith(
-        "BLOCKED — outflow (a) is not formed: near_validator_rewards_tokens: BLOCKED — declared vs observed")
+    assert ("Near", "outflow_a_usd") not in groups and ("Near", "outflow_a_usd") not in bw._VIEW_BLOCKS
+    assert ("Near", "outflow_b_usd") not in groups
+    assert bw._VIEW_BLOCKS[("Near", "outflow_b_usd")].startswith(
+        "BLOCKED — outflow (b) is not formed: near_validator_rewards_tokens: BLOCKED — declared vs observed")
     assert ("Near", "outflow_e_usd") in groups
 
 

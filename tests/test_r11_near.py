@@ -392,11 +392,15 @@ def _b_groups(ledger_to="2026-11-05"):
             ("Near", "near_mpc_operator_payouts_tokens"): _g("near_mpc_operator_payouts_tokens", led, pay,
                                                             "near_rpc:payout_ledger"),
             ("Near", "revenue_total_usd"): _g("revenue_total_usd", d, 1_000.0, "derived:revenue_total"),
-            ("Near", "fees_usd"): _g("fees_usd", d, 50.0, "defillama")}
+            ("Near", "fees_usd"): _g("fees_usd", d, 50.0, "defillama"),
+            # R41 decision 9 (Jake 2026-12-02, approved): (b) = validator rewards + MPC payouts
+            ("Near", "near_validator_rewards_tokens"): _g("near_validator_rewards_tokens", d, 100.0,
+                                                          "near_rpc:epoch_mint")}
 
 
 def test_5_subsidy_cover_is_revenue_over_b_on_the_days_both_hold(scope):
-    assert config.outflow_metrics("Near", "b") == ("near_mpc_operator_payouts_tokens",)     # was: no (b)
+    # R41 decision 9 (Jake 2026-12-02, approved): (b) = validator rewards + MPC payouts (was: the MPC payouts alone)
+    assert config.outflow_metrics("Near", "b") == ("near_validator_rewards_tokens", "near_mpc_operator_payouts_tokens")
     assert ("Near", "Incentives paid beside: supply side (b)") not in config.FLOW_LINE_EVIDENCE
     assert bw._cp_revenue_metric(NEAR) == "revenue_total_usd"
     # every other project keeps the generic basis
@@ -410,8 +414,10 @@ def test_5_subsidy_cover_is_revenue_over_b_on_the_days_both_hold(scope):
     # Q0 is 2026-08-20..2026-11-17; the ledger stops at its last report (11-05): the days after it are in NEITHER side
     assert (info["first"], info["last"], info["days"]) == ("2026-08-20", "2026-11-05", 78)
     num, den = (float(g[("Near", m)]["value"].sum()) for m in ("subsidy_cover_num_usd", "subsidy_cover_den_usd"))
-    assert num == 78 * 1_000.0 and den == 2 * 4_600.0 * 2.0                   # the payouts of 09-15 and 10-15 x price
-    assert num / den == pytest.approx(4.239, abs=0.001)
+    # the payouts of 09-15 and 10-15 + the validator rewards of the 78 common days, x price (R41 decision 9; was
+    # den == 2 * 4_600.0 * 2.0, num / den == 4.239)
+    assert num == 78 * 1_000.0 and den == (2 * 4_600.0 + 78 * 100.0) * 2.0
+    assert num / den == pytest.approx(2.294, abs=0.001)
     # fewer common days than a per-day ratio needs: no series (the cell says NEEDS HISTORY)
     g = _b_groups(ledger_to="2026-08-23")
     bw._outflow_views(g)
@@ -424,13 +430,13 @@ def test_5_b_is_not_summed_into_dilution_while_it_is_published_with_a_lag(scope)
     # Was: ("Near", "b") in config.DILUTION_LEAVES_OUT, _cp_cats(NEAR) == ["a", "e"] and
     # set(config.DILUTION_LEAVES_OUT) == {("Near", "b")}
     assert ("Near", "b") not in config.DILUTION_LEAVES_OUT and ("Near", "b") in config.OUTFLOW_INCOMPLETE
-    assert bw._cp_cats(NEAR) == ["a", "b", "e"]
+    assert bw._cp_cats(NEAR) == ["b", "e"]          # R41 decision 9: (a) holds no series (was ["a", "b", "e"])
     assert bw._cp_cats(NEAR, ("b", "c")) == ["b"]                             # its own cells still see it
     assert set(config.DILUTION_LEAVES_OUT) == set()
     assert "b" in bw._cp_cats(config.PROJECT_BY_NAME["Aethir"])
     # the ledger is monthly: stale by that cadence, the daily series beside it by the default
     assert config.stale_after_days("Near", "outflow_b_usd", 7) == 64
-    assert config.stale_after_days("Near", "outflow_a_usd", 7) == 7
+    assert config.stale_after_days("Near", "outflow_e_usd", 7) == 7   # R41 decision 9: (a) is empty (was outflow_a_usd)
     assert config.stale_after_days("Aethir", "outflow_b_usd", 7) == 7
 
 

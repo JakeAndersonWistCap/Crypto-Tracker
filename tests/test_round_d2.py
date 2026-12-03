@@ -340,7 +340,8 @@ def test_4f_near_b_stays_e_with_the_trace_and_the_route_is_declared_not_shown():
     # ledger, so (b) is measured (near_mpc_operator_payouts_tokens) and the line carries no class-E evidence any more.
     # Was: FLOW_LINE_EVIDENCE[...]["verdict"] == "class_e" naming treasury.near and House of Stake, and no "b" at all.
     assert ("Near", "Incentives paid beside: supply side (b)") not in config.FLOW_LINE_EVIDENCE
-    assert config.OUTFLOW_CATEGORIES["Near"]["b"] == ("near_mpc_operator_payouts_tokens",)
+    # R41 decision 9 (Jake 2026-12-02, approved): (b) = validator rewards + MPC payouts (was: the MPC payouts alone)
+    assert config.OUTFLOW_CATEGORIES["Near"]["b"] == ("near_validator_rewards_tokens", "near_mpc_operator_payouts_tokens")
     # the treasury.near -> signer-participants scan stays stored and declared not shown (it reads 0: not the payer)
     assert ("Near", "near_mpc_operator_payments_tokens") in config.NOT_SHOWN
 

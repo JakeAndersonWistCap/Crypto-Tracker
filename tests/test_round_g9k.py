@@ -201,7 +201,10 @@ def test_l1_ef_quarterly_totals_spread_evenly_and_a_block_is_the_pro_rata_blend(
 # ============================================================================================ L3 NEAR treasury → m
 def test_l3_near_treasury_share_is_line_m_and_out_of_line_a():
     import build_workbook as bw
-    assert config.OUTFLOW_CATEGORIES["Near"]["a"] == ("near_validator_rewards_tokens",)
+    # R41 decision 9 (Jake 2026-12-02, approved): the validator rewards moved from (a) to (b); (a) holds no series
+    # (was: OUTFLOW_CATEGORIES["Near"]["a"] == ("near_validator_rewards_tokens",))
+    assert "a" not in config.OUTFLOW_CATEGORIES["Near"]
+    assert config.OUTFLOW_CATEGORIES["Near"]["b"][0] == "near_validator_rewards_tokens"
     assert config.ISSUER_MINTS["Near"]["metric"] == "near_treasury_mint_view_tokens"
     groups = _build_groups("Near", {"gross_issuance_tokens": [("2026-10-01", 1000.0), ("2026-10-02", 2000.0)],
                                     "near_treasury_mint_tokens": [("2026-10-02", 200.2)]})
