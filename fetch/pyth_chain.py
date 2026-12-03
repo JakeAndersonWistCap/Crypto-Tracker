@@ -513,7 +513,10 @@ class PythChain:
                  self.clock() - t0)
 
 
-if __name__ == "__main__":                                   # pragma: no cover — a live look, nothing stored
+# A live look, nothing stored.
+if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     pc = PythChain(budget_s=60)
     v, f, c = pc.stocks()
     for m, (x, s) in sorted(v.items()):

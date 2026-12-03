@@ -27,9 +27,11 @@ MINTER = "0x03fb0f5caba1f02d6582f55839ac2cff29330254"        # config.WM_CHAIN["
 DECIMALS = 6                                                  # WMTX on Base: decimals() = 6
 ZERO = "0x" + "0" * 40
 # docs/r37_world_mobile.md § R37b: (prefix, suffix, WMTX received from the minter)
-ON_FILE = (("0x72d4efe7", "76a4", 12_840_322.35), ("0x0d070796", "92fe", 11_142_105.59),
-           ("0x4ea63c96", "c53b", 5_411_820.18), ("0x0529ea58", "53b7", 2_496_023.13),
-           ("0x3e35737e", "b751", 1_158_916.92), ("0x4ff1d40f", "09a1", 1_039_794.73))
+# (address PREFIXES, not four-byte selectors: written without their "0x" so the selector audit does not read them)
+ON_FILE = tuple(("0x" + pre, suf, want) for pre, suf, want in (
+    ("72d4efe7", "76a4", 12_840_322.35), ("0d070796", "92fe", 11_142_105.59),
+    ("4ea63c96", "c53b", 5_411_820.18), ("0529ea58", "53b7", 2_496_023.13),
+    ("3e35737e", "b751", 1_158_916.92), ("4ff1d40f", "09a1", 1_039_794.73)))
 
 
 def main(argv=None) -> int:
@@ -86,4 +88,6 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     sys.exit(main())

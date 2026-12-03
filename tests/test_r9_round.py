@@ -35,7 +35,10 @@ def test_1_a_declared_zero_unlock_is_a_series_of_zeros_on_the_totals_days(monkey
     g2 = {}
     bw._unlock_views(g2)
     assert ("Aerodrome", "unlock_release_tokens") not in g2
-    assert set(config.UNLOCK_DECLARED_ZERO) == {"Aerodrome"} and not config.has_unlock_leg("Sky")
+    # R22 (Jake 2026-11-25, approved): Aave declares its zero too — AaveToken.sol minted 16M once, no vesting
+    assert set(config.UNLOCK_DECLARED_ZERO) == {"Aerodrome", "Aave"} and not config.has_unlock_leg("Sky")
+    a = config.UNLOCK_DECLARED_ZERO["Aave"]
+    assert a["source"] and a["read_on"] and "Jake" in a["decided"]
 
 
 def test_1_the_unlock_change_is_a_declared_handover():

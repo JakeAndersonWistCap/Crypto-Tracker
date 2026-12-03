@@ -55342,3 +55342,18 @@ INSIDER_SHARE_ROUTES["Pyth"]["checked"] = (
 INSIDER_SHARE_ROUTES["Pyth"]["cell"] = (
     INSIDER_LIST_NEEDED + _PYTH_DECISION_DATE + " — issuer-side wallets on file (RULE_IN Pyth), not crossed "
     "with stake owners; needed: Jake's list, then the pyth_chain position owners crossed with it")
+
+# =====================================================================================================================
+# FREEZE — MISC (freeze round, 2026-12-03). Names prefixed _FRZMISC_.
+# (1) WORLD MOBILE'S CIRCULATING_ONCHAIN ENTRY HAD NO STATUS. R37 (CIRCULATING_ONCHAIN.setdefault("World Mobile", {})
+# ["free_float_lock_extra"], and again in R37b / R38b) created the entry only to carry the free float's extra lock leg,
+# so every reader of spec["status"] (fetch/circulating.report_lines: KeyError 'status') failed on it. World Mobile has
+# NO on-chain circulating set: CoinGecko's circulating stays the circulating in use (World Mobile and its API publish
+# none of their own, R37) — the documented meaning of not_established. Nothing the build reads changes:
+# circulating_primary_metric and circulating_has_onchain_set treat not_established as they treated the missing key.
+# =====================================================================================================================
+_FRZMISC_WM_CIRC = CIRCULATING_ONCHAIN["World Mobile"]
+_FRZMISC_WM_CIRC.setdefault("status", "not_established")
+_FRZMISC_WM_CIRC.setdefault("why", "no documented non-circulating set: CoinGecko's circulating stays the circulating in "
+                                   "use (World Mobile and its stats API publish none of their own, R37); this entry "
+                                   "carries the free float's extra lock leg (free_float_lock_extra) only")

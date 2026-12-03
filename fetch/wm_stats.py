@@ -52,6 +52,7 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
+import check_offline_items as _coi   # the keccak-checked selectors (tests/test_adapters.py)
 from .base import Http, point, tidy, today
 
 log = logging.getLogger("token_metrics.fetch.wm_stats")
@@ -78,7 +79,7 @@ STAKING_BASE_LEGS = (("coreStaking", "balance", "0x19705b7ef300ee4fe8da322038ca3
                      ("vestedStaking", "supply", "0x54a04A316E2b74E7fcD562546b7D03D576F6FEF8"))
 TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 ZERO_TOPIC = "0x" + "0" * 64
-MINT_SELECTOR = "0x40c10f19"                       # mint(address,uint256)
+MINT_SELECTOR = _coi.SEL_MINT_ADDRESS_UINT          # mint(address,uint256), keccak-checked in check_offline_items
 LOG_STEP = {"base": 50_000, "ethereum": 10_000}    # the public RPCs' getLogs block-range limits (publicnode)
 RECOVERY_MAX_DAYS = 3
 DECIMALS = 6
@@ -127,7 +128,7 @@ class WmStats:
         raise RuntimeError(f"{chain} {method}: " + "; ".join(errs))
 
     def erc20(self, chain: str, token: str, holder: str | None = None) -> float:
-        data = ("0x70a08231" + holder.lower()[2:].rjust(64, "0")) if holder else "0x18160ddd"
+        data = (_coi.SEL_BALANCE_OF + holder.lower()[2:].rjust(64, "0")) if holder else _coi.SEL_TOTAL_SUPPLY
         return int(self.rpc(chain, "eth_call", [{"to": token, "data": data}, "latest"]), 16) / 10 ** DECIMALS
 
     def cardano_supply(self) -> float:
@@ -393,6 +394,8 @@ class WmStats:
 
 
 if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     # One read into the store the run uses ($TOKEN_METRICS_DB), through the run's own collector and upsert:
     #   python -m fetch.wm_stats --history 2026-09-30     (recovery mints / burns from that day, once)
     import argparse

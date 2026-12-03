@@ -21,9 +21,13 @@ import json
 import os
 import sys
 import time
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 
 import requests
+
+if TYPE_CHECKING:                       # pandas is imported where it is used (kept off this module's import path)
+    import pandas as pd                 # _bw_days' return annotation (was ruff F821: undefined name `pd`)
 
 TIMEOUT = 25
 
@@ -155,6 +159,9 @@ SEL_THRESHOLD = "0x42cde4e8"       # keccak("threshold()")[:4]
 SEL_LOCKED_ADDRESS = "0xcbf9fe5f"  # keccak("locked(address)")[:4] — (int128 amount, uint256 end), Curve-style escrow
 SEL_GET_DISTRIBUTION = "0x1d850ed6"   # keccak("getDistribution(address)")[:4] — Aethir's VestingWallet
 SEL_SAFE_NONCE = "0xaffed0e0"      # keccak("nonce()")[:4] — a Safe's transaction count
+# FREEZE round: the selector and event-topic prefix fetch/wm_stats.py and fetch/wm_chain.py (R37/R37b) wrote by hand
+SEL_MINT_ADDRESS_UINT = "0x40c10f19"   # keccak("mint(address,uint256)")[:4] — the WMTX recovery minter's direct mints
+TOPIC4_STAKED = "0x9e71bc8e"       # keccak("Staked(address,uint256)")[:4] — World Mobile Core's stake event, topic0 prefix
 # veAERO (Aerodrome VotingEscrow) — the three reads the lock-duration proxy depends on.
 # ** permanentLockBalance() WAS WRITTEN FROM MEMORY AS 0xa4d49d90 AND THAT IS WRONG. ** keccak
 # says 0x4d01cb66. The fifth hand-written selector in this file to be wrong, and the first to be

@@ -271,7 +271,10 @@ class AaveChain:
             self.daily.done(key, day)
 
 
-if __name__ == "__main__":                                   # pragma: no cover — a live look, nothing stored
+# A live look, nothing stored.
+if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     a = AaveChain()
     g = a.first(config.AAVE_CHAIN["rpc"], a.stocks)
     print({k: v for k, v in g.items() if k != "wallets"})

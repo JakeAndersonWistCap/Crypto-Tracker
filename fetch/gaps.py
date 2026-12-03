@@ -61,6 +61,9 @@ PRIORITY_LABEL = {
 ANSWERED_SIGNALS = (
     "deliberately disabled in sources.yaml",      # a human chose to switch the route off
     "not tracked by defillama — checked",         # searched, recorded, absent
+    # FREEZE round: the R41 lead's record of a listing that is NOT USED (World Mobile, Jake 2026-12-03 item 7) is the same
+    # kind of settled answer — searched, recorded, read and declined — and was filed P6 because its words were new
+    "listed by defillama, not used — checked",
     "robots.txt disallows",                       # the site said no; it is not worked around
     "the release is measured on this project",    # emissions: the figure is pool_release_tokens
     "emissions are minting here",                 # emissions: the figure is gross_issuance_tokens
@@ -1341,6 +1344,36 @@ def _tier_note(project: dict, metric: str, scrape_entries: dict) -> tuple[str, s
                 "StakingV10 RewardsClaimed on Base and Gnosis) stored nothing this run: a chain's log read did not "
                 "answer — a day is stored only when both chains are read (the $ series also needs the day's price)",
                 "Check the Run Log's origintrail_chain line for {name}; the next run reads the window again."))
+        r3.setdefault("trac_pca_schedule_tokens", (
+            "the OriginTrail chain reader (fetch/origintrail.py: PublishingConviction settlements booked to the staker "
+            "reward pool as EpochStorageV8 TokensAddedToEpochRange, Gnosis — Base's schedule is not read, PARTIAL) "
+            "stored nothing this run: the log read did not answer",
+            "Check the Run Log's origintrail_chain line for {name}; the next run reads the window again."))
+    # FREEZE round: the R22 / R37b readers' own series (Aave, Pyth, World Mobile) said "no source configured" — each has
+    # its configured route, or a recorded reason it is not read
+    if name == "Aave" and metric.startswith("aave_"):
+        r3[metric] = ("the Aave chain reader (fetch/aave_chain.py: reads at one Ethereum block over a keyless public "
+                      "RPC, config.AAVE_CHAIN) stored nothing this run: the read failed or the tier timed out — a line "
+                      "that does not read stores nothing (never 0)",
+                      "Check the Run Log's aave_chain line for {name}; the next run reads it again.")
+    if name == "Pyth" and metric.startswith("pyth_"):
+        r3[metric] = ("the Pyth chain reader (fetch/pyth_chain.py: the declared token accounts and the Council vault's "
+                      "transactions on Solana's public RPC, config.PYTH_CHAIN) stored nothing this run: the read failed, "
+                      "a mint / owner check refused it, or the scan has not covered the day — never 0",
+                      "Check the Run Log's pyth_chain line for {name}; the next run reads it again.")
+    if name == "World Mobile" and metric.startswith("wm_"):
+        from .wm_chain import METRICS as _WM_CHAIN_METRICS
+        if metric in _WM_CHAIN_METRICS:
+            r3[metric] = ("the World Mobile chain reader (fetch/wm_chain.py: Koios for Cardano, Base / BNB Chain / "
+                          "Ethereum through Alchemy, config.WM_CHAIN) stored nothing this run: a leg did not answer or "
+                          "the day is not complete — a series that does not read stores nothing (never 0)",
+                          "Check the Run Log's wm_chain line for {name}; the next run reads it again.")
+        elif metric in getattr(config, "_WM_API_ONLY", {}) or metric == "wm_cardano_staking_tokens":
+            by = getattr(config, "_WM_API_ONLY", {}).get(metric, "an explicit 0 deduction from the free float "
+                                                                 "(config.WM_CARDANO_STAKING_ZERO): no chain route")
+            r3[metric] = ("only World Mobile's stats API serves it, and robots.txt disallows /api/ "
+                          "(config.WM_STATS_API_ALLOWED stays False, R37b, Jake 2026-12-01) — replaced by: " + by,
+                          "Nothing to fix here: an official World Mobile feed would be a new source (Jake decides).")
     if metric in r3:
         why, fix = r3[metric]
         return why, fix.format(name=name)

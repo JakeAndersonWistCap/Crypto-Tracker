@@ -194,7 +194,10 @@ def test_holder_funding_periods_are_dated_and_sourced():
     # Uniswap's 100M treasury burn: P5-1C.B1 keeps it in the burn series and the buyback copy; its own funding
     # (one_off_flows, treasury) records it as holder value not credited — no dated funding period is needed for the day
     assert f("Uniswap", "2025-12-28")[0] == "revenue"
-    assert set(config.METRICS["holder_value_other_usd"]["only_projects"]) == {"Aerodrome", "Ether.fi", "Uniswap"}
+    # R37/R41 (approved, freeze round, Jake's rule 2026-12-03): OriginTrail's staker claims credit only the fees-funded
+    # share; the schedule-paid rest is RECORDED in holder_value_other_usd, never credited — so OriginTrail holds it too
+    assert set(config.METRICS["holder_value_other_usd"]["only_projects"]) == {"Aerodrome", "Ether.fi", "Uniswap",
+                                                                              "OriginTrail"}
     # no outflow metric for a category nobody holds, and no gap row on a project without the category
     # alignment round C1: Uniswap's growth budget is (d) — the only project holding a (d) series
     assert config.METRICS["outflow_d_tokens"]["only_projects"] == ("Uniswap",)

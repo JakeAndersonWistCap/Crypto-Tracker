@@ -228,7 +228,11 @@ def test_u9_the_two_open_rows_are_answered_with_their_numbers():
             "date": "2026-11-04"}
     a = config.review_answered(circ, on="2026-11-05")
     assert a and a["decision"] == "ACCEPT" and "14,262,527" in a["why"]
-    assert config.review_answered(circ, on="2026-12-01") is None, "past its re-check date the row is open again"
+    # R41 decision 8 (approved): the answer that expired 2026-11-30 was RENEWED until 2027-03-31 — 2026-12-01 is
+    # answered by the renewal, and past ITS re-check date the row is open again (was: None on 2026-12-01)
+    r = config.review_answered(circ, on="2026-12-01")
+    assert r and r["until"] == "2027-03-31" and "decision 8" in r["decided"]
+    assert config.review_answered(circ, on="2027-04-01") is None, "past its re-check date the row is open again"
 
 
 # ============================================================================================================ U3 / U8
