@@ -14905,7 +14905,9 @@ def write_master(ws, R: Refs, data_by_key: dict):
         # (the header keeps its text: the trend and Trajectory ids are built from it — "A1 names" now means chains)
         ("TVL ($) — chain for A1 names, protocol otherwise",
          lambda r, p: pull(R.D(r, _master_tvl_metric(p), "now")), FMT_USD, "pull", False,
-         {"metric_fn": lambda n: _master_tvl_metric(config.PROJECT_BY_NAME[n])}),
+         {"metric_fn": lambda n: _master_tvl_metric(config.PROJECT_BY_NAME[n]),
+          # R42 (lane HE): a project that labels its TVL series (config metric_labels) says on the cell which TVL it is
+          "note_fn": lambda p: (p.get("metric_labels") or {}).get(_master_tvl_metric(p), "")}),
         ("Implied buyback Q0 ($) = revenue × the split that applied to this window",
          lambda r, p: gated(R.C(r, WINDOW_STATUS_COL["q0"]), f"{R.D(r, 'revenue_usd', 'q0')}*{R.C(r, WINDOW_SHARE_COL['q0'])}", R.C(r, WINDOW_SHARE_COL["q0"])),
          FMT_USD, "calc", False, {"gate_window": "q0"}),

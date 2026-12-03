@@ -1529,7 +1529,10 @@ def revenue_series_note(ctx, p: dict, metric: str, value) -> str:
 
 
 def _tvl_metric(p: dict) -> str:
-    return "tvl_usd" if _primary(p) == 1 else "protocol_tvl_usd"
+    # R42 (lane HE): the SAME rule as Master's TVL column (build_workbook._master_tvl_metric, G11 C4): the chain's own TVL
+    # for an A1 name that is a chain, the protocol's otherwise. It read the PRIMARY archetype, so Hyperliquid (A3 first,
+    # an A1 chain) showed Master's chain TVL under Business "TVL" and the protocol TVL's change beside it.
+    return "tvl_usd" if 1 in (p.get("archetypes") or []) and p.get("is_chain") else "protocol_tvl_usd"
 
 
 # ---------------------------------------------------------------------------------------------- Summary
@@ -3277,7 +3280,7 @@ def _write_business(sh: Sheet, ctx: Ctx) -> None:
         _period_formula_cell(sh, ctx, row, C["growth"], name, _revenue_metric(config, name), "flow", "revenue")
         _period_formula_cell(sh, ctx, row, C["tvl_g"], name, _tvl_metric(p), "stock", "TVL")
         _window_start_tvl_cell(sh, ctx, row, C["tvl_sw"], p)
-        if _primary(p) == 1:
+        if _tvl_metric(p) == "tvl_usd":                  # R42: a chain's TVL (the column's own series), as Master
             put_code(sh, row, C["tvl_cp"], "by design", "A chain: its figures stay in US dollars (no constant-price "
                      "basis is built for a chain's TVL); the price change beside it is the price-effect line.")
         elif "protocol_tvl_constant_price_usd" in config.metrics_for_project(p):
@@ -3520,7 +3523,7 @@ def _window_start_tvl_cell(sh: Sheet, ctx: Ctx, row: int, col: Col, p: dict) -> 
     """P3-3c: the TVL change at start-of-window prices over the selected period, a formula on _series (the ratio and its
     coverage on the start day E − N); n/a under the coverage floor, with the coverage at each listed period."""
     name, config = p["name"], ctx.config
-    if _primary(p) == 1:
+    if _tvl_metric(p) == "tvl_usd":                       # R42: a chain's TVL (the column's own series), as Master
         return put_code(sh, row, col, "by design", "A chain: its figures stay in US dollars (no constant-price basis is "
                         "built for a chain's TVL); the price change beside it is the price-effect line.")
     if name in getattr(config, "TVL_BREAKDOWN_UNPUBLISHED", {}):        # PR1B.11: a source limit, dated
