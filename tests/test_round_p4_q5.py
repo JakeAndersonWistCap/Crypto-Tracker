@@ -221,10 +221,16 @@ def test_tradeable_float_leaves_out_the_held_buyback_and_takes_it_back_when_it_m
     assert "ssf_holdings_tokens" in free_float.MISSING["Maple"]
     # where the held stock is already out of circulating (Chainlink's Reserve, Fluid's treasury) it is not subtracted
     # twice: the declared leg is one circulating subtracts, and the float's held component does not read it
+    # R37b / R38b (Jake 2026-12-01, World Mobile unparked): the bought WMTX is HELD by the buyback contract and Safe,
+    # then PAID to stakers — the destination is distribute and the balance still held is off the float (held then paid)
+    held_then_paid = {"World Mobile"}
     for n, h in config.HELD_BUYBACK_FLOAT.items():
         sh = config.buyback_destination_shares(n) or {}
         rows = config.BUYBACK_DESTINATION_SHARES.get(n) or []
-        assert any(r.get("hold") for r in rows) or sh.get("hold"), n
+        if n in held_then_paid:
+            assert sh.get("distribute") == 1.0 and h["held"] == "wm_buyback_held_tokens", n
+        else:
+            assert any(r.get("hold") for r in rows) or sh.get("hold"), n
         if h["how"] == "outside":
             assert h["leg"] in (config.CIRCULATING_ONCHAIN[n].get("subtract") or ()), n
             assert config.held_buyback_float_metric(n) is None
@@ -339,7 +345,11 @@ def test_fixture_keys_and_ranks(built):
     # R14 (Jake 2026-11-19, config.BUYBACK_LEGS): from 2026-09-03 Ether.fi's buyback = the wallet scan + the
     # programme's purchases, which the dump never stored — the buyback covers 49 of 90 days, so the key is BLOCKED
     # (unknown is never 0). Was 0.0 before R14.
-    assert isinstance(val["Ether.fi"], str) and "buyback_burned_tokens, q0) covers 49 days" in val["Ether.fi"]
+    # R38 item 8 (Jake 2026-12-01, decision 3; a declared move, config._R38_ETHERFI_MOVES): the programmatic leg joins
+    # the buyback series, the dump holds it from 2026-09-08, so the coverage is unblocked — burned 0 (burn share 0) over
+    # covered days: 0.0 (was the BLOCKED "covers 49 days")
+    assert val["Ether.fi"] == 0.0 == config._R38_ETHERFI_MOVES[
+        "audit|A3 Revenue Buyback|" + bw.A3_BURNED_HEAD], val["Ether.fi"]
     # PR1.S1: Pendle's burned buyback (its epoch distributions, read to 2026-09-21) covers 68 days against emissions over
     # 90 — the two sides of the ratio cover different days, so it is BLOCKED (rule 9), never a 0 over unequal spans
     assert isinstance(val["Pendle"], str) and val["Pendle"].startswith("BLOCKED — unequal coverage")

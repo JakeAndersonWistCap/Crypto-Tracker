@@ -926,7 +926,9 @@ def test_fixture_cards_every_number_is_a_formula_and_the_text_is_clean(built):
         assert v is not None and v != "" and not (isinstance(v, str) and v.startswith("#")), (c.coordinate, v)
     # parked projects only in the coverage block
     cov = next(c.row for row in ws.iter_rows() for c in row if c.value == "Coverage")
-    parked = [n for n in ("Aerodrome", "World Mobile") if reader.parked_reason(n) or n == "World Mobile"]
+    # R37 / R38b (Jake 2026-11-30): World Mobile is unparked (READY, portfolio) — it was forced parked here
+    parked = [n for n in ("Aerodrome", "World Mobile") if reader.parked_reason(n)]
+    assert "World Mobile" not in parked
     for row in ws.iter_rows(max_row=cov - 1):
         for c in row:
             if isinstance(c.value, str):
@@ -936,7 +938,7 @@ def test_fixture_cards_every_number_is_a_formula_and_the_text_is_clean(built):
             assert wb[sheet].cell(wb[sheet][coord].row, 1).value not in parked, (c.coordinate, c.value)
     listed = {wv.cell(c.row, c.column).value for row in ws.iter_rows(min_row=cov) for c in row
               if isinstance(c.value, str) and c.value.startswith("=Summary!A")}
-    assert {"Aerodrome", "World Mobile"} <= listed
+    assert {"Aerodrome", *parked} <= listed                          # was {"Aerodrome", "World Mobile"}
 
 
 def test_d_the_production_floor_of_five_is_not_met_on_the_fixture_numbers_and_lists_the_conditions(built):

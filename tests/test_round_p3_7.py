@@ -205,7 +205,8 @@ def test_with_no_active_yaml_config_is_identical_to_config_py_alone(tmp_path):
         assert r.returncode == 0, r.stderr[-2000:]
         outs.append(r.stdout.strip().splitlines()[-1])
     assert outs[0] == outs[1]
-    assert len(json.loads(outs[0])["projects"]) == 30 and DUMMY not in outs[0]
+    # R22 (Jake 2026-11-25, AAVEPYTH): Pyth is a project (PROJECTS) — 31 (was 30); the yaml folder adds none
+    assert len(json.loads(outs[0])["projects"]) == 31 and DUMMY not in outs[0]
 
 
 # ============================================================================================== the fixture builds

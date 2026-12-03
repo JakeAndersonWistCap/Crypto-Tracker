@@ -173,9 +173,11 @@ def test_classify_accepted_wins():
 
 
 # ============================================================================================ hand-made runs
-def test_all_ready_and_parked_exit_0(tmp_path, capsys):
+def test_all_ready_and_parked_exit_0(tmp_path, capsys, monkeypatch):
     """Numbers, by design, history and blocked WITH a clear-by date: READY. World Mobile (parked) is listed PARKED and
-    not judged, though its cells would block."""
+    not judged, though its cells would block. R37 / R38b (Jake 2026-11-30): World Mobile is unparked — it is parked here
+    for the test only (reader.READER_PARKED), the mechanism checked as before."""
+    monkeypatch.setitem(reader.READER_PARKED, "World Mobile", "PARKED — for this test")
     rows = {
         "Alpha": {},
         "Beta": {"Net holder yield": ("by design", "Beta emits nothing: by design."),
@@ -359,7 +361,7 @@ def built(tmp_path_factory):
 def test_integration_fixture_build(built, capsys):
     """The real table on the fixture build (printed: run with -s to see it). Most projects are NOT READY on the
     fixture — that is the finding (the dumps cover 16 of 30 projects, as of 2026-10-13); nothing is weakened here.
-    Aerodrome and World Mobile are PARKED, not judged."""
+    Aerodrome is PARKED, not judged (World Mobile too until R37 / R38b, Jake 2026-11-30: unparked, judged now)."""
     code = dc.main(["--reader", str(built["reader"]), "--audit", str(built["audit"])])
     out = capsys.readouterr().out
     with capsys.disabled():
@@ -372,7 +374,7 @@ def test_integration_fixture_build(built, capsys):
     lines = lines[:end + 1]
     assert all(re.match(r"^[^|]+ \| (READY|NOT READY|PARKED) \|", ln) for ln in rows), rows
     status = {ln.split(" | ")[0]: ln.split(" | ")[1] for ln in rows}
-    assert status["Aerodrome"] == "PARKED" and status["World Mobile"] == "PARKED"
+    assert status["Aerodrome"] == "PARKED" and status["World Mobile"] != "PARKED"     # R37 / R38b: World Mobile unparked
     # R36: a STALE-SOURCE warning count may follow the counts — never one of them
     m = re.match(r"^DONE CHECK: (\d+) READY, (\d+) NOT READY, (\d+) PARKED(?: — \d+ STALE-SOURCE warning\(s\), "
                  r"not counted)?$", lines[-1])

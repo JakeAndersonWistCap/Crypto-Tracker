@@ -215,10 +215,16 @@ def test_p1_6_each_group_is_ranked_by_its_key_and_the_unmeasured_rank_last(built
             groups.append(cur)
             continue
         if ws.cell(rr, 2).value:
-            cur.append((X.value("Summary", rr, kc), X.value("Summary", rr, rc), ws.cell(rr, rc).comment.text))
+            cur.append((X.value("Summary", rr, kc), X.value("Summary", rr, rc), ws.cell(rr, rc).comment.text,
+                        ws.cell(rr, 1).value, reader._primary(config.PROJECT_BY_NAME[ws.cell(rr, 1).value])))
     assert len(groups) == 4
     for g in groups:
         g = [x for x in g if x[1] != "parked"]
+        # R21 (Jake 2026-11-25, decision 5): a programme labelled paused / off (config.ARCHETYPE_STATUS) is not ranked
+        # on its key — "unranked" with its label, even where the key is a number (Aave, R22: "paused since 19 Apr 2026")
+        labelled = [x for x in g if x[1] == "unranked" and x[2].startswith("Unranked — ")]
+        assert all(x[2].startswith(f"Unranked — {config.archetype_status(x[3], x[4])}:") for x in labelled), labelled
+        g = [x for x in g if x not in labelled]
         keys = [x[0] for x in g]
         nums = [k for k in keys if isinstance(k, float)]
         assert nums == sorted(nums, reverse=True)
@@ -362,7 +368,9 @@ def test_p2a_tabs_in_order_and_nothing_blank(built):
                 assert ws.cell(rr, c).value not in (None, ""), (tab, ws.cell(rr, c).coordinate, ws.cell(4, c).value)
 
 
-def test_p2a_a1_no_measured_key_reads_unranked_and_a_parked_project_is_outside_the_ranks(built):
+def test_p2a_a1_no_measured_key_reads_unranked_and_a_parked_project_is_outside_the_ranks(built, monkeypatch):
+    # the build's as-of day for reader.parked_reason (Aerodrome), not the process's leftover cache (as R13 below)
+    monkeypatch.setattr(reader, "_AERO_PARK", {"day": built["asof"]})
     r = openpyxl.load_workbook(built["reader"])
     ws = r["Summary"]
     rows, rc, kc = _rows_of(ws), _col_of(ws, "Rank in archetype"), _col_of(ws, "Archetype key")
@@ -373,8 +381,8 @@ def test_p2a_a1_no_measured_key_reads_unranked_and_a_parked_project_is_outside_t
             assert ws.cell(rr, 4).fill.fgColor.rgb.endswith("EDEDED"), "a parked row is greyed"
         elif isinstance(key, str) and not key.startswith("="):
             assert rank == "unranked" and "Unranked" in ws.cell(rr, rc).comment.text, (name, key, rank)
-    wm = rows.get("World Mobile")
-    assert wm and ws.cell(wm, rc).value == "parked"
+    wm = rows.get("World Mobile")      # R37 / R38b (Jake 2026-11-30): unparked — judged and ranked like the rest
+    assert wm and not reader.parked_reason("World Mobile") and ws.cell(wm, rc).value != "parked"
 
 
 def test_p2a_a2_a_blank_audit_cell_reads_a_code_with_its_reason(built):
@@ -496,7 +504,9 @@ def test_p2a_b_archetype_tabs_are_built_like_a3_with_their_keys(built):
         assert not any(re.search(r"Δ(30d|3m|6m|9m)$", str(ws.cell(4, c).value)) for c in range(1, ws.max_column + 1))
 
 
-def test_p2a_b_comparison_is_sorted_by_net_holder_yield_and_marks_the_archetype(built):
+def test_p2a_b_comparison_is_sorted_by_net_holder_yield_and_marks_the_archetype(built, monkeypatch):
+    # the build's as-of day for reader.parked_reason (Aerodrome), not the process's leftover cache (as R13 below)
+    monkeypatch.setattr(reader, "_AERO_PARK", {"day": built["asof"]})
     import xlcalc
     r = openpyxl.load_workbook(built["reader"])
     X = xlcalc.Workbook(r)

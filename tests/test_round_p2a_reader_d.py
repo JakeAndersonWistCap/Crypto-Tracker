@@ -32,7 +32,7 @@ def test_d2_aerodrome_unparked_when_the_config_gives_none(monkeypatch):
     _reset()
     assert reader.parked_reason("Aerodrome") == ""
     assert reader.parked_reason("Sky") == ""
-    assert reader.parked_reason("World Mobile").startswith("PARKED")
+    assert reader.parked_reason("World Mobile") == ""     # R37 / R38b (Jake 2026-11-30): World Mobile unparked
 
 
 def test_d2_the_real_condition_parks_aerodrome_today():
