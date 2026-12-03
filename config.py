@@ -55470,3 +55470,202 @@ declare_later_move(
     "text only: the review queue the build reads is the latest run's across all dumps; the Solana / OriginTrail re-dumps "
     "(run 2026-12-03 05:30) are later than Pyth's dump, so Pyth's review flag is no longer read. n/a before and after",
     "2026-12-03")
+
+
+# ROUND 42 — LANE UM (Uniswap, Maple)
+# docs/r42_lane_um.md. Chain reads 2026-12-03 keyless (ethereum-rpc.publicnode.com; eth.blockscout.com /api/v2, robots
+# allows it), User-Agent token-metrics-check/1.0. Names prefixed _R42UM_.
+#
+# UNISWAP (item 1): NO CHANGE. The 12.3M of outflow (e) in Q0 is the 2020 airdrop merkle distributor's claims
+# (0x090D4613…256e; 12,257,360 UNI by 30,202 addresses, 2026-10-11..11-02, P4-Q9 trace) — already a DECLARED dated
+# one-off (ONE_OFF_DILUTION_NOTES["Uniswap"], P5-1.7) and, by P5-1C.B1 (Jake 2026-11-04, ONE_OFFS_IN_RATES), kept IN
+# every rate and annualised like a recurring flow — the same treatment the 100M burn gets. No existing hook counts a
+# one-off once inside an annualised figure (ONE_OFFS_IN_RATES off only moves one_off_flows burns, never a release), so
+# "counted once, not annualised" is a new reading rule: Jake decides (docs/r42_lane_um.md § 1b). The distributor held
+# 208,882.76 UNI on 2026-12-03 (balanceOf, publicnode, block ~26,551,070): the claims cannot repeat at that scale.
+#
+# MAPLE (item 2): THE RECAPITALIZATION MINTS ARE TREASURY ISSUANCE, COUNTED ON RELEASE AS (e) — said in the basis cell.
+# Every mint since 2024-09 is SYRUP from 0x0 to MapleTreasury 0xa9466EaB… (registry set, out of circulating), moved on
+# days later to the daoMultisig 0xd6d4Bcde… (contracts.treasury, out of circulating); circulating moves only when SYRUP
+# leaves those wallets — unlock_release_tokens, outflow (e) (FLOW_RELEASE_LEGS["Maple"]: their falls, mints added
+# back). The 2026-10-09 mint (23,197,507.49, tx 0x3bab89ef…, block 26,155,422) went to the treasury, then to the
+# daoMultisig on 2026-10-13 (tx 0xd628a262…), which sent 4,000,000 on to 0x9e786E5E… the same day: that 4.0M is the
+# (e) release of 2026-10-13. MINTING STOPPED, THE READ DID NOT BREAK: issuer_mint_tokens is no fetch — it is the declared
+# event list ISSUER_MINTS["Maple"] (last event 2026-10-09); RecapitalizationModule.currentIssuanceRate() = 0 and SYRUP
+# totalSupply() = 1,267,875,000.00 on 2026-12-03 (unchanged since 2026-10-10), and Blockscout lists no mint to the
+# treasury after 2026-10-09. No day is missing; nothing to refill.
+_R42UM_MAPLE_WHY = ("R42 lane UM (2026-12-03): the outflow basis says the recapitalization mints are treasury issuance, "
+                    "counted on release as (e) — read on chain 2026-12-03; a text-only move, no figure changes")
+_R42UM_MAPLE_MINTS_NOTE = (
+    "; SYRUP MINTS (MIP-009/010 recapitalization, config.ISSUER_MINTS) are NOT dilution when minted: each claim lands in "
+    "MapleTreasury 0xa9466EaB… and moves on to the daoMultisig 0xd6d4Bcde… — both out of circulating — so it counts "
+    "only on release from them, in (e) unlock_release_tokens (2026-10-09 mint 23,197,507.49 -> treasury -> daoMultisig "
+    "2026-10-13, of which 4,000,000 left that day = (e)); issuance rate 0, totalSupply 1,267,875,000 unchanged since "
+    "2026-10-10 (on chain, read 2026-12-03)")
+OUTFLOW_CATEGORIES["Maple"]["basis"] += _R42UM_MAPLE_MINTS_NOTE
+_R42UM_BASIS_KEY = "audit|CP Comparability|Outflow categories — basis and what has no series yet (config OUTFLOW_CATEGORIES)"
+declare_later_move(
+    "Maple", _R42UM_BASIS_KEY,
+    "(a) emissions_tokens, (b) drips_rewards_tokens, (e) unlock_release_tokens; MIP-009 staker inflation (stSYRUP) is "
+    "(a) — ended by MIP-019 (Nov 2025); Drips (b) paid SYRUP out of syrupDrip 0x509712F3… and stopped accruing "
+    "2025-12-31 (final claims to 2026-02-18, maple-docs drips-rewards.md) — drips_rewards_tokens (round 3 W4); Merkl "
+    "incentives are partner-funded (Maple funded 8,398 syrupUSDC, no SYRUP campaigns)" + _R42UM_MAPLE_MINTS_NOTE,
+    _R42UM_MAPLE_WHY, "2026-12-03")
+
+
+# =====================================================================================================================
+# ROUND 42 — LANE GA (GEODNET, Aerodrome)
+# docs/r42_lane_ga.md. Names prefixed _R42GA_. Read 2026-12-03, keyless: Polygon (polygon.gateway.tenderly.co logs,
+# polygon-bor-rpc.publicnode.com state), Solana (api.mainnet-beta.solana.com), Base (base-rpc.publicnode.com).
+# =====================================================================================================================
+# (TASK 3b) GEODNET'S BUYBACK-BURN GEOD IS BOUGHT ON THE MARKET, NOT MOVED FROM THE TREASURY. Traced over Q0
+# (2026-09-04..2026-12-03, Polygon blocks 93,149,744..98,416,898). The Q0 unlock (9,449,999.99) and the Q0 burn
+# (9,350,001) are near-equal by COINCIDENCE — the two flows do not meet:
+#   UNLOCK: Ecosystem Safe 0x3A6906E4… 7,500,000 (block 97,039,580, tx 0x83e3c400…) and Vendor / Marketing 0x82146CF0…
+#     1,950,000 (block 95,032,675, tx 0xe8fd59f8…), both to 0x61257c07… (an owner of the 2-of-3 Safes, GEODNET_RULE_READ),
+#     which sent 20.5M in Q0 into Wormhole NTT (0x6762157b… -> custody 0x2006B446…) to Solana recipients BXsYXwka…
+#     (5,000,000, tx 0x41eac386…) and GopdKjKg… (6,000,000, tx 0xe8234041…); those pay out 20,000 every few days to
+#     5sgFJxh1…, 7.5M to 44P5Ct5J… (via Gvm1F12g…), 761,035 x 2 to 25okPKwi… — never to a burner. (The Mining Safe also
+#     sent 4,000,000 to 0x61257c07… in Q0: inside pool_release_tokens, which counts every non-burn send out of the pot.)
+#   BURN, SOLANA (6,335,001 into the burn account 5SBfxBdq… in Q0, 102 transfers): 6,065,000 from Dp3vwCtB… (90),
+#     270,000 from 464qRNoJ… (11), 1 from CZXBPWeU…. Dp3vwCtB…'s GEOD arrives every ~4 hours in swaps signed by
+#     gasBidSWW5zm… that take it out of Raydium CLMM (program CAMMCzo5…: vault owners 3RA4PDZA…, BkX9RSHo…) and Orca
+#     Whirlpool (whirLbMi…: ig9EkJ63…, FsPFkRRT…) pools — DEX purchases (sampled 30 of its 1,000 transactions of
+#     2026-11-26..12-03, every one a pool-to-Dp3vw swap of 600-1,130 GEOD). 464qRNoJ…'s 270,000 is not traced.
+#   BURN, POLYGON (3,225,000.11 to 0x…dEaD in Q0, 85 transfers of 20-65K): all from 0x51e3d441… (an EOA, nonce
+#     3,888,762 — a high-volume hot wallet: 150 senders, 192 recipients in Q0). Its Q0 inflows (27.05M) come from exchange
+#     routes (Gate.io's hot wallet 0x0D070796… -> 0x20f5d964… 4.19M; a 7.9M-POL wallet 0x1157a207… -> 0xe4f22bb2… 3.54M;
+#     a loop 0xe92e6504… -> 0x0d4d4296… -> 0x576b81f0…) and NONE from any of the seven tokenomics wallets, the staking
+#     wallet or the NTT custody.
+# So the burn is market-bought GEOD (GEODNET: "80% of data revenue … buying and burning"); the USD that paid for it is not
+# readable on chain (bought on an exchange / with the swapper's own balance): revenue-funded as company-stated. Holder
+# value (LITMUS A) stays credited — no treasury period. The finding is named on the funding note, as World Mobile's R40
+# 'revenue' period (a revenue period changes no figure: config.holder_funding's default is revenue).
+_R42GA_DATE = "2026-12-03"
+_R42GA_BURN_WHY = (
+    "R42 on-chain trace of Q0 (2026-09-04..12-03): the burned GEOD is BOUGHT — Solana 6,335,001 (66%) from a wallet fed "
+    "by Raydium CLMM / Orca Whirlpool swaps; Polygon 3,225,000 (34%) from a hot wallet fed from exchange routes (Gate.io); "
+    "none from GEODNET's treasury wallets. The Q0 unlock (Ecosystem 7.5M + Vendor 1.95M) went to a Safe owner and over "
+    "the bridge to Solana, not to a burner — near-equal to the burn by coincidence. Funding currency: company-stated "
+    "(80% of data revenue), not readable on chain")
+GEODNET_R42_BURN_TRACE = {
+    "read_on": _R42GA_DATE, "window": ("2026-09-04", "2026-12-03"), "polygon_blocks": (93_149_744, 98_416_898),
+    "burn_polygon": {"tokens": 3_225_000.11, "transfers": 85, "from": "0x51e3d44172868acc60d68ca99591ce4230bc75e0",
+                     "example_txs": ("0x3d8a2488c44c826514b5e8eeeff040bdc1226794b01542832c602284601d6195",
+                                     "0x714f571d414f2491afb76831ee647572df4ea1095a9e80d564048fcc3abc5fb3")},
+    "burn_solana": {"tokens": 6_335_001, "transfers": 102, "account": "5SBfxBdqsCM1SJZGQkf9Y74EFmUfzs8LGDjBZUjZGnED",
+                    "from": {"Dp3vwCtBzEXM3HkwNSEiEoHrEjbcohX2Nur5qqyiXehG": 6_065_000,
+                             "464qRNoJJj1WWA4itPT5uYutmXVHg1yQetwyzeCPyzcU": 270_000},
+                    "funded_by": "Raydium CLMM (CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK) and Orca Whirlpool "
+                                 "(whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc) pool vaults, swaps signed by "
+                                 "gasBidSWW5zmGrkjTsHoTVnALg6YKSEnqLR8DqoapK1",
+                    "example_txs": ("31hkuUmmNpu3Sbay8nYAGWg3ZpvqzEpnFa1oHvEvsgAqK9VgJmwMF2eowAv5aPpxVAemm8DtjCtVZtRhcirQ9QWe",
+                                    "2pz78YZgZ3Rk1n1K3PJeWLeHSbtYYbmXCh6MnHvQRqtuThdkDJn6VKEhNH66oMBUqJSyrKMdJF7y7cSuAoig5cGE")},
+    "unlock": {"tokens": 9_450_000, "to": "0x61257c071ed39f3cdadf775d4b4bd6cddbc4f59f",
+               "legs": {"Ecosystem 0x3A6906E4…": (7_500_000,
+                                                  "0x83e3c400c3b425f19a13d51bf2a6dbd3cc684ea296f2c2443459902aba8647ba"),
+                        "Vendor / Marketing 0x82146CF0…": (1_950_000,
+                                                          "0xe8fd59f8cfe8fa87d49a1e09982917c72cee26f2bd7c88b4e22658c37f7d7431")},
+               "then": "Wormhole NTT to Solana (20.5M from 0x61257c07… in Q0), paid on to non-burner wallets"},
+    "verdict": "market-bought; revenue-funded as company-stated; no treasury-funded burn found"}
+HOLDER_VALUE.setdefault("GEODNET", {})["funding"] = [("2026-09-04", "2026-12-03", "revenue", _R42GA_BURN_WHY)]
+FROZEN_MOVES.setdefault("GEODNET", {})
+declare_later_move("GEODNET", "audit|CP Comparability|Holder value funding by period (config HOLDER_VALUE)",
+                   "2026-09-04..2026-12-03: revenue — " + _R42GA_BURN_WHY,
+                   "R42 lane GA (task 3b): the burn's on-chain source named on the funding note (market-bought, no "
+                   "treasury period); no figure moves", _R42GA_DATE)
+
+# (TASK 3a) GEODNET'S NET SUPPLY CHANGE IS RIGHT; THE 10.9M SUM ADDS A LEG THAT IS NOT A CIRCULATING CHANGE. Nothing
+# changes. Circulating (R22) = total − burned − the Mining pot (Mining Safe + Mining distribution wallet), so its change
+# is the pot's fall − the burn = pool_release_tokens (emissions_tokens) − gross_burn_tokens + an edge term (the release is
+# stamped the day it is paid, the stock read at the day's end, and the release's last day lags the stock). The unlock
+# leg (e) reads the Ecosystem + four allocation wallets, which R22 counts IN circulating (off the float): a release from
+# them moves the FREE FLOAT, never circulating (Flows tab: it is on the Free float statement, not the Token flow one).
+# Dump (as-of 2026-10-13): 11,785,498.67 − 9,805,000 = 1,980,498.67; closing − opening 2,161,123.98; residual 180,625.31
+# (+0.02% of opening: OK). Jake's live Q0: 10.77M − 9.35M = 1.42M against +2.13M: residual ~0.71M (+0.09%), the same
+# edge term — the laptop check in docs/r42_lane_ga.md prints it from the store.
+GEODNET_R42_SUPPLY_RECONCILIATION = {
+    "decided": "no change (R42 lane GA): Net supply change = closing − opening circulating is right",
+    "identity": "Δ circulating = pool_release_tokens − gross_burn_tokens + edge (release day-stamp and read lag)",
+    "outside": "unlock_release_tokens (Ecosystem + Team + Investor + Vendor/Marketing + Public sale): in circulating "
+               "since R17/R22 — a float move, not a circulating one",
+    "dump": {"release": 11_785_498.67, "burn": 9_805_000, "net_change": 2_161_123.98, "residual": 180_625.31}}
+
+# (TASK 4) AERODROME'S v3 VOTER EPOCHS: fetch/aero_v3.py _epoch reads the v3 deploy block's header before the boundary
+# search (code change, no config). Cause: the boundary search started at block 0; base-rpc.publicnode.com refuses
+# pre-deploy headers without a token (HTTP 403), R10.A2 then dropped it for eth_getBlockByNumber for the whole run, and
+# mainnet.base.org alone answered HTTP 429 — "voter epoch: mainnet.base.org: gave up after 5 attempts". No frozen cell
+# moves: the dumps (as-of 2026-10-13) hold no v3 epoch.
+
+
+# =====================================================================================================================
+# ROUND 42 — LANE HE (Hyperliquid, Ether.fi, Leaderboard prep)
+# docs/r42_lane_he.md. No new metric, route or source: two labels (metric_labels), the Business TVL change read on the
+# TVL it sits beside (reader._tvl_metric = Master's rule), and the declared moves that makes.
+# =====================================================================================================================
+# TASK 5 — WHAT HYPERLIQUID'S $2.34B TVL MEASURES (read keyless 2026-12-03, api.llama.fi, UA token-metrics-check/1.0;
+# defillama.com/robots.txt "Allow: /"). tvl_usd is DefiLlama's CHAIN TVL of "Hyperliquid L1" (defillama_chain;
+# /v2/historicalChainTvl/Hyperliquid L1: 2.370B 12-01, 2.385B 12-02) — the DeFi deposited in apps on HyperCore +
+# HyperEVM in DefiLlama's default view, which leaves out bridges, CEXs and liquid staking. It holds Hyperliquid's own
+# Earn (~1.48B), HLP (~0.16B) and spot book (~0.11B) and third-party apps (HyperLend, Morpho, ...), but NOT the
+# Hyperliquid Bridge (~5.6B: the USDC traders deposit from Arbitrum as margin). protocol_tvl_usd is the PARENT listing
+# "Hyperliquid" (/protocol/hyperliquid: Bridge + Earn + HLP + Spot Orderbook on Arbitrum + Hyperliquid L1, 7.36B on
+# 12-02) — the exchange's own TVL ($7.31B in Jake's live workbook). Master's TVL, which Business "TVL" copies, is the
+# chain TVL for an A1 name that is a chain (G11 C4) and Hyperliquid is one, so $2.34B is the right figure for that cell;
+# the labels say which TVL each series is, and Master's TVL cell carries its label (build_workbook note_fn).
+_hl = PROJECT_BY_NAME["Hyperliquid"]
+_hl.setdefault("metric_labels", {}).update({
+    "tvl_usd": "Chain TVL — DefiLlama's 'Hyperliquid L1' chain: DeFi deposited in apps on HyperCore + HyperEVM "
+               "(Hyperliquid's own Earn, HLP and spot book, and third-party apps), DefiLlama's default view without "
+               "bridges, CEXs or liquid staking — NOT the USDC traders hold in the Hyperliquid Bridge. The exchange's "
+               "own TVL is protocol_tvl_usd, about 3x this (R42)",
+    "protocol_tvl_usd": "Protocol TVL — DefiLlama's parent listing 'Hyperliquid': Bridge (USDC deposited from Arbitrum, "
+                        "the traders' margin: about 3/4 of it) + Earn + HLP + Spot Orderbook — the exchange's own TVL (R42)",
+})
+# THE DEFECT, AND ITS DECLARED MOVES. Business "TVL" copies Master's TVL (the chain's, above), but the cells beside it
+# chose their series by the PRIMARY archetype (reader._tvl_metric: A3 first -> protocol_tvl_usd), so Hyperliquid's row
+# showed the chain TVL with the protocol TVL's change (+41% over 90D on the dumps; the chain's own is +80%, the A1 tab's
+# "TVL change, selected period" 0.802189116). reader._tvl_metric now applies Master's rule; only these four Hyperliquid
+# cells move on the 2026-10-13 build (every other frozen project: 0 cells moved).
+_R42_HL_TVL_WHY = ("R42 lane HE task 5: Business TVL's change cells read the TVL beside them (the chain's: Master's rule, "
+                   "G11 C4) — they read the protocol TVL by Hyperliquid's primary archetype (A3); a chain's TVL has no "
+                   "constant-price basis ('by design'); a declared move")
+for _k, _to in {"reader|Business|TVL change, selected period": 0.802189116,
+                "reader|Business|TVL change at constant prices": "by design",
+                "reader|Business|TVL change, start-of-window prices": "by design",
+                "reader|Summary|What changed": "over 90D: Price +24% · Revenue +24% · Fees +15% · TVL +80% · "}.items():
+    declare_later_move("Hyperliquid", _k, _to, _R42_HL_TVL_WHY, "2026-12-03")
+# TASK 6 (Ether.fi fees, 90 days: ours $34.38M vs DefiLlama $39.87M) — NO CHANGE: no defect. Ours is the S13 FEES line,
+# the parent's fees LESS the Cash cashback (FEES_NET, R14 decision 7 / R15), over the build's window (as-of − 90, as-of]
+# with today unstored: 89 days 2026-09-05..12-02 = 39,270,661 − 4,887,566 = 34,383,095 (DefiLlama read 2026-12-03).
+# DefiLlama's 39,873,654 is the gross parent over 90 days 09-04..12-02. Gap 5,490,559 = the cashback 4,887,566 + the
+# day 09-04 602,993. docs/r42_lane_he.md.
+
+
+# =====================================================================================================================
+# ROUND 42 — LANE OT (OriginTrail locked tokens: archive backfill)
+# Jake 2026-12-03 (hold OriginTrail, fill the data, it freezes next round), APPROVED: "Wire OriginTrail's locked-token
+# series (TRAC in the V8 and V10 staking storage on Base and Gnosis) into the existing archive backfill. This is the same
+# balance-at-block read the backfill already does for Aave, pointed at new contracts, not a new method. Use the Alchemy
+# key in .env where it serves the chain (never print it). Say which endpoint you use for Gnosis. Cover the full window the
+# baseline needs, not only 2026-10-13." docs/r42_lane_ot.md has the reads, the verification and the laptop commands.
+# WHY: the measuring-point guard's four FREE FLOAT headlines for OriginTrail are lost because Jake's live-store dump
+# (b056cbc) holds locked_tokens on 2026-12-02 and 12-03 only (the live tier, fetch/origintrail.py, writes one row a day
+# and has no history) and no circulating reading around 2026-10-13 (the circulating hole is CoinGecko's past-day
+# catch-up's, no code: `python token_metrics.py --catch-up --project OriginTrail --catch-up-days 60`).
+# WHAT IS WIRED: archive_backfill.py --run calls fetch.origintrail.stake_backfill — the live tier's own read
+# (TRAC.balanceOf of StakingStorage and ConvictionStakingStorage, each at the address its chain's Hub held AT THAT
+# BLOCK) at the first block of each past UTC day, newest first, never an overwrite. The rows carry the live rows' source
+# text + `archive`, so the series keeps its ONE measuring point, origintrail_chain:balanceOf (the guard baseline's
+# basis): no handover is declared because nothing changes point. OriginTrail's `contracts` get no new entry, so the
+# daily chain tier (fetch/chain.py) reads nothing new and cannot write a second locked_tokens row beside the live
+# tier's.
+# ENDPOINTS: Base — BASE_RPC_URL / the Alchemy key in .env first (fetch.chain.rpc_endpoints), then the keyless public
+# ones. Gnosis — https://rpc.gnosischain.com (keyless; it answered eth_call at blocks 455 days back on 2026-12-03),
+# after GNOSIS_RPC_URL if Jake ever sets one: Alchemy is not wired for Gnosis (fetch.chain.ALCHEMY_HOSTS).
+# =====================================================================================================================
+ORIGINTRAIL_STAKE_ARCHIVE = {
+    "days": None,                            # None: the archive's own window (fetch.archive.ARCHIVE_DAYS), back to the series' start
+    "keyless_wait_s": 0.2,                   # seconds between calls on a keyless endpoint (Alchemy is paced by its CU)
+    "decided": "Jake 2026-12-03 (R42: approved, the archive backfill pointed at the four staking storage contracts)",
+}
