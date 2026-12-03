@@ -1019,6 +1019,14 @@ class AeroV3:
         if not due:
             return
         factory, deploy = st["voting_rewards_factory"], int(st["deploy_block"])
+        # R42 (lane GA): every epoch boundary is after the v3 deploy block, so its header is read first and bounds the
+        # boundary search from below (_block_at narrows by every header read). Searching from block 0 asked for
+        # pre-deploy headers that base-rpc.publicnode.com refuses without a token ("Archive requests require a
+        # personal token", HTTP 403, read 2026-12-03 for blocks 1,000..45,000,000); after two such refusals the
+        # endpoint was dropped for eth_getBlockByNumber for the whole run (R10.A2) and every boundary header went to
+        # mainnet.base.org alone, whose HTTP 429 failed the epoch ("voter epoch: mainnet.base.org: gave up after 5
+        # attempts"). The same headers, the same search, a known lower bound.
+        self._block_ts(deploy)
         created = topic0("VotingRewardsCreated")
         newest_end = self._block_at(due[0][1]) - 1
         mgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in self._logs(
