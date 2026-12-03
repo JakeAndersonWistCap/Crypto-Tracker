@@ -1,0 +1,182 @@
+# R42 laptop block
+
+Run this in PowerShell 5.1 from the repo root, in order. It is one block for both parts: the OriginTrail fills that finish the freeze, and the R42 checks. The read-only checks come first (R1 to R11); the fills and long steps come last (L1 to L6). If a line prints something other than what is listed below, stop and paste it back.
+
+```powershell
+git checkout claude/post-freeze
+git pull origin claude/post-freeze
+New-Item -ItemType Directory -Force logs | Out-Null
+# ---- READ-ONLY CHECKS ----
+# R1-R3. Hyperliquid TVL rows; Ether.fi fees and cashback; CoinGecko market cap per project
+python -c "import sqlite3; c=sqlite3.connect('file:metrics.db?mode=ro', uri=True); [print(r) for r in c.execute('SELECT metric, date, ROUND(value), source FROM metrics WHERE project=? AND metric IN (?,?) AND date>=? ORDER BY metric, date', ('Hyperliquid','tvl_usd','protocol_tvl_usd','2026-11-30'))]"
+python -c "import sqlite3; c=sqlite3.connect('file:metrics.db?mode=ro', uri=True); [print(r) for r in c.execute('SELECT metric, COUNT(*), MIN(date), MAX(date), ROUND(SUM(value)) FROM metrics WHERE project=? AND metric IN (?,?) AND date>? AND date<=? GROUP BY metric', ('Ether.fi','fees_usd','cash_cashback_usd_defillama','2026-09-04','2026-12-03'))]"
+python -c "import sqlite3; c=sqlite3.connect('file:metrics.db?mode=ro', uri=True); [print(r) for r in c.execute('SELECT project, MAX(date), COUNT(*) FROM metrics WHERE metric=? AND source=? GROUP BY project ORDER BY project', ('market_cap_usd','coingecko'))]"
+# 1. Uniswap: the (e) set and the distributor, daily, from 2026-10-01 (read-only)
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+for r in c.execute("""SELECT date, metric, ROUND(value, 2), source FROM metrics WHERE project='Uniswap'
+    AND metric IN ('noncirculating_holding_tokens','noncirc_merkle_distributor_tokens') AND date >= '2026-10-01'
+    ORDER BY metric, date"""):
+    print(r)
+'@ | python -
+# 2. Maple: total supply flat since the 10-09 mint; gross issuance 0 after 10-10 (read-only)
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+for r in c.execute("""SELECT metric, MIN(value), MAX(value), MIN(date), MAX(date), COUNT(*) FROM metrics
+    WHERE project='Maple' AND metric IN ('total_supply','gross_issuance_tokens') AND date >= '2026-10-10'
+    GROUP BY metric"""):
+    print(r)
+print(c.execute("SELECT date, ROUND(value,2) FROM metrics WHERE project='Maple' AND metric='noncirculating_holding_tokens' AND date BETWEEN '2026-10-08' AND '2026-10-14' ORDER BY date").fetchall())
+'@ | python -
+# 3. Maple: every SYRUP mint and its path, and currentIssuanceRate() (read-only; uses the explorer key from .env, never printed)
+python check_offline_items.py maple_syrup_mints
+# R7. GEODNET Q0 reconciliation
+@'
+import sqlite3, pandas as pd
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+ms = ("pool_release_tokens", "emissions_tokens", "gross_burn_tokens", "unlock_release_tokens", "total_supply_gross",
+      "burn_address_balance", "treasury_holding_tokens", "ecosystem_holding_tokens", "noncirculating_holding_tokens")
+df = pd.read_sql_query("SELECT date, metric, value FROM metrics WHERE project='GEODNET' AND metric IN (%s)"
+                       % ",".join("'%s'" % m for m in ms), c)
+df["date"] = pd.to_datetime(df["date"]).dt.normalize()
+P = df.pivot_table(index="date", columns="metric", values="value", aggfunc="last")
+end = P["burn_address_balance"].dropna().index.max(); start = end - pd.Timedelta(days=90)
+w = P[(P.index > start) & (P.index <= end)]
+print("as-of", end.date(), "last rows:", {m: str(P[m].dropna().index.max().date()) for m in ms if m in P})
+for m in ("pool_release_tokens", "emissions_tokens", "gross_burn_tokens"):
+    print(m, round(w[m].sum(), 2) if m in w else "n/a")
+circ = P["total_supply_gross"] - P["burn_address_balance"] - P["treasury_holding_tokens"] + P["ecosystem_holding_tokens"]
+o = circ.loc[:start].dropna(); cl = circ.loc[:end].dropna()
+print("opening", o.index.max().date(), round(o.iloc[-1], 2), "closing", cl.index.max().date(), round(cl.iloc[-1], 2))
+nsc = cl.iloc[-1] - o.iloc[-1]; em = w["emissions_tokens"].sum(); b = w["gross_burn_tokens"].sum()
+print("net supply change", round(nsc, 2), "emissions - burn", round(em - b, 2), "edge term", round(nsc - em + b, 2))
+pot = (P["treasury_holding_tokens"] - P["ecosystem_holding_tokens"]).dropna()
+print("Mining pot fall over Q0", round(pot.loc[:start].iloc[-1] - pot.loc[:end].iloc[-1], 2))
+for m in ("ecosystem_holding_tokens", "noncirculating_holding_tokens"):
+    s = P[m].dropna(); print(m, "fall over Q0", round(s.loc[:start].iloc[-1] - s.loc[:end].iloc[-1], 2))
+'@ | python - | Out-File -Encoding utf8 logs\r42_geod_reconcile.txt
+type logs\r42_geod_reconcile.txt
+# R8. Aerodrome: the stored epochs and the epoch tier's run-log lines since 11-19
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+for r in c.execute("SELECT date, value, source FROM metrics WHERE project='Aerodrome' AND metric='voter_rewards_onchain_usd' AND date >= '2026-10-01' ORDER BY date"):
+    print(r)
+for r in c.execute("SELECT ts, status, substr(message, 1, 300) FROM run_log WHERE source='aero_v3_epoch' AND ts >= '2026-11-19' ORDER BY ts"):
+    print(r)
+'@ | python - | Out-File -Encoding utf8 logs\r42_aero_epochs.txt
+type logs\r42_aero_epochs.txt
+# R9. Aerodrome: which Q0 epochs form the S13 line
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+q = ("SELECT date, metric, round(value, 2), source FROM metrics WHERE project='Aerodrome' AND metric IN "
+     "('voter_rewards_onchain_fees_usd','voter_rewards_onchain_bribes_usd','voter_rewards_onchain_bribes_issuer_usd') "
+     "AND date >= '2026-08-28' ORDER BY date, metric")
+for r in c.execute(q):
+    print(r)
+print("DefiLlama last day:", c.execute("SELECT max(date) FROM metrics WHERE project='Aerodrome' AND metric='holders_revenue_usd'").fetchone())
+'@ | python - | Out-File -Encoding utf8 logs\r42_aero_s13.txt
+type logs\r42_aero_s13.txt
+# R10. OriginTrail: the store before the fills
+@'
+import sqlite3, datetime as dt
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+for m in ("circulating_supply", "locked_tokens"):
+    print(m, c.execute("SELECT COUNT(*), MIN(substr(date,1,10)), MAX(substr(date,1,10)) FROM metrics "
+                       "WHERE project='OriginTrail' AND metric=?", (m,)).fetchone())
+have = {d for (d,) in c.execute("SELECT substr(date,1,10) FROM metrics WHERE project='OriginTrail' "
+                                "AND metric='circulating_supply'")}
+d, miss = dt.date(2026, 9, 11), []
+while d <= dt.date(2026, 10, 26):
+    if d.isoformat() not in have:
+        miss.append(d.isoformat())
+    d += dt.timedelta(days=1)
+print("circulating days missing 2026-09-11..10-26:", len(miss))
+'@ | python -
+# R11. OriginTrail: the backfill plan (reads nothing from the network)
+python archive_backfill.py --project OriginTrail
+# ---- FILLS AND LONG STEPS ----
+# L1. OriginTrail circulating catch-up (one CoinGecko call)
+python token_metrics.py --catch-up --project OriginTrail --catch-up-days 60
+# L2. OriginTrail locked-token backfill (LONG, up to ~30 minutes)
+python archive_backfill.py --run --project OriginTrail --budget-min 40
+# L3. OriginTrail: the check after both fills (read-only)
+@'
+import sqlite3, datetime as dt
+from fetch.base import _measuring_point
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+rows = c.execute("SELECT substr(date,1,10), value, source FROM metrics WHERE project='OriginTrail' "
+                 "AND metric='locked_tokens' ORDER BY date").fetchall()
+print("locked_tokens", len(rows), rows[0][0], rows[-1][0], sorted({_measuring_point(s) for _, _, s in rows}))
+have = {r[0] for r in rows}
+d, miss = dt.date.fromisoformat(rows[0][0]), []
+while d.isoformat() <= rows[-1][0]:
+    if d.isoformat() not in have:
+        miss.append(d.isoformat())
+    d += dt.timedelta(days=1)
+print("holes", miss)
+lk = {r[0]: r[1] for r in rows}
+ci = dict(c.execute("SELECT substr(date,1,10), value FROM metrics WHERE project='OriginTrail' "
+                    "AND metric='circulating_supply'"))
+print("2026-10-13 locked", round(lk["2026-10-13"], 2), "circulating", round(ci["2026-10-13"], 2),
+      "free float", round(ci["2026-10-13"] - lk["2026-10-13"], 2))
+'@ | python -
+# L4. Aerodrome: fill the 2026-11-26 epoch (LONG)
+python archive_backfill.py --run --project Aerodrome --budget-min 30 | Out-File -Encoding utf8 logs\r42_aero_backfill.txt
+Select-String -Path logs\r42_aero_backfill.txt -Pattern 'voter epochs|voter epoch'
+# L5. the daily run and rebuild (LONG), then done_check
+python token_metrics.py
+python done_check.py --verbose > logs\done.txt
+type logs\done.txt
+# L6. OriginTrail re-dump, its check, commit and push
+python dump_fixture.py --project OriginTrail
+python exempt_dump.py --project OriginTrail
+@'
+import json
+d = json.load(open("fixtures/real_origintrail.json", encoding="utf-8"))
+print(d["meta"]["asof"], bool(d["meta"].get("asof_exempt")))
+for m in ("circulating_supply", "locked_tokens"):
+    days = sorted({r["date"][:10] for r in d["metrics"] if r["metric"] == m})
+    print(m, len(days), days[0], days[-1], "2026-10-13" in days)
+'@ | python -
+git add fixtures/real_origintrail.json
+git commit -m "R42: OriginTrail dump with the circulating catch-up and the locked-token archive backfill (as-of exempt, vintage run id)" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QjjkAGRRivLFCp5XzjAxYs"
+git push origin claude/post-freeze
+```
+
+## What each step should print
+
+Each lane's document has the full expected output. The short version:
+
+**Read-only checks**
+
+- **R1 Hyperliquid TVL.** `protocol_tvl_usd` about 7.3e9 and `tvl_usd` about 2.3 to 2.4e9 on 2026-11-30..12-02, both from `defillama`. Detail: `docs/r42_lane_he.md`.
+- **R2 Ether.fi fees.** `cash_cashback_usd_defillama`: 89 rows, 2026-09-05..12-02, sum about 4,887,566. `fees_usd`: 89 rows, sum about 39,270,661. The difference is about $34,383,095.
+- **R3 CoinGecko market cap.** One row per project, each ending 2026-12-02 or 12-03.
+- **R4 Uniswap (e).** `noncirculating_holding_tokens` about 12.50M on 10-10, falling over 10-21..11-02 to about 0.24M, and about 0.21M by 12-03. Detail: `docs/r42_lane_um.md`.
+- **R5 Maple supply.** `total_supply` min = max = 1267875000.0 since 10-10. `gross_issuance_tokens` max 0.0 or no rows.
+- **R6 Maple mints.** The last MINT is 2026-10-09, 23,197,507.49 SYRUP, to the treasury. `currentIssuanceRate 0.000000 SYRUP/s`. This uses the explorer key from `.env`; it is never printed.
+- **R7 GEODNET.** emissions about 10.77M, burn about 9.35M, net supply change about +2.13M, edge term about +0.71M. If the edge term is beyond about 1M either way, paste it back. Detail: `docs/r42_lane_ga.md`.
+- **R8 Aerodrome epochs.** Epoch rows 2026-10-22 to 11-19, then the tier's run-log lines since 11-19. Expected: a failure naming `mainnet.base.org ... HTTP 429`, or "the epoch tier's 200s were spent".
+- **R9 Aerodrome S13.** Each Q0 epoch with its three reads. Paste it back: the epochs missing a read are the rest of the $18.59M vs $29.67M gap.
+- **R10 OriginTrail store.** `locked_tokens (2, '2026-12-02', '2026-12-03')` and `circulating days missing 2026-09-11..10-26: 37`. Detail: `docs/r42_lane_ot.md`.
+- **R11 OriginTrail plan.** Ends with `OriginTrail staked TRAC OriginTrail/locked_tokens: 1 of 455 day(s) stored ...; 454 day(s) to read`.
+
+**Fills and long steps**
+
+- **L1 OriginTrail circulating.** `CATCH-UP OriginTrail/circulating_supply: 37 day(s) filled (2026-09-13, 2026-09-19..09-20, 2026-09-22..10-14, 2026-10-16..10-26), 0 left`. `NOT FILLED` or `HOLE` means stop.
+- **L2 OriginTrail locked tokens.**
+  - `162 row(s) written over 162 day(s) (2026-06-23..2026-12-01)`.
+  - `base served by base-mainnet.g.alchemy.com` (your `.env` key; it is never printed).
+  - `gnosis served by rpc.gnosischain.com` (keyless; Alchemy is not wired for Gnosis).
+  - `COMPLETE FROM 2026-06-23`: the V10 storage did not exist before that day, so no earlier day is stored.
+  - `time budget spent ...; re-run to continue` is harmless: run the same line again.
+- **L3 OriginTrail check.** `locked_tokens 164 2026-06-23 2026-12-03 ['origintrail_chain:balanceOf']`, `holes []`, and `2026-10-13 locked 94767389.21 circulating 447274118.0 free float 352506728.79`.
+- **L4 Aerodrome fill.** `Aerodrome voter epochs Aerodrome: 6 row(s) written over 1 epoch(s)`: the 2026-11-26 epoch, about $1,342,823. Run on or after 2026-12-10 it reads 2 epochs.
+- **L5 the run and done_check.** The usual daily run. OriginTrail stays NOT READY on the regression guard until its new dump is in and the two placeholder headlines are decided.
+- **L6 OriginTrail re-dump.** The dump check prints `circulating_supply 401 ... True` and `locked_tokens 164 2026-06-23 2026-12-03 True`. The commit carries `fixtures/real_origintrail.json` only. If `exempt_dump.py` prints REFUSED, don't commit; paste it back.
+
+Kill any process by its PID only.
