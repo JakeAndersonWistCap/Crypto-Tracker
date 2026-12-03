@@ -180,10 +180,21 @@ def test_total_supply_on_chain_first_for_the_eight_and_aethir_since_14_oct():
     # G2-D2 / L3 (Jake 2026-10-18): Hyperliquid and GEODNET join, as net views (config.TOTAL_SUPPLY_NET)
     assert set(config.TOTAL_SUPPLY_ONCHAIN_FIRST) == {"Ether.fi", "Aerodrome", "Chainlink", "Fluid", "Maple", "Morpho",
                                                       "Pendle", "Sky", "Aethir", "Hyperliquid", "GEODNET",
-                                                      "Uniswap"}   # PR1.U5: net of burned UNI
+                                                      "Uniswap",   # PR1.U5: net of burned UNI
+                                                      # R22 (Jake 2026-11-25, approved; Aave's token verified R41)
+                                                      "Aave", "Pyth"}
     assert config.TOTAL_SUPPLY_ONCHAIN_FIRST["Aethir"]["decided_on"] == "2026-10-14"
     for n in config.TOTAL_SUPPLY_ONCHAIN_FIRST:
+        if n == "Pyth":
+            continue                                             # no switch to declare: checked just below
         assert config.declared_handover(n, "total_supply")["ordered_points"][0] == "coingecko"
+    # Pyth was on-chain first from its FIRST run (R22): CoinGecko's total was never stored as total_supply (it goes to
+    # total_supply_coingecko), so its total has one measuring point and no handover — shown on the real dump
+    from real_dump import load
+    rows = [r for r in load("Pyth")["metrics"] if r["metric"] in ("total_supply", "total_supply_coingecko")]
+    assert config.declared_handover("Pyth", "total_supply") is None
+    assert {r["source"].split(":")[0] for r in rows if r["metric"] == "total_supply"} == {"pyth_chain"}
+    assert {r["source"] for r in rows if r["metric"] == "total_supply_coingecko"} == {"coingecko"}
 
 
 def test_total_supply_collision_keeps_the_chain_read_on_the_real_pendle_dump():

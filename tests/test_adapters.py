@@ -117,12 +117,23 @@ def test_coingecko():
                                      "total_volumes": [[TS1 * 1000, 1e8], [TS2 * 1000, 1.1e8]]},
         "/coins/aave": {"market_data": {"circulating_supply": 15e6, "total_supply": 16e6,
                                         "max_supply": 16e6, "fully_diluted_valuation": {"usd": 3.36e9}}},
+        "/coins/render-token/market_chart": {"prices": [[TS1 * 1000, 2.0]], "market_caps": [[TS1 * 1000, 1e9]],
+                                             "total_volumes": [[TS1 * 1000, 1e7]]},
+        "/coins/render-token": {"market_data": {"circulating_supply": 5e8, "total_supply": 5.3e8,
+                                                "max_supply": 6.4e8, "fully_diluted_valuation": {"usd": 1.06e9}}},
     })
     out = FetchOutput()
-    cg.run([{"name": "Aave", "coingecko_id": "aave"}, {"name": "Nope", "coingecko_id": None}], None, out)
+    cg.run([{"name": "Aave", "coingecko_id": "aave"}, {"name": "Render", "coingecko_id": "render-token"},
+            {"name": "Nope", "coingecko_id": None}], None, out)
     df = out.frame()
     assert {"price_usd", "market_cap_usd", "circulating_supply_implied", "circulating_supply",
-            "total_supply", "max_supply", "fdv_usd"} <= set(df["metric"])
+            "max_supply", "fdv_usd"} <= set(df[df.project == "Aave"]["metric"])
+    # R22 (Jake 2026-11-25, approved): Aave is on-chain first (config.TOTAL_SUPPLY_ONCHAIN_FIRST) — CoinGecko's total
+    # is kept as the cross-check total_supply_coingecko, never total_supply; a project not on-chain first (Render)
+    # still takes CoinGecko's total as total_supply
+    aave = set(df[df.project == "Aave"]["metric"])
+    assert "total_supply_coingecko" in aave and "total_supply" not in aave
+    assert "total_supply" in set(df[df.project == "Render"]["metric"])
     implied = df[df.metric == "circulating_supply_implied"]
     assert abs(implied.value.iloc[0] - 1.5e7) < 1 and implied.source.iloc[0] == "coingecko:mcap/price"
     chart = next(c for c in cg.http.calls if "market_chart" in c[0])
@@ -8410,7 +8421,10 @@ def test_the_offline_checks_cover_H1_to_H3_and_pin_their_paired_reads_to_one_blo
                      # R20 gate fix: the selectors of fetch/aethir_chain.py and fetch/ef_wallets.py
                      ("locked(address)", coi.SEL_LOCKED_ADDRESS),
                      ("getDistribution(address)", coi.SEL_GET_DISTRIBUTION),
-                     ("nonce()", coi.SEL_SAFE_NONCE)):
+                     ("nonce()", coi.SEL_SAFE_NONCE),
+                     # FREEZE round: fetch/wm_stats.py's mint selector and fetch/wm_chain.py's stake-event prefix
+                     ("mint(address,uint256)", coi.SEL_MINT_ADDRESS_UINT),
+                     ("Staked(address,uint256)", coi.TOPIC4_STAKED)):
         assert sel == "0x" + Web3.keccak(text=sig).hex()[:8], sig
     # THE EVENT TOPIC TOO — 32 bytes, same class of typo, and a wrong one matches nothing and
     # reads as "the parameter never changed".
@@ -8588,8 +8602,11 @@ def test_the_refused_component_partial_rule_dry_run_is_exactly_one_metric():
 
     # GEODNET/buyback_fund_balance LEFT this list on 2026-09-23: its only component was the
     # retired buyback_wallet_polygon_historical, so there is no refused read to mark any more.
+    # ("Aave", "total_supply") LEFT this list in R41 (approved): Aave's token contract was verified on chain
+    # (contracts["token"]["verified"] = 2026-12-02, R40 item 7 / R41), so its one component is read, not refused.
+    assert config.PROJECT_BY_NAME["Aave"]["contracts"]["token"]["verified"]
     assert set(no_figure) == {
-        ("Aave", "locked_tokens"), ("Aave", "total_supply"),
+        ("Aave", "locked_tokens"),
         ("OriginTrail", "total_supply"),
         ("Venice AI", "buyback_fund_balance"),
     }, f"the all-refused list has moved: {sorted(no_figure)}"
@@ -11335,13 +11352,26 @@ def test_a_defillama_listing_checked_and_absent_stops_asking_for_a_slug():
     from fetch.gaps import _tier_note, _priority, P_SUPPRESSED, P_UNCOVERED
 
     wm = config.PROJECT_BY_NAME["World Mobile"]
-    checked = wm["defillama_listing_checked"]
+    # R41 lead, approved (Jake 2026-12-03, item 7): DefiLlama now LISTS World Mobile (world-mobile-token, the chain's
+    # gas fees, back-filled after the 2026-09-23 check) and it is NOT USED — the row is answered, with its read date
+    now = wm["defillama_listing_checked"]
+    assert now["status"] == "listed_not_used" and now["slug"] == "world-mobile-token" and now["checked_on"]
+    for metric in ("fees_usd", "revenue_usd", "holders_revenue_usd"):
+        reason, suggestion = _tier_note(wm, metric, {})
+        assert "LISTED BY DEFILLAMA, NOT USED — checked: world-mobile-token on 2026-12-02" in reason, metric
+        assert "Otherwise set defillama_fees_slug" not in suggestion, metric
+        assert _priority("World Mobile", metric, reason) == P_SUPPRESSED, metric
+
+    # THE ABSENT BRANCH, on the absent check kept on record (World Mobile's 2026-09-23 check, `was`): no project in
+    # config is absent any more, so the recorded check is what exercises it
+    checked = now["was"]
+    absent = {**wm, "defillama_listing_checked": checked}
     assert checked["status"] == "absent" and len(checked["slugs_tried"]) == 6
     # THE CONTROL IS WHAT MAKES ABSENCE MEAN ABSENCE rather than a bad probe.
     assert "geodnet" in checked["control"] and "200" in checked["control"]
 
     for metric in ("fees_usd", "revenue_usd", "holders_revenue_usd"):
-        reason, suggestion = _tier_note(wm, metric, {})
+        reason, suggestion = _tier_note(absent, metric, {})
         assert "NOT TRACKED BY DEFILLAMA — checked 2026-09-23" in reason, metric
         assert "Otherwise set defillama_fees_slug" not in suggestion, metric
         assert "Nothing to add here" in suggestion, metric
@@ -22380,18 +22410,21 @@ def test_history_audit_reads_coingecko_total_supply_as_by_design(tmp_path, monke
     db = str(tmp_path / "m.db")
     store_mod.Store(db)
     conn = sqlite3.connect(db)
-    # Aave's total is not on-chain first (it has a chain total read, so the audit reaches the branch): still BY DESIGN. Chainlink's is, and since Jake's decision 6 on 6f8c86c its
-    # history is read at past blocks — no longer by design; Aethir joined the on-chain-first set on 2026-10-14 (F3)
+    # OriginTrail's total is not on-chain first (it has a chain total read, so the audit reaches the branch): still BY
+    # DESIGN (it was Aave until R22 made Aave on-chain first, Jake 2026-11-25, approved). Chainlink's is, and since Jake's
+    # decision 6 on 6f8c86c its history is read at past blocks — no longer by design; Aethir joined the on-chain-first
+    # set on 2026-10-14 (F3)
     for k in range(21):
-        for name in ("Chainlink", "Aave"):
+        for name in ("Chainlink", "OriginTrail"):
             conn.execute("INSERT INTO metrics VALUES (?,?,?,?,?,?,?)",
                          (str((today() - pd.Timedelta(days=k + 1)).date()), name, "total_supply", 1e9, "coingecko", 1,
                           "x"))
     conn.commit()
     got = {(r[0], r[1]): (r[7], r[8]) for r in ha.rows(db, short_only=False, classify=False)}
-    v, why = got[("Aave", "total_supply")]
+    v, why = got[("OriginTrail", "total_supply")]
     assert v == "BY DESIGN" and why.startswith("BY DESIGN") and "total_supply_gross" in why
-    assert ("Aave", "total_supply") not in {(r[0], r[1]) for r in ha.rows(db, short_only=True, classify=False)}
+    assert ("OriginTrail", "total_supply") not in {(r[0], r[1]) for r in ha.rows(db, short_only=True, classify=False)}
+    assert not config.archive_not_by_design("Aave", "total_supply")      # on-chain first (R22): read at past blocks
     assert not config.archive_not_by_design("Aethir", "total_supply")
     assert got[("Chainlink", "total_supply")][0] != "BY DESIGN"
     assert not config.archive_not_by_design("Chainlink", "total_supply")

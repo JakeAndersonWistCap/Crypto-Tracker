@@ -70,7 +70,14 @@ def test_s13_labels_say_the_line_and_never_substitute():
     assert config.revenue_tier_label("Aave", bw.CP_REV_LINE_HEAD) is None
     s, note = config.revenue_tier_label("Sky", bw.CP_REV_LINE_HEAD)
     assert s == " · revenue" and "SSR" in note and "DSR" in note
+    # R39 E (approved): a project whose round has looked and not split reads World Mobile's pattern — "n/a — BLOCKED,
+    # clears by <review date>" with what is on file (Aave since R39). Was: Aave "not yet split ..."
     t = config.not_yet_split_text("Aave")
+    assert t.startswith("n/a — BLOCKED, clears by 2027-01-31") and "not split" in t and "REVENUE_SPLIT" in t
+    assert t == config.NOT_YET_SPLIT_PENDING["Aave"] and reader.code_of(t) == "n/a"
+    # a project whose round has not come still reads "not yet split", with its existing cell's line
+    assert "Render" not in config.NOT_YET_SPLIT_PENDING and config.revenue_split("Render") is None
+    t = config.not_yet_split_text("Render")
     assert t.startswith("not yet split") and "REVENUE" in t and reader.code_of(t) == "not yet split"
 
 
@@ -227,7 +234,14 @@ def test_gate_every_headline_revenue_cell_has_a_line_label(built):
                             bad.append((ws.title, h[:40], name, v, cell.number_format))
                     elif config.REVENUE_TIER_HEADS[next(k for k in config.REVENUE_TIER_HEADS if h.startswith(k))] \
                             != "@existing" and not config.revenue_split(name):
-                        assert str(v).startswith("not yet split"), (ws.title, h, name, v)
+                        # R39 E (approved): a project with a pending text (NOT_YET_SPLIT_PENDING) reads it — "n/a —
+                        # BLOCKED, clears by …" — or its reader code; every other unsplit project "not yet split"
+                        pend = config.NOT_YET_SPLIT_PENDING.get(name)
+                        if pend:
+                            assert pend.startswith("n/a — BLOCKED, clears by"), name
+                            assert str(v) in (pend, reader.code_of(pend)), (ws.title, h, name, v)
+                        else:
+                            assert str(v).startswith("not yet split"), (ws.title, h, name, v)
     assert not bad, bad[:10]
 
 
@@ -247,7 +261,10 @@ def test_gate_the_new_lines_are_on_cp_and_every_reader_tab(built):
     heads, rows = _table(ws)
     c = heads["Revenue (S13), 90 days"]
     aave = ws.cell(rows["Aave"], c)                     # R6.1: Sky is split; Aave is not yet
-    assert aave.value == "not yet split" and "REVENUE" in aave.comment.text
+    # R39 E (approved): Aave's cell reads the pending text's code ("n/a"), the BLOCKED text in its comment. Was: the
+    # code "not yet split" with the existing cell's line
+    assert aave.value == reader.code_of(config.NOT_YET_SPLIT_PENDING["Aave"]) == "n/a"
+    assert "BLOCKED, clears by 2027-01-31" in aave.comment.text and "REVENUE_SPLIT" in aave.comment.text
 
 
 def test_gate_uniswap_three_lines_are_the_routed_series(built):

@@ -1065,14 +1065,45 @@ Basis: validator issuance (consensus rewards) is Ethereum's supply-side incentiv
 
 Funding: revenue (the default: the programme documented base)
 
+### Solana
+
+**Token flow statement**
+
+| Flow | Category | Series |
+|---|---|---|
+| into circulating | (a) security emissions | **NO SERIES** |
+| into circulating | (b) supply-side incentives | `gross_issuance_tokens` |
+| into circulating | (c) demand-side incentives | **NO SERIES** |
+| into circulating | (d) ecosystem / grant spend | **NO SERIES** |
+| into circulating | (e) unlocks | **NO SERIES** |
+| into circulating | (f) named float outflow | **NO SERIES** |
+| out of circulating | retirement (bought, burned + held) | **NO SERIES** |
+| out of circulating | burn (every burn) | `gross_burn_tokens` |
+
+Basis: inflation rewards paid to validators and delegators (gross_issuance_tokens: Trillium epoch_data, then our EpochRewards read) are Solana's supply-side incentive (b) — the protocol paying the suppliers of block space, as Ethereum (R20); counted once, nothing in (a). Gross: rewards to the ~10.6% of stake in non-circulating lockups are counted at issuance. No demand-side reward (c) or protocol grant in SOL (d) is paid by the protocol (confirmed, Jake 2026-12-02 (R40))
+
+PENDING: (e) unlocks: the lockup releases out of getSupply.nonCirculating are not measured — BLOCKED, clears by 2027-01-31 (review date)
+
+**Value flow statement**
+
+| Step | Series |
+|---|---|
+| customers pay (gross fees) | `fees_usd` |
+| the project's revenue basis | **NO SERIES** |
+| bought back ($, every funding source) | **NO SERIES** |
+| paid to holders, not bought | **NO SERIES** |
+| holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
+
+Funding: revenue (the default: the programme documented base)
+
 ### Near
 
 **Token flow statement**
 
 | Flow | Category | Series |
 |---|---|---|
-| into circulating | (a) security emissions | `near_validator_rewards_tokens` |
-| into circulating | (b) supply-side incentives | `near_mpc_operator_payouts_tokens` |
+| into circulating | (a) security emissions | **NO SERIES** |
+| into circulating | (b) supply-side incentives | `near_validator_rewards_tokens` + `near_mpc_operator_payouts_tokens` |
 | into circulating | (c) demand-side incentives | **NO SERIES** |
 | into circulating | (d) ecosystem / grant spend | **NO SERIES** |
 | into circulating | (e) unlocks | `unlock_release_tokens` |
@@ -1080,7 +1111,7 @@ Funding: revenue (the default: the programme documented base)
 | out of circulating | retirement (bought, burned + held) | `retired_buyback_tokens` |
 | out of circulating | burn (every burn) | `gross_burn_tokens_bigquery` |
 
-Basis: minted rewards to validators (the epoch mint less the protocol treasury's 1/10, G9 L3) are (a); the treasury's 1/10 is line m (near_treasury_mint_tokens); (e) = releases from lockup.near + contributors.near (the accounts NEAR's own circulating method subtracts); (b) = the HSP-007 payouts to the MPC node operators (House of Stake's published ledger, each transaction read on chain; paid by NF Finance's nf-payments accounts, monthly in arrears) — float dilution, summed into total dilution and net holder yield AS PUBLISHED (Jake 2026-11-19, config.OUTFLOW_AS_PUBLISHED): over the days it holds, the days after the last payout report not yet published; revisable for 45 days
+Basis: (b) = the validator rewards (near_validator_rewards_tokens: the epoch mint less the protocol treasury's 1/10, G9 L3 — the treasury's 1/10 is line m, near_treasury_mint_tokens) + the HSP-007 payouts to the MPC node operators (House of Stake's published ledger, each transaction read on chain; paid by NF Finance's nf-payments accounts, monthly in arrears) — NEAR's supply-side incentive, as Ethereum's and Solana's validator issuance (Jake 2026-12-02 (R41 decision 9: NEAR (b) = validator rewards + HSP-007 MPC payouts)). The validator rewards WERE category (a), security emissions: the series moved, it is counted once; nothing is in (a). (b) forms on the days both legs hold (the MPC leg ends at the last Payout Execution Report) and counts AS PUBLISHED in total dilution and net holder yield (Jake 2026-11-19, config.OUTFLOW_AS_PUBLISHED), revisable for 45 days. (e) = releases from lockup.near + contributors.near (the accounts NEAR's own circulating method subtracts)
 
 PENDING: PARTIAL (e): the lockup CONTRACTS' releases (near_lockup_release_tokens) join (e) once the weekly lockup read has two readings — one so far (2026-10-11)
 
@@ -1155,6 +1186,37 @@ Basis: staking rewards (v0.2 pools, paid for securing feeds) are security; non-c
 | holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
 
 Funding: revenue (the default: the programme documented base)
+
+### World Mobile
+
+**Token flow statement**
+
+| Flow | Category | Series |
+|---|---|---|
+| into circulating | (a) security emissions | `wm_reward_new_supply_tokens` |
+| into circulating | (b) supply-side incentives | **NO SERIES** |
+| into circulating | (c) demand-side incentives | **NO SERIES** |
+| into circulating | (d) ecosystem / grant spend | **NO SERIES** |
+| into circulating | (e) unlocks | `wm_vesting_release_tokens` + `wm_recovery_reissue_excess_tokens` |
+| into circulating | (f) named float outflow | **NO SERIES** |
+| out of circulating | retirement (bought, burned + held) | `retired_buyback_tokens` |
+| out of circulating | burn (every burn) | **NO SERIES** |
+
+Basis: R37b (Jake 2026-12-01), R38 (Jake 2026-12-01), R41 (Jake 2026-12-02): (a) staking rewards on Base not drawn from tokens the buyback contract / Safe bought with a stablecoin (FIFO over the issuer-side ledgers; the Safe's recovery self-mint is new supply; Core = top-ups) — Cardano staking rewards are not read (no payer found on chain, check b); (e) WM Community Fund vesting on the published schedule (PARTIAL) + the RE-ISSUE GUARD: all 20 Base mints of the recovery minter are a MIGRATION (the re-issue of pre-exploit Ethereum balances, decision 1), not new supply; only Base re-issues beyond the legitimate snapshot supply 1,013,930,149.415209 (Ethereum block 26,016,081) count, on their day (wm_recovery_reissue_excess_tokens)
+
+PENDING: Cardano staking rewards (a): no chain route; the official feed Jake is requesting
+
+**Value flow statement**
+
+| Step | Series |
+|---|---|
+| customers pay (gross fees) | `fees_usd` |
+| the project's revenue basis | `revenue_usd` |
+| bought back ($, every funding source) | `actual_buyback_usd` |
+| paid to holders, not bought | `wm_buyback_revenue_usd` |
+| holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
+
+Funding: 2026-11-11..now revenue: REVENUE-FUNDED AS COMPANY-STATED (World Mobile's MiCA whitepaper G.13 / G.15 (https://worldmobiletoken.com/mica_whitepaper_wmtx.pdf, read 2026-09-17): network revenue buys WMTX, which is distributed as rewards to node operators and stakers); the FUNDER IS UNTRACED — BNB: 13,001.00 USDT from two EOAs, one exchange-like (not traced to World Mobile revenue); Base: the USDC funding is not read (R40 (Jake 2026-12-02), item 6)
 
 ### GEODNET
 
@@ -1452,6 +1514,35 @@ Basis: FLUID rewards to lenders / LPs, read from the Merkle claims already scann
 
 Funding: revenue (the default: the programme documented base)
 
+### Aave
+
+**Token flow statement**
+
+| Flow | Category | Series |
+|---|---|---|
+| into circulating | (a) security emissions | `emissions_tokens` |
+| into circulating | (b) supply-side incentives | **NO SERIES** |
+| into circulating | (c) demand-side incentives | **NO SERIES** |
+| into circulating | (d) ecosystem / grant spend | **NO SERIES** |
+| into circulating | (e) unlocks | `unlock_release_tokens` |
+| into circulating | (f) named float outflow | **NO SERIES** |
+| out of circulating | retirement (bought, burned + held) | `retired_buyback_tokens` |
+| out of circulating | burn (every burn) | **NO SERIES** |
+
+Basis: Round 22 (Jake 2026-11-25, AAVEPYTH): (a) stkAAVE rewards, the measured schedule (531 → 150 AAVE/day), paid from the Ecosystem Reserve; (e) none (no vesting schedule)
+
+**Value flow statement**
+
+| Step | Series |
+|---|---|
+| customers pay (gross fees) | `fees_usd` |
+| the project's revenue basis | `revenue_usd` |
+| bought back ($, every funding source) | `actual_buyback_usd` |
+| paid to holders, not bought | **NO SERIES** |
+| holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
+
+Funding: revenue (the default: the programme documented base)
+
 ### Ether.fi
 
 **Token flow statement**
@@ -1480,6 +1571,35 @@ Basis: user programmes are demand-side (c): the Cash ETHFI cashback (CashbackDis
 | holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
 
 Funding: 2025-05-09..2025-11-03 treasury: April 2025 withdrawal-fee buyback (paid in WETH) — NOT ESTABLISHED as revenue: only ~39-42% of the WETH spent traces to withdrawal-fee payouts, the rest to ether.fi Safes / EOAs (item 18, 2026-10-12 night; ASSUMED treasury pending Jake's review); 2025-11-04..2026-04-01 treasury: October 2025 Treasury Deployment for ETHFI Buy-Back (paid in USDT / USDC); 2026-09-02..2026-09-02 not a purchase: Arrakis LP withdrawal (LogWithdraw), not a buyback — pending Jake's review; 2026-04-02..2026-10-12 treasury: Q0 sETHFI top-ups (1,137,473 ETHFI in 9 transfers from the top-up Safe 0x3fb6784e…) traced FIFO: 28% ETHFI bought Nov 2025–Feb 2026 under the treasury buyback, 25% Treasury 0x5ec5e6b4…, 24% investor / core-contributor custodian 0x66fcfc15…, 23% withdrawn from Binance via EOA 0x83971edb…; 0% to fee revenue; no purchase in Q0 (research 2026-10-13; ASSUMED treasury pending Jake's review)
+
+### Pyth
+
+**Token flow statement**
+
+| Flow | Category | Series |
+|---|---|---|
+| into circulating | (a) security emissions | **NO SERIES** |
+| into circulating | (b) supply-side incentives | **NO SERIES** |
+| into circulating | (c) demand-side incentives | **NO SERIES** |
+| into circulating | (d) ecosystem / grant spend | **NO SERIES** |
+| into circulating | (e) unlocks | `unlock_release_tokens` |
+| into circulating | (f) named float outflow | **NO SERIES** |
+| out of circulating | retirement (bought, burned + held) | `retired_buyback_tokens` |
+| out of circulating | burn (every burn) | **NO SERIES** |
+
+Basis: Round 22 (Jake 2026-11-25, AAVEPYTH): (e) the genesis lockup and the other periodic vesting locks as they release (pyth_unvested_tokens); (b) PPR to publishers is not yet a stored series — a named gap; OIS (a) ended 22 Apr 2026 (y = 0)
+
+**Value flow statement**
+
+| Step | Series |
+|---|---|
+| customers pay (gross fees) | `fees_usd` |
+| the project's revenue basis | `revenue_usd` |
+| bought back ($, every funding source) | `actual_buyback_usd` |
+| paid to holders, not bought | **NO SERIES** |
+| holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
+
+Funding: revenue (the default: the programme documented base)
 
 ---
 
@@ -1515,5 +1635,6 @@ Funding: 2025-05-09..2025-11-03 treasury: April 2025 withdrawal-fee buyback (pai
 | Sky | 3, 4 | `circulating_supply_onchain` | on-chain first | split | `sky_stage2_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Pendle | 3 | `circulating_supply_onchain` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` |
 | Fluid | 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` + `noncirculating_igp137_tokens` |
-| Aave | 3 | `circulating_supply` | CoinGecko first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
+| Aave | 3 | `circulating_supply_onchain` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Ether.fi | 3 | `circulating_supply_onchain` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` + `etherfi_team_unvested_modelled_tokens` |
+| Pyth | 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `pyth_unvested_tokens` |

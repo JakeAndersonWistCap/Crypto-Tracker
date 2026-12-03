@@ -9462,7 +9462,12 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
                 # PR1.S1: A DAILY-OBSERVED FLOW COVERS ITS ROWS' DAYS, NO MORE — the as-of day not yet read (and any day
                 # after the last row) is not covered, so the window is annualised over the days its sum holds. Not for a
                 # scan read from genesis (its days are the scanned range) or a period-dated (weekly / epoch) series.
-                last_cov = (pd.Timestamp(s_cov.index.max()).normalize()
+                # FREEZE round (MISC): the last row ON OR BEFORE the as-of. A row dated after the as-of (an as-of-exempt
+                # dump read later — Solana's R41 dump, whose [span=24d] change dated 10-15 bridges a hole across the
+                # 10-13 as-of) is not in any window's sum, so the days it spans are not covered: counting them read
+                # Solana's Q0 as 90 of 90 days while its sum stopped at 09-21. Unchanged where the as-of day is held.
+                s_le = s_cov[s_cov.index <= asof] if not s_cov.empty else s_cov
+                last_cov = (pd.Timestamp((s_le if not s_le.empty else s_cov).index.max()).normalize()
                             if not s_cov.empty and _observed_cadence(g) == "daily"
                             and not config.scanned_from_genesis(name, metric) else None)
                 row["covered_days"], row["window_days"] = _window_coverage(s_cov, w_start, asof, diff_first, last_cov)

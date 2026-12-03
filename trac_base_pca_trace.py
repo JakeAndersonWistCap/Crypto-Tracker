@@ -125,7 +125,7 @@ class Base:
         raise LookupError(f"Base Hub has no {name}")
 
     def balance(self, who: str, block) -> float:
-        r = self.eth_call(TRAC, "0x70a08231" + who[2:].rjust(64, "0"), block)
+        r = self.eth_call(TRAC, _sel("balanceOf(address)") + who[2:].rjust(64, "0"), block)
         return int(r, 16) / 1e18 if r not in ("0x", "") else 0.0          # before the token's deploy: nothing
 
     def logs(self, address, topics, lo: int, hi: int) -> list:
@@ -388,4 +388,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     sys.exit(main())

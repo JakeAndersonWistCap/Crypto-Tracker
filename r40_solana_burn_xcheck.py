@@ -71,7 +71,7 @@ def per_day(con, last: int) -> None:
     iss = _series(con, "gross_issuance_tokens")
     burn = _series(con, "gross_burn_tokens")
     obs = _series(con, "solana_burn_observed_tokens_per_day")
-    print(f"\n[A] per UTC day: implied = gross_issuance_tokens(d) - (supply(d) - supply(d-1))")
+    print("\n[A] per UTC day: implied = gross_issuance_tokens(d) - (supply(d) - supply(d-1))")
     print(f"  stored: supply {len(sup)} day(s)"
           + (f" {sup.index.min().date()}..{sup.index.max().date()}" if len(sup) else "")
           + f"; issuance {len(iss)}" + (f" {iss.index.min().date()}..{iss.index.max().date()}" if len(iss) else "")
@@ -109,7 +109,7 @@ def epoch_aligned(con) -> None:
         if m:
             # rewards FOR epoch E are distributed (minted) at the start of epoch E+1
             minted[int(m.group(1)) + 1] = (_num(m.group(3)), _num(m.group(2)))
-    print(f"\n[B] epoch-aligned: implied = sum of rewards distributed at each epoch start in (e0, e1] - (S1 - S0)")
+    print("\n[B] epoch-aligned: implied = sum of rewards distributed at each epoch start in (e0, e1] - (S1 - S0)")
     print(f"  run log: {len(reads)} supply read(s) with a slot; EpochRewards read for {len(minted)} epoch start(s)"
           + (f" ({min(minted)}..{max(minted)})" if minted else ""))
     reads = [x for x in reads if x[1] % SLOTS_PER_EPOCH >= SETTLED_SLOT_INDEX]
@@ -159,8 +159,8 @@ def epoch_aligned(con) -> None:
             line += (f"; stored burn {ours:,.2f} ({ours / span:,.1f}/day), gap {gap:+.1%} — "
                      + ("within" if abs(gap) <= TOL else "OUTSIDE") + f" ±{TOL:.0%}")
         print(line)
-    print(f"  Judge it once the span from the first read is >= 7 days (8 stored days). A cross-check only: the series "
-          f"stays our DefiLlama-derived leg (R24/R36), never replaced by this.")
+    print("  Judge it once the span from the first read is >= 7 days (8 stored days). A cross-check only: the series "
+          "stays our DefiLlama-derived leg (R24/R36), never replaced by this.")
 
 
 def main() -> int:
@@ -181,4 +181,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    import progress                                    # stdout line-buffered when piped (2026-10-11)
+    progress.line_buffered()
     raise SystemExit(main())

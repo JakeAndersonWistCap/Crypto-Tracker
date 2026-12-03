@@ -69,6 +69,7 @@ from datetime import timedelta
 
 import pandas as pd
 
+import check_offline_items as _coi   # the keccak-checked selectors (tests/test_adapters.py)
 from .base import Http, HttpError, point, tidy, today
 from .wm_stats import DECIMALS, MINT_SELECTOR, TOKEN, WmStats
 
@@ -81,7 +82,8 @@ UA = "token-metrics-check/1.0"
 KOIOS = "https://api.koios.rest/api/v1"
 WMTX_UNIT = "e5a42a1a1d3d1da71b0449663c32798725888d2eb0843c4dabeca05a"
 WMTX_NAME = "576f726c644d6f62696c65546f6b656e58"
-STAKE_TOPICS = ("0x9e71bc8e",)                  # Core: the event a stake emits (87 of 88 inflows, 2026-09-07..12-01)
+# Core: the event a stake emits (87 of 88 inflows, 2026-09-07..12-01): Staked(address,uint256), keccak-checked prefix
+STAKE_TOPICS = (_coi.TOPIC4_STAKED,)
 ZERO = "0x" + "0" * 40
 ALCHEMY_CHAINS = ("base", "bsc", "ethereum")    # fetch.chain.ALCHEMY_HOSTS: base-mainnet, bnb-mainnet, eth-mainnet
 PAGE = 1000                                     # alchemy_getAssetTransfers maxCount (its maximum)
