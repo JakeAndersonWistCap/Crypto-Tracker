@@ -1,0 +1,1166 @@
+{
+ "what": "othub.io (public Metabase dashboard 'OriginTrail') as read on 2026-12-03 ~23:20 UTC, and the Ethereum transactions read on eth.blockscout.com the same evening \u2014 evidence for docs/freeze_origintrail.md section 'othub reconcile and PCA funders (R42b)'. Values are othub's, not ours; nothing here is stored in the workbook.",
+ "othub": {
+  "dashboard": "https://othub.io/public/dashboard/b933de89-fc08-4dc5-824f-d53e8c8f94c3",
+  "robots": "othub.io/robots.txt serves the dashboard's HTML shell (no robots rules); the page carries <meta name=robots content=noindex> (an indexing directive)",
+  "user_agent": "token-metrics-check/1.0",
+  "api": "GET /api/public/dashboard/<uuid>/dashcard/<dashcard>/card/<card> (the page's own data calls)",
+  "network_earnings_trac_monthly": {
+   "2025-12": {
+    "Base": 180459.333335,
+    "Gnosis": 168628.595093,
+    "Neuro": 230071.75821
+   },
+   "2026-01": {
+    "Base": 369151.509494,
+    "Gnosis": 205793.414072,
+    "Neuro": 361759.194692
+   },
+   "2026-02": {
+    "Base": 408169.980468,
+    "Gnosis": 543381.556399,
+    "Neuro": 9780.881068
+   },
+   "2026-03": {
+    "Base": 486484.798563,
+    "Gnosis": 831389.02609,
+    "Neuro": 53.758821
+   },
+   "2026-04": {
+    "Base": 103622.070261,
+    "Gnosis": 261592.23962,
+    "Neuro": 10.532314
+   },
+   "2026-05": {
+    "Base": 1.022833,
+    "Gnosis": 0.0,
+    "Neuro": 0.0
+   },
+   "2026-06": {
+    "Base": 71190.301505,
+    "Gnosis": 220726.177647,
+    "Neuro": 0.0
+   },
+   "2026-07": {
+    "Base": 344574.461188,
+    "Gnosis": 947230.011505,
+    "Neuro": 0.0
+   },
+   "2026-08": {
+    "Base": 344579.645479,
+    "Gnosis": 947257.17672,
+    "Neuro": 0.0
+   },
+   "2026-09": {
+    "Base": 333337.628959,
+    "Gnosis": 916666.735814,
+    "Neuro": 0.0
+   },
+   "2026-10": {
+    "Base": 344465.954661,
+    "Gnosis": 947222.293674,
+    "Neuro": 0.0
+   },
+   "2026-11": {
+    "Base": 333338.706006,
+    "Gnosis": 916666.735814,
+    "Neuro": 0.0
+   },
+   "2026-12": {
+    "Base": 33333.461769,
+    "Gnosis": 91666.673581,
+    "Neuro": 0.0
+   }
+  },
+  "trac_spent_on_asset_publishing_monthly": {
+   "2025-12": {
+    "Base": 180459.333335,
+    "Gnosis": 168628.595093,
+    "Neuro": 230071.75821
+   },
+   "2026-01": {
+    "Base": 369151.509494,
+    "Gnosis": 205793.414072,
+    "Neuro": 361759.194692
+   },
+   "2026-02": {
+    "Base": 408169.980468,
+    "Gnosis": 543381.556399,
+    "Neuro": 9780.881068
+   },
+   "2026-03": {
+    "Base": 486484.798563,
+    "Gnosis": 831389.02609,
+    "Neuro": 53.758821
+   },
+   "2026-04": {
+    "Base": 103622.070261,
+    "Gnosis": 261592.23962,
+    "Neuro": 10.532314
+   },
+   "2026-05": {
+    "Base": 1.022833,
+    "Gnosis": 0.0,
+    "Neuro": 0.0
+   },
+   "2026-06": {
+    "Base": 9.810719,
+    "Gnosis": 8.575797,
+    "Neuro": 0.0
+   },
+   "2026-07": {
+    "Base": 13923.218895,
+    "Gnosis": 14121.287018,
+    "Neuro": 0.0
+   },
+   "2026-08": {
+    "Base": 157388.415834,
+    "Gnosis": 154861.27877,
+    "Neuro": 0.0
+   },
+   "2026-09": {
+    "Base": 1173.862788,
+    "Gnosis": 1638.64736,
+    "Neuro": 0.0
+   },
+   "2026-10": {
+    "Base": 3924.427858,
+    "Gnosis": 236.679162,
+    "Neuro": 0.0
+   },
+   "2026-11": {
+    "Base": 15680.760396,
+    "Gnosis": 20.042794,
+    "Neuro": 0.0
+   },
+   "2026-12": {
+    "Base": 0.249574,
+    "Gnosis": 15.553387,
+    "Neuro": 0.0
+   }
+  },
+  "network_earnings_trac_daily": {
+   "2026-11-01": {
+    "Base": 11111.144257391,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-02": {
+    "Base": 11111.681566766,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-03": {
+    "Base": 11111.236948016,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-04": {
+    "Base": 11111.352935516,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-05": {
+    "Base": 11111.440423016,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-06": {
+    "Base": 11111.356282391,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-07": {
+    "Base": 11111.193701141,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-08": {
+    "Base": 11111.594576141,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-09": {
+    "Base": 11111.905488641,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-10": {
+    "Base": 11111.329019891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-11": {
+    "Base": 11111.289241766,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-12": {
+    "Base": 11111.225548016,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-13": {
+    "Base": 11111.505729266,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-14": {
+    "Base": 11111.193701141,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-15": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-16": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-17": {
+    "Base": 11111.120960516,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-18": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-19": {
+    "Base": 11111.180069891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-20": {
+    "Base": 11111.280691766,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-21": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-22": {
+    "Base": 11111.177219891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-23": {
+    "Base": 11111.714529266,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-24": {
+    "Base": 11111.575244891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-25": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-26": {
+    "Base": 11111.206216766,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-27": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-28": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-29": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-11-30": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-12-01": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-12-02": {
+    "Base": 11111.111294891,
+    "Gnosis": 30555.557860465
+   },
+   "2026-12-03": {
+    "Base": 11111.239179266,
+    "Gnosis": 30555.557860465
+   }
+  },
+  "trac_spent_on_asset_publishing_daily": {
+   "2026-11-01": {
+    "Base": 0.055617187,
+    "Gnosis": 0.07730625
+   },
+   "2026-11-02": {
+    "Base": 0.836076562,
+    "Gnosis": 1.500539062
+   },
+   "2026-11-03": {
+    "Base": 567.633799219,
+    "Gnosis": 0.228705469
+   },
+   "2026-11-04": {
+    "Base": 0.318965625,
+    "Gnosis": 0.438330469
+   },
+   "2026-11-05": {
+    "Base": 1.309921875,
+    "Gnosis": 0.258700781
+   },
+   "2026-11-06": {
+    "Base": 0.522278906,
+    "Gnosis": 0.239315625
+   },
+   "2026-11-07": {
+    "Base": 0.198096094,
+    "Gnosis": 0.2400375
+   },
+   "2026-11-08": {
+    "Base": 0.824350781,
+    "Gnosis": 0.374500781
+   },
+   "2026-11-09": {
+    "Base": 1.233717187,
+    "Gnosis": 0.107076562
+   },
+   "2026-11-10": {
+    "Base": 0.34715625,
+    "Gnosis": 0.257833594
+   },
+   "2026-11-11": {
+    "Base": 0.4131,
+    "Gnosis": 0.185814844
+   },
+   "2026-11-12": {
+    "Base": 0.197671875,
+    "Gnosis": 0.184771875
+   },
+   "2026-11-13": {
+    "Base": 1278.806303906,
+    "Gnosis": 0.1317375
+   },
+   "2026-11-14": {
+    "Base": 0.113770312,
+    "Gnosis": 0.189569531
+   },
+   "2026-11-15": {
+    "Base": 1798.053682031,
+    "Gnosis": 0.014240625
+   },
+   "2026-11-16": {
+    "Base": 2501.960144531,
+    "Gnosis": 2.541496875
+   },
+   "2026-11-17": {
+    "Base": 620.836966406,
+    "Gnosis": 0.761805469
+   },
+   "2026-11-18": {
+    "Base": 533.251167187,
+    "Gnosis": 0.277549219
+   },
+   "2026-11-19": {
+    "Base": 0.305116406,
+    "Gnosis": 1.371351562
+   },
+   "2026-11-20": {
+    "Base": 0.262078125,
+    "Gnosis": 1.860513281
+   },
+   "2026-11-21": {
+    "Base": 0.03020625,
+    "Gnosis": 1.1710875
+   },
+   "2026-11-22": {
+    "Base": 0.108515625,
+    "Gnosis": 1.098773438
+   },
+   "2026-11-23": {
+    "Base": 1.028299219,
+    "Gnosis": 0.946096875
+   },
+   "2026-11-24": {
+    "Base": 0.7526625,
+    "Gnosis": 3.573609375
+   },
+   "2026-11-25": {
+    "Base": 0.02510625,
+    "Gnosis": 0.827878125
+   },
+   "2026-11-26": {
+    "Base": 0.166928906,
+    "Gnosis": 0.050859375
+   },
+   "2026-11-27": {
+    "Base": 4530.7996125,
+    "Gnosis": 0.474482813
+   },
+   "2026-11-28": {
+    "Base": 3840.369084375,
+    "Gnosis": 0.35525625
+   },
+   "2026-11-29": {
+    "Base": 0.0,
+    "Gnosis": 0.275071875
+   },
+   "2026-11-30": {
+    "Base": 0.0,
+    "Gnosis": 0.02848125
+   },
+   "2026-12-01": {
+    "Base": 0.0,
+    "Gnosis": 8.492064844
+   },
+   "2026-12-02": {
+    "Base": 0.012276562,
+    "Gnosis": 5.0122125
+   },
+   "2026-12-03": {
+    "Base": 0.237297656,
+    "Gnosis": 2.049110156
+   }
+  },
+  "network_earnings_trac_daily_block_start": {
+   "2026-04-06": {
+    "Base": 6986.419044,
+    "Gnosis": 44057.249892
+   },
+   "2026-04-07": {
+    "Base": 10832.03248,
+    "Gnosis": 38709.618427
+   },
+   "2026-04-08": {
+    "Base": 7728.057567,
+    "Gnosis": 18387.954437
+   },
+   "2026-04-09": {
+    "Base": 0.978824,
+    "Gnosis": 1.279826
+   },
+   "2026-04-10": {
+    "Base": 0.080614,
+    "Gnosis": 0.0
+   },
+   "2026-06-20": {
+    "Base": 0.085554,
+    "Gnosis": 0.0
+   },
+   "2026-06-21": {
+    "Base": 0.069965,
+    "Gnosis": 0.0
+   },
+   "2026-06-22": {
+    "Base": 0.0,
+    "Gnosis": 231.481486
+   },
+   "2026-06-23": {
+    "Base": 2893.518587,
+    "Gnosis": 16435.780083
+   },
+   "2026-06-24": {
+    "Base": 8333.572293,
+    "Gnosis": 27777.823737
+   },
+   "2026-06-25": {
+    "Base": 8333.333517,
+    "Gnosis": 27777.84509
+   },
+   "2026-06-26": {
+    "Base": 8339.803997,
+    "Gnosis": 27783.896459
+   },
+   "2026-06-27": {
+    "Base": 9955.065412,
+    "Gnosis": 29052.677209
+   },
+   "2026-06-28": {
+    "Base": 11111.111295,
+    "Gnosis": 30555.55786
+   },
+   "2026-06-29": {
+    "Base": 11111.111295,
+    "Gnosis": 30555.55786
+   },
+   "2026-06-30": {
+    "Base": 11111.179311,
+    "Gnosis": 30555.55786
+   }
+  },
+  "epochs_network_earnings_and_staking_rewards": {
+   "all": [
+    {
+     "epoch": 23,
+     "start": "2026-11-05",
+     "end": "2026-12-04",
+     "network_earnings_trac": 1208337.930021,
+     "staking_reward_trac": 465255.033003
+    },
+    {
+     "epoch": 22,
+     "start": "2026-10-06",
+     "end": "2026-11-04",
+     "network_earnings_trac": 1250022.29679,
+     "staking_reward_trac": 361087.255788
+    },
+    {
+     "epoch": 21,
+     "start": "2026-09-06",
+     "end": "2026-10-05",
+     "network_earnings_trac": 1250004.123058,
+     "staking_reward_trac": 256935.894635
+    },
+    {
+     "epoch": 20,
+     "start": "2026-08-07",
+     "end": "2026-09-05",
+     "network_earnings_trac": 1250135.438092,
+     "staking_reward_trac": 152774.136008
+    },
+    {
+     "epoch": 19,
+     "start": "2026-07-08",
+     "end": "2026-08-06",
+     "network_earnings_trac": 1250171.327272,
+     "staking_reward_trac": 48596.948955
+    },
+    {
+     "epoch": 18,
+     "start": "2026-06-08",
+     "end": "2026-07-07",
+     "network_earnings_trac": 583584.395147,
+     "staking_reward_trac": 3.698722
+    },
+    {
+     "epoch": 17,
+     "start": "2026-05-09",
+     "end": "2026-06-07",
+     "network_earnings_trac": 1.405609,
+     "staking_reward_trac": 0.0
+    },
+    {
+     "epoch": 16,
+     "start": "2026-04-09",
+     "end": "2026-05-08",
+     "network_earnings_trac": 69.16827,
+     "staking_reward_trac": 0.0
+    },
+    {
+     "epoch": 15,
+     "start": "2026-03-10",
+     "end": "2026-04-08",
+     "network_earnings_trac": 1460977.492857,
+     "staking_reward_trac": 530169.677449
+    }
+   ],
+   "Gnosis": [
+    {
+     "epoch": 23,
+     "start": "2026-11-05",
+     "end": "2026-12-04",
+     "network_earnings_trac": 886111.177953,
+     "staking_reward_trac": 341725.288367
+    },
+    {
+     "epoch": 22,
+     "start": "2026-10-06",
+     "end": "2026-11-04",
+     "network_earnings_trac": 916666.735814,
+     "staking_reward_trac": 265336.393715
+    },
+    {
+     "epoch": 21,
+     "start": "2026-09-06",
+     "end": "2026-10-05",
+     "network_earnings_trac": 916666.735814,
+     "staking_reward_trac": 188964.115808
+    },
+    {
+     "epoch": 20,
+     "start": "2026-08-07",
+     "end": "2026-09-05",
+     "network_earnings_trac": 916666.735814,
+     "staking_reward_trac": 112579.580017
+    },
+    {
+     "epoch": 19,
+     "start": "2026-07-08",
+     "end": "2026-08-06",
+     "network_earnings_trac": 916709.281348,
+     "staking_reward_trac": 36183.463106
+    },
+    {
+     "epoch": 18,
+     "start": "2026-06-08",
+     "end": "2026-07-07",
+     "network_earnings_trac": 434615.138012,
+     "staking_reward_trac": 1.886215
+    },
+    {
+     "epoch": 17,
+     "start": "2026-05-09",
+     "end": "2026-06-07",
+     "network_earnings_trac": 0.0,
+     "staking_reward_trac": 0.0
+    },
+    {
+     "epoch": 16,
+     "start": "2026-04-09",
+     "end": "2026-05-08",
+     "network_earnings_trac": 1.279826,
+     "staking_reward_trac": 0.0
+    },
+    {
+     "epoch": 15,
+     "start": "2026-03-10",
+     "end": "2026-04-08",
+     "network_earnings_trac": 965442.792873,
+     "staking_reward_trac": 114521.293636
+    }
+   ],
+   "Base": [
+    {
+     "epoch": 23,
+     "start": "2026-11-05",
+     "end": "2026-12-04",
+     "network_earnings_trac": 322226.752067,
+     "staking_reward_trac": 123529.744637
+    },
+    {
+     "epoch": 22,
+     "start": "2026-10-06",
+     "end": "2026-11-04",
+     "network_earnings_trac": 333355.560976,
+     "staking_reward_trac": 95750.862073
+    },
+    {
+     "epoch": 21,
+     "start": "2026-09-06",
+     "end": "2026-10-05",
+     "network_earnings_trac": 333337.387244,
+     "staking_reward_trac": 67971.778827
+    },
+    {
+     "epoch": 20,
+     "start": "2026-08-07",
+     "end": "2026-09-05",
+     "network_earnings_trac": 333468.702278,
+     "staking_reward_trac": 40194.555991
+    },
+    {
+     "epoch": 19,
+     "start": "2026-07-08",
+     "end": "2026-08-06",
+     "network_earnings_trac": 333462.045924,
+     "staking_reward_trac": 12413.485849
+    },
+    {
+     "epoch": 18,
+     "start": "2026-06-08",
+     "end": "2026-07-07",
+     "network_earnings_trac": 148969.257135,
+     "staking_reward_trac": 1.812507
+    },
+    {
+     "epoch": 17,
+     "start": "2026-05-09",
+     "end": "2026-06-07",
+     "network_earnings_trac": 1.405609,
+     "staking_reward_trac": 0.0
+    },
+    {
+     "epoch": 16,
+     "start": "2026-04-09",
+     "end": "2026-05-08",
+     "network_earnings_trac": 63.023172,
+     "staking_reward_trac": 0.0
+    },
+    {
+     "epoch": 15,
+     "start": "2026-03-10",
+     "end": "2026-04-08",
+     "network_earnings_trac": 495492.871532,
+     "staking_reward_trac": 95316.344025
+    }
+   ]
+  },
+  "publishing_conviction_accounts": [
+   {
+    "chain": "Base",
+    "account_id": 1,
+    "create_wallet": "0x4136f948998E73abfe079632461e49443BA197e3",
+    "current_owner": "0x2409d90cC7A486730F176fff4cA7C20F1Ed6c1a5",
+    "primary_node": "DMaaST (id=61)",
+    "committed_trac": 1000000.056165,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 84260.824111,
+    "trac_from_epoch_consumed": 416666.690069,
+    "trac_from_epoch_wasted": 332405.865958,
+    "trac_knowledge_value_market_rate": 337043.296444,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Base",
+    "account_id": 2,
+    "create_wallet": "0xbBE5eF8eC201677BBe3e4FAAbE73556b84a6eA13",
+    "current_owner": "0xbBE5eF8eC201677BBe3e4FAAbE73556b84a6eA13",
+    "primary_node": "EG - Luigi (id=63)",
+    "committed_trac": 1000000.009996,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 76.595184,
+    "trac_from_epoch_consumed": 416666.925724,
+    "trac_from_epoch_wasted": 416590.330539,
+    "trac_knowledge_value_market_rate": 306.380738,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Base",
+    "account_id": 3,
+    "create_wallet": "0x08bAcb6d0aBe9e470eeA4513D6889c0d39cA587d",
+    "current_owner": "0x08bAcb6d0aBe9e470eeA4513D6889c0d39cA587d",
+    "primary_node": "umanitek (id=62)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 22930.714109,
+    "trac_from_epoch_consumed": 425038.592041,
+    "trac_from_epoch_wasted": 402107.877932,
+    "trac_knowledge_value_market_rate": 91722.856437,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Base",
+    "account_id": 4,
+    "create_wallet": "0xde25B73A7bDB51A0a6eCfC7FcDf45B8FBeB08b8e",
+    "current_owner": "0x2e1eedcE7976387d1D6D38f98Be358c014641D08",
+    "primary_node": "SBB (id=60)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 84526.306465,
+    "trac_from_epoch_consumed": 416666.666667,
+    "trac_from_epoch_wasted": 332140.360202,
+    "trac_knowledge_value_market_rate": 338105.225859,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-27",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 1,
+    "create_wallet": "0x874d218e6d28534D7aF5Ff97674BE65EDa375b18",
+    "current_owner": "0x2B81A8235036ccd5393d824B3AbF29cdeF5BDB8a",
+    "primary_node": "Oliwav (id=63)",
+    "committed_trac": 1000000.040135,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 6.172495,
+    "trac_from_epoch_consumed": 416670.358532,
+    "trac_from_epoch_wasted": 416664.186037,
+    "trac_knowledge_value_market_rate": 24.689981,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-22",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 2,
+    "create_wallet": "0x60293A2dbd32e7423c41bdbd0d6872f74331a9b2",
+    "current_owner": "0xbb772e0AaC9DeDe3a257861Af0A146f2Aec508EA",
+    "primary_node": "Anacreon (id=62)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 7.713921,
+    "trac_from_epoch_consumed": 416671.580217,
+    "trac_from_epoch_wasted": 416663.866296,
+    "trac_knowledge_value_market_rate": 30.855684,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-22",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 3,
+    "create_wallet": "0xF8499CEA484178EEC6f54c307F71c10480ADc985",
+    "current_owner": "0x449912213dF7DED45ED0E63055267C26D6AD38bC",
+    "primary_node": "Rhodia (id=65)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 84516.847455,
+    "trac_from_epoch_consumed": 416671.471978,
+    "trac_from_epoch_wasted": 332154.624522,
+    "trac_knowledge_value_market_rate": 338067.389822,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 4,
+    "create_wallet": "0x112c553d431E9581d70C0C3F9d284eBEe64fF08B",
+    "current_owner": "0x49c3D3fDCc19E0A879791F034f947c9D6dbA4Bc5",
+    "primary_node": "luna_lander (id=66)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 6.637795,
+    "trac_from_epoch_consumed": 416670.258201,
+    "trac_from_epoch_wasted": 416663.620406,
+    "trac_knowledge_value_market_rate": 26.551181,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 5,
+    "create_wallet": "0x48ED67C359E46D6AD9173de87D6e7f45B56de3A0",
+    "current_owner": "0x9db9f1cB175e1673336EBe68ea964B9ec97B5948",
+    "primary_node": "Helicon (id=67)",
+    "committed_trac": 1000000.049513,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 37.247648,
+    "trac_from_epoch_consumed": 416669.906834,
+    "trac_from_epoch_wasted": 416632.659186,
+    "trac_knowledge_value_market_rate": 148.990594,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 6,
+    "create_wallet": "0xf19FdC795C314f1934210c5e60c0703C16866F7B",
+    "current_owner": "0xeB94d71F7F60D7481f03d11E4952FD09881b4d90",
+    "primary_node": "Terminus (id=64)",
+    "committed_trac": 1000000.021789,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 84556.666439,
+    "trac_from_epoch_consumed": 416671.684714,
+    "trac_from_epoch_wasted": 332115.018275,
+    "trac_knowledge_value_market_rate": 338226.665756,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 7,
+    "create_wallet": "0x22602fD384233b740d0B868D17953DE573C10527",
+    "current_owner": "0x22602fD384233b740d0B868D17953DE573C10527",
+    "primary_node": "Trace Labs Node 7 (id=71)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 0.0,
+    "trac_from_epoch_consumed": 416666.666667,
+    "trac_from_epoch_wasted": 416666.666667,
+    "trac_knowledge_value_market_rate": 0.0,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 8,
+    "create_wallet": "0xc84590E61Bb37dBAfABb3FB14a314d7082Ff3738",
+    "current_owner": "0xc84590E61Bb37dBAfABb3FB14a314d7082Ff3738",
+    "primary_node": "Decentralized Science (id=70)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 1703.639138,
+    "trac_from_epoch_consumed": 416666.666667,
+    "trac_from_epoch_wasted": 414963.027529,
+    "trac_knowledge_value_market_rate": 6814.55655,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 9,
+    "create_wallet": "0x3077F103BD9a7690c88767f6c073f286BD232317",
+    "current_owner": "0x3077F103BD9a7690c88767f6c073f286BD232317",
+    "primary_node": "cosmo_cluster (id=68)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 15.962723,
+    "trac_from_epoch_consumed": 416667.116264,
+    "trac_from_epoch_wasted": 416651.15354,
+    "trac_knowledge_value_market_rate": 63.850894,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 10,
+    "create_wallet": "0xAF82F4EBc770B3D1938C1EE331DAD7B22E7A89c5",
+    "current_owner": "0xAF82F4EBc770B3D1938C1EE331DAD7B22E7A89c5",
+    "primary_node": "saturn_station (id=69)",
+    "committed_trac": 1000000.0,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 0.0,
+    "trac_from_epoch_consumed": 416666.666667,
+    "trac_from_epoch_wasted": 416666.666667,
+    "trac_knowledge_value_market_rate": 0.0,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-23",
+    "account_expiration_date": "2027-07-03"
+   },
+   {
+    "chain": "Gnosis",
+    "account_id": 11,
+    "create_wallet": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "current_owner": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "primary_node": "Cinna (id=72)",
+    "committed_trac": 1000000.71833,
+    "top_up_sum": 0.0,
+    "trac_from_epoch_spent_on_pubs": 0.0,
+    "trac_from_epoch_consumed": 416666.965971,
+    "trac_from_epoch_wasted": 416666.965971,
+    "trac_knowledge_value_market_rate": 0.0,
+    "discount_bps": 7500,
+    "created_at_epoch": 18,
+    "expires_at_epoch": 31,
+    "account_create_date": "2026-06-27",
+    "account_expiration_date": "2027-07-03"
+   }
+  ],
+  "publishing_conviction_accounts_totals": {
+   "committed_trac": 15000000.895928,
+   "top_up_sum": 0.0,
+   "trac_from_epoch_spent_on_pubs": 362645.327483,
+   "trac_from_epoch_consumed": 6258398.217213,
+   "trac_from_epoch_wasted": 5895752.889727,
+   "trac_knowledge_value_market_rate": 1450581.30994
+  }
+ },
+ "ethereum_evidence": {
+  "source": "eth.blockscout.com API v2 (robots.txt: Allow: /), read 2026-12-03",
+  "rows": [
+   {
+    "time": "2026-04-23T08:25:35.000000Z",
+    "tx": "0x08eb0d01e93814cc2067443f20730e124290e79b2008e8965b157ce7c99242d1",
+    "from": "0x599C59081d9B673BBDdAfbc933B669aA84eA3eE1",
+    "to": "0x60293A2dbd32e7423c41bdbd0d6872f74331a9b2",
+    "eth": 0.02,
+    "method": null,
+    "note": "Gnosis PCA #2 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-23T08:32:47.000000Z",
+    "tx": "0x49d5e40c8f10679e3e21ab2f18a7481ce32b7d1bb1c06a0ec12f6bd5788a96e1",
+    "from": "0x60293A2dbd32e7423c41bdbd0d6872f74331a9b2",
+    "to": "0xaA7a9CA87d3694B5755f213B5D04094b8d0F0A6F",
+    "eth": 0.0,
+    "method": "approve",
+    "note": "Gnosis PCA #2 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-23T08:33:23.000000Z",
+    "tx": "0x43b87e67a8011d31b75734c87329cb06f3d377fe2f6b9c81f0a0a12972e40e79",
+    "from": "0x60293A2dbd32e7423c41bdbd0d6872f74331a9b2",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "eth": 0.0,
+    "method": "relayTokens",
+    "note": "Gnosis PCA #2 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-22T20:03:47.000000Z",
+    "tx": "0x6dad011cf91070f3f14c3674979e307ac05cafdc5064944b09572ad34592c815",
+    "from": "0xd803472c47a87D7B63E888DE53f03B4191B846a8",
+    "to": "0x60293A2dbd32e7423c41bdbd0d6872f74331a9b2",
+    "trac": 842793.5599999999,
+    "method": "aggregate3",
+    "note": "Gnosis PCA #2 minter: TRAC transfer"
+   },
+   {
+    "time": "2026-04-23T08:33:23.000000Z",
+    "tx": "0x43b87e67a8011d31b75734c87329cb06f3d377fe2f6b9c81f0a0a12972e40e79",
+    "from": "0x60293A2dbd32e7423c41bdbd0d6872f74331a9b2",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "trac": 842793.5599999999,
+    "method": "relayTokens",
+    "note": "Gnosis PCA #2 minter: TRAC transfer"
+   },
+   {
+    "time": "2026-04-23T08:26:11.000000Z",
+    "tx": "0x73312339ebf2a67ac11a7e3f11774cf525d3749f2a0e43554dc3612b4177fffc",
+    "from": "0x599C59081d9B673BBDdAfbc933B669aA84eA3eE1",
+    "to": "0xF8499CEA484178EEC6f54c307F71c10480ADc985",
+    "eth": 0.02,
+    "method": null,
+    "note": "Gnosis PCA #3 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-23T08:35:59.000000Z",
+    "tx": "0x4c24668f794455aeae14ad36bbadbf5e68b8e0743632f70a7b05624be4b695d4",
+    "from": "0xF8499CEA484178EEC6f54c307F71c10480ADc985",
+    "to": "0xaA7a9CA87d3694B5755f213B5D04094b8d0F0A6F",
+    "eth": 0.0,
+    "method": "approve",
+    "note": "Gnosis PCA #3 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-23T08:37:35.000000Z",
+    "tx": "0x289df9a5a8f04e4e95f4bf171301e86bd25ca414945ba46e098e71894edf63a7",
+    "from": "0xF8499CEA484178EEC6f54c307F71c10480ADc985",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "eth": 0.0,
+    "method": "relayTokens",
+    "note": "Gnosis PCA #3 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-22T16:50:47.000000Z",
+    "tx": "0x19d8bfffe7a5209f5cd13b92eefeef5fa0e1649d6fbb6c6db05805fe39cc69ce",
+    "from": "0xd803472c47a87D7B63E888DE53f03B4191B846a8",
+    "to": "0xF8499CEA484178EEC6f54c307F71c10480ADc985",
+    "trac": 706144.03359,
+    "method": "aggregate3",
+    "note": "Gnosis PCA #3 minter: TRAC transfer"
+   },
+   {
+    "time": "2026-04-23T08:37:35.000000Z",
+    "tx": "0x289df9a5a8f04e4e95f4bf171301e86bd25ca414945ba46e098e71894edf63a7",
+    "from": "0xF8499CEA484178EEC6f54c307F71c10480ADc985",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "trac": 706144.03359,
+    "method": "relayTokens",
+    "note": "Gnosis PCA #3 minter: TRAC transfer"
+   },
+   {
+    "time": "2026-04-23T08:26:35.000000Z",
+    "tx": "0xd2d6b1460692d41e3e48768c111717617d2f0a0c32adc1e9bf43e588beb17249",
+    "from": "0x599C59081d9B673BBDdAfbc933B669aA84eA3eE1",
+    "to": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "eth": 0.02,
+    "method": null,
+    "note": "Gnosis PCA #11 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-05-08T20:08:47.000000Z",
+    "tx": "0xcfc439f6ac3b10ccbecaa925cc898c168e23b38e93d4ae6c2110b1e0df9d172d",
+    "from": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "to": "0xaA7a9CA87d3694B5755f213B5D04094b8d0F0A6F",
+    "eth": 0.0,
+    "method": "approve",
+    "note": "Gnosis PCA #11 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-05-08T20:09:35.000000Z",
+    "tx": "0xa91902c743874ae7bd8e82adf1497a7bacb8823832d927eec9596b57cd37d314",
+    "from": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "eth": 0.0,
+    "method": "relayTokens",
+    "note": "Gnosis PCA #11 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-06-27T11:56:11.000000Z",
+    "tx": "0x34b596d9b35ce18c57876bcf438711472eba8446e7457341e5882dc1edd5c271",
+    "from": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "to": "0xa344DC0213f9AC1b0a4970e4F4f0F26c38e49565",
+    "eth": 0.01,
+    "method": null,
+    "note": "Gnosis PCA #11 minter: Ethereum transaction"
+   },
+   {
+    "time": "2026-04-22T16:50:47.000000Z",
+    "tx": "0x19d8bfffe7a5209f5cd13b92eefeef5fa0e1649d6fbb6c6db05805fe39cc69ce",
+    "from": "0xd803472c47a87D7B63E888DE53f03B4191B846a8",
+    "to": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "trac": 597311.8501457999,
+    "method": "aggregate3",
+    "note": "Gnosis PCA #11 minter: TRAC transfer"
+   },
+   {
+    "time": "2026-05-08T20:09:35.000000Z",
+    "tx": "0xa91902c743874ae7bd8e82adf1497a7bacb8823832d927eec9596b57cd37d314",
+    "from": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "trac": 597311.8501457999,
+    "method": "relayTokens",
+    "note": "Gnosis PCA #11 minter: TRAC transfer"
+   },
+   {
+    "time": "2026-06-27T11:56:11.000000Z",
+    "tx": "0x34b596d9b35ce18c57876bcf438711472eba8446e7457341e5882dc1edd5c271",
+    "from": "0xb29Ba00514A728119B42898B75b40dBF04d90833",
+    "to": "0xa344DC0213f9AC1b0a4970e4F4f0F26c38e49565",
+    "eth": 0.01,
+    "method": null,
+    "note": "0xa344 (helper of #11's minter): Ethereum transaction"
+   },
+   {
+    "time": "2026-06-27T11:57:11.000000Z",
+    "tx": "0xc354b2acc0f598af94b12ec8a25820f3c58da918ae8ba0b34d376cb7621d1ee7",
+    "from": "0xa344DC0213f9AC1b0a4970e4F4f0F26c38e49565",
+    "to": "0xaA7a9CA87d3694B5755f213B5D04094b8d0F0A6F",
+    "eth": 0.0,
+    "method": "approve",
+    "note": "0xa344 (helper of #11's minter): Ethereum transaction"
+   },
+   {
+    "time": "2026-06-27T11:57:23.000000Z",
+    "tx": "0xcc8455047e3bf625c63a7d71dcd474156942383c04c95f506bd095d444ab50b7",
+    "from": "0xa344DC0213f9AC1b0a4970e4F4f0F26c38e49565",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "eth": 0.0,
+    "method": "relayTokens",
+    "note": "0xa344 (helper of #11's minter): Ethereum transaction"
+   },
+   {
+    "time": "2026-06-27T11:33:59.000000Z",
+    "tx": "0x8ecb0908cad3733d5bf5fd037089b44d6781e6908e3f616a11fcdf15cbc6e25f",
+    "from": "0xd803472c47a87D7B63E888DE53f03B4191B846a8",
+    "to": "0xa344DC0213f9AC1b0a4970e4F4f0F26c38e49565",
+    "trac": 73709.6686605762,
+    "method": "aggregate3",
+    "note": "0xa344 (helper of #11's minter): TRAC transfer"
+   },
+   {
+    "time": "2026-06-27T11:57:23.000000Z",
+    "tx": "0xcc8455047e3bf625c63a7d71dcd474156942383c04c95f506bd095d444ab50b7",
+    "from": "0xa344DC0213f9AC1b0a4970e4F4f0F26c38e49565",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "trac": 73709.6686605762,
+    "method": "relayTokens",
+    "note": "0xa344 (helper of #11's minter): TRAC transfer"
+   },
+   {
+    "time": "2026-05-08T21:03:47.000000Z",
+    "tx": "0xb53444f3e2b3dfd55b1a010b57e1b579d8d27cad7cbbf0f59c238f3fa57f135f",
+    "from": "0xd803472c47a87D7B63E888DE53f03B4191B846a8",
+    "to": "0x599C59081d9B673BBDdAfbc933B669aA84eA3eE1",
+    "trac": 14333.1,
+    "method": "aggregate3",
+    "note": "0x599c: TRAC transfer on 2026-05-08"
+   },
+   {
+    "time": "2026-05-08T21:09:59.000000Z",
+    "tx": "0x9f801f3f914de3ba184fabc34f6b587246172790f398b099922f67fbf413afb0",
+    "from": "0x599C59081d9B673BBDdAfbc933B669aA84eA3eE1",
+    "to": "0x88ad09518695c6c3712AC10a214bE5109a655671",
+    "trac": 16033.498,
+    "method": "relayTokens",
+    "note": "0x599c: TRAC transfer on 2026-05-08"
+   }
+  ]
+ }
+}
