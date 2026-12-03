@@ -3062,7 +3062,7 @@
    "chain:ethereum:token"
   ],
   "OriginTrail|fdv_usd_coingecko": [
-   "probe:fdv_usd"
+   "coingecko"
   ],
   "OriginTrail|fees_usd": [
    "origintrail_chain:trac_publish_fees_tokens*price"
@@ -4596,15 +4596,10 @@
    "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 17444.45565920177
   },
   "OriginTrail": {
-   "A2 | CUSTOMER REVENUE PER TOKEN EMITTED ($/token) \u2014 key ratio": 1.0,
-   "A2 | Customer revenue Q0 ($)": 7.0,
-   "A2 | Emissions to suppliers Q0 (tokens)": 7.0,
    "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902,
    "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 370175.4401610898,
    "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 1.035442061695903e-06,
-   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902,
-   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.004395881707396725,
-   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": 0.004395881707396725
+   "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902
   },
   "Pendle": {
    "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.0,

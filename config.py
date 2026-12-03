@@ -55409,3 +55409,40 @@ _FREEZE3_WHY = ("the freeze (Jake 2026-12-03: 'freeze'): done_check 20 READY, 0 
 for _p, _f in (("World Mobile", "frozen_world_mobile.json"), ("Pyth", "frozen_pyth.json"), ("Aave", "frozen_aave.json")):
     FROZEN_PROJECTS[_p] = {"baseline": f"tests/fixtures/{_f}", "since": "2026-12-03", "why": _FREEZE3_WHY}
     FROZEN_MOVES.setdefault(_p, {})
+
+# =====================================================================================================================
+# FREEZE — FINISH (Jake 2026-12-03 evening: decisions 1-3 on OriginTrail's guard lines after the re-dump b056cbc)
+# =====================================================================================================================
+# (2) MAX SUPPLY STAYS COINGECKO-ONLY BY DESIGN (TRAC is fixed at 500,000,000; max_supply is a tier-1 series for every
+# project, METRICS["max_supply"]["tiers"] == [1]). The guard baseline's point, chain:ethereum:TracToken.TOTAL_NUM_TOKENS(),
+# came from the public-chain dumper (fetch/origintrail.py --dump) that built the earlier fixture; the live pipeline has
+# no such reader and none is added. Declared as the series' handover: the dumper's read, then CoinGecko's (both 500M).
+PROJECT_BY_NAME["OriginTrail"].setdefault("series_handover", {})["max_supply"] = {
+    "ordered_points": ("chain:ethereum:TracToken.TOTAL_NUM_TOKENS()", "coingecko"),
+    "why": "max supply is CoinGecko-only by design (tier 1); the chain read came from the public-chain dumper that built "
+           "the earlier fixture (TOTAL_NUM_TOKENS() = 500,000,000, the same figure)",
+    "composition_change": "none: both 500,000,000",
+    "declared": "2026-12-03", "decided": "Jake 2026-12-03 (freeze finish, decision 2)"}
+# (1) and (3) are edits of tests/fixtures/guard_baseline.json, recorded here:
+#   (3) OriginTrail|fdv_usd_coingecko: the probe placeholder (probe:fdv_usd) -> the real basis (coingecko), as Ether.fi's
+#       programmatic_buyback_tokens this morning (decision 1 of the freeze).
+#   (1) FIVE OriginTrail headlines re-baselined (removed from the baseline's values) as LOST, NOT RECOVERABLE — data, not
+#       a code change: the fee and reward flows in the live store start 2026-11-02, and the keyless Base RPCs serve about
+#       31 days of logs, so 2026-09-14..10-13 cannot be re-read. A2 Customer revenue Q0, A2 Emissions to suppliers Q0,
+#       A2 CUSTOMER REVENUE PER TOKEN EMITTED, CP HOLDER VALUE YIELD, CP NET HOLDER YIELD.
+#       NOT re-baselined: the four FREE FLOAT headlines (A2 FREE FLOAT, A2 FREE FLOAT ÷ ARR, A2 SUPPLY TRAJECTORY, CP FREE
+#       FLOAT). Their cause is not the flows: the dump holds no circulating reading and no locked_tokens reading on
+#       2026-10-13. Both are recoverable (CoinGecko's past-day circulating; Base and Gnosis public RPCs serve state at
+#       those blocks), so "not recoverable" would be untrue — Jake decides (docs/r42_laptop_block.md, freeze finish).
+GUARD_REBASELINE_RECORD = {
+    ("OriginTrail", "headlines"): {"lines": ("A2 | Customer revenue Q0 ($)", "A2 | Emissions to suppliers Q0 (tokens)",
+                                             "A2 | CUSTOMER REVENUE PER TOKEN EMITTED ($/token) — key ratio",
+                                             "CP | HOLDER VALUE YIELD", "CP | NET HOLDER YIELD"),
+                                   "why": "lost, not recoverable: flows from 2026-11-02; keyless Base logs ~31 days",
+                                   "decided": "Jake 2026-12-03 (freeze finish, decision 1)"},
+    ("OriginTrail", "fdv_usd_coingecko"): {"was": "probe:fdv_usd", "now": "coingecko",
+                                           "decided": "Jake 2026-12-03 (freeze finish, decision 3)"},
+    ("Ether.fi", "programmatic_buyback_tokens"): {"was": "probe:programmatic_buyback_tokens",
+                                                  "now": "explorer:programmatic_buyback_inflow",
+                                                  "decided": "Jake 2026-12-03 (freeze, decision 1; R7C precedent)"},
+}
