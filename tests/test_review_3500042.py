@@ -157,6 +157,9 @@ def test_archive_not_written_line_carries_a_refusal_reason():
 def test_sanity_exit_status_ignores_parked_projects(monkeypatch, capsys):
     import sanity
     import build_workbook as bw
+    # R37 / R38b (Jake 2026-11-30): World Mobile is unparked — parked here for the test only (config.CREDIBILITY_PARKED)
+    assert "World Mobile" not in config.CREDIBILITY_PARKED
+    monkeypatch.setattr(config, "CREDIBILITY_PARKED", {"World Mobile": "parked for this test"})
     monkeypatch.setattr(sanity, "check_workbook", lambda p: [("World Mobile", "x", "parked hit")])
     assert sanity.main(["--workbook", "w.xlsx"]) == 0
     out = capsys.readouterr().out

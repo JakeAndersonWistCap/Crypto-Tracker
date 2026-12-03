@@ -55311,3 +55311,45 @@ DECLARED_NA_REASONS["OriginTrail"] = [e for e in DECLARED_NA_REASONS.get("Origin
 ZERO_NEW_SUPPLY["OriginTrail"]["why"] = ZERO_NEW_SUPPLY["OriginTrail"]["why"].replace(
     "Staker rewards are paid from publishing fees, not minted",
     "Staker rewards are not minted: they are paid from the reward pool (publishers' fees + the PCA schedule, R41)")
+
+# =====================================================================================================================
+# FREEZE — WM (2026-12-03). The insider-share cells of World Mobile (R38b), OriginTrail (R39) and Pyth (R39) ran past the
+# shown-cell bound (INSIDER_SHARE_ROUTES cell <= 240 characters, tests/test_round_g.py G2.11; <= 255, G17-2a): 382, 475
+# and 473 characters. Each cell keeps its code and date first (done_check reads the date from what is shown) and its
+# meaning; the wallet detail it dropped moves to the route's `checked` text (OriginTrail's route also lacked the
+# stake / checked / docs / needed fields every route carries — added from its R39 text).
+# =====================================================================================================================
+_FRZWM_WM_PROPOSED = ("an issuer wallet list is PROPOSED in docs/r37_world_mobile.md § R38b (the two 2-of-3 multisigs, the "
+                      "signer group, the buyback Safe and contract, the recovery minter and its self-mint recipients), "
+                      "not wired")
+INSIDER_SHARE_ROUTES["World Mobile"]["checked"] = _FRZWM_WM_PROPOSED
+INSIDER_SHARE_ROUTES["World Mobile"]["cell"] = (
+    INSIDER_LIST_NEEDED + _WM_FEED_DATE + " — a proposed issuer wallet list (docs/r37_world_mobile.md § R38b) is not "
+    "wired; needed: Jake's decision, then those wallets crossed with the stakers")
+INSIDER_SHARE_ROUTES["OriginTrail"].update({
+    "stake": "TRAC staked in StakingStorage + ConvictionStakingStorage (Base, Gnosis)",
+    "checked": "no first-party OriginTrail / Trace Labs insider wallet list; the Trace Labs-linked wallets traced in "
+               "R37/R38 (the Hub multisig signer 0x599c…3ee1, the treasury chain 0x3868… -> 0x5624… -> 0x23f0…, the "
+               "PCA minters and owners) are not a declared list",
+    "docs": "none naming OriginTrail / Trace Labs insider wallets",
+    "needed": "Jake's decision on the traced wallets, then those wallets crossed with the stakers",
+    "cell": INSIDER_LIST_NEEDED + _TRAC_LIST_DATE + " — no first-party Trace Labs insider list (R37/R38's traced "
+            "wallets are not one); needed: Jake's decision, then those crossed with the stakers"})
+INSIDER_SHARE_ROUTES["Pyth"]["checked"] = (
+    "the issuer-side wallets on file (DAO Treasury, Community Council, Douro Labs' paying wallet and the PPR wallet, the "
+    "two INFERRED funders, the Council vault: RULE_IN Pyth), not crossed with stake owners; no primary source names "
+    "the genesis lockup's 379 holders as insiders")
+INSIDER_SHARE_ROUTES["Pyth"]["cell"] = (
+    INSIDER_LIST_NEEDED + _PYTH_DECISION_DATE + " — issuer-side wallets on file (RULE_IN Pyth), not crossed "
+    "with stake owners; needed: Jake's list, then the pyth_chain position owners crossed with it")
+# Aave's buyback destination (the defect is in PROJECTS' Aave entry, `"buyback_destination": "distribute",   # to
+# stakers — NOT in dispute`, written before R22): R22 read on chain that the bought AAVE was never sent to the stakers'
+# reward vault (the Ecosystem Reserve) — it is held on the AFC Safe (AIP 449: "AAVE acquired via BuyBacks to be held on
+# the AFC SAFE"; docs/r22_aave.md § 2), which HELD_BUYBACK_FLOAT["Aave"] (R22) already takes off the float and
+# ARCHETYPE_OFF["Aave"][4] calls "bought AAVE held". The split now says so: held 100%. Holder value (retired +
+# distributed) is unchanged; the buys after the pause are 0 (19 Apr 2026).
+BUYBACK_DESTINATION_SHARES["Aave"] = [
+    {"from": None, "burn": 0.0, "hold": 1.0, "distribute": 0.0, "verified": True,
+     "source": _R22 + ": on chain (aave_chain, 2026-11-25) the swap-venue fills go to the Collector and are swept to the "
+               "AFC Safe (supplied as aAAVE), never to the Ecosystem Reserve; AIP 449 (Feb 2026): 'AAVE acquired via "
+               "BuyBacks to be held on the AFC SAFE' (docs/r22_aave.md)"}]

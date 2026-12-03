@@ -81,8 +81,8 @@ def test_projects_not_on_the_list_keep_their_tags():
         elif p["name"] not in JAKE_TAGS:
             assert p["archetypes"] == config.ARCHETYPES_BEFORE_R20[p["name"]], p["name"]
     assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [1]                  # R22: active again, tags unchanged
-    assert config.PROJECT_BY_NAME["World Mobile"]["archetypes"] == [2, 3]        # parked
-    assert reader.parked_reason("World Mobile")
+    assert config.PROJECT_BY_NAME["World Mobile"]["archetypes"] == [2, 3]        # tags unchanged
+    assert reader.parked_reason("World Mobile") == ""     # R37 / R38b (Jake 2026-11-30): unparked, READY
     assert 1 not in config.PROJECT_BY_NAME["Chainlink"]["archetypes"] and 1 in config.ARCHETYPE_OFF["Chainlink"]
     assert 2 not in config.PROJECT_BY_NAME["Morpho"]["archetypes"]
 
@@ -128,7 +128,10 @@ def test_a_retag_moves_no_series():
 def test_the_status_labels():
     # R21 (Jake 2026-11-25, F4): labelled by evidence (was "paused", "paused", "off")
     assert config.ARCHETYPE_STATUS == {"Fluid": {3: "paused, no restart condition stated"},
-                                       "Ether.fi": {3: "not executing since 1 Apr"}, "Morpho": {3: "off"}}
+                                       "Ether.fi": {3: "not executing since 1 Apr"}, "Morpho": {3: "off"},
+                                       # R22 (Jake 2026-11-25, Aave on-chain first): ARFC pause effective 19 Apr 2026;
+                                       # the label clears itself when a buy is stored (config.STATUS_CLEARS_ON_BUYS)
+                                       "Aave": {3: "paused since 19 Apr 2026"}}
     assert config.archetype_status("Fluid", 3).startswith("paused") and config.archetype_status("Morpho", 3) == "off"
     assert config.archetype_status("Maple", 3) == "" and config.archetype_status("Fluid", 4) == ""
 
