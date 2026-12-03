@@ -55357,3 +55357,45 @@ _FRZMISC_WM_CIRC.setdefault("status", "not_established")
 _FRZMISC_WM_CIRC.setdefault("why", "no documented non-circulating set: CoinGecko's circulating stays the circulating in "
                                    "use (World Mobile and its stats API publish none of their own, R37); this entry "
                                    "carries the free float's extra lock leg (free_float_lock_extra) only")
+
+
+# =====================================================================================================================
+# FREEZE — FINAL (Jake 2026-12-03: decisions 1-3 on the freeze round; docs/freeze_laptop_block.md has the laptop steps)
+# =====================================================================================================================
+# (1) AAVE — Jake 2026-12-03 decision 3: held 100%. Aave's buyback destination (the defect is in PROJECTS' Aave entry, `"buyback_destination": "distribute",   # to
+# stakers — NOT in dispute`, written before R22): R22 read on chain that the bought AAVE was never sent to the stakers'
+# reward vault (the Ecosystem Reserve) — it is held on the AFC Safe (AIP 449: "AAVE acquired via BuyBacks to be held on
+# the AFC SAFE"; docs/r22_aave.md § 2), which HELD_BUYBACK_FLOAT["Aave"] (R22) already takes off the float and
+# ARCHETYPE_OFF["Aave"][4] calls "bought AAVE held". The split now says so: held 100%. Holder value (retired +
+# distributed) is unchanged; the buys after the pause are 0 (19 Apr 2026).
+BUYBACK_DESTINATION_SHARES["Aave"] = [
+    {"from": None, "burn": 0.0, "hold": 1.0, "distribute": 0.0, "verified": True,
+     "source": _R22 + ": on chain (aave_chain, 2026-11-25) the swap-venue fills go to the Collector and are swept to the "
+               "AFC Safe (supplied as aAAVE), never to the Ecosystem Reserve; AIP 449 (Feb 2026): 'AAVE acquired via "
+               "BuyBacks to be held on the AFC SAFE' (docs/r22_aave.md)"}]
+
+# (2) ORIGINTRAIL — Jake 2026-12-03 decision 2 (option C): the REFUSED TOTAL-SUPPLY READ. The chain tier's OriginTrail
+# `token` read (TRAC.totalSupply() on Ethereum, 0xaA7a…0F0A6F) was skipped on every run — run log "token: address
+# unverified, read skipped" (fetch/chain.py, the verification gate: contracts["token"]["verified"] was None) — so the
+# live store holds no chain:ethereum:token total_supply row at all, and total_supply / max_supply / FDV fell to
+# CoinGecko's figure (the guard's three BASIS lines). The address is checked against the protocol's own docs, through
+# the bridge: docs.origintrail.io/general/contract-addresses (read 2026-12-03, robots.txt allows /) lists Base TRAC
+# 0xa81a52b4dda010896cdd386c7fbdc5cdc835ba23, and that contract's remoteToken() and l1Token() (Base, publicnode, read
+# 2026-12-03) both return 0xaa7a9ca87d3694b5755f213b5d04094b8d0f0a6f — the address on file. The docs list no Ethereum
+# address of their own. Same gate and same fix as Aave's in R40 (ROUND 40 — MISC item 7). From the next run the chain
+# tier stores totalSupply() daily; archive_backfill.py fills the history (it runs through the same gate).
+PROJECT_BY_NAME["OriginTrail"]["contracts"]["token"].update({
+    "verified": "2026-12-03", "provenance": "protocol docs (via the Base bridge)", "confidence": "protocol docs",
+    "source_url": "https://docs.origintrail.io/general/contract-addresses",
+    "note": "docs list Base TRAC 0xa81a52b4…ba23; its remoteToken() / l1Token() = 0xaA7a…0F0A6F (read 2026-12-03)"})
+# ... AND ON-CHAIN FIRST. Verification alone stores nothing new: OriginTrail was not in TOTAL_SUPPLY_ONCHAIN_FIRST, so the
+# tier collision keeps CoinGecko's total (tier 1) and drops the chain read (tier 2) on every live day. The measuring
+# point Jake accepted is the chain's: tests/fixtures/guard_baseline.json holds OriginTrail total_supply and fdv_usd on
+# chain:ethereum:token only (the R24 basis, docs/r24_trac_section.md: "500,000,000 (Ethereum totalSupply; the one
+# supply, never summed over chains) — measured"). So this restores the accepted point, it does not change it: with the
+# laptop's row move (CoinGecko's 11 stored totals -> total_supply_coingecko, as Aave's R40 move) and the archive
+# backfill, total_supply holds one basis, the baseline's. No handover is declared because no stored series changes point.
+TOTAL_SUPPLY_ONCHAIN_FIRST["OriginTrail"] = {
+    "decided_by": "Jake", "decided_on": "2026-12-03",
+    "why": "freeze decision 2 (option C): fix the refused total-supply read; the accepted basis (guard baseline, R24) is "
+           "TRAC.totalSupply() on Ethereum, 500,000,000"}
