@@ -55399,3 +55399,13 @@ TOTAL_SUPPLY_ONCHAIN_FIRST["OriginTrail"] = {
     "decided_by": "Jake", "decided_on": "2026-12-03",
     "why": "freeze decision 2 (option C): fix the refused total-supply read; the accepted basis (guard baseline, R24) is "
            "TRAC.totalSupply() on Ethereum, 500,000,000"}
+
+# (3) THE FREEZE (Jake 2026-12-03: "freeze" — World Mobile, Pyth, Aave; Solana and OriginTrail held: their re-dumps lost
+# history, docs/freeze_laptop_block.md restores it for the next round). Same mechanism as the 14: the snapshot below is
+# written from one build of the dumps at the vintage as-of, and every later change is a declared move.
+_FREEZE3_WHY = ("the freeze (Jake 2026-12-03: 'freeze'): done_check 20 READY, 0 NOT READY on Jake's store at 7d3bbbc; the "
+                "full gate on 7b3e64f: the only failures are the OriginTrail guard lines held for its re-dump and pins "
+                "of decision 2, fixed in this commit")
+for _p, _f in (("World Mobile", "frozen_world_mobile.json"), ("Pyth", "frozen_pyth.json"), ("Aave", "frozen_aave.json")):
+    FROZEN_PROJECTS[_p] = {"baseline": f"tests/fixtures/{_f}", "since": "2026-12-03", "why": _FREEZE3_WHY}
+    FROZEN_MOVES.setdefault(_p, {})
