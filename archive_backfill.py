@@ -137,6 +137,13 @@ def _work(a) -> int:
         print("\nNOT BACKFILLABLE:")
         for n, m, why in no:
             print(f"  {n:<13} {m:<32} {why}")
+        # R42: OriginTrail's staked TRAC is read by its own pass (fetch/origintrail.py), not through `contracts`
+        for p in projects:
+            if p.get("origintrail_chain") and getattr(config, "ORIGINTRAIL_STAKE_ARCHIVE", None):
+                from fetch import origintrail as ot
+                print("\nORIGINTRAIL'S OWN PASS (--run reads it):")
+                for line in ot.stake_backfill(st, p, 0.0, run=False):
+                    print(f"  {line}")
         return 0
 
     # WHICH CHAINS SERVE STATE A YEAR BACK: one eth_getBalance at that day's first block.
@@ -291,6 +298,18 @@ def _work(a) -> int:
         print(f"  Velodrome VELO history {p['name']}: {vw[0]} row(s) written over "
               f"{len({str(r['date'])[:10] for r in rows})} day(s) (12 per day: VELO v2 total, escrow balance, locked, permanent, voting power, tail rate, active period, weekly, issuer liquid; VELO v1 locked, liquid, distributor) "
               f"— {why}")
+    # R42 ORIGINTRAIL'S STAKED TRAC, DAY BY DAY (Jake 2026-12-03, approved; his store held locked_tokens on 2026-12-02
+    # and 12-03 only — the live tier writes one row a day): the live tier's own read (TRAC.balanceOf of the V8
+    # StakingStorage and the V10 ConvictionStakingStorage on Base and Gnosis, each at the address its Hub held at that
+    # block) at each past day's first block, newest first back to the series' start. Same measuring point as the live
+    # rows; never overwrites a stored day; a day any leg cannot be read keeps no row. It has the run's budget from its
+    # own start.
+    for p in projects:
+        if not (p.get("origintrail_chain") and getattr(config, "ORIGINTRAIL_STAKE_ARCHIVE", None)):
+            continue
+        from fetch import origintrail as ot
+        for line in ot.stake_backfill(st, p, a.budget_min * 60):
+            print(f"  {line}")
     if a.near:
         near = config.PROJECT_BY_NAME.get("Near")
         if near and near in projects:

@@ -55446,3 +55446,32 @@ GUARD_REBASELINE_RECORD = {
                                                   "now": "explorer:programmatic_buyback_inflow",
                                                   "decided": "Jake 2026-12-03 (freeze, decision 1; R7C precedent)"},
 }
+
+
+# =====================================================================================================================
+# ROUND 42 — LANE OT (OriginTrail locked tokens: archive backfill)
+# Jake 2026-12-03 (hold OriginTrail, fill the data, it freezes next round), APPROVED: "Wire OriginTrail's locked-token
+# series (TRAC in the V8 and V10 staking storage on Base and Gnosis) into the existing archive backfill. This is the same
+# balance-at-block read the backfill already does for Aave, pointed at new contracts, not a new method. Use the Alchemy
+# key in .env where it serves the chain (never print it). Say which endpoint you use for Gnosis. Cover the full window the
+# baseline needs, not only 2026-10-13." docs/r42_lane_ot.md has the reads, the verification and the laptop commands.
+# WHY: the measuring-point guard's four FREE FLOAT headlines for OriginTrail are lost because Jake's live-store dump
+# (b056cbc) holds locked_tokens on 2026-12-02 and 12-03 only (the live tier, fetch/origintrail.py, writes one row a day
+# and has no history) and no circulating reading around 2026-10-13 (the circulating hole is CoinGecko's past-day
+# catch-up's, no code: `python token_metrics.py --catch-up --project OriginTrail --catch-up-days 60`).
+# WHAT IS WIRED: archive_backfill.py --run calls fetch.origintrail.stake_backfill — the live tier's own read
+# (TRAC.balanceOf of StakingStorage and ConvictionStakingStorage, each at the address its chain's Hub held AT THAT
+# BLOCK) at the first block of each past UTC day, newest first, never an overwrite. The rows carry the live rows' source
+# text + `archive`, so the series keeps its ONE measuring point, origintrail_chain:balanceOf (the guard baseline's
+# basis): no handover is declared because nothing changes point. OriginTrail's `contracts` get no new entry, so the
+# daily chain tier (fetch/chain.py) reads nothing new and cannot write a second locked_tokens row beside the live
+# tier's.
+# ENDPOINTS: Base — BASE_RPC_URL / the Alchemy key in .env first (fetch.chain.rpc_endpoints), then the keyless public
+# ones. Gnosis — https://rpc.gnosischain.com (keyless; it answered eth_call at blocks 455 days back on 2026-12-03),
+# after GNOSIS_RPC_URL if Jake ever sets one: Alchemy is not wired for Gnosis (fetch.chain.ALCHEMY_HOSTS).
+# =====================================================================================================================
+ORIGINTRAIL_STAKE_ARCHIVE = {
+    "days": None,                            # None: the archive's own window (fetch.archive.ARCHIVE_DAYS), back to the series' start
+    "keyless_wait_s": 0.2,                   # seconds between calls on a keyless endpoint (Alchemy is paced by its CU)
+    "decided": "Jake 2026-12-03 (R42: approved, the archive backfill pointed at the four staking storage contracts)",
+}
