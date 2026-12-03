@@ -1622,7 +1622,7 @@ Funding: revenue (the default: the programme documented base)
 | peaq | 2 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Render | 2, 3, 4 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Bittensor | 2 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
-| OriginTrail | 2 | `circulating_supply` | CoinGecko first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
+| OriginTrail | 2 | `circulating_supply` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Aethir | 2, 3, 4 | `circulating_supply_first_party` | on-chain first | none | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `ath_vester_balance_tokens` |
 | Venice AI | 2, 3, 4 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Virtuals | 2 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |

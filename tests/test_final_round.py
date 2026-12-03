@@ -182,10 +182,12 @@ def test_total_supply_on_chain_first_for_the_eight_and_aethir_since_14_oct():
                                                       "Pendle", "Sky", "Aethir", "Hyperliquid", "GEODNET",
                                                       "Uniswap",   # PR1.U5: net of burned UNI
                                                       # R22 (Jake 2026-11-25, approved; Aave's token verified R41)
-                                                      "Aave", "Pyth"}
+                                                      "Aave", "Pyth",
+                                                      # freeze round (Jake 2026-12-03, decision 2): the accepted basis
+                                                      "OriginTrail"}
     assert config.TOTAL_SUPPLY_ONCHAIN_FIRST["Aethir"]["decided_on"] == "2026-10-14"
     for n in config.TOTAL_SUPPLY_ONCHAIN_FIRST:
-        if n == "Pyth":
+        if n in ("Pyth", "OriginTrail"):
             continue                                             # no switch to declare: checked just below
         assert config.declared_handover(n, "total_supply")["ordered_points"][0] == "coingecko"
     # Pyth was on-chain first from its FIRST run (R22): CoinGecko's total was never stored as total_supply (it goes to
@@ -193,6 +195,9 @@ def test_total_supply_on_chain_first_for_the_eight_and_aethir_since_14_oct():
     from real_dump import load
     rows = [r for r in load("Pyth")["metrics"] if r["metric"] in ("total_supply", "total_supply_coingecko")]
     assert config.declared_handover("Pyth", "total_supply") is None
+    # OriginTrail: the accepted basis was the chain's all along (guard baseline, R24); the laptop's row move takes
+    # CoinGecko's stored totals to total_supply_coingecko, so no stored series changes point and none is declared
+    assert config.declared_handover("OriginTrail", "total_supply") is None
     assert {r["source"].split(":")[0] for r in rows if r["metric"] == "total_supply"} == {"pyth_chain"}
     assert {r["source"] for r in rows if r["metric"] == "total_supply_coingecko"} == {"coingecko"}
 

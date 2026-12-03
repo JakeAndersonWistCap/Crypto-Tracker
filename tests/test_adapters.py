@@ -8605,9 +8605,11 @@ def test_the_refused_component_partial_rule_dry_run_is_exactly_one_metric():
     # ("Aave", "total_supply") LEFT this list in R41 (approved): Aave's token contract was verified on chain
     # (contracts["token"]["verified"] = 2026-12-02, R40 item 7 / R41), so its one component is read, not refused.
     assert config.PROJECT_BY_NAME["Aave"]["contracts"]["token"]["verified"]
+    # ("OriginTrail", "total_supply") LEFT it in the freeze round (Jake 2026-12-03, decision 2): TRAC on Ethereum verified
+    # through the documented Base bridge token
+    assert config.PROJECT_BY_NAME["OriginTrail"]["contracts"]["token"]["verified"]
     assert set(no_figure) == {
         ("Aave", "locked_tokens"),
-        ("OriginTrail", "total_supply"),
         ("Venice AI", "buyback_fund_balance"),
     }, f"the all-refused list has moved: {sorted(no_figure)}"
 
@@ -22410,21 +22412,23 @@ def test_history_audit_reads_coingecko_total_supply_as_by_design(tmp_path, monke
     db = str(tmp_path / "m.db")
     store_mod.Store(db)
     conn = sqlite3.connect(db)
-    # OriginTrail's total is not on-chain first (it has a chain total read, so the audit reaches the branch): still BY
-    # DESIGN (it was Aave until R22 made Aave on-chain first, Jake 2026-11-25, approved). Chainlink's is, and since Jake's
+    # Plume's total is not on-chain first (it has a chain total read, so the audit reaches the branch): still BY DESIGN
+    # (it was Aave until R22 made Aave on-chain first, Jake 2026-11-25, approved, then OriginTrail until the freeze round
+    # made OriginTrail on-chain first, Jake 2026-12-03 decision 2). Chainlink's is, and since Jake's
     # decision 6 on 6f8c86c its history is read at past blocks — no longer by design; Aethir joined the on-chain-first
     # set on 2026-10-14 (F3)
     for k in range(21):
-        for name in ("Chainlink", "OriginTrail"):
+        for name in ("Chainlink", "Plume"):
             conn.execute("INSERT INTO metrics VALUES (?,?,?,?,?,?,?)",
                          (str((today() - pd.Timedelta(days=k + 1)).date()), name, "total_supply", 1e9, "coingecko", 1,
                           "x"))
     conn.commit()
     got = {(r[0], r[1]): (r[7], r[8]) for r in ha.rows(db, short_only=False, classify=False)}
-    v, why = got[("OriginTrail", "total_supply")]
+    v, why = got[("Plume", "total_supply")]
     assert v == "BY DESIGN" and why.startswith("BY DESIGN") and "total_supply_gross" in why
-    assert ("OriginTrail", "total_supply") not in {(r[0], r[1]) for r in ha.rows(db, short_only=True, classify=False)}
+    assert ("Plume", "total_supply") not in {(r[0], r[1]) for r in ha.rows(db, short_only=True, classify=False)}
     assert not config.archive_not_by_design("Aave", "total_supply")      # on-chain first (R22): read at past blocks
+    assert not config.archive_not_by_design("OriginTrail", "total_supply")   # on-chain first (freeze, decision 2)
     assert not config.archive_not_by_design("Aethir", "total_supply")
     assert got[("Chainlink", "total_supply")][0] != "BY DESIGN"
     assert not config.archive_not_by_design("Chainlink", "total_supply")
