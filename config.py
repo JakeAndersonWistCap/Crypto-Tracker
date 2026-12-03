@@ -55228,3 +55228,86 @@ for _m in ("revenue_usd", "fees_usd", "customer_revenue_usd"):
 NOT_YET_SPLIT_PENDING["World Mobile"] = (
     "n/a — " + _WM_FEED_DATE + ": World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue "
     "series — checked: " + _R41LEAD_WM_LLAMA + "; the company publishes none per day; " + _WM_FEED)
+
+# =====================================================================================================================
+# ROUND 41 — ORIGINTRAIL (freeze round, Jake 2026-12-03). docs/freeze_origintrail.md. Names prefixed _R41OT_.
+# JAKE'S RULE (2026-12-03): only the REVENUE-FUNDED part of what reaches holders is holder value; anything paid from the
+# treasury or a schedule is SUPPLY (dilution), not holder value.
+# THE EVIDENCE (fixtures/real_origintrail.json, Jake's 2026-12-02 dump; the same 30 days re-read keyless on 2026-12-02,
+# docs/r41_small.md fix 12): the stakers' reward pool on Base + Gnosis is filled by EpochStorageV8
+# TokensAddedToEpochRange from two sources only (the protocol treasury fee is dormant; TRAC mints nothing):
+#   (1) publishers' fees, outside the PCA transactions:      5.334197 TRAC over 2026-11-02..12-01 (all Base; Gnosis 0)
+#   (2) the PCA schedule (PublishingConviction settlements):  334,081.49 TRAC booked to those 30 days (Gnosis; Base's
+#       schedule is not read) — the 15 PCAs = (ii) related-party migrated V8 balance withdrawn by 0x599c (a Hub-owner
+#       signer) and paid on by Trace Labs-linked wallets, (i) probable migrated V8 NeuroWeb balance, (iii) the Trace Labs
+#       treasury top-up of 8,114,258 TRAC (R37/R38). A SCHEDULE in every part; (iii) is treasury.
+#   Claims (StakingV10 RewardsClaimed) in the same 30 days: 360,328.398741 TRAC, all on 2026-11-05.
+# So the revenue-funded part of the claims is at most the fees: 5.334197 / 360,328.398741 = 0.00148%. Wired as the
+# credited share (the existing extra_credit_share hook: credited = claims x share, the rest RECORDED in
+# holder_value_other_usd, never credited). Was 45.205% (R38: (i)+(ii) credited, only (iii) recorded).
+# DILUTION: the schedule-paid claims are supply under the rule, and the unlock leg is not measured (R39), so dilution is
+# not measured: Dilution % of market cap and Net holder yield read n/a BLOCKED with TRAC_LIST_BY (build_workbook
+# _dilution_pending, keyed by UNLOCK_LEG_PENDING for a project with no outflow category) — never holder value yield − 0.
+# =====================================================================================================================
+_R41OT = "R41 freeze (Jake's rule 2026-12-03: only the revenue-funded part is holder value)"
+_R41OT_FEES_TOK = 5.334197               # trac_publish_fees_tokens, 2026-11-02..2026-12-01 (Base 5.334197, Gnosis 0)
+_R41OT_CLAIMS_TOK = 360_328.398741       # trac_staker_rewards_tokens, same days (11-05: Gnosis 265,284.09 + Base 95,044.31)
+_R41OT_PCA_TOK = 334_081.494252          # trac_pca_schedule_tokens, same days (Gnosis; Base's schedule not read)
+_R41OT_SHARE = _R41OT_FEES_TOK / _R41OT_CLAIMS_TOK
+_R41OT_I_ONLY = 265_284.09 * (2_146_249.44 / 11_000_000.93) / _R41OT_CLAIMS_TOK   # if Jake counts (i) as prepaid fees
+PROJECT_BY_NAME["OriginTrail"]["pca_r41"] = {
+    "rule": "Jake 2026-12-03: only the revenue-funded part may count as holder value; treasury- or schedule-paid is supply",
+    "window": "2026-11-02..2026-12-01 (the 30 stored days, fixtures/real_origintrail.json dumped 2026-12-02)",
+    "fees_tokens": _R41OT_FEES_TOK, "claims_tokens": _R41OT_CLAIMS_TOK, "pca_schedule_tokens": _R41OT_PCA_TOK,
+    "credited_share": _R41OT_SHARE,
+    "method": "fees ÷ claims over the window, in TRAC: the claims cannot hold more revenue than the fees paid (an upper "
+              "bound — the node operator fee is taken from the fees first, and the fees are spread over future epochs)",
+    "cross_check": {"fees_over_pool_inflow": _R41OT_FEES_TOK / (_R41OT_FEES_TOK + _R41OT_PCA_TOK),
+                    "r37_q0_fees_over_pool_inflow": 41.38 / (41.38 + 398_774)},
+    "alternative_not_wired": {"i_only_share": _R41OT_I_ONLY,
+                              "why": "if Jake rules the (i) migrated V8 NeuroWeb balance (2,146,249.44 TRAC on Gnosis, "
+                                     "probable, publisher unnamed) a prepaid publishing fee: Gnosis claims x 19.51% = "
+                                     "14.37% of the window's claims; (ii) is Trace Labs-linked and (iii) treasury"},
+    "credited_share_r38": PROJECT_BY_NAME["OriginTrail"]["pca_r38"]["credited_share"],
+    "review": "re-derive at each OriginTrail review from the stored window (fees and claims both move)",
+    "read_on": "2026-12-02", "decided": _R41OT}
+HOLDER_VALUE["OriginTrail"]["extra_credit_share"] = {"trac_staker_rewards_usd": _R41OT_SHARE}
+HOLDER_VALUE["OriginTrail"]["extra_why"] = (
+    f"the rewards that reach TRAC stakers (StakingV10 RewardsClaimed, after the node operator fee; the protocol treasury "
+    f"fee is dormant). The reward pool is filled by publishers' fees and by the Publishing Conviction schedule (R37/R38: "
+    f"migrated V8 balances, part Trace Labs-linked, and an 8.1M TRAC Trace Labs treasury top-up). Jake's rule (R41): only "
+    f"the revenue-funded part is holder value. CREDITED: {_R41OT_SHARE:.5%} = fees {_R41OT_FEES_TOK:,.2f} TRAC ÷ claims "
+    f"{_R41OT_CLAIMS_TOK:,.2f} TRAC over 2026-11-02..2026-12-01 (an upper bound); the schedule-paid rest is supply, "
+    f"recorded, NOT credited (was 45.21%, R38)")
+METRICS["trac_staker_rewards_usd"]["label"] = (
+    "Value paid to TRAC stakers ($ per day) = trac_staker_rewards_tokens x that day's price — paid out of the reward "
+    "pool, which the Publishing Conviction schedule fills almost wholly (R37/R38); HOLDER VALUE credits only the "
+    "revenue-funded share (HOLDER_VALUE extra_credit_share, R41: fees ÷ claims), the rest is supply")
+PAYOUT_ABOVE_ONE["OriginTrail"] = (
+    "Can read a little above 1 — timing. Holder value is the revenue-funded share of the TRAC that reached stakers "
+    f"(fees ÷ claims over 2026-11-02..2026-12-01, {_R41OT_SHARE:.5%}, R41) x the claim day's price; the revenue base is "
+    "the fees x each fee day's price. The claims were paid on 2026-11-05 at a higher price than the fee days' average.")
+for _m in ("holder_value_revenue_usd", "holder_value_other_usd"):
+    SERIES_PENDING[("OriginTrail", _m)] = (
+        f"{_TRAC_LAPTOP_DATE} — {_m} is the view trac_staker_rewards_usd x the credited (revenue-funded) share "
+        f"({_R41OT_SHARE:.5%}, R41); its input trac_staker_rewards_usd: " + _TRAC_LAPTOP)
+NOT_YET_SPLIT_PENDING["OriginTrail"] = (
+    "n/a — " + _TRAC_LIST_DATE + ": OriginTrail's three revenue lines (fees, revenue, holder revenue) are not split: "
+    "fees and revenue are one chain series (publishers' TRAC into the staker reward pool x price, PCA settlements kept "
+    f"out), and the holder line credits only the revenue-funded share of the staker claims ({_R41OT_SHARE:.5%}, R41) — "
+    "the rest is paid from the PCA schedule; no REVENUE_SPLIT route is on file")
+UNLOCK_LEG_PENDING["OriginTrail"] = (
+    _TRAC_LIST_DATE + " — OriginTrail's dilution is not measured: the staker rewards paid from the PCA schedule "
+    "(99.998% of the 30-day claims; Trace Labs treasury top-up and migrated V8 balances) are supply under Jake's R41 "
+    "rule but no outflow category is wired, and TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in wallets "
+    "no first-party list names (the traced Trace Labs treasury chain, R37, released 8,114,259 on 2026-05-08); needed: "
+    "Jake's decision on the issuer wallet set and on the category of the schedule-paid rewards")
+CP_PENDING_TEXT[("OriginTrail", "SUBSIDY COVER")] = (
+    "n/a — " + _TRAC_LIST_DATE + ": the staker rewards paid from the PCA schedule are supply under Jake's R41 rule (a "
+    "supply-side payment to stakers), but no outflow category is wired for them — Jake decides the category")
+# the R36 declaration "TRAC emits nothing ... no supply-side incentive (b)" no longer holds under the rule: dropped
+DECLARED_NA_REASONS["OriginTrail"] = [e for e in DECLARED_NA_REASONS.get("OriginTrail", [])
+                                      if e.get("match") != "no supply-side incentive (b) series on file"]
+ZERO_NEW_SUPPLY["OriginTrail"]["why"] = ZERO_NEW_SUPPLY["OriginTrail"]["why"].replace(
+    "Staker rewards are paid from publishing fees, not minted",
+    "Staker rewards are not minted: they are paid from the reward pool (publishers' fees + the PCA schedule, R41)")
