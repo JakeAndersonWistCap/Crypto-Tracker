@@ -55455,3 +55455,18 @@ FROZEN_PROJECTS["Solana"] = {
     "why": "the freeze (Jake 2026-12-03: 'freeze'; Solana on its re-dump b056cbc): done_check 19 READY on Jake's store "
            "(17:54 run); the full gate on f42b530"}
 FROZEN_MOVES.setdefault("Solana", {})
+
+# (5) PYTH: ONE DECLARED MOVE, TEXT ONLY (the freeze, 2026-12-03 evening). The build reads the review queue of the LATEST
+# run across every dump (store.review_queue). Solana's and OriginTrail's re-dumps (b056cbc) carry a run of 2026-12-03
+# 05:30, later than Pyth's dump (its last run 2026-12-02 20:54), so Pyth's review flag on actual_buyback_tokens
+# (change_threshold, 0 after 595,692.95 a week before) is no longer in the queue the build reads and the cell's reason
+# changed from "review" to "no value in this window". The cell is n/a before and after; no value moved. exempt_dump.py
+# gives gap_report / run_log rows the vintage run id for this same reason but leaves review_queue alone: a later
+# re-dump of any project moves "the latest run" again — proposed to Jake (docs/r42_laptop_block.md, open items).
+declare_later_move(
+    "Pyth", "audit|A3 Revenue Buyback|Actual buyback Q0 (tokens) — observed",
+    "n/a — Data: no value in this window — COVERS 0 OF 30 DAYS — this series' history does not span the full window, "
+    "so the figure is a 0-day total under a 30-day header, not a short 30 days",
+    "text only: the review queue the build reads is the latest run's across all dumps; the Solana / OriginTrail re-dumps "
+    "(run 2026-12-03 05:30) are later than Pyth's dump, so Pyth's review flag is no longer read. n/a before and after",
+    "2026-12-03")
