@@ -15097,6 +15097,12 @@ def _master_tvl_metric(p: dict) -> str:
     return "tvl_usd" if 1 in p["archetypes"] and p.get("is_chain") else "protocol_tvl_usd"
 
 
+def _dilution_pending(name: str) -> str | None:
+    """R41: the BLOCKED text (date first) of a project whose unlock leg exists but is not measured and that has no
+    measured outflow category (config.UNLOCK_LEG_PENDING, without an unlock leg): its dilution is unknown, never 0."""
+    return None if config.has_unlock_leg(name) else config.unlock_leg_pending(name)
+
+
 def _cp_cats(p: dict, cats=CP_DILUTION_CATS) -> list[str]:
     out = [c for c in cats if config.outflow_metrics(p["name"], c)]
     if cats is CP_DILUTION_CATS:
@@ -15727,6 +15733,11 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
             return ("n/a — no holder value yield: " + no_hv(p)[6:])[:240] \
                 if p["name"] in config.BUYBACK_ROUTE_OVERRIDE else "n/a — no holder value yield"
         cats = _cp_cats(p)
+        if not cats and _dilution_pending(p["name"]):
+            # R41 (keyed by config.UNLOCK_LEG_PENDING): no outflow is measured but the unlock leg exists — dilution is
+            # unknown, so net holder yield is not formed (was: holder value yield − 0, a 0 by omission)
+            return ("n/a — " + _dilution_pending(p["name"]) + " — so dilution is not measured and net holder yield is "
+                    "not formed (unknown, not 0)")
         # R25: a burn begun inside the window — every leg is read over the days since it began (burn_since)
         om = lambda c: burn_since(p, lag_matched(p, f"outflow_{c}_usd"))  # noqa: E731 — R5.3: a declared publish lag is matched
         dil = "+".join(ann(r, p, om(c)) for c in cats) or "0"
@@ -15756,6 +15767,9 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         (each day's outflow $ at that day's price, annualised, ÷ the average market cap over the window), shown beside
         holder value yield so the subtraction is visible: net holder yield = holder value yield − this."""
         cats = _cp_cats(p)
+        if not cats and _dilution_pending(p["name"]):
+            # R41 (keyed by config.UNLOCK_LEG_PENDING): unknown, never the empty cell the reader shows as "by design"
+            return "n/a — " + _dilution_pending(p["name"]) + " — so dilution is not measured (unknown, not 0)"
         if not cats:
             return ""
         om = lambda c: burn_since(p, lag_matched(p, f"outflow_{c}_usd"))  # noqa: E731 — the same legs net holder yield reads (R5.3, R25)
