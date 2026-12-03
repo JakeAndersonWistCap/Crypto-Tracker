@@ -22412,21 +22412,23 @@ def test_history_audit_reads_coingecko_total_supply_as_by_design(tmp_path, monke
     db = str(tmp_path / "m.db")
     store_mod.Store(db)
     conn = sqlite3.connect(db)
-    # Plume's total is not on-chain first (it has a chain total read, so the audit reaches the branch): still BY DESIGN
-    # (it was Aave until R22 made Aave on-chain first, Jake 2026-11-25, approved, then OriginTrail until the freeze round
-    # made OriginTrail on-chain first, Jake 2026-12-03 decision 2). Chainlink's is, and since Jake's
+    # OriginTrail was the last project whose chain total read reached the BY DESIGN branch in the audit rows (it was Aave
+    # until R22 made Aave on-chain first, Jake 2026-11-25, approved); the freeze round made OriginTrail on-chain first
+    # (Jake 2026-12-03, decision 2), so it is now read at past blocks too. The branch itself stands, and still answers a
+    # project with a chain total read that is not on-chain first (Plume, World Mobile, Venice AI, PancakeSwap — none of
+    # them archives total_supply, so the audit rows never reach it). Chainlink's is on-chain first and since Jake's
     # decision 6 on 6f8c86c its history is read at past blocks — no longer by design; Aethir joined the on-chain-first
     # set on 2026-10-14 (F3)
     for k in range(21):
-        for name in ("Chainlink", "Plume"):
+        for name in ("Chainlink", "OriginTrail"):
             conn.execute("INSERT INTO metrics VALUES (?,?,?,?,?,?,?)",
                          (str((today() - pd.Timedelta(days=k + 1)).date()), name, "total_supply", 1e9, "coingecko", 1,
                           "x"))
     conn.commit()
     got = {(r[0], r[1]): (r[7], r[8]) for r in ha.rows(db, short_only=False, classify=False)}
-    v, why = got[("Plume", "total_supply")]
-    assert v == "BY DESIGN" and why.startswith("BY DESIGN") and "total_supply_gross" in why
-    assert ("Plume", "total_supply") not in {(r[0], r[1]) for r in ha.rows(db, short_only=True, classify=False)}
+    why = config.archive_not_by_design("Plume", "total_supply")
+    assert why.startswith("BY DESIGN") and "total_supply_gross" in why
+    assert got[("OriginTrail", "total_supply")][0] != "BY DESIGN"
     assert not config.archive_not_by_design("Aave", "total_supply")      # on-chain first (R22): read at past blocks
     assert not config.archive_not_by_design("OriginTrail", "total_supply")   # on-chain first (freeze, decision 2)
     assert not config.archive_not_by_design("Aethir", "total_supply")
