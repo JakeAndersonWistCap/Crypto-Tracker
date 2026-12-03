@@ -55669,3 +55669,20 @@ ORIGINTRAIL_STAKE_ARCHIVE = {
     "keyless_wait_s": 0.2,                   # seconds between calls on a keyless endpoint (Alchemy is paced by its CU)
     "decided": "Jake 2026-12-03 (R42: approved, the archive backfill pointed at the four staking storage contracts)",
 }
+
+# =====================================================================================================================
+# ROUND 42b — LEAD (Jake 2026-12-04: decisions on the R42 report)
+# =====================================================================================================================
+# (1) ORIGINTRAIL'S LAST TWO GUARD HEADLINES — decision 1: A. A2 FREE FLOAT ÷ ARR (370,175.44) and A2 SUPPLY TRAJECTORY
+# (1.035442e-06) are re-baselined as lost (removed from tests/fixtures/guard_baseline.json's values). THE TRUE REASON:
+# the baseline's two values were built on the guard's PLACEHOLDER rows, not data — OriginTrail stores no
+# customer_revenue_usd and no emissions_tokens, measuring_guard.probe_rows writes one synthetic week for each (365 ÷
+# float; float x price ÷ 365), and it dates that week from the dump's own as-of. The live re-dump's as-of (2026-12-03)
+# is after the build's (2026-10-13), so the placeholders fall outside the window and the two cells read "NEEDS
+# HISTORY". No measured value existed or was lost. The two FREE FLOAT (tokens) headlines are NOT re-baselined: they
+# come back with the circulating and locked-token fills (docs/r42_laptop_block.md).
+GUARD_REBASELINE_RECORD[("OriginTrail", "headlines: placeholder-built")] = {
+    "lines": ("A2 | FREE FLOAT ÷ ARR (x)", "A2 | SUPPLY TRAJECTORY"),
+    "why": "the baseline values were built on guard placeholder rows (probe:customer_revenue_usd, probe:emissions_tokens), "
+           "not data; an as-of-exempt dump's placeholders are dated after the build's as-of",
+    "decided": "Jake 2026-12-04 (R42 report, decision 1: A)"}

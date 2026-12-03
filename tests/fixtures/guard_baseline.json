@@ -4597,8 +4597,6 @@
   },
   "OriginTrail": {
    "A2 | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902,
-   "A2 | FREE FLOAT \u00f7 ARR (x) = free float market cap \u00f7 ARR (the project's own where published, else customer revenue annualised) \u2014 headline": 370175.4401610898,
-   "A2 | SUPPLY TRAJECTORY = emissions (annualised) \u00f7 free float \u2014 annual dilution %": 1.035442061695903e-06,
    "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 352506444.8339902
   },
   "Pendle": {
