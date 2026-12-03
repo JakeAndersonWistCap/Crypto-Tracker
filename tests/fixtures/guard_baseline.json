@@ -1198,7 +1198,7 @@
    "defillama_coins:ethereum:0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb"
   ],
   "Ether.fi|programmatic_buyback_tokens": [
-   "probe:programmatic_buyback_tokens"
+   "explorer:programmatic_buyback_inflow"
   ],
   "Ether.fi|protocol_tvl_usd": [
    "defillama"
@@ -4794,7 +4794,6 @@
    "holders_revenue_usd",
    "insider_stake_shares",
    "labs_usdc_to_programme_tokens",
-   "programmatic_buyback_tokens",
    "sethfi_issuer_topup_tokens",
    "sethfi_shares_arbitrum",
    "sethfi_shares_base",
