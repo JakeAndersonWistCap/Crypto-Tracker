@@ -23664,11 +23664,14 @@ def test_routine_fetches_ask_only_for_days_since_the_last_stored_one(monkeypatch
               "defillama", proj["name"], "", 1)
     ll._project = fake_project
     ll.rwa = lambda *a, **k: None
-    u = config.PROJECT_BY_NAME["Uniswap"]
+    # R42d lane FL: Uniswap now has a DefiLlama component slug (unichain), and a component never stored is read again
+    # the same day by design (R1 / R6) — the example is a project with none (was Uniswap)
+    u = config.PROJECT_BY_NAME["Fluid"]
+    assert not u.get("defillama_component_slugs")
     ll.run([u], 30, FetchOutput())
     out2 = FetchOutput()
     ll.run([u], 30, out2)
-    assert calls == ["Uniswap"] and ("Uniswap", "fees_usd") in out2.current
+    assert calls == ["Fluid"] and ("Fluid", "fees_usd") in out2.current
 
 
 def test_geod_stake_wallet_verdict_and_blockworks_dates_in_every_unit():
