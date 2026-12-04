@@ -143,8 +143,17 @@ ENTRIES = {
                                    "and day (sanity run: FDV < market cap); on-chain total first for 8 projects (A4)")]),
     "Fees Q0 ($)": dict(what="Fees paid by users over Q0 (the project's archetype tab).", formula="fees_usd q0",
                         window="Q0", unit="$", inputs=["fees_usd"]),
-    "Revenue Q0 ($)": dict(what="Protocol revenue over Q0.", formula="revenue_usd q0", window="Q0", unit="$",
-                           inputs=["revenue_usd"]),
+    "Revenue Q0 ($)": dict(what="Protocol revenue over Q0.",
+                           formula="revenue_usd q0; where a project earns revenue from more than one business, "
+                                   "revenue_total_usd q0 (config.REVENUE_TOTAL, a day only where every leg holds a row: "
+                                   "NEAR gas + Intents, Hyperliquid + AQAv2, Pendle V2 + Boros)",
+                           window="Q0", unit="$", inputs=["revenue_usd", "revenue_total_usd"],
+                           counts="Pendle (C16 amended): Boros's revenue (DefiLlama 'boros' dailyRevenue: the fees "
+                                  "the protocol keeps) — treasury-kept fees are revenue",
+                           excludes="Pendle: Boros from HOLDER revenue and from the sPENDLE buyback base (80% of V2 "
+                                    "yield and swap fees); the implied buyback and payout ratios stay on V2 revenue",
+                           decided=[(J, "2026-12-04", "C16 amended: Pendle's revenue = V2 + Boros, holder revenue V2 "
+                                                      "only (R42e)")]),
     "TVL ($)": dict(what="Chain TVL for A1 names, protocol TVL otherwise.", formula="tvl_usd / protocol_tvl_usd now",
                     window="now", unit="$", inputs=["tvl_usd", "protocol_tvl_usd"]),
     "Implied buyback Q0 ($)": dict(

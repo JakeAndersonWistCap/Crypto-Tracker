@@ -125,9 +125,20 @@ def test_pendle_append_is_applied_to_the_committed_frozen_dump():
     pl = rd.load("Pendle")
     assert pl["meta"]["asof"] == "2026-10-13" and "asof_exempt" not in pl["meta"]   # the frozen dump, untouched
     out = rd.with_appends(pl)
+    # R42e lane PE: Jake's laptop block (docs/r42e_laptop_block.md) adds the V2 rows of 2025-09-08..10-29 — then the
+    # file covers every dumped day and none reads unknown. Both states are named; nothing in between passes.
+    file_rows, unknown = (400, 0) if _r42e_rows_landed() else (348, 52)
     assert out["meta"]["appends_applied"] == [{
         "file": "fixtures/append_pendle.json", "applied": True, "added": {},
-        "replaced": {"fees_usd": {"dump_rows": 400, "file_rows": 348, "dump_days_now_unknown": 52}}}]
+        "replaced": {"fees_usd": {"dump_rows": 400, "file_rows": file_rows, "dump_days_now_unknown": unknown}}}]
+
+
+def _r42e_rows_landed() -> bool:
+    """True once fixtures/append_pendle.json holds the R42e re-read (its first fees_usd day is the dump's first day)."""
+    doc = json.loads((ROOT / "fixtures/append_pendle.json").read_text(encoding="utf-8"))
+    days = sorted(r["date"][:10] for r in doc["projects"]["Pendle"]["metrics"] if r["metric"] == "fees_usd")
+    assert days[0] in ("2025-10-30", "2025-09-08"), days[0]
+    return days[0] == "2025-09-08"
 
 
 def test_pendle_parent_is_v2_plus_boros_on_every_appended_day():
@@ -137,9 +148,13 @@ def test_pendle_parent_is_v2_plus_boros_on_every_appended_day():
     ser = lambda rows, m: {r["date"]: float(r["value"]) for r in rows if r["metric"] == m}  # noqa: E731
     parent, boros = ser(pl["metrics"], "fees_usd"), ser(pl["metrics"], "boros_fees_usd")
     v2 = ser(rd.with_appends(pl)["metrics"], "fees_usd")
-    assert min(v2) == "2025-10-30" and max(v2) == "2026-10-12" and len(v2) == 348
-    assert all(d in parent and d in boros for d in v2)
-    assert max(abs(parent[d] - v2[d] - boros[d]) for d in v2) == 0.0
+    landed = _r42e_rows_landed()
+    assert min(v2) == ("2025-09-08" if landed else "2025-10-30") and max(v2) == "2026-10-12"
+    assert len(v2) == (400 if landed else 348)
+    # DefiLlama serves no Boros day on 2025-10-17 / 10-18 (re-read 2026-12-04): there the parent IS the V2 child
+    no_boros = {"2025-10-17", "2025-10-18"}
+    assert all(d in parent and (d in boros or d in no_boros) for d in v2)
+    assert max(abs(parent[d] - v2[d] - boros.get(d, 0.0)) for d in v2) == 0.0
     # revenue is NOT replaced (C16 / non-Boros cells): the dump's own parent rows stay
     assert ser(rd.with_appends(pl)["metrics"], "revenue_usd") == ser(pl["metrics"], "revenue_usd")
 
@@ -148,6 +163,7 @@ def test_pendle_fees_line_is_v2_plus_boros_and_revenue_is_unchanged():
     assert config.FEES_TOTAL["Pendle"] == ("fees_usd", "boros_fees_usd")
     assert config.METRIC_ALIASES[("Pendle", "fees_usd")] == "fees_total_usd"
     assert config.REVENUE_SPLIT["Pendle"]["fees"]["metric"] == "fees_total_usd"
-    assert config.REVENUE_SPLIT["Pendle"]["revenue"]["metric"] == "revenue_usd"
+    # R42e lane PE (C16 amended): the revenue line is V2 + Boros; on the frozen dump revenue_usd (the parent) holds both
+    assert config.REVENUE_SPLIT["Pendle"]["revenue"]["metric"] == "revenue_total_usd"
     assert config.REVENUE_SPLIT["Pendle"]["holder_revenue"]["metric"] == "holder_value_revenue_usd"
     assert ("Pendle", "boros_fees_usd") not in config.R42C_FR_NOT_WIRED
