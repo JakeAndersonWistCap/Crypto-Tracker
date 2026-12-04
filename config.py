@@ -56548,3 +56548,18 @@ for _k, _to in {
         "audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)":
             "– · NEW since Q-3 · 1/2 improved · QoQ -53.9%"}.items():
     declare_later_move("Pendle", _k, _to, _R42BO_WHY, _R42BO_DATE)
+
+# =====================================================================================================================
+# ROUND 42d — LANE GP (guard probes)
+# =====================================================================================================================
+# Jake 2026-12-04 (approved): measuring_guard.probe_rows no longer writes placeholder rows into a series the build forms
+# from the dump's own rows (measuring_guard.formed_from_dump: a project's fees_usd_from_native target when the dump holds
+# the native series and price_usd; its REVENUE_FROM_FEES revenue target when the fee series is held or formed). Over all
+# 20 guard dumps this moves only Plume's fees_usd and revenue_usd; no frozen project's probe set changes.
+GUARD_REBASELINE_RECORD[("Plume", "bases: fees/revenue placeholder -> real (derived)")] = {
+    "lines": ("fees_usd", "revenue_usd"),
+    "why": "the guard's probe rows (probe:fees_usd, probe:revenue_usd) blocked the build's own derivation from the "
+           "dump's rows (fees_usd = fees_native_tokens x price, derived:blockscout_stats:txnsFee*price; revenue_usd = "
+           "fees_usd via REVENUE_FROM_FEES, derived:revenue_from_fees); the probe is no longer written, the bases read "
+           "real, and CP SUBSIDY COVER forms (0.0707 at the 2026-10-13 guard build) — a placeholder is not data",
+    "decided": "Jake 2026-12-04 (R42d, subsidy cover)"}
