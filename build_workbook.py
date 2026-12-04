@@ -7068,6 +7068,19 @@ def _revenue_total_views(groups: dict) -> None:
                     s_ = ss[i].reindex(ss[i].index.union(ss[0].index))
                     s_[s_.index >= pd.Timestamp(cut["from"])] = 0.0
                     ss[i] = s_.dropna()
+            # R42e lane PE (C16 amended): A LEG THE FIRST LEG'S OWN ROW ALREADY HOLDS (config.REVENUE_LEG_INSIDE) is 0 on
+            # that row's day — never twice — and needs no row of its own there. Only on the days whose first-leg row is of
+            # the declared basis (its source, read before the declared re-source); on every other day it is summed as any
+            # leg, and a missing day is a gap
+            inside = {}
+            for i, m in enumerate(legs):
+                spec = (getattr(config, "REVENUE_LEG_INSIDE", {}) or {}).get((name, m))
+                if not spec or not i or spec.get("in") != legs[0]:
+                    continue
+                days = _leg_inside_days(groups.get((name, legs[0])), spec)
+                if len(days):
+                    ss[i] = pd.concat([ss[i][~ss[i].index.isin(days)], pd.Series(0.0, index=days)]).sort_index()
+                    inside[m] = (set(days), spec)
             missing = [m for m, s_ in zip(legs, ss) if s_.empty]
             if missing:
                 _VIEW_BLOCKS[(name, metric)] = "BLOCKED — no rows stored for " + ", ".join(missing)
@@ -7091,9 +7104,26 @@ def _revenue_total_views(groups: dict) -> None:
                 continue
             cols = next(g for g in (groups.get((name, m)) for m in legs) if g is not None).columns
             how = "".join(("-" if k < 0 else ("+" if i else "")) + m for i, (m, k) in enumerate(zip(legs, sign)))
+            src = f"derived:{metric.removesuffix('_usd')}[{how}]"
+            if inside:                     # R42e lane PE: a day whose first-leg row holds the leg says so
+                src = [next((f"derived:{metric.removesuffix('_usd')}[{legs[0]}, which holds {m}: {spec['basis']}]"
+                             for m, (days, spec) in inside.items() if d in days), src) for d in tot.index]
             groups[(name, metric)] = _as_stored(pd.DataFrame(
                 {"date": tot.index, "project": name, "metric": metric, "value": tot.values, "tier": 1,
-                 "source": f"derived:{metric.removesuffix('_usd')}[{how}]"}), cols)
+                 "source": src}), cols)
+
+
+def _leg_inside_days(g, spec: dict) -> pd.DatetimeIndex:
+    """R42e lane PE (config.REVENUE_LEG_INSIDE): the days whose row of the first leg (the last row of the day, as _daily
+    reads it) is of the declared basis — its source is spec["source"] and it was read (fetched_at) before
+    spec["fetched_before"]. A row with no read time is never of it (a read-time view, or a row no one dated)."""
+    if g is None or g.empty or "fetched_at" not in g.columns:
+        return pd.DatetimeIndex([])
+    g = g.assign(date=pd.to_datetime(g["date"]).dt.normalize()).sort_values("date").drop_duplicates("date", keep="last")
+    fa = g["fetched_at"].astype(str).str[:10]
+    ok = ((g["source"].astype(str) == str(spec["source"])) & fa.str.fullmatch(r"\d{4}-\d{2}-\d{2}")
+          & (fa < str(spec["fetched_before"])))
+    return pd.DatetimeIndex(g.loc[ok, "date"])
 
 
 def _stake_prorata_views(groups: dict) -> None:

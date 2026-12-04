@@ -56657,3 +56657,110 @@ GUARD_REBASELINE_RECORD[("Aave, Pyth, World Mobile", "added to the baseline")] =
               "probed: Aave 2, Pyth 3, World Mobile 21"),
     "why": "frozen 2026-12-03 after the baseline was written: the guard never compared their headlines; add-only",
     "decided": "Jake 2026-12-04 (R42e decision 4)"}
+
+
+# =====================================================================================================================
+# ROUND 42e — LANE PE (Pendle: C16 amended, V2 re-read)
+# Jake 2026-12-04 (binding):
+#   1. "Pendle V2 re-read for 2025-09-08..2025-10-29: YES" — a laptop block (docs/r42e_laptop_block.md) exports Jake's
+#      stored pendle-v2 fees for those 52 days into fixtures/append_pendle.json (the same file, the same declared
+#      replacement of fees_usd), so Q-3's three fee cells read a number again. Nothing here: the append file and
+#      FIXTURE_APPEND_REPLACES already carry it (the loader replaces fees_usd with the file's rows, whatever their days).
+#   2. "Pendle frozen revenue: do NOT replace it with the V2 child. Amend C16 instead: Revenue: Boros counts
+#      (treasury-kept fees are revenue; matches the fees rule and NEAR's Intents). Holder revenue: Boros stays out (not in
+#      the sPENDLE buyback base: 80% of V2 yield and swap fees). So the frozen revenue line (the parent, V2 + Boros) is
+#      correct as it stands and doesn't move."
+# C16 AS AMENDED (was: "Boros on its own line, shown beside, never summed into revenue"):
+#   FEES            Pendle V2 + Boros (R42d lane BO, unchanged)
+#   REVENUE         Pendle V2 + Boros: what the treasury keeps is revenue, whichever business it comes from
+#   HOLDER REVENUE  Pendle V2 only: the sPENDLE buyback base is 80% of V2 yield and swap fees; Boros is not in it. The
+#                   buyback's documented base (revenue_base_metric: the implied buyback, the coverage and payout ratios)
+#                   stays revenue_usd, the V2 leg.
+# docs/r42e_lane_pe.md has the reads, the design, the builds and the laptop block.
+# =====================================================================================================================
+_R42PE_DECIDED = "Jake 2026-12-04 (R42e: C16 amended — Boros revenue counts in revenue, never in holder revenue)"
+_R42PE_DATE = "2026-12-04"
+C16_AMENDED = {
+    "fees": "Pendle V2 + Boros",
+    "revenue": "Pendle V2 + Boros (treasury-kept fees are revenue, whichever business; as NEAR's Intents)",
+    "holder_revenue": "Pendle V2 only (the sPENDLE buyback base: 80% of V2 yield and swap fees; Boros is not in it)",
+    "decided": _R42PE_DECIDED, "date": _R42PE_DATE,
+    "was": "Boros on its own line, shown beside, never summed into revenue (alignment round 2026-10-13)"}
+
+# (1) BOROS REVENUE, a component on the existing DefiLlama adapter (fetch/llama.py fees(): one slug, one data type, one
+# metric; the first read stores TRAJECTORY history_days). READ KEYLESS 2026-12-04 (UA token-metrics-check/1.0):
+#   api.llama.fi/summary/fees/boros?dataType=dailyRevenue  200, id 6536 "Boros", parentProtocol parent#pendle, daily from
+#   2025-07-29 (492 days; none on 2025-10-17/18, as its dailyFees); methodology "Revenue: Include open/close fees and
+#   settlement fees going to the protocol" (about 0.999 of its fees). dailyHoldersRevenue: 6 non-zero days, $30 in all —
+#   NOT read (holder revenue stays V2, C16 amended).
+#   Parent 'pendle' dailyRevenue − 'pendle-v2' − 'boros' = 0 (to $1) on all 398 days the frozen dump holds both.
+PROJECT_BY_NAME["Pendle"]["defillama_component_slugs"] = list(
+    PROJECT_BY_NAME["Pendle"].get("defillama_component_slugs") or ()) + [
+    {"slug": "boros", "data_type": "dailyRevenue", "metric": "boros_revenue_usd"}]
+METRICS["boros_revenue_usd"] = {
+    "label": "Pendle Boros revenue per day ($, DefiLlama boros dailyRevenue: open/close and settlement fees kept by the "
+             "protocol) — the BOROS leg of Pendle's revenue line; never in holder revenue (C16 amended, R42e)",
+    "kind": "flow", "unit": "usd", "archetypes": [3], "tiers": [1], "sanity_min": 0, "sanity_max": 1e9,
+    "only_projects": ("Pendle",)}
+
+# (2) THE REVENUE LINE = PENDLE V2 + BOROS, as NEAR's (REVENUE_TOTAL: revenue_total_usd, a day only where every leg holds
+# a row; the legs kept as their own series). It is the headline revenue (revenue_headline_metric: Master 'Revenue Q0',
+# Summary / Business protocol revenue, Flows' revenue) and S13's REVENUE line. The V2 leg revenue_usd stays the buyback's
+# base (the A3 implied buyback, coverage and payout ratios, and A3's Revenue Δ columns read it).
+REVENUE_TOTAL["Pendle"] = ("revenue_usd", "boros_revenue_usd")
+METRICS["revenue_total_usd"]["only_projects"] = tuple(REVENUE_TOTAL)
+# THE FROZEN DUMP'S revenue_usd ALREADY HOLDS BOROS: it is DefiLlama's PARENT 'pendle' (V2 + Boros), read before D3-5a
+# re-sourced the series to the V2 child (RUN_CLEANUPS D3-5 deleted every parent row on 2026-10-27 and re-read the child;
+# no row read since is the parent). On a day whose revenue_usd row is that parent read, Boros is INSIDE it: the Boros leg
+# is 0 that day and needs no row (never added twice; build_workbook._leg_inside_days). Any other row — the V2 child, the
+# D4-5 epoch view, a row with no read time — is V2 only and the Boros leg is summed; a missing Boros day is a gap.
+REVENUE_LEG_INSIDE = {
+    ("Pendle", "boros_revenue_usd"): {
+        "in": "revenue_usd", "source": "defillama", "fetched_before": "2026-10-27",
+        "basis": "DefiLlama's parent 'pendle' = Pendle V2 + Boros, read before D3-5a",
+        "why": "D3-5a (SPEC §19): Pendle's revenue_usd was read from DefiLlama's parent 'pendle' until RUN_CLEANUPS D3-5 "
+               "deleted those rows and re-read the V2 child on 2026-10-27; parent − V2 − Boros = 0 (to $1) on all 398 "
+               "days of the frozen dump that DefiLlama serves both (re-read keyless 2026-12-04)",
+        "decided": _R42PE_DECIDED, "date": _R42PE_DATE}}
+REVENUE_SPLIT["Pendle"] = {
+    **REVENUE_SPLIT["Pendle"],
+    "round": "R42e lane PE (" + _R42PE_DECIDED + "; fees R42d lane BO; was R5.4)",
+    "revenue": {"metric": "revenue_total_usd", "primary": False,
+                "route": "PENDLE V2 (Pendle's own statistics/market-fees: every market's protocol fee + realized YT fee, "
+                         "+ the PT-looping service fee, each complete sPENDLE epoch spread evenly over its 14 days, D4-5; "
+                         "DefiLlama 'pendle-v2' where Pendle has not published; the part of spendle/data `revenues` "
+                         "Pendle attributes to no market is OUT) + BOROS (DefiLlama 'boros' dailyRevenue: the open/close "
+                         "and settlement fees the protocol keeps, boros_revenue_usd). C16 amended (Jake 2026-12-04): "
+                         "treasury-kept fees are revenue. SECONDARY as a whole: the Boros leg is an aggregator's series. "
+                         "On the frozen 2026-10-13 dump the V2 leg is DefiLlama's parent 'pendle', which holds Boros "
+                         "(REVENUE_LEG_INSIDE)"},
+    "holder_share": {**REVENUE_SPLIT["Pendle"]["holder_share"],
+                     "route": REVENUE_SPLIT["Pendle"]["holder_share"]["route"] + ". The revenue line holds Boros, the "
+                              "holder revenue does not (C16 amended): the share is of all revenue"},
+}
+REVENUE_TIER["Pendle"] = (
+    "revenue", "revenue_total_usd = Pendle V2's revenue (Pendle's own per-epoch market revenue, DefiLlama 'pendle-v2' "
+               "where unpublished: what Pendle keeps after LPs) + Boros's (DefiLlama 'boros' dailyRevenue: the fees the "
+               "protocol keeps) — REVENUE_TOTAL, C16 amended (Jake 2026-12-04). Holder revenue stays V2 only")
+METRICS["revenue_total_usd"]["label"] = (
+    "Revenue, every stream ($/day) = the sum of the project's revenue lines (REVENUE_TOTAL; NEAR: gas revenue from the "
+    "chain's own burn + Intents fee switch; Hyperliquid: + AQAv2 reserve yield; Pendle: V2 + Boros)")
+# R5.3's declared publish lag follows the revenue cells to the line (as R42d lane BO's fees_total_usd): a cell cut at
+# the buyback's last published day that reads the revenue line reads it cut the same way
+LAG_MATCHED["Pendle"]["follow"] = tuple(dict.fromkeys((*LAG_MATCHED["Pendle"]["follow"], "revenue_total_usd")))
+METRICS["revenue_total_usd_lagm"] = {
+    "label": "revenue_total_usd, cut at the buyback's last published day (R5.3: compared with the buyback over the days "
+             "both cover)", "kind": "flow", "unit": "usd", "archetypes": [3], "tiers": [2], "sanity_min": 0,
+    "sanity_max": METRICS["revenue_total_usd"].get("sanity_max", 1e12), "view_only": True, "only_projects": ("Pendle",)}
+# C16's wording on the Boros fee leg's labels (R42d lane BO wrote "never in revenue")
+METRICS["s13c_pe_fees_boros_usd"]["label"] = (
+    "S13 FEES — of which BOROS (DefiLlama 'boros' dailyFees), on the FEES line's covered days — Boros's revenue is in "
+    "the revenue line, never in holder revenue (C16 amended)")
+METRICS["boros_fees_usd"]["label"] = (
+    "Pendle Boros fees per day ($, DefiLlama boros dailyFees) — its own line, in the fees line; outside the sPENDLE "
+    "buyback base (C16 amended: Boros revenue counts in revenue, never in holder revenue)")
+VALUE_FLOW_COMPONENTS["Pendle"] = (
+    VALUE_FLOW_COMPONENTS["Pendle"][0],
+    ("S13 FEES — of which Boros", "s13c_pe_fees_boros_usd",
+     "DefiLlama 'boros' dailyFees; in the fees line; its revenue (boros_revenue_usd) in the revenue line, never in "
+     "holder revenue (C16 amended)"))
