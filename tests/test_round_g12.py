@@ -222,7 +222,10 @@ def test_b2_world_mobile_fees_reach_the_cell_master_references():
     R = bw.Refs(10, 0, [])
     head, build, _fmt, _k, _b, meta = bw._fees_q0_col(R)
     assert head == "Fees Q0 ($)" and "own_chain_fees_usd" in build(5, {"name": "World Mobile"})
-    assert meta["fmt_fn"]("World Mobile").endswith('" (own-chain fees)"') and meta["fmt_fn"]("Near") is None
+    # R42c lane FR (Jake 2026-12-04): NEAR's own fee cell reads its summed line and says so on its own number,
+    # MASTER_FEES_OVERRIDE["Near"] (was: None for Near); a project without an override still has no label (Fluid)
+    assert meta["fmt_fn"]("World Mobile").endswith('" (own-chain fees)"') and meta["fmt_fn"]("Fluid") is None
+    assert meta["fmt_fn"]("Near") == '$#,##0" (gas + NEAR Intents)"'
     import inspect
     for fn in (bw.write_a1, bw.write_a3, bw.write_a4, bw.write_master):
         assert "_fees_q0_col(R)" in inspect.getsource(fn), fn.__name__

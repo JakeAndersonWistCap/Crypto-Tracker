@@ -350,7 +350,12 @@ def test_10_plume_fees_slug_is_plume_mainnet_stored_as_a_cross_check():
     out = FetchOutput()
     D(known_absent=set()).fees(pl, 30, out)
     f = out.frame()
-    assert set(f["metric"]) == {"fees_usd_defillama"} and calls == [("plume-mainnet", "dailyFees")]
+    # R42b lane PL (Jake 2026-12-04): the vault legs are read on the same adapter, as component slugs of
+    # 'plume-vaults' (was: {"fees_usd_defillama"} and the plume-mainnet call alone); plume-mainnet itself is unchanged
+    vaults = ("dailyFees", "dailySupplySideRevenue", "dailyRevenue")
+    assert set(f["metric"]) == {"fees_usd_defillama", "vault_fees_usd", "vault_supply_side_usd",
+                                "vault_revenue_usd_defillama"}
+    assert calls == [("plume-mainnet", "dailyFees")] + [("plume-vaults", t) for t in vaults]
     assert sum("not called" in e.message for e in out.log) == 2
 
 
