@@ -3522,7 +3522,7 @@
    "blockscout_stats:txnsFee"
   ],
   "Plume|fees_usd": [
-   "probe:fees_usd"
+   "derived:blockscout_stats:txnsFee*price"
   ],
   "Plume|fees_usd_defillama": [
    "defillama"
@@ -3625,7 +3625,7 @@
    "defillama_coins:ethereum:0x4c1746a800d224393fe2470c70a35717ed4ea5f1"
   ],
   "Plume|revenue_usd": [
-   "probe:revenue_usd"
+   "derived:revenue_from_fees"
   ],
   "Plume|rwa_defillama_usd": [
    "defillama"
@@ -4947,8 +4947,6 @@
    "tvl_maturity_total_usd"
   ],
   "Plume": [
-   "fees_usd",
-   "revenue_usd",
    "settlement_volume_usd",
    "staking_apy_published"
   ],
