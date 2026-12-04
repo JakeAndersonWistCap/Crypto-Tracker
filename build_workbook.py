@@ -3831,6 +3831,26 @@ def _one_off_share_note(name: str, formula) -> str:
 ONE_OFF_MARK = "ONE-OFF IN THIS RATE"
 
 
+def one_off_cell_sentence(name: str, head: str) -> str:
+    """R42b (Jake 2026-12-04, decision 2: no new rule — the one-off stays in every rate, a note says what it is): the
+    declared one-off's plain sentence on its own dilution cells (config.ONE_OFF_DILUTION_NOTES[project]["cell_note"]:
+    the heads it sits on, the sentence for a window that holds the whole release and the one for a window that holds
+    part of it). It opens the cell's comment, a paragraph of its own under config.ONE_OFF_CELL_NOTE_MARK, and the reader
+    carries it with the comment. '' where the head is not declared or the cell's window (Q0) holds none of the one-off
+    (ONE_OFF_SHARES: the same measure as "of which one-off") — so it leaves a cell on the day the release leaves its
+    window, and never depends on today's date."""
+    spec = config.ONE_OFF_DILUTION_NOTES.get(name) or {}
+    cn = spec.get("cell_note")
+    if not cn or not str(head).startswith(tuple(cn["heads"])):
+        return ""
+    part = max((ONE_OFF_SHARES[(name, c, "q0")][0] for c in spec.get("carriers") or ()
+                if (name, c, "q0") in ONE_OFF_SHARES), default=0.0)
+    if part <= 0:
+        return ""
+    text = cn["whole"] if part >= cn["whole_from"] * float(spec["tokens"]) else cn["part"].format(part=part)
+    return f"{config.ONE_OFF_CELL_NOTE_MARK} {text}"
+
+
 def _lumpy_window(s: pd.Series, lo, hi) -> tuple[float, int, str, float, int] | None:
     """PR1B.10a: (share, n days, the days, window total, rows) where the n (<= config.LUMPY_SHARE['days']) largest days of
     the flow `s` in (lo, hi] carry at least config.LUMPY_SHARE['share'] of the window's total, else None."""
@@ -14625,6 +14645,10 @@ def _write_table(ws, R: Refs, projects: list[dict], specs: list[tuple], data_by_
             if onote:
                 prior = c.comment.text if c.comment else ""
                 c.comment = Comment(onote + ("\n\n" + prior if prior else ""), "token_metrics")
+                # R42b: the declared one-off's own sentence opens the comment on its dilution cells (Jake 2026-12-04)
+                sent = one_off_cell_sentence(p["name"], head)
+                if sent:
+                    c.comment = Comment(sent + "\n\n" + c.comment.text, "token_metrics")
         fc = ws.cell(row=r, column=len(specs) + 1, value=_flags(data_by_key, p["name"], flag_metrics))
         fc.font = Font(name=FONT, size=9, color="C00000")
         r += 1
