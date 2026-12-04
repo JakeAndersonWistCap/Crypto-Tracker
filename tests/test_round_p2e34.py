@@ -154,7 +154,8 @@ def test_p2e3_a_summed_revenue_names_every_leg():
     f = {**_fields("Near", "near_gas_revenue_usd", gas, 90, 90),
          **_fields("Near", "intents_revenue_usd", "defillama:near-intents", 90, 90)}
     note = reader.revenue_series_note(_Ctx(f), p, "revenue_total_usd", 1.0)
-    assert config.REVENUE_TOTAL["Near"] == ("near_gas_revenue_usd", "intents_revenue_usd")
+    # R42d lane FL: + the NEAR Perps leg
+    assert config.REVENUE_TOTAL["Near"] == ("near_gas_revenue_usd", "intents_revenue_usd", "near_perps_revenue_usd")
     assert f"Near|near_gas_revenue_usd 'Protocol revenue' from {gas}" in note
     assert "Near|intents_revenue_usd" in note and "DefiLlama near-intents" in note and "Near|revenue_usd" not in note
 

@@ -626,8 +626,10 @@ def test_blockscout_is_the_fee_figure_on_every_cell_and_defillama_the_cross_chec
     assert config.metric_alias("Ethereum", "fees_usd") == "fees_usd_blockscout"
     assert config.MASTER_FEES_OVERRIDE["Ethereum"][0] == "fees_usd_blockscout"
     assert config.revenue_split("Ethereum")["fees"]["metric"] == "fees_usd_blockscout"
-    assert config.metric_alias("Uniswap", "fees_usd") == "fees_usd"                      # Ethereum's alone
-    # (R42c lane FR: was Near, whose fees line is now gas + NEAR Intents on every cell — its own declaration)
+    assert config.metric_alias("Fluid", "fees_usd") == "fees_usd"                        # Ethereum's alone
+    # (R42c lane FR: was Near, whose fees line is now gas + NEAR Intents on every cell — its own declaration; R42d lane
+    # FL: was Uniswap, whose fees line is now swap fees + Unichain sequencer fees)
+    assert config.metric_alias("Uniswap", "fees_usd") == "fees_total_usd"
     assert "in_fees_blockscout" not in config.CREDIBILITY_WIRING["Ethereum"]
     spec = config.CREDIBILITY["Ethereum"]["in_fees"]
     assert spec["ref"]["tol"] == 10.0                                                    # B11's tolerance, untouched
@@ -649,7 +651,9 @@ def test_the_fee_cell_reads_blockscouts_series():
     R.D = lambda r, metric, col="now": seen.append(metric) or f"D[{metric}|{col}]"
     name, spec = bw._fees_q0_col(R)[0], bw._fees_q0_col(R)
     assert name == "Fees Q0 ($)" and spec[1](5, ETH) == "=D[fees_usd_blockscout|q0]"
-    assert spec[1](5, config.PROJECT_BY_NAME["Uniswap"]) == "=D[fees_usd|q0]"
+    assert spec[1](5, config.PROJECT_BY_NAME["Fluid"]) == "=D[fees_usd|q0]"
+    # R42d lane FL: Uniswap's fee cell reads its fees line, swap fees + Unichain sequencer fees (was fees_usd)
+    assert spec[1](5, config.PROJECT_BY_NAME["Uniswap"]) == "=D[fees_total_usd|q0]"
     # R42c lane FR: NEAR's fee cell reads its fees line, gas + NEAR Intents (was fees_usd, the gas alone)
     assert spec[1](5, config.PROJECT_BY_NAME["Near"]) == "=D[fees_total_usd|q0]"
 

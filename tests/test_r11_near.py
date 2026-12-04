@@ -58,7 +58,10 @@ def _s13_groups(buyback=900.0):
                                             "nearblocks"),
          ("Near", "intents_fees_usd"): _g("intents_fees_usd", pd.date_range("2026-08-01", "2026-11-09"), 5_000.0,
                                           "defillama:near-intents"),
-         ("Near", "intents_revenue_usd"): _g("intents_revenue_usd", d, 1_000.0, "defillama:near-intents")}
+         ("Near", "intents_revenue_usd"): _g("intents_revenue_usd", d, 1_000.0, "defillama:near-intents"),
+         # R42d lane FL: the NEAR Perps legs (fees and revenue), each a part of its line
+         ("Near", "near_perps_fees_usd"): _g("near_perps_fees_usd", d, 30.0, "defillama:near-perps"),
+         ("Near", "near_perps_revenue_usd"): _g("near_perps_revenue_usd", d, 7.0, "defillama:near-perps")}
     bd = pd.date_range("2026-08-01", "2026-11-08")
     g[("Near", "actual_buyback_usd")] = _g("actual_buyback_usd", bd, buyback, "derived:actual_buyback_tokens*price_usd")
     g[("Near", "actual_buyback_tokens")] = _g("actual_buyback_tokens", bd, buyback / 2.0, "nearblocks:stats/balance:delta")
@@ -81,7 +84,8 @@ def test_3a_the_parts_of_each_line_sum_to_the_line_on_every_covered_day(scope):
     for role, parts in comp.items():
         line = _day(g, bw.s13_metric("Near", role))
         views = [_day(g, view) for _lab, _src, view in parts]
-        assert len(views) == 2 and all(not v.empty for v in views), role
+        # R42d lane FL: FEES and REVENUE have a third part, NEAR Perps (was: 2 parts on every line)
+        assert len(views) == (2 if role == "holder_revenue" else 3) and all(not v.empty for v in views), role
         total = sum(v.reindex(line.index).fillna(0.0) for v in views)
         assert (total - line).abs().max() < 1e-9, role                       # to the cent, every day
         # a part never reaches past the line's own last day (the last day ALL three lines hold: the buyback's)
@@ -89,6 +93,7 @@ def test_3a_the_parts_of_each_line_sum_to_the_line_on_every_covered_day(scope):
     day = pd.Timestamp("2026-10-20")
     assert _day(g, "s13c_fees_gas_usd")[day] == 260.0 and _day(g, "s13c_fees_intents_usd")[day] == 5_000.0
     assert _day(g, "s13c_revenue_gas_usd")[day] == 200.0 and _day(g, "s13c_revenue_intents_usd")[day] == 1_000.0
+    assert _day(g, "s13c_fees_perps_usd")[day] == 30.0 and _day(g, "s13c_revenue_perps_usd")[day] == 7.0   # R42d
     # HOLDER REVENUE: the same gas burn, and the buyback as the line less it (the wallets' intake, not DefiLlama's)
     assert _day(g, "s13c_holder_gas_usd")[day] == 200.0 and _day(g, "s13c_holder_intents_usd")[day] == 900.0
 

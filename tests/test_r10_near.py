@@ -85,7 +85,10 @@ def _burn_groups(header_from="2025-10-07", to="2026-11-10", drop_header_day=None
             ("Near", "gross_burn_tokens_bigquery"): _g("gross_burn_tokens_bigquery", hd_days, 100.0,
                                                        "near_bigquery:blocks.total_supply"),
             ("Near", "revenue_usd"): _g("revenue_usd", d, defillama_revenue, "defillama"),
-            ("Near", "intents_revenue_usd"): _g("intents_revenue_usd", d, 1_000.0, "defillama:near-intents")}
+            ("Near", "intents_revenue_usd"): _g("intents_revenue_usd", d, 1_000.0, "defillama:near-intents"),
+            # R42d lane FL: the NEAR Perps revenue leg, stored from its start (0 before it: REVENUE_LEG_FROM)
+            ("Near", "near_perps_revenue_usd"): _g("near_perps_revenue_usd", pd.date_range("2026-06-08", to), 7.0,
+                                                   "defillama:near-perps")}
 
 
 def test_b1b_gas_revenue_is_the_chains_own_burn_times_price_with_one_declared_seam(scope):
@@ -104,10 +107,11 @@ def test_b1b_gas_revenue_is_the_chains_own_burn_times_price_with_one_declared_se
     view = g[("Near", "near_chain_burn_tokens")].sort_values("date")
     pts = list(dict.fromkeys(_measuring_point(s) for s in view["source"]))
     assert tuple(pts) == tuple(config.declared_handover("Near", "near_chain_burn_tokens")["ordered_points"])
-    # the headline revenue = gas (chain) + Intents, on the days both hold
+    # the headline revenue = gas (chain) + Intents + Perps (R42d), on the days all hold; Perps is 0 before its start
     bw._revenue_total_views(g)
     rev = _day(g, "revenue_total_usd")
-    assert rev[pd.Timestamp("2026-11-10")] == pytest.approx(200.0 + 1_000.0)
+    assert rev[pd.Timestamp("2026-11-10")] == pytest.approx(200.0 + 1_000.0 + 7.0)
+    assert rev[pd.Timestamp("2025-10-06")] == pytest.approx(140.0 + 1_000.0)
     assert pd.Timestamp("2026-03-03") not in rev.index
 
 
@@ -117,7 +121,8 @@ def test_b1b_defillamas_revenue_is_never_read_and_the_seam_follows_the_stored_he
         bw._chain_burn_revenue_views(g)
         bw._revenue_total_views(g)
     pd.testing.assert_series_equal(_day(a, "revenue_total_usd"), _day(b, "revenue_total_usd"))
-    assert config.REVENUE_TOTAL["Near"] == ("near_gas_revenue_usd", "intents_revenue_usd")   # was ("revenue_usd", ...)
+    # was ("revenue_usd", ...); R42d lane FL: + the NEAR Perps leg
+    assert config.REVENUE_TOTAL["Near"] == ("near_gas_revenue_usd", "intents_revenue_usd", "near_perps_revenue_usd")
     # a header history extended back (the BigQuery backfill) moves the seam with it — no date is fixed in code
     c = _burn_groups(header_from="2025-09-10")
     bw._chain_burn_revenue_views(c)
@@ -157,7 +162,10 @@ def _s13_groups(buyback=900.0, burn_to="2026-11-10", buyback_to="2026-11-08", in
          ("Near", "fees_usd"): _g("fees_usd", d, 260.0, "defillama"),
          ("Near", "intents_fees_usd"): _g("intents_fees_usd", pd.date_range("2026-08-01", intents_fees_to), 5_000.0,
                                           "defillama:near-intents"),
-         ("Near", "intents_revenue_usd"): _g("intents_revenue_usd", d, 1_000.0, "defillama:near-intents")}
+         ("Near", "intents_revenue_usd"): _g("intents_revenue_usd", d, 1_000.0, "defillama:near-intents"),
+         # R42d lane FL: the NEAR Perps legs (fees and revenue)
+         ("Near", "near_perps_fees_usd"): _g("near_perps_fees_usd", d, 30.0, "defillama:near-perps"),
+         ("Near", "near_perps_revenue_usd"): _g("near_perps_revenue_usd", d, 7.0, "defillama:near-perps")}
     bd = pd.date_range("2026-08-01", buyback_to)
     g[("Near", "actual_buyback_usd")] = _g("actual_buyback_usd", bd, buyback, "derived:actual_buyback_tokens*price_usd")
     g[("Near", "actual_buyback_tokens")] = _g("actual_buyback_tokens", bd, buyback / 2.0, "nearblocks:stats/balance:delta")
@@ -180,15 +188,16 @@ def test_b2_the_three_lines_are_fees_revenue_and_burn_plus_held_buyback_on_the_s
     last = {k: s.index.max() for k, s in lines.items()}
     assert set(last.values()) == {pd.Timestamp("2026-11-08")}             # the last day ALL three hold
     day = pd.Timestamp("2026-11-01")
-    assert lines["fees"][day] == pytest.approx(260.0 + 5_000.0)
-    assert lines["revenue"][day] == pytest.approx(100 * 2.0 + 1_000.0)     # the chain's burn x price + Intents revenue
+    assert lines["fees"][day] == pytest.approx(260.0 + 5_000.0 + 30.0)    # R42d: + NEAR Perps
+    assert lines["revenue"][day] == pytest.approx(100 * 2.0 + 1_000.0 + 7.0)  # burn x price + Intents + Perps revenue
     assert lines["holder_revenue"][day] == pytest.approx(100 * 2.0 + 900.0)  # the same burn + the held buyback
     # FEES >= REVENUE >= HOLDER REVENUE over the same covered days
     tot = {k: float(s.sum()) for k, s in lines.items()}
     assert tot["fees"] >= tot["revenue"] >= tot["holder_revenue"] > 0
     assert len(set(len(s) for s in lines.values())) == 1
-    # the gas burn is the same figure in both lines: revenue − holder revenue is the Intents legs' difference only
-    assert (lines["revenue"] - lines["holder_revenue"]).round(6).eq(100.0).all()
+    # the gas burn is the same figure in both lines: revenue − holder revenue is the Intents legs' difference and the
+    # Perps revenue (R42d: not in holder revenue)
+    assert (lines["revenue"] - lines["holder_revenue"]).round(6).eq(100.0 + 7.0).all()
 
 
 def test_b2_a_burn_day_after_the_last_buyback_day_is_not_credited_and_nothing_is_capped(scope):

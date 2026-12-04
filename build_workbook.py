@@ -7571,7 +7571,13 @@ def _holder_value_views(groups: dict) -> None:
         # P3-1c (R2): a protocol whose revenue IS its fee burn credits the burn a day x that day's price (Ethereum)
         bc = spec.get("burn_credited") or {}
         burn_usd = pd.Series(dtype=float)
-        if bc:
+        if bc and bc.get("usd_direct"):
+            # R42d lane FL (Hyperliquid): the burn is stored in $ by its source (DefiLlama 'hyperliquid-l1' dailyRevenue,
+            # the HyperEVM gas burned), so it is credited as stored — no tokens x price step
+            burn_usd = _daily(groups.get((name, bc["metric"]))) * float(bc.get("share_of_revenue", 1.0))
+            if bc.get("with_buyback") and not act.empty:
+                burn_usd = burn_usd[burn_usd.index <= act.index.max()]
+        elif bc:
             tok, px = _daily(groups.get((name, bc["metric"]))), _daily(groups.get((name, "price_usd")))
             burn_usd = (tok * px.reindex(tok.index)).dropna() * float(bc.get("share_of_revenue", 1.0))
             if bc.get("with_buyback") and not act.empty:
@@ -15255,7 +15261,8 @@ def _holder_value_note_base(p: dict) -> str:
                 ". Net holder yield = 0 − dilution.")
     bc = (config.HOLDER_VALUE.get(name) or {}).get("burn_credited")
     if bc and bc.get("with_buyback"):
-        return (f"Holder value = the fee burn ({bc['metric']} a day x that day's price) + the credited buyback "
+        how = ", in $ as stored" if bc.get("usd_direct") else " x that day's price"     # R42d lane FL (Hyperliquid)
+        return (f"Holder value = the fee burn ({bc['metric']} a day{how}) + the credited buyback "
                 f"(R10.B2b, Jake 2026-11-18): {bc['why']}.")
     if bc:
         return (f"Holder value = the fee burn ({bc['metric']} a day x that day's price; "
@@ -15904,7 +15911,9 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
             return "none — 0 credited: " + config.holder_value_absent(p["name"])
         if (h.get("burn_credited") or {}).get("with_buyback"):
             # R10.B2b: the fee burn AND the buyback are credited (Near)
-            return (f"revenue — the fee burn ({h['burn_credited']['metric']} x that day's price) and the buyback "
+            how = (" a day, in $ as stored" if h["burn_credited"].get("usd_direct")      # R42d lane FL (Hyperliquid)
+                   else " x that day's price")
+            return (f"revenue — the fee burn ({h['burn_credited']['metric']}{how}) and the buyback "
                     f"(the programme's documented base) are both credited: {h['burn_credited']['why']}")
         if h.get("burn_credited"):
             return (f"revenue — the fee burn credited ({h['burn_credited']['metric']} x that day's price, "

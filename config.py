@@ -56776,3 +56776,521 @@ FROZEN_PROJECTS["OriginTrail"] = {
     "why": "the freeze (Jake 2026-12-04; OriginTrail on its re-dump 8ce1ef7): guard 0 violations; the full gate on "
            "a0b7760 had no OriginTrail failure"}
 FROZEN_MOVES.setdefault("OriginTrail", {})
+
+# ----- ROUND 42d — LANE FL, PART (B): THE SUMMING (lands ONLY together with the legs' rows appended to the frozen dumps,
+# Jake 2026-12-04 route B, so no frozen cell ever reads BLOCKED). The stored legs of part (A) join their lines:
+# FEES_TOTAL / REVENUE_TOTAL (build_workbook._revenue_total_views: a day only where every leg holds a row — a missing
+# leg is a gap, never a smaller total) and MASTER_FEES_OVERRIDE + METRIC_ALIASES so every fee cell reads the line; the
+# HyperEVM gas burn is credited as Hyperliquid holder revenue (Jake 2026-12-04 decision 3: "same as NEAR's and
+# Ethereum's burns"). The declared moves (5) are computed on a build WITH the appended rows (docs/r42d_lane_fl.md § 4).
+
+# (B1) NEAR PERPS in NEAR's fees and revenue lines (holder revenue unchanged: the builder fee is kept, not burned or
+# bought back — DefiLlama's holders revenue for it is 0)
+FEES_TOTAL["Near"] = ("fees_usd", "intents_fees_usd", "near_perps_fees_usd")
+REVENUE_TOTAL["Near"] = (*REVENUE_TOTAL["Near"], "near_perps_revenue_usd")
+# A LEG THAT HAD NOT STARTED IS 0 BEFORE ITS START (REVENUE_LEG_FROM, as AQAv2): DefiLlama's series opens 2026-06-08 at
+# $102 (then $63, $1,621) — the launch, not a cut. Without it the line would hold no day before 2026-06-08 and NEAR's
+# back quarters (Fees Δ6m / Δ9m, fees ÷ issuance at Q2 / Q3, the trends) would go blank. From 2026-06-08 a missing day
+# is a gap as before. HyperEVM's and Unichain's legs get no start date: both open before any window the workbook reads,
+# and HyperEVM's first served day (2025-02-22) is days after its launch — a 0 there would be a guess.
+REVENUE_LEG_FROM[("Near", "near_perps_fees_usd")] = "2026-06-08"
+REVENUE_LEG_FROM[("Near", "near_perps_revenue_usd")] = "2026-06-08"
+MASTER_FEES_OVERRIDE["Near"] = ("fees_total_usd", "gas + NEAR Intents + NEAR Perps")
+METRICS["fees_total_usd"]["label"] = ("Fees, every stream ($/day) = the sum of the project's fee lines (FEES_TOTAL; "
+                                      "NEAR: gas + Intents + Perps; Hyperliquid: trading + HyperEVM gas; Uniswap: swap "
+                                      "fees + Unichain sequencer fees; Plume: gas + vault yield)")
+REVENUE_SPLIT["Near"]["fees"] = {
+    **REVENUE_SPLIT["Near"]["fees"],
+    "route": REVENUE_SPLIT["Near"]["fees"]["route"] + " + NEAR PERPS builder-code fees (DefiLlama 'near-perps' "
+             "dailyFees, from 2026-06-08; 0 before its start; R42d lane FL)"}
+REVENUE_SPLIT["Near"]["revenue"] = {
+    **REVENUE_SPLIT["Near"]["revenue"],
+    "route": REVENUE_SPLIT["Near"]["revenue"]["route"] + " + NEAR PERPS builder-code revenue (DefiLlama 'near-perps' "
+             "dailyRevenue = its fees, from 2026-06-08; R42d lane FL)"}
+S13_COMPONENTS["Near"]["lines"]["fees"] = (*S13_COMPONENTS["Near"]["lines"]["fees"],
+                                           ("NEAR Perps", "near_perps_fees_usd", "s13c_fees_perps_usd"))
+S13_COMPONENTS["Near"]["lines"]["revenue"] = (*S13_COMPONENTS["Near"]["lines"]["revenue"],
+                                              ("NEAR Perps", "near_perps_revenue_usd", "s13c_revenue_perps_usd"))
+for _m, _l in (("s13c_fees_perps_usd", "S13 FEES — of which NEAR PERPS builder-code fees (DefiLlama 'near-perps' "
+                                       "dailyFees), on the FEES line's covered days"),
+               ("s13c_revenue_perps_usd", "S13 REVENUE — of which NEAR PERPS builder-code revenue (DefiLlama "
+                                          "'near-perps' dailyRevenue), on the REVENUE line's covered days")):
+    METRICS[_m] = {"label": _l, "kind": "flow", "unit": "usd", "archetypes": [1, 3], "tiers": [2], "sanity_min": 0,
+                   "sanity_max": 1e10, "only_projects": ("Near",), "view_only": True}
+VALUE_FLOW_COMPONENTS["Near"] = (
+    *VALUE_FLOW_COMPONENTS["Near"],
+    ("S13 FEES — of which NEAR Perps", "s13c_fees_perps_usd",
+     "DefiLlama 'near-perps' dailyFees: builder-code fees on Hyperliquid perps trades (from 2026-06-08)"),
+    ("S13 REVENUE — of which NEAR Perps", "s13c_revenue_perps_usd",
+     "DefiLlama 'near-perps' dailyRevenue: the builder fee, kept whole"))
+
+# (B2) HYPERLIQUID — HyperEVM gas in the fees line, its burn in the revenue line AND in holder revenue.
+FEES_TOTAL["Hyperliquid"] = ("fees_usd", "hyperevm_gas_fees_usd")
+REVENUE_TOTAL["Hyperliquid"] = (*REVENUE_TOTAL["Hyperliquid"], "hyperevm_gas_burned_usd")
+# THE PAYOUT RATIOS' BASE IS THE REVENUE LINE WITH THE HYPEREVM LEG (Jake 2026-12-04, on R42d (B): "put the HyperEVM gas
+# into revenue as well ... All of it is burned, so none goes to suppliers, and revenue is fees less what suppliers get.
+# Holder value can't exceed revenue"). The existing hook (revenue_base.ratio_metric, revenue_ratio_base_metric — Sky's
+# pre-distribution base): the net payout ratio, the supplier payout, the coverage ratio and the Flows value statement
+# divide by revenue_total_usd (the Fund's revenue + AQAv2 + the HyperEVM burn), the line the burn credited in holder
+# value belongs to. The documented share's own base (revenue_base_metric: revenue_usd, what funds the Fund) is unchanged.
+PROJECT_BY_NAME["Hyperliquid"]["revenue_base"] = {
+    **(PROJECT_BY_NAME["Hyperliquid"].get("revenue_base") or {}),
+    "ratio_metric": "revenue_total_usd",
+    "why": "payout-type ratios divide by the revenue line that holds the HyperEVM gas burn credited in holder value "
+           "(R42d lane FL, Jake 2026-12-04); the buyback share's base stays revenue_usd"}
+MASTER_FEES_OVERRIDE["Hyperliquid"] = ("fees_total_usd", "trading + HyperEVM gas")
+METRIC_ALIASES[("Hyperliquid", "fees_usd")] = "fees_total_usd"
+# A4'S BURN MECHANISM STAYS ON THE TRADING FEES (as NEAR's stays on its gas, R42c): A4's burn is the Fund + Core burns
+# WITHOUT the HyperEVM gas burn (G7 0c, Jake 2026-10-19: "the HyperEVM gas burn is A1 only"), so its measured burn share,
+# fees required for crossover and governance lever divide that burn by the fees that fund it — fees_usd under its own
+# name (build_workbook._own_series). Decision 3 (holder revenue) does not move the A4 burn: A4 is the supply view.
+FEE_CELLS_OWN_SERIES["Hyperliquid"] = {
+    "burn_share": "A4's burn mechanism (measured burn share, fees required for crossover, governance lever) is on the "
+                  "TRADING fees (fees_usd, DefiLlama 'hyperliquid'): A4's burn leaves out the HyperEVM gas burn (G7 "
+                  "0c), so its base leaves out the HyperEVM gas (R42d lane FL)"}
+# HOLDER REVENUE (Jake 2026-12-04, decision 3: "HyperEVM gas burn COUNTS as Hyperliquid holder revenue, same as NEAR's
+# and Ethereum's burns"): the burn is credited inside holder value by the same machinery (HOLDER_VALUE burn_credited),
+# beside the Assistance Fund's buyback (with_buyback: a burn day after the buyback's last stored day waits for it, as
+# NEAR's). The series is DefiLlama's $ figure (usd_direct: no tokens x price step — no token series of the whole burn is
+# stored; the priority-fee burn in HYPE is A1's supply leg). Through R21b it is in A3's key numerator too ("revenue sent
+# to holders"), as NEAR's and Ethereum's burns are.
+HOLDER_VALUE["Hyperliquid"] = {
+    **(HOLDER_VALUE.get("Hyperliquid") or {}),
+    "burn_credited": {
+        "metric": "hyperevm_gas_burned_usd", "usd_metric": "hyperevm_gas_burned_usd", "usd_direct": True,
+        "share_of_revenue": 1.0, "with_buyback": True,
+        "why": "the HyperEVM gas burn — all HyperEVM gas is burned (DefiLlama 'hyperliquid-l1': base fees removed from "
+               "EVM supply, priority fees sent to the zero address), it reaches every holder through supply — "
+               "credited beside the Assistance Fund's buyback: Jake 2026-12-04 (R42d decision 3)"}}
+METRICS["revenue_to_holders_usd"]["only_projects"] = tuple(n for n, h in HOLDER_VALUE.items() if h.get("burn_credited"))
+REVENUE_SPLIT["Hyperliquid"]["fees"] = {
+    **REVENUE_SPLIT["Hyperliquid"]["fees"], "metric": "fees_total_usd",
+    "route": REVENUE_SPLIT["Hyperliquid"]["fees"]["route"] + " + HYPERLIQUID L1 (HyperEVM) GAS (DefiLlama "
+             "'hyperliquid-l1' dailyFees: base + priority fees; a chain listing outside parent#hyperliquid; R42d lane "
+             "FL)"}
+REVENUE_SPLIT["Hyperliquid"]["revenue"] = {
+    **REVENUE_SPLIT["Hyperliquid"]["revenue"],
+    "route": REVENUE_SPLIT["Hyperliquid"]["revenue"]["route"] + " + THE HYPEREVM GAS BURN (DefiLlama 'hyperliquid-l1' "
+             "dailyRevenue: all HyperEVM gas is burned; R42d lane FL)"}
+REVENUE_SPLIT["Hyperliquid"]["holder_revenue"] = {
+    **REVENUE_SPLIT["Hyperliquid"]["holder_revenue"],
+    "route": REVENUE_SPLIT["Hyperliquid"]["holder_revenue"]["route"] + " + THE HYPEREVM GAS BURN (DefiLlama "
+             "'hyperliquid-l1' dailyHoldersRevenue = dailyRevenue: destroyed, it reaches every holder; Jake 2026-12-04, "
+             "R42d decision 3)"}
+
+# (B3) UNISWAP — Unichain sequencer fees in the fees line. THE REVENUE LEG IS NOT WIRED (Jake 2026-12-04: it is already
+# inside Uniswap's revenue): revenue_usd is DefiLlama 'uniswap' dailyRevenue = the value RELEASED from each chain's
+# TokenJar against UNI burns; on the Unichain chain $26,208 over the 90 days to 2026-12-02 against Unichain's net fees
+# $25,133 ($126,181 against $140,776 from 2026-01): the Net Fee Splitter's 85% lands in the Unichain TokenJar. A4's burn
+# share keeps the line: Unichain's net fees feed the same UNI burn.
+FEES_TOTAL["Uniswap"] = ("fees_usd", "unichain_fees_usd")
+MASTER_FEES_OVERRIDE["Uniswap"] = ("fees_total_usd", "swap fees + Unichain sequencer fees")
+METRIC_ALIASES[("Uniswap", "fees_usd")] = "fees_total_usd"
+REVENUE_SPLIT["Uniswap"]["fees"] = {
+    **REVENUE_SPLIT["Uniswap"]["fees"], "metric": "fees_total_usd",
+    "route": REVENUE_SPLIT["Uniswap"]["fees"]["route"] + ". + UNICHAIN SEQUENCER FEES (DefiLlama 'unichain' "
+             "dailyFees, L1 data fees included; outside parent#uniswap; R42d lane FL)"}
+
+METRICS["fees_total_usd"]["only_projects"] = tuple(dict.fromkeys((*METRICS["fees_total_usd"]["only_projects"],
+                                                                  *FEES_TOTAL)))
+METRICS["revenue_total_usd"]["only_projects"] = tuple(dict.fromkeys((*METRICS["revenue_total_usd"]["only_projects"],
+                                                                     *REVENUE_TOTAL)))
+
+# (B4) WHAT IS NOT WIRED, AND WHY (Jake 2026-12-04)
+R42D_FL_NOT_WIRED = {
+    ("Ethereum", "blob fees"): "NAMED GAP (Jake 2026-12-04: no new read) — DefiLlama has no blob-fee slug: blob fees are a "
+                               "label of 'ethereum' (Transaction Blob Fees, $29,236 over the 90 days to 2026-12-02, "
+                               "about 0.06% of its fees), served only by the v2 label-breakdown chart and read by "
+                               "DefiLlama from Dune",
+    ("Uniswap", "unichain net fees (revenue)"): "NOT WIRED (Jake 2026-12-04) — already inside revenue_usd as TokenJar "
+                                                "releases on Unichain (B3); summing it counts it twice",
+    ("Hyperliquid", "USDH reserve yield"): "GAP (Jake 2026-12-04: left as named) — no on-chain route or series (R7B.C2)",
+    ("World Mobile", "telecom revenue"): "GAP (Jake 2026-12-04: left as named) — no daily source (R41)",
+}
+for _k in (("Near", "near-perps"), ("Hyperliquid", "hyperliquid-l1"), ("Uniswap", "unichain")):
+    R42C_FR_NOT_WIRED.pop(_k, None)
+
+# (B5) HYPERLIQUID'S PAYOUT ABOVE 1 IS TIMING (Jake 2026-12-04: "accept it above 1 with the existing CHECK flag. Add a
+# note that it's timing: the Assistance Fund buys after fees land, so a 90-day window can hold slightly more buying than
+# revenue. Same treatment as Uniswap's 114%. No lag."). The same hook as Uniswap's: PAYOUT_ABOVE_ONE, the note on the
+# payout and holder-share cells (build_workbook._payout_note / share_note). The Flows CHECK stays. Was the R7 text on
+# the Fund's inflow against DefiLlama's revenue (ratio 1.14 over 2026-09-18..10-12, before R7B's revenue line).
+PAYOUT_ABOVE_ONE["Hyperliquid"] = (
+    "Can read slightly above 1 — real, timing (Jake 2026-12-04, R42d). Holder value is the Assistance Fund's buyback "
+    "(its measured HYPE intake x the day's price) + the HyperEVM gas burn; the base is revenue on every stream (the "
+    "Fund's revenue, the AQAv2 yield and the HyperEVM burn). The Fund buys AFTER the fees land, so a 90-day window can "
+    "hold a little more buying than revenue: the buys at its start spend fees from before it. On the 2026-10-13 dumps' "
+    "Q0 the buyback exceeds the Fund's revenue by $1.40M (0.8%) — the Flows CHECK says so. No lag is applied.")
+
+# (B6) THE APPEND (route B): Jake's FL6 export (fixtures/r42d_fee_legs.json, 35b15d8; lane BO's format, new series
+# only, cut to each frozen dump's range — Hyperliquid's to 2026-10-13, the last day its own fees_usd holds) is read
+# beside the three frozen dumps by tests/real_dump.with_appends. The frozen dumps themselves are untouched.
+FIXTURE_APPENDS.update({_p: ("fixtures/r42d_fee_legs.json",) for _p in ("Near", "Hyperliquid", "Uniswap")})
+
+# (B7) THE DECLARED MOVES (FROZEN projects), computed on a build of the frozen dumps WITH JAKE'S APPEND FILE
+# (fixtures/r42d_fee_legs.json, FIXTURE_APPENDS above) — every cell of NEAR's, Hyperliquid's and Uniswap's rows that
+# moves against claude/post-freeze d8decba, to the value it now reads (docs/r42d_lane_fl.md § 4). No other project's
+# cell moves (all 19 frozen projects: 0 undeclared); no rank moves.
+_R42FL_MOVES = {
+    'Hyperliquid': {
+        'audit|A1 Infrastructure|Fees Q0 ($)':
+            231784313.0,
+        'audit|A1 Infrastructure|Fees Δ30d':
+            -0.0878753953,
+        'audit|A1 Infrastructure|Fees Δ3m':
+            0.160226756,
+        'audit|A1 Infrastructure|Fees Δ6m':
+            0.0733510083,
+        'audit|A1 Infrastructure|Fees Δ9m':
+            -0.0860019835,
+        'audit|A3 Revenue Buyback|Coverage ratio = actual buyback ÷ revenue (>1 ⇒ treasury-funded)':
+            0.992801544,
+        'audit|A3 Revenue Buyback|Fees Q0 ($)':
+            231784313.0,
+        'audit|A3 Revenue Buyback|Fees ÷ FDV (annualised)':
+            0.0122139565,
+        "audit|A3 Revenue Buyback|REVENUE TO HOLDERS ÷ NEW SUPPLY (x) = revenue sent to holders ($) ÷ value of new supply ($), same window, per covered day — A3's rank key (R20)":
+            0.335701591,
+        'audit|A4 Permanent Burn|Fees Q0 ($)':
+            231784313.0,
+        'audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol':
+            231784313.0,
+        'audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders':
+            184958550.0,
+        'audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)':
+            1.00762725,
+        'audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance':
+            0.0284693281,
+        'audit|CP Comparability|Holder value funding by period (config HOLDER_VALUE)':
+            "revenue — the fee burn (hyperevm_gas_burned_usd a day, in $ as stored) and the buyback (the programme's documented base) are both credited: the HyperEVM gas burn — all HyperEVM gas is burned (DefiLlama 'hyperliquid-l1': base fees removed from EVM supply, priority fees sent to the zero address), it reaches every holder through supply — credited beside the Assistance Fund's buyback: Jake 2026-12-04 (R42d decision 3)",
+        "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window":
+            -0.0563361327,
+        'audit|CP Comparability|Payout ratio — gross = credited holder value ÷ fees':
+            0.797976996,
+        "audit|CP Comparability|Payout ratio — the project's own net basis = credited holder value ÷ revenue (config revenue basis)":
+            1.00762725,
+        'audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them':
+            183558504.0,
+        'audit|CP Comparability|Supplier payout per $ of fees = (fees to suppliers + incentive $ to suppliers (b)) ÷ fees, per covered day (PROPOSED)':
+            0.208063301,
+        'audit|CP Comparability|Supplier payout, fees only = (fees − revenue) ÷ fees, per covered day':
+            0.208063301,
+        'audit|Master|Fees Q0 ($)':
+            231784313.0,
+        'audit|Master|Fees ÷ FDV (annualised)':
+            0.0122139565,
+        'audit|Master|Fees Δ30d':
+            -0.0878753953,
+        'audit|Master|Fees Δ3m':
+            0.160226756,
+        'audit|Master|Fees Δ6m':
+            0.0733510083,
+        'audit|Master|Fees Δ9m':
+            -0.0860019835,
+        'audit|Master|Revenue Q0 ($)':
+            183558504.0,
+        'audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -13%/yr (4Q) · 2/4 improved · QoQ +16.0%',
+        'audit|Master|Trend — master_revenue_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -10%/yr (4Q) · 2/4 improved · QoQ +24.5%',
+        'reader|A1 Infrastructure|Fees growth, selected period':
+            0.154087857,
+        'reader|A1 Infrastructure|Fees ÷ FDV, a year':
+            0.0122139565,
+        'reader|A1 Infrastructure|Fees, last 90 days':
+            231784313.0,
+        'reader|A3 Revenue Buyback|Buyback ÷ revenue (x)':
+            0.992801544,
+        'reader|A3 Revenue Buyback|Fees ÷ FDV, a year':
+            0.0122139565,
+        'reader|A3 Revenue Buyback|Fees, last 90 days':
+            231784313.0,
+        'reader|A3 Revenue Buyback|Holder value yield':
+            0.0284693281,
+        'reader|A3 Revenue Buyback|Key: change vs previous quarter':
+            -0.418138584,
+        'reader|A3 Revenue Buyback|Payout ratio':
+            1.00762725,
+        'reader|A3 Revenue Buyback|Revenue growth, selected period':
+            0.236073527,
+        'reader|A3 Revenue Buyback|Revenue to holders ÷ new supply (x)':
+            0.335701591,
+        'reader|A3 Revenue Buyback|To holders ÷ new supply, latest':
+            0.335701591,
+        'reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr':
+            0.576944238,
+        'reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs':
+            1.30142758,
+        'reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs':
+            1.16375614,
+        'reader|A4 Permanent Burn|Fees ÷ FDV, a year':
+            0.0122139565,
+        'reader|A4 Permanent Burn|Fees, last 90 days':
+            231784313.0,
+        'reader|Business|Fees, last 90 days':
+            231784313.0,
+        'reader|Business|Holder revenue (S13), 90 days':
+            184958550.0,
+        'reader|Business|Holder share (S13)':
+            1.00762725,
+        'reader|Business|Protocol revenue, annualised':
+            744431711.0,
+        'reader|Business|Protocol revenue, last 90 days':
+            183558504.0,
+        'reader|Business|Revenue change, 30d vs prior 30d':
+            -0.0954013243,
+        'reader|Business|Revenue growth, selected period':
+            0.236073527,
+        'reader|Business|Revenue per unit of demand':
+            0.00025963136,
+        'reader|Comparison|Fees (S13), 90 days':
+            231784313.0,
+        'reader|Comparison|Fees ÷ FDV, a year':
+            0.0122139565,
+        'reader|Comparison|Holder revenue (S13), 90 days':
+            184958550.0,
+        'reader|Comparison|Holder share (S13)':
+            1.00762725,
+        'reader|Comparison|Holder value yield':
+            0.0284693281,
+        'reader|Comparison|Net holder yield':
+            -0.0563361327,
+        'reader|Comparison|Payout ratio':
+            1.00762725,
+        'reader|Comparison|Revenue (S13), 90 days':
+            183558504.0,
+        'reader|Comparison|Revenue ÷ market cap, a year':
+            0.0304619834,
+        'reader|Summary|Archetype key':
+            0.335701591,
+        'reader|Summary|Holder value yield':
+            0.0284693281,
+        'reader|Summary|Net holder yield':
+            -0.0563361327,
+        'reader|Summary|Payout ratio':
+            1.00762725,
+        'reader|Summary|Protocol revenue, annualised':
+            744431711.0,
+        'reader|Summary|Revenue growth, selected period':
+            0.236073527,
+    },
+    'Near': {
+        "audit|A1 Infrastructure|Detail — Community staking pool rate (communityBase emission ÷ community principal; the blend's community leg)":
+            0.563680767,
+        'audit|A1 Infrastructure|FEES ÷ ISSUANCE (x) — key ratio':
+            0.73893898,
+        'audit|A1 Infrastructure|Fees Q0 ($)':
+            15822916.1,
+        'audit|A1 Infrastructure|Fees ÷ issuance at Q1 (−3m window)':
+            0.63875002,
+        'audit|A1 Infrastructure|Fees Δ30d':
+            0.730411048,
+        'audit|A1 Infrastructure|Fees Δ3m':
+            0.693970295,
+        'audit|A1 Infrastructure|Fees Δ6m':
+            0.336550634,
+        'audit|A1 Infrastructure|Fees Δ9m':
+            0.00817287985,
+        'audit|A1 Infrastructure|TOTAL YIELD — stakers = validator staking yield − net inflation − issuer releases (annual; rewards and foundation releases paid from issuer reserves count)':
+            0.642418275,
+        'audit|A1 Infrastructure|Total yield — non-stakers = − (net inflation + issuer releases) (annual)':
+            0.87738948,
+        'audit|A1 Infrastructure|Trend — a1_fees_issuance (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -40%/yr (4Q) · 3/4 improved · QoQ +15.7%',
+        'audit|A1 Infrastructure|Trend — a1_total_yield_holders (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            0.531844014,
+        'audit|A1 Infrastructure|Trend — a1_total_yield_stakers (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            0.815699653,
+        "audit|A3 Revenue Buyback|Base for the implied buyback ($) — revenue, or the metric the protocol's share names":
+            4087111.33,
+        'audit|A3 Revenue Buyback|Coverage ratio = actual buyback ÷ revenue (>1 ⇒ treasury-funded)':
+            0.899018116,
+        'audit|A3 Revenue Buyback|Fees Q0 ($)':
+            15822916.1,
+        'audit|A3 Revenue Buyback|Fees ÷ FDV (annualised)':
+            0.0098038247,
+        'audit|A4 Permanent Burn|Fees Q0 ($)':
+            15822916.1,
+        'audit|CP Comparability|BUSINESS 3 — core usage (a stock: now; a flow: Q0 annualised over its covered days)':
+            64891734.6,
+        'audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol':
+            15822916.1,
+        'audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)':
+            0.95348206,
+        'audit|CP Comparability|Payout ratio — gross = credited holder value ÷ fees':
+            0.246287555,
+        "audit|CP Comparability|Payout ratio — the project's own net basis = credited holder value ÷ revenue (config revenue basis)":
+            0.95348206,
+        'audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them':
+            4087111.33,
+        'audit|CP Comparability|Supplier payout, fees only = (fees − revenue) ÷ fees, per covered day':
+            0.741696708,
+        'audit|CP Comparability|Trend — cp_business_3 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -8%/yr (4Q) · 2/4 improved · QoQ +69.4%',
+        'audit|Master|Fees Q0 ($)':
+            15822916.1,
+        'audit|Master|Fees ÷ FDV (annualised)':
+            0.0098038247,
+        "audit|Master|Fees ÷ issuance ($, Q0; issuance at each day's price)":
+            0.73893898,
+        'audit|Master|Fees Δ30d':
+            0.730411048,
+        'audit|Master|Fees Δ3m':
+            0.693970295,
+        'audit|Master|Fees Δ6m':
+            0.336550634,
+        'audit|Master|Fees Δ9m':
+            0.00817287985,
+        'audit|Master|Revenue Q0 ($)':
+            4087111.33,
+        'audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -79%/yr (4Q) · 1/4 improved · QoQ -33.1%',
+        'audit|Master|Trend — master_fees_issuance_q0_issuance_at_each_day_s_price (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -40%/yr (4Q) · 3/4 improved · QoQ +15.7%',
+        'audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -9%/yr (4Q) · 2/4 improved · QoQ +67.5%',
+        'audit|Master|Trend — master_revenue_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▲ · +190%/yr (4Q) · 3/4 improved · QoQ +137.5%',
+        'reader|A1 Infrastructure|Fees growth, selected period':
+            0.71161857,
+        'reader|A1 Infrastructure|Fees ÷ FDV, a year':
+            0.0098038247,
+        'reader|A1 Infrastructure|Fees ÷ issuance, Q0 (interim)':
+            0.73893898,
+        'reader|A1 Infrastructure|Fees ÷ issuance, latest':
+            0.73893898,
+        'reader|A1 Infrastructure|Fees ÷ issuance, qtr change':
+            0.156851596,
+        'reader|A1 Infrastructure|Fees ÷ issuance, −1 qtr':
+            0.63875002,
+        'reader|A1 Infrastructure|Fees, last 90 days':
+            15822916.1,
+        'reader|A3 Revenue Buyback|Buyback ÷ revenue (x)':
+            0.899018116,
+        'reader|A3 Revenue Buyback|Fees ÷ FDV, a year':
+            0.0098038247,
+        'reader|A3 Revenue Buyback|Fees, last 90 days':
+            15822916.1,
+        'reader|A3 Revenue Buyback|Payout ratio':
+            0.95348206,
+        'reader|A3 Revenue Buyback|Revenue base, last 90 days':
+            4087111.33,
+        'reader|A3 Revenue Buyback|Revenue growth, selected period':
+            1.40913643,
+        'reader|A4 Permanent Burn|Fees ÷ FDV, a year':
+            0.0098038247,
+        'reader|A4 Permanent Burn|Fees, last 90 days':
+            15822916.1,
+        'reader|Business|Fees, last 90 days':
+            15822916.1,
+        'reader|Business|Holder share (S13)':
+            0.95348206,
+        'reader|Business|Protocol revenue, annualised':
+            16761748.7,
+        'reader|Business|Protocol revenue, last 90 days':
+            4087111.33,
+        'reader|Business|Revenue change, 30d vs prior 30d':
+            1.23814154,
+        'reader|Business|Revenue growth, selected period':
+            1.40913643,
+        'reader|Business|Revenue per unit of demand':
+            0.000398057172,
+        'reader|Comparison|Fees (S13), 90 days':
+            15822916.1,
+        'reader|Comparison|Fees ÷ FDV, a year':
+            0.0098038247,
+        'reader|Comparison|Holder share (S13)':
+            0.95348206,
+        'reader|Comparison|Payout ratio':
+            0.95348206,
+        'reader|Comparison|Revenue (S13), 90 days':
+            4087111.33,
+        'reader|Comparison|Revenue ÷ market cap, a year':
+            0.00253634918,
+        'reader|Summary|Payout ratio':
+            0.95348206,
+        'reader|Summary|Protocol revenue, annualised':
+            16761748.7,
+        'reader|Summary|Revenue growth, selected period':
+            1.40913643,
+        'reader|Summary|What changed':
+            'over 90D: Price +152% · Market cap +153% · Revenue +141% · Fees +71% · TVL +104% · ',
+    },
+    'Uniswap': {
+        'audit|A3 Revenue Buyback|Fees Q0 ($)':
+            400907364.0,
+        'audit|A3 Revenue Buyback|Fees ÷ FDV (annualised)':
+            0.244141614,
+        'audit|A4 Permanent Burn|Burn as share of fees (measured)':
+            0.0794590479,
+        'audit|A4 Permanent Burn|Fees Q0 ($)':
+            400907364.0,
+        'audit|A4 Permanent Burn|Fees required for crossover ($ a year) = fees × issuance ÷ burn, per covered day — at the measured burn share':
+            1486485430.0,
+        "audit|A4 Permanent Burn|Governance lever = burn share of fees that reaches crossover with no growth (issuance $ at each day's price ÷ fees)":
+            0.111574574,
+        'audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol':
+            400907364.0,
+        'audit|CP Comparability|Payout ratio — gross = credited holder value ÷ fees':
+            0.0794590479,
+        'audit|CP Comparability|Supplier payout per $ of fees = (fees to suppliers + incentive $ to suppliers (b)) ÷ fees, per covered day (PROPOSED)':
+            0.92568028,
+        'audit|CP Comparability|Supplier payout, fees only = (fees − revenue) ÷ fees, per covered day':
+            0.92568028,
+        'audit|Master|Fees Q0 ($)':
+            400907364.0,
+        'audit|Master|Fees ÷ FDV (annualised)':
+            0.244141614,
+        'audit|Master|Fees Δ30d':
+            -0.315485958,
+        'audit|Master|Fees Δ3m':
+            1.57975708,
+        'audit|Master|Fees Δ6m':
+            1.67306537,
+        'audit|Master|Fees Δ9m':
+            1.05730547,
+        'audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▲ · +57%/yr (4Q) · 2/4 improved · QoQ +25.3%',
+        'audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▲ · +138%/yr (4Q) · 3/4 improved · QoQ +155.1%',
+        'reader|A3 Revenue Buyback|Fees ÷ FDV, a year':
+            0.244141614,
+        'reader|A3 Revenue Buyback|Fees, last 90 days':
+            400907364.0,
+        'reader|A4 Permanent Burn|Burn share of fees':
+            0.0794590479,
+        'reader|A4 Permanent Burn|Fees needed for crossover':
+            1486485430.0,
+        'reader|A4 Permanent Burn|Fees ÷ FDV, a year':
+            0.244141614,
+        'reader|A4 Permanent Burn|Fees, last 90 days':
+            400907364.0,
+        'reader|A4 Permanent Burn|Governance lever':
+            0.111574574,
+        'reader|Business|Fees, last 90 days':
+            400907364.0,
+        'reader|Comparison|Fees (S13), 90 days':
+            400907364.0,
+        'reader|Comparison|Fees ÷ FDV, a year':
+            0.244141614,
+    },
+}
+_R42FL_WHY = {
+    "Near": "R42d lane FL (" + _R42FL_DECIDED + "): NEAR's fees line adds NEAR Perps (near_perps_fees_usd, DefiLlama "
+            "'near-perps') and its revenue line the Perps revenue (near_perps_revenue_usd), with the legs' rows "
+            "appended to the frozen dump. Fee per transaction and A4's burn mechanism stay on the gas",
+    "Hyperliquid": "R42d lane FL (" + _R42FL_DECIDED + "): Hyperliquid's fees line is trading + HyperEVM gas "
+                   "(fees_total_usd = fees_usd + hyperevm_gas_fees_usd, DefiLlama 'hyperliquid-l1') on every fee cell "
+                   "and its revenue line and holder revenue add the HyperEVM gas burn (hyperevm_gas_burned_usd; Jake "
+                   "2026-12-04 decision 3: credited as NEAR's and Ethereum's burns, so in A3's key numerator too), with "
+                   "the legs' rows appended to the frozen dump. A4's burn mechanism stays on the trading fees (G7 0c). "
+                   "The payout ratios, supplier payout and coverage ratio divide by the revenue line with the HyperEVM "
+                   "leg (revenue_base.ratio_metric, Jake 2026-12-04); the payout above 1 is timing (PAYOUT_ABOVE_ONE). "
+                   "No rank moves",
+    "Uniswap": "R42d lane FL (" + _R42FL_DECIDED + "): Uniswap's fees line is swap fees + Unichain sequencer fees "
+               "(fees_total_usd = fees_usd + unichain_fees_usd, DefiLlama 'unichain') on every fee cell, with the leg's "
+               "rows appended to the frozen dump. Revenue unchanged (Unichain's net fees are already in it as TokenJar "
+               "releases)"}
+for _p, _cells in _R42FL_MOVES.items():
+    for _k, _to in _cells.items():
+        declare_later_move(_p, _k, _to, _R42FL_WHY[_p], _R42FL_DATE)

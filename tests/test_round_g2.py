@@ -395,7 +395,8 @@ def test_g2_d4_aqa_is_booked_from_the_documented_interest_address():
                 if r.get("shape") == "aqa_payments")
     # "0x50...00 + {token_index}", USDC = token index 0
     assert list(read["interest_addresses"]) == ["0x" + format(0x50 << 152, "040x")]
-    assert config.REVENUE_TOTAL["Hyperliquid"] == ("revenue_usd", "aqa_revenue_usd")
+    # R42d lane FL: + the HyperEVM gas burn (DefiLlama 'hyperliquid-l1' dailyRevenue)
+    assert config.REVENUE_TOTAL["Hyperliquid"] == ("revenue_usd", "aqa_revenue_usd", "hyperevm_gas_burned_usd")
     assert config.revenue_headline_metric("Hyperliquid") == "revenue_total_usd"
 
 
@@ -439,7 +440,10 @@ def test_g2_d4_revenue_total_counts_aqa_as_zero_before_activation(monkeypatch):
     rng = lambda a, b, v: [(str(d.date()), v) for d in pd.date_range(a, b)]  # noqa: E731
     g = {("Hyperliquid", "revenue_usd"): _frame("Hyperliquid", "revenue_usd", rng("2026-08-20", "2026-10-05", 100.0)),
          ("Hyperliquid", "aqa_revenue_usd"): _frame("Hyperliquid", "aqa_revenue_usd",
-                                                    rng("2026-08-26", "2026-10-05", 0.0))}
+                                                    rng("2026-08-26", "2026-10-05", 0.0)),
+         # R42d lane FL: the HyperEVM gas-burn leg (0 here, so the sums below are the AQAv2 rule's alone)
+         ("Hyperliquid", "hyperevm_gas_burned_usd"): _frame("Hyperliquid", "hyperevm_gas_burned_usd",
+                                                            rng("2026-08-20", "2026-10-05", 0.0))}
     g[("Hyperliquid", "aqa_revenue_usd")].loc[lambda x: x["date"] == "2026-10-04", "value"] = 14_580_774.69
     g[("Hyperliquid", "aqa_revenue_usd")].loc[lambda x: x["date"] == "2026-08-26", "value"] = 5.0
     bw._revenue_total_views(g)
