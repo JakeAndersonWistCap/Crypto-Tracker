@@ -64,8 +64,11 @@ def probe_rows(payload: dict) -> list[dict]:
     p = config.PROJECT_BY_NAME.get(name)
     if p is None:
         return []
-    have = {r["metric"] for r in payload["metrics"]}
-    formed = formed_from_dump(p, have)
+    # R42d lane BO: a series an append file adds (tests/real_dump.with_appends) is held — no probe row beside its rows
+    sys.path.insert(0, str(ROOT / "tests"))
+    from real_dump import with_appends
+    have = {r["metric"] for r in with_appends(payload)["metrics"]}
+    formed = formed_from_dump(p, have)     # R42d lane GP: a series the build forms from the dump's own rows
     out = []
     for m in sorted(config.metrics_for_project(p)):
         d = config.METRICS.get(m) or {}
