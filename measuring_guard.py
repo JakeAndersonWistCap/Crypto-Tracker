@@ -39,6 +39,23 @@ def _payloads() -> list[dict]:
     return [json.loads(f.read_text()) for f in sorted((ROOT / "fixtures").glob("real_*.json"))]
 
 
+def formed_from_dump(p: dict, have: set) -> set:
+    """R42d lane GP (Jake 2026-12-04): the series the build FORMS from the dump's own rows, which a probe would block —
+    the build's derivations step aside when the series already holds rows. Read from the same config the build uses:
+    the project's `fees_usd_from_native` target (build_workbook._native_fee_usd_views: native coin x same-day price),
+    when the dump holds the native series and price_usd; and its config.REVENUE_FROM_FEES revenue target
+    (build_workbook._revenue_from_fees_views: revenue = fees), when the fee series is held or itself formed."""
+    import config
+    formed = set()
+    spec = p.get("fees_usd_from_native") or {}
+    if spec and spec.get("native_metric") in have and "price_usd" in have:
+        formed.add(spec.get("usd_metric", "fees_usd"))
+    rf = config.REVENUE_FROM_FEES.get(p["name"])
+    if rf and (rf["fees"] in have or rf["fees"] in formed):
+        formed.add(rf["revenue"])
+    return formed - have
+
+
 def probe_rows(payload: dict) -> list[dict]:
     """One week of probe rows for every stored (not view-only) series of the project the dump does not hold."""
     import pandas as pd
@@ -48,10 +65,11 @@ def probe_rows(payload: dict) -> list[dict]:
     if p is None:
         return []
     have = {r["metric"] for r in payload["metrics"]}
+    formed = formed_from_dump(p, have)
     out = []
     for m in sorted(config.metrics_for_project(p)):
         d = config.METRICS.get(m) or {}
-        if m in have or d.get("view_only"):
+        if m in have or d.get("view_only") or m in formed:
             continue
         for k in range(PROBE_DAYS, 0, -1):
             out.append({"date": str((asof - pd.Timedelta(days=k)).date()), "metric": m, "value": 1.0,
