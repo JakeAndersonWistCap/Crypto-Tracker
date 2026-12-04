@@ -14,9 +14,15 @@ Jake, 2026-12-04, on this lane's first report:
 3. **The HyperEVM gas burn counts as Hyperliquid holder revenue,** the same as NEAR's and Ethereum's burns.
 4. **Unichain's revenue stays unwired.** It is already inside Uniswap's revenue.
 
+Jake, 2026-12-04, on part (B):
+
+5. **The cut rule is agreed.** Each dump is cut to the last day of its own fees, so Hyperliquid's runs to 2026-10-13.
+6. **The HyperEVM gas goes into revenue.** "Put the HyperEVM gas into revenue as well ... none goes to suppliers ... the payout should come back to 1 or below." Hyperliquid's payout ratios now divide by the revenue line that holds the HyperEVM leg (section 3).
+7. **The payout above 1 is accepted as timing.** "Accept it above 1 with the existing CHECK flag. Add a note that it's timing ... Same treatment as Uniswap's 114%. No lag." See section 4.
+
 ## How the branch is split
 
-The lane is split into two commits on `claude/post-freeze` 1dd641b (lane BO's append loader merged), using the config tail-block method:
+The lane is split into two commits, using the config tail-block method. (A) was built on 1dd641b, after lane BO's append loader was merged, and is merged on `claude/post-freeze` as 0adb584. (B) is one commit on d8decba, after Jake's append file has landed.
 
 - **(A) Fetch only. Lands now.**
   - The three DefiLlama component slugs, and the METRICS of the five series they store. Nothing is summed.
@@ -97,6 +103,9 @@ Sums are over the 90 days to 2026-12-02 and over the dumps' Q0 (the 89 days to 2
   - `FEES_TOTAL` = trading + HyperEVM gas, on every fee cell through the alias. S13 FEES reads it.
   - `REVENUE_TOTAL` adds the HyperEVM burn.
   - A4's burn mechanism stays on the trading fees (`FEE_CELLS_OWN_SERIES`). A4's burn leaves out the HyperEVM burn (G7 0c).
+  - **The payout ratios' base is the revenue line with the HyperEVM leg** (Jake 2026-12-04: "put the HyperEVM gas into revenue as well ... none goes to suppliers"). The change uses the existing hook, `revenue_base.ratio_metric` (as Sky's pre-distribution base): `revenue_ratio_base_metric("Hyperliquid")` = `revenue_total_usd`.
+    - The net payout ratio, both supplier payouts, the A3 coverage ratio and the Flows value statement divide by it.
+    - The documented buyback share's own base (`revenue_base_metric`) stays `revenue_usd`.
 - **Hyperliquid holder revenue (decision 3).** `HOLDER_VALUE["Hyperliquid"]["burn_credited"]` credits `hyperevm_gas_burned_usd`.
   - **The same machinery as NEAR's burn.** It is credited beside the Fund's buyback (`with_buyback`): a burn day after the buyback's last stored day waits for it.
   - **The series is DefiLlama's $ figure.** `usd_direct` is a new branch in `_holder_value_views`: no tokens × price step, because no token series of the whole burn is stored.
@@ -104,30 +113,32 @@ Sums are over the 90 days to 2026-12-02 and over the dumps' Q0 (the 89 days to 2
   - **Two text tweaks.** `_holder_value_note_base` and the CP funding text say "in $ as stored" for it.
 - **Uniswap.** `FEES_TOTAL` = swap fees + Unichain sequencer fees, on every fee cell through the alias. S13 FEES reads it too. A4's burn share keeps the line, because Unichain's net fees feed the same UNI burn. Revenue is unchanged.
 
-## 4. (B)'s declared moves, on a build with the append simulated
+## 4. (B)'s declared moves, built with Jake's append file
 
-**The simulation.** It used the real route.
+**The file.** `fixtures/r42d_fee_legs.json` is Jake's FL6 output, landed on `claude/post-freeze` in 35b15d8.
 
-- **The file.** The five legs' rows were read from DefiLlama on 2026-12-04 and written as the FL6 file would be: lane BO's append format, one section per frozen dump with its own as-of and dumped_at, and nothing replaced.
-- **The cut.** Each section runs from the dump's first day (as-of − `meta.days` = 2025-09-08) to the last day the dump's own `fees_usd` holds. That is 2026-10-12 for NEAR and Uniswap, and 2026-10-13 for Hyperliquid, whose dump was refreshed from a later export.
-- **The rows.** NEAR 127 + 127, Hyperliquid 401 + 401, Uniswap 400.
-- **The loader.** A scratch copy's config named the file in `FIXTURE_APPENDS`, so `tests/real_dump.with_appends` applied it. The build was then made with (B) and compared with 1dd641b + (A).
+- **Format.** Lane BO's append format: one section per frozen dump, with its own as-of and dumped_at; new series only, nothing replaced.
+- **The cut.** Each section runs from the dump's first day (as-of − `meta.days` = 2025-09-08) to the last day the dump's own `fees_usd` holds. That is 2026-10-12 for NEAR and Uniswap. It is 2026-10-13 for Hyperliquid, whose dump was refreshed from a later export. Jake agreed this rule on 2026-12-04.
+- **The rows.** NEAR 127 + 127, Hyperliquid 401 + 401, Uniswap 400. The Q0 sums are 106,761, 2,721,384 and 30,621, exactly the expected values.
+- **The loader.** (B) names the file in `config.FIXTURE_APPENDS` for the three projects, so `tests/real_dump.with_appends` applies it in every build from the dumps.
+- **The comparison.** The build was made with (B) and compared with `claude/post-freeze` d8decba (Jake's file in 35b15d8, plus the R42e Pendle append). Pendle matches its frozen baseline in all 390 cells on the same build.
+- **The simulation matched.** The earlier simulation (DefiLlama read 2026-12-04, the same cut) gave the same 168 moves to the same values. Jake's rows equal DefiLlama's on every day that matters.
 
 **Why the cut stops at the dump's own last fee day, and not at 2026-10-12 for every project.** A first try stopped Hyperliquid's legs at 2026-10-12. That dropped 2026-10-13 from Hyperliquid's summed line: Fees Q0 read $229,015,957, below the trading fees alone. Through the S13 same-days rule it also cut the holder-revenue line by a day. A leg must end where the line's base leg ends.
 
 | | Cells that move | Declared |
 |---|---|---|
-| Hyperliquid | 68 of 633 | all |
+| Hyperliquid | 70 of 633 | all |
 | NEAR | 70 of 629 | all |
 | Uniswap | 28 of 489 | all |
-| The other 15 frozen projects, Plume, OriginTrail and the 11 without a dump | 0 | — |
+| The other 16 frozen projects (OriginTrail now among them), Plume and the 11 without a dump | 0 | — |
 | Cells that read BLOCKED or n/a and held a value before | **0** | — |
 | Rank cells | **0** (Hyperliquid's A3 key moves; its rank does not) | — |
-| Frozen projects with an undeclared move (with (B)'s declarations) | **0 of 18** | — |
+| Frozen projects with an undeclared move (with (B)'s declarations) | **0 of 19** | — |
 
 The headline moves:
 
-| Cell | 1dd641b + (A) | (B) with the append |
+| Cell | d8decba ((A) merged) | (B) with the append |
 |---|---|---|
 | NEAR Fees Q0 (every fee cell) | $15,716,155 | $15,822,916 |
 | NEAR Revenue Q0 | $3,980,350 | $4,087,111 |
@@ -140,24 +151,31 @@ The headline moves:
 | **Hyperliquid net holder yield** | −0.056755 | **−0.056336** |
 | **Hyperliquid A3 key (revenue to holders ÷ new supply)** | 0.33076 | **0.33570** (−1 to −3 quarters: 0.5679 → 0.5769, 1.2869 → 1.3014, 1.1476 → 1.1638) |
 | Hyperliquid holder share (S13) | 1.00774 | 1.00763 |
-| Hyperliquid net payout (holder value ÷ revenue_usd) | 1.00774 | 1.02279 |
+| **Hyperliquid net payout** (holder value ÷ the ratio base) | 1.00774 (÷ `revenue_usd`) | **1.00763** (÷ `revenue_total_usd`; it read 1.02279 before the base change) |
+| Hyperliquid A3 coverage ratio (actual buyback ÷ revenue) | 1.00774 | 0.99280 |
+| Hyperliquid supplier payout, fees only | 0.21054 | 0.20806 |
 | Hyperliquid gross payout (holder value ÷ fees) | 0.79558 | 0.79798 |
 | Uniswap Fees Q0 | $400,876,743 | $400,907,364 |
 | Uniswap A4 burn share of fees | 0.079465 | 0.079459 |
 
 **The rest is in config.** The full list is `_R42FL_MOVES` in (B)'s block. Each cell is recorded through `declare_later_move(project, key, to, why, "2026-12-04")`.
 
-**These values come from DefiLlama's December read.** The round that lands (B) with Jake's own rows (the export, converted into append files) rebuilds and re-declares from that build. The values will differ by DefiLlama's restatements between reads.
-
-**The append loader** (lane BO, merged in 1dd641b). The laptop's FL6 writes `fixtures/r42d_fee_legs.json` directly in the loader's format. FL7 dry-runs the loader on it.
-
-Next round, the whole append step is one config line, landed with (B):
+**The append step is one config line in (B):**
 
 ```python
 FIXTURE_APPENDS.update({_p: ("fixtures/r42d_fee_legs.json",) for _p in ("Near", "Hyperliquid", "Uniswap")})
 ```
 
-The five series are new to the three dumps, so no `FIXTURE_APPEND_REPLACES` entry is needed.
+The five series are new to the three dumps, so no `FIXTURE_APPEND_REPLACES` entry is needed. Each applied record reads `'replaced': {}`.
+
+**Hyperliquid's net payout above 1 is accepted as timing** (Jake 2026-12-04: "accept it above 1 with the existing CHECK flag ... Same treatment as Uniswap's 114%. No lag").
+
+- **It reads 1.00763.** It was 1.00774 at head, before this lane.
+- **The cause.** In Q0 the Assistance Fund's credited buyback, $182,237,166, exceeds the Fund's revenue (`revenue_usd` + AQAv2, $180,837,120) by $1,400,046 (0.8%). The Fund buys after the fees land, so a 90-day window can hold a little more buying than revenue.
+- **The burn cannot close it.** It adds $2,721,384 to holder value and to the base alike.
+- **The note.** It uses the same hook as Uniswap's, `PAYOUT_ABOVE_ONE["Hyperliquid"]` (B5). That replaces the R7 text about a 1.14 ratio. The note sits on the payout and holder-share cells (`_payout_note`, `share_note`).
+- **No frozen cell changes.** Notes are not cell values: the moved set with the note equals the set without it.
+- **The Flows CHECK stays.** No lag is applied.
 
 ## 5. The measuring-point guard
 
@@ -165,45 +183,36 @@ The five series are new to the three dumps, so no `FIXTURE_APPEND_REPLACES` entr
 
 | Code | Result |
 |---|---|
-| 1dd641b (head) | 1 violation: `HEADLINE LOST Plume CP SUBSIDY COVER` (52.0546 in the baseline). It predates this lane; lane SC is finding why. |
-| 1dd641b + (A) | **the same single line, character for character: no new line from (A)** |
-| (A) + (B), with the simulated FL6 file applied by the append loader (a scratch copy's config names it; the repo is untouched) | **the same single line: no BASIS line, no lost headline** |
+| 1dd641b (head, then) | 1 violation, Plume CP SUBSIDY COVER, from before this lane. Lane GP has since cleared it. |
+| 1dd641b + (A) | the same single line, character for character: no new line from (A) |
+| d8decba + (B), with Jake's append file through `FIXTURE_APPENDS` | **0 violations** |
 
 - **No `DECLARED_COMPONENTS` entry is needed.** The five series are new metrics with one source each. The burn credited in holder value printed no BASIS line.
 - `tests/fixtures/guard_baseline.json` was not touched.
-- **Without the append, (B) would print a NEAR headline loss** (fees ÷ issuance). The guard's probe gives the Perps leg only 7 days. That is why (B) lands with the append.
 
 ## 6. Re-dumping frozen projects
 
-- **It is refused by design.** `dump_fixture.py --from-export` refuses a frozen project. `exempt_dump.py` now refuses one too (f5aa653) unless `--replace-frozen-dump` is given.
-- **The route is an export, then an append.** The laptop exports only the five new series, cut to each frozen dump's range, into `fixtures/r42d_fee_legs.json`, in lane BO's append format. The next round adds it to `FIXTURE_APPENDS` and lands (B) with it.
-- **A limit.** The first read stores 455 days, from about 2025-09-05. Hyperliquid's Q-4 window on the dumps starts about 2025-07-17. The simulated build still read a value in every cell.
+- **It is refused by design.** `dump_fixture.py --from-export` refuses a frozen project. `exempt_dump.py` refuses one too (f5aa653) unless `--replace-frozen-dump` is given.
+- **The route taken: export, then append.**
+  - The laptop exported only the five new series, cut to each frozen dump's range, in lane BO's append format: `fixtures/r42d_fee_legs.json`, 35b15d8.
+  - (B) names that file in `FIXTURE_APPENDS`.
+  - The frozen dumps are untouched.
 
 ## 7. Laptop steps
 
-docs/r42d_laptop_block.md holds the FL steps only: FL1 to FL7, with what each should print. The coordinator puts them into the round's block. In order:
-
-- **FL1, FL2:** read-only checks.
-- **FL3:** the run for NEAR, Hyperliquid and Uniswap, with `--wait 60`.
-- **FL4, FL5:** read-only checks of the stored rows and the Data tab.
-- **FL6:** the export.
-- **FL7:** a check that no `real_*.json` changed, then commit and push.
+docs/r42d_laptop_block.md holds steps FL1 to FL7, and they have been run. Jake's FL6 and FL7 output matched the expected values: 127 / 401 / 400 rows, and Q0 sums of 106,761 / 2,721,384 / 30,621.
 
 ## 8. Tests
 
-- **(A).** `tests/test_adapters.py` (two workers, the whole file). The one pin: the "read at most once a day" example moves from Uniswap, which now has a component never stored, to Fluid.
+- **(A).** `tests/test_adapters.py`. The one pin: the "read at most once a day" example moves from Uniswap, which now has a component never stored, to Fluid.
 - **(B).** The pins of the summing:
   - `test_r10_near`, `test_r11_near`, `test_round_g2`: the synthetic NEAR / Hyperliquid groups gain the new legs, and the sums are updated.
   - `test_round_p2e34`, `test_round_g2`: `REVENUE_TOTAL`.
   - `test_r20_eth`, `test_r15_round`: the "unaliased project" example moves from Uniswap to Fluid.
   - One new assertion: Perps is 0 before its start.
-- **Run on (A) + (B), two workers.** test_adapters, test_r10_near, test_r11_near, test_r20_eth, test_round_g2, test_r15_round, test_round_p2e34, test_r18_chainlink, test_round_g11 and test_r42d_appends: 883 passed, 1 failed.
-- **The one failure is not this lane's.** `tests/test_r11_near.py::test_3a_only_near_has_components_and_no_existing_series_is_touched` fails at 1dd641b itself. Lane BO's Pendle S13 components are not in its pinned set.
-- **Also not this lane's.** `tests/test_phase2.py::test_cp_plume_has_no_measured_outflow_and_says_why` failed at 2b40a51 (Plume's re-dump). It was not re-run here.
+- **The frozen gate** (`tests/test_pr1_freeze.py`) was not run. Its check was made directly on the build with the append: `project_freeze.undeclared` gives 0 for all 19 frozen projects.
 
 ## 9. Open
 
-1. **(B) lands only with the append.** That means the laptop's `fixtures/r42d_fee_legs.json` plus the one `FIXTURE_APPENDS` line. That round rebuilds, re-declares `_R42FL_MOVES` from its own build (Jake's rows, not DefiLlama's December read), and checks 0 undeclared.
-2. **The cut rule differs from lane BO's.** BO's Pendle file stops at 2026-10-12, "the last complete day". FL's stops at the last day the dump's own fees series holds. For NEAR and Uniswap that is the same day. For Hyperliquid it is 2026-10-13, which its dump holds (section 4).
-3. **Flows sums each line over its own covered days.** This predates the lane, and the fix makes it visible. Chainlink's Q-4 "→ to suppliers" now reads −$3,866,173 on the dumps (fees cover fewer days than revenue).
-4. **Hyperliquid's net payout reads 1.0228 under (B).** It is holder value with the burn, divided by `revenue_usd` (the ratio base, without the burn leg). It is declared. Whether the ratio base should hold the burn too is a question for Jake.
+1. **Flows sums each line over its own covered days.** This predates the lane, and the fix makes it visible. Chainlink's Q-4 "→ to suppliers" reads −$3,866,173 on the dumps (fees cover fewer days than revenue).
+2. **The first read stores 455 days,** from about 2025-09-05. That covers each dump's range, from 2025-09-08.

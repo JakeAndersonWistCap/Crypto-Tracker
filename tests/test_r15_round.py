@@ -54,7 +54,8 @@ def test_1_2_the_flag_scores_any_buyback_from_the_programme_start_and_counts_eac
 def test_3_every_fee_cell_of_ether_fi_reads_the_net_figure():
     assert config.metric_alias(EF, "fees_usd") == "fees_net_cashback_usd"
     assert config.MASTER_FEES_OVERRIDE[EF][0] == "fees_net_cashback_usd"
-    assert config.metric_alias("Uniswap", "fees_usd") == "fees_usd"            # no other project's fees move
+    # no other project's fees move (R42d lane FL: was Uniswap, whose fees line now adds Unichain's sequencer fees)
+    assert config.metric_alias("Fluid", "fees_usd") == "fees_usd"
     R = bw.Refs(10, 0, [])
     bw._PROJECT["name"] = EF
     try:
