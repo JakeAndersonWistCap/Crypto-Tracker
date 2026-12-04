@@ -1,6 +1,142 @@
 {
  "asof": "2026-10-13",
  "bases": {
+  "Aave|aave_ecosystem_reserve_tokens": [
+   "aave_chain:ecosystem_reserve.balanceOf"
+  ],
+  "Aave|aave_emission_rate_tokens": [
+   "aave_chain:assets(self).emissionPerSecond x 86400"
+  ],
+  "Aave|aave_held_buyback_tokens": [
+   "aave_chain:afc_safe"
+  ],
+  "Aave|actual_buyback_tokens": [
+   "aave_chain:buys"
+  ],
+  "Aave|actual_buyback_usd": [
+   "derived:tokens*price"
+  ],
+  "Aave|burn_address_balance": [
+   "aave_chain:dead.balanceOf"
+  ],
+  "Aave|buyback_burned_tokens": [
+   "derived:actual_buyback_tokens x burn share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Aave|buyback_distributed_tokens": [
+   "derived:actual_buyback_tokens x distribute share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Aave|buyback_fund_balance": [
+   "probe:buyback_fund_balance"
+  ],
+  "Aave|buyback_held_tokens": [
+   "derived:actual_buyback_tokens x hold share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Aave|circulating_change_tokens": [
+   "derived:d_circulating_used"
+  ],
+  "Aave|circulating_supply": [
+   "coingecko",
+   "coingecko:mcap/price"
+  ],
+  "Aave|circulating_supply_implied": [
+   "coingecko:mcap/price"
+  ],
+  "Aave|circulating_supply_onchain": [
+   "derived:onchain_total-noncirculating"
+  ],
+  "Aave|circulating_supply_used": [
+   "circulating_supply_onchain"
+  ],
+  "Aave|emissions_tokens": [
+   "schedule:config"
+  ],
+  "Aave|fdv_usd": [
+   "chain:ethereum:token"
+  ],
+  "Aave|fdv_usd_coingecko": [
+   "coingecko"
+  ],
+  "Aave|fees_usd": [
+   "defillama"
+  ],
+  "Aave|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Aave|gross_issuance_day_priced_usd": [
+   "derived:gross_issuance_tokens*price_usd"
+  ],
+  "Aave|gross_issuance_tokens": [
+   "schedule:config"
+  ],
+  "Aave|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Aave|holders_revenue_usd": [
+   "defillama"
+  ],
+  "Aave|locked_tokens": [
+   "aave_chain:stake"
+  ],
+  "Aave|locked_tokens_dashboard": [
+   "probe:locked_tokens_dashboard"
+  ],
+  "Aave|market_cap_usd": [
+   "derived:price_x_circulating"
+  ],
+  "Aave|market_cap_usd_coingecko": [
+   "coingecko"
+  ],
+  "Aave|max_supply": [
+   "coingecko"
+  ],
+  "Aave|outflow_a_tokens": [
+   "derived:outflow_a"
+  ],
+  "Aave|outflow_a_usd": [
+   "derived:outflow_a*price"
+  ],
+  "Aave|outflow_e_tokens": [
+   "derived:outflow_e"
+  ],
+  "Aave|outflow_e_usd": [
+   "derived:outflow_e*price"
+  ],
+  "Aave|price_usd": [
+   "coingecko"
+  ],
+  "Aave|protocol_tvl_usd": [
+   "defillama"
+  ],
+  "Aave|retired_buyback_tokens": [
+   "derived:actual_buyback_tokens x burn+hold share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Aave|retired_buyback_usd": [
+   "derived:actual_buyback_usd x burn+hold share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Aave|revenue_usd": [
+   "defillama"
+  ],
+  "Aave|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "Aave|total_supply": [
+   "chain:ethereum:token"
+  ],
+  "Aave|total_supply_coingecko": [
+   "coingecko"
+  ],
+  "Aave|treasury_holding_tokens": [
+   "aave_chain:dao_wallets"
+  ],
+  "Aave|umbrella_staked_usd": [
+   "scrape:app.aave.com"
+  ],
+  "Aave|unlock_release_tokens": [
+   "derived:declared_zero"
+  ],
+  "Aave|volume_usd": [
+   "coingecko"
+  ],
   "Aerodrome|actual_buyback_tokens": [
    "derived:foundation_buyback",
    "derived:foundation_purchases"
@@ -3673,6 +3809,185 @@
   "Plume|volume_usd": [
    "coingecko"
   ],
+  "Pyth|actual_buyback_tokens": [
+   "pyth_chain:council_vault"
+  ],
+  "Pyth|actual_buyback_usd": [
+   "derived:tokens*price"
+  ],
+  "Pyth|buyback_burned_tokens": [
+   "derived:actual_buyback_tokens x burn share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Pyth|buyback_distributed_tokens": [
+   "derived:actual_buyback_tokens x distribute share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Pyth|buyback_fund_balance": [
+   "probe:buyback_fund_balance"
+  ],
+  "Pyth|buyback_held_tokens": [
+   "derived:actual_buyback_tokens x hold share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Pyth|circulating_change_tokens": [
+   "derived:d_circulating_used"
+  ],
+  "Pyth|circulating_supply": [
+   "coingecko",
+   "coingecko:mcap/price"
+  ],
+  "Pyth|circulating_supply_implied": [
+   "coingecko:mcap/price"
+  ],
+  "Pyth|circulating_supply_onchain": [
+   "derived:onchain_total-noncirculating"
+  ],
+  "Pyth|circulating_supply_used": [
+   "circulating_supply_onchain"
+  ],
+  "Pyth|emissions_tokens": [
+   "probe:emissions_tokens"
+  ],
+  "Pyth|fdv_usd": [
+   "pyth_chain:chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+  ],
+  "Pyth|fdv_usd_coingecko": [
+   "coingecko"
+  ],
+  "Pyth|fees_usd": [
+   "defillama"
+  ],
+  "Pyth|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "Pyth|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "Pyth|holders_revenue_usd": [
+   "defillama"
+  ],
+  "Pyth|issuer_return_tokens": [
+   "derived:issuer_return"
+  ],
+  "Pyth|locked_tokens": [
+   "pyth_chain:positions"
+  ],
+  "Pyth|market_cap_usd": [
+   "derived:price_x_circulating"
+  ],
+  "Pyth|market_cap_usd_coingecko": [
+   "coingecko"
+  ],
+  "Pyth|max_supply": [
+   "coingecko"
+  ],
+  "Pyth|outflow_e_tokens": [
+   "derived:outflow_e"
+  ],
+  "Pyth|outflow_e_usd": [
+   "derived:outflow_e*price"
+  ],
+  "Pyth|price_usd": [
+   "coingecko",
+   "defillama_coins:history"
+  ],
+  "Pyth|protocol_tvl_usd": [
+   "probe:protocol_tvl_usd"
+  ],
+  "Pyth|pyth_buyback_returned_tokens": [
+   "pyth_chain:council_vault"
+  ],
+  "Pyth|pyth_community_council_pyth_tokens": [
+   "chain:solana:token_account 6fLL4ZFTguNpiJNWzFHs3HmLonPPigok54rsi6ZVXb4g"
+  ],
+  "Pyth|pyth_council_dca_open_usdc": [
+   "chain:solana:jupiter_dca_open GAdn7TZhszf5KTfwNRx3A2nP6KCRFEWucZubgdEqbJA2"
+  ],
+  "Pyth|pyth_council_pyth_tokens": [
+   "chain:solana:token_account BTy44YBx9AVLHbKkSVLGaCBNKUpzw78W6hKy43vpeCHp"
+  ],
+  "Pyth|pyth_council_usdc": [
+   "chain:solana:token_account HeMtL8F8PPsEWXxUzwBirNE2mYBtYpvZ4oq6erhjGr3n"
+  ],
+  "Pyth|pyth_douro_pyth_tokens": [
+   "chain:solana:token_account 8iRsZ71SSe34neW644NBNB9qn2VMx84yZYKD3oLkr6ma"
+  ],
+  "Pyth|pyth_douro_usdc": [
+   "chain:solana:token_account C6G3jRs1SD7GSNxvKNHJZy7aSar7eZiLioPpDRFFtKTf"
+  ],
+  "Pyth|pyth_funder_cewsb_pyth_tokens": [
+   "chain:solana:token_account 2tEAnoFKyJJBLcpqcZwksQFM8dpUuo3GHvJdrvHGsgy7"
+  ],
+  "Pyth|pyth_funder_e6nab_pyth_tokens": [
+   "chain:solana:token_account 8UkJ2UYf1GeJUM5rUGuZqmGZushDvsYYMfxmoqK9gvtx"
+  ],
+  "Pyth|pyth_gov_staked_tokens": [
+   "chain:solana:voting_target 6njqtZeuLbSFU7Yo72GxPcdwhLQWahEPx1iN9GD6DRgV"
+  ],
+  "Pyth|pyth_held_buyback_tokens": [
+   "pyth_chain:sum (the Pythian Council Ops vault: bought, not yet returned \u2014 held buybacks)"
+  ],
+  "Pyth|pyth_issuer_inferred_tokens": [
+   "pyth_chain:sum (INFERRED: the two wallets that fund Douro's paying wallet \u2014 off the float)"
+  ],
+  "Pyth|pyth_mint_supply_tokens": [
+   "chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+  ],
+  "Pyth|pyth_ois_reward_rate_y": [
+   "chain:solana:ois_pool_config BE8Xq1iHSQYKG8CZorZsrTnxyeHKQLzCWm4dYKdFkVEL"
+  ],
+  "Pyth|pyth_ois_staked_tokens": [
+   "chain:solana:ois_pool poo1zPoi5xrNzi4yk4i23oWcJrNNkDYAniBCewJY8kb"
+  ],
+  "Pyth|pyth_ois_unclaimed_tokens": [
+   "chain:solana:token_account FbSivnCf6iXfXns6osFih2MgX8icmSKx9iba3gyFpiCT"
+  ],
+  "Pyth|pyth_operator_tokens": [
+   "pyth_chain:sum (Douro Labs' paying wallet + the PPR distribution wallet \u2014 issuer side, off the float)"
+  ],
+  "Pyth|pyth_ppr_distribution_pyth_tokens": [
+   "chain:solana:token_account 8kE8RK1G2jwkZMPMxL7spGh9RPzUchDyejdvvBgr2Dee"
+  ],
+  "Pyth|pyth_treasury_pyth_tokens": [
+   "chain:solana:token_account AYBdhJU8Wao48SEDyKVRXgDRbo9SU8Thnytakof4HDDH"
+  ],
+  "Pyth|pyth_treasury_usdc": [
+   "chain:solana:token_account 5Unq3fgfSNdyeGjiq2Pu5XAQUJWo2rauKGErbUyxqUGe"
+  ],
+  "Pyth|pyth_unvested_genesis_tokens": [
+   "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ"
+  ],
+  "Pyth|pyth_unvested_other_tokens": [
+   "chain:solana:vesting pytS9TjG1qyAZypk7n8rw8gfW9sUaqqYyMhJQ4E7JCQ"
+  ],
+  "Pyth|pyth_unvested_tokens": [
+   "pyth_chain:sum (unvested: genesis lockup + other periodic vesting \u2014 OUT of circulating)"
+  ],
+  "Pyth|retired_buyback_tokens": [
+   "derived:actual_buyback_tokens x burn+hold share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Pyth|retired_buyback_usd": [
+   "derived:actual_buyback_usd x burn+hold share (from start: burn 0% / hold 100% / distribute 0%)"
+  ],
+  "Pyth|revenue_usd": [
+   "defillama"
+  ],
+  "Pyth|rule_in_off_float_tokens": [
+   "derived:rule_in"
+  ],
+  "Pyth|total_supply": [
+   "pyth_chain:chain:solana:getTokenSupply HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+  ],
+  "Pyth|total_supply_coingecko": [
+   "coingecko"
+  ],
+  "Pyth|treasury_holding_tokens": [
+   "pyth_chain:sum (DAO Treasury + Community Council vault \u2014 in circulating, off the float)"
+  ],
+  "Pyth|unlock_release_tokens": [
+   "derived:unlock_release"
+  ],
+  "Pyth|volume_usd": [
+   "coingecko"
+  ],
   "Sky|actual_buyback_tokens": [
    "explorer:flapper_purchases"
   ],
@@ -4366,9 +4681,256 @@
   ],
   "Uniswap|volume_usd": [
    "coingecko"
+  ],
+  "World Mobile|active_addresses": [
+   "manual"
+  ],
+  "World Mobile|actual_buyback_tokens": [
+   "probe:actual_buyback_tokens"
+  ],
+  "World Mobile|actual_buyback_usd": [
+   "probe:actual_buyback_usd"
+  ],
+  "World Mobile|buyback_burned_tokens": [
+   "derived:actual_buyback_tokens x burn share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "World Mobile|buyback_distributed_tokens": [
+   "derived:actual_buyback_tokens x distribute share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "World Mobile|buyback_fund_balance": [
+   "probe:buyback_fund_balance"
+  ],
+  "World Mobile|buyback_held_tokens": [
+   "derived:actual_buyback_tokens x hold share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "World Mobile|circulating_change_tokens": [
+   "derived:d_circulating_used"
+  ],
+  "World Mobile|circulating_supply": [
+   "coingecko",
+   "coingecko:mcap/price"
+  ],
+  "World Mobile|circulating_supply_implied": [
+   "coingecko:mcap/price"
+  ],
+  "World Mobile|circulating_supply_used": [
+   "circulating_supply"
+  ],
+  "World Mobile|customer_revenue_usd": [
+   "probe:customer_revenue_usd"
+  ],
+  "World Mobile|emissions_day_priced_usd": [
+   "derived:emissions_tokens*price_usd"
+  ],
+  "World Mobile|emissions_tokens": [
+   "model:whitepaper curve S(t)=S0(t+1)^0.1141, t0=2022-04-16 (implied, unconfirmed)"
+  ],
+  "World Mobile|fdv_usd": [
+   "coingecko",
+   "derived:option_c"
+  ],
+  "World Mobile|fdv_usd_coingecko": [
+   "coingecko"
+  ],
+  "World Mobile|fees_usd": [
+   "probe:fees_usd"
+  ],
+  "World Mobile|float_buying_tokens": [
+   "derived:float_buying"
+  ],
+  "World Mobile|free_float_issuer_treasury_tokens": [
+   "derived:free_float_component"
+  ],
+  "World Mobile|holder_value_revenue_usd": [
+   "derived:holder_value"
+  ],
+  "World Mobile|holders_revenue_usd": [
+   "probe:holders_revenue_usd"
+  ],
+  "World Mobile|locked_tokens": [
+   "wm_supply:locked_staking"
+  ],
+  "World Mobile|locked_tokens_base": [
+   "wm_supply:chain:base:balanceOf(0xBD4f5D76ecb370e06095FFaF1CD485D9FD9f02Ae)"
+  ],
+  "World Mobile|locked_tokens_cardano": [
+   "wm_supply:koios:address_assets"
+  ],
+  "World Mobile|market_cap_usd": [
+   "derived:price_x_circulating"
+  ],
+  "World Mobile|market_cap_usd_coingecko": [
+   "coingecko"
+  ],
+  "World Mobile|max_supply": [
+   "coingecko"
+  ],
+  "World Mobile|outflow_a_tokens": [
+   "derived:outflow_a"
+  ],
+  "World Mobile|outflow_a_usd": [
+   "derived:outflow_a*price"
+  ],
+  "World Mobile|outflow_e_tokens": [
+   "derived:outflow_e"
+  ],
+  "World Mobile|outflow_e_usd": [
+   "derived:outflow_e*price"
+  ],
+  "World Mobile|own_chain_active_addresses": [
+   "blockscout_stats:activeAccounts"
+  ],
+  "World Mobile|own_chain_fees_native_tokens": [
+   "blockscout_stats:txnsFee"
+  ],
+  "World Mobile|own_chain_fees_usd": [
+   "derived:blockscout_stats:txnsFee*price"
+  ],
+  "World Mobile|own_chain_tx_count": [
+   "blockscout_stats:newTxns-newBlocks"
+  ],
+  "World Mobile|price_usd": [
+   "coingecko"
+  ],
+  "World Mobile|protocol_tvl_usd": [
+   "probe:protocol_tvl_usd"
+  ],
+  "World Mobile|retired_buyback_tokens": [
+   "derived:actual_buyback_tokens x burn+hold share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "World Mobile|retired_buyback_usd": [
+   "derived:actual_buyback_usd x burn+hold share (from start: burn 0% / hold 0% / distribute 100%)"
+  ],
+  "World Mobile|revenue_usd": [
+   "probe:revenue_usd"
+  ],
+  "World Mobile|supply_units": [
+   "manual",
+   "probe:supply_units"
+  ],
+  "World Mobile|total_supply": [
+   "coingecko",
+   "derived:option_c"
+  ],
+  "World Mobile|total_supply_coingecko": [
+   "coingecko"
+  ],
+  "World Mobile|total_supply_gross": [
+   "probe:total_supply_gross"
+  ],
+  "World Mobile|total_supply_with_cardano_tokens": [
+   "derived:total_supply_gross+wmtx_cardano_supply_tokens"
+  ],
+  "World Mobile|treasury_holding_tokens": [
+   "probe:treasury_holding_tokens"
+  ],
+  "World Mobile|utilisation_pct": [
+   "manual",
+   "probe:utilisation_pct"
+  ],
+  "World Mobile|volume_usd": [
+   "coingecko"
+  ],
+  "World Mobile|wm_airnode_payouts_usd": [
+   "manual",
+   "probe:wm_airnode_payouts_usd"
+  ],
+  "World Mobile|wm_buyback_base_tokens": [
+   "wm_chain:chain:base:Transfer(WMTX into 0xDFb7)"
+  ],
+  "World Mobile|wm_buyback_base_usd": [
+   "wm_chain:chain:base:Transfer(USDC out of 0xDFb7)"
+  ],
+  "World Mobile|wm_buyback_bought_tokens": [
+   "derived:sum"
+  ],
+  "World Mobile|wm_buyback_bsc_tokens": [
+   "wm_chain:chain:bsc:Transfer(WMTX into 0xDFb7)"
+  ],
+  "World Mobile|wm_buyback_bsc_usd": [
+   "wm_chain:chain:bsc:Transfer(USDT out of 0xDFb7)"
+  ],
+  "World Mobile|wm_buyback_held_tokens": [
+   "wm_chain:chain:balanceOf(buyback contract 0xDFb7 base+bsc, buyback Safe 0x0b6e, account 0x202d base+bsc)"
+  ],
+  "World Mobile|wm_buyback_revenue_usd": [
+   "derived:sum"
+  ],
+  "World Mobile|wm_buyback_tokens": [
+   "probe:wm_buyback_tokens"
+  ],
+  "World Mobile|wm_buyback_usd": [
+   "probe:wm_buyback_usd"
+  ],
+  "World Mobile|wm_cardano_staking_tokens": [
+   "probe:wm_cardano_staking_tokens"
+  ],
+  "World Mobile|wm_holders_count": [
+   "probe:wm_holders_count"
+  ],
+  "World Mobile|wm_multisig_2of3_tokens": [
+   "wm_chain:koios:credential_utxos"
+  ],
+  "World Mobile|wm_onchain_supply_tokens": [
+   "probe:wm_onchain_supply_tokens"
+  ],
+  "World Mobile|wm_recovery_burn_tokens": [
+   "wm_chain:chain:ethereum:Transfer(to 0x0)"
+  ],
+  "World Mobile|wm_recovery_mint_tokens": [
+   "wm_chain:chain:base:mint()"
+  ],
+  "World Mobile|wm_recovery_new_supply_tokens": [
+   "wm_chain:chain:base"
+  ],
+  "World Mobile|wm_recovery_reissue_excess_tokens": [
+   "derived:cap_excess"
+  ],
+  "World Mobile|wm_recovery_reissued_cum_tokens": [
+   "derived:cap_excess"
+  ],
+  "World Mobile|wm_reward_new_supply_tokens": [
+   "wm_chain:chain:base:rewards"
+  ],
+  "World Mobile|wm_reward_revenue_funded_tokens": [
+   "wm_chain:chain:base:rewards"
+  ],
+  "World Mobile|wm_reward_untraced_tokens": [
+   "wm_chain:chain:base:rewards"
+  ],
+  "World Mobile|wm_signer_family_tokens": [
+   "wm_chain:koios:credential_utxos"
+  ],
+  "World Mobile|wm_staking_base_tokens": [
+   "wm_chain:chain:base"
+  ],
+  "World Mobile|wm_staking_other_tokens": [
+   "probe:wm_staking_other_tokens"
+  ],
+  "World Mobile|wm_staking_reward_outflow_tokens": [
+   "probe:wm_staking_reward_outflow_tokens"
+  ],
+  "World Mobile|wm_staking_rewards_paid_cum_tokens": [
+   "probe:wm_staking_rewards_paid_cum_tokens"
+  ],
+  "World Mobile|wm_vesting_release_tokens": [
+   "evidence:mechanism:wm_vesting_release_tokens"
+  ],
+  "World Mobile|wmt_legacy_supply_tokens": [
+   "wm_supply:koios:asset_info"
+  ],
+  "World Mobile|wmtx_cardano_supply_tokens": [
+   "wm_supply:koios:asset_info"
   ]
  },
  "headlines": {
+  "Aave": {
+   "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.0,
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.03032521999704307,
+   "A3 | CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 circulating \u2014 primary": 0.0,
+   "A3 | FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) \u00f7 FDV supply (the total supply FDV uses) \u2014 always read with the rate to its left": 0.0,
+   "A3 | Net absorption Q0 (tokens) = RETIRED buyback (burned + held) \u2212 emissions": -13500.0
+  },
   "Aerodrome": {
    "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.04417028531038097,
    "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.0,
@@ -4628,6 +5190,10 @@
    "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.3930690717758246,
    "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 52.05459100960822
   },
+  "Pyth": {
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.01287552048588714,
+   "A3 | Buyback to LOCKED supply (destination = hold) \u2014 off the free float while held": 1.0
+  },
   "Sky": {
    "A3 | Actual buyback as % of supply (annualised) \u2014 RETIRED (burned + held) only": 0.005963228080242739,
    "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.01184010559820639,
@@ -4676,10 +5242,19 @@
    "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 0.3003546378795926,
    "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": 0.003552833809790282,
    "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.01032494021101252
+  },
+  "World Mobile": {
+   "A2 | Emissions to suppliers Q0 (tokens)": 8862537.792278767,
+   "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.02845175015977234
   }
  },
  "mpc_headlines": [],
  "probed": {
+  "Aave": [
+   "buyback_fund_balance",
+   "locked_tokens_dashboard"
+  ],
   "Aerodrome": [
    "actual_buyback_tokens",
    "actual_buyback_usd",
@@ -4950,6 +5525,11 @@
    "settlement_volume_usd",
    "staking_apy_published"
   ],
+  "Pyth": [
+   "buyback_fund_balance",
+   "emissions_tokens",
+   "protocol_tvl_usd"
+  ],
   "Sky": [
    "emissions_tokens",
    "locked_tokens_dashboard"
@@ -4972,6 +5552,29 @@
    "tokenjar_lp_one_side_usd",
    "tokenjar_unpriced_transfers",
    "total_supply_coingecko"
+  ],
+  "World Mobile": [
+   "actual_buyback_tokens",
+   "actual_buyback_usd",
+   "buyback_fund_balance",
+   "customer_revenue_usd",
+   "fees_usd",
+   "holders_revenue_usd",
+   "protocol_tvl_usd",
+   "revenue_usd",
+   "supply_units",
+   "total_supply_gross",
+   "treasury_holding_tokens",
+   "utilisation_pct",
+   "wm_airnode_payouts_usd",
+   "wm_buyback_tokens",
+   "wm_buyback_usd",
+   "wm_cardano_staking_tokens",
+   "wm_holders_count",
+   "wm_onchain_supply_tokens",
+   "wm_staking_other_tokens",
+   "wm_staking_reward_outflow_tokens",
+   "wm_staking_rewards_paid_cum_tokens"
   ]
  }
 }

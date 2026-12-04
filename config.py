@@ -56645,3 +56645,15 @@ METRICS["unichain_fees_usd"] = _r42fl_metric(
     "Unichain sequencer fees per day ($, DefiLlama 'unichain' dailyFees: transaction fees paid by users on Unichain, L1 "
     "data fees included; the chain listing, not under parent#uniswap) — the Unichain leg of Uniswap's fees line (R42d)",
     "Uniswap")
+
+# =====================================================================================================================
+# ROUND 42e — LEAD (Jake 2026-12-04: the guard baseline lists the three frozen projects it lacked)
+# =====================================================================================================================
+# Aave, Pyth and World Mobile were frozen on 2026-12-03 after the guard baseline was last written, so the guard never
+# compared their headlines. Their entries (bases, headlines, probed series) are ADDED from one --write on head; no other
+# project's baseline line changes (603 lines added, 0 removed).
+GUARD_REBASELINE_RECORD[("Aave, Pyth, World Mobile", "added to the baseline")] = {
+    "lines": ("bases: Aave 45, Pyth 59, World Mobile 78", "headlines: Aave 5, Pyth 2, World Mobile 3",
+              "probed: Aave 2, Pyth 3, World Mobile 21"),
+    "why": "frozen 2026-12-03 after the baseline was written: the guard never compared their headlines; add-only",
+    "decided": "Jake 2026-12-04 (R42e decision 4)"}
