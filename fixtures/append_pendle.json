@@ -14,6 +14,23 @@
    "v2_sum": 12881038.0,
    "boros_sum": 628688.0,
    "boros_rows_equal_to_the_12_04_dump": "348 of 348 shared days"
+  },
+  "r42e": {
+   "lane": "R42e lane PE (Jake 2026-12-04, decision 1: Pendle V2 re-read for 2025-09-08..2025-10-29)",
+   "made_on": "2026-12-04",
+   "made_from": "Jake's metrics.db: Pendle fees_usd (DefiLlama 'pendle-v2', source defillama), verbatim",
+   "added": {
+    "metric": "fees_usd",
+    "days": 52,
+    "from": "2025-09-08",
+    "to": "2025-10-29",
+    "v2_sum": 7056181,
+    "parent_minus_v2_minus_boros_max_abs": 0.0,
+    "no_boros_days": [
+     "2025-10-17",
+     "2025-10-18"
+    ]
+   }
   }
  },
  "projects": {
@@ -31,6 +48,422 @@
     "fees_usd"
    ],
    "metrics": [
+    {
+     "date": "2025-09-08",
+     "metric": "fees_usd",
+     "value": 60755.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-09",
+     "metric": "fees_usd",
+     "value": 76883.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-10",
+     "metric": "fees_usd",
+     "value": 61574.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-11",
+     "metric": "fees_usd",
+     "value": 103859.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-12",
+     "metric": "fees_usd",
+     "value": 83450.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-13",
+     "metric": "fees_usd",
+     "value": 62964.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-14",
+     "metric": "fees_usd",
+     "value": 48857.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-15",
+     "metric": "fees_usd",
+     "value": 87683.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-16",
+     "metric": "fees_usd",
+     "value": 95172.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-17",
+     "metric": "fees_usd",
+     "value": 438679.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-18",
+     "metric": "fees_usd",
+     "value": 229458.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-19",
+     "metric": "fees_usd",
+     "value": 104466.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-20",
+     "metric": "fees_usd",
+     "value": 75353.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-21",
+     "metric": "fees_usd",
+     "value": 63427.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-22",
+     "metric": "fees_usd",
+     "value": 79782.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-23",
+     "metric": "fees_usd",
+     "value": 73385.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-24",
+     "metric": "fees_usd",
+     "value": 294702.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-25",
+     "metric": "fees_usd",
+     "value": 283129.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-26",
+     "metric": "fees_usd",
+     "value": 164753.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-27",
+     "metric": "fees_usd",
+     "value": 81761.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-28",
+     "metric": "fees_usd",
+     "value": 70491.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-29",
+     "metric": "fees_usd",
+     "value": 123082.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-09-30",
+     "metric": "fees_usd",
+     "value": 109168.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-01",
+     "metric": "fees_usd",
+     "value": 82948.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-02",
+     "metric": "fees_usd",
+     "value": 128479.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-03",
+     "metric": "fees_usd",
+     "value": 81763.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-04",
+     "metric": "fees_usd",
+     "value": 85586.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-05",
+     "metric": "fees_usd",
+     "value": 51034.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-06",
+     "metric": "fees_usd",
+     "value": 103926.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-07",
+     "metric": "fees_usd",
+     "value": 99054.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-08",
+     "metric": "fees_usd",
+     "value": 71085.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-09",
+     "metric": "fees_usd",
+     "value": 66611.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-10",
+     "metric": "fees_usd",
+     "value": 82754.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-11",
+     "metric": "fees_usd",
+     "value": 111390.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-12",
+     "metric": "fees_usd",
+     "value": 44781.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-13",
+     "metric": "fees_usd",
+     "value": 40519.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-14",
+     "metric": "fees_usd",
+     "value": 1597203.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-15",
+     "metric": "fees_usd",
+     "value": 71586.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-16",
+     "metric": "fees_usd",
+     "value": 53547.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-17",
+     "metric": "fees_usd",
+     "value": 42562.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-18",
+     "metric": "fees_usd",
+     "value": 32654.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-19",
+     "metric": "fees_usd",
+     "value": 42656.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-20",
+     "metric": "fees_usd",
+     "value": 40328.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-21",
+     "metric": "fees_usd",
+     "value": 31994.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-22",
+     "metric": "fees_usd",
+     "value": 34962.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-23",
+     "metric": "fees_usd",
+     "value": 62238.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-24",
+     "metric": "fees_usd",
+     "value": 43969.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-25",
+     "metric": "fees_usd",
+     "value": 21857.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-26",
+     "metric": "fees_usd",
+     "value": 31548.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-27",
+     "metric": "fees_usd",
+     "value": 51467.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-28",
+     "metric": "fees_usd",
+     "value": 51586.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
+    {
+     "date": "2025-10-29",
+     "metric": "fees_usd",
+     "value": 923261.0,
+     "source": "defillama",
+     "tier": 1,
+     "fetched_at": "2026-10-27T08:51:14Z"
+    },
     {
      "date": "2025-10-30",
      "metric": "fees_usd",
