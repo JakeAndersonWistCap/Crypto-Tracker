@@ -56563,3 +56563,85 @@ GUARD_REBASELINE_RECORD[("Plume", "bases: fees/revenue placeholder -> real (deri
            "fees_usd via REVENUE_FROM_FEES, derived:revenue_from_fees); the probe is no longer written, the bases read "
            "real, and CP SUBSIDY COVER forms (0.0707 at the 2026-10-13 guard build) — a placeholder is not data",
     "decided": "Jake 2026-12-04 (R42d, subsidy cover)"}
+
+
+# =====================================================================================================================
+# ROUND 42d — LANE FL (fee legs, Flows fees)
+# Jake 2026-12-04 (binding), on docs/r42c_lane_fr.md:
+#   3. "Flows 'Fees paid by customers': APPLY the one-line fix so every project reads its own fees definition."
+#      -> build_workbook.flow_statements reads config.metric_alias(name, fees_headline_metric(name)) (code, not config).
+#   4. "The four DefiLlama fee legs: APPROVED. Wire NEAR Perps (near-perps), HyperEVM gas (hyperliquid-l1), Unichain
+#      sequencer fees (unichain) and Ethereum blob fees as DefiLlama components on the existing adapter. No new reader."
+#   And on the R42d report (Jake 2026-12-04): ROUTE B — the summing lands only together with the legs' rows appended to
+#   the frozen dumps, so no frozen cell ever reads BLOCKED; Ethereum blob fees stay a named gap; the HyperEVM gas burn
+#   counts as Hyperliquid holder revenue; Unichain's revenue stays unwired (already inside Uniswap's revenue).
+# THIS BLOCK IS PART (A), FETCH ONLY: the five component series are READ AND STORED by the existing DefiLlama fees
+# adapter (fetch/llama.py fees(): one slug, one data type, one metric; a first read stores config.TRAJECTORY
+# history_days) — and summed into NOTHING. FEES_TOTAL, REVENUE_TOTAL, MASTER_FEES_OVERRIDE, METRIC_ALIASES,
+# REVENUE_SPLIT, S13_COMPONENTS, VALUE_FLOW_COMPONENTS and holder value are untouched here: part (B) (lane FL's second
+# commit) sums them, with the legs' rows appended to the frozen dumps. docs/r42d_lane_fl.md has the reads, the
+# double-count checks and the route.
+#
+# READ KEYLESS 2026-12-04 (UA token-metrics-check/1.0; api.llama.fi/robots.txt answers 404: nothing disallowed):
+#   api.llama.fi/summary/fees/<slug>?dataType=...      90 days to 2026-12-02 · 89 days to 2026-10-12 (the dumps' Q0)
+#   near-perps     (id 7995 "Near Perps", parent#near-protocol, chain Hyperliquid L1, daily from 2026-06-08)
+#                  dailyFees $280,116 · $106,761 — "Builder code revenue from Hyperliquid Perps Trades"
+#                  dailyRevenue = dailyFees on every day · dailyHoldersRevenue 0 on every day (not read)
+#   hyperliquid-l1 (chain#hyperevm "Hyperliquid L1", NOT under parent#hyperliquid, module hyperevm, from 2025-02-22)
+#                  dailyFees $2,249,288 · $2,709,193 — "Total HyperEVM gas fees paid by users, split into EIP-1559 base
+#                  fees and priority fees"; dailyRevenue = dailyHoldersRevenue = dailyFees ("All HyperEVM gas fees are
+#                  burned. Base fees are removed from EVM supply and priority fees are sent to the EVM zero address")
+#   unichain       (chain#unichain, NOT under parent#uniswap, from 2024-11-05)
+#                  dailyFees $30,251 · $30,621 — "Transaction fees paid by users on Unichain, including L1 data fees"
+#                  (dailyRevenue $25,133 is NOT read: it is already inside Uniswap's revenue as TokenJar releases)
+#   ethereum       blob fees are a LABEL of the one listing, no slug — NOT read (a named gap, Jake 2026-12-04)
+# NO DOUBLE COUNT once summed: each parent the project's fees_usd is read from equals the sum of its children to the
+# dollar on every day of the 90 (hyperliquid = perps + spot + HLP + outcomes; uniswap = v1 + v2 + v3 + v4) and neither
+# lists the new leg; NEAR's gas ('near') and Intents ('near-intents') are other modules on another chain.
+# =====================================================================================================================
+_R42FL_DECIDED = "Jake 2026-12-04 (R42d lane FL: the DefiLlama fee legs approved; route B: summed with the append)"
+_R42FL_DATE = "2026-12-04"
+_R42FL_READ = "2026-12-04"
+
+
+def _r42fl_metric(label: str, project: str, floor: float = 0) -> dict:
+    return {"label": label, "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": floor,
+            "sanity_max": 1e10, "only_projects": (project,)}
+
+
+# (A1) NEAR PERPS — fees and revenue. Revenue first, so the fees leg can refuse a partial day below it (D1-1).
+PROJECT_BY_NAME["Near"]["defillama_component_slugs"] += [
+    {"slug": "near-perps", "data_type": "dailyRevenue", "metric": "near_perps_revenue_usd"},
+    {"slug": "near-perps", "data_type": "dailyFees", "metric": "near_perps_fees_usd",
+     "not_below": "near_perps_revenue_usd"}]
+METRICS["near_perps_fees_usd"] = _r42fl_metric(
+    "NEAR Perps fees per day ($, DefiLlama 'near-perps' dailyFees: builder-code fees on Hyperliquid perps trades routed "
+    "through NEAR's front end — 'Builder code revenue from Hyperliquid Perps Trades'; from 2026-06-08) — the PERPS leg of "
+    "NEAR's fees line (R42d)", "Near")
+METRICS["near_perps_revenue_usd"] = _r42fl_metric(
+    "NEAR Perps revenue per day ($, DefiLlama 'near-perps' dailyRevenue = its dailyFees: the builder fee is kept whole) "
+    "— the PERPS leg of NEAR's revenue line (R42d)", "Near")
+
+# (A2) HYPERLIQUID — HyperEVM gas fees and the gas burned (= the fees: all of it is burned)
+_R42FL_HL = PROJECT_BY_NAME["Hyperliquid"]
+_R42FL_HL["defillama_component_slugs"] = list(_R42FL_HL.get("defillama_component_slugs") or ()) + [
+    {"slug": "hyperliquid-l1", "data_type": "dailyRevenue", "metric": "hyperevm_gas_burned_usd"},
+    {"slug": "hyperliquid-l1", "data_type": "dailyFees", "metric": "hyperevm_gas_fees_usd",
+     "not_below": "hyperevm_gas_burned_usd"}]
+METRICS["hyperevm_gas_fees_usd"] = _r42fl_metric(
+    "HyperEVM gas fees per day ($, DefiLlama 'hyperliquid-l1' dailyFees: EIP-1559 base + priority fees paid by HyperEVM "
+    "users; the chain listing, not under parent#hyperliquid) — the HyperEVM leg of Hyperliquid's fees line (R42d)",
+    "Hyperliquid")
+METRICS["hyperevm_gas_burned_usd"] = _r42fl_metric(
+    "HyperEVM gas burned per day ($, DefiLlama 'hyperliquid-l1' dailyRevenue = its fees: 'All HyperEVM gas fees are "
+    "burned' — base fees removed from EVM supply, priority fees sent to the zero address) — the HyperEVM leg of "
+    "Hyperliquid's revenue line and its fee burn in holder value (R42d)", "Hyperliquid")
+
+# (A3) UNISWAP — Unichain sequencer fees (fees only; its net fees are already in Uniswap's revenue)
+_R42FL_UNI = PROJECT_BY_NAME["Uniswap"]
+_R42FL_UNI["defillama_component_slugs"] = list(_R42FL_UNI.get("defillama_component_slugs") or ()) + [
+    {"slug": "unichain", "data_type": "dailyFees", "metric": "unichain_fees_usd"}]
+METRICS["unichain_fees_usd"] = _r42fl_metric(
+    "Unichain sequencer fees per day ($, DefiLlama 'unichain' dailyFees: transaction fees paid by users on Unichain, L1 "
+    "data fees included; the chain listing, not under parent#uniswap) — the Unichain leg of Uniswap's fees line (R42d)",
+    "Uniswap")

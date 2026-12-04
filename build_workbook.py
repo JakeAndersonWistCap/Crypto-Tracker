@@ -18304,7 +18304,12 @@ def flow_statements(groups: dict, asof) -> list[dict]:
         rb = config.revenue_ratio_base_metric(name)
         hv = config.HOLDER_VALUE.get(name) or {}
         vrows = {}
-        series = {"fees": config.fees_headline_metric(name), "revenue": rev_m, "retired": "retired_buyback_usd",
+        # R42d lane FL (Jake 2026-12-04 decision 3): Flows reads the project's OWN fees definition (config.metric_alias:
+        # MASTER_FEES_OVERRIDE / METRIC_ALIASES), the series every other fee cell of its row reads — was the bare
+        # headline (FEES_TOTAL else fees_usd), so Chainlink's Flows read the aggregator alone, Ether.fi's the gross
+        # parent, Ethereum's DefiLlama and World Mobile's the DefiLlama gap
+        fees_m = config.metric_alias(name, config.fees_headline_metric(name))
+        series = {"fees": fees_m, "revenue": rev_m, "retired": "retired_buyback_usd",
                   "bought": "actual_buyback_usd", "credited": "holder_value_revenue_usd",
                   "other": "holder_value_other_usd", "incent_b": "outflow_b_usd", "incent_c": "outflow_c_usd",
                   "incent_a": "outflow_a_usd", "incent_d": "outflow_d_usd", "incent_e": "outflow_e_usd",
@@ -18344,8 +18349,8 @@ def flow_statements(groups: dict, asof) -> list[dict]:
                 stat.append("CHECK — holder value credited with no revenue in the quarter")
             else:
                 stat.append("OK — credited holder value within revenue")
-        vlines = [("Fees paid by customers", vrows["fees"], "usd", config.fees_headline_metric(name), ""),
-                  ("→ to suppliers (fees − revenue)", sup, "usd", f"fees_usd − {rb}",
+        vlines = [("Fees paid by customers", vrows["fees"], "usd", fees_m, ""),
+                  ("→ to suppliers (fees − revenue)", sup, "usd", f"{fees_m} − {rb}",
                    "n/a: the revenue basis is gross fees" if rb == "fees_usd" else ""),
                   ("Revenue (every stream)", vrows["revenue"], "usd", rev_m, _tokenjar_flows_note(name)),
                   # PR1B.9: the TokenJars' UNDISTRIBUTED balance at each quarter's end — a stock (the quarter's start is
