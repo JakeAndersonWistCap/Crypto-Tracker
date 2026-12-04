@@ -55686,3 +55686,270 @@ GUARD_REBASELINE_RECORD[("OriginTrail", "headlines: placeholder-built")] = {
     "why": "the baseline values were built on guard placeholder rows (probe:customer_revenue_usd, probe:emissions_tokens), "
            "not data; an as-of-exempt dump's placeholders are dated after the build's as-of",
     "decided": "Jake 2026-12-04 (R42 report, decision 1: A)"}
+
+
+# =====================================================================================================================
+# ROUND 42b — LANE PL (Plume: the vaults)
+# Jake 2026-12-04: "PLUME: do NOT freeze yet. The tracker reads Plume as a chain (fees $6.8k over 90 days, TVL $0.8M),
+# but the business is the vaults. Wire the vault fees into Plume's fees line (S13: fees to depositors; protocol revenue 0
+# until a Plume take rate is sourced; holder revenue 0). Wire vault deposits as its unit of demand / TVL, across the
+# chains the vaults run on, not only Plume Mainnet." docs/r42b_lane_pl.md has the reads, the before / after and the
+# laptop lines. No new reader: the DefiLlama fees adapter's component slugs, FEES_TOTAL, the S13 hooks, BUSINESS_SLOTS
+# and the sources.yaml JSON read. Plume is NOT frozen by this block.
+#
+# READ KEYLESS 2026-12-03 (UA token-metrics-check/1.0; api.llama.fi/robots.txt 404, api.nest.credit/robots.txt 404,
+# app.plume.org/robots.txt "Allow: /"):
+#   api.llama.fi/summary/fees/plume-vaults (DefiLlama id 5284 "Plume Vaults", module nest-credit), daily from 2025-05-19:
+#     dailyFees              90 complete days to 2026-12-02 $2,988,265 · 30 days $1,004,571 · a year $5,826,151 (364 of
+#                            365 days: 2025-12-12 is not served) — Jake's three figures, to the dollar.
+#                            By chain, 90 days: Ethereum 1,272,655 (42.6%) · Plume Mainnet 990,964 (33.2%) · BSC 724,639
+#                            (24.2%) · Plasma 7 · World Chain 3 · Arbitrum 0 · Monad 0.
+#     dailySupplySideRevenue = dailyFees on every day (the same payload): all of it is depositors' yield.
+#     dailyRevenue           0 on every day (dailyProtocolRevenue the same).
+#     dailyHoldersRevenue    HTTP 400 "Fees for plume-vaults not found": DefiLlama serves NO such series — not called.
+#   WHAT THE SERIES IS (DefiLlama dimension-adapters fees/nest-credit.ts, read 2026-12-03): per vault and EVM chain,
+#   totalSupply x (newRate − oldRate) over the accountant's ExchangeRateUpdated events — the yield that reached the
+#   share price, AFTER the vault's own fees — booked as fees and as supply-side revenue. A day a vault is marked down is
+#   NEGATIVE (38 days since 2025-05-19, the lowest −63,861 on 2026-02-05, the last −16,037 on 2026-07-21). Solana is
+#   not in the adapter (its vault shares, ~$40M of deposits, earn the same rate): the figure is a floor.
+#   WHY ITS REVENUE IS 0: the adapter reads accountantState()'s `platformFee` slot (the BoringVault V1 layout) and adds
+#   a management fee only where that slot is above 0 — it reads 0 on every day. It is DefiLlama's reported figure,
+#   stored as such — NOT evidence that nobody takes a fee: Plume's own vault API (api.nest.credit/v1/vaults/fees) shows
+#   the vaults accrued $266,359 of fees over the same 90 days (management 165,346 · performance 36,212 · redemption
+#   56,898 · instant redemption 7,903; $196,380 claimed), paid to each vault's payout address (docs/r19_plume_brief.md
+#   section b: five of seven are unlabelled wallets). No Plume source says whose those addresses are.
+# =====================================================================================================================
+_R42PL_DECIDED = "Jake 2026-12-04 (R42b lane PL: the business is the vaults; Plume not frozen yet)"
+_R42PL = PROJECT_BY_NAME["Plume"]
+_R42PL_READ = "2026-12-03"
+
+# (1) THE THREE DEFILLAMA SERIES — component slugs of the existing fees adapter (fetch/llama.py fees(): one slug, one
+# metric; a first read stores config.TRAJECTORY history_days). dailyHoldersRevenue is not listed: no such series.
+# THE FLOOR OF THE TWO YIELD SERIES IS BELOW 0: a day a vault's share price is marked down is negative in DefiLlama's
+# own series, so a floor of 0 would refuse real days. The bound of a NEW series, set from what the source serves.
+_R42PL["defillama_component_slugs"] = list(_R42PL.get("defillama_component_slugs") or ()) + [
+    {"slug": "plume-vaults", "data_type": "dailyFees", "metric": "vault_fees_usd"},
+    {"slug": "plume-vaults", "data_type": "dailySupplySideRevenue", "metric": "vault_supply_side_usd"},
+    {"slug": "plume-vaults", "data_type": "dailyRevenue", "metric": "vault_revenue_usd_defillama"}]
+METRICS["vault_fees_usd"] = {
+    "label": "Plume Vaults (Nest) yield per day ($, DefiLlama 'plume-vaults' dailyFees: Σ over the vaults on its EVM "
+             "chains of shares x the day's exchange-rate change — the yield that reached depositors' share price, after "
+             "the vaults' own fees; Solana's shares are not in it) — the VAULT leg of the S13 FEES line (R42b)",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": -1e8, "sanity_max": 1e9,
+    "only_projects": ("Plume",)}
+METRICS["vault_supply_side_usd"] = {
+    "label": "Plume Vaults (Nest) yield paid to depositors per day ($, DefiLlama 'plume-vaults' dailySupplySideRevenue: "
+             "'Yields distributed to vault depositors after protocol fees') — the cross-check that the vault leg of "
+             "FEES is all depositors' (equal to vault_fees_usd while DefiLlama's revenue is 0; R42b)",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": -1e8, "sanity_max": 1e9,
+    "only_projects": ("Plume",)}
+METRICS["vault_revenue_usd_defillama"] = {
+    "label": "Plume Vaults (Nest) protocol revenue per day AS DEFILLAMA REPORTS IT ($, 'plume-vaults' dailyRevenue: "
+             "'Platform fees collected by Nest Credit protocol') — 0 on every day served (its adapter's fee slot reads "
+             "0); a REPORTED figure shown beside the REVENUE line, NOT summed into it and not Plume's take rate, which "
+             "no source gives (R42b: an open question to Plume)",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": 0, "sanity_max": 1e9,
+    "only_projects": ("Plume",)}
+
+# (2) THE FEES LINE = GAS + VAULT YIELD, one summed line with its two legs kept as their own series (FEES_TOTAL, as
+# NEAR's gas + Intents): fees_total_usd holds a day only where BOTH legs hold a row — a missing leg is a gap, never a
+# smaller total. ONE FEES DEFINITION ON EVERY CELL OF PLUME'S ROW (G13 2; as Ether.fi's, R15): Master's and the A-tabs'
+# "Fees Q0 ($)" (labelled on the number; Business "Fees, last 90 days" copies it), Fees ÷ FDV, the Fees Δ columns and
+# the fee trend all read the line — a Fees Q0 of $2.5M beside a Fees ÷ FDV worked on $6k of gas would contradict itself
+# on one row. TWO CELLS ARE THE CHAIN'S OWN AND STAY ON THE GAS, each by its existing hook:
+#   · Fee per transaction (fee_per_tx: fees and transactions of ONE layer) divides the GAS leg of the line by the
+#     chain's transactions — vault yield earned on Ethereum or BNB Chain is no fee of a Plume transaction;
+#   · SUBSIDY COVER's numerator (SUBSIDY_REVENUE_METRIC) is revenue_usd, the gas the RewardDistributor receives — the
+#     same series it read as fees_usd (REVENUE_FROM_FEES); depositors' yield cannot cover Plume's incentive spend.
+# FEES ÷ ISSUANCE is n/a on Plume either way (no issuance: the 10bn were minted at genesis).
+FEES_TOTAL["Plume"] = ("fees_usd", "vault_fees_usd")
+for _m in ("fees_total_usd", "fees_total_usd_s13d"):
+    METRICS[_m]["only_projects"] = tuple(dict.fromkeys((*METRICS[_m]["only_projects"], "Plume")))
+MASTER_FEES_OVERRIDE["Plume"] = ("fees_total_usd", "gas + vault yield to depositors")
+METRIC_ALIASES[("Plume", "fees_usd")] = "fees_total_usd"
+# The gas leg is read as revenue_usd — the gas itself, day for day (REVENUE_FROM_FEES: revenue = fees_usd) — and not
+# as the line's gas component, so the chain's fee per transaction never waits on DefiLlama's vault series.
+_R42PL["fee_per_tx"] = {
+    "fee_metrics": ("revenue_usd",),
+    "label": "the chain's GAS (explorer txnsFee x that day's price — the gas leg of FEES, read as revenue_usd, which is "
+             "the gas day for day) ÷ tx_count, Q0 per covered day — both the Plume chain's; the vault yield in Fees Q0 "
+             "is not a fee of a Plume transaction (R42b)"}
+SUBSIDY_REVENUE_METRIC["Plume"] = "revenue_usd"
+
+# (3) THE THREE REVENUE LINES (S13). FEES: gas + the vault yield. REVENUE: unchanged — the chain's gas, received in
+# full by the RewardDistributor (REVENUE_FROM_FEES, G9 N); the VAULT leg of revenue is 0 until a Plume take rate is
+# sourced: DefiLlama reports 0 (stored beside the line, never summed into it — were DefiLlama to start booking the
+# vaults' management fees as revenue, that is the payout wallets' intake, and whose they are is the open question).
+# HOLDER REVENUE: unchanged — the declared, measured 0 (HOLDER_VALUE none, R22); DefiLlama serves no holders-revenue
+# series for the vaults (HTTP 400), so nothing is read as 0 from it.
+REVENUE_SPLIT["Plume"] = {
+    **REVENUE_SPLIT["Plume"],
+    "round": "R42b lane PL (" + _R42PL_DECIDED + "; was R22: FEES = gas only)",
+    "fees": {"metric": "fees_total_usd", "primary": False,
+             "route": "GAS (ON CHAIN: explorer.plume.org stats txnsFee x that day's price; cross-check growthepie "
+                      "fees_paid_usd) + VAULT YIELD (DefiLlama 'plume-vaults' dailyFees: the yield of the Nest vaults "
+                      "on Ethereum, Plume, BNB Chain, Arbitrum, Plasma, World Chain and Monad that reached depositors' "
+                      "share price — DefiLlama books depositor yield as fees; Solana's shares are not in its adapter). "
+                      "SECONDARY as a whole: the vault leg is an aggregator's series. 90 complete days to 2026-12-02: "
+                      "vault yield $2,988,265 (30 days $1,004,571), read " + _R42PL_READ},
+    "revenue": {"metric": "revenue_usd", "primary": True,
+                "route": "GAS = FEES' gas leg: the whole L2 base fee is the infra fee to the RewardDistributor "
+                         "0x60be7a0c… (ArbOS getInfraFeeAccount; getMinimumGasPrice = eth_gasPrice, read on chain "
+                         "2026-10-20; REVENUE_FROM_FEES). VAULTS: 0 UNTIL A PLUME TAKE RATE IS SOURCED — DefiLlama's "
+                         "'plume-vaults' dailyRevenue reads 0 on every day (vault_revenue_usd_defillama, shown beside, "
+                         "not summed); the vaults do charge fees — $266,359 accrued over the 90 days to 2026-12-02 by "
+                         "Plume's own vault API (api.nest.credit/v1/vaults/fees, read " + _R42PL_READ + ") — paid to "
+                         "payout wallets no Plume source labels, so they are NOT counted as Plume's (docs/"
+                         "r19_plume_brief.md decision 1, option A; OPEN QUESTION TO PLUME: its own cut of vault fees)"},
+    "other_recipients": "VAULT DEPOSITORS: the whole vault leg of FEES (fees − revenue; DefiLlama's supply-side "
+                        "revenue = its fees on every day). The vaults' own fees (management, performance, redemption) "
+                        "go to each vault's payout address — unlabelled, recipient not identified. Of the "
+                        "RewardDistributor's gas receipts 87.5% goes to the unlabelled EOA 0x07DC8589… (retained, "
+                        "recipient not identified) and 12.5% is bridged to Ethereum (Orbit revenue sharing, unlabelled)",
+    "crosscheck": "FEES' gas leg beside growthepie fees_paid_usd (fees_usd_growthepie); FEES' vault leg beside "
+                  "DefiLlama's supply-side revenue (vault_supply_side_usd) and its reported revenue "
+                  "(vault_revenue_usd_defillama, 0), same days",
+    "composition": "FEES is almost all vault yield paid to depositors, most of it on other chains (Ethereum 43%, Plume "
+                   "33%, BNB Chain 24% over the 90 days to 2026-12-02); gas is about 0.2% of it. REVENUE is the gas "
+                   "alone: no source gives Plume's cut of the vaults",
+}
+S13_SAME_DAYS["Plume"] = ("fees", "revenue", "holder_revenue")
+for _m in ("revenue_usd_s13d", "holder_value_revenue_usd_s13d"):
+    METRICS[_m]["only_projects"] = tuple(dict.fromkeys((*METRICS[_m]["only_projects"], "Plume")))
+S13_COMPONENTS["Plume"] = {
+    "lines": {"fees": (("gas (the chain's own fees)", "fees_usd", "s13c_pl_fees_gas_usd"),
+                       ("vault yield to depositors (DefiLlama 'plume-vaults')", "vault_fees_usd",
+                        "s13c_pl_fees_vaults_usd"))},
+    "crosschecks": (("s13x_pl_vaults_supply_side_usd", "s13c_pl_fees_vaults_usd", "vault_supply_side_usd", False),
+                    ("s13x_pl_vaults_revenue_defillama_usd", "s13c_pl_fees_vaults_usd", "vault_revenue_usd_defillama",
+                     False))}
+_R42PL_S13_LABELS = {
+    "s13c_pl_fees_gas_usd": "S13 FEES — of which GAS (explorer txnsFee x that day's price), on the FEES line's covered "
+                            "days",
+    "s13c_pl_fees_vaults_usd": "S13 FEES — of which VAULT YIELD to depositors (DefiLlama 'plume-vaults' dailyFees), on "
+                               "the FEES line's covered days",
+    "s13x_pl_vaults_supply_side_usd": "CROSS-CHECK of the vault leg: DefiLlama 'plume-vaults' dailySupplySideRevenue "
+                                      "(yield paid to depositors) on the same days — equal to the leg while DefiLlama's "
+                                      "revenue is 0",
+    "s13x_pl_vaults_revenue_defillama_usd": "BESIDE the vault leg: DefiLlama 'plume-vaults' dailyRevenue on the same "
+                                            "days — 0 as reported; not Plume's take rate, which no source gives"}
+for _m, _l in _R42PL_S13_LABELS.items():
+    METRICS[_m] = {"label": _l, "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [2],
+                   "sanity_min": 0 if _m.endswith(("gas_usd", "defillama_usd")) else -1e8, "sanity_max": 1e10,
+                   "only_projects": ("Plume",), "view_only": True}
+VALUE_FLOW_COMPONENTS["Plume"] = (
+    ("S13 FEES — of which gas", "s13c_pl_fees_gas_usd", "explorer.plume.org stats txnsFee x that day's price"),
+    ("S13 FEES — of which vault yield to depositors", "s13c_pl_fees_vaults_usd",
+     "DefiLlama 'plume-vaults' dailyFees: shares x the exchange-rate change, EVM chains; a marked-down day is negative"),
+    ("cross-check, vault leg: DefiLlama supply-side revenue, same days", "s13x_pl_vaults_supply_side_usd",
+     "all of the vault leg is depositors' yield"),
+    ("beside the vault leg: DefiLlama's reported protocol revenue, same days", "s13x_pl_vaults_revenue_defillama_usd",
+     "0 as DefiLlama reports it; Plume's own cut of vault fees is an open question to Plume"))
+FLOW_LINE_NOTES[("Plume", "→ to suppliers (fees − revenue)")] = (
+    "the vault yield, all of it paid to vault depositors (DefiLlama 'plume-vaults': supply-side revenue = fees, revenue "
+    "0). The gas leg pays no supplier: the whole L2 base fee is the infra fee to the RewardDistributor")
+
+# (4) PLUME'S OWN CUT OF VAULT FEES — NOT GIVEN BY ANY PRIMARY SOURCE: an open question to Plume. Read 2026-12-03:
+# docs.plume.org/plume/llms-full.txt ("fee" appears only as "NO protocol fees" on pUSD minting / bridging);
+# app.plume.org/docs (architecture: the NestAccountant "accrues management fees over time based on assets under
+# management"; liquidity-and-redemptions: redemption fees "vary by vault and redemption asset"); no fee schedule, no
+# fee recipient, no revenue share. The RATES are readable (the accountants' state; api.nest.credit/v1/vaults/
+# {slug}/redemption-fees) and so is what accrued ($266,359 in 90 days) — the RECIPIENT is not.
+OPEN_QUESTIONS.append({
+    "project": "Plume", "topic": "PLUME'S OWN CUT OF VAULT FEES — who owns the vaults' fee payout addresses",
+    "status": "open", "severity": 2, "asked_of": "Plume", "raised": "2026-12-04", "round": "R42b lane PL",
+    "reason": "The Nest vaults accrued $266,359 of fees in the 90 days to 2026-12-02 (management 165,346, performance "
+              "36,212, redemption 56,898, instant redemption 7,903; api.nest.credit/v1/vaults/fees, read 2026-12-03) "
+              "against $2,988,265 of yield paid to depositors (DefiLlama). Each vault pays its fees to its own payout "
+              "address; five of seven are unlabelled wallets (docs/r19_plume_brief.md section b). No Plume source — "
+              "docs.plume.org, app.plume.org/docs, the Q3 2026 report — says whether a fee goes to Plume, the asset "
+              "manager or a distribution partner. Until Plume says, the vault leg of REVENUE is 0 (DefiLlama's reported "
+              "figure; its adapter reads a fee slot that is 0) and the accrued fees are counted as nobody's.",
+    "suggestion": "Ask Plume: name the owner of each vault's fee payout address and Plume's share of each fee "
+                  "(management, performance, redemption), and say where it is published. Then wire the vault leg of "
+                  "REVENUE from that take rate (a Jake decision; REVENUE_SPLIT['Plume'])",
+    "unblocks": "REVENUE's vault leg (a measured take, not DefiLlama's 0); the Archetype key if vault revenue is "
+                "ever tied to PLUME"})
+
+# (5) VAULT DEPOSITS — THE UNIT OF DEMAND, ALL CHAINS. Plume's own vault API: api.nest.credit/v1/vaults/stats
+# data.totalTvl = 216,857,760.61 on 2026-12-03 (the active vaults on every chain their shares are issued on; nOPAL
+# 150,533,689 of it), read by the existing sources.yaml JSON reader (fetch/scrape.py, method json) — first-party, one
+# snapshot a day FROM THE FIRST RUN (no history: the series forms forward). WHERE ELSE DEPOSITS CAN BE READ:
+#   · DefiLlama /protocol/plume-vaults: NO TVL series (module dummy.js, tvl [] — moved to its RWA product, R18); its RWA
+#     API is on the paid plan (R18). defillama.com/rwa/asset/nopal is that product's page.
+#   · yields.llama.fi/pools, project plume-vaults: 28 pools, $216,108,415 on 2026-12-03 — Ethereum 66,467,874 · BNB
+#     Chain 63,434,120 · Solana 40,452,525 · Plume Mainnet 40,254,161 · Avalanche 5,217,699 · Base 282,036 (nOPAL
+#     149,591,892). SECONDARY; within 0.3% of Plume's own total. /chart/{pool} serves each pool's daily history. The R18
+#     issuer-list reader reads these pools on Plume Mainnet only (rwa_defillama_usd, like for like with the old category
+#     sum); reading them on every chain under another metric would be a new read — NOT built.
+#   · Plume's API also serves a DAILY HISTORY per vault (/v1/vaults/tvl-history?startDate=&endDate=, 15 vaults, every
+#     day from 2025: Σ 190,800,550 on 2026-10-13, 214,185,596 on 2026-12-02). Backfilling from it needs a reader that
+#     sums a per-vault list per day — a NEW READER, not built (reported to Jake, docs/r42b_lane_pl.md).
+#   · ON CHAIN: each vault token's totalSupply x its accountant's rate on every chain (Solana included) — a new
+#     multi-chain read, not built.
+# STACKING, on file and not adjusted (as R18's list): a vault that holds another vault's shares is counted twice in
+# Plume's total and in DefiLlama's (nALPHA holds nOPAL, nOPAL holds nTBILL; $62.3M of $226.5M on 2026-11-23, docs/
+# r19_plume_brief.md section d).
+# THE TVL COLUMN STAYS THE CHAIN'S TVL (Master's rule for an A1 chain, G11 C4): tvl_usd is DefiLlama's "Plume Mainnet"
+# chain TVL, and all-chain vault deposits are not that quantity — swapping the series under "TVL" would be a change of
+# measuring point on every A1 cell that reads it. The cell says so (metric_labels); the deposits are BUSINESS 1.
+METRICS["vault_deposits_usd"] = {
+    "label": "Vault deposits, all chains — Plume Vaults (Nest), $: Plume's own vault API (api.nest.credit/v1/vaults/stats "
+             "totalTvl: the active vaults on every chain their shares are issued on); a vault holding another vault's "
+             "shares is counted in both (R42b)",
+    "kind": "stock", "unit": "usd", "archetypes": [], "tiers": [3], "only_projects": ("Plume",), "sanity_min": 1e7,
+    "sanity_max": 5e10, "business": True,
+    "source_kind": "first-party API (Plume's vault API, api.nest.credit/v1/vaults/stats totalTvl; NO HISTORY wired — a "
+                   "daily snapshot from the first read)",
+    "onchain_replacement": "each vault token's totalSupply x its accountant's rate on every chain it is issued on "
+                           "(Ethereum, Plume, BNB Chain, Solana, Avalanche, Base, ...)"}
+BUSINESS_SLOTS["Plume"] = ("vault_deposits_usd", "rwa_defillama_usd", "tx_count")     # was (rwa_defillama_usd, tx_count)
+# THE SLOT SHIFT IS DECLARED (HEADLINE_RENAMES, PR1B.12): Plume's RWA-on-chain headline moved from BUSINESS 1 to
+# BUSINESS 2 — the same quantity at a new key, read there like for like (231,866,640 on the 2026-10-13 dumps, before and
+# after). BUSINESS 1 is a NEW quantity (vault deposits) with a value only from its first read: on a build dated before
+# that read (the 15 dumps, as of 2026-10-13) the cell is empty until a deposits history is wired — said in
+# docs/r42b_lane_pl.md, not accepted as a loss: the old headline's value is not lost, it is one slot along.
+_R42PL_BIZ = "CP | BUSINESS {} — core usage (a stock: now; a flow: Q0 annualised over its covered days)"
+HEADLINE_RENAMES.append(
+    {"project": "Plume", "from": _R42PL_BIZ.format(1), "to": _R42PL_BIZ.format(2), "kind": "rename",
+     "ref": "R42b lane PL", "date": "2026-12-04",
+     "why": "Plume's unit of demand is vault deposits on every chain (BUSINESS 1, Jake 2026-12-04); the RWA-on-Plume "
+            "series it replaced there is unchanged and reads at BUSINESS 2"})
+_R42PL.setdefault("metric_labels", {})["tvl_usd"] = (
+    "Chain TVL — DefiLlama's 'Plume Mainnet' chain: DeFi deposited in apps on Plume. NOT the vaults: DefiLlama moved the "
+    "tokenised-asset issuers (Plume Vaults among them) out of its TVL system into its RWA product (R18), and three "
+    "quarters of vault deposits sit on other chains. Vault deposits on every chain are BUSINESS 1 "
+    "(vault_deposits_usd, Plume's own vault API) (R42b)")
+SOURCE_REGISTER["api.nest.credit"] = {
+    "used_for": "vault_deposits_usd — Plume's own vault API, total deposits of the active Nest vaults on every chain "
+                "(sources.yaml, method json); /v1/vaults/fees and /v1/vaults/tvl-history were READ for docs/"
+                "r42b_lane_pl.md and are not wired",
+    "paths": ["/v1/vaults/stats"],
+    "robots": "api.nest.credit/robots.txt answers 404 (nothing disallowed; read 2026-12-03); checked per run by the "
+              "pipeline's RFC 9309 reader before the GET",
+    "terms": {"url": "not found on the API host", "status": "NOT READ — the API is documented at app.plume.org/docs "
+                                                            "(developers/api-reference: the read-only Core API); Jake "
+                                                            "to read Plume's terms before any public use"},
+    "licence": "the project's own figure, used as its own figure; INTERNAL until terms are read",
+    "key": "none"}
+R42B_PLUME = {
+    "decided": _R42PL_DECIDED, "read_on": _R42PL_READ, "doc": "docs/r42b_lane_pl.md",
+    "defillama_plume_vaults": {"fees_90d_to_2026_12_02": 2_988_265, "fees_30d": 1_004_571, "fees_365d": 5_826_151,
+                               "days_365_held": 364, "revenue": 0, "supply_side_equals_fees": True,
+                               "holders_revenue": "HTTP 400 — no series", "negative_days": 38,
+                               "chains": ("Ethereum", "BSC", "Arbitrum", "Plume Mainnet", "Plasma", "World Chain",
+                                          "Monad"),
+                               "by_chain_90d": {"Ethereum": 1_272_655, "Plume Mainnet": 990_964, "BSC": 724_639,
+                                                "Plasma": 7, "World Chain": 3, "Arbitrum": 0, "Monad": 0}},
+    "deposits": {"first_party_total": 216_857_760.61, "first_party_all_statuses": 261_472_252.02,
+                 "nopal": 150_533_689.19, "yields_llama_total": 216_108_415, "yields_pools": 28,
+                 "yields_by_chain": {"Ethereum": 66_467_874, "BSC": 63_434_120, "Solana": 40_452_525,
+                                     "Plume Mainnet": 40_254_161, "Avalanche": 5_217_699, "Base": 282_036}},
+    "vault_fees_accrued_first_party": {"days_90_to_2026_12_02": 266_359, "management": 165_346, "performance": 36_212,
+                                       "redemption": 56_898, "instant_redemption": 7_903, "claimed": 196_380,
+                                       "days_30": 83_981},
+    "plume_cut": "NOT SOURCED — an open question to Plume (OPEN_QUESTIONS)",
+    "not_built": ("a first-party deposits history (api.nest.credit/v1/vaults/tvl-history) — needs a new reader",
+                  "an all-chain read of DefiLlama's yields pools — a new read",
+                  "a vault-token totalSupply x rate read on every chain — a new multi-chain read"),
+}

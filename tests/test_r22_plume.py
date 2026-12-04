@@ -90,8 +90,13 @@ def test_declared_reasons_cover_plumes_rule3_cells():
 
 def test_three_revenue_lines_are_split():
     s = config.revenue_split("Plume")
+    # R42b lane PL (Jake 2026-12-04): FEES = gas + the vault yield (fees_total_usd; was fees_usd, gas only). REVENUE
+    # stays the gas alone — the vault leg is 0 until a Plume take rate is sourced — and HOLDER REVENUE the declared 0
     assert (s["fees"]["metric"], s["revenue"]["metric"], s["holder_revenue"]["metric"]) == (
-        "fees_usd", "revenue_usd", "holder_value_revenue_usd")
+        "fees_total_usd", "revenue_usd", "holder_value_revenue_usd")
+    assert config.FEES_TOTAL["Plume"] == ("fees_usd", "vault_fees_usd")
+    assert config.REVENUE_FROM_FEES["Plume"]["fees"] == "fees_usd"        # revenue never reads the vault leg
+    assert "Plume" not in config.REVENUE_TOTAL                # DefiLlama's vault revenue (0) is beside the line, not in it
     assert config.REVENUE_FROM_FEES["Plume"]["revenue"] == "revenue_usd"
     lab = config.revenue_tier_label("Plume", "Revenue (S13), 90 days")      # a number's label, not 'not yet split'
     assert lab and lab[0] == config.REVENUE_TIER_SUFFIX["revenue"]

@@ -23521,8 +23521,15 @@ def test_hyperliquid_fee_per_transaction_divides_one_layer():
     f = bw._fee_per_tx(R_(), 5, config.PROJECT_BY_NAME["Hyperliquid"], "PX")
     assert "hyperevm_base_fees_tokens_asxn@q0" in f and "hyperevm_priority_fees_tokens_asxn@q0" in f
     assert "fees_usd@q0" not in f and "*PX" in f and "tx_count@q0" in f
-    g = bw._fee_per_tx(R_(), 5, config.PROJECT_BY_NAME["Plume"], "PX")
+    # R42b lane PL: the every-other-project example is Near (was Plume, which now declares its own one-layer legs)
+    g = bw._fee_per_tx(R_(), 5, config.PROJECT_BY_NAME["Near"], "PX")
     assert "fees_usd@q0" in g and "PX" not in g
+    # Plume's Fees Q0 is gas + the vault yield (R42b); its fee per transaction divides the GAS by the chain's
+    # transactions — read as revenue_usd (the gas day for day, REVENUE_FROM_FEES), in dollars at each day's price, so
+    # no average price is applied and the cell never waits on the vault series
+    pl = bw._fee_per_tx(R_(), 5, config.PROJECT_BY_NAME["Plume"], "PX")
+    assert "revenue_usd@q0" in pl and "fees_usd@q0" not in pl and "PX" not in pl and "tx_count@q0" in pl
+    assert config.REVENUE_FROM_FEES["Plume"]["fees"] == "fees_usd"
     assert "HyperCore trading fees are NOT in it" in config.fee_per_tx("Hyperliquid")["label"]
 
 
