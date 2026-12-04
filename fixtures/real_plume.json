@@ -2,13 +2,13 @@
  "meta": {
   "project": "Plume",
   "asof": "2026-12-04",
-  "dumped_at": "2026-12-04T12:07:44.251712+00:00",
-  "git_commit": "37eaa9a",
+  "dumped_at": "2026-12-04T14:40:26.449931+00:00",
+  "git_commit": "8ce1ef7",
   "db": "metrics.db",
   "days": 400,
   "metrics_filter": [],
   "counts": {
-   "metrics": 11985,
+   "metrics": 12385,
    "review_queue": 360,
    "manual_overrides": 1,
    "run_log": 2806,
@@ -83114,6 +83114,3206 @@
    "source": "growthepie",
    "tier": 1,
    "fetched_at": "2026-12-04T09:33:41Z"
+  },
+  {
+   "date": "2025-10-30",
+   "metric": "vault_deposits_usd",
+   "value": 48656424.4892598,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-10-31",
+   "metric": "vault_deposits_usd",
+   "value": 48720293.698438495,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-01",
+   "metric": "vault_deposits_usd",
+   "value": 48702339.5584385,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-02",
+   "metric": "vault_deposits_usd",
+   "value": 48707361.865518495,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-03",
+   "metric": "vault_deposits_usd",
+   "value": 48735677.5028999,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-04",
+   "metric": "vault_deposits_usd",
+   "value": 49514831.4041999,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-05",
+   "metric": "vault_deposits_usd",
+   "value": 49653762.0988993,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-06",
+   "metric": "vault_deposits_usd",
+   "value": 42172867.756286,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-07",
+   "metric": "vault_deposits_usd",
+   "value": 41561226.66328599,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-08",
+   "metric": "vault_deposits_usd",
+   "value": 41832521.557739004,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-09",
+   "metric": "vault_deposits_usd",
+   "value": 41923422.393739,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-10",
+   "metric": "vault_deposits_usd",
+   "value": 34642783.619738996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-11",
+   "metric": "vault_deposits_usd",
+   "value": 34713122.439159304,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-12",
+   "metric": "vault_deposits_usd",
+   "value": 36691807.4191593,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-13",
+   "metric": "vault_deposits_usd",
+   "value": 36949676.1393437,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-14",
+   "metric": "vault_deposits_usd",
+   "value": 37987442.712892696,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-15",
+   "metric": "vault_deposits_usd",
+   "value": 39037571.83246901,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-16",
+   "metric": "vault_deposits_usd",
+   "value": 39280771.89577299,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-17",
+   "metric": "vault_deposits_usd",
+   "value": 39516094.520780995,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-18",
+   "metric": "vault_deposits_usd",
+   "value": 39209993.733633995,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-19",
+   "metric": "vault_deposits_usd",
+   "value": 40848015.740853004,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-20",
+   "metric": "vault_deposits_usd",
+   "value": 30871262.474650003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-21",
+   "metric": "vault_deposits_usd",
+   "value": 30512105.452469,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-22",
+   "metric": "vault_deposits_usd",
+   "value": 30619723.266359,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-23",
+   "metric": "vault_deposits_usd",
+   "value": 30671901.092279002,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-24",
+   "metric": "vault_deposits_usd",
+   "value": 31207750.558734495,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-25",
+   "metric": "vault_deposits_usd",
+   "value": 32786612.1829945,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-26",
+   "metric": "vault_deposits_usd",
+   "value": 34014193.7340367,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-27",
+   "metric": "vault_deposits_usd",
+   "value": 33850508.2780967,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-28",
+   "metric": "vault_deposits_usd",
+   "value": 33818384.048512,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-29",
+   "metric": "vault_deposits_usd",
+   "value": 33799537.137531996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-11-30",
+   "metric": "vault_deposits_usd",
+   "value": 33790881.858532,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-01",
+   "metric": "vault_deposits_usd",
+   "value": 29549903.330082003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-02",
+   "metric": "vault_deposits_usd",
+   "value": 29602093.096102003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-03",
+   "metric": "vault_deposits_usd",
+   "value": 28845952.084801998,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-04",
+   "metric": "vault_deposits_usd",
+   "value": 29171054.152346,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-05",
+   "metric": "vault_deposits_usd",
+   "value": 29356050.441604998,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-06",
+   "metric": "vault_deposits_usd",
+   "value": 29273123.143924996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-07",
+   "metric": "vault_deposits_usd",
+   "value": 29278653.733904995,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-08",
+   "metric": "vault_deposits_usd",
+   "value": 29284023.051307,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-09",
+   "metric": "vault_deposits_usd",
+   "value": 29612650.140307,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-10",
+   "metric": "vault_deposits_usd",
+   "value": 29698340.231717005,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-11",
+   "metric": "vault_deposits_usd",
+   "value": 29696051.861522,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-12",
+   "metric": "vault_deposits_usd",
+   "value": 29592826.392222002,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-13",
+   "metric": "vault_deposits_usd",
+   "value": 29651390.97378,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-14",
+   "metric": "vault_deposits_usd",
+   "value": 29664581.33379,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-15",
+   "metric": "vault_deposits_usd",
+   "value": 29546383.5150966,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-16",
+   "metric": "vault_deposits_usd",
+   "value": 29721884.837783907,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-17",
+   "metric": "vault_deposits_usd",
+   "value": 29604186.69256846,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-18",
+   "metric": "vault_deposits_usd",
+   "value": 29293233.605832104,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-19",
+   "metric": "vault_deposits_usd",
+   "value": 28938064.066453997,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-20",
+   "metric": "vault_deposits_usd",
+   "value": 28962272.2164618,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-21",
+   "metric": "vault_deposits_usd",
+   "value": 28972620.231841598,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-22",
+   "metric": "vault_deposits_usd",
+   "value": 28252615.3649867,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-23",
+   "metric": "vault_deposits_usd",
+   "value": 28054707.065118,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-24",
+   "metric": "vault_deposits_usd",
+   "value": 27955756.67742,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-25",
+   "metric": "vault_deposits_usd",
+   "value": 27966895.212536,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-26",
+   "metric": "vault_deposits_usd",
+   "value": 27749009.150695,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-27",
+   "metric": "vault_deposits_usd",
+   "value": 27593133.400324,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-28",
+   "metric": "vault_deposits_usd",
+   "value": 27603826.557003003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-29",
+   "metric": "vault_deposits_usd",
+   "value": 27475975.114562996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-30",
+   "metric": "vault_deposits_usd",
+   "value": 27470154.51704,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2025-12-31",
+   "metric": "vault_deposits_usd",
+   "value": 27316174.181464,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-01",
+   "metric": "vault_deposits_usd",
+   "value": 27325026.107999,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-02",
+   "metric": "vault_deposits_usd",
+   "value": 27401559.829513997,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-03",
+   "metric": "vault_deposits_usd",
+   "value": 26622538.499137,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-04",
+   "metric": "vault_deposits_usd",
+   "value": 26512998.109017,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-05",
+   "metric": "vault_deposits_usd",
+   "value": 26164660.37721,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-06",
+   "metric": "vault_deposits_usd",
+   "value": 21549534.506385,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-07",
+   "metric": "vault_deposits_usd",
+   "value": 20454300.969469998,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-08",
+   "metric": "vault_deposits_usd",
+   "value": 19977790.696834005,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-09",
+   "metric": "vault_deposits_usd",
+   "value": 19202305.985503998,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-10",
+   "metric": "vault_deposits_usd",
+   "value": 19130822.398688003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-11",
+   "metric": "vault_deposits_usd",
+   "value": 19130857.333378002,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-12",
+   "metric": "vault_deposits_usd",
+   "value": 21237557.529758,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-13",
+   "metric": "vault_deposits_usd",
+   "value": 20602338.60329,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-14",
+   "metric": "vault_deposits_usd",
+   "value": 19141587.332317002,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-15",
+   "metric": "vault_deposits_usd",
+   "value": 19180999.226175,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-16",
+   "metric": "vault_deposits_usd",
+   "value": 19392868.102268003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-17",
+   "metric": "vault_deposits_usd",
+   "value": 19724061.516802996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-18",
+   "metric": "vault_deposits_usd",
+   "value": 19723669.726905,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-19",
+   "metric": "vault_deposits_usd",
+   "value": 19776097.751345,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-20",
+   "metric": "vault_deposits_usd",
+   "value": 19479280.858522,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-21",
+   "metric": "vault_deposits_usd",
+   "value": 19576601.963785,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-22",
+   "metric": "vault_deposits_usd",
+   "value": 19285044.542776003,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-23",
+   "metric": "vault_deposits_usd",
+   "value": 19295497.668442,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-24",
+   "metric": "vault_deposits_usd",
+   "value": 19290085.575152997,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-25",
+   "metric": "vault_deposits_usd",
+   "value": 19259072.568183,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-26",
+   "metric": "vault_deposits_usd",
+   "value": 19074685.453907,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-27",
+   "metric": "vault_deposits_usd",
+   "value": 19211271.362774998,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-28",
+   "metric": "vault_deposits_usd",
+   "value": 18826334.6918966,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-29",
+   "metric": "vault_deposits_usd",
+   "value": 19048086.772780005,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-30",
+   "metric": "vault_deposits_usd",
+   "value": 19343014.141565,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-01-31",
+   "metric": "vault_deposits_usd",
+   "value": 19468418.2818566,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-01",
+   "metric": "vault_deposits_usd",
+   "value": 19459077.852019098,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-02",
+   "metric": "vault_deposits_usd",
+   "value": 19336502.2093168,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-03",
+   "metric": "vault_deposits_usd",
+   "value": 19471567.4579915,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-04",
+   "metric": "vault_deposits_usd",
+   "value": 19457331.034265403,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-05",
+   "metric": "vault_deposits_usd",
+   "value": 19855543.2549432,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-06",
+   "metric": "vault_deposits_usd",
+   "value": 18857257.3673441,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-07",
+   "metric": "vault_deposits_usd",
+   "value": 18893119.318258997,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-08",
+   "metric": "vault_deposits_usd",
+   "value": 18870121.529489502,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-09",
+   "metric": "vault_deposits_usd",
+   "value": 19192178.5591884,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-10",
+   "metric": "vault_deposits_usd",
+   "value": 19495122.3107253,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-11",
+   "metric": "vault_deposits_usd",
+   "value": 19511754.3549968,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-12",
+   "metric": "vault_deposits_usd",
+   "value": 19136446.0461127,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-13",
+   "metric": "vault_deposits_usd",
+   "value": 18745991.7885186,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-14",
+   "metric": "vault_deposits_usd",
+   "value": 18809978.0413183,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-15",
+   "metric": "vault_deposits_usd",
+   "value": 18810491.697088096,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-16",
+   "metric": "vault_deposits_usd",
+   "value": 18776393.802596,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-17",
+   "metric": "vault_deposits_usd",
+   "value": 18756123.734077804,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-18",
+   "metric": "vault_deposits_usd",
+   "value": 19681380.310783498,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-19",
+   "metric": "vault_deposits_usd",
+   "value": 19419978.1203534,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-20",
+   "metric": "vault_deposits_usd",
+   "value": 19442437.084813,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-21",
+   "metric": "vault_deposits_usd",
+   "value": 19528592.231982,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-22",
+   "metric": "vault_deposits_usd",
+   "value": 19640117.025145598,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-23",
+   "metric": "vault_deposits_usd",
+   "value": 19818856.654689502,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-24",
+   "metric": "vault_deposits_usd",
+   "value": 22203749.787559297,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-25",
+   "metric": "vault_deposits_usd",
+   "value": 22319760.771154,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-26",
+   "metric": "vault_deposits_usd",
+   "value": 24414554.035507996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-27",
+   "metric": "vault_deposits_usd",
+   "value": 24774428.7975547,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-02-28",
+   "metric": "vault_deposits_usd",
+   "value": 25120540.7181504,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-01",
+   "metric": "vault_deposits_usd",
+   "value": 25346723.6142692,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-02",
+   "metric": "vault_deposits_usd",
+   "value": 25471297.929505996,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-03",
+   "metric": "vault_deposits_usd",
+   "value": 25560090.256232698,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-04",
+   "metric": "vault_deposits_usd",
+   "value": 25765194.553368602,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-05",
+   "metric": "vault_deposits_usd",
+   "value": 26244725.2824953,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-06",
+   "metric": "vault_deposits_usd",
+   "value": 26269072.562444102,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-07",
+   "metric": "vault_deposits_usd",
+   "value": 26283298.4746009,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-08",
+   "metric": "vault_deposits_usd",
+   "value": 26269422.400767803,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-09",
+   "metric": "vault_deposits_usd",
+   "value": 26150089.9238942,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-10",
+   "metric": "vault_deposits_usd",
+   "value": 26166870.814446002,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-11",
+   "metric": "vault_deposits_usd",
+   "value": 34779348.11198,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-12",
+   "metric": "vault_deposits_usd",
+   "value": 51662258.293758,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-13",
+   "metric": "vault_deposits_usd",
+   "value": 51582283.191070795,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-14",
+   "metric": "vault_deposits_usd",
+   "value": 51574158.0982448,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-15",
+   "metric": "vault_deposits_usd",
+   "value": 51687670.9849637,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-16",
+   "metric": "vault_deposits_usd",
+   "value": 51526340.244940504,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-17",
+   "metric": "vault_deposits_usd",
+   "value": 51752506.99161639,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-18",
+   "metric": "vault_deposits_usd",
+   "value": 51912258.1241722,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-19",
+   "metric": "vault_deposits_usd",
+   "value": 51975596.8651116,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-20",
+   "metric": "vault_deposits_usd",
+   "value": 56431701.11985411,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-21",
+   "metric": "vault_deposits_usd",
+   "value": 56473520.5492989,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-22",
+   "metric": "vault_deposits_usd",
+   "value": 56469361.01790869,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-23",
+   "metric": "vault_deposits_usd",
+   "value": 57324431.1234318,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-24",
+   "metric": "vault_deposits_usd",
+   "value": 59120324.3431947,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-25",
+   "metric": "vault_deposits_usd",
+   "value": 59416689.1690251,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-26",
+   "metric": "vault_deposits_usd",
+   "value": 59075427.2501671,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-27",
+   "metric": "vault_deposits_usd",
+   "value": 59116266.02694331,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-28",
+   "metric": "vault_deposits_usd",
+   "value": 59089619.440726295,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-29",
+   "metric": "vault_deposits_usd",
+   "value": 59087333.5743943,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-30",
+   "metric": "vault_deposits_usd",
+   "value": 59042393.75129771,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-03-31",
+   "metric": "vault_deposits_usd",
+   "value": 58753342.6771067,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-01",
+   "metric": "vault_deposits_usd",
+   "value": 59742888.530234605,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-02",
+   "metric": "vault_deposits_usd",
+   "value": 59959879.5239872,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-03",
+   "metric": "vault_deposits_usd",
+   "value": 59062704.6098416,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-04",
+   "metric": "vault_deposits_usd",
+   "value": 58923850.025524296,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-05",
+   "metric": "vault_deposits_usd",
+   "value": 58925853.1211385,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-06",
+   "metric": "vault_deposits_usd",
+   "value": 58370406.14106741,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-07",
+   "metric": "vault_deposits_usd",
+   "value": 57234431.450945094,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-08",
+   "metric": "vault_deposits_usd",
+   "value": 57532999.369950294,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-09",
+   "metric": "vault_deposits_usd",
+   "value": 56131561.1489706,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-10",
+   "metric": "vault_deposits_usd",
+   "value": 61157127.318563,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-11",
+   "metric": "vault_deposits_usd",
+   "value": 61040321.5874489,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-12",
+   "metric": "vault_deposits_usd",
+   "value": 61092545.1705489,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-13",
+   "metric": "vault_deposits_usd",
+   "value": 60671524.1024475,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-14",
+   "metric": "vault_deposits_usd",
+   "value": 60062354.49291351,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-15",
+   "metric": "vault_deposits_usd",
+   "value": 59212745.75347581,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-16",
+   "metric": "vault_deposits_usd",
+   "value": 59268496.26003879,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-17",
+   "metric": "vault_deposits_usd",
+   "value": 59737453.588154994,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-18",
+   "metric": "vault_deposits_usd",
+   "value": 59745475.265329994,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-19",
+   "metric": "vault_deposits_usd",
+   "value": 59746477.47732999,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-20",
+   "metric": "vault_deposits_usd",
+   "value": 59759543.565192,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-21",
+   "metric": "vault_deposits_usd",
+   "value": 59728844.16495899,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-22",
+   "metric": "vault_deposits_usd",
+   "value": 59733732.6241132,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-23",
+   "metric": "vault_deposits_usd",
+   "value": 59746209.00623349,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-24",
+   "metric": "vault_deposits_usd",
+   "value": 59704357.3397567,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-25",
+   "metric": "vault_deposits_usd",
+   "value": 59708559.719340704,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-26",
+   "metric": "vault_deposits_usd",
+   "value": 59709078.65344069,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-27",
+   "metric": "vault_deposits_usd",
+   "value": 59991222.70170719,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-28",
+   "metric": "vault_deposits_usd",
+   "value": 59052506.2909663,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-29",
+   "metric": "vault_deposits_usd",
+   "value": 58762218.465647705,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-04-30",
+   "metric": "vault_deposits_usd",
+   "value": 57235796.61341269,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-01",
+   "metric": "vault_deposits_usd",
+   "value": 57777750.9802443,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-02",
+   "metric": "vault_deposits_usd",
+   "value": 57813720.03891279,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-03",
+   "metric": "vault_deposits_usd",
+   "value": 58867775.1900358,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-04",
+   "metric": "vault_deposits_usd",
+   "value": 58908069.8657963,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-05",
+   "metric": "vault_deposits_usd",
+   "value": 58874243.3430158,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-06",
+   "metric": "vault_deposits_usd",
+   "value": 59276883.0240455,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-07",
+   "metric": "vault_deposits_usd",
+   "value": 59611466.76894981,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-08",
+   "metric": "vault_deposits_usd",
+   "value": 59550446.54379661,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-09",
+   "metric": "vault_deposits_usd",
+   "value": 59560415.462277606,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-10",
+   "metric": "vault_deposits_usd",
+   "value": 59553758.0945476,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-11",
+   "metric": "vault_deposits_usd",
+   "value": 59535453.3049776,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-12",
+   "metric": "vault_deposits_usd",
+   "value": 59291767.1943479,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-13",
+   "metric": "vault_deposits_usd",
+   "value": 59487361.281052895,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-14",
+   "metric": "vault_deposits_usd",
+   "value": 59565945.69418389,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-15",
+   "metric": "vault_deposits_usd",
+   "value": 59602708.22273841,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-16",
+   "metric": "vault_deposits_usd",
+   "value": 59556764.9249884,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-17",
+   "metric": "vault_deposits_usd",
+   "value": 59558349.314988405,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-18",
+   "metric": "vault_deposits_usd",
+   "value": 59715581.119360685,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-19",
+   "metric": "vault_deposits_usd",
+   "value": 59749452.0009664,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-20",
+   "metric": "vault_deposits_usd",
+   "value": 59740646.932829194,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-21",
+   "metric": "vault_deposits_usd",
+   "value": 59829781.1617652,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-22",
+   "metric": "vault_deposits_usd",
+   "value": 59866643.942043185,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-23",
+   "metric": "vault_deposits_usd",
+   "value": 59951622.19025121,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-24",
+   "metric": "vault_deposits_usd",
+   "value": 59925626.1066612,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-25",
+   "metric": "vault_deposits_usd",
+   "value": 59895602.7489542,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-26",
+   "metric": "vault_deposits_usd",
+   "value": 59997946.35617539,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-27",
+   "metric": "vault_deposits_usd",
+   "value": 60018932.1106396,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-28",
+   "metric": "vault_deposits_usd",
+   "value": 60027308.6365966,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-29",
+   "metric": "vault_deposits_usd",
+   "value": 59260928.6026123,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-30",
+   "metric": "vault_deposits_usd",
+   "value": 59319522.334582396,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-05-31",
+   "metric": "vault_deposits_usd",
+   "value": 59527439.7799899,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-01",
+   "metric": "vault_deposits_usd",
+   "value": 59770890.14314219,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-02",
+   "metric": "vault_deposits_usd",
+   "value": 60091991.0866238,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-03",
+   "metric": "vault_deposits_usd",
+   "value": 60117784.021180004,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-04",
+   "metric": "vault_deposits_usd",
+   "value": 60339387.3472815,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-05",
+   "metric": "vault_deposits_usd",
+   "value": 61820290.922695,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-06",
+   "metric": "vault_deposits_usd",
+   "value": 61791598.684333,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-07",
+   "metric": "vault_deposits_usd",
+   "value": 61890383.006245,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-08",
+   "metric": "vault_deposits_usd",
+   "value": 62791258.2034183,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-09",
+   "metric": "vault_deposits_usd",
+   "value": 62695917.7050879,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-10",
+   "metric": "vault_deposits_usd",
+   "value": 62723132.3295179,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-11",
+   "metric": "vault_deposits_usd",
+   "value": 63507125.18928649,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-12",
+   "metric": "vault_deposits_usd",
+   "value": 63898648.605170205,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-13",
+   "metric": "vault_deposits_usd",
+   "value": 68516572.7879852,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-14",
+   "metric": "vault_deposits_usd",
+   "value": 69516736.77109519,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-15",
+   "metric": "vault_deposits_usd",
+   "value": 71405551.59034781,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-16",
+   "metric": "vault_deposits_usd",
+   "value": 74201979.52299671,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-17",
+   "metric": "vault_deposits_usd",
+   "value": 74507724.2206085,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-18",
+   "metric": "vault_deposits_usd",
+   "value": 75360845.7876112,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-19",
+   "metric": "vault_deposits_usd",
+   "value": 76594115.01645191,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-20",
+   "metric": "vault_deposits_usd",
+   "value": 76564448.0955309,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-21",
+   "metric": "vault_deposits_usd",
+   "value": 76627938.8622009,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-22",
+   "metric": "vault_deposits_usd",
+   "value": 76412438.295282,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-23",
+   "metric": "vault_deposits_usd",
+   "value": 76493273.93809879,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-24",
+   "metric": "vault_deposits_usd",
+   "value": 80443655.8371075,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-25",
+   "metric": "vault_deposits_usd",
+   "value": 80224078.3588677,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-26",
+   "metric": "vault_deposits_usd",
+   "value": 80456853.610047,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-27",
+   "metric": "vault_deposits_usd",
+   "value": 80460615.24861361,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-28",
+   "metric": "vault_deposits_usd",
+   "value": 80433545.40708461,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-29",
+   "metric": "vault_deposits_usd",
+   "value": 81528540.2621663,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-06-30",
+   "metric": "vault_deposits_usd",
+   "value": 84868337.87025557,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-01",
+   "metric": "vault_deposits_usd",
+   "value": 84716545.43466896,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-02",
+   "metric": "vault_deposits_usd",
+   "value": 87132980.95829342,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-03",
+   "metric": "vault_deposits_usd",
+   "value": 87179659.08957583,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-04",
+   "metric": "vault_deposits_usd",
+   "value": 87398309.16112083,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-05",
+   "metric": "vault_deposits_usd",
+   "value": 87525181.81795281,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-06",
+   "metric": "vault_deposits_usd",
+   "value": 88912375.37727728,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-07",
+   "metric": "vault_deposits_usd",
+   "value": 91745739.60755219,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-08",
+   "metric": "vault_deposits_usd",
+   "value": 93013605.7274826,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-09",
+   "metric": "vault_deposits_usd",
+   "value": 103828320.89623721,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-10",
+   "metric": "vault_deposits_usd",
+   "value": 114417288.02932121,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-11",
+   "metric": "vault_deposits_usd",
+   "value": 118587305.66300209,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-12",
+   "metric": "vault_deposits_usd",
+   "value": 114686049.8969971,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-13",
+   "metric": "vault_deposits_usd",
+   "value": 117182485.8020597,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-14",
+   "metric": "vault_deposits_usd",
+   "value": 117459685.1018244,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-15",
+   "metric": "vault_deposits_usd",
+   "value": 121534191.20732388,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-16",
+   "metric": "vault_deposits_usd",
+   "value": 128617599.09399581,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-17",
+   "metric": "vault_deposits_usd",
+   "value": 130420059.37216848,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-18",
+   "metric": "vault_deposits_usd",
+   "value": 133132545.6382127,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-19",
+   "metric": "vault_deposits_usd",
+   "value": 136441458.8511213,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-20",
+   "metric": "vault_deposits_usd",
+   "value": 138981683.95809639,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-21",
+   "metric": "vault_deposits_usd",
+   "value": 141662435.0650627,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-22",
+   "metric": "vault_deposits_usd",
+   "value": 135786726.6577122,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-23",
+   "metric": "vault_deposits_usd",
+   "value": 144943122.8282353,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-24",
+   "metric": "vault_deposits_usd",
+   "value": 143004732.1474315,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-25",
+   "metric": "vault_deposits_usd",
+   "value": 144650666.4020453,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-26",
+   "metric": "vault_deposits_usd",
+   "value": 144630120.3230593,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-27",
+   "metric": "vault_deposits_usd",
+   "value": 142308397.1261658,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-28",
+   "metric": "vault_deposits_usd",
+   "value": 140956355.39203182,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-29",
+   "metric": "vault_deposits_usd",
+   "value": 142047564.3894913,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-30",
+   "metric": "vault_deposits_usd",
+   "value": 139085366.86358008,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-07-31",
+   "metric": "vault_deposits_usd",
+   "value": 124283440.17938021,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-01",
+   "metric": "vault_deposits_usd",
+   "value": 126739408.80591421,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-02",
+   "metric": "vault_deposits_usd",
+   "value": 127666152.07195821,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-03",
+   "metric": "vault_deposits_usd",
+   "value": 129211978.00632091,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-04",
+   "metric": "vault_deposits_usd",
+   "value": 127830548.25125161,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-05",
+   "metric": "vault_deposits_usd",
+   "value": 131379294.04507849,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-06",
+   "metric": "vault_deposits_usd",
+   "value": 131090873.6597793,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-07",
+   "metric": "vault_deposits_usd",
+   "value": 131662384.0476151,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-08",
+   "metric": "vault_deposits_usd",
+   "value": 131973753.43371211,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-09",
+   "metric": "vault_deposits_usd",
+   "value": 132822344.10359111,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-10",
+   "metric": "vault_deposits_usd",
+   "value": 134117259.0008963,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-11",
+   "metric": "vault_deposits_usd",
+   "value": 135716512.47221902,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-12",
+   "metric": "vault_deposits_usd",
+   "value": 136766756.98582238,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-13",
+   "metric": "vault_deposits_usd",
+   "value": 137128583.6061705,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-14",
+   "metric": "vault_deposits_usd",
+   "value": 135975880.8005737,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-15",
+   "metric": "vault_deposits_usd",
+   "value": 137091485.7792577,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-16",
+   "metric": "vault_deposits_usd",
+   "value": 136787327.9451083,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-17",
+   "metric": "vault_deposits_usd",
+   "value": 135806440.4705058,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-18",
+   "metric": "vault_deposits_usd",
+   "value": 133859070.38951722,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-19",
+   "metric": "vault_deposits_usd",
+   "value": 132869476.0490217,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-20",
+   "metric": "vault_deposits_usd",
+   "value": 133030912.3744311,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-21",
+   "metric": "vault_deposits_usd",
+   "value": 131513411.29108968,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-22",
+   "metric": "vault_deposits_usd",
+   "value": 131373666.72407968,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-23",
+   "metric": "vault_deposits_usd",
+   "value": 131974825.3685012,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-24",
+   "metric": "vault_deposits_usd",
+   "value": 132676750.6884543,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-25",
+   "metric": "vault_deposits_usd",
+   "value": 133344615.4196243,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-26",
+   "metric": "vault_deposits_usd",
+   "value": 133989061.70156059,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-27",
+   "metric": "vault_deposits_usd",
+   "value": 135053071.4102068,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-28",
+   "metric": "vault_deposits_usd",
+   "value": 136245187.0584695,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-29",
+   "metric": "vault_deposits_usd",
+   "value": 134856167.47452673,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-30",
+   "metric": "vault_deposits_usd",
+   "value": 134991579.4017039,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-08-31",
+   "metric": "vault_deposits_usd",
+   "value": 139097544.0644926,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-01",
+   "metric": "vault_deposits_usd",
+   "value": 140593310.1619504,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-02",
+   "metric": "vault_deposits_usd",
+   "value": 141227257.7724703,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-03",
+   "metric": "vault_deposits_usd",
+   "value": 142227463.1717358,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-04",
+   "metric": "vault_deposits_usd",
+   "value": 144466507.37689713,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-05",
+   "metric": "vault_deposits_usd",
+   "value": 146006248.12351796,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-06",
+   "metric": "vault_deposits_usd",
+   "value": 146128097.1708151,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-07",
+   "metric": "vault_deposits_usd",
+   "value": 149874560.33349368,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-08",
+   "metric": "vault_deposits_usd",
+   "value": 152295232.43503278,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-09",
+   "metric": "vault_deposits_usd",
+   "value": 156581860.5275207,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-10",
+   "metric": "vault_deposits_usd",
+   "value": 158459986.01577652,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-11",
+   "metric": "vault_deposits_usd",
+   "value": 161778546.5324608,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-12",
+   "metric": "vault_deposits_usd",
+   "value": 163815118.98353708,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-13",
+   "metric": "vault_deposits_usd",
+   "value": 164851313.7261441,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-14",
+   "metric": "vault_deposits_usd",
+   "value": 163443768.4074324,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-15",
+   "metric": "vault_deposits_usd",
+   "value": 164074792.11156952,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-16",
+   "metric": "vault_deposits_usd",
+   "value": 166011560.11400038,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-17",
+   "metric": "vault_deposits_usd",
+   "value": 166105390.65170568,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-18",
+   "metric": "vault_deposits_usd",
+   "value": 166306585.81907755,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-19",
+   "metric": "vault_deposits_usd",
+   "value": 167043936.86648804,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-20",
+   "metric": "vault_deposits_usd",
+   "value": 166734259.5779588,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-21",
+   "metric": "vault_deposits_usd",
+   "value": 166707324.1677145,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-22",
+   "metric": "vault_deposits_usd",
+   "value": 168316176.55240667,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-23",
+   "metric": "vault_deposits_usd",
+   "value": 167911214.3211234,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-24",
+   "metric": "vault_deposits_usd",
+   "value": 178740771.81855583,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-25",
+   "metric": "vault_deposits_usd",
+   "value": 179759761.8551905,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-26",
+   "metric": "vault_deposits_usd",
+   "value": 179899506.96829513,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-27",
+   "metric": "vault_deposits_usd",
+   "value": 180330871.3424951,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-28",
+   "metric": "vault_deposits_usd",
+   "value": 180880678.56512803,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-29",
+   "metric": "vault_deposits_usd",
+   "value": 181652307.90020093,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-09-30",
+   "metric": "vault_deposits_usd",
+   "value": 182897199.9153277,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-01",
+   "metric": "vault_deposits_usd",
+   "value": 186772832.17443058,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-02",
+   "metric": "vault_deposits_usd",
+   "value": 186070386.23405266,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-03",
+   "metric": "vault_deposits_usd",
+   "value": 186567559.0253926,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-04",
+   "metric": "vault_deposits_usd",
+   "value": 186932837.55323362,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-05",
+   "metric": "vault_deposits_usd",
+   "value": 184027311.69603354,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-06",
+   "metric": "vault_deposits_usd",
+   "value": 184930883.02111956,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-07",
+   "metric": "vault_deposits_usd",
+   "value": 184905198.30733824,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-08",
+   "metric": "vault_deposits_usd",
+   "value": 186922782.4727623,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-09",
+   "metric": "vault_deposits_usd",
+   "value": 186193538.67010108,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-10",
+   "metric": "vault_deposits_usd",
+   "value": 190118644.59722778,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-11",
+   "metric": "vault_deposits_usd",
+   "value": 189927655.75645,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-12",
+   "metric": "vault_deposits_usd",
+   "value": 190823210.6213341,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "vault_deposits_usd",
+   "value": 190800550.3022434,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "vault_deposits_usd",
+   "value": 188489845.30482107,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-15",
+   "metric": "vault_deposits_usd",
+   "value": 193418523.8985865,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "vault_deposits_usd",
+   "value": 190001601.78165972,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "vault_deposits_usd",
+   "value": 190289992.3868113,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "vault_deposits_usd",
+   "value": 191557703.04805326,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "vault_deposits_usd",
+   "value": 180151351.30220288,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "vault_deposits_usd",
+   "value": 182398100.36204442,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "vault_deposits_usd",
+   "value": 182815662.34614965,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "vault_deposits_usd",
+   "value": 183177454.8876685,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "vault_deposits_usd",
+   "value": 183668326.95939076,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "vault_deposits_usd",
+   "value": 184953797.16009238,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "vault_deposits_usd",
+   "value": 184773059.13527262,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "vault_deposits_usd",
+   "value": 183105700.15572914,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-27",
+   "metric": "vault_deposits_usd",
+   "value": 183829543.4832976,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-28",
+   "metric": "vault_deposits_usd",
+   "value": 182233871.36697367,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-29",
+   "metric": "vault_deposits_usd",
+   "value": 188254911.26095608,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-30",
+   "metric": "vault_deposits_usd",
+   "value": 185178442.8712303,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-10-31",
+   "metric": "vault_deposits_usd",
+   "value": 183062463.2393011,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-01",
+   "metric": "vault_deposits_usd",
+   "value": 183186172.6309313,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-02",
+   "metric": "vault_deposits_usd",
+   "value": 179558844.91146833,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-03",
+   "metric": "vault_deposits_usd",
+   "value": 178767218.96828017,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-04",
+   "metric": "vault_deposits_usd",
+   "value": 174505030.8597001,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-05",
+   "metric": "vault_deposits_usd",
+   "value": 177060716.6024881,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-06",
+   "metric": "vault_deposits_usd",
+   "value": 175456260.11804664,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-07",
+   "metric": "vault_deposits_usd",
+   "value": 175560335.69149816,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-08",
+   "metric": "vault_deposits_usd",
+   "value": 176542801.9628839,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-09",
+   "metric": "vault_deposits_usd",
+   "value": 175323916.06210685,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-10",
+   "metric": "vault_deposits_usd",
+   "value": 176483284.1908845,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-11",
+   "metric": "vault_deposits_usd",
+   "value": 177702559.11134413,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-12",
+   "metric": "vault_deposits_usd",
+   "value": 176895771.8614155,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-13",
+   "metric": "vault_deposits_usd",
+   "value": 171430515.97452992,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-14",
+   "metric": "vault_deposits_usd",
+   "value": 171572657.49967304,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-15",
+   "metric": "vault_deposits_usd",
+   "value": 171526857.64403823,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-16",
+   "metric": "vault_deposits_usd",
+   "value": 173337568.64884028,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-17",
+   "metric": "vault_deposits_usd",
+   "value": 174491342.1863276,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-18",
+   "metric": "vault_deposits_usd",
+   "value": 174193920.1994119,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-19",
+   "metric": "vault_deposits_usd",
+   "value": 174171334.45505476,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-20",
+   "metric": "vault_deposits_usd",
+   "value": 175493143.81415448,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-21",
+   "metric": "vault_deposits_usd",
+   "value": 175784014.76888314,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-22",
+   "metric": "vault_deposits_usd",
+   "value": 178543828.73570827,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-23",
+   "metric": "vault_deposits_usd",
+   "value": 171942072.46784258,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-24",
+   "metric": "vault_deposits_usd",
+   "value": 170580249.56406182,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-25",
+   "metric": "vault_deposits_usd",
+   "value": 174816341.13742143,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-26",
+   "metric": "vault_deposits_usd",
+   "value": 177613229.3979223,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-27",
+   "metric": "vault_deposits_usd",
+   "value": 176062873.22778553,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-28",
+   "metric": "vault_deposits_usd",
+   "value": 176774606.38272172,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-29",
+   "metric": "vault_deposits_usd",
+   "value": 177482682.14150536,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-11-30",
+   "metric": "vault_deposits_usd",
+   "value": 178767249.31101182,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-12-01",
+   "metric": "vault_deposits_usd",
+   "value": 207072017.58942696,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-12-02",
+   "metric": "vault_deposits_usd",
+   "value": 214185596.3289669,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
+  },
+  {
+   "date": "2026-12-03",
+   "metric": "vault_deposits_usd",
+   "value": 217064420.75410783,
+   "source": "scrape:api.nest.credit:archive",
+   "tier": 3,
+   "fetched_at": "2026-12-04T14:40:24Z"
   },
   {
    "date": "2026-12-04",
