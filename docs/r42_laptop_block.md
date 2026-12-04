@@ -1,6 +1,6 @@
 # R42 laptop block
 
-Run this in PowerShell 5.1 from the repo root, in order. It is one block: the OriginTrail fills that finish the freeze, the R42 checks, and the R42b steps added on 2026-12-04 (U1, U2 and Plume's PL1 to PL6, at the end). The read-only checks come first (R1 to R11); the fills and long steps follow (L1 to L6). If you already ran R1 to L6, pull and run from the R42b marker. If a line prints something other than what is listed below, stop and paste it back.
+Run this in PowerShell 5.1 from the repo root, in order. It is one block: the OriginTrail fills that finish the freeze, the R42 checks, and the R42b steps added on 2026-12-04 (U1, U2 and Plume's PL1 to PL6), then the R42c steps (Plume's PH1 to PH3, at the very end). The read-only checks come first (R1 to R11); the fills and long steps follow (L1 to L6). If you already ran R1 to L6, pull and run from the R42b marker; if you already ran PL6, pull and run from the R42c marker. If a line prints something other than what is listed below, stop and paste it back.
 
 ```powershell
 git checkout claude/post-freeze
@@ -202,6 +202,30 @@ python -c "import json; p=json.load(open('fixtures/real_plume.json', encoding='u
 git add fixtures/real_plume.json
 git commit -m "R42b: Plume re-dumped live after the vault wiring (plume-vaults fees, vault deposits)" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QjjkAGRRivLFCp5XzjAxYs"
 git push origin claude/post-freeze
+
+# ---- R42c (added 2026-12-04; if you already ran PL1-PL6, pull and run from here) ----
+git pull origin claude/post-freeze
+# PH1. THE DEPOSITS HISTORY: Plume's own vault API, keyless, robots checked. Plume's deposits pass only, no archive read.
+python archive_backfill.py --run --project Plume --deposits-only 2>&1 | Tee-Object logs\r42c_plume_deposits.txt
+
+# PH2. READ-ONLY: what PH1 stored
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+q = "FROM metrics WHERE project='Plume' AND metric='vault_deposits_usd'"
+print("all", c.execute("SELECT COUNT(*), MIN(substr(date,1,10)), MAX(substr(date,1,10)) " + q).fetchone())
+for r in c.execute("SELECT source, COUNT(*), MIN(substr(date,1,10)), MAX(substr(date,1,10)) " + q + " GROUP BY source"):
+    print("by source", r)
+print("2026-10-13", c.execute("SELECT ROUND(value, 2), source " + q + " AND substr(date,1,10)='2026-10-13'").fetchone())
+'@ | python -
+
+# PH3. THE SECOND RE-DUMP, its check, commit and push
+python dump_fixture.py --project Plume
+python exempt_dump.py --project Plume
+python -c "import json; p=json.load(open('fixtures/real_plume.json', encoding='utf-8')); m=sorted((r['date'][:10], r['value']) for r in p['metrics'] if r['metric']=='vault_deposits_usd'); print(p['meta']['asof'], bool(p['meta'].get('asof_exempt')), len(m), m[0][0], m[-1][0], [round(v, 2) for d, v in m if d=='2026-10-13'])"
+git add fixtures/real_plume.json
+git commit -m "R42c: Plume re-dumped live after the deposits history (api.nest.credit tvl-history)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QjjkAGRRivLFCp5XzjAxYs"
+git push origin claude/post-freeze
 ```
 
 ## What each step should print
@@ -246,5 +270,16 @@ Each lane's document has the full expected output. The short version:
 - **PL4.** `fees_total_usd` Q0 = `fees_usd` Q0 + `vault_fees_usd` Q0, about $2.97M. `tvl_usd` stays the chain TVL, about 0.8M.
 - **PL5.** Paste the Plume block of done_check back: it lists what still blocks a Plume freeze.
 - **PL6.** The dump check prints `<today> True <about 1200> ['vault_deposits_usd', 'vault_fees_usd', 'vault_revenue_usd_defillama', 'vault_supply_side_usd']`. If `exempt_dump.py` prints REFUSED, don't commit; paste it back. Full expected output: `docs/r42b_lane_pl.md` section 9.
+
+**R42c steps (added 2026-12-04)**
+
+- **PH1.** Four lines, if PL2 and PH1 both run on 2026-12-04 UTC (PL2's snapshot is dated that day, so the history's window to 12-03 holds nothing yet; a later day moves every count and end date by a day each):
+  - `Plume vault deposits Plume/vault_deposits_usd: 0 of 716 day(s) stored in 2024-12-18..2026-12-03; 716 day(s) to read — Σ tvl of the active vaults per UTC day, https://api.nest.credit/v1/vaults/tvl-history`.
+  - `... 15 vault(s); same vault set: <today> history Σ <about 237,000,000> over 15 vault(s) vs stats totalTvl <the same> (0.0000% apart; tolerance 0.5%)`. A few thousandths of a percent is the API ticking between the two GETs.
+  - `... 569 row(s) written over 569 day(s) (2025-05-14..2026-12-03) — source scrape:api.nest.credit:archive`. One fewer, with a hole in the range, for each day a snapshot already holds.
+  - `NOT WRITTEN Plume/vault_deposits_usd: 147 day(s) (2024-12-18..2025-05-13) — outside the declared bound [10000000.0, 50000000000.0]`. Those are the days the vaults held under $10M. They are not stored, and the bound is not loosened.
+  - Stop and paste it back on `NOT READ`, `not the snapshot's measuring point`, `REFUSED`, or any other `NOT WRITTEN` line. An `overlap <day>: stored snapshot ... vs history ...` line is information: the snapshot row stays as read.
+- **PH2.** `all (570, '2025-05-14', '<today>')`. Two `by source` lines: `('scrape:api.nest.credit', 1, <PL2's day>, <PL2's day>)` and `('scrape:api.nest.credit:archive', 569, '2025-05-14', '2026-12-03')`. Then `2026-10-13 (190800550.3, 'scrape:api.nest.credit:archive')`.
+- **PH3.** `wrote dumps\real_plume.json ...` and `... marked asof_exempt ...` as in PL6. The check prints `2026-12-04 True 401 2025-10-30 2026-12-04 [190800550.3]` if dumped on 2026-12-04: the dump keeps 400 days, so the deposits start 400 days before the dump (400 history rows plus the snapshot). The commit carries `fixtures/real_plume.json` only. If `exempt_dump.py` prints REFUSED, don't commit; paste it back. Detail: `docs/r42c_lane_ph.md`.
 
 Kill any process by its PID only.

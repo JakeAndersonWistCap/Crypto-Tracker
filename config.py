@@ -56110,3 +56110,74 @@ OPEN_QUESTIONS.append({
                   "and whether any conviction account was paid for by a publisher outside Trace Labs and its partners",
     "unblocks": "the customer-funded share of OriginTrail's staker rewards (credited holder value)",
     "decided": "Jake 2026-12-04: keep the wired 0.00148%; related, not settled"})
+
+# =====================================================================================================================
+# ROUND 42c — LANE PH (Plume deposit history)
+# Jake 2026-12-04, APPROVED: "Deposits history reader: APPROVED. Read Plume's own /v1/vaults/tvl-history into
+# vault_deposits_usd, keyless, robots checked, so the unit of demand has rows on and before 2026-10-13."
+# READ KEYLESS 2026-12-04 (UA token-metrics-check/1.0; api.nest.credit/robots.txt answers 404, nothing disallowed):
+#   /v1/vaults/tvl-history?startDate=<unix>&endDate=<unix> (both REQUIRED, unix seconds; ISO dates answer HTTP 400)
+#   answers {"data": [{"vaultAddress", "history": [{"day": <unix midnight UTC>, "tvl": <usd>}, newest first]}]}: 15
+#   vaults (the active set — ?status=all answers 43, the closed and partner vaults too, NOT used, as for stats), every
+#   UTC day from 2024-12-18 to today with no hole in any vault's span. Σ per day: 190,800,550.30 on 2026-10-13 (14
+#   vaults), 217,064,420.75 on 2026-12-03, and on 2026-12-04 (the live day) 236,975,003.97 = stats data.totalTvl
+#   236,975,003.96568692 read in the same minute (0.0000% apart) — THE SAME QUANTITY AS THE SNAPSHOT: one vault set,
+#   summed. R42b's snapshot of 2026-12-03 (216,857,760.61, read in the day) is 0.095% under that day's history close.
+# THE SAME MEASURING POINT, PROVED ON EVERY READ: fetch/nest_history.py sets the live day's history sum against stats'
+#   totalTvl read in the same pass and writes NOTHING if they are more than same_set_tolerance_pct apart. Rows carry
+#   the snapshot's source plus the registered `archive` marker ("scrape:api.nest.credit:archive"), so no handover.
+# WHAT THE HISTORY IS NOT: it is the CURRENT active set back in time. A vault closed since is not in it (the 28 more
+#   vaults of ?status=all) — on a past day the total can be below what stats answered that day. Said on the cell.
+# WIRING: one pass of archive_backfill.py (plan: `python archive_backfill.py --project Plume`; read: `... --run`). Only
+#   complete UTC days before today; a key that holds anything (a snapshot row) is never overwritten; a day outside
+#   METRICS["vault_deposits_usd"]'s bounds (1e7..5e10, NOT loosened) is not written — the vaults held under $10M
+#   until 2025-05-13 (147 days from 2024-12-18), so the series starts 2025-05-14 — nor any day a vault's own history
+#   has no number for.
+# THE REST OF JAKE'S R42c ANSWERS ON PLUME, all AS BUILT in R42b (verified, nothing changed): "protocol revenue 0" is
+#   the vault leg only — the chain's gas stays Plume's revenue (REVENUE_SPLIT['Plume']); the TVL column keeps the
+#   chain's TVL, deposits stay the unit of demand in BUSINESS 1, no handover; Fees = gas + vault fees, and Fees ÷ FDV
+#   and the Fees Δ columns read the total (MASTER_FEES_OVERRIDE / METRIC_ALIASES). Plume's cut stays an open question.
+# =====================================================================================================================
+_R42PH_DECIDED = "Jake 2026-12-04 (R42c: deposits history reader approved)"
+PLUME_DEPOSITS_HISTORY = {
+    "project": "Plume", "metric": "vault_deposits_usd",
+    "url": "https://api.nest.credit/v1/vaults/tvl-history",
+    "stats_url": "https://api.nest.credit/v1/vaults/stats",
+    "source": "scrape:api.nest.credit",            # the snapshot's own source (sources.yaml, method json)
+    "from": "2024-12-18",                          # the history's first day (one vault, 0 TVL)
+    "same_set_tolerance_pct": 0.5,                 # history Σ on the live day vs stats totalTvl, read seconds apart
+    "user_agent": "token-metrics-check/1.0", "tier": 3,
+    "decided": _R42PH_DECIDED, "doc": "docs/r42c_lane_ph.md"}
+METRICS["vault_deposits_usd"]["source_kind"] = (
+    "first-party API (Plume's vault API: api.nest.credit/v1/vaults/stats totalTvl, a daily snapshot; the days before "
+    "the first snapshot from the same API's /v1/vaults/tvl-history, the same active vaults summed per UTC day — the "
+    "current set back in time, so a vault closed since is not counted; archive_backfill.py --run, R42c)")
+SOURCE_REGISTER["api.nest.credit"]["paths"].append("/v1/vaults/tvl-history")
+SOURCE_REGISTER["api.nest.credit"]["used_for"] = (
+    "vault_deposits_usd — Plume's own vault API, total deposits of the active Nest vaults on every chain: the daily "
+    "snapshot (sources.yaml, method json, /v1/vaults/stats) and its history (/v1/vaults/tvl-history, summed per day; "
+    "fetch/nest_history.py via archive_backfill.py, R42c); /v1/vaults/fees was READ for docs/r42b_lane_pl.md and is "
+    "not wired")
+
+# PLUME'S REVISABLE CELLS — ADDED NOW as proposed in docs/r42b_lane_pl.md section 7 (Jake 2026-12-04: "until
+# 2027-05-31, as proposed"). INERT until Plume is frozen: project_freeze reads it for FROZEN_PROJECTS only, and Plume is
+# NOT added to FROZEN_PROJECTS here.
+FROZEN_REVISABLE["Plume"] = [{
+    "pattern": r"^reader\|Summary\|(Archetype key|Rank in archetype)$"
+               r"|^reader\|A1 Infrastructure\|(Key: change vs previous quarter|Rank in A1"
+               r"|Settlement per token, 1-yr change|Settlement/token 1-yr chg, (latest|−[123] qtrs?))$",
+    "series": "settlement_volume_usd on the organic window from 2026-04-01 (Plume's A1 key: settlement per token, "
+              "1-year change)",
+    "why": "Plume's A1 key needs a full year of organic settlement: the series is read from 2026-04-01, the day after "
+           "Plume Points Season 2 ended (config.INCENTIVE_PERIODS), so the key reads 'history filling' until it forms "
+           "on 2027-04-30; the day it forms the key, the rank and the settlement-per-token cells take a value",
+    "until": "2027-05-31",
+    "decided": "Jake 2026-12-04 (R42c: as proposed in R42b lane PL, until 2027-05-31; Plume not frozen yet)"}]
+R42C_PLUME = {"decided": _R42PH_DECIDED, "doc": "docs/r42c_lane_ph.md",
+              "history": {"vaults": 15, "first_day": "2024-12-18", "sum_2026_10_13": 190_800_550.30,
+                          "vaults_2026_10_13": 14, "sum_2026_12_03": 217_064_420.75,
+                          "live_day_2026_12_04": 236_975_003.97, "stats_2026_12_04": 236_975_003.97,
+                          "status_all_vaults": 43},
+              "as_built_verified": ("protocol revenue 0 = the vault leg; gas stays revenue",
+                                    "TVL column = the chain's TVL; deposits = BUSINESS 1; no handover",
+                                    "Fees = gas + vault fees; Fees ÷ FDV and Fees Δ read the total")}

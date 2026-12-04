@@ -11,6 +11,10 @@ reason. --run reads, within a time budget, newest days first, and re-running con
     python archive_backfill.py --run --near        NEAR's header supply and staked NEAR too (stake from
                                                    `validators` by epoch_id at each day's epoch, 2026-10-12)
     python archive_backfill.py --run --no-solana   skip GEODNET's Solana burn-account history
+    python archive_backfill.py --run --project Plume --deposits-only
+                                                   Plume's vault deposits history only (R42c: Plume's own vault
+                                                   API, /v1/vaults/tvl-history, keyless; fetch/nest_history.py);
+                                                   without --deposits-only it runs first in a Plume --run
 
 WHAT IT WRITES: only (date, project, metric) keys that hold nothing — never an overwrite — with
 source strings identical to the live reads plus the `archive` marker, then the flows of
@@ -40,6 +44,12 @@ def scoped(names: list[str]) -> list[dict]:
         return [config.PROJECT_BY_NAME[n] for n in names]
     port, _ = config.read_portfolio(config.PORTFOLIO_FILE)
     return [config.PROJECT_BY_NAME[n] for n in port] if port else list(config.PROJECTS)
+
+
+def _plume_deposits(projects: list[dict]) -> list[dict]:
+    """R42c: the projects in scope whose vault deposits history is read (config.PLUME_DEPOSITS_HISTORY)."""
+    cfg = getattr(config, "PLUME_DEPOSITS_HISTORY", None)
+    return [p for p in projects if cfg and p["name"] == cfg["project"]]
 
 
 def solana_providers(projects: list[dict]) -> dict:
@@ -74,6 +84,8 @@ def _main(argv=None) -> int:
     ap.add_argument("--budget-min", type=float, default=ar.DEFAULT_BUDGET_S / 60)
     ap.add_argument("--near", action="store_true", help="also NEAR's archival header supply and staked NEAR (validators by epoch_id)")
     ap.add_argument("--no-solana", action="store_true")
+    ap.add_argument("--deposits-only", action="store_true",
+                    help="R42c: only Plume's vault deposits pass (Plume's own vault API history); no archive read")
     ap.add_argument("--wait", type=float, default=0.0, metavar="N",
                     help="R15.11: with --run, when another run holds the store (logs/store.lock), wait up to N minutes "
                          "(default 0: print one line and exit 76)")
@@ -124,6 +136,12 @@ def _work(a) -> int:
                   for _, spec in ar.serving_contracts(p, m)} - {"solana"}
     bf = ar.ArchiveBackfill(st, projects, budget_s=a.budget_min * 60, solana=sol)
 
+    if not a.run and a.deposits_only:
+        for p in _plume_deposits(projects):
+            from fetch import nest_history as nh
+            for line in nh.deposits_backfill(st, p, run=False):
+                print(f"  {line}")
+        return 0
     if not a.run:
         ok, no = bf.targets(chains_all)          # plan assumes every chain has an archive endpoint
         cov = coverage(st, projects, ok)
@@ -144,6 +162,23 @@ def _work(a) -> int:
                 print("\nORIGINTRAIL'S OWN PASS (--run reads it):")
                 for line in ot.stake_backfill(st, p, 0.0, run=False):
                     print(f"  {line}")
+        # R42c: Plume's vault deposits are read from Plume's own vault API history (fetch/nest_history.py), not archive
+        for p in _plume_deposits(projects):
+            from fetch import nest_history as nh
+            print("\nPLUME VAULT DEPOSITS (--run reads them):")
+            for line in nh.deposits_backfill(st, p, run=False):
+                print(f"  {line}")
+        return 0
+
+    # R42c PLUME'S VAULT DEPOSITS, DAY BY DAY (Jake 2026-12-04, approved: "Read Plume's own /v1/vaults/tvl-history into
+    # vault_deposits_usd, keyless, robots checked"): one keyless GET of the per-vault daily history, summed per UTC day
+    # over the same active vaults as the live snapshot (stats.totalTvl, proved on the live day in the same pass), each
+    # complete day before today the store does not hold. No archive endpoint, so it runs first and needs no budget.
+    for p in _plume_deposits(projects):
+        from fetch import nest_history as nh
+        for line in nh.deposits_backfill(st, p):
+            print(f"  {line}")
+    if a.deposits_only:
         return 0
 
     # WHICH CHAINS SERVE STATE A YEAR BACK: one eth_getBalance at that day's first block.

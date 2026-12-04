@@ -1092,6 +1092,8 @@
 # the same vaults at 216,108,415 the same day (28 pools: Ethereum, BNB Chain, Solana, Plume, Avalanche, Base) — 0.3%
 # apart. A daily snapshot from the first run: this endpoint serves no history (the API's /v1/vaults/tvl-history does;
 # reading it needs a new reader — docs/r42b_lane_pl.md). api.nest.credit/robots.txt answers 404 (nothing disallowed).
+# R42c: that history IS now read, by archive_backfill.py --run --project Plume --deposits-only (fetch/nest_history.py,
+# config.PLUME_DEPOSITS_HISTORY) into the same series at the same measuring point; this entry stays the daily snapshot.
 - project: Plume
   metric: vault_deposits_usd
   tier: 3
