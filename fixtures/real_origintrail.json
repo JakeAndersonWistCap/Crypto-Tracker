@@ -1,32 +1,24 @@
 {
  "meta": {
   "project": "OriginTrail",
-  "asof": "2026-12-03",
-  "dumped_at": "2026-12-03T17:23:49.010256+00:00",
-  "git_commit": "ca24f7f",
+  "asof": "2026-12-04",
+  "dumped_at": "2026-12-04T09:22:16.193425+00:00",
+  "git_commit": "d65e3b7",
   "db": "metrics.db",
   "days": 400,
   "metrics_filter": [],
   "counts": {
-   "metrics": 2992,
-   "review_queue": 13,
+   "metrics": 3001,
+   "review_queue": 15,
    "manual_overrides": 0,
-   "run_log": 421,
+   "run_log": 443,
    "gap_report": 12,
    "manual_references": 0
   },
-  "asof_exempt": "R37: read 2026-12-03, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). Same treatment as Solana's (R24).",
-  "run_id_note": "gap_report / run_log rows carry the run id 20261013T211210Z-072f49 of the newest 2026-10-13 vintage (was ['20261103T084959Z-44ef20', '20261104T083128Z-f8049a', '20261104T085639Z-fee606'] ...): the store reads the gap report of the LATEST run id, so a newer id would drop every other dump's gap rows from the build"
+  "asof_exempt": "R37: read 2026-12-04, later than the 2026-10-13 vintage of the other dumps; it must not set the build's as-of (tests/real_dump.build_asof). Same treatment as Solana's (R24).",
+  "run_id_note": "gap_report / run_log rows carry the run id 20261013T211210Z-072f49 of the newest 2026-10-13 vintage (was ['20261104T083128Z-f8049a', '20261104T085639Z-fee606', '20261104T183620Z-068063'] ...): the store reads the gap report of the LATEST run id, so a newer id would drop every other dump's gap rows from the build"
  },
  "metrics": [
-  {
-   "date": "2025-10-29",
-   "metric": "circulating_supply",
-   "value": 499548385.35560226,
-   "source": "coingecko:mcap/price",
-   "tier": 2,
-   "fetched_at": "2026-10-15T10:31:17Z"
-  },
   {
    "date": "2025-10-30",
    "metric": "circulating_supply",
@@ -2620,12 +2612,124 @@
    "fetched_at": "2026-09-21T20:47:48Z"
   },
   {
+   "date": "2026-10-12",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "date": "2026-10-13",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "date": "2026-10-14",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
    "date": "2026-10-15",
    "metric": "circulating_supply",
    "value": 447274118.0,
    "source": "coingecko",
    "tier": 1,
    "fetched_at": "2026-10-15T10:31:17Z"
+  },
+  {
+   "date": "2026-10-16",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "date": "2026-10-17",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "date": "2026-10-18",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "date": "2026-10-19",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
+  },
+  {
+   "date": "2026-10-20",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
+  },
+  {
+   "date": "2026-10-21",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
+  },
+  {
+   "date": "2026-10-22",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
+  },
+  {
+   "date": "2026-10-23",
+   "metric": "circulating_supply",
+   "value": 447274118.00000006,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
+  },
+  {
+   "date": "2026-10-24",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
+  },
+  {
+   "date": "2026-10-25",
+   "metric": "circulating_supply",
+   "value": 447274117.99999994,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
+  },
+  {
+   "date": "2026-10-26",
+   "metric": "circulating_supply",
+   "value": 447274118.0,
+   "source": "coingecko[past day: market cap ÷ price from market_chart — P5-1.11]",
+   "tier": 1,
+   "fetched_at": "2026-12-03T17:54:50Z"
   },
   {
    "date": "2026-10-27",
@@ -2929,15 +3033,7 @@
    "value": 447274118.0,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
-  },
-  {
-   "date": "2025-10-29",
-   "metric": "circulating_supply_implied",
-   "value": 499548385.35560226,
-   "source": "coingecko:mcap/price",
-   "tier": 1,
-   "fetched_at": "2026-10-15T10:31:17Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-30",
@@ -6121,7 +6217,7 @@
    "value": 447274118.0,
    "source": "coingecko:mcap/price",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -6129,15 +6225,15 @@
    "value": 447274118.0,
    "source": "coingecko:mcap/price",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-03",
    "metric": "circulating_supply_implied",
-   "value": 447274118.0,
+   "value": 447193395.67230844,
    "source": "coingecko:mcap/price",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-11",
@@ -6230,10 +6326,10 @@
   {
    "date": "2026-12-03",
    "metric": "fdv_usd",
-   "value": 121134418.0,
+   "value": 112126881.0,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-02",
@@ -6249,7 +6345,7 @@
    "value": 0.04308108685125865,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -6257,7 +6353,7 @@
    "value": 0.08194887496430447,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -6265,7 +6361,7 @@
    "value": 0.11422991677435314,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -6273,7 +6369,7 @@
    "value": 0.08029112457003754,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -6281,7 +6377,7 @@
    "value": 0.027761774607421876,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -6289,7 +6385,7 @@
    "value": 0.1623130307367187,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -6297,7 +6393,7 @@
    "value": 0.2628760258423691,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -6305,7 +6401,7 @@
    "value": 0.07201463772018749,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -6313,7 +6409,7 @@
    "value": 0.05746550318472657,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -6321,7 +6417,7 @@
    "value": 0.03669810375000001,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -6329,7 +6425,7 @@
    "value": 0.12472014937500013,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -6337,7 +6433,7 @@
    "value": 0.02538816513075,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -6345,7 +6441,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -6353,7 +6449,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -6361,7 +6457,7 @@
    "value": 0.0028123089470553616,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -6369,7 +6465,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -6377,7 +6473,7 @@
    "value": 0.020096055,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -6385,7 +6481,7 @@
    "value": 0.04928404366562344,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -6393,7 +6489,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -6401,7 +6497,7 @@
    "value": 0.018322460556975,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -6409,7 +6505,7 @@
    "value": 0.1652568750170625,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -6417,7 +6513,7 @@
    "value": 0.1254856384314001,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -6425,7 +6521,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -6433,7 +6529,7 @@
    "value": 0.024980649169921876,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -6441,7 +6537,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -6449,7 +6545,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -6457,7 +6553,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -6465,7 +6561,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -6473,7 +6569,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -6481,15 +6577,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
-  },
-  {
-   "date": "2025-10-29",
-   "metric": "gross_issuance_tokens",
-   "value": 0.0,
-   "source": "schedule:config",
-   "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-30",
@@ -6497,7 +6585,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-31",
@@ -6505,7 +6593,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-01",
@@ -6513,7 +6601,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-02",
@@ -6521,7 +6609,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-03",
@@ -6529,7 +6617,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-04",
@@ -6537,7 +6625,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-05",
@@ -6545,7 +6633,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-06",
@@ -6553,7 +6641,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-07",
@@ -6561,7 +6649,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-08",
@@ -6569,7 +6657,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-09",
@@ -6577,7 +6665,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-10",
@@ -6585,7 +6673,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-11",
@@ -6593,7 +6681,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-12",
@@ -6601,7 +6689,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-13",
@@ -6609,7 +6697,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-14",
@@ -6617,7 +6705,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-15",
@@ -6625,7 +6713,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-16",
@@ -6633,7 +6721,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-17",
@@ -6641,7 +6729,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-18",
@@ -6649,7 +6737,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-19",
@@ -6657,7 +6745,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-20",
@@ -6665,7 +6753,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-21",
@@ -6673,7 +6761,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-22",
@@ -6681,7 +6769,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-23",
@@ -6689,7 +6777,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-24",
@@ -6697,7 +6785,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-25",
@@ -6705,7 +6793,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-26",
@@ -6713,7 +6801,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-27",
@@ -6721,7 +6809,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-28",
@@ -6729,7 +6817,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-29",
@@ -6737,7 +6825,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-11-30",
@@ -6745,7 +6833,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-01",
@@ -6753,7 +6841,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-02",
@@ -6761,7 +6849,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-03",
@@ -6769,7 +6857,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-04",
@@ -6777,7 +6865,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-05",
@@ -6785,7 +6873,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-06",
@@ -6793,7 +6881,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-07",
@@ -6801,7 +6889,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-08",
@@ -6809,7 +6897,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-09",
@@ -6817,7 +6905,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-10",
@@ -6825,7 +6913,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-11",
@@ -6833,7 +6921,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-12",
@@ -6841,7 +6929,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-13",
@@ -6849,7 +6937,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-14",
@@ -6857,7 +6945,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-15",
@@ -6865,7 +6953,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-16",
@@ -6873,7 +6961,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-17",
@@ -6881,7 +6969,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-18",
@@ -6889,7 +6977,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-19",
@@ -6897,7 +6985,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-20",
@@ -6905,7 +6993,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-21",
@@ -6913,7 +7001,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-22",
@@ -6921,7 +7009,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-23",
@@ -6929,7 +7017,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-24",
@@ -6937,7 +7025,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-25",
@@ -6945,7 +7033,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-26",
@@ -6953,7 +7041,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-27",
@@ -6961,7 +7049,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-28",
@@ -6969,7 +7057,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-29",
@@ -6977,7 +7065,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-30",
@@ -6985,7 +7073,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-12-31",
@@ -6993,7 +7081,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-01",
@@ -7001,7 +7089,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-02",
@@ -7009,7 +7097,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-03",
@@ -7017,7 +7105,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-04",
@@ -7025,7 +7113,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-05",
@@ -7033,7 +7121,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-06",
@@ -7041,7 +7129,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-07",
@@ -7049,7 +7137,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-08",
@@ -7057,7 +7145,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-09",
@@ -7065,7 +7153,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-10",
@@ -7073,7 +7161,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-11",
@@ -7081,7 +7169,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-12",
@@ -7089,7 +7177,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-13",
@@ -7097,7 +7185,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-14",
@@ -7105,7 +7193,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-15",
@@ -7113,7 +7201,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-16",
@@ -7121,7 +7209,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-17",
@@ -7129,7 +7217,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-18",
@@ -7137,7 +7225,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-19",
@@ -7145,7 +7233,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-20",
@@ -7153,7 +7241,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-21",
@@ -7161,7 +7249,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-22",
@@ -7169,7 +7257,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-23",
@@ -7177,7 +7265,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-24",
@@ -7185,7 +7273,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-25",
@@ -7193,7 +7281,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-26",
@@ -7201,7 +7289,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-27",
@@ -7209,7 +7297,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-28",
@@ -7217,7 +7305,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-29",
@@ -7225,7 +7313,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-30",
@@ -7233,7 +7321,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-01-31",
@@ -7241,7 +7329,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-01",
@@ -7249,7 +7337,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-02",
@@ -7257,7 +7345,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-03",
@@ -7265,7 +7353,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-04",
@@ -7273,7 +7361,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-05",
@@ -7281,7 +7369,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-06",
@@ -7289,7 +7377,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-07",
@@ -7297,7 +7385,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-08",
@@ -7305,7 +7393,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-09",
@@ -7313,7 +7401,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-10",
@@ -7321,7 +7409,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-11",
@@ -7329,7 +7417,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-12",
@@ -7337,7 +7425,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-13",
@@ -7345,7 +7433,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-14",
@@ -7353,7 +7441,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-15",
@@ -7361,7 +7449,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-16",
@@ -7369,7 +7457,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-17",
@@ -7377,7 +7465,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-18",
@@ -7385,7 +7473,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-19",
@@ -7393,7 +7481,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-20",
@@ -7401,7 +7489,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-21",
@@ -7409,7 +7497,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-22",
@@ -7417,7 +7505,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-23",
@@ -7425,7 +7513,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-24",
@@ -7433,7 +7521,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-25",
@@ -7441,7 +7529,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-26",
@@ -7449,7 +7537,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-27",
@@ -7457,7 +7545,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-02-28",
@@ -7465,7 +7553,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-01",
@@ -7473,7 +7561,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-02",
@@ -7481,7 +7569,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-03",
@@ -7489,7 +7577,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-04",
@@ -7497,7 +7585,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-05",
@@ -7505,7 +7593,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-06",
@@ -7513,7 +7601,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-07",
@@ -7521,7 +7609,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-08",
@@ -7529,7 +7617,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-09",
@@ -7537,7 +7625,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-10",
@@ -7545,7 +7633,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-11",
@@ -7553,7 +7641,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-12",
@@ -7561,7 +7649,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-13",
@@ -7569,7 +7657,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-14",
@@ -7577,7 +7665,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-15",
@@ -7601,7 +7689,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-18",
@@ -7609,7 +7697,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-19",
@@ -7617,7 +7705,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-20",
@@ -7625,7 +7713,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-21",
@@ -7633,7 +7721,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-22",
@@ -7641,7 +7729,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-23",
@@ -7649,7 +7737,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-24",
@@ -7657,7 +7745,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-25",
@@ -7665,7 +7753,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-26",
@@ -7673,7 +7761,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-27",
@@ -7689,7 +7777,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-29",
@@ -7697,7 +7785,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-30",
@@ -7705,7 +7793,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-03-31",
@@ -7713,7 +7801,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-01",
@@ -7721,7 +7809,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-02",
@@ -7729,7 +7817,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-03",
@@ -7737,7 +7825,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-04",
@@ -7745,7 +7833,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-05",
@@ -7753,7 +7841,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-06",
@@ -7761,7 +7849,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-07",
@@ -7769,7 +7857,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-08",
@@ -7777,7 +7865,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-09",
@@ -7785,7 +7873,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-10",
@@ -7793,7 +7881,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-11",
@@ -7801,7 +7889,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-12",
@@ -7809,7 +7897,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-13",
@@ -7817,7 +7905,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-14",
@@ -7825,7 +7913,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-15",
@@ -7833,7 +7921,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-16",
@@ -7841,7 +7929,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-17",
@@ -7849,7 +7937,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-18",
@@ -7857,7 +7945,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-19",
@@ -7865,7 +7953,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-20",
@@ -7873,7 +7961,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-21",
@@ -7881,7 +7969,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-22",
@@ -7889,7 +7977,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-23",
@@ -7897,7 +7985,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-24",
@@ -7905,7 +7993,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-25",
@@ -7913,7 +8001,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-26",
@@ -7921,7 +8009,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-27",
@@ -7929,7 +8017,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-28",
@@ -7937,7 +8025,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-29",
@@ -7945,7 +8033,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-04-30",
@@ -7953,7 +8041,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-01",
@@ -7961,7 +8049,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-02",
@@ -7969,7 +8057,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-03",
@@ -7977,7 +8065,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-04",
@@ -7985,7 +8073,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-05",
@@ -7993,7 +8081,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-06",
@@ -8001,7 +8089,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-07",
@@ -8009,7 +8097,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-08",
@@ -8017,7 +8105,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-09",
@@ -8025,7 +8113,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-10",
@@ -8033,7 +8121,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-11",
@@ -8041,7 +8129,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-12",
@@ -8049,7 +8137,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-13",
@@ -8057,7 +8145,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-14",
@@ -8065,7 +8153,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-15",
@@ -8073,7 +8161,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-16",
@@ -8081,7 +8169,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-17",
@@ -8089,7 +8177,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-18",
@@ -8097,7 +8185,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-19",
@@ -8105,7 +8193,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-20",
@@ -8113,7 +8201,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-21",
@@ -8121,7 +8209,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-22",
@@ -8129,7 +8217,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-23",
@@ -8137,7 +8225,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-24",
@@ -8145,7 +8233,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-25",
@@ -8153,7 +8241,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-26",
@@ -8161,7 +8249,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-27",
@@ -8169,7 +8257,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-28",
@@ -8177,7 +8265,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-29",
@@ -8185,7 +8273,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-30",
@@ -8193,7 +8281,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-05-31",
@@ -8201,7 +8289,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-01",
@@ -8209,7 +8297,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-02",
@@ -8217,7 +8305,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-03",
@@ -8225,7 +8313,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-04",
@@ -8233,7 +8321,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-05",
@@ -8241,7 +8329,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-06",
@@ -8249,7 +8337,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-07",
@@ -8257,7 +8345,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-08",
@@ -8265,7 +8353,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-09",
@@ -8273,7 +8361,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-10",
@@ -8281,7 +8369,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-11",
@@ -8289,7 +8377,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-12",
@@ -8297,7 +8385,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-13",
@@ -8305,7 +8393,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-14",
@@ -8313,7 +8401,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-15",
@@ -8321,7 +8409,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-16",
@@ -8329,7 +8417,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-17",
@@ -8337,7 +8425,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-18",
@@ -8353,7 +8441,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-20",
@@ -8361,7 +8449,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-21",
@@ -8369,7 +8457,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-22",
@@ -8377,7 +8465,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-06-23",
@@ -8441,7 +8529,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-01",
@@ -8449,7 +8537,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-02",
@@ -8457,7 +8545,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-03",
@@ -8465,7 +8553,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-04",
@@ -8473,7 +8561,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-05",
@@ -8481,7 +8569,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-06",
@@ -8489,7 +8577,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-07",
@@ -8497,7 +8585,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-08",
@@ -8505,7 +8593,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-09",
@@ -8513,7 +8601,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-10",
@@ -8521,7 +8609,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-11",
@@ -8529,7 +8617,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-12",
@@ -8537,7 +8625,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-13",
@@ -8545,7 +8633,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-14",
@@ -8553,7 +8641,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-15",
@@ -8561,7 +8649,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-16",
@@ -8569,7 +8657,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-17",
@@ -8577,7 +8665,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-18",
@@ -8585,7 +8673,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-19",
@@ -8593,7 +8681,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-20",
@@ -8601,7 +8689,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-21",
@@ -8609,7 +8697,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-22",
@@ -8617,7 +8705,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-23",
@@ -8625,7 +8713,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-24",
@@ -8633,7 +8721,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-25",
@@ -8641,7 +8729,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-26",
@@ -8649,7 +8737,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-27",
@@ -8657,7 +8745,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-28",
@@ -8665,7 +8753,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-29",
@@ -8673,7 +8761,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-30",
@@ -8681,7 +8769,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-07-31",
@@ -8689,7 +8777,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-01",
@@ -8697,7 +8785,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-02",
@@ -8705,7 +8793,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-03",
@@ -8713,7 +8801,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-04",
@@ -8721,7 +8809,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-05",
@@ -8729,7 +8817,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-06",
@@ -8737,7 +8825,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-07",
@@ -8745,7 +8833,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-08",
@@ -8753,7 +8841,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-09",
@@ -8761,7 +8849,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-10",
@@ -8769,7 +8857,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-11",
@@ -8777,7 +8865,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-12",
@@ -8785,7 +8873,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-13",
@@ -8793,7 +8881,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-14",
@@ -8801,7 +8889,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-15",
@@ -8809,7 +8897,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-16",
@@ -8817,7 +8905,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-17",
@@ -8825,7 +8913,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-18",
@@ -8833,7 +8921,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-19",
@@ -8841,7 +8929,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-20",
@@ -8849,7 +8937,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-21",
@@ -8857,7 +8945,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-22",
@@ -8865,7 +8953,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-23",
@@ -8873,7 +8961,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-24",
@@ -8881,7 +8969,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-25",
@@ -8889,7 +8977,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-26",
@@ -8897,7 +8985,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-27",
@@ -8905,7 +8993,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-28",
@@ -8913,7 +9001,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-29",
@@ -8921,7 +9009,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-30",
@@ -8929,7 +9017,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-08-31",
@@ -8937,7 +9025,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-01",
@@ -8945,7 +9033,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-02",
@@ -8953,7 +9041,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-03",
@@ -8961,7 +9049,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-04",
@@ -8969,7 +9057,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-05",
@@ -8977,7 +9065,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-06",
@@ -8985,7 +9073,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-07",
@@ -8993,7 +9081,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-08",
@@ -9001,7 +9089,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-09",
@@ -9009,7 +9097,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-10",
@@ -9017,7 +9105,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-11",
@@ -9025,7 +9113,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-12",
@@ -9033,7 +9121,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-13",
@@ -9041,7 +9129,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-14",
@@ -9049,7 +9137,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-15",
@@ -9057,7 +9145,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-16",
@@ -9065,7 +9153,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-17",
@@ -9073,7 +9161,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-18",
@@ -9081,7 +9169,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-19",
@@ -9449,7 +9537,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -9457,7 +9545,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -9465,7 +9553,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -9473,7 +9561,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -9481,7 +9569,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -9489,7 +9577,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -9497,7 +9585,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -9505,7 +9593,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -9513,7 +9601,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -9521,7 +9609,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -9529,7 +9617,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -9537,7 +9625,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -9545,7 +9633,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -9553,7 +9641,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -9561,7 +9649,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -9569,7 +9657,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -9577,7 +9665,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -9585,7 +9673,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -9593,7 +9681,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -9601,7 +9689,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -9609,7 +9697,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -9617,7 +9705,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -9625,7 +9713,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -9633,7 +9721,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -9641,7 +9729,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -9649,7 +9737,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -9657,7 +9745,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -9665,7 +9753,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -9673,7 +9761,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -9681,7 +9769,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-03",
@@ -9689,7 +9777,7 @@
    "value": 0.0,
    "source": "schedule:config",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -9705,15 +9793,7 @@
    "value": 95475004.51120272,
    "source": "origintrail_chain:balanceOf[base StakingStorage 67,858.05; base ConvictionStakingStorage 30,473,370.38; gnosis StakingStorage 288,558.78; gnosis ConvictionStakingStorage 64,645,217.31]:PARTIAL[NeuroWeb V8 stake not read]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
-  },
-  {
-   "date": "2025-10-29",
-   "metric": "market_cap_usd",
-   "value": 361770966.0427801,
-   "source": "coingecko",
-   "tier": 1,
-   "fetched_at": "2026-10-15T10:31:17Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-30",
@@ -12897,7 +12977,7 @@
    "value": 112261481.38841674,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -12905,15 +12985,15 @@
    "value": 112798640.87792669,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-03",
    "metric": "market_cap_usd",
-   "value": 108348075.38867882,
+   "value": 100488242.02511676,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-09-11",
@@ -13009,15 +13089,7 @@
    "value": 500000000.0,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
-  },
-  {
-   "date": "2025-10-29",
-   "metric": "price_usd",
-   "value": 0.7241960471661906,
-   "source": "coingecko",
-   "tier": 1,
-   "fetched_at": "2026-10-15T10:31:17Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-30",
@@ -16201,7 +16273,7 @@
    "value": 0.2509903365086212,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -16209,15 +16281,15 @@
    "value": 0.25219129911274385,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-03",
    "metric": "price_usd",
-   "value": 0.24224087875498046,
+   "value": 0.2247086897919036,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-02",
@@ -16233,7 +16305,7 @@
    "value": 0.04308108685125865,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -16241,7 +16313,7 @@
    "value": 0.08194887496430447,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -16249,7 +16321,7 @@
    "value": 0.11422991677435314,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -16257,7 +16329,7 @@
    "value": 0.08029112457003754,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -16265,7 +16337,7 @@
    "value": 0.027761774607421876,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -16273,7 +16345,7 @@
    "value": 0.1623130307367187,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -16281,7 +16353,7 @@
    "value": 0.2628760258423691,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -16289,7 +16361,7 @@
    "value": 0.07201463772018749,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -16297,7 +16369,7 @@
    "value": 0.05746550318472657,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -16305,7 +16377,7 @@
    "value": 0.03669810375000001,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -16313,7 +16385,7 @@
    "value": 0.12472014937500013,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -16321,7 +16393,7 @@
    "value": 0.02538816513075,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -16329,7 +16401,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -16337,7 +16409,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -16345,7 +16417,7 @@
    "value": 0.0028123089470553616,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -16353,7 +16425,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -16361,7 +16433,7 @@
    "value": 0.020096055,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -16369,7 +16441,7 @@
    "value": 0.04928404366562344,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -16377,7 +16449,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -16385,7 +16457,7 @@
    "value": 0.018322460556975,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -16393,7 +16465,7 @@
    "value": 0.1652568750170625,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -16401,7 +16473,7 @@
    "value": 0.1254856384314001,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -16409,7 +16481,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -16417,7 +16489,7 @@
    "value": 0.024980649169921876,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -16425,7 +16497,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -16433,7 +16505,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -16441,7 +16513,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -16449,7 +16521,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -16457,7 +16529,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -16465,15 +16537,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
-  },
-  {
-   "date": "2025-10-29",
-   "metric": "total_supply",
-   "value": 500000000.0,
-   "source": "chain:ethereum:token[chain backfill (pre-handover)]:archive",
-   "tier": 2,
-   "fetched_at": "2026-12-03T17:23:27Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-30",
@@ -19668,6 +19732,14 @@
    "fetched_at": "2026-12-03T17:21:00Z"
   },
   {
+   "date": "2026-12-03",
+   "metric": "total_supply",
+   "value": 500000000.0,
+   "source": "chain:ethereum:token",
+   "tier": 2,
+   "fetched_at": "2026-12-03T18:21:05Z"
+  },
+  {
    "date": "2026-09-11",
    "metric": "total_supply_coingecko",
    "value": 500000000.0,
@@ -19761,7 +19833,7 @@
    "value": 500000000.0,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-02",
@@ -19777,7 +19849,7 @@
    "value": 8844.382968861464,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -19785,7 +19857,7 @@
    "value": 8844.382968861464,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -19793,7 +19865,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -19801,7 +19873,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -19809,7 +19881,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -19817,7 +19889,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -19825,7 +19897,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -19833,7 +19905,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -19841,7 +19913,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -19849,7 +19921,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -19857,7 +19929,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -19865,7 +19937,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -19873,7 +19945,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -19881,7 +19953,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -19889,7 +19961,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -19897,7 +19969,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -19905,7 +19977,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -19913,7 +19985,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -19921,7 +19993,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -19929,7 +20001,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -19937,7 +20009,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -19945,7 +20017,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -19953,7 +20025,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -19961,7 +20033,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -19969,7 +20041,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -19977,7 +20049,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -19985,7 +20057,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -19993,7 +20065,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -20001,7 +20073,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -20009,7 +20081,7 @@
    "value": 11390.679457233538,
    "source": "origintrail_chain:PublishingConviction settlement -> EpochStorageV8.TokensAddedToEpochRange, spread evenly over each event's epoch range then over the epoch's 30 days:PCA COMMITMENTS, MIXED (migrated V8 publisher balance + issuer top-up, R37), NOT OUTSIDE DEMAND:PARTIAL[base PCA settlements before the read window not read: keyless Base RPCs serve about a month of logs]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-02",
@@ -20025,7 +20097,7 @@
    "value": 0.12565312500000003,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -20033,7 +20105,7 @@
    "value": 0.24164062499999997,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -20041,7 +20113,7 @@
    "value": 0.3291281250000001,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -20049,7 +20121,7 @@
    "value": 0.2449875000000001,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -20057,7 +20129,7 @@
    "value": 0.08240625000000001,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -20065,7 +20137,7 @@
    "value": 0.4832812499999998,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -20073,7 +20145,7 @@
    "value": 0.7941937500000009,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -20081,7 +20153,7 @@
    "value": 0.21772499999999995,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -20089,7 +20161,7 @@
    "value": 0.177946875,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -20097,7 +20169,7 @@
    "value": 0.11425312500000002,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -20105,7 +20177,7 @@
    "value": 0.39443437500000045,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -20113,7 +20185,7 @@
    "value": 0.08240625,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -20121,7 +20193,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -20129,7 +20201,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -20137,7 +20209,7 @@
    "value": 0.009665625,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -20145,7 +20217,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -20153,7 +20225,7 @@
    "value": 0.068775,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -20161,7 +20233,7 @@
    "value": 0.169396875,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -20169,7 +20241,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -20177,7 +20249,7 @@
    "value": 0.06592500000000001,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -20185,7 +20257,7 @@
    "value": 0.603234375,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -20193,7 +20265,7 @@
    "value": 0.46395000000000036,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -20201,7 +20273,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -20209,7 +20281,7 @@
    "value": 0.094921875,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -20217,7 +20289,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -20225,7 +20297,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -20233,7 +20305,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -20241,7 +20313,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -20249,7 +20321,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -20257,7 +20329,7 @@
    "value": 0.0,
    "source": "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange[excl. PCA settlements][base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-02",
@@ -20273,7 +20345,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -20281,7 +20353,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -20289,7 +20361,7 @@
    "value": 360328.3987407022,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -20297,7 +20369,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -20305,7 +20377,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -20313,7 +20385,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -20321,7 +20393,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -20329,7 +20401,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -20337,7 +20409,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -20345,7 +20417,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -20353,7 +20425,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -20361,7 +20433,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -20369,7 +20441,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -20377,7 +20449,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -20385,7 +20457,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -20393,7 +20465,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -20401,7 +20473,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -20409,7 +20481,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -20417,7 +20489,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -20425,7 +20497,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -20433,7 +20505,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -20441,7 +20513,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -20449,7 +20521,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -20457,7 +20529,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -20465,7 +20537,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -20473,7 +20545,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -20481,7 +20553,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -20489,7 +20561,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -20497,7 +20569,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -20505,7 +20577,7 @@
    "value": 0.0,
    "source": "origintrail_chain:StakingV10.RewardsClaimed[base,gnosis]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-02",
@@ -20521,7 +20593,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-04",
@@ -20529,7 +20601,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-05",
@@ -20537,7 +20609,7 @@
    "value": 125058.54065065492,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-06",
@@ -20545,7 +20617,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-07",
@@ -20553,7 +20625,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-08",
@@ -20561,7 +20633,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-09",
@@ -20569,7 +20641,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-10",
@@ -20577,7 +20649,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-11",
@@ -20585,7 +20657,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-12",
@@ -20593,7 +20665,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-13",
@@ -20601,7 +20673,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-14",
@@ -20609,7 +20681,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-15",
@@ -20617,7 +20689,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-16",
@@ -20625,7 +20697,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-17",
@@ -20633,7 +20705,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-18",
@@ -20641,7 +20713,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-19",
@@ -20649,7 +20721,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-20",
@@ -20657,7 +20729,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-21",
@@ -20665,7 +20737,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-22",
@@ -20673,7 +20745,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-23",
@@ -20681,7 +20753,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-24",
@@ -20689,7 +20761,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-25",
@@ -20697,7 +20769,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-26",
@@ -20705,7 +20777,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-27",
@@ -20713,7 +20785,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-28",
@@ -20721,7 +20793,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-29",
@@ -20729,7 +20801,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-11-30",
@@ -20737,7 +20809,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-01",
@@ -20745,7 +20817,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -20753,15 +20825,7 @@
    "value": 0.0,
    "source": "origintrail_chain:trac_staker_rewards_tokens*price[defillama_coins coingecko:origintrail]",
    "tier": 2,
-   "fetched_at": "2026-12-03T05:56:38Z"
-  },
-  {
-   "date": "2025-10-29",
-   "metric": "volume_usd",
-   "value": 5049778.173834823,
-   "source": "coingecko",
-   "tier": 1,
-   "fetched_at": "2026-10-15T10:31:17Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2025-10-30",
@@ -23945,7 +24009,7 @@
    "value": 927551.3229756682,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
   },
   {
    "date": "2026-12-02",
@@ -23953,7 +24017,15 @@
    "value": 891302.7547026735,
    "source": "coingecko",
    "tier": 1,
-   "fetched_at": "2026-12-03T05:56:38Z"
+   "fetched_at": "2026-12-03T18:21:05Z"
+  },
+  {
+   "date": "2026-12-03",
+   "metric": "volume_usd",
+   "value": 1352949.943190514,
+   "source": "coingecko",
+   "tier": 1,
+   "fetched_at": "2026-12-04T09:05:40Z"
   }
  ],
  "review_queue": [
@@ -24151,10 +24223,300 @@
    "tier": null,
    "prior_date": "2026-11-26",
    "basis": "the 7-day MEDIAN (0.0000) against the prior 30-day MEDIAN (0.0503) — the level FELL by more than 1,000x and STAYED there. change_threshold compares two days, so a break is visible on the day it happens and invisible afterwards: every later comparison is post-break against post-break. This flag PERSISTS until it is acknowledged in config.LEVEL_BREAK_ACKNOWLEDGED with a reason."
+  },
+  {
+   "run_id": "20261203T175442Z-34b560",
+   "ts": "2026-12-03T18:21:20Z",
+   "project": "OriginTrail",
+   "metric": "fees_usd",
+   "date": "2026-12-02",
+   "value": 0.0,
+   "prior_value": 0.05027329501799261,
+   "reason": "level_break",
+   "action": "stored_flagged",
+   "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
+   "tier": null,
+   "prior_date": "2026-11-26",
+   "basis": "the 7-day MEDIAN (0.0000) against the prior 30-day MEDIAN (0.0503) — the level FELL by more than 1,000x and STAYED there. change_threshold compares two days, so a break is visible on the day it happens and invisible afterwards: every later comparison is post-break against post-break. This flag PERSISTS until it is acknowledged in config.LEVEL_BREAK_ACKNOWLEDGED with a reason."
+  },
+  {
+   "run_id": "20261203T175442Z-34b560",
+   "ts": "2026-12-03T18:21:20Z",
+   "project": "OriginTrail",
+   "metric": "revenue_usd",
+   "date": "2026-12-02",
+   "value": 0.0,
+   "prior_value": 0.05027329501799261,
+   "reason": "level_break",
+   "action": "stored_flagged",
+   "source": "origintrail_chain:trac_publish_fees_tokens*price[defillama_coins coingecko:origintrail]",
+   "tier": null,
+   "prior_date": "2026-11-26",
+   "basis": "the 7-day MEDIAN (0.0000) against the prior 30-day MEDIAN (0.0503) — the level FELL by more than 1,000x and STAYED there. change_threshold compares two days, so a break is visible on the day it happens and invisible afterwards: every later comparison is post-break against post-break. This flag PERSISTS until it is acknowledged in config.LEVEL_BREAK_ACKNOWLEDGED with a reason."
   }
  ],
  "manual_overrides": [],
  "run_log": [
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:20Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:20Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:20Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:20Z",
+   "source": "scrape",
+   "tier": 3,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "publisher_conviction_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:20Z",
+   "source": "dune",
+   "tier": 4,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "emissions_tokens: no query_id in config"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:20Z",
+   "source": "dune",
+   "tier": 4,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "locked_tokens: no query_id in config"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 1,
+   "status": "ok",
+   "message": "locked_tokens = 95,475,004.51 TRAC (base StakingStorage 67,858.05; base ConvictionStakingStorage 30,473,370.38; gnosis StakingStorage 288,558.78; gnosis ConvictionStakingStorage 64,645,217.31); NeuroWeb V8 stake not read"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 30,
+   "status": "ok",
+   "message": "trac_pca_schedule_tokens: 30 days to 2026-12-02 (PCA commitments, not outside demand)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 30,
+   "status": "ok",
+   "message": "trac_publish_fees_tokens: 30 days to 2026-12-02"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 30,
+   "status": "ok",
+   "message": "fees_usd: 30 days"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 30,
+   "status": "ok",
+   "message": "revenue_usd: 30 days"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 30,
+   "status": "ok",
+   "message": "trac_staker_rewards_tokens: 30 days to 2026-12-02"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 30,
+   "status": "ok",
+   "message": "trac_staker_rewards_usd: 30 days"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:19Z",
+   "source": "origintrail_chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "skipped",
+   "message": "protocol treasury base: 0x0000000000000000000000000000000000000000 fee 300 bps; gnosis: 0x0000000000000000000000000000000000000000 fee 300 bps | supply {\"ethereum_total_supply\": 500000000.0, \"minting_finished\": true, \"copies\": {\"base\": {\"supply\": 32801117.94604361, \"escrow\": 32806332.95219921, \"escrow_minus_supply\": 5215.006155598909, \"escrow_is\": \"Base L1StandardBridge\"}, \"gnosis\": {\"supply\": 68298484.0550264, \"escrow\": 68329323.69172388, \"escrow_minus_supply\": 30839.636697486043, \"escrow_is\": \"Gnosis Omnibridge mediator\"}, \"neuroweb\": {\"supply\": 18027598.448414996, \"escrow\": 19097634.055403166, \"escrow_minus_supply\": 1070035.6069881693, \"escrow_is\": \"Snowbridge Agent\"}}}"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "defillama",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "unconfigured",
+   "message": "no defillama_fees_slug — not tracked by DefiLlama"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 3,
+   "status": "ok",
+   "message": "origintrail:price"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 3,
+   "status": "ok",
+   "message": "origintrail:market cap"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 3,
+   "status": "ok",
+   "message": "origintrail:volume"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 3,
+   "status": "ok",
+   "message": "origintrail:implied supply"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 4,
+   "status": "ok",
+   "message": "origintrail:supply/fdv (batched /coins/markets)"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "coingecko",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "skipped",
+   "message": "volume_usd: the row dated 2026-12-03 is TODAY and was NOT STORED. A daily flow from this provider is published from the moment the day starts and is near-empty rather than proportional, so it would sit inside every trailing-window figure until the next run. The window is trailing, so tomorrow's run fetches this day complete."
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "price_history",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 8,
+   "status": "ok",
+   "message": "price_usd: 8 day(s) 2025-09-04..2025-09-11 filled from DefiLlama's coingecko:origintrail (00:00 UTC) — the days from the first series that needs a price (2025-09-04) with no stored price"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "price_history",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "ok",
+   "message": "price_usd history: 0 of 0 missing day(s) from the first flow (2025-09-12) filled; 0 not served by coingecko:origintrail; 8 earlier day(s) asked for the token stocks only (8 filled) — not missing"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 0,
+   "status": "ok",
+   "message": "total_supply component ethereum:token=<redacted>"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:18Z",
+   "source": "chain",
+   "tier": 2,
+   "project": "OriginTrail",
+   "rows": 1,
+   "status": "ok",
+   "message": "total_supply=500,000,000.0000"
+  },
+  {
+   "run_id": "20261013T211210Z-072f49",
+   "ts": "2026-12-03T18:21:17Z",
+   "source": "schedule:config",
+   "tier": 1,
+   "project": "OriginTrail",
+   "rows": 456,
+   "status": "ok",
+   "message": "500m fixed cap, zero inflation."
+  },
   {
    "run_id": "20261013T211210Z-072f49",
    "ts": "2026-12-03T05:56:54Z",
@@ -28324,52 +28686,12 @@
    "rows": 0,
    "status": "unconfigured",
    "message": "publisher_conviction_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-11-03T08:59:12Z",
-   "source": "scrape",
-   "tier": 3,
-   "project": "OriginTrail",
-   "rows": 0,
-   "status": "unconfigured",
-   "message": "supply_units: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-11-03T08:59:12Z",
-   "source": "scrape",
-   "tier": 3,
-   "project": "OriginTrail",
-   "rows": 0,
-   "status": "unconfigured",
-   "message": "utilisation_pct: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-11-03T08:59:12Z",
-   "source": "scrape",
-   "tier": 3,
-   "project": "OriginTrail",
-   "rows": 0,
-   "status": "unconfigured",
-   "message": "customer_revenue_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
-  },
-  {
-   "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-11-03T08:59:12Z",
-   "source": "scrape",
-   "tier": 3,
-   "project": "OriginTrail",
-   "rows": 0,
-   "status": "unconfigured",
-   "message": "publisher_conviction_usd: entry disabled in sources.yaml — EMPTY STUB, no url on file yet"
   }
  ],
  "gap_report": [
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "[data] fees_usd level FELL by an order of magnitude and stayed",
    "tiers_attempted": "1",
@@ -28380,7 +28702,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "[data] revenue_usd level FELL by an order of magnitude and stayed",
    "tiers_attempted": "1",
@@ -28391,7 +28713,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "actual_buyback_tokens",
    "tiers_attempted": "1, 2, 3, 4",
@@ -28402,7 +28724,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "buyback_fund_balance",
    "tiers_attempted": "2",
@@ -28413,7 +28735,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "customer_revenue_usd",
    "tiers_attempted": "3",
@@ -28424,7 +28746,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "emissions_tokens",
    "tiers_attempted": "1, 3, 4",
@@ -28435,7 +28757,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "holders_revenue_usd",
    "tiers_attempted": "1",
@@ -28446,7 +28768,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "protocol_tvl_usd",
    "tiers_attempted": "1",
@@ -28457,7 +28779,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "publisher_conviction_usd",
    "tiers_attempted": "3",
@@ -28468,7 +28790,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "supply_units",
    "tiers_attempted": "3",
@@ -28479,7 +28801,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "treasury_holding_tokens",
    "tiers_attempted": "2, 3",
@@ -28490,7 +28812,7 @@
   },
   {
    "run_id": "20261013T211210Z-072f49",
-   "ts": "2026-12-03T05:56:55Z",
+   "ts": "2026-12-03T18:21:20Z",
    "project": "OriginTrail",
    "metric": "utilisation_pct",
    "tiers_attempted": "3",
