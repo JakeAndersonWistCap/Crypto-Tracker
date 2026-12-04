@@ -10111,6 +10111,27 @@ class shifted:
 
 
 _PROJECT = {"name": None}         # the project whose row is being built (G13 2: config.metric_alias)
+# R42c lane FR: while set, a project's row reads each series under its OWN name (no METRIC_ALIASES) — for the cells a
+# project declares on its own series (config.FEE_CELLS_OWN_SERIES: NEAR's fee per transaction and measured burn share
+# divide by the GAS, not by the all-business fees line)
+_ALIAS_OFF = {"on": False}
+
+
+def _alias(name: str, metric: str) -> str:
+    """config.metric_alias, except while _ALIAS_OFF is set (R42c lane FR)."""
+    return metric if _ALIAS_OFF["on"] else config.metric_alias(name, metric)
+
+
+def _own_series(cell: str, p: dict, fn, *a):
+    """fn(*a), with the project's metric aliases off where config.FEE_CELLS_OWN_SERIES[project] names `cell` — or always,
+    for cell "leg": a cell that shows ONE LEG of a summed line reads that leg, never the line (R42c lane FR)."""
+    if cell != "leg" and cell not in (getattr(config, "FEE_CELLS_OWN_SERIES", {}) or {}).get(p["name"], {}):
+        return fn(*a)
+    was, _ALIAS_OFF["on"] = _ALIAS_OFF["on"], True
+    try:
+        return fn(*a)
+    finally:
+        _ALIAS_OFF["on"] = was
 
 
 @contextlib.contextmanager
@@ -10135,7 +10156,7 @@ class Refs:
         # ONE DEFINITION PER PROJECT (G13 2): while a project's row is built, a metric it defines otherwise reads its own
         # (World Mobile's fees are its own chain's gas: every fee-derived cell, Δ and ratio included, not fees_usd)
         if _PROJECT["name"]:
-            metric = config.metric_alias(_PROJECT["name"], metric)
+            metric = _alias(_PROJECT["name"], metric)
         if _SHIFT["k"]:
             col = _shift_col(metric, col, _SHIFT["k"])
             if col is None:
@@ -11361,6 +11382,10 @@ def _fee_per_tx(R: Refs, r: int, p: dict, avg_price: str) -> str:
     """Fees ÷ transactions, Q0 per covered day — of the SAME layer (D, Jake 2026-10-05: Hyperliquid
     read HyperCore fees ÷ HyperEVM transactions, $6.944). A project declaring fee_per_tx divides the
     declared fee legs (tokens priced at the 90-day average) by its transactions instead."""
+    return _own_series("fee_per_tx", p, _fee_per_tx_body, R, r, p, avg_price)   # R42c lane FR: NEAR's on the gas
+
+
+def _fee_per_tx_body(R: Refs, r: int, p: dict, avg_price: str) -> str:
     spec = config.fee_per_tx(p["name"])
     if not spec:
         return _coverage_guard(R, r, [("fees", "fees_usd", "q0"), ("transactions", "tx_count", "q0")],
@@ -11444,7 +11469,7 @@ def _monthly_window_legs(legs: list, expr: str) -> tuple[list, str]:
     name = _PROJECT["name"]
     if not name or len(legs) < 2:
         return legs, expr
-    alias = {m: config.metric_alias(name, m) for _, m, _ in legs}
+    alias = {m: _alias(name, m) for _, m, _ in legs}
     own = {m: MONTHLY_ANCHOR.get((name, alias[m])) for _, m, _ in legs}
     anchors = [a for a in own.values() if a is not None]
     if not anchors:
@@ -11477,7 +11502,7 @@ def _holes_text(metric: str, w: str) -> str:
     name = _PROJECT["name"]
     if not name or _SHIFT["k"]:
         return ""
-    h = WINDOW_HOLES.get((name, config.metric_alias(name, metric), w))
+    h = WINDOW_HOLES.get((name, _alias(name, metric), w))
     if not h:
         return ""
     txt = _day_ranges(h)
@@ -16549,9 +16574,9 @@ def _a4_phase2_cols(R: Refs) -> list[tuple]:
     return [
         ("Cumulative burn ÷ max supply", cum, FMT_PCT, "calc"),
         ("Fees required for crossover ($ a year) = fees × issuance ÷ burn, per covered day — at the measured "
-         "burn share", required, FMT_USD, "calc"),
-        ("Governance lever = burn share of fees that reaches crossover with no growth (issuance $ at each day's price ÷ fees)", lever,
-         FMT_PCT, "calc"),
+         "burn share", lambda r, p: _own_series("burn_share", p, required, r, p), FMT_USD, "calc"),   # R42c FR
+        ("Governance lever = burn share of fees that reaches crossover with no growth (issuance $ at each day's price ÷ fees)",
+         lambda r, p: _own_series("burn_share", p, lever, r, p), FMT_PCT, "calc"),
         ("Burn split Q0 (tokens): every burn − the A4 burn", split, FMT_NUM, "calc"),
         ("Burn split — by source", lambda r, p: split_text(p), FMT_TEXT, "text"),
         ("One-off burn Q0..Y1 (tokens) — the event row, a display: the burn is counted in every rate and trend (P5-1C.B1; "
@@ -16656,8 +16681,9 @@ def write_a4(ws, R: Refs, data_by_key: dict):
         # PR1B.3: the burn's $ at each day's price per covered day ÷ fees per covered day (was tokens x the 90-day average
         # price: 9.31% against the gross payout's 8.87% on Jake's store — the same burns valued twice)
         ("Burn as share of fees (measured)",
-         lambda r, p: _coverage_guard(R, r, [("burn $", "gross_burn_day_priced_usd", "q0"), ("fees", "fees_usd", "q0")],
-                                      f"{_flow_rate(R, r, 'gross_burn_day_priced_usd', p=p)}/{_flow_rate(R, r, 'fees_usd')}"),
+         lambda r, p: _own_series("burn_share", p, lambda: _coverage_guard(   # R42c lane FR: NEAR's on the gas
+             R, r, [("burn $", "gross_burn_day_priced_usd", "q0"), ("fees", "fees_usd", "q0")],
+             f"{_flow_rate(R, r, 'gross_burn_day_priced_usd', p=p)}/{_flow_rate(R, r, 'fees_usd')}")),
          FMT_PCT, "calc"),
         ("Issuance as % of supply (annualised)", lambda r, p: calc(f"{_annualise(R, r, p, _a4_iss_metric(p['name']), R.D(r, _a4_iss_metric(p['name']), 'q0'))}/{R.D(r, 'circulating_supply', 'now')}"), FMT_PCT, "calc", False,
          {"fmt_fn": _iss_pct_fmt}),
@@ -17041,15 +17067,18 @@ def write_a2(ws, R: Refs, data_by_key: dict, months: list[str]):
         ("Customer revenue Q0 ($)", lambda r, p: pull(rev(r)), FMT_USD, "pull", True, {"metric": "customer_revenue_usd"}),
         # WHAT CUSTOMER REVENUE IS MADE OF (Chainlink, Jake 2026-10-05): the aggregator core and each
         # line that bypasses it, Q0 each; blank where a project declares no components.
+        # R42c lane FR: each leg reads its OWN series (Chainlink's fees_usd is aliased to the summed line on its row)
         *[(f"  of which {lab} Q0 ($)", (lambda i: lambda r, p: (
-            pull(R.D(r, _revenue_legs(p)[i], "q0")) if len(_revenue_legs(p)) > i else ""))(i),
+            _own_series("leg", p, lambda: pull(R.D(r, _revenue_legs(p)[i], "q0"))) if len(_revenue_legs(p)) > i
+            else ""))(i),
            FMT_USD, "pull", False, {"metric_fn": (lambda i: lambda n: (_revenue_legs(config.PROJECT_BY_NAME[n]) + [None] * 9)[i])(i)})
           for i, lab in enumerate(_REVENUE_LEG_LABELS)],
         ("  Customer revenue — not measured",
          lambda r, p: (p.get("customer_revenue_components") or {}).get("not_measured", ""), FMT_TEXT, "text"),
         ("  Reserve inflow ÷ payments collected at the aggregator (Q0, $) — share converted to LINK",
-         lambda r, p: _coverage_guard(R, r, [("reserve inflow", "actual_buyback_usd", "q0"), ("aggregator", "fees_usd", "q0")],
-                                      f"{_flow_rate(R, r, 'actual_buyback_usd')}/{_flow_rate(R, r, 'fees_usd')}")
+         lambda r, p: _own_series("leg", p, lambda: _coverage_guard(    # R42c lane FR: the aggregator leg itself
+             R, r, [("reserve inflow", "actual_buyback_usd", "q0"), ("aggregator", "fees_usd", "q0")],
+             f"{_flow_rate(R, r, 'actual_buyback_usd')}/{_flow_rate(R, r, 'fees_usd')}"))
          if p.get("customer_revenue_components") else "", FMT_PCT, "calc"),
         ("Emissions to suppliers Q0 (tokens)", lambda r, p: pull(emi(r)), FMT_NUM, "pull", True, {"metric": "emissions_tokens"}),
         # THE BREAKDOWN (Jake, 2026-10-05, E): what the figure to the left is made of, where the
