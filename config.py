@@ -55686,3 +55686,29 @@ GUARD_REBASELINE_RECORD[("OriginTrail", "headlines: placeholder-built")] = {
     "why": "the baseline values were built on guard placeholder rows (probe:customer_revenue_usd, probe:emissions_tokens), "
            "not data; an as-of-exempt dump's placeholders are dated after the build's as-of",
     "decided": "Jake 2026-12-04 (R42 report, decision 1: A)"}
+
+
+# =====================================================================================================================
+# ROUND 42b — LANE RF (review flags per dump)
+# Jake 2026-12-04, APPROVED: "Build the fix so a re-dump of one project can't drop another project's review flags.
+# Declare any text moves it causes." docs/r42b_lane_rf.md has the design, the measurements and the proof.
+# THE DEFECT: a store built from the dumps holds runs of different days, and store.review_queue() returns the rows of
+# ONE run — the newest. So the build read the review rows of the newest dump's last run only (3 rows: OriginTrail 2,
+# Solana 1), and re-dumping one project changed which flags every other project had (item (5) above: Pyth).
+# THE FIX is in the loader, not here and not in the store: tests/real_dump.to_store writes each dump's rows verbatim and
+# then the review rows of THAT DUMP'S OWN LATEST RUN once more under one run id shared by every dump
+# (real_dump.LATEST_REVIEW_RUN), which is the run the store then reads. Every build of the dumps loads through it
+# (tests/shared_build, project_freeze._build, measuring_guard.build, each test's own build). The live path is
+# untouched: Jake's store never holds that run id. The build now reads 54 review rows, each project's own.
+# WHAT MOVED ON THE 18 FROZEN PROJECTS (one build before, one after, project_freeze.cells): ONE cell, text only — Pyth's
+# n/a reason is its frozen baseline's again. No value moved. The declaration of 2026-12-03 stays on record; this step
+# is appended after it, so the record ends on what the cell reads.
+# =====================================================================================================================
+declare_later_move(
+    "Pyth", "audit|A3 Revenue Buyback|Actual buyback Q0 (tokens) — observed",
+    "n/a — Data: review — COVERS 0 OF 30 DAYS — this series' history does not span the full window, so the figure is "
+    "a 0-day total under a 30-day header, not a short 30 days",
+    "R42b lane RF (Jake 2026-12-04): text only, back to the frozen baseline's text — the build reads each dump's own "
+    "latest review run (tests/real_dump.LATEST_REVIEW_RUN), so Pyth's review flag on actual_buyback_tokens "
+    "(change_threshold, its run of 2026-12-02 20:54) is read again whatever was dumped later. n/a before and after",
+    "2026-12-04")
