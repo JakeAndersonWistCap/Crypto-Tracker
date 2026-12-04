@@ -49,7 +49,21 @@ def main() -> int:
                                                 "dump_fixture.py writes; else the fixture itself)")
     ap.add_argument("--path", default=None, help="the fixture to write (default: tests/real_dump.dump_path(project), "
                                                  "i.e. fixtures/real_<project>.json)")
+    ap.add_argument("--replace-frozen-dump", action="store_true",
+                    help="replace a FROZEN project's dump anyway (every frozen cell of the project then moves and must be "
+                         "declared); without it a frozen project is refused")
     a = ap.parse_args()
+    # R42d (Jake 2026-12-04): a frozen project's dump is never replaced wholesale by accident — 2b40a51 replaced Pendle's
+    # 2026-10-13 dump with a live one and moved 238 frozen cells (and Hyperliquid's A3 rank). The same refusal as
+    # dump_fixture.py's, with an explicit override for a deliberate, declared re-freeze. New series for a frozen project
+    # go in through an append file cut to the frozen dump's range (fixtures/r42d_*.json), not a re-dump.
+    sys.path.insert(0, str(ROOT))
+    import config
+    if a.project in getattr(config, "FROZEN_PROJECTS", {}) and not a.replace_frozen_dump:
+        print(f"REFUSED: {a.project} is frozen — its dump stays exactly as it is (Jake 2026-11-16; R42d 2026-12-04). "
+              f"Add new series through an append file, or pass --replace-frozen-dump for a deliberate re-freeze whose "
+              f"moves are declared.")
+        return 2
     from real_dump import dump_path
     path = Path(a.path) if a.path else dump_path(a.project, None)
     if a.src:

@@ -56437,3 +56437,20 @@ _R42FR_WHY = {
 for _p, _cells in _R42FR_MOVES.items():
     for _k, _to in _cells.items():
         declare_later_move(_p, _k, _to, _R42FR_WHY[_p], _R42FR_DATE)
+
+# =====================================================================================================================
+# ROUND 42d — LEAD (Jake 2026-12-04: Pendle restored, exempt_dump refuses frozen dumps, Plume's placeholder lines)
+# =====================================================================================================================
+# (1) PENDLE: option A. 2b40a51 replaced Pendle's frozen 2026-10-13 dump with a live 12-04 dump (exempt_dump.py had no
+# frozen check): 238 frozen Pendle cells moved and Hyperliquid's A3 rank fell 2 -> 3. fixtures/real_pendle.json is
+# restored from 37eaa9a. Boros is wired through an append file cut to the frozen dump's range (R42d lane BO).
+# (2) exempt_dump.py now refuses a frozen project unless --replace-frozen-dump is given (a deliberate, declared re-freeze).
+# (4) PLUME (not frozen): six guard BASIS lines re-baselined — the baseline held PLACEHOLDER (probe:) bases for series
+# the old 2026-10-13 Plume dump did not hold; the live dump holds real rows. They were never data:
+GUARD_REBASELINE_RECORD[("Plume", "bases: placeholder -> real")] = {
+    "lines": ("emissions_claimed_tokens", "fees_usd_defillama", "market_share_category_usd", "market_share_pct",
+              "merkl_campaigns_plume_tokens", "plume_airdrop_claims_tokens"),
+    "why": "the baseline held probe: placeholder bases (the old Plume dump held no rows for these series); the live "
+           "re-dump (2b40a51) holds real rows — a placeholder is not data",
+    "decided": "Jake 2026-12-04 (R42d decision 4)"}
+# Plume's CP SUBSIDY COVER (52.0546 in the baseline, lost on the live dump) is NOT re-baselined: lane SC finds why.
