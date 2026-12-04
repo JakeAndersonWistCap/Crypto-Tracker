@@ -56110,3 +56110,17 @@ OPEN_QUESTIONS.append({
                   "and whether any conviction account was paid for by a publisher outside Trace Labs and its partners",
     "unblocks": "the customer-funded share of OriginTrail's staker rewards (credited holder value)",
     "decided": "Jake 2026-12-04: keep the wired 0.00148%; related, not settled"})
+
+# =====================================================================================================================
+# ROUND 42c — LANE GR (gap reports per dump)
+# =====================================================================================================================
+# Jake 2026-12-04, APPROVED: "Gap reports per dump: APPROVED. Apply the same fix as the review flags. Declare each text
+# move it causes on the frozen projects." docs/r42c_lane_gr.md has the design, the measurements and the proof.
+# THE FIX is in the loader, as R42b lane RF's: tests/real_dump.to_store writes each dump's gap rows verbatim and then the
+# gap rows of THAT DUMP'S OWN LATEST RUN once more under the shared run id (real_dump.LATEST_GAP_RUN, the same id and
+# timestamp as the review rows), so store.gap_report() reads each project's own last gap report. The build read 81 gap
+# rows (13 dumps); it now reads 116 (18 dumps: + Aethir 13, Ether.fi 1, Hyperliquid 18, Sky 2, Uniswap 1; Fluid and
+# Morpho contribute none, their latest run wrote no gap row).
+# WHAT MOVED ON THE 18 FROZEN PROJECTS (one build before, one after, project_freeze.cells): NOTHING — 0 cells changed on
+# every frozen project (and on OriginTrail and Plume). So nothing is declared here. The moves are on the audit's Gap
+# Report, Data and Coverage tabs only (the doc, section 5), which project_freeze does not freeze.

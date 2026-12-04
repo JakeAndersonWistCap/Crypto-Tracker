@@ -4,7 +4,8 @@ A dump read today is a later vintage than the 2026-10-13 dumps the frozen projec
   * its meta gets `asof_exempt`, so tests/real_dump.build_asof leaves it out and it cannot age every frozen cell;
   * its gap_report / run_log rows take the run id of the newest non-exempt dump, because the store reads the gap report
     of the LATEST run id: a newer id would drop every other dump's gap rows from the build. The original ids are kept
-    in meta.run_id_note.
+    in meta.run_id_note. Since R42c lane GR the loader no longer depends on it: it gives every dump's own latest gap
+    run one shared run id at load time (tests/real_dump.LATEST_GAP_RUN), comparing by timestamp, which this keeps.
 The review_queue rows are NOT rewritten here (R42b lane RF): the loader gives every dump's own latest review run one
 shared run id at load time (tests/real_dump.LATEST_REVIEW_RUN), exempt or not, so no dump's review flags depend on when
 another was dumped. Their timestamps (and the run log's, kept above) are what the loader compares.

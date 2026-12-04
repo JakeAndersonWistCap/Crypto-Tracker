@@ -7,8 +7,9 @@ a fresh store and run credibility_report on it, so a fix is tested against the R
 
 The rows go in verbatim (date, value, source, tier, fetched_at; review-queue flags too), with no validation, so the
 store the build reads is the one Jake's run read. The as-of date is the dump's. One addition (R42b, LATEST_REVIEW_RUN
-below): the review rows of the dump's own latest run go in once more under a run id every dump shares, so a store built
-from dumps of different days reads each project's own last flags.
+below; R42c, the gap rows the same way): the review rows and the gap rows of the dump's own latest run go in once more
+under a run id every dump shares, so a store built from dumps of different days reads each project's own last flags and
+its own last gap report.
 """
 from __future__ import annotations
 
@@ -81,21 +82,48 @@ LATEST_REVIEW_RUN = "DUMP-LATEST-RUN"
 LATEST_REVIEW_TS = "2199-12-31T23:59:59Z"                  # after any run a dump can hold: the store reads the newest
 
 
-def latest_run_review(payload: dict) -> list[dict]:
-    """The review rows of the dump's own latest run, as dumped ([] when its latest run raised none)."""
-    rq = [r for r in payload.get("review_queue") or [] if r.get("run_id") and r.get("ts")]
-    if not rq:
+# R42c LANE GR (Jake 2026-12-04: "Gap reports per dump: APPROVED. Apply the same fix as the review flags"). THE GAP
+# REPORT OF A STORE BUILT FROM DUMPS IS EACH DUMP'S OWN LATEST RUN, by the same rule and under the same shared run id and
+# timestamp as the review rows above. store.Store.gap_report() returns the rows of ONE run id, the newest. A dump holds
+# the project's gap rows of the latest run that wrote any (dump_fixture.py); exempt_dump.py gave the later dumps' rows
+# the vintage's run id so they would share the newest id, but 7 dumps of the vintage hold rows of the 12:13 and 16:19
+# runs (Aethir, Ether.fi, Fluid, Hyperliquid, Morpho, Sky, Uniswap) and none of them was read. Now each dump contributes
+# its own latest run's gap rows, whatever any other dump holds. A run writes its gap rows last (token_metrics: record_fetch
+# for every line, record_review, then record_gaps), so a run-log line stamped later than the gap rows is a later run that
+# wrote none for the project: it then contributes none (Fluid and Morpho: their 16:19 run logged their lines and wrote no
+# gap row). Nothing outside a dump's own run history reads a gap row's run id as a date (store.py reads the gap report
+# of one run only; run_triage / check_offline_items read Jake's store), so a copy is used as for the review rows: the
+# dumped rows stay verbatim.
+LATEST_GAP_RUN, LATEST_GAP_TS = LATEST_REVIEW_RUN, LATEST_REVIEW_TS
+
+
+def latest_run_rows(payload: dict, table: str) -> list[dict]:
+    """The rows of `table` (review_queue or gap_report) of the dump's own latest run, as dumped ([] when its latest run
+    wrote none)."""
+    rows = [r for r in payload.get(table) or [] if r.get("run_id") and r.get("ts")]
+    if not rows:
         return []
     # the newest row; the later one in the dump on a tie, as store.latest_run_id breaks it (insert order)
-    _i, newest = max(enumerate(rq), key=lambda ir: (str(ir[1]["ts"]), ir[0]))
+    _i, newest = max(enumerate(rows), key=lambda ir: (str(ir[1]["ts"]), ir[0]))
     if any(str(r.get("ts") or "") > str(newest["ts"]) for r in payload.get("run_log") or []):
         return []
-    return [r for r in rq if r["run_id"] == newest["run_id"]]
+    return [r for r in rows if r["run_id"] == newest["run_id"]]
+
+
+def latest_run_review(payload: dict) -> list[dict]:
+    """The review rows of the dump's own latest run, as dumped ([] when its latest run raised none)."""
+    return latest_run_rows(payload, "review_queue")
+
+
+def latest_run_gaps(payload: dict) -> list[dict]:
+    """The gap rows of the dump's own latest run, as dumped ([] when its latest run wrote none) — R42c lane GR."""
+    return latest_run_rows(payload, "gap_report")
 
 
 def to_store(payload: dict, db: Path) -> None:
-    """Write the dump's rows into a fresh metrics.db at `db`, verbatim — and the review rows of the dump's own latest
-    run once more under LATEST_REVIEW_RUN (R42b, above), the run store.review_queue() then reads."""
+    """Write the dump's rows into a fresh metrics.db at `db`, verbatim — and the review rows and the gap rows of the
+    dump's own latest run once more under LATEST_REVIEW_RUN (R42b, R42c above), the run store.review_queue() and
+    store.gap_report() then read."""
     import store as sm
     sm.Store(db).close()                                   # the schema
     project = payload["meta"]["project"]
@@ -115,6 +143,8 @@ def to_store(payload: dict, db: Path) -> None:
             rows = list(payload.get(table) or [])
             if table == "review_queue":
                 rows += [dict(r, run_id=LATEST_REVIEW_RUN, ts=LATEST_REVIEW_TS) for r in latest_run_review(payload)]
+            if table == "gap_report":
+                rows += [dict(r, run_id=LATEST_GAP_RUN, ts=LATEST_GAP_TS) for r in latest_run_gaps(payload)]
             if not rows:
                 continue
             cols = [c[1] for c in con.execute(f"PRAGMA table_info({table})").fetchall()]
