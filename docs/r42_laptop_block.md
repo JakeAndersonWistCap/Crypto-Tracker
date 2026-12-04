@@ -226,6 +226,39 @@ python -c "import json; p=json.load(open('fixtures/real_plume.json', encoding='u
 git add fixtures/real_plume.json
 git commit -m "R42c: Plume re-dumped live after the deposits history (api.nest.credit tvl-history)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QjjkAGRRivLFCp5XzjAxYs"
 git push origin claude/post-freeze
+
+# ---- R42c lane AE: Aerodrome's epoch scan (added 2026-12-04; pull first) ----
+git pull origin claude/post-freeze
+# AE1. READ-ONLY: how much of the 2026-11-26 epoch's saved log scan your cache holds, and the tier's run-log lines since 12-03
+@'
+import json, sqlite3
+from fetch import aero_v3
+from fetch.logcache import LogCache, stream_id
+st = json.load(open("aero_migration.json", encoding="utf-8"))
+f, dep, cr = st["voting_rewards_factory"].lower(), int(st["deploy_block"]), aero_v3.topic0("VotingRewardsCreated")
+lc = LogCache()
+fac = lc.load(stream_id("base", f, [cr], dep))
+print("factory scan to", fac["scanned_to"], "managers", len(fac["events"]))
+b0, b1 = 62_304_122, 65_328_121          # the 2026-11-26 epoch (Base blocks, from the run_log)
+m = sorted({"0x" + e["topics"][2][-40:] for e in fac["events"] if e["blockNumber"] <= b1})
+g = [m[i:i + 10] for i in range(0, len(m), 10)]
+nf = aero_v3.topic0("NotifyFeesAmount")
+done, full = 0, 0
+for grp in g:
+    s = lc.load(stream_id("base", ",".join(grp), [nf], b0))["scanned_to"]
+    done += 0 if s is None else max(0, min(s, b1) - b0 + 1)
+    full += s is not None and s >= b1
+print(f"epoch 2026-11-26: {len(m)} managers, {len(g)} groups, {full} complete, {done / max(1, len(g) * (b1 - b0 + 1)):.1%} scanned")
+try:
+    c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+    for r in c.execute("SELECT ts, status, substr(message, 1, 260) FROM run_log WHERE source='aero_v3_epoch' AND ts >= '2026-12-03' ORDER BY ts"):
+        print(r)
+except sqlite3.Error as e:
+    print("store:", e)
+'@ | python -
+# AE2. THE FILL: the same saved scan, continued with the backfill's 30 minutes (waits up to 60 min for a run holding the store)
+python archive_backfill.py --run --project Aerodrome --budget-min 30 --wait 60 2>&1 | Tee-Object logs\r42c_aero_epoch.txt
+Select-String -Path logs\r42c_aero_epoch.txt -Pattern 'voter epoch'
 ```
 
 ## What each step should print
@@ -281,5 +314,11 @@ Each lane's document has the full expected output. The short version:
   - Stop and paste it back on `NOT READ`, `not the snapshot's measuring point`, `REFUSED`, or any other `NOT WRITTEN` line. An `overlap <day>: stored snapshot ... vs history ...` line is information: the snapshot row stays as read.
 - **PH2.** `all (570, '2025-05-14', '<today>')`. Two `by source` lines: `('scrape:api.nest.credit', 1, <PL2's day>, <PL2's day>)` and `('scrape:api.nest.credit:archive', 569, '2025-05-14', '2026-12-03')`. Then `2026-10-13 (190800550.3, 'scrape:api.nest.credit:archive')`.
 - **PH3.** `wrote dumps\real_plume.json ...` and `... marked asof_exempt ...` as in PL6. The check prints `2026-12-04 True 401 2025-10-30 2026-12-04 [190800550.3]` if dumped on 2026-12-04: the dump keeps 400 days, so the deposits start 400 days before the dump (400 history rows plus the snapshot). The commit carries `fixtures/real_plume.json` only. If `exempt_dump.py` prints REFUSED, don't commit; paste it back. Detail: `docs/r42c_lane_ph.md`.
+
+
+**R42c lane AE (added 2026-12-04)**
+
+- **AE1.** `factory scan to <a block of 12-03 or later> managers 321` (or a few more), then `epoch 2026-11-26: 321 managers, 33 groups, <k> complete, <p>% scanned`, then the run-log lines. A failed line now reads `... in manager group <g> of 33 (groups 1-<g-1> complete; group <g> at block X of 65,328,121): <p>% of the scan is saved ...`. A later line at a lower block in a later group is progress. `factory scan to None` means this cache never ran the epoch tier; AE2 then starts the scan from the beginning. AE1 reads nothing from the network and writes nothing.
+- **AE2.** `Aerodrome voter epochs Aerodrome: 6 row(s) written over 1 epoch(s)`: the 2026-11-26 epoch, `voter_rewards_onchain_usd` about $1,342,823 (fees about $1,327,463, bribes about $15,360). The 2026-12-03 epoch is not complete before 2026-12-10, so it is not read today. If a daily run already stored 11-26, AE2 prints `0 row(s) written over 0 epoch(s)` and AE1's run-log shows the `ok` line instead. Exit 75 or 76 after the wait means a run still holds the store: run AE2 again when it ends. A line `voter epoch 2026-11-26: its log scan ... is complete and saved, but its prices could not be read (...)` means coins.llama.fi refused: nothing is lost, run AE2 again after the wait it names. Detail: `docs/r42c_lane_ae.md`.
 
 Kill any process by its PID only.
