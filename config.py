@@ -56776,3 +56776,37 @@ FROZEN_PROJECTS["OriginTrail"] = {
     "why": "the freeze (Jake 2026-12-04; OriginTrail on its re-dump 8ce1ef7): guard 0 violations; the full gate on "
            "a0b7760 had no OriginTrail failure"}
 FROZEN_MOVES.setdefault("OriginTrail", {})
+
+# =====================================================================================================================
+# ROUND 42f — LANE FF (float on each dump's own day)
+# =====================================================================================================================
+# The float's code change is in free_float.views (Jake 2026-12-04, option 2): no config. This block holds (1) Plume's
+# price reference and (2) OriginTrail's declared moves from that change. docs/r42f_lane_ff.md.
+_R42FF = "R42f lane FF (Jake 2026-12-04)"
+
+# (1) PLUME'S PRICE REFERENCE (Jake 2026-12-04, item 4: "name exactly what is missing ... and which existing source can
+# fill it. No new methods"). Plume's SUBSIDY COVER is CHECK (inputs) on the fixture build because its only price
+# reference, the on-chain PLUME/WETH pool (price_usd_onchain, fetch/price_onchain.py), holds 00:00 points only from
+# 2026-11-18 (it reads the last 30 days on a first read, a week after): no completed day on or before the build's as-of
+# (2026-10-13) holds both price_usd and a reference. The existing Coinbase reader (fetch/xref.py, tier xref) fills it:
+# Coinbase Exchange lists PLUME-USD (GET /products/PLUME-USD, read 2026-12-04: status online), and its first read takes
+# history_days (100) of daily candles, which reaches back past 2026-10-13. SAME TOKEN, checked 2026-12-04: the daily OPEN
+# against CoinGecko's price_usd on the Plume dump, 106 days 2026-08-20..12-03: median gap 0.09%, worst 0.61%, none over
+# the row's 2% tolerance (2026-10-13: 0.02114 vs 0.021116). A declared product, not a guessed one (the rule above).
+CREDIBILITY_XREF["coinbase_product"]["Plume"] = "PLUME-USD"
+
+# (2) ORIGINTRAIL'S DECLARED MOVES (frozen since 2026-12-04; Jake 2026-12-04, item 2: "Expected: Plume and OriginTrail
+# only, with OriginTrail's moves declared"). free_float.views now carries a float that FORMS on the build's as-of
+# (2026-10-13) on to circulating's own last day, so it reads the same day as CP circulating. OriginTrail's re-dump is
+# as-of exempt and its circulating runs past the as-of: its float and staked leg now read that day. The build at d8decba
+# and after, all 31 projects (docs/r42f_lane_ff.md): Plume 16 cells (not frozen), OriginTrail these 5, no other project.
+_R42FF_OT_WHY = (_R42FF + ", option 2: the free float reads the same day as its own circulating — formed on the build's "
+                 "as-of, so carried on to circulating's last day on the as-of-exempt dump (free_float.views)")
+for _k, _to in (
+        ("audit|CP Comparability|FREE FLOAT (tokens) = circulating − staked/locked/earning − issuer/foundation/treasury "
+         "holdings − held buybacks — the one series every tab reads (free_float_tokens, R20)", 351800785.0),
+        ("audit|CP Comparability|Free float ÷ circulating", 0.786544025),
+        ("audit|CP Comparability|Staked / locked inside circulating (tokens)", 95473332.7),
+        ("reader|A2 Coordination|Free float (tokens)", 351800785.0),
+        ("reader|A2 Coordination|Free float market cap", 76253299.3)):
+    declare_later_move("OriginTrail", _k, _to, _R42FF_OT_WHY, "2026-12-04")
