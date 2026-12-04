@@ -56195,3 +56195,245 @@ R42C_PLUME = {"decided": _R42PH_DECIDED, "doc": "docs/r42c_lane_ph.md",
 # WHAT MOVED ON THE 18 FROZEN PROJECTS (one build before, one after, project_freeze.cells): NOTHING — 0 cells changed on
 # every frozen project (and on OriginTrail and Plume). So nothing is declared here. The moves are on the audit's Gap
 # Report, Data and Coverage tabs only (the doc, section 5), which project_freeze does not freeze.
+
+
+# =====================================================================================================================
+# ROUND 42c — LANE FR (fees: all business legs)
+# Jake 2026-12-04 (binding): "a project's fees are all the fees its businesses collect, even when it runs more than one
+# business. Every fees cell (Business 'Fees, last 90 days', Fees ÷ FDV, the Fees Δ columns, Master and A-tab fee cells)
+# reads the sum of all legs, with each leg kept as its own series, the way Plume is now built." docs/r42c_lane_fr.md has
+# the 20-project survey, NEAR's before / after, every declared move, the gaps and the laptop lines.
+# THE TEMPLATE IS PLUME'S (R42b lane PL): one summed line, its legs kept as their own series, and MASTER_FEES_OVERRIDE +
+# METRIC_ALIASES so every fee cell of the row reads the line (G13 2, one definition per project). Revenue and holder
+# revenue are NOT changed here (their own rules). Netting Jake decided stays (Ether.fi: parent fees less the Cash
+# cashback, R14 decision 3 / R15 — FEES_NET): the rule is about legs left OUT, not about netting.
+# WIRED (stored legs left out of the fees line before this block):
+#   NEAR       gas (fees_usd, DefiLlama 'near') + NEAR Intents gross fees (intents_fees_usd, DefiLlama 'near-intents')
+#              = fees_total_usd (FEES_TOTAL since R1, until now on the S13 FEES line, the payout ratio and Flows only)
+#   CHAINLINK  the fee aggregator core (fees_usd = DefiLlama 'chainlink' parent = Staking/aggregator + Requests, P3-3a)
+#              + the lines that bypass it: CCIP 1.2/1.5, VRF v2.5, Automation v2.3 premium (fetch/chainlink_fees.py)
+#              = customer_revenue_usd (customer_revenue_components, Jake 2026-10-05 / P4-Q1: Requests once, inside the
+#              core; CCIP 1.6/2.0 never a separate line) — until now on S13 FEES and A2 only
+# FOUND, NOT WIRED (docs/r42c_lane_fr.md § 2):
+#   PENDLE Boros (boros_fees_usd, DefiLlama 'boros') is stored and out of the live fees line (fees_usd = Pendle's own
+#          epoch fees / DefiLlama 'pendle-v2', D3-5a / D4-5). NOT wired here because the committed Pendle dump
+#          (fixtures/real_pendle.json, dumped 2026-10-13, before D3-5a) holds fees_usd from the PARENT 'pendle' = V2 +
+#          Boros: summing boros_fees_usd on the dumps would count Boros twice in every frozen Pendle fee cell. Needs
+#          Jake: re-dump Pendle first, then the lines under (3).
+#   GAPS (no stored series; no reader built): R42C_FR_NOT_WIRED below.
+# =====================================================================================================================
+_R42FR_DECIDED = "Jake 2026-12-04 (R42c lane FR: a project's fees are all the fees its businesses collect)"
+_R42FR_DATE = "2026-12-04"
+
+# (1) NEAR — THE FEES LINE IS GAS + NEAR INTENTS ON EVERY FEE CELL (Jake overrides R1's split, which kept Master's and
+# the A-tabs' "Fees Q0", Fees ÷ FDV and the Fees Δ columns on gas and showed the total only on the S13 line, the gross
+# payout ratio and Flows). FEES_TOTAL["Near"] is unchanged: fees_total_usd holds a day only where BOTH legs hold a row.
+# FEES ÷ ISSUANCE follows the line (G13 2 names it among the cells one definition covers, as World Mobile's).
+# FEE PER TRANSACTION STAYS ON THE GAS: it divides fees and transactions of ONE layer (D, Jake 2026-10-05) — an Intents
+# fee is charged on a swap's notional by the protocol and the front ends, not paid as gas by a NEAR transaction — so the
+# cell reads fees_usd under its own name (FEE_CELLS_OWN_SERIES, build_workbook._own_series). SUBSIDY COVER is not a fee
+# cell on NEAR: its numerator is revenue from every stream (SUBSIDY_REVENUE_METRIC["Near"] = revenue_total_usd, R11.5),
+# unchanged. NEAR's chain-fee market share (market_share_2_*: gas among 13 chains) is a chain-fee peer comparison and
+# stays gas.
+MASTER_FEES_OVERRIDE["Near"] = ("fees_total_usd", "gas + NEAR Intents")
+METRIC_ALIASES[("Near", "fees_usd")] = "fees_total_usd"
+# A4'S BURN MECHANISM STAYS ON THE GAS TOO — "Burn as share of fees (measured)", "Fees required for crossover" and
+# "Governance lever": NEAR's burn is a rule on gas ("GAS BURN ONLY, and nothing to do with Intents", config Near
+# burn_split), and the block's other cells already read the gas (the documented share's base and the implied burn:
+# fees_base_day_priced_tokens, built from fees_usd's own rows). On the line the measured share would read 1.4% beside a
+# documented 100% of gas, and the crossover would be priced at a share the row does not show. A Jake decision is named
+# in docs/r42c_lane_fr.md (all three on the line instead: 1.4% / $7.07B / 1.36 on the dumps).
+FEE_CELLS_OWN_SERIES = {"Near": {
+    "fee_per_tx": "fee per transaction divides the chain's GAS (fees_usd, DefiLlama 'near') by its transactions — one "
+                  "layer (D, 2026-10-05); NEAR Intents fees are not gas of a NEAR transaction (R42c lane FR)",
+    "burn_share": "A4's burn mechanism (measured burn share, fees required for crossover, governance lever) is on the "
+                  "GAS, the base of the documented share (burn_split: gas burn only; Intents fees are bought back and "
+                  "held, not burned) (R42c lane FR)"}}
+
+# (2) CHAINLINK — THE FEES LINE IS EVERY SERVICE: customer_revenue_usd (the aggregator core + the three bypass lines,
+# each its own stored series; a day only where the core and every line hold a row — build_workbook.
+# _customer_revenue_views). Master's and the A-tabs' fee cells read it, labelled on the number. Revenue (A3's buyback
+# base: LINK into the Reserve) is NOT changed: the bypass lines pay node operators, not the Reserve.
+MASTER_FEES_OVERRIDE["Chainlink"] = ("customer_revenue_usd",
+                                     "every service: aggregator + requests + CCIP 1.2/1.5 + VRF + Automation")
+METRIC_ALIASES[("Chainlink", "fees_usd")] = "customer_revenue_usd"
+
+# (3) PENDLE — READY, NOT APPLIED (see the banner). After Pendle is re-dumped on the pendle-v2 basis:
+#   FEES_TOTAL["Pendle"] = ("fees_usd", "boros_fees_usd"); add "Pendle" to METRICS["fees_total_usd"]["only_projects"];
+#   MASTER_FEES_OVERRIDE["Pendle"] = ("fees_total_usd", "Pendle V2 + Boros"); METRIC_ALIASES[("Pendle", "fees_usd")] =
+#   "fees_total_usd"; REVENUE_SPLIT["Pendle"]["fees"]["metric"] = "fees_total_usd" with S13_COMPONENTS legs V2 / Boros;
+#   then declare the moves. Pendle's Δ columns read COMPARISON_BASIS fees_usd_defillama (P2c-6): that basis needs the
+#   Boros leg too (a Jake decision with the wiring).
+R42C_FR_NOT_WIRED = {
+    ("Pendle", "boros_fees_usd"): "stored; out of the live fees line; the committed dump's fees_usd is the 'pendle' "
+                                  "parent (V2 + Boros), so summing it there counts Boros twice — re-dump first",
+    ("Near", "near-perps"): "GAP — no stored series; likely source DefiLlama 'near-perps' dailyFees (builder-code fees on "
+                            "Hyperliquid perps, under parent#near-protocol, from 2026-06-08) as a component slug",
+    ("Hyperliquid", "hyperliquid-l1"): "GAP — HyperEVM gas stored only in HYPE (hyperevm_base/priority_fees_tokens_asxn, "
+                                       "ASXN tier-3 cross-check); likely source DefiLlama 'hyperliquid-l1' dailyFees "
+                                       "(not under parent#hyperliquid) as a component slug",
+    ("Uniswap", "unichain"): "GAP — no stored series; likely source DefiLlama 'unichain' dailyFees (85% of sequencer and "
+                             "base fees go to the Net Fee Splitter; the UNI burn under UNIfication)",
+    ("Ethereum", "blob fees"): "GAP — Blockscout txnsFee is base + priority; no blob-fee series is stored; likely source "
+                               "Blockscout / blobscan blob-fee stats (DefiLlama 'ethereum' includes blobs)",
+    ("World Mobile", "telecom revenue"): "GAP — no daily source (R41 lead); DefiLlama 'world-mobile-token' is the same "
+                                         "chain gas as own_chain_fees_usd, not a second leg",
+}
+
+# (4) THE DECLARED MOVES (FROZEN projects): every cell of NEAR's and Chainlink's rows that moves on the 15-dump build
+# (as of 2026-10-13), each to the value it now reads — built at head 8d72c75 and after this block, read with
+# project_freeze.cells (docs/r42c_lane_fr.md § 1 and § 3). No other frozen project's cell moves; no rank moves.
+_R42FR_MOVES = {
+    'Chainlink': {
+        'audit|A3 Revenue Buyback|Fees Q0 ($)':
+            15229630.1,
+        'audit|A3 Revenue Buyback|Fees ÷ FDV (annualised)':
+            0.0048345712,
+        'audit|CP Comparability|Payout ratio — gross = credited holder value ÷ fees':
+            0.943517706,
+        'audit|CP Comparability|Supplier payout, fees only = (fees − revenue) ÷ fees, per covered day':
+            0.0486327671,
+        'audit|Master|Fees Q0 ($)':
+            15229630.1,
+        'audit|Master|Fees ÷ FDV (annualised)':
+            0.0048345712,
+        'audit|Master|Fees Δ30d':
+            -0.0163072073,
+        'audit|Master|Fees Δ3m':
+            0.0555640947,
+        'audit|Master|Fees Δ6m':
+            -0.0283713592,
+        'audit|Master|Fees Δ9m':
+            -0.0401489989,
+        'audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▲ · +7%/yr (4Q) · 3/4 improved · QoQ -31.9%',
+        'audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -9%/yr (4Q) · 2/4 improved · QoQ +4.4%',
+        'reader|A3 Revenue Buyback|Fees ÷ FDV, a year':
+            0.0048345712,
+        'reader|A3 Revenue Buyback|Fees, last 90 days':
+            15229630.1,
+        'reader|Business|Fees, last 90 days':
+            15229630.1,
+        'reader|Comparison|Fees ÷ FDV, a year':
+            0.0048345712,
+    },
+    'Near': {
+        'audit|A1 Infrastructure|Circulating supply (used, tokens)':
+            1.60654135,
+        "audit|A1 Infrastructure|Detail — Community staking pool rate (communityBase emission ÷ community principal; the blend's community leg)":
+            0.562901898,
+        'audit|A1 Infrastructure|Detail — NEAR still UNVESTED in lockup contracts (tokens, latest; out of circulating where idle, off the float where staked)':
+            1.05215468,
+        'audit|A1 Infrastructure|FEES ÷ ISSUANCE (x) — key ratio':
+            0.733953176,
+        'audit|A1 Infrastructure|Fees Q0 ($)':
+            15716155.0,
+        'audit|A1 Infrastructure|Fees ÷ issuance at Q1 (−3m window)':
+            0.638359209,
+        'audit|A1 Infrastructure|Fees ÷ issuance at Q2 (−6m)':
+            1.20402237,
+        'audit|A1 Infrastructure|Fees ÷ issuance at Q3 (−9m)':
+            0.921918772,
+        'audit|A1 Infrastructure|Fees Δ30d':
+            0.721394074,
+        'audit|A1 Infrastructure|Fees Δ3m':
+            0.683570729,
+        'audit|A1 Infrastructure|Fees Δ6m':
+            0.327532597,
+        'audit|A1 Infrastructure|Fees Δ9m':
+            0.00137048862,
+        'audit|A1 Infrastructure|Market cap ($)':
+            1.02986306,
+        'audit|A1 Infrastructure|Price — spot ($)':
+            0.977014793,
+        'audit|A1 Infrastructure|Symbol':
+            1.3866165,
+        'audit|A1 Infrastructure|TOTAL YIELD — stakers = validator staking yield − net inflation − issuer releases (annual; rewards and foundation releases paid from issuer reserves count)':
+            0.641862327,
+        'audit|A1 Infrastructure|Total yield — non-stakers = − (net inflation + issuer releases) (annual)':
+            0.869764603,
+        'audit|A1 Infrastructure|Trend — a1_fees_issuance (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -41%/yr (4Q) · 3/4 improved · QoQ +15.0%',
+        'audit|A1 Infrastructure|Trend — a1_total_yield_holders (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            0.526914793,
+        'audit|A1 Infrastructure|Trend — a1_total_yield_stakers (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            0.812969656,
+        'audit|A1 Infrastructure|Trend — a1_validator_yield (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            0.626755558,
+        'audit|A1 Infrastructure|VALIDATOR STAKING YIELD (annual) — securing the chain, NOT a protocol revenue share':
+            0.91479757,
+        'audit|A3 Revenue Buyback|Fees Q0 ($)':
+            15716155.0,
+        'audit|A3 Revenue Buyback|Fees ÷ FDV (annualised)':
+            0.00973767588,
+        'audit|A4 Permanent Burn|Fees Q0 ($)':
+            15716155.0,
+        'audit|CP Comparability|BUSINESS 3 — core usage (a stock: now; a flow: Q0 annualised over its covered days)':
+            64453894.1,
+        'audit|CP Comparability|Trend — cp_business_3 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -9%/yr (4Q) · 2/4 improved · QoQ +68.4%',
+        'audit|Master|Fees Q0 ($)':
+            15716155.0,
+        'audit|Master|Fees ÷ FDV (annualised)':
+            0.00973767588,
+        "audit|Master|Fees ÷ issuance ($, Q0; issuance at each day's price)":
+            0.733953176,
+        'audit|Master|Fees Δ30d':
+            0.721394074,
+        'audit|Master|Fees Δ3m':
+            0.683570729,
+        'audit|Master|Fees Δ6m':
+            0.327532597,
+        'audit|Master|Fees Δ9m':
+            0.00137048862,
+        'audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -79%/yr (4Q) · 1/4 improved · QoQ -33.5%',
+        'audit|Master|Trend — master_fees_issuance_q0_issuance_at_each_day_s_price (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -41%/yr (4Q) · 3/4 improved · QoQ +15.0%',
+        'audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+            '▼ · -10%/yr (4Q) · 2/4 improved · QoQ +66.5%',
+        'reader|A1 Infrastructure|Fees ÷ FDV, a year':
+            0.00973767588,
+        'reader|A1 Infrastructure|Fees ÷ issuance, Q0 (interim)':
+            0.733953176,
+        'reader|A1 Infrastructure|Fees ÷ issuance, latest':
+            0.733953176,
+        'reader|A1 Infrastructure|Fees ÷ issuance, qtr change':
+            0.149749491,
+        'reader|A1 Infrastructure|Fees ÷ issuance, −1 qtr':
+            0.638359209,
+        'reader|A1 Infrastructure|Fees ÷ issuance, −2 qtrs':
+            1.20402237,
+        'reader|A1 Infrastructure|Fees ÷ issuance, −3 qtrs':
+            0.921918772,
+        'reader|A1 Infrastructure|Fees, last 90 days':
+            15716155.0,
+        'reader|A3 Revenue Buyback|Fees ÷ FDV, a year':
+            0.00973767588,
+        'reader|A3 Revenue Buyback|Fees, last 90 days':
+            15716155.0,
+        'reader|A4 Permanent Burn|Fees ÷ FDV, a year':
+            0.00973767588,
+        'reader|A4 Permanent Burn|Fees, last 90 days':
+            15716155.0,
+        'reader|Business|Fees, last 90 days':
+            15716155.0,
+        'reader|Comparison|Fees ÷ FDV, a year':
+            0.00973767588,
+    },
+}
+_R42FR_WHY = {
+    "Near": "R42c lane FR (" + _R42FR_DECIDED + "): NEAR's fees line is gas + NEAR Intents (fees_total_usd = fees_usd + "
+            "intents_fees_usd, legs kept) on every fee cell — Master / A-tab / reader Fees Q0, Fees ÷ FDV, Fees ÷ "
+            "issuance (its quarters, the monthly block and the trend), the Fees Δ columns, the fee trends and CP "
+            "BUSINESS 3 (fees annualised); was gas only (R1). Fee per transaction and A4's burn mechanism stay on the "
+            "gas (FEE_CELLS_OWN_SERIES). No rank moves",
+    "Chainlink": "R42c lane FR (" + _R42FR_DECIDED + "): Chainlink's fees line is every service, customer_revenue_usd "
+                 "(the fee aggregator core with Direct Requests inside + CCIP 1.2/1.5 + VRF v2.5 + Automation v2.3 "
+                 "premium, legs kept) on every fee cell — Master / A3 / reader Fees Q0, Fees ÷ FDV, the Fees Δ columns, "
+                 "the fee trends, the gross payout ratio and the fees-only supplier payout; was the aggregator core "
+                 "alone (fees_usd). A2's leg cells keep their legs. No rank moves"}
+for _p, _cells in _R42FR_MOVES.items():
+    for _k, _to in _cells.items():
+        declare_later_move(_p, _k, _to, _R42FR_WHY[_p], _R42FR_DATE)
