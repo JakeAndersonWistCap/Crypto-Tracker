@@ -1,6 +1,6 @@
 # R42 laptop block
 
-Run this in PowerShell 5.1 from the repo root, in order. It is one block: the OriginTrail fills that finish the freeze, the R42 checks, and the R42b steps added on 2026-12-04 (U1, U2 and Plume's PL1 to PL6), then the R42c steps (Plume's PH1 to PH3, at the very end). The read-only checks come first (R1 to R11); the fills and long steps follow (L1 to L6). If you already ran R1 to L6, pull and run from the R42b marker; if you already ran PL6, pull and run from the R42c marker. If a line prints something other than what is listed below, stop and paste it back.
+Run this in PowerShell 5.1 from the repo root, in order. It is one block: the OriginTrail fills that finish the freeze, the R42 checks, and the R42b steps added on 2026-12-04 (U1, U2 and Plume's PL1 to PL6), then the R42c steps (Plume's PH1 to PH3, at the very end). The read-only checks come first (R1 to R11); the fills and long steps follow (L1 to L6). If you already ran R1 to L6, pull and run from the R42b marker; if you already ran PL6, pull and run from the R42c marker. If a line prints something other than what is listed below, stop and paste it back. Every write step carries `--wait 60`: if the scheduled daily run holds the store, the step waits up to 60 minutes for it instead of exiting 76 (STORE LOCKED). If a write step still prints STORE LOCKED, stop: do not dump or commit, because the dump would be taken without the fill (as 1dbfeb4 and 29b4c63 were on 2026-12-04).
 
 ```powershell
 git checkout claude/post-freeze
@@ -100,9 +100,9 @@ print("circulating days missing 2026-09-11..10-26:", len(miss))
 python archive_backfill.py --project OriginTrail
 # ---- FILLS AND LONG STEPS ----
 # L1. OriginTrail circulating catch-up (one CoinGecko call)
-python token_metrics.py --catch-up --project OriginTrail --catch-up-days 60
+python token_metrics.py --catch-up --project OriginTrail --catch-up-days 60 --wait 60
 # L2. OriginTrail locked-token backfill (LONG, up to ~30 minutes)
-python archive_backfill.py --run --project OriginTrail --budget-min 40
+python archive_backfill.py --run --project OriginTrail --budget-min 40 --wait 60
 # L3. OriginTrail: the check after both fills (read-only)
 @'
 import sqlite3, datetime as dt
@@ -125,10 +125,10 @@ print("2026-10-13 locked", round(lk["2026-10-13"], 2), "circulating", round(ci["
       "free float", round(ci["2026-10-13"] - lk["2026-10-13"], 2))
 '@ | python -
 # L4. Aerodrome: fill the 2026-11-26 epoch (LONG)
-python archive_backfill.py --run --project Aerodrome --budget-min 30 | Out-File -Encoding utf8 logs\r42_aero_backfill.txt
+python archive_backfill.py --run --project Aerodrome --budget-min 30 --wait 60 | Out-File -Encoding utf8 logs\r42_aero_backfill.txt
 Select-String -Path logs\r42_aero_backfill.txt -Pattern 'voter epochs|voter epoch'
 # L5. the daily run and rebuild (LONG), then done_check
-python token_metrics.py
+python token_metrics.py --wait 60
 python done_check.py --verbose > logs\done.txt
 type logs\done.txt
 # L6. OriginTrail re-dump, its check, commit and push
@@ -160,7 +160,7 @@ for m in ("fees_native_tokens", "tvl_usd", "rwa_defillama_usd", "vault_fees_usd"
 '@ | python -
 
 # PL2. THE RUN: Plume only. The first read of the three plume-vaults series stores 455 days of history.
-python token_metrics.py --project Plume 2>&1 | Tee-Object logs\r42b_plume_run.txt | Select-Object -Last 15
+python token_metrics.py --project Plume --wait 60 2>&1 | Tee-Object logs\r42b_plume_run.txt | Select-Object -Last 15
 
 # PL3. READ-ONLY: what the run stored
 @'
@@ -206,7 +206,7 @@ git push origin claude/post-freeze
 # ---- R42c (added 2026-12-04; if you already ran PL1-PL6, pull and run from here) ----
 git pull origin claude/post-freeze
 # PH1. THE DEPOSITS HISTORY: Plume's own vault API, keyless, robots checked. Plume's deposits pass only, no archive read.
-python archive_backfill.py --run --project Plume --deposits-only 2>&1 | Tee-Object logs\r42c_plume_deposits.txt
+python archive_backfill.py --run --project Plume --deposits-only --wait 60 2>&1 | Tee-Object logs\r42c_plume_deposits.txt
 
 # PH2. READ-ONLY: what PH1 stored
 @'
