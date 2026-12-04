@@ -1245,7 +1245,7 @@ Basis: mining rewards to station operators are supply-side incentives (b); relea
 | paid to holders, not bought | **NO SERIES** |
 | holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |
 
-Funding: revenue (the default: the programme documented base)
+Funding: 2026-09-04..2026-12-03 revenue: R42 on-chain trace of Q0 (2026-09-04..12-03): the burned GEOD is BOUGHT — Solana 6,335,001 (66%) from a wallet fed by Raydium CLMM / Orca Whirlpool swaps; Polygon 3,225,000 (34%) from a hot wallet fed from exchange routes (Gate.io); none from GEODNET's treasury wallets. The Q0 unlock (Ecosystem 7.5M + Vendor 1.95M) went to a Safe owner and over the bridge to Solana, not to a burner — near-equal to the burn by coincidence. Funding currency: company-stated (80% of data revenue), not readable on chain
 
 ### Aethir
 
@@ -1291,7 +1291,7 @@ Funding: revenue (the default: the programme documented base)
 | out of circulating | retirement (bought, burned + held) | `retired_buyback_tokens` |
 | out of circulating | burn (every burn) | **NO SERIES** |
 
-Basis: MIP-009 staker inflation (stSYRUP) is (a) — ended by MIP-019 (Nov 2025); Drips (b) paid SYRUP out of syrupDrip 0x509712F3… and stopped accruing 2025-12-31 (final claims to 2026-02-18, maple-docs drips-rewards.md) — drips_rewards_tokens (round 3 W4); Merkl incentives are partner-funded (Maple funded 8,398 syrupUSDC, no SYRUP campaigns)
+Basis: MIP-009 staker inflation (stSYRUP) is (a) — ended by MIP-019 (Nov 2025); Drips (b) paid SYRUP out of syrupDrip 0x509712F3… and stopped accruing 2025-12-31 (final claims to 2026-02-18, maple-docs drips-rewards.md) — drips_rewards_tokens (round 3 W4); Merkl incentives are partner-funded (Maple funded 8,398 syrupUSDC, no SYRUP campaigns); SYRUP MINTS (MIP-009/010 recapitalization, config.ISSUER_MINTS) are NOT dilution when minted: each claim lands in MapleTreasury 0xa9466EaB… and moves on to the daoMultisig 0xd6d4Bcde… — both out of circulating — so it counts only on release from them, in (e) unlock_release_tokens (2026-10-09 mint 23,197,507.49 -> treasury -> daoMultisig 2026-10-13, of which 4,000,000 left that day = (e)); issuance rate 0, totalSupply 1,267,875,000 unchanged since 2026-10-10 (on chain, read 2026-12-03)
 
 **Value flow statement**
 

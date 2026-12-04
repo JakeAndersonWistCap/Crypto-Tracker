@@ -134,8 +134,12 @@ def test_b_sky_and_hyperliquid_are_frozen_with_their_rounds_moves_on_record():
         moves = config.frozen_moves_before_r9(p)          # R9.2's moves (the rule) are their own record
         assert len(base) == n and len(moves) > 200
         assert all(d["why"] and d["date"] and "from" in d for d in moves.values())
-        # every recorded cell still in the rewritten baseline holds its LATEST declared value (was: the round's `to`)
-        assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
+        # every recorded cell still in the rewritten baseline holds its latest declared value AS OF THE REWRITE (the
+        # freeze of 2026-11-30); a step declared after it is a move away from that baseline, not what the baseline holds
+        # (R42, Jake 2026-12-03: Hyperliquid's Business TVL change and Summary "What changed" — was: the LATEST step)
+        def at_rewrite(d):
+            return [s for s in [d] + d.get("then", []) if s["date"] <= "2026-11-30"][-1]["to"]
+        assert all(base[k] == pf._norm(at_rewrite(d)) for k, d in moves.items() if k in base)
         assert {d["why"].split(" ")[0] for d in moves.values()} == rounds
         assert pf.undeclared(base, base, moves) == []
     # the freeze holds from here: a frozen dump is never refreshed again
