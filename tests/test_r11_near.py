@@ -118,8 +118,9 @@ def test_3a_a_crosscheck_is_on_its_parts_own_days_and_priced_where_it_is_in_toke
 
 def test_3a_only_near_has_components_and_no_existing_series_is_touched(scope):
     # R14: Ether.fi's REVENUE_SPLIT (Jake 2026-11-19) declares components the same way (was: {"Near"} alone)
-    assert set(config.S13_COMPONENTS) == {"Near", "Ether.fi"} and set(config.VALUE_FLOW_COMPONENTS) == {"Near",
-                                                                                                    "Ether.fi"}
+    # R42b lane PL: Plume's FEES line (gas + the vault yield) declares its two legs the same way; Plume is not frozen
+    assert set(config.S13_COMPONENTS) == {"Near", "Ether.fi", "Plume"}
+    assert set(config.VALUE_FLOW_COMPONENTS) == {"Near", "Ether.fi", "Plume"}
     # R16: Ether.fi was frozen WITH its components (in its baseline) — none was added to a project frozen before them
     # (was: no frozen project at all)
     assert not set(config.S13_COMPONENTS) & set(config.FROZEN_BEFORE_R16)
