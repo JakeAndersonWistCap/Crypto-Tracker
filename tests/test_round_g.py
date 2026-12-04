@@ -615,8 +615,13 @@ def test_g2_2_fdv_reaches_five_quarters_on_the_same_quantity(project, monkeypatc
     monkeypatch.setattr(bw, "scoped_projects", lambda: [config.PROJECT_BY_NAME[project]])
     bw._fdv_views(g_on)
     off, on = g_off[(project, "fdv_usd")], g_on[(project, "fdv_usd")]
-    asof = pd.Timestamp("2026-10-13")
-    quarters = lambda v: ((asof - pd.to_datetime(v["date"])).dt.days // 90).loc[lambda q: q < 5].nunique()  # noqa: E731
+    # R42b/R42c (Jake's live Plume re-dumps, asof_exempt): the quarters are counted back from the dump's own as-of —
+    # 2026-10-13 for the vintage dumps, 2026-12-04 for Plume's re-dump (its 400 days run 2025-10-30..2026-12-04, so
+    # five quarters back from its own day). Was: 2026-10-13 for every dump, which read Plume's rows after it as a
+    # quarter "-1" (2 quarters of CoinGecko) and its history as 4 quarters
+    import real_dump as rd
+    asof = pd.Timestamp(rd.load(project)["meta"]["asof"])
+    quarters = lambda v: ((asof - pd.to_datetime(v["date"])).dt.days // 90).loc[lambda q: q.between(0, 4)].nunique()  # noqa: E731,E501
     assert quarters(off) == 1 and quarters(on) == 5
     import trajectory
     assert len({trajectory.basis_of("fdv_usd", s) for s in on["source"]}) == 1

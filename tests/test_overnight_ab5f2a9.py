@@ -363,7 +363,11 @@ def test_business_and_market_share_are_na_with_the_reason_where_unsourced(tmp_pa
     o = _row(wb, X, "CP Comparability", "Plume")
     # G17-5: Plume's share is routed (the weekly RWA turn); the dump predates the turn, so the cell says no rows stored
     # and the basis names the route — not the old "n/a — share of DefiLlama RWA" closure
-    assert str(_get(o, "MARKET SHARE vs its category")) == "n/a — Data: no rows stored"
+    # R42b/R42c (Jake's live Plume re-dumps): the re-dump holds the weekly RWA turn's rows (market_share_pct from
+    # 2025-10-30), so the share is measured — a fraction of the category, never 0 (was: "n/a — Data: no rows stored")
+    share = _get(o, "MARKET SHARE vs its category")
+    assert isinstance(share, float) and share > 0
+    assert share == pytest.approx(_data(wb, X, "Plume|market_share_pct", "q0"))       # the 90-day mean, as Aerodrome's
     assert "the weekly RWA turn" in str(_get(o, "Market share — basis"))
 
 

@@ -752,7 +752,12 @@ def test_plume_circulating_live_and_cached_reads_are_one_measuring_point(tmp_pat
                                            r["source"])} for r in payload["metrics"]]
     (tmp_path / "relabelled").mkdir()
     after = evaluate_real(tmp_path / "relabelled", monkeypatch, "Plume", payload=payload, asof="2026-10-12")["in_circ"]
-    assert str(after["verdict"]).startswith("PASS") and after["ours"] == v, after
+    # R42b/R42c (Jake's live Plume re-dumps, asof_exempt, read to 2026-12-04): the dump's own cached first-party rows
+    # run to 2026-12-04 (7,030,374,396 from 2026-11-21), later than the rows added here, so the figure is its latest
+    # read and the reference reads the same point (was: ours == v, 6,606,142,167, when the dump ended 2026-10-13)
+    latest = max((r for r in payload["metrics"] if r["metric"] == "circulating_supply_first_party"),
+                 key=lambda r: (r["date"], r["fetched_at"]))
+    assert str(after["verdict"]).startswith("PASS") and after["ours"] == latest["value"] == after["ref"], after
 
 
 def test_metrics_doc_build_closes_every_connection_before_its_temp_dir_goes(monkeypatch):

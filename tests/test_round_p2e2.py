@@ -155,11 +155,16 @@ def test_quarters_the_key_cannot_form_read_its_code_and_reason_never_zero(built)
     ws = wb["A1 Infrastructure"]
     for i, lab in enumerate(reader.TRAJ_LABELS):
         c = ws.cell(_rows(ws)["Plume"], _heads(ws)[f"{KEY_STEM['A1 Infrastructure']}, {lab}"])
-        want = "two years of history" if i < 2 else "the quarter's end"
+        # R42c (Jake's live Plume re-dump, read to 2026-12-03): the quarter ending 180 days back (2026-06-06) is held, so
+        # it too wants two years of history; only the oldest (2026-03-08) wants the quarter's end (was: i < 2)
+        want = "two years of history" if i < 3 else "the quarter's end"
         # R20.A7: the latest quarter waits only on old history, so it reads "history filling - forms on <date>" (was
         # "n/a" in every quarter); the reason is unchanged
+        # R42c lane PH / Jake's live Plume re-dumps (asof_exempt, read to 2026-12-03): the P2P leg is read on the organic
+        # window from 2026-04-01 (FROZEN_REVISABLE["Plume"], R42c), so the 365-day sum is held from 2026-04-30 and the key
+        # forms on 2027-04-30 (was: "held from 2026-05-01", the 2026-10-13 dump's P2P read from 2026-04-02)
         assert (c.value == "n/a" or (i == 0 and str(c.value).startswith("history filling - "))) \
-            and want in c.comment.text and "held from 2026-05-01" in c.comment.text, (lab, c.value, c.comment.text)
+            and want in c.comment.text and "held from 2026-04-30" in c.comment.text, (lab, c.value, c.comment.text)
 
 
 # ---- A1: the key's own function, its end moved back (no build) ----------------------------------------------------

@@ -90,7 +90,7 @@ def test_d8_pendle_rise_is_the_row_its_entry_answers():
 
 
 def test_d8_the_fixture_builds_queue_rows_are_answered_with_their_own_numbers():
-    rows = []
+    rows, every = [], []
     for f in sorted((ROOT / "fixtures").glob("real_*.json")):
         pl = json.loads(f.read_text(encoding="utf-8"))
         # FREEZE round: a dump marked asof_exempt (a LATER read than the 2026-10-13 vintage — R24/R37, as
@@ -98,8 +98,12 @@ def test_d8_the_fixture_builds_queue_rows_are_answered_with_their_own_numbers():
         # newer run id, which made "the last run" theirs and lost the 2026-10-12 rows this test reads
         if not (pl.get("meta") or {}).get("asof_exempt"):
             rows += pl.get("review_queue") or []
+        every += pl.get("review_queue") or []
     last = max(rows, key=lambda r: r["ts"])["run_id"]
-    q = {(r["project"], r["metric"], r["reason"]): r for r in rows if r["run_id"] == last}
+    # R42b/R42c (Jake's live Plume re-dumps, asof_exempt): an exempt dump still sets no "last run", but the rows of
+    # that run it holds are read (Plume's volume_usd row of the 2026-10-13 run is in its re-dump) — was: an exempt
+    # dump's rows were not read at all, which lost Plume's row (KeyError)
+    q = {(r["project"], r["metric"], r["reason"]): r for r in every if r["run_id"] == last}
     want = {("Chainlink", "emissions_claimed_tokens"): ("{:,.2f}", "{:,.2f}"),
             ("Pendle", "fees_usd"): ("{:,.0f}", "{:,.0f}"), ("Pendle", "revenue_usd"): ("{:,.0f}", "{:,.0f}"),
             ("Pendle", "holders_revenue_usd"): ("{:,.0f}", "{:,.0f}"),

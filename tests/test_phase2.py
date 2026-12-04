@@ -177,9 +177,12 @@ def test_cp_plume_has_no_measured_outflow_and_says_why(tmp_path, monkeypatch):
     o = _row(wb, X, CP, "Plume")
     td = _get(o, "TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circ")
     # never a 0 while a leg holds nothing: blank, or the text naming the leg that has no rows
-    assert td in (None, "") or (isinstance(td, str) and ("emissions_claimed_tokens" in td
-                                                         or "merkl_campaigns_plume_tokens" in td
-                                                         or "plume_airdrop_claims_tokens" in td)), td
+    # R42b/R42c (Jake's live Plume re-dumps): legs (a), (b) and (c) now hold rows (emissions_claimed_tokens and
+    # merkl_campaigns_plume_tokens from 2025-10-30, plume_airdrop_claims_tokens from 2026-05-11), so the dilution is
+    # measured: a positive number (about 0.37 on the re-dump), never 0 (was: blank, or the text naming the missing leg)
+    held = {m["metric"] for m in payload["metrics"]}
+    assert {"emissions_claimed_tokens", "merkl_campaigns_plume_tokens", "plume_airdrop_claims_tokens"} <= held
+    assert isinstance(td, float) and td > 0, td
     assert "pre-minted" in _get(o, "Outflow categories").lower()
 
 

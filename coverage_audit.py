@@ -276,6 +276,7 @@ def audit(wb, trajectory_rows: list[dict] | None = None, flows_rows: list[dict] 
     for r in rows:
         r.pop("_raw", None)
         r.pop("_addr", None)
+        r.pop("_cred_check", None)
     return rows
 
 
@@ -361,9 +362,16 @@ def one_verdict(rows: list[dict], verdicts: dict, groups: dict | None = None, as
         moved[k] = moved.get(k, 0) + 1
         r["Status"], r["Reason / route / error"] = new, why[:1200]
     for r in rows:
-        if r.get("Tab") not in TABS or r["Status"] not in ("VERIFIED", "VERIFIED (derived)", "LIVE-UNVERIFIED"):
+        if r.get("Tab") not in TABS:
             continue
         v, note = verdicts.get(r.get("_addr") or "", ("", ""))
+        # R42e lane GF: the cell's Credibility CHECK is remembered for the later rules — the evidence ladder
+        # (mark_evidence) never lifts it to LIVE-UNVERIFIED / VERIFIED (Plume's SUBSIDY COVER read LIVE-UNVERIFIED from
+        # its revenue leg's ladder step while the Credibility tab judged it CHECK (inputs): two verdicts on one cell)
+        if v.startswith("CHECK"):
+            r["_cred_check"] = (v, note)
+        if r["Status"] not in ("VERIFIED", "VERIFIED (derived)", "LIVE-UNVERIFIED"):
+            continue
         if v.startswith("CHECK"):
             move(r, "CHECK", f"Credibility: {v} — one verdict per cell (PR1.S6) | {note}", "Credibility CHECK")
             continue
@@ -533,8 +541,13 @@ def mark_evidence(rows: list[dict], flows_rows=None) -> int:
         st = e["verdict"]
         if st == "VERIFIED" and len({x["verdict"] for x in evs}) > 1:
             st = "LIVE-UNVERIFIED"
+        why = f"{e['label']} — check: {e['check']}"
+        if r.get("_cred_check") and st != "CHECK":
+            # PR1.S6, one verdict per cell (R42e lane GF): the Credibility tab's CHECK stands over the ladder's step
+            v, note = r["_cred_check"]
+            st, why = "CHECK", f"Credibility: {v} — one verdict per cell (PR1.S6) | {note} | evidence: {why}"
         r["Status"] = st
-        r["Reason / route / error"] = f"{e['label']} — check: {e['check']}"[:400]
+        r["Reason / route / error"] = why[:400]
         n += 1
     return n
 
