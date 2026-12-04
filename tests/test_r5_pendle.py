@@ -146,7 +146,8 @@ def test_3_the_follow_series_are_cut_at_the_buybacks_last_published_day():
     # the cells Jake's 11-13 build blocked for the lag read the matched series: net absorption and net holder yield,
     # A3's key (emissions + unlocks) and the payout ratios (revenue / fees)
     assert set(config.LAG_MATCHED["Pendle"]["follow"]) == {"emissions_tokens", "outflow_b_usd", "outflow_e_usd",
-                                                           "unlock_release_tokens", "revenue_usd", "fees_usd"}
+                                                           "unlock_release_tokens", "revenue_usd", "fees_usd",
+                                                           "fees_total_usd"}   # R42d lane BO: the fees line
     src = open("build_workbook.py", encoding="utf-8").read()
     assert "rv = lag_matched(p, rv)" in src and "unlocks=[lag_matched(p, m) for m in lg[\"unlocks\"]]" in src
     assert "_absorption_emissions(R, r, p, lag=True)" in src and 'om = lambda c: lag_matched(p, f"outflow_{c}_usd")' in src
@@ -156,8 +157,9 @@ def test_3_the_follow_series_are_cut_at_the_buybacks_last_published_day():
 def test_4_pendles_three_revenue_lines_are_its_own_basis():
     rs = config.REVENUE_SPLIT["Pendle"]
     assert (rs["fees"]["metric"], rs["revenue"]["metric"], rs["holder_revenue"]["metric"]) == (
-        "fees_usd", "revenue_usd", "holder_value_revenue_usd")
-    assert all(rs[k]["primary"] for k in ("fees", "revenue", "holder_revenue"))
+        "fees_total_usd", "revenue_usd", "holder_value_revenue_usd")      # R42d lane BO: FEES = V2 + Boros
+    assert all(rs[k]["primary"] for k in ("revenue", "holder_revenue"))
+    assert rs["fees"]["primary"] is False and "BOROS" in rs["fees"]["route"]  # the Boros leg is DefiLlama's
     assert "statistics/market-fees" in rs["revenue"]["route"] and "spendle/data" in rs["holder_revenue"]["route"]
     assert "rv = lag_matched(p, rv)          # R5.3: the holder revenue" in open("build_workbook.py", encoding="utf-8").read()
     assert config.EPOCH_PRIMARY["Pendle"]["series"]["holders_revenue_usd"]["epoch"] == "pendle_epoch_buyback_usd"

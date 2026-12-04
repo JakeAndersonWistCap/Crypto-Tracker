@@ -149,6 +149,9 @@ def main(argv=None) -> int:
     with tempfile.TemporaryDirectory(prefix="freeze_") as d:
         print("building the 15 dumps (about 6 minutes) ...")
         audit, reader = _build(d)
+        from real_dump import APPENDS_APPLIED      # R42d lane BO: the append files this build applied (the record)
+        for _proj, _rec in sorted(APPENDS_APPLIED.items()):
+            print(f"append files on {_proj}: {json.dumps(_rec)}")
         now = {project: cells(audit, reader, project) for project in projects}
     if a.write:
         path = baseline_path(a.write)
