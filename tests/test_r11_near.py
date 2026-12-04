@@ -119,11 +119,12 @@ def test_3a_a_crosscheck_is_on_its_parts_own_days_and_priced_where_it_is_in_toke
 def test_3a_only_near_has_components_and_no_existing_series_is_touched(scope):
     # R14: Ether.fi's REVENUE_SPLIT (Jake 2026-11-19) declares components the same way (was: {"Near"} alone)
     # R42b lane PL: Plume's FEES line (gas + the vault yield) declares its two legs the same way; Plume is not frozen
-    assert set(config.S13_COMPONENTS) == {"Near", "Ether.fi", "Plume"}
-    assert set(config.VALUE_FLOW_COMPONENTS) == {"Near", "Ether.fi", "Plume"}
+    # R42d lane BO: Pendle's FEES line (V2 + Boros, on the frozen dump through the append file) declares its legs too
+    assert set(config.S13_COMPONENTS) == {"Near", "Ether.fi", "Plume", "Pendle"}
+    assert set(config.VALUE_FLOW_COMPONENTS) == {"Near", "Ether.fi", "Plume", "Pendle"}
     # R16: Ether.fi was frozen WITH its components (in its baseline) — none was added to a project frozen before them
-    # (was: no frozen project at all)
-    assert not set(config.S13_COMPONENTS) & set(config.FROZEN_BEFORE_R16)
+    # (was: no frozen project at all), except Pendle's in R42d, whose moves are declared (config "ROUND 42d — LANE BO")
+    assert set(config.S13_COMPONENTS) & set(config.FROZEN_BEFORE_R16) == {"Pendle"}
     g = _s13_groups()
     for m in ("fees_usd", "revenue_usd"):                                     # another project's rows sit beside Near's
         g[("Hyperliquid", m)] = _g(m, pd.date_range("2026-08-01", "2026-11-10"), 7.0, "defillama", "Hyperliquid")
