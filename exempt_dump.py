@@ -5,6 +5,9 @@ A dump read today is a later vintage than the 2026-10-13 dumps the frozen projec
   * its gap_report / run_log rows take the run id of the newest non-exempt dump, because the store reads the gap report
     of the LATEST run id: a newer id would drop every other dump's gap rows from the build. The original ids are kept
     in meta.run_id_note.
+The review_queue rows are NOT rewritten here (R42b lane RF): the loader gives every dump's own latest review run one
+shared run id at load time (tests/real_dump.LATEST_REVIEW_RUN), exempt or not, so no dump's review flags depend on when
+another was dumped. Their timestamps (and the run log's, kept above) are what the loader compares.
 Nothing else in the dump changes: no value, date or source is touched.
 
     python dump_fixture.py --project Aave     # writes dumps/real_aave.json (git-ignored)

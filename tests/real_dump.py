@@ -6,7 +6,9 @@ a fresh store and run credibility_report on it, so a fix is tested against the R
     o = evaluate_real(tmp_path, monkeypatch, "Pendle")         # skips while fixtures/real_pendle.json is absent
 
 The rows go in verbatim (date, value, source, tier, fetched_at; review-queue flags too), with no validation, so the
-store the build reads is the one Jake's run read. The as-of date is the dump's.
+store the build reads is the one Jake's run read. The as-of date is the dump's. One addition (R42b, LATEST_REVIEW_RUN
+below): the review rows of the dump's own latest run go in once more under a run id every dump shares, so a store built
+from dumps of different days reads each project's own last flags.
 """
 from __future__ import annotations
 
@@ -56,8 +58,44 @@ def load(project: str, vintage: str | None = None) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+# R42b LANE RF (Jake 2026-12-04: "Build the fix so a re-dump of one project can't drop another project's review flags").
+# THE REVIEW QUEUE OF A STORE BUILT FROM DUMPS IS EACH DUMP'S OWN LATEST RUN. store.Store.review_queue() returns the rows
+# of ONE run, the newest in the table. In Jake's store that is one run for every project. A store built from dumps holds
+# runs of different days (the 2026-10-13 vintage; Aave / Pyth / World Mobile after a run of 2026-12-02; Solana /
+# OriginTrail after one of 2026-12-03), so the newest dump's last run was the only one read: every other project's review
+# flags fell out of the build, and a re-dump of one project changed the cells of another (Pyth's n/a reason, 2026-12-03).
+# The loader now writes, after a dump's rows (which still go in verbatim, every run under its own id), a COPY of the rows
+# of THAT DUMP'S OWN LATEST RUN under one run id and one timestamp shared by every dump — so store.review_queue() reads,
+# for each project, the flags its own last run raised, whenever any other project was dumped. The store's code and the
+# live path are untouched: Jake's store never holds this run id.
+#   WHICH ROWS: those of the dump's newest review run — and only when that run is the dump's LATEST run: a run-log line
+#   stamped later than those rows is a later run that raised no review row for the project, and the project then
+#   contributes none (a flag an older run raised and the latest did not is dealt with; it is never brought back). The
+#   comparison is by timestamp because an as-of-exempt dump's run-log ids are rewritten (exempt_dump.py) while its
+#   timestamps are kept; a run writes its log lines immediately BEFORE its review rows (token_metrics: record_fetch,
+#   then record_review), so no line of the same run is stamped later (0 of the 1,365 review runs in the 15 dumps that
+#   keep their own run ids, measured 2026-12-04).
+#   THE ID is not a date on purpose: store.morning_reads_frame reads a run's day from its id, so it leaves the copies out
+#   and counts each flag once, on its own run's row.
+LATEST_REVIEW_RUN = "DUMP-LATEST-RUN"
+LATEST_REVIEW_TS = "2199-12-31T23:59:59Z"                  # after any run a dump can hold: the store reads the newest
+
+
+def latest_run_review(payload: dict) -> list[dict]:
+    """The review rows of the dump's own latest run, as dumped ([] when its latest run raised none)."""
+    rq = [r for r in payload.get("review_queue") or [] if r.get("run_id") and r.get("ts")]
+    if not rq:
+        return []
+    # the newest row; the later one in the dump on a tie, as store.latest_run_id breaks it (insert order)
+    _i, newest = max(enumerate(rq), key=lambda ir: (str(ir[1]["ts"]), ir[0]))
+    if any(str(r.get("ts") or "") > str(newest["ts"]) for r in payload.get("run_log") or []):
+        return []
+    return [r for r in rq if r["run_id"] == newest["run_id"]]
+
+
 def to_store(payload: dict, db: Path) -> None:
-    """Write the dump's rows into a fresh metrics.db at `db`, verbatim."""
+    """Write the dump's rows into a fresh metrics.db at `db`, verbatim — and the review rows of the dump's own latest
+    run once more under LATEST_REVIEW_RUN (R42b, above), the run store.review_queue() then reads."""
     import store as sm
     sm.Store(db).close()                                   # the schema
     project = payload["meta"]["project"]
@@ -74,7 +112,9 @@ def to_store(payload: dict, db: Path) -> None:
                             [(r["date"], config.MACRO_PROJECT, r["metric"], r["value"], r["source"], r["tier"],
                               r["fetched_at"]) for r in payload["macro_metrics"]])
         for table in ("review_queue", "manual_overrides", "gap_report", "run_log"):
-            rows = payload.get(table) or []
+            rows = list(payload.get(table) or [])
+            if table == "review_queue":
+                rows += [dict(r, run_id=LATEST_REVIEW_RUN, ts=LATEST_REVIEW_TS) for r in latest_run_review(payload)]
             if not rows:
                 continue
             cols = [c[1] for c in con.execute(f"PRAGMA table_info({table})").fetchall()]
