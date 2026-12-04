@@ -56088,3 +56088,25 @@ declare_later_move(
     "latest review run (tests/real_dump.LATEST_REVIEW_RUN), so Pyth's review flag on actual_buyback_tokens "
     "(change_threshold, its run of 2026-12-02 20:54) is read again whatever was dumped later. n/a before and after",
     "2026-12-04")
+
+# =====================================================================================================================
+# ROUND 42c — LEAD (Jake 2026-12-04: answers on R42b)
+# =====================================================================================================================
+# (1) ORIGINTRAIL, item 6: KEEP THE WIRED 0.00148% (Jake). The NeuroWeb-origin TRAC in the conviction accounts
+# (2,219,959.11 TRAC bridged into Gnosis accounts 2, 3 and 11; at most 14.90% of the 15,000,001.90 committed) stays
+# RELATED, on the Snowbridge gas evidence (the Hub-owner multisig signer 0x599c… funded gas to all three receiving
+# wallets within a minute, the morning after the release; docs/freeze_origintrail.md, "othub reconcile and PCA
+# funders (R42b)"). Not settled: an open question to Trace Labs.
+OPEN_QUESTIONS.append({
+    "project": "OriginTrail", "topic": "WHO FUNDED THE NEUROWEB-ORIGIN TRAC IN THE CONVICTION ACCOUNTS",
+    "status": "open", "severity": 2, "asked_of": "Trace Labs", "raised": "2026-12-04", "round": "R42c lead",
+    "reason": "2,219,959.11 TRAC (14.80% of the 15,000,001.90 committed to the 15 conviction accounts; at most 14.90% "
+              "with the 0xa344… leg) arrived from NeuroWeb over Snowbridge into Gnosis accounts 2, 3 and 11. The NeuroWeb "
+              "sender is not read (the public RPC is pruned; Subscan needs a key). Counted RELATED on the evidence that "
+              "the Hub-owner multisig signer 0x599c… paid gas to all three receiving wallets within a minute of each "
+              "other the morning after the release (2026-04-23). If an independent publisher funded it, its release "
+              "would be customer-funded revenue (when released: 14.96% of staker rewards over 30 days, not 0.00148%).",
+    "suggestion": "Ask Trace Labs who sent the NeuroWeb TRAC bridged into conviction accounts 2, 3 and 11 (April 2026), "
+                  "and whether any conviction account was paid for by a publisher outside Trace Labs and its partners",
+    "unblocks": "the customer-funded share of OriginTrail's staker rewards (credited holder value)",
+    "decided": "Jake 2026-12-04: keep the wired 0.00148%; related, not settled"})
