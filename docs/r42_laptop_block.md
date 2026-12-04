@@ -1,6 +1,6 @@
 # R42 laptop block
 
-Run this in PowerShell 5.1 from the repo root, in order. It is one block for both parts: the OriginTrail fills that finish the freeze, and the R42 checks. The read-only checks come first (R1 to R11); the fills and long steps come last (L1 to L6). If a line prints something other than what is listed below, stop and paste it back.
+Run this in PowerShell 5.1 from the repo root, in order. It is one block: the OriginTrail fills that finish the freeze, the R42 checks, and the R42b steps added on 2026-12-04 (U1, U2 and Plume's PL1 to PL6, at the end). The read-only checks come first (R1 to R11); the fills and long steps follow (L1 to L6). If you already ran R1 to L6, pull and run from the R42b marker. If a line prints something other than what is listed below, stop and paste it back.
 
 ```powershell
 git checkout claude/post-freeze
@@ -145,6 +145,63 @@ for m in ("circulating_supply", "locked_tokens"):
 git add fixtures/real_origintrail.json
 git commit -m "R42: OriginTrail dump with the circulating catch-up and the locked-token archive backfill (as-of exempt, vintage run id)" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QjjkAGRRivLFCp5XzjAxYs"
 git push origin claude/post-freeze
+# ---- R42b (added 2026-12-04; if you already ran R1-L6, pull and run from here) ----
+# U1-U2. READ-ONLY: Uniswap burn vs revenue, and Maple buyback vs revenue, on your store
+python r42b_um2_store_check.py uniswap --asof 2026-12-03
+python r42b_um2_store_check.py maple --asof 2026-12-03
+# PL1. READ-ONLY: Plume's rows before the run
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+for m in ("fees_native_tokens", "tvl_usd", "rwa_defillama_usd", "vault_fees_usd", "vault_supply_side_usd",
+          "vault_revenue_usd_defillama", "vault_deposits_usd"):
+    print(m, c.execute("SELECT COUNT(*), MIN(substr(date,1,10)), MAX(substr(date,1,10)) FROM metrics "
+                       "WHERE project='Plume' AND metric=?", (m,)).fetchone())
+'@ | python -
+
+# PL2. THE RUN: Plume only. The first read of the three plume-vaults series stores 455 days of history.
+python token_metrics.py --project Plume 2>&1 | Tee-Object logs\r42b_plume_run.txt | Select-Object -Last 15
+
+# PL3. READ-ONLY: what the run stored
+@'
+import sqlite3
+c = sqlite3.connect("file:metrics.db?mode=ro", uri=True)
+for m in ("vault_fees_usd", "vault_supply_side_usd", "vault_revenue_usd_defillama", "vault_deposits_usd"):
+    print(m, c.execute("SELECT COUNT(*), MIN(substr(date,1,10)), MAX(substr(date,1,10)), ROUND(SUM(value)), "
+                       "MIN(source) FROM metrics WHERE project='Plume' AND metric=?", (m,)).fetchone())
+print("90 days to 2026-12-02:", c.execute(
+    "SELECT COUNT(*), ROUND(SUM(value)) FROM metrics WHERE project='Plume' AND metric='vault_fees_usd' "
+    "AND substr(date,1,10) BETWEEN '2026-09-04' AND '2026-12-02'").fetchone())
+for r in c.execute("SELECT ts, status, substr(message,1,150) FROM run_log WHERE project='Plume' AND "
+                   "(message LIKE '%plume-vaults%' OR message LIKE '%vault_deposits_usd%') ORDER BY ts DESC LIMIT 8"):
+    print(r)
+for r in c.execute("SELECT metric, reason, action, COUNT(*) FROM review_queue WHERE project='Plume' AND "
+                   "metric LIKE 'vault_%' GROUP BY metric, reason, action"):
+    print("review:", r)
+'@ | python -
+
+# PL4. READ-ONLY: Plume's rows in the workbook the run built
+@'
+import openpyxl
+wb = openpyxl.load_workbook("token_metrics_audit.xlsx", read_only=True)
+want = ("Plume|fees_usd", "Plume|vault_fees_usd", "Plume|fees_total_usd", "Plume|revenue_usd",
+        "Plume|vault_revenue_usd_defillama", "Plume|vault_deposits_usd", "Plume|tvl_usd")
+for row in wb["Data"].iter_rows(values_only=True):
+    if row[0] in want:
+        print(row[0], "| latest", row[8], "| now", row[9], "| Q0", row[11], "| source", str(row[6])[:50])
+'@ | python -
+
+# PL5. READ-ONLY: the done-check, Plume's lines
+python done_check.py --verbose 2>&1 | Out-File -Encoding utf8 logs\r42b_done_check.txt
+Select-String -Path logs\r42b_done_check.txt -Pattern "^done check|^Plume|^DONE CHECK" -Context 0,16
+
+# PL6. THE RE-DUMP, its check, commit and push
+python dump_fixture.py --project Plume
+python exempt_dump.py --project Plume
+python -c "import json; p=json.load(open('fixtures/real_plume.json', encoding='utf-8')); m=[r for r in p['metrics'] if r['metric'].startswith('vault_')]; print(p['meta']['asof'], bool(p['meta'].get('asof_exempt')), len(m), sorted({r['metric'] for r in m}))"
+git add fixtures/real_plume.json
+git commit -m "R42b: Plume re-dumped live after the vault wiring (plume-vaults fees, vault deposits)" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QjjkAGRRivLFCp5XzjAxYs"
+git push origin claude/post-freeze
 ```
 
 ## What each step should print
@@ -178,5 +235,16 @@ Each lane's document has the full expected output. The short version:
 - **L4 Aerodrome fill.** `Aerodrome voter epochs Aerodrome: 6 row(s) written over 1 epoch(s)`: the 2026-11-26 epoch, about $1,342,823. Run on or after 2026-12-10 it reads 2 epochs.
 - **L5 the run and done_check.** The usual daily run. OriginTrail stays NOT READY on the regression guard until its new dump is in and the two placeholder headlines are decided.
 - **L6 OriginTrail re-dump.** The dump check prints `circulating_supply 401 ... True` and `locked_tokens 164 2026-06-23 2026-12-03 True`. The commit carries `fixtures/real_origintrail.json` only. If `exempt_dump.py` prints REFUSED, don't commit; paste it back.
+
+**R42b steps (added 2026-12-04)**
+
+- **U1 Uniswap.** The decomposition of burned $ against revenue $ on your store: revenue about $27,782,004, holder value about $32,054,617, and about 82% of the gap as UNI in transit over the L1 bridges. Detail: `docs/r42b_lane_um2.md`.
+- **U2 Maple.** Buyback ÷ revenue by month: 10% for July, 10% for August, 20% for September, 10% for October.
+- **PL1.** The four `vault_` lines print `(0, None, None)` before the run.
+- **PL2.** The Plume-only run. No traceback. Exit code 76 means another run holds the store; run it again when that ends.
+- **PL3.** `vault_fees_usd` with about 454 rows from 2025-09-05 and `90 days to 2026-12-02: (90, 2988265.0)`; `vault_revenue_usd_defillama` sums to 0.0; `vault_deposits_usd (1, <today>, <today>, about 217000000.0, 'scrape:api.nest.credit')`.
+- **PL4.** `fees_total_usd` Q0 = `fees_usd` Q0 + `vault_fees_usd` Q0, about $2.97M. `tvl_usd` stays the chain TVL, about 0.8M.
+- **PL5.** Paste the Plume block of done_check back: it lists what still blocks a Plume freeze.
+- **PL6.** The dump check prints `<today> True <about 1200> ['vault_deposits_usd', 'vault_fees_usd', 'vault_revenue_usd_defillama', 'vault_supply_side_usd']`. If `exempt_dump.py` prints REFUSED, don't commit; paste it back. Full expected output: `docs/r42b_lane_pl.md` section 9.
 
 Kill any process by its PID only.
