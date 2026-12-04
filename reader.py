@@ -1803,7 +1803,9 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
     d, f = srcs["dil"], srcs["float"]
     if d is not None and d.num is not None and f is not None and f.num is not None:
         rd, rf = data.put(name, "dil_pct", d.num), data.put(name, "float", f.num)
-        oo = _one_off_para(d.comment)           # PR1B.1: the dilution's one-off, on the same figure in tokens
+        # PR1B.1: the dilution's one-off, on the same figure in tokens; R42b: its declared sentence first
+        oo = "\n\n".join(x for x in (_one_off_para(d.comment, config.ONE_OFF_CELL_NOTE_MARK),
+                                      _one_off_para(d.comment)) if x)
         put_formula(sh, row, C["dil_tok"], f"={rd}*{rf}", d.fill,
                     f"{d.num:.2%} × free float {f.num:,.0f}." + (f"\n\n{oo}" if oo else "")
                     + f"\n\nWorking: {d.where}; {f.where}.")
@@ -2397,10 +2399,11 @@ def period_lumpy_formula(ctx, name: str, metric: str, body: str) -> tuple[str, s
                   f"'lumpy', not a %: " + "; ".join(t for _n, t in hits) + ".")
 
 
-def _one_off_para(text: str) -> str:
+def _one_off_para(text: str, mark: str = "ONE-OFF IN THIS RATE") -> str:
     """PR1B.1: the "ONE-OFF IN THIS RATE" paragraph of an audit comment ('' when none) — for a reader cell computed from
-    an audit cell that carries it (Summary's dilution in tokens a year, a key's quarter change)."""
-    return next((plain(x) for x in str(text or "").split("\n\n") if "ONE-OFF IN THIS RATE" in x), "")
+    an audit cell that carries it (Summary's dilution in tokens a year, a key's quarter change). R42b: `mark` names
+    another one-off paragraph (config.ONE_OFF_CELL_NOTE_MARK: the declared sentence)."""
+    return next((plain(x) for x in str(text or "").split("\n\n") if mark in x), "")
 
 
 def period_one_off_note(ctx, name: str, metric: str, days: int | None = None) -> str:

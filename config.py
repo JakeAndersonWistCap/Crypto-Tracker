@@ -55686,3 +55686,112 @@ GUARD_REBASELINE_RECORD[("OriginTrail", "headlines: placeholder-built")] = {
     "why": "the baseline values were built on guard placeholder rows (probe:customer_revenue_usd, probe:emissions_tokens), "
            "not data; an as-of-exempt dump's placeholders are dated after the build's as-of",
     "decided": "Jake 2026-12-04 (R42 report, decision 1: A)"}
+
+
+# ROUND 42b — LANE UM2 (Uniswap one-off note, Uniswap burn timing, Maple holder share)
+# docs/r42b_lane_um2.md. Names prefixed _R42UM2_. Jake 2026-12-04, decisions 2, 3 and 7 on the R42 report.
+#
+# (2) UNISWAP'S ONE-OFF: NO NEW RULE, A NOTE. "One-offs stay in every rate (the 2026-11-04 decision), same as the 100M
+# burn. Add a note on the Dilution (e), TOTAL DILUTION and Dilution % of market cap cells: includes 12,257,360 UNI of
+# one-off 2020 airdrop claims (2026-10-11 to 11-02); the distributor now holds about 209k UNI, so it cannot recur."
+# The hook is the one-off's own (ONE_OFF_DILUTION_NOTES, P5-1.7) and the cell COMMENT its notes already use
+# (build_workbook.one_off_cell_sentence): the sentence opens the comment of the declared heads, in a paragraph of its
+# own, and the reader carries it with the comment (Summary / Comparison dilution cells; "Total dilution, tokens a year"
+# through reader._one_off_para). No value, no format and no visible cell text changes — a comment is not a frozen cell
+# (project_freeze.cells reads values), so NO MOVE IS DECLARED for frozen Uniswap.
+# WHICH SENTENCE: the cell's own Q0 decides, never today's date. `whole` (Jake's words) where the window holds the whole
+# release (ONE_OFF_SHARES part >= `whole_from` of the declared 12,257,360 — the live store until the claims start
+# leaving Q0 on 2027-01-09); `part` where it holds some of it (the 2026-10-13 vintage holds the first two days, 13,303
+# UNI; the live store again while the claims leave, to 2027-01-31); nothing once the window holds none. The balance is
+# a dated read, not the store's: 208,882.76 UNI, balanceOf at block ~26,551,070 on 2026-12-03 (docs/r42_lane_um.md).
+ONE_OFF_CELL_NOTE_MARK = "ONE-OFF NOTE:"
+_R42UM2_UNI_NOW = "the distributor now holds about 209k UNI (read 2026-12-03), so it cannot recur"
+ONE_OFF_DILUTION_NOTES["Uniswap"]["cell_note"] = {
+    "heads": ("Dilution (e)", "TOTAL DILUTION", "DILUTION, % OF MARKET CAP"),
+    "whole": "includes 12,257,360 UNI of one-off 2020 airdrop claims (2026-10-11 to 11-02); " + _R42UM2_UNI_NOW + ".",
+    "part": "includes {part:,.0f} UNI of the 12,257,360 UNI of one-off 2020 airdrop claims (2026-10-11 to 11-02) — the "
+            "part inside this window; " + _R42UM2_UNI_NOW + ".",
+    "whole_from": 0.99,
+    "decided": "Jake 2026-12-04 (R42 report, decision 2)",
+}
+
+# (3) UNISWAP'S Q0 HOLDER VALUE $32.06M AGAINST REVENUE $27.78M — NO CAP, NOTHING CHANGED: IT IS TIMING, BUT NOT BETWEEN
+# BURN AND FEE ACCRUAL. Both lines are the SAME UNI at two points (REVENUE_SPLIT / S13_SHARE_BASIS, R13): revenue is
+# DefiLlama's dailyRevenue = Firepit Released x threshold x the UNI price at the release (never the fee as it accrues,
+# never the assets the jar pays out); holder revenue is that UNI landing at 0x…dEaD on mainnet x the landing day's
+# price. So fees accrued before the window and the searchers' margin are in NEITHER line and explain $0 of the gap.
+# Rebuilt keyless on 2026-12-03 (api.llama.fi; eth.blockscout.com tokentx, 2,983 UNI transfers into 0x…dEaD, blocks
+# 25,651,531..26,552,282; coins.llama.fi coingecko:uniswap, the 00:00 UTC point): DefiLlama 2026-09-05..12-02 =
+# $27,782,004 and the UNI landed on those 89 days x that day's price = $32,054,617 — Jake's two figures; 4,626,001 UNI
+# landed against 4,068,026 released (1.1372, the payout). The $4,272,613 gap:
+#   $3,525,615 (82.5%)  UNI IN FLIGHT over an L1 bridge: 623,544 UNI released before the window and landed in it
+#                       (526,451 of it on Robinhood Chain, 2026-08-29..09-04, its peak week) against 107,300 released in
+#                       its last days and landed after it — 516,244 UNI at revenue's average price $6.829;
+#   $502,424 (11.8%)    the price between release and landing; −$40,423 the burn valued at the start of its day;
+#   $148,899 (3.5%)     COVERAGE: 21,803 UNI landed from three small OP-stack bridges beyond DefiLlama's releases for
+#                       Unichain / World Chain / Celo (30,000 against 8,197) — older withdrawals finalised late, or
+#                       releases it does not book: not established;
+#   $136,098 (3.2%)     not matched (19,928 UNI: lot timing at the day boundary, the price a release is read back at).
+# The bridges' lags are measured, not assumed: the shift that best lines each bridge's daily UNI out up with DefiLlama's
+# releases on its chain (Robinhood 7 days, correlation 0.99; Arbitrum 7; Base 6; OP 9), checked on five windows
+# (Robinhood not matched 3-17k UNI of 1.8M). BSC and Polygon releases are burned on mainnet the same day by Wormhole's
+# NTT manager 0x6569925a… (4,000 and 2,000 lots), so they sit with Ethereum's. SEARCHER PRICING, sampled on six mainnet
+# releases of the window: the jar's PRICED assets paid out were 83-105% of the 4,000 UNI burned (93% in sum, 0-2 token
+# kinds unpriced in each) — searchers pay about what they receive; no material over- or under-payment either way.
+# r42b_um2_store_check.py uniswap [--chains] prints the same split from the store (read-only).
+UNISWAP_R42B_GAP = {
+    "read_on": "2026-12-03", "decided": "Jake 2026-12-04 (R42 report, decision 3): no cap, report only",
+    "dead": "0x000000000000000000000000000000000000dEaD", "block_at": ("2026-10-13", 26_180_000),
+    "same_day": "same day (Ethereum, BSC, Polygon, Arc)",
+    # DefiLlama's chain names -> the bridge group their burn lands through; a chain not named lands the same day
+    "chain_group": {"Robinhood Chain": "Robinhood Chain", "Base": "Base", "Arbitrum": "Arbitrum",
+                    "OP Mainnet": "OP Mainnet", "Unichain": "small OP-stack", "World Chain": "small OP-stack",
+                    "Celo": "small OP-stack", "Soneium": "small OP-stack", "Zora": "small OP-stack"},
+    # who sends the UNI to 0x…dEaD on mainnet (eth.blockscout.com contract names, read 2026-12-03). 0x85001cc4… is an
+    # Arbitrum-Orbit L1ERC20Gateway: Robinhood Chain's is INFERRED from its flow (above), not from a published address
+    "sender_group": {"0x85001cc4867c5e1c22da4b79bb8852b9e2a06da0": "Robinhood Chain",
+                     "0x3154cf16ccdb4c6d922629664174b904d80f2c35": "Base",
+                     "0xa3a7b6f88361f48403514059f1f16c8e78d60eec": "Arbitrum",
+                     "0x99c9fc46f92e8a1c0dec1b1747d010903e884be1": "OP Mainnet",
+                     "0x470458c91978d2d929704489ad730dc3e3001113": "small OP-stack",
+                     "0x81014f44b0a345033bb2b3b21c7a1a308b35feea": "small OP-stack",
+                     "0x9c4955b92f34148dbcfdcd82e9c9ece5cf2badfe": "small OP-stack"},
+    "ntt_manager": "0x6569925aac77d6b8bb085f31f9828ff80d5a0c44",
+    "lag_days": {"Robinhood Chain": 7, "Base": 6, "Arbitrum": 7, "OP Mainnet": 9, "small OP-stack": 0},
+    "live_q0": {"window": ("2026-09-05", "2026-12-02"), "holder_usd": 32_054_617, "revenue_usd": 27_782_004,
+                "burned_uni": 4_626_001, "released_uni": 4_068_026, "in_flight_start_uni": 623_544,
+                "in_flight_end_uni": 107_300,
+                "gap_usd": {"in_flight": 3_525_615, "price_release_to_landing": 502_424, "price_point": -40_423,
+                            "coverage_small_op_stack": 148_899, "not_matched": 136_098}},
+    "release_sample": {"priced_assets_usd": 146_792, "burned_usd": 157_343, "releases": 6,
+                       "range": (0.83, 1.05), "unpriced_kinds": "0-2 of 19 a release (UNI-V2 LP tokens among them)"},
+}
+
+# (7) MAPLE'S HOLDER SHARE 13.5% — NO READ IS WRONG, NOTHING CHANGED: THE STATED RATE IS NOT 25%. Read 2026-12-03 from
+# the votes themselves (hub.snapshot.org, space mapledao.eth; community.maple.finance answered HTTP 403 and was not read):
+#   MIP-019 (2025-10-27..31) and MIP-020 (2026-01-22..26): "25% of protocol revenue ... will be allocated to the SSF for
+#     buybacks, cash allocation, and building balance sheet" — the FUND's allocation, for Q4 2025 and Q1-Q2 2026, not a
+#     buyback rate (Maple, 2026-07-08, maple.finance/insights/what-syrup-holders-actually-hold: "without locking us into
+#     a fixed monthly buyback schedule"; 2026's only buyback before July was June's $375,000).
+#   MIP-021 (0xce5c0b3e…, 2026-07-13..17, 61,300,405 for / 20,257 against): "Buybacks set as a percentage of monthly
+#     revenue": under $1.5M 10%, $1.5M-$2.0M 20%, above $2.0M 30%; "executed after each month-end by the 15th, once the
+#     revenue figure is finalised"; "SYRUP purchased ... will live within the SSF"; "applies for six months".
+# (a) BASE: the same — Maple's own monthly protocol revenue (revenue_usd, /transparency/financials); the band applies to
+#     the WHOLE month: buyback ÷ revenue = 10.000% Jul, 10.000% Aug, 20.000% Sep, 10.000% Oct 2026. (b) TIMING: each row
+#     is dated to its revenue month and delivered on chain the month after (delivery wallet 0x99f03ca0…: 2026-08-05
+#     852,840.70; 09-08 676,290.38; 10-08 1,371,166.27; 11-13 1,083,389.54 — the table's SYRUP less 0-4 of fee); both
+#     lines of Jake's 90 days are Aug+Sep+Oct. (c) NOTHING LESS THAN STATED: $607,749 of $4,506,906 = 13.48% is the bands'
+#     own blend (10 / 20 / 10). DefiLlama's $715k (about 16%) is a different window and an estimate: its daily series
+#     over 2026-09-04..12-01 holds September and November at 20% and October at 10% of ITS revenue (Maple has not yet
+#     published November); over Aug-Oct it reads $593,404 against Maple's $607,749.
+MAPLE_R42B_BUYBACK = {
+    "read_on": "2026-12-03", "decided": "Jake 2026-12-04 (R42 report, decision 7): report only",
+    "mip_021": {"snapshot_space": "mapledao.eth",
+                "proposal": "0xce5c0b3e759cd071a5412d7935b2408db9def2ecc4f754764f5c2f08055ff3a5",
+                "vote": ("2026-07-13", "2026-07-17"), "bands": ((0, 0.10), (1_500_000, 0.20), (2_000_000, 0.30)),
+                "execution": "after each month-end by the 15th", "duration_months": 6},
+    "months": {"2026-07": (1_367_682.78, 136_768.00, 852_840.70), "2026-08": (1_470_979.15, 147_098.00, 676_293.73),
+               "2026-09": (1_570_581.62, 314_116.00, 1_371_166.00), "2026-10": (1_465_345.34, 146_535.00, 1_083_393.62)},
+    "delivered_on_chain": {"2026-08-05": 852_840.70, "2026-09-08": 676_290.38, "2026-10-08": 1_371_166.27,
+                           "2026-11-13": 1_083_389.54},
+}
