@@ -56454,3 +56454,97 @@ GUARD_REBASELINE_RECORD[("Plume", "bases: placeholder -> real")] = {
            "re-dump (2b40a51) holds real rows — a placeholder is not data",
     "decided": "Jake 2026-12-04 (R42d decision 4)"}
 # Plume's CP SUBSIDY COVER (52.0546 in the baseline, lost on the live dump) is NOT re-baselined: lane SC finds why.
+
+# =====================================================================================================================
+# ROUND 42d — LANE BO (Pendle Boros, append files)
+# Jake 2026-12-04 (binding): "Pendle: option A. Restore fixtures/real_pendle.json from 37eaa9a. Wire Boros as an append
+# file cut to the frozen dump's date range (Boros rows plus the V2-only fees rows), built here from Jake's 12-04 dump.
+# Only Boros's own cells move, each declared. Hyperliquid's rank must return to 2." docs/r42d_lane_bo.md has the append
+# convention, the Pendle append and its check, every move, the guard and the open items.
+# =====================================================================================================================
+_R42BO_DECIDED = "Jake 2026-12-04 (R42d: Pendle option A; Boros wired through an append file)"
+_R42BO_DATE = "2026-12-04"
+
+# (1) APPEND FILES (tests/real_dump.with_appends — read only by builds from the dumps; the live path never reads them).
+# A frozen dump stays exactly as dumped; rows are added beside it, cut to its own range, and a dumped series is changed
+# only by a REPLACEMENT the file names and this table declares (a declared re-source of the same measuring point).
+FIXTURE_APPENDS = {"Pendle": ("fixtures/append_pendle.json",)}
+FIXTURE_APPEND_REPLACES = {
+    ("Pendle", "fees_usd"): {
+        "file": "fixtures/append_pendle.json",
+        "why": "the frozen dump (2026-10-13, before D3-5a) holds fees_usd from DefiLlama's PARENT 'pendle' = Pendle V2 + "
+               "Boros; the fees line is now V2 + Boros (FEES_TOTAL below), so the V2 leg must be the V2 CHILD "
+               "'pendle-v2' or Boros is counted twice. The rows are Jake's 12-04 dump's stored fees_usd (the child, "
+               "re-read 2026-10-27 by RUN_CLEANUPS D3-5), 2025-10-30..2026-10-12; parent - V2 - Boros = 0 on all 348 "
+               "shared days. The same measuring point (D3-5a: DefiLlama's fees summary, source label 'defillama'). "
+               "The dump's 52 parent rows 2025-09-08..2025-10-29 have no V2 read in the repository: they read unknown "
+               "(never the parent, which counts Boros; never parent - Boros, a derivation no source gives)",
+        "decided": _R42BO_DECIDED, "date": _R42BO_DATE},
+}
+# Revenue and holder revenue are NOT replaced. The frozen dump's revenue_usd is the parent too (V2 + Boros revenue:
+# 603,030 above the child over the 348 shared days) — replacing it would move Pendle's REVENUE headline and every cell
+# built on it (non-Boros cells), so it stays as frozen; named in docs/r42d_lane_bo.md for Jake (C16). Holder revenue:
+# parent = child on every shared day (Boros has none).
+
+# (2) THE FEES LINE = PENDLE V2 + BOROS (lane FR's staged lines, R42c block item 3), the legs kept as their own series:
+# fees_total_usd holds a day only where BOTH legs hold a row (a missing leg is a gap, never a smaller total). ONE FEES
+# DEFINITION ON EVERY FEE CELL OF PENDLE'S ROW (G13 2): Master's and the A-tabs' Fees Q0, Fees ÷ FDV, the Fees Δ columns
+# and the fee trend read the line, as NEAR's and Plume's do. REVENUE and HOLDER REVENUE are unchanged (C16: Boros is
+# "shown beside, never summed into revenue").
+FEES_TOTAL["Pendle"] = ("fees_usd", "boros_fees_usd")
+METRICS["fees_total_usd"]["only_projects"] = tuple(dict.fromkeys((*METRICS["fees_total_usd"]["only_projects"],
+                                                                  "Pendle")))
+MASTER_FEES_OVERRIDE["Pendle"] = ("fees_total_usd", "Pendle V2 + Boros")
+METRIC_ALIASES[("Pendle", "fees_usd")] = "fees_total_usd"
+REVENUE_SPLIT["Pendle"] = {
+    **REVENUE_SPLIT["Pendle"],
+    "round": "R42d lane BO (" + _R42BO_DECIDED + "; was R5.4: FEES = Pendle V2 only)",
+    "fees": {"metric": "fees_total_usd", "primary": False,
+             "route": "PENDLE V2 (Pendle's own statistics/market-fees: every market's pool fee + realized YT fee, + the "
+                      "PT-looping service fee, each complete sPENDLE epoch spread evenly over its 14 days, D4-5; "
+                      "DefiLlama 'pendle-v2' where Pendle has not published) + BOROS (DefiLlama 'boros' dailyFees, its "
+                      "own line, boros_fees_usd). SECONDARY as a whole: the Boros leg is an aggregator's series"},
+}
+S13_COMPONENTS["Pendle"] = {
+    "lines": {"fees": (("Pendle V2", "fees_usd", "s13c_pe_fees_v2_usd"),
+                       ("Boros (DefiLlama 'boros')", "boros_fees_usd", "s13c_pe_fees_boros_usd"))}}
+for _m, _l in {
+        "s13c_pe_fees_v2_usd": "S13 FEES — of which PENDLE V2 (fees_usd: Pendle's own epoch fees / DefiLlama "
+                               "'pendle-v2'), on the FEES line's covered days",
+        "s13c_pe_fees_boros_usd": "S13 FEES — of which BOROS (DefiLlama 'boros' dailyFees), on the FEES line's covered "
+                                  "days — never in revenue (C16)"}.items():
+    METRICS[_m] = {"label": _l, "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [2], "sanity_min": 0,
+                   "sanity_max": 1e10, "only_projects": ("Pendle",), "view_only": True}
+VALUE_FLOW_COMPONENTS["Pendle"] = (
+    ("S13 FEES — of which Pendle V2", "s13c_pe_fees_v2_usd",
+     "Pendle's own per-epoch market fees (D4-5); DefiLlama 'pendle-v2' where Pendle has not published"),
+    ("S13 FEES — of which Boros", "s13c_pe_fees_boros_usd",
+     "DefiLlama 'boros' dailyFees; in the fees line, never in revenue (C16)"))
+R42C_FR_NOT_WIRED.pop(("Pendle", "boros_fees_usd"), None)
+# R5.3's declared publish lag follows the fee cells to the line: the gross payout ratio (credited holder value ÷ fees)
+# compared the buyback with fees_usd cut at the buyback's last published day (fees_usd_lagm); the fees it reads is now
+# the line, so the line is cut the same way (the same rule, the same lead, the same max lag — nothing loosened).
+LAG_MATCHED["Pendle"]["follow"] = tuple(dict.fromkeys((*LAG_MATCHED["Pendle"]["follow"], "fees_total_usd")))
+METRICS["fees_total_usd_lagm"] = {
+    "label": "fees_total_usd, cut at the buyback's last published day (R5.3: compared with the buyback over the days "
+             "both cover)", "kind": "flow", "unit": "usd", "archetypes": [3], "tiers": [2], "sanity_min": 0,
+    "sanity_max": METRICS["fees_total_usd"].get("sanity_max", 1e12), "view_only": True, "only_projects": ("Pendle",)}
+
+# (3) THE DECLARED MOVES (Pendle, FROZEN): built at head f5aa653 and after this block on the 15-dump build (as of
+# 2026-10-13), read with project_freeze.cells. Every Q0 fee cell reads the SAME value as before: V2 + Boros = the parent
+# to the dollar on every day of Q0..Q-2 (Fees Q0 1,767,313; Boros fees Q0 101,805 unchanged). What moves is Q-3: the V2
+# child is held from 2025-10-30 only (Jake's 12-04 dump), so the 11 days 2025-10-19..2025-10-29 of Q-3 read unknown on
+# the line (never the parent, which counts Boros) — Fees Δ9m is BLOCKED by unequal coverage (Q0 89 of 90 days, Q-3 79)
+# and the two fee trends lose Q-3. No other project's cell moves; Hyperliquid's A3 rank reads 2.
+_R42BO_WHY = ("R42d lane BO (" + _R42BO_DECIDED + "): the fees line is Pendle V2 + Boros; the frozen dump's parent fees "
+              "(V2 + Boros) are replaced by the V2 child (fixtures/append_pendle.json, from Jake's 12-04 dump), held "
+              "from 2025-10-30 only, so Q-3's 11 days before it read unknown on the line (docs/r42d_lane_bo.md)")
+for _k, _to in {
+        "audit|Master|Fees Δ9m":
+            "BLOCKED — unequal coverage: Q0 (fees_usd, q0) covers 89 days of a 90-day window; Q3 (fees_usd, q3) covers "
+            "79 days of a 90-day window",
+        "audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory "
+        "tab)": "– · NEW since Q-3 · 0/2 improved · QoQ -65.5%",
+        "audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)":
+            "– · NEW since Q-3 · 1/2 improved · QoQ -53.9%"}.items():
+    declare_later_move("Pendle", _k, _to, _R42BO_WHY, _R42BO_DATE)

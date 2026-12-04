@@ -118,8 +118,9 @@ def test_without_a_declaration_the_stitch_stays_na(bw, monkeypatch):
     c = _cells(bw)
     assert c["Fees Δ6m"][0].startswith("n/a — SERIES BREAK 2026-04-21") and c["Fees Δ6m"][1] == ""
     assert c["Fees Δ9m"][0].startswith("n/a — SERIES BREAK 2026-04-21")
-    # Δ3m does not cross the first stitch: the headline series, as before
-    assert '|fees_usd"' in c["Fees Δ3m"][0]
+    # Δ3m does not cross the first stitch: the headline series — since R42d lane BO the fees LINE (V2 + Boros,
+    # METRIC_ALIASES[("Pendle", "fees_usd")] = fees_total_usd)
+    assert '|fees_total_usd"' in c["Fees Δ3m"][0]
 
 
 def test_a_series_with_no_stitch_in_the_window_is_unchanged(bw, monkeypatch):
@@ -127,7 +128,7 @@ def test_a_series_with_no_stitch_in_the_window_is_unchanged(bw, monkeypatch):
     g[("Pendle", "fees_usd")] = _g("fees_usd", pd.date_range("2025-10-01", "2026-10-27"), "defillama")
     monkeypatch.setattr(bw, "_LAST_GROUPS", g)
     for h, (f, note) in _cells(bw).items():
-        assert '|fees_usd"' in f and "fees_usd_defillama" not in f and note == "", h
+        assert '|fees_total_usd"' in f and "fees_usd_defillama" not in f and note == "", h   # the line (R42d BO)
 
 
 def _master_fees(tmp_path, pl, rows) -> dict:
@@ -161,13 +162,20 @@ def _master_fees(tmp_path, pl, rows) -> dict:
             for h in ("Fees Δ30d", "Fees Δ3m", "Fees Δ6m", "Fees Δ9m")}
 
 
-def test_on_the_real_dump_the_master_delta_is_a_number_on_defillama(tmp_path):
+def test_on_the_real_dump_the_master_delta_is_a_number_on_defillama(tmp_path, monkeypatch):
     """The 10-13 Pendle dump as Jake's store holds it after D3-5 / D4-5: DefiLlama's daily fees under
     fees_usd_defillama, epochs from 2026-04-07 (inside Q-2). Before P2c-6 Δ6m / Δ9m read n/a — SERIES BREAK; now each is
     the per-covered-day DefiLlama comparison — equal to the figure the same rows gave as the headline series before
     D4-5 (DefiLlama only, no epoch)."""
     from real_dump import load
+    # P2c-6 on the dump's rows as Jake's store held them BEFORE R42d lane BO wired Boros into the fees line: no append
+    # file, no Boros leg (with Boros in the line, a Δ that crosses the stitch compares V2 only — a Jake decision,
+    # docs/r42d_lane_bo.md)
     pl = load("Pendle")
+    pl = dict(pl, meta=dict(pl["meta"], appends_applied=[]))
+    monkeypatch.delitem(config.FEES_TOTAL, "Pendle")
+    monkeypatch.delitem(config.METRIC_ALIASES, ("Pendle", "fees_usd"))
+    monkeypatch.delitem(config.MASTER_FEES_OVERRIDE, "Pendle")
     rows = [dict(r, metric="fees_usd_defillama") if r["metric"] == "fees_usd" else r for r in pl["metrics"]]
     asof = pd.Timestamp(pl["meta"]["asof"])
     for st in pd.date_range("2026-04-07", asof - pd.Timedelta(days=14), freq="14D"):

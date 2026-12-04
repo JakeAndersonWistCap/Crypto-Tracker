@@ -120,11 +120,127 @@ def latest_run_gaps(payload: dict) -> list[dict]:
     return latest_run_rows(payload, "gap_report")
 
 
+# R42d LANE BO (Jake 2026-12-04: "Wire Boros as an append file cut to the frozen dump's date range"). APPEND FILES: rows
+# added to a FROZEN dump without touching it (fixtures/real_*.json stay exactly as dumped). config.FIXTURE_APPENDS
+# {project: (file, ...)} names the files; each file is
+#     {"meta": {...provenance...},
+#      "projects": {"<project>": {"dump": {"asof": ..., "dumped_at": ...},   # the dump it is cut to
+#                                 "replaces": ["<metric>", ...],           # optional; each declared in config
+#                                 "metrics": [{date, metric, value, source, tier, fetched_at}, ...]}}}
+# so one file may serve several projects (lane FL's fixtures/r42d_fee_legs.json). The rules, each a refusal
+# (AppendRefused, the build stops) — never a silent change:
+#   (i)   every row lies inside the dump's own range: (as-of − meta.days) .. meta.asof (the first day the dump read ..
+#         its as-of; the minimum stored date where meta.days is absent);
+#   (ii)  a row of a series the dump does NOT hold is ADDED;
+#   (iii) a row of a series the dump holds is refused — unless the file names the series under "replaces" AND
+#         config.FIXTURE_APPEND_REPLACES[(project, metric)] declares that replacement for this file, with its reason,
+#         who decided and when (a declared re-source of the same measuring point). A replaced series is the file's rows
+#         only: every dump row of it goes, so a day the file does not hold reads unknown (never the old read, never 0).
+#         The file's "replaces" and config's declarations must name the same series, both ways; a replacement with no
+#         row is refused (it would delete a series). Two rows of one (date, metric) in a file are refused.
+#   A file cut to ANOTHER dump of the project (its "dump" differs from the payload's meta: a dated vintage) is not
+#   applied, and the record says so. The record of what was applied is meta["appends_applied"] on the payload and
+#   APPENDS_APPLIED[project] after to_store — the build's record. Applied once: a payload already carrying the record
+#   is left as it is. Only builds from the dumps read this (the live path, store.py / token_metrics, never does).
+class AppendRefused(ValueError):
+    """An append file breaks a rule above — the build stops."""
+
+
+APPENDS_APPLIED: dict[str, list[dict]] = {}
+
+
+def append_files(project: str) -> tuple[str, ...]:
+    import config                                          # noqa: PLC0415
+    return tuple((getattr(config, "FIXTURE_APPENDS", {}) or {}).get(project) or ())
+
+
+def dump_range(payload: dict) -> tuple[str, str]:
+    """(first day, last day) the dump covers: (as-of − meta.days) .. as-of; the minimum stored date without meta.days."""
+    meta = payload["meta"]
+    hi = str(meta["asof"])[:10]
+    if meta.get("days"):
+        lo = (pd.Timestamp(hi) - pd.Timedelta(days=int(meta["days"]))).date().isoformat()
+    else:
+        lo = min(str(r["date"])[:10] for r in payload["metrics"])
+    return lo, hi
+
+
+def with_appends(payload: dict) -> dict:
+    """The payload with its declared append files applied (the rules above); the payload itself when none applies."""
+    import config                                          # noqa: PLC0415
+    meta = payload["meta"]
+    project = meta["project"]
+    if "appends_applied" in meta:
+        return payload
+    files = append_files(project)
+    if not files:
+        return payload
+    declared_all = getattr(config, "FIXTURE_APPEND_REPLACES", {}) or {}
+    metrics, record = list(payload["metrics"]), []
+    lo, hi = dump_range(payload)
+    for f in files:
+        path = ROOT / f
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        sec = (doc.get("projects") or {}).get(project)
+        if sec is None:
+            raise AppendRefused(f"{f}: config.FIXTURE_APPENDS names it for {project}, which it holds no section for")
+        cut_to = sec.get("dump") or {}
+        if (str(cut_to.get("asof")), str(cut_to.get("dumped_at"))) != (str(meta.get("asof")), str(meta.get("dumped_at"))):
+            record.append({"file": f, "applied": False,
+                           "why": f"cut to the dump of {cut_to.get('asof')} (dumped_at {cut_to.get('dumped_at')}), "
+                                  f"not this one ({meta.get('asof')}, {meta.get('dumped_at')})"})
+            continue
+        rows = list(sec.get("metrics") or [])
+        need = ("date", "metric", "value", "source", "tier", "fetched_at")
+        bad = [r for r in rows if any(k not in r for k in need)]
+        if bad:
+            raise AppendRefused(f"{f} ({project}): {len(bad)} row(s) lack one of {need}, e.g. {bad[0]}")
+        out = sorted({str(r["date"])[:10] for r in rows if not lo <= str(r["date"])[:10] <= hi})
+        if out:
+            raise AppendRefused(f"{f} ({project}): {len(out)} day(s) outside the dump's own range {lo}..{hi} "
+                                f"({out[0]}..{out[-1]}) — an append is cut to the frozen dump's range")
+        keys = [(str(r["date"])[:10], r["metric"]) for r in rows]
+        if len(set(keys)) != len(keys):
+            dup = next(k for k in keys if keys.count(k) > 1)
+            raise AppendRefused(f"{f} ({project}): two rows of {dup}")
+        replaces = set(sec.get("replaces") or ())
+        declared = {m for (p, m), d in declared_all.items() if p == project and d.get("file") == f}
+        if replaces != declared:
+            raise AppendRefused(
+                f"{f} ({project}): the file replaces {sorted(replaces)}, config.FIXTURE_APPEND_REPLACES declares "
+                f"{sorted(declared)} for it — a replacement is made only where both name it")
+        for m in sorted(replaces):
+            d = declared_all[(project, m)]
+            if not all(d.get(k) for k in ("why", "decided", "date")):
+                raise AppendRefused(f"config.FIXTURE_APPEND_REPLACES[({project!r}, {m!r})] lacks why / decided / date")
+        in_file = {r["metric"] for r in rows}
+        empty = sorted(replaces - in_file)
+        if empty:
+            raise AppendRefused(f"{f} ({project}): replaces {empty} with no row — that would delete the series")
+        have = {r["metric"] for r in metrics}
+        clash = sorted((in_file - replaces) & have)
+        if clash:
+            raise AppendRefused(f"{f} ({project}): rows of {clash}, which the dump holds — only a declared "
+                                f"replacement may change a dumped series")
+        dropped = {m: sorted(str(r["date"])[:10] for r in metrics if r["metric"] == m) for m in sorted(replaces)}
+        metrics = [r for r in metrics if r["metric"] not in replaces] + [dict(r) for r in rows]
+        new_days = {m: {str(r["date"])[:10] for r in rows if r["metric"] == m} for m in replaces}
+        record.append({
+            "file": f, "applied": True,
+            "added": {m: sum(1 for r in rows if r["metric"] == m) for m in sorted(in_file - replaces)},
+            "replaced": {m: {"dump_rows": len(dropped[m]), "file_rows": len(new_days[m]),
+                             "dump_days_now_unknown": len(set(dropped[m]) - new_days[m])} for m in sorted(replaces)}})
+    return dict(payload, metrics=metrics, meta=dict(meta, appends_applied=record))
+
+
 def to_store(payload: dict, db: Path) -> None:
-    """Write the dump's rows into a fresh metrics.db at `db`, verbatim — and the review rows and the gap rows of the
-    dump's own latest run once more under LATEST_REVIEW_RUN (R42b, R42c above), the run store.review_queue() and
-    store.gap_report() then read."""
+    """Write the dump's rows into a fresh metrics.db at `db`, verbatim — with its declared append files (R42d lane BO,
+    with_appends above) — and the review rows and the gap rows of the dump's own latest run once more under
+    LATEST_REVIEW_RUN (R42b, R42c above), the run store.review_queue() and store.gap_report() then read."""
     import store as sm
+    payload = with_appends(payload)
+    if "appends_applied" in payload["meta"]:
+        APPENDS_APPLIED[payload["meta"]["project"]] = payload["meta"]["appends_applied"]
     sm.Store(db).close()                                   # the schema
     project = payload["meta"]["project"]
     con = sqlite3.connect(db)
