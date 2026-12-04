@@ -303,7 +303,12 @@ def multichain_total(chain_tokens: dict, escrows: list, read_supply, read_balanc
 
 
 class EpochBudgetSpent(RuntimeError):
-    """The epoch tier's own budget ran out; what it scanned is saved and the next run continues from there."""
+    """The epoch tier's own budget ran out; what it scanned is saved and the next run continues from there.
+    `at`: the last block the stream in progress has saved (None when the budget ran out between scans)."""
+
+    def __init__(self, msg: str, at: int | None = None):
+        super().__init__(msg)
+        self.at = at
 
 
 def _is_revert(err) -> bool:
@@ -935,9 +940,25 @@ class AeroV3:
         if not isinstance(address, str) and len(address) > LOG_ADDR_MAX:
             # R10.A2: public endpoints refuse a log filter of more than 10 addresses (HTTP 403 on Jake's store, every
             # run) — the managers are asked for in groups, each group its own cached stream
-            out = []
-            for i in range(0, len(address), LOG_ADDR_MAX):
-                out += self._logs(list(address[i:i + LOG_ADDR_MAX]), topics, lo, hi)
+            # R42c (lane AE): the groups are scanned one after another, EACH over the whole span [lo, hi] and each
+            # saved as its own stream, so the position inside the group in progress restarts at `lo` when the next
+            # group starts. The budget line named only that position ("block X of Y"): a later run, further on, stood
+            # in a later group at a lower block and read as a scan gone backwards (Jake's run_log 2026-11-26 06:21,
+            # 12-03 18:21). The line now names the group and the share of the epoch's whole scan that is saved.
+            out, groups = [], [list(address[i:i + LOG_ADDR_MAX]) for i in range(0, len(address), LOG_ADDR_MAX)]
+            for gi, grp in enumerate(groups):
+                try:
+                    out += self._logs(grp, topics, lo, hi)
+                except EpochBudgetSpent as e:
+                    at = lo - 1 if e.at is None else e.at
+                    span = hi - lo + 1
+                    done = (gi * span + max(0, at - lo + 1)) / (len(groups) * span)
+                    raise EpochBudgetSpent(
+                        f"the epoch tier's {self.epoch_budget_s:.0f}s were spent with the log scan of Base blocks "
+                        f"{lo:,}-{hi:,} in manager group {gi + 1} of {len(groups)} (groups 1-{gi} complete; group "
+                        f"{gi + 1} at block {at:,} of {hi:,}): {done:.1%} of the scan is saved — each group restarts "
+                        f"at block {lo:,}, so a lower block in a later group is progress; the scan is saved and the "
+                        f"next run continues from there", at=e.at) from None
             return sorted(out, key=lambda lg: (lg["blockNumber"], lg.get("logIndex", 0)))
         sid = stream_id(*(stream or ("base", address if isinstance(address, str) else ",".join(address), topics, lo)))
         cached = self.cache.load(sid)
@@ -948,7 +969,8 @@ class AeroV3:
             if self._spent():
                 self.cache.save(sid, events, b - 1, b - 1)
                 raise EpochBudgetSpent(f"the epoch tier's {self.epoch_budget_s:.0f}s were spent with the log scan at block "
-                                       f"{b - 1:,} of {hi:,}; the scan is saved and the next run continues from there")
+                                       f"{b - 1:,} of {hi:,}; the scan is saved and the next run continues from there",
+                                       at=b - 1)
             e = min(hi, b + self._chunk - 1)
             try:
                 got = self.rpc("eth_getLogs", [{"address": address, "topics": topics, "fromBlock": hex(b),
@@ -1029,17 +1051,45 @@ class AeroV3:
         self._block_ts(deploy)
         created = topic0("VotingRewardsCreated")
         newest_end = self._block_at(due[0][1]) - 1
-        mgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in self._logs(
-            factory, [created], deploy, newest_end, stream=("base", factory, [created], deploy))})
+        made = self._logs(factory, [created], deploy, newest_end, stream=("base", factory, [created], deploy))
+        mgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in made})
+        price_refused = None
         for k, (start, end) in enumerate(due):
             if self._spent():
                 raise EpochBudgetSpent(f"the epoch tier's {self.epoch_budget_s:.0f}s were spent before the epoch of "
                                        f"{pd.Timestamp(start, unit='s').date()}; the next run reads it")
             b0, b1 = self._block_at(start), self._block_at(end) - 1
-            fees = self._logs(mgrs, [topic0("NotifyFeesAmount")], b0, b1) if mgrs else []
+            # R42c (lane AE): THE FEE SCAN OF AN EPOCH ASKS FOR THE MANAGERS THAT EXISTED BY ITS LAST BLOCK. Its log
+            # streams are keyed by their address groups (10 managers each, sorted), and the groups were cut from EVERY
+            # manager created up to the NEWEST due epoch: once a week passed with an epoch unfinished, the new week's
+            # managers entered the sorted list, shifted every group after them, and the unfinished epoch's saved scan
+            # was keyed to groups no longer asked for — it started again from its first block, every week. A manager
+            # created after block b1 has no log in [b0, b1], so the events read are the same; the groups are now a
+            # function of the epoch alone. For the newest due epoch (b1 = newest_end) they are exactly the groups the
+            # saved scans of earlier runs hold, so nothing already scanned is read again.
+            emgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in made if lg["blockNumber"] <= b1})
+            fees = self._logs(emgrs, [topic0("NotifyFeesAmount")], b0, b1) if emgrs else []
             progs = self._programs(mgrs) if mgrs else []
             amounts = epoch_rewards(fees, progs, start, end)
-            px = self.prices(sorted(set(amounts) | {a["token"]}), end)
+            when = pd.Timestamp(start, unit="s").normalize()
+            # R42c (lane AE): A PRICE REFUSAL KEEPS THE SCAN. coins.llama.fi answered HTTP 429 asking 1,788 s on Jake's
+            # run of 2026-11-26 13:51 (fetch.base.RateLimited, not waited): the epoch failed AFTER its log scan, which
+            # the log cache had already saved. The epoch now writes no row (unknown, never 0) and says so; the run goes
+            # on scanning the other due epochs (saved as they go) without asking the refusing host again, and the next
+            # run prices them from the saved scans.
+            if price_refused is not None:
+                px = None
+            else:
+                try:
+                    px = self.prices(sorted(set(amounts) | {a["token"]}), end)
+                except Exception as e:  # noqa: BLE001
+                    price_refused, px = str(e)[:300], None
+            if px is None:
+                out.fail(src_name, name, f"voter epoch {when.date()}: its log scan (Base blocks {b0:,}-{b1:,}) is "
+                                         f"complete and saved, but its prices could not be read ({price_refused}) — "
+                                         f"no row written (unknown, never 0); the next run prices it from the saved "
+                                         f"scan", TIER)
+                continue
             fee_usd = bribe_usd = issuer_usd = 0.0
             unpriced = 0
             own = epoch_issuer_incentives(progs, start, end, set(config.aero_issuer_incentive_creators()))
@@ -1051,7 +1101,6 @@ class AeroV3:
                 fee_usd += f / 10 ** dec * p
                 bribe_usd += i / 10 ** dec * p
                 issuer_usd += own.get(tok, 0) / 10 ** dec * p
-            when = pd.Timestamp(start, unit="s").normalize()
             src = f"{SOURCE}:epoch[{len(mgrs)} managers]"
             for metric, v in (("voter_rewards_onchain_fees_usd", fee_usd),
                               ("voter_rewards_onchain_bribes_usd", bribe_usd),
