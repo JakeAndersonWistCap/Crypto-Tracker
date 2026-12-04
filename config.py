@@ -56764,3 +56764,15 @@ VALUE_FLOW_COMPONENTS["Pendle"] = (
     ("S13 FEES — of which Boros", "s13c_pe_fees_boros_usd",
      "DefiLlama 'boros' dailyFees; in the fees line; its revenue (boros_revenue_usd) in the revenue line, never in "
      "holder revenue (C16 amended)"))
+
+# =====================================================================================================================
+# ROUND 42e — THE FREEZE, ORIGINTRAIL (Jake 2026-12-04: "freeze OriginTrail" on its R42d re-dump 8ce1ef7)
+# =====================================================================================================================
+# The re-dump holds circulating supply and locked tokens on every day 2026-06-23..10-26 (the circulating catch-up and
+# the locked-token archive backfill, R42). The guard reads 0 violations on it; the full gate on a0b7760 had no
+# OriginTrail failure. Same mechanism as the 18: its own baseline from one build of the dumps, an empty moves list.
+FROZEN_PROJECTS["OriginTrail"] = {
+    "baseline": "tests/fixtures/frozen_origintrail.json", "since": "2026-12-04",
+    "why": "the freeze (Jake 2026-12-04; OriginTrail on its re-dump 8ce1ef7): guard 0 violations; the full gate on "
+           "a0b7760 had no OriginTrail failure"}
+FROZEN_MOVES.setdefault("OriginTrail", {})
