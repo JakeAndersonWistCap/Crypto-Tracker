@@ -228,6 +228,13 @@ class CrossRefs:
         if isinstance(rows, str):
             out.fail(SOURCE, name, f"price_usd_coinbase: {product}: {rows}", TIER)
             return
+        # R42g (Jake 2026-12-07): Coinbase answers a request whose `end` is in the future with PLACEHOLDER candles for the
+        # buckets that have not started — volume 0 and open = high = low = close = the last close (read 2026-12-07 11:53
+        # UTC: PLUME-USD 2026-12-08 and 12-09, each 0.00841, volume 0). A day that has not begun has no open; its row was
+        # stored under tomorrow's date and, never overwritten, would have stood for that day's real open. Only buckets
+        # that have started (on or before today, UTC) are kept.
+        future = [d for d, _v in rows if d > today().normalize()]
+        rows = [(d, v) for d, v in rows if d <= today().normalize()]
         if owed and not backfill:
             rows = [(d, v) for d, v in rows if d >= routine_start or d in owed]
         frame = tidy(rows, name, "price_usd_coinbase", f"coinbase_exchange:{product}:open", TIER)
@@ -237,7 +244,10 @@ class CrossRefs:
             listed = (f"; HISTORY: asked from {start.date()}, first candle {first.date()}"
                       + (f" — {product} did not trade on Coinbase Exchange before {first.date()}"
                          if first > start + pd.Timedelta(days=1) else " — the whole range is served"))
-        out.add(frame, SOURCE, name, f"price_usd_coinbase: {len(rows)} day(s) of {product} daily OPEN{listed}", TIER)
+        dropped = (f"; {len(future)} future placeholder candle(s) not stored ({', '.join(str(d.date()) for d in future)})"
+                   if future else "")
+        out.add(frame, SOURCE, name, f"price_usd_coinbase: {len(rows)} day(s) of {product} daily OPEN{listed}{dropped}",
+                TIER)
         self.daily.done(key, day)
         if backfill:
             self.daily.done(hist_key, day)
