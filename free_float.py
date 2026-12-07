@@ -152,38 +152,52 @@ def views(groups: dict, asof) -> None:
                 tot = tot + sign * s
             return (tot - const).clip(lower=0.0) if (less or const) else tot
 
-        sp = parts(p)
-        circ = carried("circulating_supply_used")
-        if isinstance(sp, str):
-            lock, why_lock = None, sp
-            sp = {"lock": {"add": (), "less": (), "const": 0.0}, "issuer": (), "held": {"add": (), "less": ()}}
-            sp.update({k: v for k, v in (parts({**p, "free_float_lock_zero": "x"}) or {}).items() if k != "lock"})
-        else:
-            lock, why_lock = total(**sp["lock"]), None
-        issuer = total(add=sp["issuer"])
-        held = total(**sp["held"])
-        # a held buyback the rule carries inside the issuer stock is shown under held buybacks — moved, not counted twice
-        moved = [m for m in config.FREE_FLOAT_HELD_IN_ISSUER.get(name, ())
-                 if "rule_in_off_float_tokens" in sp["issuer"]
-                 and m in ((config.RULE_IN.get(name) or {}).get("off_float") or ())]
-        if moved and issuer is not None and held is not None:
-            for m in moved:
-                s = carried(m)
-                if s is None:
-                    continue
-                part = pd.concat([s, issuer], axis=1).min(axis=1).fillna(0.0).clip(lower=0.0)
-                issuer, held = issuer - part, held + part
-        PARTS[name] = {
-            "staked_locked": why_lock or _text(**sp["lock"]),
-            "issuer_treasury": _text(add=sp["issuer"]) + (f" − {' − '.join(moved)} (shown under held buybacks)"
-                                                          if moved else "")
-            # R18: a project whose every issuer leg joins from a declared date and is not read yet keeps its float as
-            # it was until they are (config.RULE_IN_PENDING) — said here, never shown as "none"
-            + (f" — PENDING: the declared issuer legs ({', '.join((config.RULE_IN.get(name) or {}).get('off_float') or ())}"
-               f") are {config.RULE_IN_PENDING[name]}; they come off the float from their first stored row"
-               if name in config.RULE_IN_PENDING else ""),
-            "held_buybacks": " + ".join(x for x in (_text(**sp["held"]) if sp["held"]["add"] else "", *moved) if x)
-            or "0 (none declared)"}
+        # R42f lane FF (Jake 2026-12-04, option 2): the float reads the same day as its own circulating. Where the float
+        # FORMS on the build's as-of and circulating's own last row is later (an as-of-exempt dump: CP circulating reads
+        # that latest row), the float is carried on to circulating's last day. A float that does not form on the as-of
+        # is untouched: it still ends on the as-of, with its missing component named. On a live store the as-of is the
+        # run's day, so nothing changes there.
+        circ_end = circ_raw.index.max()
+        for _pass in (0, 1):
+            sp = parts(p)
+            circ = carried("circulating_supply_used")
+            if isinstance(sp, str):
+                lock, why_lock = None, sp
+                sp = {"lock": {"add": (), "less": (), "const": 0.0}, "issuer": (), "held": {"add": (), "less": ()}}
+                sp.update({k: v for k, v in (parts({**p, "free_float_lock_zero": "x"}) or {}).items() if k != "lock"})
+            else:
+                lock, why_lock = total(**sp["lock"]), None
+            issuer = total(add=sp["issuer"])
+            held = total(**sp["held"])
+            # a held buyback the rule carries inside the issuer stock is shown under held buybacks — moved, not counted twice
+            moved = [m for m in config.FREE_FLOAT_HELD_IN_ISSUER.get(name, ())
+                     if "rule_in_off_float_tokens" in sp["issuer"]
+                     and m in ((config.RULE_IN.get(name) or {}).get("off_float") or ())]
+            if moved and issuer is not None and held is not None:
+                for m in moved:
+                    s = carried(m)
+                    if s is None:
+                        continue
+                    part = pd.concat([s, issuer], axis=1).min(axis=1).fillna(0.0).clip(lower=0.0)
+                    issuer, held = issuer - part, held + part
+            PARTS[name] = {
+                "staked_locked": why_lock or _text(**sp["lock"]),
+                "issuer_treasury": _text(add=sp["issuer"]) + (f" − {' − '.join(moved)} (shown under held buybacks)"
+                                                              if moved else "")
+                # R18: a project whose every issuer leg joins from a declared date and is not read yet keeps its float as
+                # it was until they are (config.RULE_IN_PENDING) — said here, never shown as "none"
+                + (f" — PENDING: the declared issuer legs ({', '.join((config.RULE_IN.get(name) or {}).get('off_float') or ())}"
+                   f") are {config.RULE_IN_PENDING[name]}; they come off the float from their first stored row"
+                   if name in config.RULE_IN_PENDING else ""),
+                "held_buybacks": " + ".join(x for x in (_text(**sp["held"]) if sp["held"]["add"] else "", *moved) if x)
+                or "0 (none declared)"}
+            if any(s is None for s in (lock, issuer, held)):
+                ff = pd.Series(dtype=float, index=pd.DatetimeIndex([]))
+            else:
+                ff = (circ - lock - issuer - held).dropna()
+            if _pass or circ_end <= asof or ff.empty or ff.index.max() < asof:
+                break
+            days = pd.date_range(circ_raw.index.min(), circ_end)
         cols = g_c.columns
         src = (f"derived:free_float[circulating_supply_used − staked/locked({PARTS[name]['staked_locked']}) − "
                f"issuer/treasury({PARTS[name]['issuer_treasury']}) − held buybacks({PARTS[name]['held_buybacks']})]")
@@ -200,10 +214,6 @@ def views(groups: dict, asof) -> None:
         for m, s in comps.items():
             if s is not None:
                 store(m, s, f"derived:free_float_component[{PARTS[name][m[len('free_float_'):-len('_tokens')]]}]")
-        if any(s is None for s in comps.values()):
-            ff = pd.Series(dtype=float, index=pd.DatetimeIndex([]))
-        else:
-            ff = (circ - lock - issuer - held).dropna()
         store(FF, ff, src)
         if not ff.empty:
             FORMED.add(name)
