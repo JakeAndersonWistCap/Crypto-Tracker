@@ -26,6 +26,9 @@ SOURCE = "defillama"
 TVL_STOP_FLOOR_S = 40.0           # the tvl tier stops before a project when less than this (or its slowest) is left
 TVL_CURSOR_KEY = "defillama_tvl:cursor"
 FEES_CURSOR_KEY = "defillama:cursor"     # R30 item 1: the fees tier resumes where it stopped, as the TVL tier does
+# R43 lane RV: a series whose newest served day is within this many days before yesterday is LAGGING (its project is not
+# marked read for the day); further back it is taken as ended. Also the reach of the stalest-first order.
+SERIES_ENDED_DAYS = 14
 # Named here so the skip message and store.ABSENT_RECHECK_DAYS cannot drift apart in prose.
 ABSENT_RECHECK_NOTE = "14 days without an attempt (store.ABSENT_RECHECK_DAYS)"
 TIER = 1
@@ -1886,6 +1889,13 @@ class DefiLlama:
             if cur in names:
                 i = names.index(cur)
                 projects = list(projects[i:]) + list(projects[:i])
+            # R43 lane RV (Jake 2026-12-07: Aave, Aethir, Ether.fi, Pyth, Solana, Fluid stopped at 12-02/12-03 while
+            # DefiLlama served 12-06): THE MOST-BEHIND PROJECT IS READ FIRST. The cursor alone did not hold: a scoped
+            # run (--project Plume, 12-04 12:01 and 12-07 10:43) finished without stopping and cleared it, so the next
+            # daily run started at the head of the scope again and the same tail ran out of budget (12-07 09:17: 8 left
+            # out). The order now comes from the store (stable on the cursor's rotation): no run can reset it, and a
+            # project left out today is behind the ones read, so it goes first tomorrow.
+            projects = self._stalest_first(projects, "" if self.part == "fees" else "_" + self.part)
         # THE RWA SUM FIRST (Round G7 item 4a): one /protocols call once every chain has history — the per-project TVL
         # downloads after it can no longer starve it (Near / Plume rwa_defillama_usd went 11 days stale behind them).
         # A chain still without history keeps the costly per-protocol build at the end, where it always was.
@@ -1924,6 +1934,22 @@ class DefiLlama:
             mine = [e for e in out.log[n_log:] if e.source == SOURCE and e.project == name]
             frames = [f for f in out.frames[n_frames:] if not f.empty and (f["project"] == name).all()]
             complete = frames and max(pd.Timestamp(f["date"].max()) for f in frames) >= yday
+            if complete and self.part in ("all", "fees"):
+                # R43 lane RV: A SERIES THAT STOPS SHORT KEEPS ITS PROJECT DUE (business.py's "NOT marked read today"
+                # rule, per series). One series reaching yesterday used to mark the project read for the day while
+                # another (an adapter that lags, e.g. NEAR Intents' Dune-backed one) stopped days earlier; the next
+                # run that day skipped it. A series more than SERIES_ENDED_DAYS behind is taken as ended, not lagging.
+                newest: dict = {}
+                for f in frames:
+                    for m, g in f.groupby("metric"):
+                        d = pd.Timestamp(g["date"].max()).normalize()
+                        newest[m] = max(newest.get(m, d), d)
+                short = sorted(m for m, d in newest.items() if yday - pd.Timedelta(days=SERIES_ENDED_DAYS) <= d < yday)
+                if short:
+                    complete = False
+                    out.log.append(LogEntry(SOURCE, name, 0, "ok", "newest day served before "
+                                            f"{yday.date()} for {', '.join(f'{m} ({newest[m].date()})' for m in short)}"
+                                            " — NOT marked read today; the next run reads it again", TIER))
             if complete and not any(e.status == "failed" for e in mine):
                 self.daily.set(key + ":metrics", ",".join(sorted({m for f in frames for m in f["metric"].unique()})))
                 self.daily.done(key, self._today)
@@ -1933,13 +1959,45 @@ class DefiLlama:
                                     f"{tier_name}: STOPPED before its budget — {len(left_out)} project(s) left for "
                                     f"the next run, which starts at {left_out[0]}: {', '.join(left_out)} (slowest "
                                     f"project this run {slowest:.0f}s); the projects read keep their marks", TIER))
-        elif deadline is not None:
+        elif deadline is not None and (self.daily.get(cursor_key) or "") in {p["name"] for p in projects}:
+            # R43 lane RV: cleared only by a run whose scope held the cursor's project — a scoped run (--project Plume)
+            # does not wipe what the full run left for its tail
             self.daily.set(cursor_key, "")
         if self.part == "all" and rwa_after and (deadline is None
                                                          or deadline - _time.monotonic() >= TVL_STOP_FLOOR_S):
             self.rwa(projects, window_days, out)
         if self.part == "all":
             self.rwa_share(projects, out, deadline)
+
+    def _stalest_first(self, projects: list, part_tag: str) -> list:
+        """R43 lane RV: the projects ordered by how far behind their stored DefiLlama series are, the most-behind first
+        (a stable sort: ties keep the cursor's rotation). A project's lag is the OLDEST newest-stored day among the
+        metrics its last complete read stored (daily mark `defillama{part}:project:<name>:metrics`), DefiLlama rows only;
+        a series more than SERIES_ENDED_DAYS behind the project's own newest is taken as ended and not counted. A
+        project with no mark or no stored row goes first (nothing held: read it)."""
+        st = getattr(self, "stored_long", None)
+        if st is None or getattr(st, "empty", True) or len(projects) < 2:
+            return list(projects)
+        try:
+            src = st["source"].astype(str)
+            dl = st[src.str.startswith(SOURCE)]
+            newest = dl.groupby(["project", "metric"])["date"].max()
+        except Exception as e:  # noqa: BLE001 — the order is a preference: never a reason to read nothing
+            log.warning("defillama: stalest-first order not made (%s); the cursor's order kept", e)
+            return list(projects)
+        floor = pd.Timestamp.min
+
+        def lag(p):
+            ms = [m for m in (self.daily.get(f"defillama{part_tag}:project:{p['name']}:metrics") or "").split(",") if m]
+            days = [pd.Timestamp(newest.get((p["name"], m), floor)) for m in ms]
+            if not days:
+                return floor
+            top = max(days)
+            if top == floor:
+                return floor
+            live = [d for d in days if d >= top - pd.Timedelta(days=SERIES_ENDED_DAYS)]
+            return min(live) if live else top
+        return sorted(projects, key=lag)
 
     def _project(self, p: dict, window_days, out) -> None:
         if self.part in ("all", "fees"):
