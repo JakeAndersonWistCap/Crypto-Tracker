@@ -26,7 +26,7 @@ import pandas as pd
 import config
 
 from .base import (FetchOutput, LogEntry, run_class, derive_flow_from_cumulative, inflight, new_run_id,
-                   point, today)  # noqa: F401
+                   point, today, LONG_COLUMNS)  # noqa: F401
 from .chain import Chain
 from .coingecko import CoinGecko
 from .price_history import PriceHistory
@@ -829,6 +829,20 @@ def _derive_pool_release(out: FetchOutput, projects: list[dict], prior_delta: di
                             f"over {span} days is not one day's release — NOT STORED (d(circulating) {d_circ:,.0f} - "
                             f"d({tm}) {d_total:,.0f} = {release:,.0f} over the span)", tier=2)
                 continue
+        # R42h (Jake 2026-12-07): THE CURRENT UTC DAY IS NOT A DAY YET — the partial-day rule the daily flows follow
+        # (config.drop_current_day, fetch.validate). Where the series is a MEASURED UTC-day release (a balance_flows
+        # read of pool_release_tokens: GEODNET's mining wallets), this fallback's row dated today is a part day in it —
+        # GEODNET's 2026-12-07 row read at 09:17 — and while it is the series' newest row the catch-up routes the
+        # series' holes to "derived" instead of the balance_flow replay. Not stored, and said; the measured read stores
+        # the day once it has closed.
+        measured = any(bf.get("metric") == "pool_release_tokens" for bf in p.get("balance_flows") or ())
+        if measured and pd.Timestamp(when).normalize() >= today():
+            out.skipped(SOURCE_DERIVED, name,
+                        f"pool_release_tokens: the derived row dated {str(when)[:10]} is TODAY and was NOT STORED — "
+                        f"this series is a measured UTC-day release (balance_flows), and the current day is not a "
+                        f"day yet. The measured read stores {str(when)[:10]} once it has closed. (d(circulating) "
+                        f"{d_circ:,.0f} - d({tm}) {d_total:,.0f} = {release:,.0f} since the prior readings)", tier=2)
+            continue
         out.add(point(name, "pool_release_tokens", release,
                       f"{SOURCE_DERIVED}:d_circulating-d_total", 2, when),
                 SOURCE_DERIVED, name,
@@ -1114,7 +1128,56 @@ def _derive_buyback(out: FetchOutput, projects: list[dict], stored_long=None) ->
                     f"date ({len(priced)} row(s))", 2)
 
 
-def _restate_metrics(out: FetchOutput, projects: list[dict]) -> None:
+def _restated_stored_days(stored_long, name: str, metric: str, source_metric: str, spec: dict,
+                          skip_dates: set) -> pd.DataFrame | None:
+    """R42h (Jake 2026-12-07, GEODNET C1): the STORED source days whose restated copy is absent or differs.
+
+    The restatement used to copy this run's frame only, so a source day stored by any other path (a run whose frame
+    did not carry it, the catch-up's balance_flow replay, --seed geodnet) never reached the restated column: GEODNET's
+    emissions_tokens ended 2026-12-02 with 12 days missing while pool_release_tokens held them. The same copy, over
+    every stored day, with the same from_date and source_prefix. A stored target row from another source is a
+    measurement: then nothing stored is restated (build_workbook._restatement_views' rule), only this run's frame."""
+    if stored_long is None or getattr(stored_long, "empty", True):
+        return None
+    st = stored_long
+    if "is_manual" in st.columns:
+        st = st[~st["is_manual"].fillna(False).astype(bool)]
+    st = st[st["project"] == name]
+    if st.empty:
+        return None
+    restated = f"{SOURCE_DERIVED}:={source_metric}"
+    held = st[st["metric"] == metric]
+    if len(held) and (held["source"].astype(str) != restated).any():
+        return None
+    src = st[st["metric"] == source_metric]
+    if src.empty:
+        return None
+    src = src.assign(date=pd.to_datetime(src["date"]).dt.normalize())
+    since = spec.get("from_date")
+    if since:
+        src = src[src["date"] >= pd.Timestamp(since)]
+    pref = spec.get("source_prefix")
+    if pref:
+        src = src[src["source"].astype(str).str.startswith(pref)]
+    if skip_dates:
+        src = src[~src["date"].isin(skip_dates)]
+    if src.empty:
+        return None
+    have = {pd.Timestamp(d).normalize(): float(v) for d, v in zip(held["date"], held["value"])}
+
+    def differs(d, v) -> bool:
+        old = have.get(d)
+        return old is None or abs(old - float(v)) > max(1e-9, abs(float(v)) * 1e-9)
+
+    src = src[[differs(d, v) for d, v in zip(src["date"], src["value"])]]
+    if src.empty:
+        return None
+    copy = src.reindex(columns=LONG_COLUMNS).copy()
+    copy["metric"], copy["source"] = metric, restated
+    return copy.reset_index(drop=True)
+
+
+def _restate_metrics(out: FetchOutput, projects: list[dict], stored_long=None) -> None:
     """Write a column that IS another column, under the name its archetype asks for.
 
     ** AN EMPTY CELL SAYS "WE COULD NOT FIND THIS", AND TWICE THAT WAS WRONG. ** GEODNET's and
@@ -1128,10 +1191,11 @@ def _restate_metrics(out: FetchOutput, projects: list[dict]) -> None:
     the label, which is what travels to the cell.
     """
     frame = out.frame()
-    if frame.empty:
+    no_store = stored_long is None or getattr(stored_long, "empty", True)
+    if frame.empty and no_store:
         return
-    have = {(r.project, r.metric) for r in frame[["project", "metric"]]
-            .drop_duplicates().itertuples(index=False)}
+    have = ({(r.project, r.metric) for r in frame[["project", "metric"]]
+             .drop_duplicates().itertuples(index=False)} if not frame.empty else set())
 
     for p in projects:
         name = p["name"]
@@ -1143,38 +1207,52 @@ def _restate_metrics(out: FetchOutput, projects: list[dict]) -> None:
                             f"and a restatement beside a measurement is a second measuring point.",
                             tier=2)
                 continue
-            rows = frame[(frame.project == name) & (frame.metric == source_metric)]
+            rows = (frame[(frame.project == name) & (frame.metric == source_metric)]
+                    if not frame.empty else frame)
+            why_none = None
             if rows.empty:
-                out.skipped(SOURCE_DERIVED, name,
-                            f"{metric}: it IS {source_metric}, which produced nothing this run. "
-                            f"Not a separate gap: see {source_metric}.", tier=2)
-                continue
+                why_none = (f"{metric}: it IS {source_metric}, which produced nothing this run. "
+                            f"Not a separate gap: see {source_metric}.")
             # from_date: the restatement holds only from when the two columns became one
             # (Pendle: holders revenue became buyback $ with the April 2026 overhaul).
             since = spec.get("from_date")
-            if since:
+            if since and why_none is None:
                 rows = rows[pd.to_datetime(rows["date"]) >= pd.Timestamp(since)]
                 if rows.empty:
-                    out.skipped(SOURCE_DERIVED, name,
-                                f"{metric}: it IS {source_metric} only from {since}, and this "
-                                f"run's {source_metric} has nothing on or after that.", tier=2)
-                    continue
+                    why_none = (f"{metric}: it IS {source_metric} only from {since}, and this "
+                                f"run's {source_metric} has nothing on or after that.")
             # source_prefix: only rows from this measuring point are the quantity restated
             # (GEODNET, 2026-09-30: the MEASURED mining-wallet release is emissions; the
             # derived d(circulating) - d(total) fallback also carries unlocks and is not).
             pref = spec.get("source_prefix")
-            if pref:
+            if pref and why_none is None:
                 rows = rows[rows["source"].astype(str).str.startswith(pref)]
                 if rows.empty:
-                    out.skipped(SOURCE_DERIVED, name,
-                                f"{metric}: it IS {source_metric} from {pref} only, and this run's "
-                                f"{source_metric} has nothing from there.", tier=2)
-                    continue
-            copy = rows.copy()
-            copy["metric"] = metric
-            copy["source"] = f"{SOURCE_DERIVED}:={source_metric}"
+                    why_none = (f"{metric}: it IS {source_metric} from {pref} only, and this run's "
+                                f"{source_metric} has nothing from there.")
+            # R42h: EVERY STORED DAY, not only this run's (the days this run copies are not copied twice)
+            run_days = (set(pd.to_datetime(rows["date"]).dt.normalize()) if why_none is None else set())
+            stored = _restated_stored_days(stored_long, name, metric, source_metric, spec, run_days)
+            if why_none is not None and stored is None:
+                out.skipped(SOURCE_DERIVED, name, why_none + (
+                    "" if no_store else f" Every stored {source_metric} day"
+                    + (f" from {pref}" if pref else "") + " is already restated."), tier=2)
+                continue
+            parts = []
+            if why_none is None:
+                copy = rows.copy()
+                copy["metric"] = metric
+                copy["source"] = f"{SOURCE_DERIVED}:={source_metric}"
+                parts.append(copy)
+            if stored is not None:
+                parts.append(stored)
+            copy = pd.concat(parts, ignore_index=True)
+            n_st = len(stored) if stored is not None else 0
+            span = (f"; {n_st} of them stored {source_metric} day(s) not yet restated "
+                    f"({pd.to_datetime(stored['date']).min().date()}..{pd.to_datetime(stored['date']).max().date()})"
+                    + (", none from this run" if why_none is not None else "") if n_st else "")
             out.add(copy, SOURCE_DERIVED, name,
-                    f"{metric} = {source_metric} ({len(copy)} row(s)), restated not recomputed: "
+                    f"{metric} = {source_metric} ({len(copy)} row(s){span}), restated not recomputed: "
                     f"{spec['why']}", 2)
             have |= {(name, metric)}
 
@@ -1976,7 +2054,7 @@ def derive_written(out: FetchOutput, projects: list[dict], ctx: dict) -> None:
     _derive_observed_minting(out, projects, ctx["prior_delta"], ctx["prior_dates"])
     # AFTER the derivations, so a restatement copies the settled series rather than one that is
     # about to be superseded, and BEFORE the checks, so the restated column is validated too.
-    _restate_metrics(out, projects)
+    _restate_metrics(out, projects, ctx.get("stored_long"))
     _derive_issuance(out, projects, ctx["prior_delta"], ctx["prior_dates"], ctx.get("stored_long"))
     # AFTER issuance, so both lock figures are certainly in the frame by now.
     _derive_lock_ratio(out, projects, ctx["prior_values"], ctx.get("prior_delta") or {},
