@@ -2,13 +2,13 @@
  "meta": {
   "project": "Plume",
   "asof": "2026-12-07",
-  "dumped_at": "2026-12-07T10:51:07.612702+00:00",
-  "git_commit": "9fe4600",
+  "dumped_at": "2026-12-07T14:20:23.945259+00:00",
+  "git_commit": "3ccb55e",
   "db": "metrics.db",
   "days": 400,
   "metrics_filter": [],
   "counts": {
-   "metrics": 12493,
+   "metrics": 12492,
    "review_queue": 364,
    "manual_overrides": 1,
    "run_log": 2615,
@@ -53215,14 +53215,6 @@
    "date": "2026-12-07",
    "metric": "price_usd_coinbase",
    "value": 0.00906,
-   "source": "coinbase_exchange:PLUME-USD:open",
-   "tier": 1,
-   "fetched_at": "2026-12-07T10:43:50Z"
-  },
-  {
-   "date": "2026-12-08",
-   "metric": "price_usd_coinbase",
-   "value": 0.00841,
    "source": "coinbase_exchange:PLUME-USD:open",
    "tier": 1,
    "fetched_at": "2026-12-07T10:43:50Z"
