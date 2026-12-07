@@ -411,7 +411,9 @@ def test_p2a_a3_a_payout_above_one_says_what_funds_the_excess(built):
     for name, rr in _rows_of(ws).items():
         v = X.value("Summary", rr, pc)
         if isinstance(v, float) and v > 1:
-            if (config.HOLDER_VALUE.get(name) or {}).get("burn_credited"):
+            bc = (config.HOLDER_VALUE.get(name) or {}).get("burn_credited")
+            # R10.B2b: a burn credited BESIDE a buyback (Near; Hyperliquid from R42d) is a payout, read as one
+            if bc and not bc.get("with_buyback"):
                 # P3-1c (R2): the fee burn IS the revenue — 1.0 by definition; the cell says so, not "Above 1.0x"
                 assert "by definition" in ws.cell(rr, pc).comment.text, name
                 continue

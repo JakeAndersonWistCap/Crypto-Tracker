@@ -216,7 +216,8 @@ def test_on_the_dump_the_headlines(built):
     s = "reader|Summary|"
     # R22 (market cap on the circulating without the team's unvested HYPE): R21b 0.0155918832 / 0.047139246 /
     # -0.0315473628; R21: 0.014323244 / 0.0433037444 / -0.0289805003
-    assert _cell(built, s + "Holder value yield") == pytest.approx(0.0280504452, abs=1e-8)
+    # R42d lane FL (Jake 2026-12-04, declared move): + the HyperEVM gas burn in holder value — was 0.0280504452 (R22)
+    assert _cell(built, s + "Holder value yield") == pytest.approx(0.0284693281, abs=1e-8)
     assert _cell(built, s + "Dilution, % of market cap") == pytest.approx(0.0848054608, abs=1e-8)
     assert _cell(built, s + "Net holder yield") == pytest.approx(-0.0567550156, abs=1e-8)
     # net float pressure: the Fund's buy-and-burn on the burns line only (R21: buying 9.71%, burns 1.13%)

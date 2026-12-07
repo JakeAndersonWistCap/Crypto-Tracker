@@ -155,7 +155,9 @@ def test_3_the_daily_task_defaults_to_a_6h_cap():
 def test_5a_pendle_reads_defillamas_v2_child_and_boros_stays_on_its_own_line():
     p = config.PROJECT_BY_NAME["Pendle"]
     assert p["defillama_fees_slug"] == "pendle-v2" and p["defillama_protocol"] == "pendle"
-    assert p["defillama_component_slugs"] == [{"slug": "boros", "data_type": "dailyFees", "metric": "boros_fees_usd"}]
+    # R42e lane PE (Jake 2026-12-04, C16 amended): Boros revenue is its own component too, in the revenue line only
+    assert p["defillama_component_slugs"] == [{"slug": "boros", "data_type": "dailyFees", "metric": "boros_fees_usd"},
+                                              {"slug": "boros", "data_type": "dailyRevenue", "metric": "boros_revenue_usd"}]
 
 
 def test_5a_the_clean_up_runs_once_and_never_touches_the_re_read_rows(tmp_path, monkeypatch):

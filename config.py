@@ -44303,7 +44303,8 @@ def frozen_moves_before_r9(project: str) -> dict:
     A cell first moved by the rule in round 9 is not in it — the round-9 record is tests/fixtures/frozen_moves_r9.json."""
     # (a cell first moved by a LATER round — R10 onward, each with its own record file — is not in it either)
     import re as _re
-    return {k: d for k, d in FROZEN_MOVES[project].items() if not _re.match(r"R(9|[1-9]\d)\b", str(d["why"]))}
+    # (a later round's lane label carries a letter: R42c, R42d, R42f — R42g fix, the bare \b let those through)
+    return {k: d for k, d in FROZEN_MOVES[project].items() if not _re.match(r"R(9|[1-9]\d)[A-Za-z]?\b", str(d["why"]))}
 FLOW_LEG_LINES["m_rule"] = ("memo: minted straight to issuer-side wallets (insider emission — INSIDE the lines above: "
                             "under the rule those wallets are circulating)")
 # Sky's token-flow statement keeps its lines: the rule un-subtracts no wallet of Sky's (its two legs are ADDED from the

@@ -66,7 +66,9 @@ def test_c2_the_aqa_yield_is_counted_once():
     mk = lambda m, v: pd.DataFrame({"date": d, "project": "Hyperliquid", "metric": m, "value": v,  # noqa: E731
                                     "source": "x", "tier": 1})
     g = {("Hyperliquid", "revenue_usd"): mk("revenue_usd", [100.0] * 5),
-         ("Hyperliquid", "aqa_revenue_usd"): mk("aqa_revenue_usd", [7.0] * 5)}
+         ("Hyperliquid", "aqa_revenue_usd"): mk("aqa_revenue_usd", [7.0] * 5),
+         # R42d lane FL B (Jake 2026-12-05): the HyperEVM gas burn is a revenue leg; a day forms only where every leg holds
+         ("Hyperliquid", "hyperevm_gas_burned_usd"): mk("hyperevm_gas_burned_usd", [0.0] * 5)}
     old = bw._SCOPE
     bw._SCOPE = [config.PROJECT_BY_NAME["Hyperliquid"]]
     try:

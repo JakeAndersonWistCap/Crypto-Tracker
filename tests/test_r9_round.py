@@ -377,7 +377,8 @@ def test_5_holder_revenue_and_revenue_are_read_over_the_days_both_hold_never_cap
     assert len(h) == len(r) == 89 and set(h["date"]) == set(r["date"])
     assert h["value"].sum() == 267.0 > r["value"].sum() == 178.0            # above revenue on the same days: not capped
     assert bw.s13_metric("Hyperliquid", "holder_revenue") == "holder_value_revenue_usd_s13d"
-    assert bw.s13_metric("Hyperliquid", "fees") == "fees_usd"               # a line not compared keeps its own days
+    assert bw.s13_metric("Hyperliquid", "fees") == "fees_total_usd"         # a line not compared keeps its own days
+    # R42d lane FL (Jake 2026-12-04): fees = trading + HyperEVM gas (FEES_TOTAL) — was fees_usd
     assert "2026-10-28" in bw.s13_note({"name": "Hyperliquid"})
 
 

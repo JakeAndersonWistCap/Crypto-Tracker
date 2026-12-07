@@ -82,7 +82,8 @@ def test_the_near_export_key_moves_by_the_fee_burn_only():
 
 def test_every_credited_fee_burn_is_in_the_numerator_metric():
     only = set(config.METRICS["revenue_to_holders_usd"]["only_projects"])
-    assert only == {n for n, h in config.HOLDER_VALUE.items() if h.get("burn_credited")} == set(THREE)
+    # R42d lane FL (Jake 2026-12-04, decision 3): Hyperliquid's HyperEVM gas burn is credited as NEAR's and Ethereum's
+    assert only == {n for n, h in config.HOLDER_VALUE.items() if h.get("burn_credited")} == set(THREE) | {"Hyperliquid"}
     for n in THREE:
         assert "revenue_to_holders_usd" in config.metrics_for_project(config.PROJECT_BY_NAME[n])
         assert "+ the fee burn" in bw.a3_key_note(config.PROJECT_BY_NAME[n])

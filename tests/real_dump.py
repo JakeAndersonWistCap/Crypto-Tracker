@@ -177,7 +177,7 @@ def with_appends(payload: dict) -> dict:
         return payload
     declared_all = getattr(config, "FIXTURE_APPEND_REPLACES", {}) or {}
     metrics, record = list(payload["metrics"]), []
-    lo, hi = dump_range(payload)
+    lo = hi = None                                         # the dump's range, read once an append applies
     for f in files:
         path = ROOT / f
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -190,6 +190,8 @@ def with_appends(payload: dict) -> dict:
                            "why": f"cut to the dump of {cut_to.get('asof')} (dumped_at {cut_to.get('dumped_at')}), "
                                   f"not this one ({meta.get('asof')}, {meta.get('dumped_at')})"})
             continue
+        if lo is None:
+            lo, hi = dump_range(payload)
         rows = list(sec.get("metrics") or [])
         need = ("date", "metric", "value", "source", "tier", "fetched_at")
         bad = [r for r in rows if any(k not in r for k in need)]

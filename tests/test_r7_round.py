@@ -227,7 +227,8 @@ def test_c2_one_emissions_figure_and_option_c_judged_on_the_read_to_read_basis()
 def test_c3_s13_lines_follow_jakes_decisions():
     rs = config.REVENUE_SPLIT["Hyperliquid"]
     # R7B.C2: REVENUE is every stream that funds the Fund (revenue_total_usd), the AQAv2 yield counted once
-    assert rs["fees"]["metric"] == "fees_usd" and rs["holder_revenue"]["metric"] == "holder_value_revenue_usd"
+    # R42d lane FL (Jake 2026-12-04): fees = trading + HyperEVM gas (FEES_TOTAL) — was fees_usd
+    assert rs["fees"]["metric"] == "fees_total_usd" and rs["holder_revenue"]["metric"] == "holder_value_revenue_usd"
     assert rs["revenue"]["metric"] in ("revenue_usd", "revenue_total_usd")
     assert not rs["fees"]["primary"] and "AccessDenied" in rs["fees"]["route"] and rs["holder_revenue"]["primary"]
     assert "hip-3 deployers" in rs["revenue"]["route"].lower()                 # the named difference

@@ -218,7 +218,8 @@ def test_the_key_reads_zero_for_a_paused_or_off_programme_and_names_its_legs():
         assert bw.a3_key_cats(p) == bw._cp_cats(p)
     assert "revenue_to_holders_usd" not in config.metrics_for_project(config.PROJECT_BY_NAME["Maple"])
     assert "revenue_to_holders_usd" in config.metrics_for_project(config.PROJECT_BY_NAME["Near"])
-    assert set(config.METRICS["revenue_to_holders_usd"]["only_projects"]) == {"Near", "Ethereum", "Aethir"}   # R21b
+    # R42d lane FL (Jake 2026-12-04, decision 3): + Hyperliquid's HyperEVM gas burn, credited as NEAR's and Ethereum's
+    assert set(config.METRICS["revenue_to_holders_usd"]["only_projects"]) == {"Near", "Ethereum", "Aethir", "Hyperliquid"}   # R21b
 
 
 # ------------------------------------------------------------------------------------------------ 3b. the key's numbers

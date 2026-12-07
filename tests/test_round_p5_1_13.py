@@ -78,7 +78,8 @@ def test_rederive_tags_the_span_of_a_pair_read_days_apart(tmp_path):
     assert _measuring_point(by["2026-09-21"]) == _measuring_point(by["2026-09-22"])
 
 
-@pytest.mark.parametrize("name, words", [("Hyperliquid", "builders fees"), ("Uniswap", "timing"),
+@pytest.mark.parametrize("name, words", [("Hyperliquid", "timing"),  # R42d B5 (Jake 2026-12-04): was "builders fees" (the R7 text)
+                                         ("Uniswap", "timing"),
                                          ("Ethereum", "valuation")])
 def test_both_payout_cells_say_why_a_real_excess_is_real(name, words):
     note = bw._payout_note(config.PROJECT_BY_NAME[name])

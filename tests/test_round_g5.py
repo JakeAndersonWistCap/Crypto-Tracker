@@ -273,7 +273,10 @@ def test_4_not_stale_names_closed_retired_and_declared_curve_series():
     import check_offline_items as co
     con = _con()
     assert co._not_stale(config, con, "Pendle", "max_supply", "2026-01-01").startswith("CLOSED 2026-10-19")
-    assert co._not_stale(config, con, "Plume", "price_usd_coinbase", "2026-10-05").startswith("RETIRED ROUTE")
+    # R42f lane FF (Jake 2026-12-07): Plume has a declared product again (PLUME-USD), so its Coinbase series is live and
+    # its age is real; a project with no declared product still reads the retired route
+    assert co._not_stale(config, con, "GEODNET", "price_usd_coinbase", "2026-10-05").startswith("RETIRED ROUTE")
+    assert co._not_stale(config, con, "Plume", "price_usd_coinbase", "2026-10-05") == ""
     assert co._not_stale(config, con, "Plume", "fees_usd", "2026-10-05") == ""          # no table, nothing to excuse
 
 

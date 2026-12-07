@@ -1362,7 +1362,7 @@ Basis: staking rewards from the Future Emissions pool are security (a) — only 
 | Step | Series |
 |---|---|
 | customers pay (gross fees) | `fees_usd` |
-| the project's revenue basis | `revenue_usd` |
+| the project's revenue basis | `revenue_total_usd` |
 | bought back ($, every funding source) | `actual_buyback_usd` |
 | paid to holders, not bought | **NO SERIES** |
 | holder value CREDITED (revenue-funded) | `holder_value_revenue_usd` |

@@ -94,7 +94,8 @@ def test_the_two_lines_are_read_to_the_last_day_both_hold():
     assert len(h) == len(r) == 4 and pd.to_datetime(h["date"]).max() == pd.Timestamp("2026-11-04")
     assert bw.s13_metric(N, "revenue") == "revenue_usd_s13d"
     assert bw.s13_metric(N, "holder_revenue") == "holder_value_revenue_usd_s13d"
-    assert bw.s13_metric(N, "fees") == "fees_usd"                         # a line not compared keeps its own days
+    assert bw.s13_metric(N, "fees") == "fees_total_usd"                   # a line not compared keeps its own days
+    # R42d lane FL (Jake 2026-12-04): fees = all business legs (FEES_TOTAL) — was fees_usd
     # the stored series are untouched; over their own days the $ quotient was 5 days ÷ 4 days = 1.25 — coverage only
     assert len(g[(N, "holder_value_revenue_usd")]) == 5
     assert _sum(g, "holder_value_revenue_usd") / _sum(g, "revenue_usd") == pytest.approx(1.25)
@@ -172,7 +173,7 @@ def test_the_share_formula_reads_the_two_token_views_with_no_cap():
     # the three lines' own cells keep their $ series (their same-covered-days views)
     assert cols[bw.CP_REV_LINE_HEAD][1](5, p) == bw.pull("D!revenue_usd_s13d!q0")
     assert cols[bw.CP_HREV_LINE_HEAD][1](5, p) == bw.pull("D!holder_value_revenue_usd_s13d!q0")
-    assert cols[bw.CP_FEES_LINE_HEAD][1](5, p) == bw.pull("D!fees_usd!q0")
+    assert cols[bw.CP_FEES_LINE_HEAD][1](5, p) == bw.pull("D!fees_total_usd!q0")  # R42d lane FL (Jake 2026-12-04): fees = all business legs (FEES_TOTAL) — was D!fees_usd!q0
     note = cols[bw.CP_HSHARE_HEAD][5]["note_fn"](p)
     assert "ONE BASIS (R13" in note and "SAME COVERED DAYS" in note and "Can read above 1" in note
     # Hyperliquid's share is what it was: $ ÷ $ on its same-days views

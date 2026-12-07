@@ -1905,6 +1905,12 @@ def _payout_note(p: dict, net: Src | None, gross: Src | None) -> str:
                 f"{g:.2f}x gross fees — nothing is paid from outside revenue: revenue and holder value are the same "
                 f"tokens, valued at release and at landing (config.VALUE_TIMING; the Flows value statement shows it in "
                 f"tokens). Working: {gross.where}.")
+    declared = (getattr(config, "PAYOUT_ABOVE_ONE", {}) or {}).get(p["name"])
+    if declared and g is not None and "{live}" not in declared:
+        # R42g (Jake 2026-12-04, R42d B5): a project whose excess has a declared reason (Hyperliquid's and OriginTrail's
+        # timing) says that reason — not the generic "paid out of fees the revenue basis does not count", which is not why
+        return (f"Above 1.0x: credited holder value is {net.num:.2f}x revenue on the project's own revenue basis and "
+                f"{g:.2f}x gross fees. {declared} Working: {gross.where}.")
     if g is not None and g <= 1.0:
         return (f"Above 1.0x: credited holder value is {net.num:.2f}x revenue on the project's own revenue basis but "
                 f"{g:.2f}x gross fees — the excess over revenue is paid out of fees the revenue basis does not count "

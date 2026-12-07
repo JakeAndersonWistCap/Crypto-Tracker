@@ -84,7 +84,7 @@ def test_s13_labels_say_the_line_and_never_substitute():
 def test_s13_uniswap_states_every_route_and_the_other_recipients():
     u = config.revenue_split("Uniswap")
     assert (u["fees"]["metric"], u["revenue"]["metric"], u["holder_revenue"]["metric"]) == (
-        "fees_usd", "revenue_usd", "holder_value_revenue_usd")
+        "fees_total_usd", "revenue_usd", "holder_value_revenue_usd")  # R42d lane FL (Jake 2026-12-04): fees = all business legs (FEES_TOTAL) + Unichain — was fees_usd
     assert u["fees"]["primary"] is False and u["revenue"]["primary"] is False and u["holder_revenue"]["primary"] is True
     assert "UNISWAP LABS'" in u["other_recipients"] and "NONE of the three lines" in u["other_recipients"]
     assert "measured 0" in u["revenue"]["route"]                # the pre-switch take, read on chain
@@ -279,7 +279,8 @@ def test_gate_uniswap_three_lines_are_the_routed_series(built):
     # R13 (Jake 2026-11-19, config.S13_SAME_DAYS["Uniswap"]): revenue and holder revenue are each read to the last day
     # both hold — the cells read the same-covered-days views. Was: "revenue_usd" and "holder_value_revenue_usd", each
     # over its own days (on the dumps the burn held 2026-10-13 and revenue did not: 32,213,646.8, now 31,925,180.4).
-    for head, m in ((bw.CP_FEES_LINE_HEAD, "fees_usd"), (bw.CP_REV_LINE_HEAD, "revenue_usd_s13d"),
+    # R42d lane FL (Jake 2026-12-04): the fees line is fees_total_usd (swap fees + Unichain) — was fees_usd
+    for head, m in ((bw.CP_FEES_LINE_HEAD, "fees_total_usd"), (bw.CP_REV_LINE_HEAD, "revenue_usd_s13d"),
                     (bw.CP_HREV_LINE_HEAD, "holder_value_revenue_usd_s13d")):
         assert X.value("CP Comparability", r, heads[head]) == pytest.approx(
             X.value("Data", drow[f"Uniswap|{m}"], q0c)), head
