@@ -197,7 +197,9 @@ def test_a_aerodrome_is_frozen_with_its_rounds_moves_on_record():
     new4 = {p for p, f in config.FROZEN_PROJECTS.items() if f["since"] == "2026-12-04"}
     assert new3 == {"World Mobile", "Pyth", "Aave", "Solana"}        # Solana the same evening, on its re-dump
     assert new4 == {"OriginTrail"}                                   # R42e: OriginTrail on its re-dump 8ce1ef7
-    assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"} | new | new3 | new4
+    new5 = {p for p, f in config.FROZEN_PROJECTS.items() if f["since"] == "2026-12-07"}
+    assert new5 == {"Plume"}                                         # R42h: Plume on its re-dump 8033c71
+    assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"} | new | new3 | new4 | new5
     base = json.loads(pf.baseline_path("Aerodrome").read_text(encoding="utf-8"))
     # R16: later rounds' declarations (R16's renamed headers and moves) are left out — the R13 record is 45 cells
     rec = {k: m for k, m in config.FROZEN_MOVES["Aerodrome"].items() if not str(m.get("why", "")).startswith(("R16", "R17", "R18", "R20", "R21", "R28"))}   # R20, R21, R28 (Aerodrome max supply) added

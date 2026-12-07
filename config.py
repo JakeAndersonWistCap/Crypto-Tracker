@@ -57329,3 +57329,16 @@ for _k, _to in (
         ("reader|A2 Coordination|Free float (tokens)", 351800785.0),
         ("reader|A2 Coordination|Free float market cap", 76253299.3)):
     declare_later_move("OriginTrail", _k, _to, _R42FF_OT_WHY, "2026-12-04")
+
+# =====================================================================================================================
+# ROUND 42h — THE FREEZE, PLUME (Jake 2026-12-07: "go. Freeze Plume.")
+# =====================================================================================================================
+# On its R42g re-dump 8033c71 (as of 2026-12-07; the Coinbase future placeholder removed, no file in fixtures/ holds a
+# price_usd_coinbase row dated after its read day). The full gate on 3ccb55e: 3610 passed, guard 0 violations; Plume's
+# 339 cells on 8033c71 equal those on 3ccb55e. Same mechanism as the 19: its own baseline from one build of the dumps,
+# an empty moves list. FROZEN_REVISABLE["Plume"] (the A1 key on the organic settlement window) stays to 2027-05-31.
+FROZEN_PROJECTS["Plume"] = {
+    "baseline": "tests/fixtures/frozen_plume.json", "since": "2026-12-07",
+    "why": "the freeze (Jake 2026-12-07; Plume on its re-dump 8033c71): the full gate on 3ccb55e clean (guard 0 "
+           "violations); its 339 cells unchanged by the re-dump; the Archetype key revisable to 2027-05-31"}
+FROZEN_MOVES.setdefault("Plume", {})
