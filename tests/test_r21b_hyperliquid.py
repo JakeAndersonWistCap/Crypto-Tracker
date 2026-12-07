@@ -219,12 +219,12 @@ def test_on_the_dump_the_headlines(built):
     # R42d lane FL (Jake 2026-12-04, declared move): + the HyperEVM gas burn in holder value — was 0.0280504452 (R22)
     assert _cell(built, s + "Holder value yield") == pytest.approx(0.0284693281, abs=1e-8)
     assert _cell(built, s + "Dilution, % of market cap") == pytest.approx(0.0848054608, abs=1e-8)
-    assert _cell(built, s + "Net holder yield") == pytest.approx(-0.0567550156, abs=1e-8)
+    assert _cell(built, s + "Net holder yield") == pytest.approx(-0.0563361327, abs=1e-8)   # R42d FL declared (R22: -0.0567550156)
     # net float pressure: the Fund's buy-and-burn on the burns line only (R21: buying 9.71%, burns 1.13%)
     assert _cell(built, s + "Buying pressure on float") == 0.0                                        # R21: 0.0970550318
     assert _cell(built, s + "Net float pressure") == pytest.approx(-0.170563056, abs=1e-8)           # R21: -0.16312006
     assert _cell(built, CP + "BURNS ON FLOAT") == pytest.approx(0.1008933425, abs=1e-8)              # R21: 0.0112813068
-    assert _cell(built, s + "Archetype key") == pytest.approx(0.330762253, abs=1e-8)                 # A3 key, unchanged
+    assert _cell(built, s + "Archetype key") == pytest.approx(0.335701591, abs=1e-8)   # A3 key: R42d FL declared (+ HyperEVM burn; was 0.330762253)
     assert _cell(built, "audit|Master|Archetypes (primary first)") == "3, 1, 4"                       # R21: "3, 1"
 
 
