@@ -17406,14 +17406,18 @@ def test_geodnet_supply_denominators_net_out_the_burn_coingecko_does_not():
     expr = bw._circ_formula(R(), 5, config.PROJECT_BY_NAME["GEODNET"])
     # 2026-10-07 evening: GEODNET's ON-CHAIN set is primary — it already nets every burn it counts; only the
     # CoinGecko fallback is netted for the burn CoinGecko misses
-    assert expr == ("IF(ISNUMBER(D[circulating_supply_onchain]),D[circulating_supply_onchain],"
-                    "IF(ROUND(D[total_supply]-(D[total_supply_gross]-D[burn_address_balance]),2)>=0,"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): GEODNET's fallback is CoinGecko netted for
+    # the un-netted burn, no on-chain branch first. Was: "IF(ISNUMBER(D[circulating_supply_onchain]),
+    # D[circulating_supply_onchain],IF(ROUND(...)>=0,D[circulating_supply]-ROUND(...),NA()))"
+    assert config.own_view_metric("GEODNET") == "circulating_supply_onchain"
+    assert expr == ("IF(ROUND(D[total_supply]-(D[total_supply_gross]-D[burn_address_balance]),2)>=0,"
                     "D[circulating_supply]-ROUND(D[total_supply]-(D[total_supply_gross]-"
-                    "D[burn_address_balance]),2),NA()))"), expr
+                    "D[burn_address_balance]),2),NA())"), expr
     # Uniswap (the full sweep, 2026-10-07): the on-chain count from its documented wallets is primary, CoinGecko the
     # fallback on a day it is not read — and no burn adjustment (nothing un-netted)
-    assert bw._circ_formula(R(), 5, config.PROJECT_BY_NAME["Uniswap"]) == \
-        "IF(ISNUMBER(D[circulating_supply_onchain]),D[circulating_supply_onchain],D[circulating_supply])"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): Uniswap reads CoinGecko's circulating; was:
+    # "IF(ISNUMBER(D[circulating_supply_onchain]),D[circulating_supply_onchain],D[circulating_supply])"
+    assert bw._circ_formula(R(), 5, config.PROJECT_BY_NAME["Uniswap"]) == "D[circulating_supply]"
     # the arithmetic on Jake's figures: CoinGecko nets Polygon only -> the Solana balance comes out
     tot, gross, burned = 1e9 - 38_586_932.38, 1e9, 38_586_932.38 + 29_407_004.0
     assert round(tot - (gross - burned), 2) == 29_407_004.0
@@ -20409,9 +20413,13 @@ def test_onchain_circulating_excludes_only_documented_sourced_addresses_and_revi
     # (unless a per-project decision says so — Aerodrome, ratios_use)
     R = bw.Refs(100, 10, ["2026-09"])
     assert "circulating_supply_first_party" in bw._circ(R, 5, config.PROJECT_BY_NAME["Hyperliquid"])
-    assert "circulating_supply_onchain" in bw._circ(R, 5, config.PROJECT_BY_NAME["Pendle"])
-    # Maple's set is ESTABLISHED since 2026-10-12 evening (decision 1): on-chain; a PARTIAL set still never is
-    assert "circulating_supply_onchain" in bw._circ(R, 5, config.PROJECT_BY_NAME["Maple"])
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): Pendle and Maple read CoinGecko's
+    # circulating; their on-chain set is our own view (the float's basis). Was: "circulating_supply_onchain" in _circ
+    for _n in ("Pendle", "Maple"):
+        assert "circulating_supply_onchain" not in bw._circ(R, 5, config.PROJECT_BY_NAME[_n]), _n
+        assert config.own_view_metric(_n) == "circulating_supply_onchain", _n
+    # an on-chain set that is not switched is still the denominator (Chainlink, established)
+    assert "circulating_supply_onchain" in bw._circ(R, 5, config.PROJECT_BY_NAME["Chainlink"])
     partial = [n for n, sp in config.CIRCULATING_ONCHAIN.items() if sp.get("status") == "partial"
                and not sp.get("ratios_use")]
     for n in partial:
@@ -21293,6 +21301,11 @@ def test_free_float_subtracts_locked_tokens_already_out_of_circulating_only_once
     cg["Aerodrome"].pop("ratios_use")                  # CoinGecko's circulating in use: no adjustment
     cg["Aerodrome"]["status"] = "partial"
     monkeypatch.setattr(config, "CIRCULATING_ONCHAIN", cg)
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): Aerodrome is switched, so its components stay
+    # on our own view and the declared exclusion still applies (the part CoinGecko leaves out comes off afterwards,
+    # free_float.views). Was: == () for CoinGecko in use
+    assert free_float.parts(aero)["lock"]["less"] == ("filing_managed_lock_tokens",)
+    monkeypatch.setattr(config, "INDUSTRY_SWITCHED", ())     # a project NOT switched: the old path, unchanged
     assert free_float.parts(aero)["lock"]["less"] == (), "partial set: CoinGecko circulating, no adjustment"
     monkeypatch.undo()                                 # as configured (2026-10-06): on-chain primary
     lock = free_float.parts(aero)["lock"]
@@ -23489,7 +23502,10 @@ def test_market_cap_is_price_times_the_circulating_the_ratios_use():
     # Plume publishes its own figure since 2026-10-07 (supply.plume.org); Morpho does not
     assert bw.chosen_circulating_metric({"name": "Plume"}) == "circulating_supply_first_party"
     # Morpho: the on-chain set on the issuer rule (Jake 2026-10-12, decision 1 on 6f8c86c)
-    assert bw.chosen_circulating_metric({"name": "Morpho"}) == "circulating_supply_onchain"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); was: == "circulating_supply_onchain" (now our
+    # own view, config.own_view_metric)
+    assert bw.chosen_circulating_metric({"name": "Morpho"}) == "circulating_supply"
+    assert config.own_view_metric("Morpho") == "circulating_supply_onchain"
     g = _grp([("2026-10-03", "Aethir", "price_usd", 0.0075, "coingecko"),
               ("2026-10-04", "Aethir", "price_usd", 0.0075, "coingecko"),
               ("2026-10-03", "Aethir", "circulating_supply", 20.1e9, "coingecko"),
@@ -25840,24 +25856,22 @@ def test_circulating_decisions_are_applied_consistently_and_coingecko_free_float
     import credibility as cred
     # THE POLICY (2026-10-07): the project's own figure first, CoinGecko where it publishes nothing
     chosen = {n: bw.chosen_circulating_metric(config.PROJECT_BY_NAME[n]) for n in config.CIRCULATING_POLICY}
-    assert chosen["Pendle"] == "circulating_supply_onchain"            # Pendle's documented method, staked added back
-    assert chosen["Aerodrome"] == "circulating_supply_onchain"         # probes16: filing wallets incl. managed locks
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): the seven switched projects and Aave read
+    # CoinGecko's circulating; the on-chain set each read before is our own view (config.own_view_metric). Was:
+    # chosen[n] == "circulating_supply_onchain" for Pendle, Aerodrome, GEODNET, Uniswap, Fluid, Maple and Morpho
+    for n in (x for x in config.INDUSTRY_SWITCHED if x in chosen):      # (Aave is not in CIRCULATING_POLICY)
+        assert chosen[n] == "circulating_supply" and config.own_view_metric(n) == "circulating_supply_onchain", n
     assert chosen["Ethereum"] == "circulating_supply_onchain"
     # THE FULL SWEEP (Jake, 2026-10-07): an on-chain count from wallets the project documents is primary
-    for n in ("GEODNET", "Sky", "Uniswap", "Ether.fi"):
+    for n in ("Sky", "Ether.fi"):
         assert chosen[n] == "circulating_supply_onchain", n
     for n in ("Hyperliquid", "Aethir", "Plume"):
         assert chosen[n] == "circulating_supply_first_party", n
     # NEAR (Jake 2026-10-11, C): its own figure + (lockups locked − still unvested) — only unvested is out
     assert chosen["Near"] == "circulating_supply_lockup_rule"
     # sign-off round: Chainlink (all 27 wallets) and Fluid (Avocado wallets not the team's) are on-chain primary
-    for n in ("Chainlink", "Fluid"):
-        assert chosen[n] == "circulating_supply_onchain", n
-    # Maple on the issuer rule with the Safe 0x58BE out (Jake 2026-10-12 evening, decision 1)
-    assert chosen["Maple"] == "circulating_supply_onchain"
-    assert config.circulating_onchain_primary("Maple")
-    # Morpho on the issuer rule (Jake 2026-10-12, decision 1 on 6f8c86c)
-    assert chosen["Morpho"] == "circulating_supply_onchain" and config.circulating_onchain_primary("Morpho")
+    # (Fluid, Maple and Morpho: switched, R44 CS2 — their on-chain sets are our own view, checked above)
+    assert chosen["Chainlink"] == "circulating_supply_onchain"
     for n in ("Chainlink", "Maple", "Fluid", "Ether.fi", "GEODNET"):
         assert config.circulating_onchain(n).get("decision"), "every decision says why"
     # every project's entry records the source, its definition, staked tokens and what it replaced
@@ -25961,7 +25975,8 @@ def test_headline_diff_runs_on_a_store_circulating(tmp_path, monkeypatch, capsys
     assert hd.main(["--only", "circulating"]) == 0
     out = capsys.readouterr().out
     assert "HEADLINES MOVING BEYOND 10%" in out
-    assert config.CIRCULATING_ONCHAIN["Aerodrome"]["ratios_use"] == "onchain", "the decision is restored"  # probes16
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); was: == "onchain" (probes16)
+    assert config.CIRCULATING_ONCHAIN["Aerodrome"]["ratios_use"] == "coingecko", "the decision is restored"
 
 
 def test_headline_diff_runs_on_a_store_circulating_policy(tmp_path, monkeypatch, capsys):
@@ -25969,7 +25984,8 @@ def test_headline_diff_runs_on_a_store_circulating_policy(tmp_path, monkeypatch,
     _headline_diff_store(tmp_path, monkeypatch)
     assert hd.main(["--only", "circulating_policy"]) == 0
     assert "HEADLINES MOVING BEYOND 10%" in capsys.readouterr().out
-    assert config.CIRCULATING_ONCHAIN["GEODNET"]["ratios_use"] == "onchain"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); GEODNET was: == "onchain"
+    assert config.CIRCULATING_ONCHAIN["GEODNET"]["ratios_use"] == "coingecko"
     assert config.CIRCULATING_ONCHAIN["Sky"]["ratios_use"] == "onchain"
 
 
@@ -26036,8 +26052,10 @@ def test_free_float_never_subtracts_the_lock_twice_from_coingeckos_free_float_ba
     pend = config.PROJECT_BY_NAME["Pendle"]
     assert bw._ff_lock(R(), 5, pend) == "(D[locked_tokens]+D[locked_tokens_legacy_vependle])"
     # a day with no on-chain figure: circulating = CoinGecko + the lock, so free float = CoinGecko exactly
-    assert bw._circ_formula(R(), 5, pend) == ("IF(ISNUMBER(D[circulating_supply_onchain]),D[circulating_supply_onchain],"
-                                      "D[circulating_supply]+(D[locked_tokens]+D[locked_tokens_legacy_vependle]))")
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): Pendle reads CoinGecko's circulating as it
+    # stands. Was: "IF(ISNUMBER(D[circulating_supply_onchain]),D[circulating_supply_onchain],
+    # D[circulating_supply]+(D[locked_tokens]+D[locked_tokens_legacy_vependle]))"
+    assert bw._circ_formula(R(), 5, pend) == "D[circulating_supply]"
     assert config.CIRCULATING_CONVENTION["status"].startswith("CONFIRMED by Jake")
 
 
@@ -27061,7 +27079,9 @@ def test_circulating_policy_project_figure_first_with_the_onchain_set_as_cross_c
     # since Jake's probes16 Aerodrome's on-chain set is primary (filing wallets' liquid + managed-lock AERO), so the
     # CoinGecko + veAERO view is no longer built for it
     assert ("Aerodrome", "circulating_supply_cg_plus_staked") not in g
-    assert config.circulating_primary_metric("Aerodrome") == "circulating_supply_onchain"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); was: circulating_primary_metric == the on-chain
+    # set, which is now our own view
+    assert config.own_view_metric("Aerodrome") == "circulating_supply_onchain"
     # 2. GEODNET market cap: the own figure (one manual day) holds forward; CoinGecko days before it are netted
     g = _grp([("2026-10-06", "GEODNET", "price_usd", 0.10, "coingecko"),
               ("2026-10-07", "GEODNET", "price_usd", 0.10, "coingecko"),
@@ -27095,7 +27115,9 @@ def test_circulating_policy_project_figure_first_with_the_onchain_set_as_cross_c
     assert cred.circulating_input("Uniswap")["ref"]["tol"] == 2.0
     # 4. the Review Queue: a figure-in-use-vs-set item exists only while a manual figure is primary (none now)
     gs = config.circulating_onchain("GEODNET")
-    assert gs["ratios_use"] == "onchain" and gs["static_cross_check"]["figure"] == 462_360_759
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); was: gs["ratios_use"] == "onchain"
+    assert gs["ratios_use"] == "coingecko" and gs["own_view_was_ratios_use"] == "onchain"
+    assert gs["static_cross_check"]["figure"] == 462_360_759
     assert "5y7dguBhb2GKDnJnaAG6WEHV22MLY1s3uq3am2Kdcfe" in gs["solana_holders_checked"]
 
 def test_near_buyback_probe_reads_the_three_balances_paced(monkeypatch, capsys):
@@ -27170,7 +27192,9 @@ def test_geod_residual_counts_the_solana_side_once(monkeypatch, capsys):
     import store as store_mod
     spec = config.CIRCULATING_ONCHAIN["GEODNET"]
     assert spec["bridge_custody"]["address"] == "0x2006B44684b2A579466fC04FAbC5A535946bC7AB"
-    assert spec["ratios_use"] == "onchain" and "CLOSED" in spec["staking_contract_search"]
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); was: spec["ratios_use"] == "onchain"
+    assert spec["ratios_use"] == "coingecko" and spec["own_view_was_ratios_use"] == "onchain"
+    assert "CLOSED" in spec["staking_contract_search"]
     monkeypatch.setenv("SOLANA_RPC_URL", "https://solana.example/key")
 
     def rpc(url, method, params=None):
@@ -27834,7 +27858,10 @@ def test_probes16_records_and_probes():
     fl = config.CIRCULATING_ONCHAIN["Fluid"]
     assert "0x52Aa899454998Be5b000Ad077a46Bbe360F4e497" in fl["counted_as_circulating"]
     # sign-off round: the Avocado wallets are not the team's -> circulating, and Fluid is on-chain primary
-    assert "fluid_avocado_owners" in fl["avocado_not_team"]["source"] and config.circulating_onchain_primary("Fluid")
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): Fluid's on-chain set is our own view; was:
+    # config.circulating_onchain_primary("Fluid")
+    assert "fluid_avocado_owners" in fl["avocado_not_team"]["source"]
+    assert config.own_view_metric("Fluid") == "circulating_supply_onchain"
     # sign-off round: closed as single-source while spendle/data's revenues stopped at 2026-04-07; D2-5 (re-read
     # 2026-10-26): current again, the first-party reference of in_revenue
     sp = config.PROJECT_BY_NAME["Pendle"]["spendle_epochs"]["revenues_status"]
@@ -27950,7 +27977,9 @@ def test_signoff_round_rows_cite_their_evidence():
     """The categories carry their evidence: Fluid (halted buyback, on-chain primary), Maple (revenue coverage), Morpho
     (Merkl since July 2025), Sky revenue (same upstream), NEAR gas revenue (x 0.7), Pendle gauge scan."""
     c = config.CREDIBILITY
-    assert config.circulating_primary_metric("Fluid") == "circulating_supply_onchain"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); was: circulating_primary_metric("Fluid") ==
+    # "circulating_supply_onchain" (now our own view)
+    assert config.own_view_metric("Fluid") == "circulating_supply_onchain"
     assert c["Fluid"]["a3_buyback_locked"]["verdict"] == "VERIFIED FINDING" and "2026-05-11" in \
         c["Fluid"]["a3_buyback_locked"]["why"]
     assert c["Fluid"]["in_revenue"]["ref"]["verdict"] == "DOCUMENTED LIMITATION"

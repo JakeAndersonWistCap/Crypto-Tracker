@@ -121,7 +121,10 @@ def test_jakes_store_ends_restated_after_the_cleanup_and_the_backfill(tmp_path, 
     assert "-> RESTATED: every day" in out and "BLOCKED" not in out and "!!" not in out
 
 
-@pytest.mark.parametrize("proj", ["Chainlink", "Ether.fi", "Maple", "Uniswap"])
+# R44 CS2 (Jake 2026-12-08 R44 A1): Maple and Uniswap read CoinGecko's circulating (config.INDUSTRY_CIRCULATING), with
+# a declared handover; the rule below holds for the on-chain routes left (was: ["Chainlink", "Ether.fi", "Maple",
+# "Uniswap"]). Their own view keeps the on-chain-only rule: test_r44_own_view_of_a_switched_project_takes_no_coingecko
+@pytest.mark.parametrize("proj", ["Chainlink", "Ether.fi"])
 def test_an_on_chain_route_takes_no_coingecko_once_it_has_an_on_chain_day(proj, monkeypatch):
     """P2d-3b (Jake 2026-10-28): on-chain only, no handover; CoinGecko only where the project has no on-chain figure."""
     import build_workbook as bw
@@ -155,3 +158,32 @@ def test_an_on_chain_route_takes_no_coingecko_once_it_has_an_on_chain_day(proj, 
     bw._market_cap_views(groups)
     u = groups[(proj, "circulating_supply_used")]
     assert set(u["source"]) == {"derived:circulating_used[circulating_supply]"} and len(u) == len(days)
+
+
+@pytest.mark.parametrize("proj", ["Maple", "Uniswap"])
+def test_r44_own_view_of_a_switched_project_takes_no_coingecko(proj, monkeypatch):
+    """R44 CS2 (Jake 2026-12-08 R44 A1/A5): a switched project's circulating in use is CoinGecko's on every day; its
+    OUR OWN VIEW series (the supply accounting's basis) is the on-chain figure only, never CoinGecko's."""
+    import build_workbook as bw
+    import credibility
+    monkeypatch.setattr(bw, "_SCOPE", list(bw.PROJECTS))
+    assert bw.chosen_circulating_metric(config.PROJECT_BY_NAME[proj]) == "circulating_supply"
+    assert config.own_view_metric(proj) == "circulating_supply_onchain"
+    assert config.declared_handover(proj, "circulating_supply_used") is not None
+    lim = credibility.now_max_age(proj, "circulating_supply_onchain")
+    days = pd.date_range("2026-10-01", "2026-10-28", freq="D")
+    gap_end = pd.Timestamp("2026-10-12") + pd.Timedelta(days=lim + 2)
+    on = [d for d in days if d == pd.Timestamp("2026-10-12") or d > gap_end]
+
+    def g(metric, ds, v, src):
+        return pd.DataFrame({"date": ds, "project": proj, "metric": metric, "value": float(v), "tier": 1,
+                             "source": src})
+    groups = {(proj, "price_usd"): g("price_usd", days, 15.0, "coingecko"),
+              (proj, "circulating_supply"): g("circulating_supply", days, 680e6, "coingecko"),
+              (proj, "circulating_supply_onchain"): g("circulating_supply_onchain", on, 700e6, "x")}
+    bw._market_cap_views(groups)
+    u = groups[(proj, "circulating_supply_used")]
+    assert set(u["source"]) == {"derived:circulating_used[circulating_supply]"} and len(u) == len(days)
+    o = groups[(proj, bw.OWN_VIEW_SERIES)].set_index("date")
+    assert set(o["source"]) == {"derived:circulating_used[circulating_supply_onchain]"}   # never CoinGecko
+    assert o.index.min() == pd.Timestamp("2026-10-12") and gap_end not in o.index and (o["value"] == 700e6).all()

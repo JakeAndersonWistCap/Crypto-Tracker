@@ -6078,7 +6078,7 @@ def _market_cap_views(groups: dict) -> None:
                     lock = (lock - x).clip(lower=0)
                 fallback = (fallback + lock).dropna()
         circ = own.combine_first(fallback) if chosen != "circulating_supply" else fallback
-        # R43 CS (PROPOSED): a NAMED STALE SPAN of the industry figure (config.industry_from — GEODNET: CoinGecko held
+        # R43 CS (approved Jake 2026-12-08 R44 A1): a NAMED STALE SPAN of the industry figure (config.industry_from — GEODNET: CoinGecko held
         # the static 462M until 2026-10-29) keeps OUR OWN VIEW on the days before the date; the industry figure from it
         ind_from = config.industry_from(name)
         early = pd.DatetimeIndex([])
@@ -6130,7 +6130,7 @@ def _market_cap_views(groups: dict) -> None:
                              "source": [f"derived:circulating_used[{chosen if (chosen != 'circulating_supply' and d in own.index) else config.own_view_metric(name) if d in early else 'circulating_supply' + ('+locked' if config.coingecko_is_free_float(name) and chosen != 'circulating_supply' else '')}]"
                                         for d in cd.index]})
         groups[(name, "circulating_supply_used")] = _as_stored(used, cols)
-        # R43 CS (PROPOSED): where circulating is the industry figure, OUR OWN VIEW is kept beside it as the series the
+        # R43 CS (approved Jake 2026-12-08 R44 A1): where circulating is the industry figure, OUR OWN VIEW is kept beside it as the series the
         # supply accounting reads — the net supply change and the token-flow statement reconcile measured mints,
         # releases and burns with it (the industry figure's re-basings are not flows). Formed as the figure in use was
         # before: our own view, carried within its age limit, never CoinGecko's on a day it lacks.
@@ -8569,6 +8569,22 @@ def _unlock_release_view(groups: dict, name: str, metric: str, legs: tuple) -> N
         # PR4B.2: "-m" — a leg taken OFF the stock (Maple's Safe once circulating: its falls are not releases)
         neg, m = m.startswith("-"), m.lstrip("-")
         g = groups.get((name, m))
+        # R44 CS2: a leg declared a MEASURED 0 before a day (config.DIFFERENCE_ZERO_BEFORE — Aerodrome's unclaimed
+        # Velodrome allocation did not exist before the cutover) reads 0 on the other legs' days before it, under its
+        # own point (so the first real row is a seam, never a release); on and after the day only its stored rows count
+        zb = (getattr(config, "DIFFERENCE_ZERO_BEFORE", {}) or {}).get((name, m))
+        if zb:
+            base = next((b for x in legs if not x.startswith("-")
+                         and (b := groups.get((name, x))) is not None and not b.empty), None)
+            if base is not None:
+                bd = pd.to_datetime(base["date"]).dt.normalize().drop_duplicates()
+                bd = bd[bd < pd.Timestamp(zb)]
+                cols_z = base.columns
+                zero = _as_stored(pd.DataFrame({"date": bd.values, "project": name, "metric": m, "value": 0.0,
+                                                "tier": 2, "source": f"derived:declared_zero_before[{zb}]"}), cols_z)
+                late = (g[pd.to_datetime(g["date"]).dt.normalize() >= pd.Timestamp(zb)]
+                        if g is not None and not g.empty else None)
+                g = pd.concat([zero, late]) if late is not None and not late.empty else zero
         if g is None or g.empty:
             return
         if neg:
@@ -11941,7 +11957,7 @@ def _lock_inside(R: Refs, r, p: dict) -> str:
 
 
 def _circ_own_view(R: Refs, r, p: dict, circ_fn) -> str:
-    """R43 CS (PROPOSED): the circulating a STOCK-OF-STAKE ratio divides by — the lock rate and the whole-token yields,
+    """R43 CS (approved Jake 2026-12-08 R44 A1): the circulating a STOCK-OF-STAKE ratio divides by — the lock rate and the whole-token yields,
     whose numerators (the stake) are read on our own view. Where the industry figure is circulating
     (config.own_view_metric), it is our own view, so numerator and denominator sit on one basis; elsewhere the
     circulating in use, as before."""
@@ -16089,7 +16105,10 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         spec = config.DISCRETIONARY_SUPPLY.get(p["name"])
         if not spec:
             return ""
-        return calc(f"({'+'.join(R.D(r, m, 'now') for m in spec[0])})/({circ(r, p)})")
+        # R44 CS2 (Jake 2026-12-08, R44 A8): the issuer stock is read on our own view, so where circulating is the
+        # industry figure the ratio divides by our own view (matching bases, as the lock rate); elsewhere the
+        # circulating in use, as before
+        return calc(f"({'+'.join(R.D(r, m, 'now') for m in spec[0])})/({_circ_own_view(R, r, p, circ)})")
 
     def caps_text(p):
         cap = config.HOLDING_CAPS.get(p["name"])
@@ -16355,7 +16374,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         # outside circulating, so where circulating is our on-chain set the share is 0 by construction
         ("Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating",
          lambda r, p: (calc(f"({R.D(r, free_float.C_ISSUER, 'now')}+{R.D(r, free_float.C_HELD, 'now')})/({circ(r, p)})")
-                       # R43 CS (PROPOSED): where circulating is the industry figure, the insider stock INSIDE it — the
+                       # R43 CS (approved Jake 2026-12-08 R44 A1): where circulating is the industry figure, the insider stock INSIDE it — the
                        # issuer and held-buyback components of the one free float (what the float takes off)
                        if config.own_view_metric(p["name"])
                        else calc("(" + "+".join(R.D(r, m, "now") for m in _as_tuple(

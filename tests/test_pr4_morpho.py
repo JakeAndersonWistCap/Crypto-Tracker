@@ -29,6 +29,17 @@ def morpho(built):
 def _cell(cells, head):
     return next(v for k, v in cells.items() if k.startswith(CP + head))
 
+def _own_view_now(built, project):
+    """R44 CS2: our own view at the as-of — the Data tab's 'now' of the on-chain set (config.own_view_metric)."""
+    import openpyxl
+    import xlcalc
+    wb = openpyxl.load_workbook(built["audit"])
+    ws = wb["Data"]
+    key = f"{project}|{config.own_view_metric(project)}"
+    r = next(i for i in range(2, ws.max_row + 1) if ws.cell(i, 1).value == key)
+    return xlcalc.Workbook(wb).value("Data", r, bw.DATA_COLS.index("now") + 1)
+
+
 
 # ===================================================================================================== 0a: Maple frozen
 def test_0a_maple_is_frozen_with_round_3_and_3bs_moves_declared(built):
@@ -38,9 +49,12 @@ def test_0a_maple_is_frozen_with_round_3_and_3bs_moves_declared(built):
     # THE FREEZE (2026-11-30) rewrote the baseline from one build (was 360 cells); the round-3 / 3B record stays in config
     assert len(base) == 377 and len(moves) == 46
     assert all(d["date"] == "2026-11-11" and d["why"].startswith(("PR3.", "PR3B.")) for d in moves.values())
-    # every recorded cell still in the rewritten baseline holds its LATEST declared value (was: the round's own `to`, on
-    # every cell; a cell renamed away since is not in it)
-    assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
+    # every recorded cell still in the rewritten baseline holds its latest declared value AS OF THE REWRITE (the
+    # freeze of 2026-11-30); a step declared after it is a move away from that baseline (R44 CS2, Jake 2026-12-08: the
+    # industry circulating rule's moves — was: the LATEST step)
+    def at_rewrite(d):
+        return [s for s in [d] + d.get("then", []) if s["date"] <= "2026-11-30"][-1]["to"]
+    assert all(base[k] == pf._norm(at_rewrite(d)) for k, d in moves.items() if k in base)
     now = pf.cells(built["audit"], built["reader"], "Maple")
     assert pf.undeclared(base, now, config.FROZEN_MOVES["Maple"]) == []       # every round's record, R9.2's included
 
@@ -177,7 +191,10 @@ def test_1_on_the_dumps_circulating_is_total_less_the_dao_pending_and_the_float_
     circ = _cell(morpho, "Circulating supply (tokens)")
     flt = _cell(morpho, "FREE FLOAT (tokens)")
     # R22 item 3: the founders' relock tranche is out of the model (was 878.8M circulating / 426.05M float)
-    assert circ == pytest.approx(962_920_548, abs=1)
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is CoinGecko's figure (700,529,195 that day); the 962,920,548 is our
+    # own view, the float's basis (was: circ == 962,920,548)
+    assert _own_view_now(built, "Morpho") == pytest.approx(962_920_548, abs=1)
+    assert circ == pytest.approx(700_529_195, abs=1)
     assert flt == pytest.approx(510_172_924.88, abs=1)
     assert _cell(morpho, "Free float ÷ circulating") == pytest.approx(flt / circ, rel=1e-9)
     # R20 (Jake's tags): Morpho is on the A3 tab, off A2 — the same two figures, read there (was "reader|A2 Coordination|…")

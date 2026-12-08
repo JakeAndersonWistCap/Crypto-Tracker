@@ -79,7 +79,11 @@ def test_a_change_of_basis_is_a_series_break_never_a_trend_on_the_real_dump(tmp_
     from test_trajectory import _built
     _wb, rows = _built(tmp_path, monkeypatch, "Aerodrome")
     by = {r["key"]: r for r in rows}
-    circ = by["A3|Aerodrome|circulating_supply"]
+    # R44 CS2 (Jake 2026-12-08 R44 A1): Aerodrome's circulating is CoinGecko's figure on every day — one basis, so its
+    # row has no break. The rule is checked on the row that reads OUR OWN VIEW, whose wallet set changed that day: the
+    # net supply change (R44 A5). Was: by["A3|Aerodrome|circulating_supply"] broke on 2026-10-07
+    assert not by["A3|Aerodrome|circulating_supply"]["series_break"]
+    circ = by["Master|Aerodrome|master_net_supply_change_annualised_of_circulating"]
     assert circ["series_break"].startswith("SERIES BREAK 2026-10-07")
     assert circ["QoQ"] is None and circ["growth_4q"] is None and circ["improved"] is None
     assert circ["trend"].startswith("SERIES BREAK 2026-10-07")
@@ -416,7 +420,12 @@ def test_aerodrome_circulating_restated_on_the_onchain_basis_has_no_jump_on_the_
     # without the restatement: no CoinGecko stand-in, so the days before the on-chain set are empty, never 1.0bn
     (tmp_path / "a").mkdir()
     _build(tmp_path / "a", monkeypatch, "Aerodrome", asof="2026-10-12")
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating in use is CoinGecko's figure on every day (one basis, the whole series
+    # restated); OUR OWN VIEW (bw.OWN_VIEW_SERIES) is where CoinGecko never stands in. Was: these checks on
+    # circulating_supply_used itself
     used = bw._LAST_GROUPS[("Aerodrome", "circulating_supply_used")]
+    assert (used["source"] == "derived:circulating_used[circulating_supply]").all()
+    used = bw._LAST_GROUPS[("Aerodrome", bw.OWN_VIEW_SERIES)]
     # (R8.1, the rule: circulating is the on-chain total itself, held from the total's own first day — still never
     # CoinGecko's ~1.0bn on any day)
     assert used["value"].min() > 1.4e9 and not used["source"].astype(str).str.contains("coingecko").any()
@@ -426,7 +435,8 @@ def test_aerodrome_circulating_restated_on_the_onchain_basis_has_no_jump_on_the_
     import real_dump
     monkeypatch.setattr(real_dump, "load", lambda project: payload)
     _build(tmp_path / "b", monkeypatch, "Aerodrome", asof="2026-10-12")
-    used = bw._LAST_GROUPS[("Aerodrome", "circulating_supply_used")].sort_values("date")
+    # R44 CS2: our own view (was: circulating_supply_used)
+    used = bw._LAST_GROUPS[("Aerodrome", bw.OWN_VIEW_SERIES)].sort_values("date")
     assert (used["source"] == "derived:circulating_used[circulating_supply_onchain]").all()
     s = used.set_index(pd.to_datetime(used["date"]))["value"]
     assert 1.2e9 < s.iloc[0] < 1.3e9 and s.is_monotonic_increasing or s.diff().min() > -0.02 * s.max()
@@ -435,7 +445,8 @@ def test_aerodrome_circulating_restated_on_the_onchain_basis_has_no_jump_on_the_
     rows = {r["hid"]: r for r in bw.TRAJECTORY_ROWS if r["project"] == "Aerodrome"}
     circ = rows["circulating_supply"]
     assert not circ["series_break"], circ["series_break"]
-    assert all(isinstance(circ[q], float) and circ[q] > 1.2e9 for q in ("Q0", "Q-1", "Q-2", "Q-3"))
+    # R44 CS2: the quarters are CoinGecko's figure (about 0.9-1.0bn on the old token); was: > 1.2e9, our own view
+    assert all(isinstance(circ[q], float) and 0.8e9 < circ[q] < 1.2e9 for q in ("Q0", "Q-1", "Q-2", "Q-3"))
 
 
 # ----------------------------------------------------------------------------------------------- follow-up 2 MODELLED

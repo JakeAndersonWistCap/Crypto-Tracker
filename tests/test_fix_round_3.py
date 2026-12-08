@@ -537,9 +537,11 @@ def test_v6_a_short_leg_is_named_a_coverage_gap(monkeypatch):
     g = dict(_groups("GEODNET"))
     asof = pd.Timestamp(load("GEODNET")["meta"]["asof"])
     start, _end = bw._flow_window(asof, 4)
-    c = g[("GEODNET", "circulating_supply_used")]
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): the token-flow statement reads OUR OWN VIEW (bw.OWN_VIEW_SERIES), not
+    # circulating_supply_used (now CoinGecko's figure from 2026-10-30); the opening goes there (was: circulating_supply_used)
+    c = g[("GEODNET", bw.OWN_VIEW_SERIES)]
     first = c.iloc[[0]].assign(date=start, value=451_925_750.3365579)
-    g[("GEODNET", "circulating_supply_used")] = pd.concat([first, c], ignore_index=True)
+    g[("GEODNET", bw.OWN_VIEW_SERIES)] = pd.concat([first, c], ignore_index=True)
     st = next(x for x in bw.flow_statements(g, asof) if x["Project"] == "GEODNET" and x["Line"] == "Status")
     # R17 put GEODNET on the rule: the short leg named is now the burn (was "pool_release_tokens covers 20/90 days")
     assert "COVERAGE gap" in st["Q-4"] and "/90 days" in st["Q-4"], st["Q-4"]
@@ -1103,7 +1105,9 @@ def test_e1_etherfi_docs_treasury_wallets_are_subtracted_and_the_policy_says_wha
         assert c["address"] == a and c["metric_override"] == "noncirculating_holding_tokens"
         assert c["source_url"] == "https://etherfi.gitbook.io/gov/ethfi-allocations" and c["verified"] == "2026-10-14"
     for n in ("Ether.fi", "Fluid", "GEODNET"):
-        assert config.circulating_primary_metric(n) == "circulating_supply_onchain"
+        # R44 CS2 (Jake 2026-12-08 R44 A1): Fluid and GEODNET read CoinGecko's circulating; the on-chain set is their
+        # own view (was: circulating_primary_metric(n) == "circulating_supply_onchain" for all three)
+        assert (config.own_view_metric(n) or config.circulating_primary_metric(n)) == "circulating_supply_onchain", n
         assert config.CIRCULATING_POLICY[n]["kind"] == "onchain", n
         assert "CoinGecko —" not in config.CIRCULATING_POLICY[n]["source"], n
 

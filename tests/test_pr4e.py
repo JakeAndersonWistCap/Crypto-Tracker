@@ -49,6 +49,10 @@ def _morpho_in_force(monkeypatch):
     circ = 1e9 - reloc
     groups[("Morpho", "circulating_supply_used")] = _rows(
         "circulating_supply_used", days, circ, "derived:circulating_used[circulating_supply_onchain]")
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    groups[("Morpho", bw.OWN_VIEW_SERIES)] = _rows(
+        bw.OWN_VIEW_SERIES, days, circ, "derived:circulating_used[circulating_supply_onchain]")
     return groups, days, eth + base + legacy + arb + kat
 
 

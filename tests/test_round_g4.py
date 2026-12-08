@@ -258,7 +258,9 @@ def _sanity_wb(mcap_date, price_date, circ_date):
     for c, h in enumerate(["Key", "Latest date", "Now (flow: trailing 30d sum · stock: latest)"], start=1):
         d.cell(1, c, h)
     for r, (k, dt) in enumerate((("Aerodrome|market_cap_usd", mcap_date), ("Aerodrome|price_usd", price_date),
-                                 ("Aerodrome|circulating_supply_onchain", circ_date),
+                                 # R44 CS2 (Jake 2026-12-08 R44 A1): Aerodrome's circulating in use is CoinGecko's
+                                 # (was: Aerodrome|circulating_supply_onchain)
+                                 ("Aerodrome|circulating_supply", circ_date),
                                  ("Aerodrome|total_supply", "2026-10-18")), start=2):
         d.cell(r, 1, k)
         d.cell(r, 2, dt)
@@ -274,7 +276,8 @@ def test_g4_2_the_mcap_rule_compares_like_with_like_and_names_a_stale_input():
     assert "mcap_stale" in rules and "mcap_not_price_x_circ" not in rules, got
     d = next(d for _p, r, d in got if r == "mcap_stale")
     assert "dated 2026-10-17" in d and "spot price 0.76949 is dated 2026-10-18" in d
-    assert "circulating_supply_onchain last stored 2026-10-14" in d and "-12.44%" in d
+    # R44 CS2: the input named is the circulating in use (was: "circulating_supply_onchain last stored 2026-10-14")
+    assert "circulating_supply last stored 2026-10-14" in d and "-12.44%" in d
     # the same date on both sides and still apart: the rule fires as before, unchanged tolerance
     wb = _sanity_wb("2026-10-18", "2026-10-18", "2026-10-18")
     rules = [r for p, r, _d in sanity.hits(wb, lambda s, r, c: wb[s].cell(r, c).value) if p == "Aerodrome"]

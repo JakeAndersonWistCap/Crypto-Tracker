@@ -1409,13 +1409,13 @@ Funding: none before 2025-12-27 (0 credited: before the fee switch executed on c
 | into circulating | (a) security emissions | **NO SERIES** |
 | into circulating | (b) supply-side incentives | `gross_issuance_accrued_tokens` |
 | into circulating | (c) demand-side incentives | `emissions_tokens` |
-| into circulating | (d) ecosystem / grant spend | **NO SERIES** |
+| into circulating | (d) ecosystem / grant spend | `issuer_spend_release_tokens` |
 | into circulating | (e) unlocks | `unlock_release_tokens` |
 | into circulating | (f) named float outflow | **NO SERIES** |
 | out of circulating | retirement (bought, burned + held) | `retired_buyback_tokens` |
 | out of circulating | burn (every burn) | **NO SERIES** |
 
-Basis: the Minter's gauge emissions pay LPs (supply side, b); the veAERO anti-dilution rebase (RewardsDistributor, emissions_tokens) is its own line — PROPOSED (c), paid to lockers of the token itself, not for securing anything, so not (a); filing-wallet releases are unlocks (e) (b) is counted AS IT ACCRUES from the v3 activation (gross_issuance_accrued_tokens, R16): the Minter's rate a day, not the claim batches it mints in; R20: the Gauge Caps' unminted surplus is netted out of the accrual from its first stored day, so (b) counts what can mint, and a surplus governance spends counts on the day it mints
+Basis: the Minter's gauge emissions pay LPs (supply side, b); the veAERO anti-dilution rebase (RewardsDistributor, emissions_tokens) is its own line — PROPOSED (c), paid to lockers of the token itself, not for securing anything, so not (a); filing-wallet releases are unlocks (e) (b) is counted AS IT ACCRUES from the v3 activation (gross_issuance_accrued_tokens, R16): the Minter's rate a day, not the claim batches it mints in; R20: the Gauge Caps' unminted surplus is netted out of the accrual from its first stored day, so (b) counts what can mint, and a surplus governance spends counts on the day it mints; (d) = the issuer-side wallets' spending (issuer_spend_release_tokens: the falls of their liquid AERO less the unclaimed Velodrome allocation, plus their stakes), Jake 2026-12-08 R44 A4 — as Uniswap's growth budget
 
 **Value flow statement**
 
@@ -1622,7 +1622,7 @@ Funding: revenue (the default: the programme documented base)
 | Zcash | 1 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Chainlink | 2, 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `noncirculating_holding_tokens` |
 | World Mobile | 2, 3 | `circulating_supply` | CoinGecko first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
-| GEODNET | 2, 3, 4 | `circulating_supply_onchain` | on-chain first | burn | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `noncirculating_holding_tokens` + `ecosystem_holding_tokens` |
+| GEODNET | 2, 3, 4 | `circulating_supply` | on-chain first | burn | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `noncirculating_holding_tokens` + `ecosystem_holding_tokens` |
 | peaq | 2 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Render | 2, 3, 4 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Bittensor | 2 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
@@ -1630,15 +1630,15 @@ Funding: revenue (the default: the programme documented base)
 | Aethir | 2, 3, 4 | `circulating_supply_first_party` | on-chain first | none | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `ath_vester_balance_tokens` |
 | Venice AI | 2, 3, 4 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Virtuals | 2 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
-| Maple | 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `treasury_holding_tokens_chain` + `noncirculating_holding_tokens` |
-| Morpho | 3 | `circulating_supply_onchain` | on-chain first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `noncirculating_holding_tokens` + `morpho_relocked_tokens` + `morpho_vesting_unvested_tokens` |
+| Maple | 3 | `circulating_supply` | on-chain first | treasury_inflow | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `treasury_holding_tokens_chain` + `noncirculating_holding_tokens` |
+| Morpho | 3 | `circulating_supply` | on-chain first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `noncirculating_holding_tokens` + `morpho_relocked_tokens` + `morpho_vesting_unvested_tokens` |
 | Hyperliquid | 3, 1, 4 | `circulating_supply_first_party` | on-chain first | burn | `total_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `excluded_wallets_spot_tokens` + `team_wallet_tokens` |
-| Uniswap | 4, 3 | `circulating_supply_onchain` | on-chain first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` |
-| Aerodrome | 3, 4 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `buyback_burned_tokens` | `gross_issuance_tokens` | `gross_issuance_accrued_tokens` + `emissions_tokens` | — |
+| Uniswap | 4, 3 | `circulating_supply` | on-chain first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` |
+| Aerodrome | 3, 4 | `circulating_supply` | on-chain first | treasury_inflow | `buyback_burned_tokens` | `gross_issuance_tokens` | `gross_issuance_accrued_tokens` + `emissions_tokens` | — |
 | PancakeSwap | 4, 3 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Sky | 3, 4 | `circulating_supply_onchain` | on-chain first | split | `sky_stage2_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
-| Pendle | 3 | `circulating_supply_onchain` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` |
-| Fluid | 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` + `noncirculating_igp137_tokens` |
-| Aave | 3 | `circulating_supply_onchain` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
+| Pendle | 3 | `circulating_supply` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` |
+| Fluid | 3 | `circulating_supply` | on-chain first | treasury_inflow | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` + `noncirculating_igp137_tokens` |
+| Aave | 3 | `circulating_supply` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Ether.fi | 3 | `circulating_supply_onchain` | on-chain first | distribute | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `treasury_holding_tokens` + `noncirculating_holding_tokens` + `etherfi_team_unvested_modelled_tokens` |
 | Pyth | 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | `pyth_unvested_tokens` |

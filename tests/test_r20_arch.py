@@ -250,8 +250,10 @@ def test_the_key_is_dollars_to_holders_over_dollars_of_new_supply(monkeypatch):
     """Aerodrome on Jake's 2026-11-20 export: $32,653,633 to holders ÷ ($42,694,770 (b) + $3,247,910 (c) + $0 (e)) of
     new supply over the same 90 days = 0.7107x by the Q0 totals (the build's cell, per covered day: 0.719)."""
     monkeypatch.setattr(bw, "PAID_LATER_NOT_READ", {})
-    assert bw.a3_key_cats(config.PROJECT_BY_NAME["Aerodrome"]) == ["b", "c", "e"]
-    vals = _full("Aerodrome", 32_653_632.62, {"b": 42_694_769.84, "c": 3_247_910.37, "e": 0.0})
+    # R44 CS2 (Jake 2026-12-08 R44 A4): the issuer wallets' spending is new supply (d) too (was: ["b", "c", "e"]); the
+    # export predates it, so (d) is given as 0 here and the arithmetic is unchanged
+    assert bw.a3_key_cats(config.PROJECT_BY_NAME["Aerodrome"]) == ["b", "c", "d", "e"]
+    vals = _full("Aerodrome", 32_653_632.62, {"b": 42_694_769.84, "c": 3_247_910.37, "d": 0.0, "e": 0.0})
     v, f = _new_key("Aerodrome", vals, monkeypatch)
     assert v == pytest.approx(32_653_632.62 / (42_694_769.84 + 3_247_910.37), rel=1e-12)
     assert round(v, 4) == 0.7107

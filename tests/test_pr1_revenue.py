@@ -127,8 +127,10 @@ def test_s8_the_change_is_dated_only_on_consecutive_days_on_one_basis(monkeypatc
     monkeypatch.setattr(bw, "scoped_projects", lambda: [config.PROJECT_BY_NAME["Uniswap"]])
     a, b = "derived:circulating_used[circulating_supply_onchain]", "derived:circulating_used[circulating_supply]"
     days = ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-05", "2026-10-06", "2026-10-07"]
-    g = {("Uniswap", "circulating_supply_used"): _circ(days, [100.0, 103.0, 101.0, 110.0, 111.0, 150.0],
-                                                        [a, a, a, a, a, b])}
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {("Uniswap", bw.OWN_VIEW_SERIES): _circ(days, [100.0, 103.0, 101.0, 110.0, 111.0, 150.0],
+                                                 [a, a, a, a, a, b]).assign(metric=bw.OWN_VIEW_SERIES)}
     bw._circulating_change_views(g)
     ch = g[("Uniswap", "circulating_change_tokens")]
     # R11.1 (Jake 2026-11-18, option b): the change across the hole (10-03 -> 10-05, both on one basis) is ONE two-day
@@ -145,7 +147,10 @@ def test_s8_a_full_window_telescopes_to_closing_minus_opening(monkeypatch):
     monkeypatch.setattr(bw, "scoped_projects", lambda: [config.PROJECT_BY_NAME["Uniswap"]])
     days = pd.date_range("2026-07-14", "2026-10-12")                 # the opening day + 90 days
     vals = [600e6 + 1000.0 * i * i for i in range(len(days))]
-    g = {("Uniswap", "circulating_supply_used"): _circ(days, vals, ["derived:circulating_used[x]"] * len(days))}
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {("Uniswap", bw.OWN_VIEW_SERIES): _circ(days, vals, ["derived:circulating_used[x]"] * len(days)).assign(
+        metric=bw.OWN_VIEW_SERIES)}
     bw._circulating_change_views(g, pd.Timestamp("2026-10-12"))
     ch = g[("Uniswap", "circulating_change_tokens")]
     assert len(ch) == 90 and ch["value"].sum() == pytest.approx(vals[-1] - vals[0])
@@ -299,7 +304,9 @@ def test_gate_uniswap_three_lines_are_the_routed_series(built):
 
 
 def _endpoints(groups, name, asof):
-    g = groups.get((name, "circulating_supply_used"))
+    # R44 CS2 (Jake 2026-12-08 R44 A5): the net supply change is our own view's where circulating is the industry figure
+    # (was: circulating_supply_used on every project)
+    g = groups.get((name, bw.OWN_VIEW_SERIES if config.own_view_metric(name) else "circulating_supply_used"))
     if g is None or g.empty:
         return None
     s = g.assign(date=pd.to_datetime(g["date"]).dt.normalize()).set_index("date").sort_index()
@@ -363,7 +370,8 @@ def test_gate_net_supply_change_is_closing_minus_opening_circulating(built):
         step = _declared_steps(groups, name, asof)
         assert (step != 0.0) <= (name in config.CIRC_USED_BASIS_FROM), (name, step)
         assert abs(v - (c - o - step)) <= max(tol["abs_tokens"], tol["rel_of_opening"] * abs(o)), (name, v, c - o, step)
-        assert pct == pytest.approx(v * 365 / 90 / circ, rel=1e-9), name
+        # R44 CS2 (A5): its rate divides by our own view where circulating is the industry figure (was: by circ)
+        assert pct == pytest.approx(v * 365 / 90 / (c if config.own_view_metric(name) else circ), rel=1e-9), name
         checked += 1
     assert checked >= 10, checked
     # Summary reads the same cells

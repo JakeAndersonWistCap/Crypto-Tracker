@@ -115,6 +115,10 @@ def test_the_claim_moves_the_float_inside_the_issuer_line_and_is_named(monkeypat
               "unlock_release_tokens": _days("2026-11-01", [1] * n),
               "unlock_release_outside_tokens": _days("2026-11-01", [1] * n),
               M: _days("2026-11-01", [0, 0, 50, 0, 0])}
+    # R44 CS2 (Jake 2026-12-08 R44 A1): Morpho's circulating is CoinGecko's; the float's components are read on our
+    # own view (config.own_view_metric), here equal to circulating, so nothing is taken off as outside it (was: no
+    # own-view series)
+    series["circulating_supply_onchain"] = series["circulating_supply_used"]
     for m in (*sp["issuer"], *sp["lock"]["add"], *sp["lock"]["less"], *sp["held"]["add"], *sp["held"]["less"]):
         series.setdefault(m, _days("2026-11-01", [0] * n))
     groups = {(name, m): _frame(name, m, pairs) for m, pairs in series.items()}

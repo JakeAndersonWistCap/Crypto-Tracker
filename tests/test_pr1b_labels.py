@@ -167,8 +167,10 @@ AUDIT_CELLS = [  # (sheet, header, shown, without) — Jake's numbers where the 
     # R9.2 (the rule, Jake 2026-11-17): circulating counts the Timelock (off the float) — the two cells over circulating
     # / market cap read the same tokens over a larger base (were 11.26% / 3.29% and -8.80% / -0.82%); every cell over
     # the float is unchanged
-    ("CP Comparability", "TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating", "7.93%", "2.32%"),
-    ("CP Comparability", "NET HOLDER YIELD", "-6.83%", "-0.64%"),   # R16 (÷ the average market cap): was -6.19% / -0.58%
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is CoinGecko's figure (the Timelock and the UF out), so the two cells
+    # over circulating / market cap read the same tokens over a smaller base — were 7.93% / 2.32% and -6.83% / -0.64%
+    ("CP Comparability", "TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating", "11.04%", "3.23%"),
+    ("CP Comparability", "NET HOLDER YIELD", "-9.95%", "-0.93%"),   # R16 (÷ the average market cap): was -6.19% / -0.58%
 ]
 
 
@@ -191,9 +193,9 @@ READER_CELLS = [  # (sheet, header, text that must be in the note)
     ("Summary", "Archetype key", "Without the one-off this cell reads 1.08x"),
     ("Summary", "Total dilution, % of float", "Without the one-off this cell reads 3.29%"),
     ("Summary", "Total dilution, tokens a year", "Without the one-off this cell reads 3.29%"),
-    ("Summary", "Net holder yield", "Without the one-off this cell reads -0.64%"),      # R16: was -0.58% (R9.2: -0.82%)
+    ("Summary", "Net holder yield", "Without the one-off this cell reads -0.93%"),      # R44 CS2: was -0.64% (R16)
     ("Comparison", "Total dilution, % of float", "Without the one-off this cell reads 3.29%"),
-    ("Comparison", "Net holder yield", "Without the one-off this cell reads -0.64%"),   # R16: was -0.58% (R9.2: -0.82%)
+    ("Comparison", "Net holder yield", "Without the one-off this cell reads -0.93%"),   # R44 CS2: was -0.64% (R16)
     ("A4 Permanent Burn", "Burn ÷ issuance (x)", "70.8% of the unlock_release_tokens"),
     ("A4 Permanent Burn", "Issuance or release, 90 days", "Without the one-off this cell reads 5,059,637"),
     ("A4 Permanent Burn", "Issuance growth, selected period", "of which one-off: 70.8% of the latest 90 days"),
@@ -328,7 +330,8 @@ def test_10c_a_yield_that_can_be_negative_changes_in_percentage_points(live):
                and str(ws.cell(r, 5).value).startswith("NET HOLDER YIELD"))
     # R9.2: the yield is over the larger market cap (the Timelock in circulating) — its change was -8.0 pp
     # R16: ÷ the average market cap of each quarter's window — was -5.6 pp
-    assert "QoQ -6.2 pp" in ws.cell(row, trajectory.COL["Trend"]).value
+    # R44 CS2 (Jake 2026-12-08 R44 A1): ÷ CoinGecko's market cap — was -6.2 pp
+    assert "QoQ -9.0 pp" in ws.cell(row, trajectory.COL["Trend"]).value
     assert live["audit"]["Trajectory"].cell(row, trajectory.COL["QoQ"]).number_format == bw.FMT_PP
     pct = _cell(live["reader"], "A4 Permanent Burn", "Issuance − burn, % a year")
     qc = pct.parent.cell(pct.row, pct.column + 1)                          # its "Quarter change"

@@ -2812,7 +2812,7 @@ def circulating_input(name: str) -> dict:
     float + sPENDLE). With no on-chain set, CoinGecko is the reference of a first-party figure."""
     from build_workbook import chosen_circulating_metric
     p = config.PROJECT_BY_NAME[name]
-    # R43 CS (PROPOSED): where circulating is the industry figure (CoinGecko), the row keeps judging it like for like
+    # R43 CS (approved Jake 2026-12-08 R44 A1): where circulating is the industry figure (CoinGecko), the row keeps judging it like for like
     # against OUR OWN VIEW (config.own_view_metric), every named gap as before — the industry figure and our own view
     # must still reconcile wallet by wallet; no CoinMarketCap series is stored to be the check
     ours_m = config.own_view_metric(name) or chosen_circulating_metric(p)

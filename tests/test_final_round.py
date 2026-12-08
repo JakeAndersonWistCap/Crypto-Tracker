@@ -232,7 +232,9 @@ def test_morpho_dao_legacy_and_base_wired_ratios_on_the_issuer_rule():
     # PR4.1 (Jake 2026-11-12): there was no "issuer rule" — circulating takes out only what is NOT RELEASED (the DAO's
     # holdings, and MORPHO not yet distributed once its history is held); the released entities are in circulating and
     # out of the float (was: subtract the DAO + the entities, CoinGecko counting the entities)
-    assert config.circulating_primary_metric("Morpho") == "circulating_supply_onchain"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING); the on-chain set is
+    # our own view (was: circulating_primary_metric("Morpho") == "circulating_supply_onchain")
+    assert config.own_view_metric("Morpho") == "circulating_supply_onchain"
     spec = config.circulating_onchain("Morpho")
     # PR4C.1: the relocked MORPHO (modelled from the published schedule) is out too
     assert spec["subtract"] == ("noncirculating_holding_tokens", "morpho_relocked_tokens")
@@ -853,8 +855,10 @@ def test_aerodrome_traced_purchases_fill_q0_on_the_real_dump(tmp_path, monkeypat
     assert _cell(wb, value, "A3", "Aerodrome", "Net absorption Q0 (tokens)") == pytest.approx(-58_003_085.09, abs=1)
     # the same retired tokens over the rule's circulating (R8.1: the issuer-side stock is counted in — about 1,997M on
     # this dump against 1,517M before, so the rate is 0.005155 x 1,517 / 1,997)
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is the industry figure (config.INDUSTRY_CIRCULATING): the rate divides by CoinGecko's
+    # circulating, about 1,004.6M that day (was: / 1,997.6, the rule's whole supply)
     rate = _cell(wb, value, "A3", "Aerodrome", "CIRCULATING RETIREMENT RATE")
-    assert rate == pytest.approx(0.005155 * 1_516.8 / 1_997.6, rel=0.01)
+    assert rate == pytest.approx(0.005155 * 1_516.8 / 1_004.6, rel=0.01)
     ws = wb["Data"]
     import build_workbook as bw
     row = next(r for r in range(2, ws.max_row + 1) if ws.cell(r, 1).value == "Aerodrome|retired_buyback_tokens")

@@ -57,7 +57,10 @@ def test_cp_on_the_real_aerodrome_dump(tmp_path, monkeypatch, dumps_20261009):
     circ, lock, flt = (_get(o, "Circulating supply (tokens)"), _get(o, "Staked / locked inside"),
                        _get(o, "FREE FLOAT (tokens)"))
     # R9.2 (the rule): the issuer-side stock is inside circulating and comes off the float beside the lock
-    held = _data(wb, X, "Aerodrome|rule_in_off_float_tokens", "now")
+    # R44 CS2 (Jake 2026-12-08 R44 A1): circulating is CoinGecko's; only the part of each component INSIDE it comes off
+    # (was: held = the Data row rule_in_off_float_tokens, our own view's whole issuer stock)
+    assert _data(wb, X, "Aerodrome|rule_in_off_float_tokens", "now") > 0
+    held = _get(o, "Issuer, foundation and treasury holdings inside circulating")
     assert flt == pytest.approx(circ - lock - held) and 0 < flt < circ and held > 0
     assert _get(o, "Free float ÷ circulating") == pytest.approx(flt / circ)
     # every retirement and dilution rate on both bases: same numerator, two denominators

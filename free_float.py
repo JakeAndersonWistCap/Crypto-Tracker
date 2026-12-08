@@ -181,7 +181,7 @@ def views(groups: dict, asof) -> None:
                         continue
                     part = pd.concat([s, issuer], axis=1).min(axis=1).fillna(0.0).clip(lower=0.0)
                     issuer, held = issuer - part, held + part
-            # R43 CS (Jake 2026-12-07, item 1; PROPOSED): circulating is the industry figure; the components are read on
+            # R43 CS (Jake 2026-12-07, item 1; approved 2026-12-08 R44 A1): circulating is the industry figure; the components are read on
             # OUR OWN VIEW (config.own_view_metric). Only what sits INSIDE the industry figure comes off: the part it
             # already leaves out (our own view − the industry figure, never below 0) is taken off the components in
             # the declared order (config.float_outside_order). A day without our own view holds no float (never 0).

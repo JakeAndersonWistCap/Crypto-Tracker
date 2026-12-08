@@ -1,6 +1,8 @@
 # R43 lane CS: circulating supply and the three size figures (Jake 2026-12-07, item 1)
 
-Status: a prototype in a worktree. Nothing here is approved. No frozen cell move is declared in config.
+Status (2026-12-08): Jake approved the rule in R44. R44 lane CS2 declared the moves, with changes: the six "Discretionary supply ÷ circulating" cells stay on our own view, Aave is switched too, and Aerodrome's issuer spending is dilution. See `docs/r44_lane_cs2.md`.
+
+Status when written (2026-12-07): a prototype in a worktree. Nothing here is approved. No frozen cell move is declared in config.
 The proposed declarations are in `docs/r43_lane_cs_moves_proposed.json`. That file is not loaded by anything.
 
 ## What Jake asked
