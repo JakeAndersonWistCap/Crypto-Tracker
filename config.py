@@ -58924,3 +58924,44 @@ def emissions_funded_staking_rate(project_name: str) -> str | None:
     if project_name not in STAKER_EMISSION_VALUE or vy.get("method") != "stored":
         return None
     return vy.get("metric")
+
+
+# =====================================================================================================================
+# ROUND 44 — LANE PL3 (Jake 2026-12-08, item 5a: "The 4.50% showing in both CP columns: blank 'Staker yield — validator
+# (A1)' for Plume. Plume is off A1. Keep it in 'Staker yield — protocol, tokens (A3)', marked emissions-funded, as I
+# asked. Declare the moves.")
+# =====================================================================================================================
+# - CP's validator column is blank for Plume, as it is for every project the column does not apply to (an empty cell; the
+#   reader shows an empty cell as "by design"). Its T-bill spread and its whole-token yield, which read the same yield,
+#   are blank with it. The test is validator_yield_off_cp below: off A1 AND the stored rate shown on A3 as an
+#   emissions-funded yield. Chainlink and Aethir keep the column: it is their declared nearest fit (R22).
+# - VALIDATOR_YIELD["Plume"] stays. A3's emissions-funded rate reads its metric (emissions_funded_staking_rate) and
+#   CREDIBILITY a1_validator_yield keeps its published-APY cross-check. No guard key reads the CP column (it is not bold).
+# - CP's "Staker yield — protocol, tokens (A3)" keeps the 4.50% and carries the A3 cell's " · emissions-funded" mark and
+#   comment. Its whole-token yield takes the stake the validator column's whole-token yield used, so UNIFORMITY keeps
+#   its value (0.0166) instead of reading "nothing is paid to stakers".
+def validator_yield_off_cp(project_name: str) -> bool:
+    """R44 PL3 (Jake 2026-12-08, item 5a): CP's "Staker yield — validator (A1)" column does not apply — the project is
+    off archetype 1 and its stored staking rate reads on A3 as an emissions-funded yield (Plume only)."""
+    p = PROJECT_BY_NAME.get(project_name) or {}
+    return 1 not in (p.get("archetypes") or ()) and bool(emissions_funded_staking_rate(project_name))
+
+
+# THE DECLARED MOVES OF LANE PL3 (tests/fixtures/frozen_moves_r44_pl3.json; the table: docs/r44_lane_pl2.md, PL3
+# section), loaded as lane PL2's are. Each cites "Jake 2026-12-08 R44 PL3".
+def _load_r44_pl3_moves() -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r44_pl3.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R44_PL3_MOVES_DECLARED = _load_r44_pl3_moves()

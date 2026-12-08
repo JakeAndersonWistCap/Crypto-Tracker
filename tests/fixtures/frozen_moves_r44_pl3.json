@@ -1,0 +1,36 @@
+{
+ "Plume": {
+  "audit|CP Comparability|Staker yield — validator (A1)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0449691992,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 PL3: Plume is off A1, so CP's 'Staker yield — validator (A1)' is blank for it, the house blank for a column that does not apply (config.validator_yield_off_cp). The 4.50% stays in 'Staker yield — protocol, tokens (A3)', marked emissions-funded"
+   }
+  ],
+  "audit|CP Comparability|Spread over the 3-month T-bill: Staker yield — validator": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — tbill_3m_yield (now): no rows stored",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 PL3: Plume is off A1, so CP's 'Staker yield — validator (A1)' is blank for it (config.validator_yield_off_cp). This cell reads the validator column's yield, so it blanks with it"
+   }
+  ],
+  "audit|CP Comparability|Whole-token yield — validator = staker yield × staked share (locked ÷ circulating, now)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.000745448027,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 PL3: Plume is off A1, so CP's 'Staker yield — validator (A1)' is blank for it (config.validator_yield_off_cp). This cell reads the validator column's yield, so it blanks with it"
+   }
+  ],
+  "audit|CP Comparability|Whole-token yield — protocol = staker yield × reward-bearing stake ÷ circulating (now)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.000745448027,
+    "why": "Jake 2026-12-08 R44 PL3: the whole-token yield moves with the 4.50% from the validator column to 'Staker yield — protocol, tokens (A3)', on the same stake (VALIDATOR_YIELD['Plume'] stake), so UNIFORMITY keeps its value"
+   }
+  ]
+ }
+}
