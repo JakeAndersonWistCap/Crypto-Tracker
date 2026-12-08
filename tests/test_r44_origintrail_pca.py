@@ -131,7 +131,10 @@ def test_treatment_is_customer_revenue():
     assert config.revenue_split("OriginTrail")["fees"]["metric"] == "fees_usd"
     for m in ("fees_usd", "revenue_usd"):
         h = P["series_handover"][m]
-        assert h["ordered_points"][1] == spec["source"] and "R44 D12" in h["why"]
+        # R44 OT4 (Jake 2026-12-08, item 3): the published fill's point leads; the view's point stays last.
+        # Was: assert h["ordered_points"][1] == spec["source"]  (two points: the chain read, then the view)
+        assert h["ordered_points"] == ("othub:published*price", "origintrail_chain:trac_publish_fees_tokens*price",
+                                       spec["source"]) and "R44 D12" in h["why"]
     assert "OriginTrail" not in config.NOT_YET_SPLIT_PENDING
     assert ("OriginTrail", "SUBSIDY COVER") not in config.CP_PENDING_TEXT
 

@@ -450,3 +450,164 @@ Nothing was written.
   written to.
 - W1 makes a fresh copy and runs the read on it.
 - The copy is never committed. The next lane moves the schedule rows into the dump and declares the moves.
+
+## 10. Lane OT4 (Jake 2026-12-08, items 1 and 3)
+
+Code and data: config block "ROUND 44 — LANE OT4" at the end of `config.py`; `build_workbook._pca_subscription_views`
+(the published note); `fixtures/real_origintrail.json` (the schedule rows); `fixtures/r44_ot_direct_fees.json` (the
+append file); `docs/r44_ot4_othub_read.json` (othub's day figures). Laptop block: `docs/r44_laptop_block_ot_fees.md`.
+
+### Item 1: the schedule rows are in the dump
+
+Jake's uploaded copy of `fixtures\r44_ot_flows_refresh.json` was not reachable here. So I ran the same route again on
+2026-12-08: `python -m fetch.origintrail --refresh-flows --dump <a copy of fixtures/real_origintrail.json>`, keyless.
+There is no `.env` here, so Base was read through the keyless list, not Alchemy. The windows are small, so every
+endpoint served them as asked.
+
+Every figure matched Jake's R2 exactly:
+
+| Check | Jake's R2 | Here |
+|---|---|---|
+| Schedule rows | 150, 2026-07-08..12-04 | 150, 2026-07-08..12-04 |
+| 2026-11-15 | 15,507.43 | 15,507.43 |
+| Q0 2026-07-16..10-13 | 541,505.48 TRAC | 541,505.48 TRAC |
+| PARTIAL | False | False |
+| Base settlements | 4, 3,999,957.71 TRAC | 4, 3,999,957.71 TRAC |
+| Gnosis settlements | 11, 10,999,942.81 TRAC | 11, 10,999,942.81 TRAC |
+| Other rows | 3,170, fingerprint 6877690cb8dc | 3,170, fingerprint 6877690cb8dc |
+
+The 150 rows replace the dump's 32 Gnosis-only PARTIAL rows. Every other row is byte for byte as before, in the same
+order. The review, run log and gap tables are unchanged. The meta changes in two places, both written by
+`refresh_flows`: `counts.metrics` is 3,320, and `r36_flows_refreshed_at` records the run. The file keeps its own
+encoding: `refresh_flows` writes non-ASCII characters escaped, so I wrote its payload back in the file's existing format.
+
+### Does the daily run write the schedule rows? No
+
+The daily read (`OriginTrailChain._flows`) writes `trac_pca_schedule_tokens` for the days of its own window only, about
+the last 30 days. It reads Gnosis's settlements every day, because Gnosis keeps its `pca_from_block` 46,800,000. Base's
+`pca_from_block` was removed in R40, because Base's keyless endpoints serve about a month of logs. So each daily row is
+Gnosis only and marked PARTIAL `[base PCA settlements before the read window not read ...]`. The dump's 32 rows show
+this: 2026-11-15 read 11,390.68, Gnosis alone.
+
+So the 150 schedule rows go into the laptop block (W2). One consequence for Jake: the daily run upserts its window's
+days. From the next daily run, the last 30 days of the schedule read Gnosis only again, marked PARTIAL. Days before the
+window keep the full rows. I did not change the reader: that was not asked, and it would need a stored Base schedule
+or a keyed read every day.
+
+### Item 3: othub's figures, reconciled
+
+**robots.txt.** `othub.io/robots.txt` serves the Metabase HTML shell. It has no robots rules, as R42b found. So
+nothing disallows the path.
+
+**The URL.** `GET https://othub.io/api/public/dashboard/b933de89-fc08-4dc5-824f-d53e8c8f94c3/dashcard/199/card/39`, with
+`parameters` set to the dashboard's own filters: time grouping `1102c80c` = `day` and date `c5c625a8` =
+`2026-07-01~2026-12-07`. User-Agent `token-metrics-check/1.0`. Without the parameters the card groups by month. The
+read covers 07-01..12-07 for Base, Gnosis and Neuro, every day. Neuro is 0 on every day. The figures are kept in
+`docs/r44_ot4_othub_read.json`, as R42b kept its read: day, chain and totalTracSpent, verbatim.
+
+**The direct fee** is othub's day figure less the flat block: 11,111.111294891 TRAC on Base and 30,555.557860465 on
+Gnosis. On a day with no direct fee the difference is about 1e-10 TRAC, which is the dashboard's float noise. I rounded
+each day to 1e-9 TRAC, the flat block's own precision. No day is negative.
+
+Every figure of Jake's reconciliation reproduced to six decimals:
+
+| Check | Jake | Here |
+|---|---|---|
+| Base 2026-09-05..12-03 | 31.026341 | 31.026341 |
+| The 32 stored days | 5.462081 | 5.462081 (largest day gap to our stored read 4.7e-11 TRAC) |
+| 2026-09-05 Base / 09-06 Base | 0.231300 / 0 | 0.231300 / 0 |
+| Gnosis 09-05, 09-06 | 0 | 0 |
+| Base 2026-07-16..09-04 | 247.225779 on 40 of 51 days | 247.225779 on 40 of 51 days |
+| Base 07-20 / 08-17 | 107.16 / 118.35 | 107.16 / 118.35 |
+| Gnosis 2026-07-16..09-04 | 34.909068 (07-17 0.026, 08-05 34.883) | 34.909068 (07-17 0.026022656, 08-05 34.883045312) |
+| Q0 Base / Gnosis | 253.982529 / 34.909068 | 253.982529 / 34.909068 |
+| July, against R42b's monthly read | equal | Base 344,574.461188 and Gnosis 947,230.011505, equal |
+| August, against R42b's monthly read | equal | Base 344,579.645479 and Gnosis 947,257.176720, equal |
+
+### Item 3b: Gnosis on chain agrees with othub
+
+I read Gnosis with the reader's own functions (`Rpc`, `Clock`, `pca_txs`, `fee_split`) on `rpc.gnosischain.com`, keyless,
+as R43 did. The blocks are 47,223,452 (2026-07-16 00:00:00 UTC) to 49,062,479 (2026-11-01 23:59:55 UTC). 62,832
+conviction transactions were left out. The direct fees are 0.026022656 TRAC on 07-17 and 34.883045312 on 08-05, and
+nothing on any other day. othub less its block gives the same two days to 1e-9. No day disagrees.
+
+### Item 3a and 3c: the fill
+
+- **The rows.** For each day 2026-07-16..11-01, 109 days: `trac_publish_fees_tokens` = Base from othub plus Gnosis on
+  chain. `fees_usd` and `revenue_usd` = that x the day's DefiLlama price (`llama_prices`). That is the route of the
+  stored days: it reproduces their 32 stored `fees_usd` rows exactly. Every day has a price. The fill is 307.699107
+  TRAC and $89.98.
+- **The label.** The source is `othub:published[Base: othub's published day figure ... a published figure (othub) ...][Gnosis:
+  on chain ...]`. That is its own measuring point, `othub:published`. It is declared as a handover in `series_handover`:
+  `othub:published`, then the chain read. The `fees_usd` and `revenue_usd` handovers gain the point
+  `othub:published*price` first.
+- **The cell notes.** The fees and revenue routes now say: "Base's direct fees on 2026-07-16..11-01 are othub's
+  published figure (othub: its day figure less the flat conviction block); Gnosis's were read on chain". The view also
+  adds a note to each filled day's source.
+- **The dump route.** The rows reach the frozen dump through an append file, `fixtures/r44_ot_direct_fees.json`, as the
+  R42d fee legs did. The dump already holds the three series, so the file is a declared replacement
+  (`FIXTURE_APPEND_REPLACES`). It carries the dump's 32 stored rows of each series verbatim, so no stored day changes.
+  The loader reports `dump_days_now_unknown: 0` for each.
+
+### The moves: 38 OriginTrail cells, every other frozen project 0
+
+Items 1 and 3 move together in one build. Item 1 forms the holder line for Q0. Item 3 adds $82.50 of direct fees to Q0.
+
+| Cell | Before | After |
+|---|---|---|
+| Master, CP, A2: Fees Q0, Revenue Q0, Customer revenue Q0, Supplier earnings (and the reader's 90-day copies) | 1,224,519.44 | 1,224,601.94 |
+| Reader: Protocol revenue, annualised (Business, Summary) | 4,966,106.62 | 4,966,441.19 |
+| Master: Fees Δ30d; A2: Customer revenue Δ30d; reader: Revenue change, 30d | 0.194660592 | 0.194559633 |
+| Master: Fees ÷ FDV; reader: Fees ÷ FDV, a year | 0.0458230719 | 0.0458261591 |
+| Reader: Revenue ÷ market cap, a year | 0.0512248195 | 0.0512282706 |
+| Reader A2: Free float ÷ ARR (x) | 15.3547447 | 15.3537103 |
+| CP: HOLDER REVENUE Q0; reader: Holder revenue (S13), 90 days | n/a, covers 0 of 30 days | 188,439.169 |
+| CP: HOLDER SHARE (S13); reader: Holder share | blocked: unequal coverage | 0.153877895 |
+| CP: Payout ratio, gross and net basis; reader: Payout ratio (Comparison, Summary) | blocked: holder value 0 days | 0.153877895 |
+| CP: HOLDER VALUE YIELD; reader: Holder value yield (Comparison, Summary) | blocked: holder value 0 days | 0.00523254987 |
+| CP: Leakage (i) | n/a, needs history | MISSING E: needs issuer wallet list (the R37/R38 traces are not one) |
+| CP: Spread over the T-bill, holder value yield | n/a, needs history | n/a: tbill_3m_yield has no rows |
+| CP: Trend cp_hvy | – · 4Q n/a · QoQ n/a | the same + " — Q-1 is part-held" |
+| Reader Summary: Confidence (share green) | 0.8 | 0.714285714 |
+
+- Q0 direct fees are 288.891597 TRAC, $82.50. The holder figures equal § 8's forecast: about $188,439, 0.154 and 0.52%
+  a year.
+- The declarations are `_R44OT4_MOVES` in config, why "Jake 2026-12-08 R44 OT4". A cell declared before takes the new
+  value as a later step under "then".
+
+### Confidence does not reach 1.0: it reads 5 of 7
+
+No Q0 day is PARTIAL any more. Every day 2026-07-16..10-13 holds a direct-fee row. Confidence still reads 0.714. Two of
+the row's seven numbers are not green:
+
+- **Protocol revenue, annualised.** It reads Master's Revenue Q0, which is AMBER: "PARTIAL — summed over known components
+  only". The cell's status reads the source of the series' latest row, not of the Q0 days. The series runs to the dump's
+  last price day, 2026-12-04. That day has no direct-fee row: the dump was taken at 14:40 UTC on 12-04, so its fees
+  were not read. So the 12-04 revenue row is the subscriptions alone, marked PARTIAL. It lies outside Q0 and outside
+  Jake's fill window (2026-07-16..11-01). The days 2026-06-22..07-15 are PARTIAL too, for the same reason, also outside
+  Q0. I did not fill 12-04 or change the status rule: neither was asked.
+- **Payout ratio.** It holds a number now (0.154) for the first time. Its source cell, CP's net-basis payout ratio, is
+  a formula cell with no green fill. Before, the row held five numbers, and this one was blocked.
+
+The section 7 Review Queue flags on `fees_usd` and `revenue_usd` (2026-12-01..12-03) are still open. They are Jake's
+call in `config.REVIEW_ANSWERED`.
+
+### Item 3d: the laptop block
+
+`docs/r44_laptop_block_ot_fees.md`. It writes the 327 direct-fee rows (W1) and the 150 schedule rows (W2) to the live
+store. The rows come from the committed files, so the store gets what the dump reads.
+
+- No command imports rows from a file into the store. The R42d fee legs reached the store through a `token_metrics.py`
+  run reading DefiLlama, and the OriginTrail reader cannot read these days. So each write step uses the pieces every
+  writer uses: `storelock.hold` with `--wait 60`, then `store.Store().upsert`.
+- The block checks `logs\store.lock` before each write. It stops on `STORE LOCKED`. W1 stops by itself if any of its
+  days is already held. Each write is followed by a read-back with the expected figures.
+- I ran every here-string of the block against a scratch store built from the dump. The read-backs printed the expected
+  lines. A held lock printed `STORE LOCKED` and wrote nothing.
+
+### Checks
+
+- `python project_freeze.py --compare all`: 0 undeclared on all 20 frozen projects.
+- `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations.
+- `tests/test_r44_origintrail_pca.py`: 19 passed. One pin was repinned: the fees and revenue handovers now hold three
+  points. The test asserts the full tuple; the old pin, `ordered_points[1]`, is kept in a comment.

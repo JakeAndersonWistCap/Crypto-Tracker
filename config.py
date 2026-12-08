@@ -58924,3 +58924,145 @@ def emissions_funded_staking_rate(project_name: str) -> str | None:
     if project_name not in STAKER_EMISSION_VALUE or vy.get("method") != "stored":
         return None
     return vy.get("metric")
+
+
+# =====================================================================================================================
+# ROUND 44 — LANE OT4 (Jake 2026-12-08, items 1 and 3). docs/r44_lane_ot.md § 10.
+# (1) fixtures/real_origintrail.json holds the full conviction schedule (trac_pca_schedule_tokens, Base + Gnosis,
+#     2026-07-08..12-04, 150 rows): refresh_flows re-run keyless here, every figure equal to Jake's R2. Nothing else in
+#     the dump changed (other rows 3,170, fingerprint 6877690cb8dc).
+# (3) "Published figures fill where the chain can't." The direct publishing fees of the unstored days 2026-07-16..11-01:
+#     Base from othub (a PUBLISHED figure: card 39 'Publishings', Sum of totalTracSpent by day and chain, less the flat
+#     conviction block of 11,111.111294891 TRAC a day), Gnosis on chain with the reader's own functions (it agrees with
+#     othub on every day); fees_usd and revenue_usd at the day's DefiLlama price, as on the stored days. They reach the
+#     frozen dump through an APPEND FILE (tests/real_dump.with_appends, R42d lane BO), a declared replacement that keeps
+#     the dump's 32 stored rows of each series verbatim. A change of measuring point, so a declared handover.
+# =====================================================================================================================
+_R44OT4 = "Jake 2026-12-08 R44 OT4"
+_R44OT4_POINT = "othub:published"
+_R44OT4_NOTE = ("[Base: othub's published day figure, Sum of totalTracSpent by day and chain (public Metabase dashboard "
+                "b933de89-fc08-4dc5-824f-d53e8c8f94c3, dashcard 199, card 39 'Publishings'), less the flat conviction "
+                "block of 11,111.111294891 TRAC a day; a published figure (othub), read 2026-12-08]"
+                "[Gnosis: on chain, EpochStorageV8.TokensAddedToEpochRange excl. PCA settlements, rpc.gnosischain.com]")
+PCA_SUBSCRIPTION_REVENUE["OriginTrail"]["published"] = {
+    "point": _R44OT4_POINT,
+    "tokens_source": _R44OT4_POINT + _R44OT4_NOTE,
+    "usd_source": _R44OT4_POINT + "*price[defillama_coins coingecko:origintrail]" + _R44OT4_NOTE,
+    # the view's day source carries this where the day's direct fees are the published fill
+    "note": "[direct publishing fees this day: Base is othub's published figure (othub), less its flat conviction "
+            "block; Gnosis read on chain]",
+    "decided": _R44OT4}
+FIXTURE_APPENDS["OriginTrail"] = ("fixtures/r44_ot_direct_fees.json",)
+for _m in ("trac_publish_fees_tokens", "fees_usd", "revenue_usd"):
+    FIXTURE_APPEND_REPLACES[("OriginTrail", _m)] = {
+        "file": "fixtures/r44_ot_direct_fees.json",
+        "why": "the unstored days 2026-07-16..11-01 filled (Base: othub's published figure; Gnosis: on chain); the "
+               "dump's 32 stored rows 2026-11-02..12-03 are carried verbatim, so no stored day changes",
+        "decided": _R44OT4, "date": "2026-12-08"}
+PROJECT_BY_NAME["OriginTrail"].setdefault("series_handover", {})["trac_publish_fees_tokens"] = {
+    "ordered_points": (_R44OT4_POINT, "origintrail_chain:EpochStorageV8.TokensAddedToEpochRange"),
+    "why": _R44OT4 + ": published figures fill where the chain can't — Base's direct fees before the stored read "
+           "(2026-11-02) are othub's day figure less its flat conviction block; Gnosis's are read on chain. othub less "
+           "the block equals the stored read on all 32 stored days (largest gap 4.7e-11 TRAC)",
+    "composition_change": "none: the same direct publishing fees on Base and Gnosis; Base's days before 2026-11-02 "
+                          "are a published figure (othub), not our own chain read",
+    "declared": "2026-12-08", "decided": _R44OT4}
+# THE CELL NOTES NAME OTHUB: the fees / revenue routes (Master, CP, A2 cell comments) say which days are published
+_R44OT4_ROUTE_ADD = (" Base's direct fees on 2026-07-16..11-01 are othub's published figure (othub: its day figure less the "
+                     "flat conviction block); Gnosis's were read on chain (" + _R44OT4 + ").")
+_R44OT4_AT = "marked PARTIAL. PRIMARY (on chain)"
+for _line in ("fees", "revenue"):
+    _r = REVENUE_SPLIT["OriginTrail"][_line]
+    _r["route"] = _r["route"].replace(_R44OT4_AT, "marked PARTIAL." + _R44OT4_ROUTE_ADD + " PRIMARY (on chain)")
+REVENUE_TIER["OriginTrail"] = (REVENUE_TIER["OriginTrail"][0], REVENUE_TIER["OriginTrail"][1].replace(
+    _R44OT4_AT, "marked PARTIAL." + _R44OT4_ROUTE_ADD + " PRIMARY (on chain)"))
+for _m in ("fees_usd", "revenue_usd"):
+    _h = PROJECT_BY_NAME["OriginTrail"]["series_handover"][_m]
+    _h["ordered_points"] = (_R44OT4_POINT + "*price", *_h["ordered_points"])
+    _h["why"] += ("; " + _R44OT4 + ": the stored direct-fee rows of 2026-07-16..11-01 are the published fill "
+                  "(othub's figure on Base, on chain on Gnosis) x the day's price, before the stored chain read")
+# THE MOVES (one build of the dumps, as-of 2026-10-13): 38 OriginTrail cells; every other frozen project reads 0.
+# Item 1 (the full schedule) forms holder revenue, the holder share, the payout ratios and holder value yield for Q0.
+# Item 3 (the direct fees of 2026-07-16..11-01) adds 253.982529 TRAC on Base and 34.909068 on Gnosis to Q0: $82.50.
+# Confidence (share green) reads 5 of 7, not 1.0: docs/r44_lane_ot.md section 10 says why. A cell declared before takes
+# this as a later step under "then" (declare_later_move).
+_R44OT4_MOVES = (
+    ('audit|A2 Coordination|Customer revenue Q0 ($)',
+     1224601.94),
+    ('audit|A2 Coordination|Customer revenue Δ30d',
+     0.194559633),
+    ('audit|A2 Coordination|Supplier earnings from customers ($)',
+     1224601.94),
+    ('audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol',
+     1224601.94),
+    ('audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders',
+     188439.169),
+    ('audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)',
+     0.153877895),
+    ('audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance',
+     0.00523254987),
+    ('audit|CP Comparability|Leakage (i) — insider share of distributed holder value = insider share of the stake x distributed ÷ credited holder value, Q0 (PROPOSED)',
+     "MISSING E — needs issuer wallet list (Jake): BLOCKED, clears by 2027-01-31 (review date) — no first-party Trace Labs insider list (R37/R38's traced wallets are not one); needed: Jake's decision, then those crossed with the stakers"),
+    ('audit|CP Comparability|Payout ratio — gross = credited holder value ÷ fees',
+     0.153877895),
+    ("audit|CP Comparability|Payout ratio — the project's own net basis = credited holder value ÷ revenue (config revenue basis)",
+     0.153877895),
+    ('audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them',
+     1224601.94),
+    ('audit|CP Comparability|Spread over the 3-month T-bill: Holder value yield',
+     'n/a — tbill_3m_yield (now): no rows stored'),
+    ('audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|Master|Fees Q0 ($)',
+     1224601.94),
+    ('audit|Master|Fees ÷ FDV (annualised)',
+     0.0458261591),
+    ('audit|Master|Fees Δ30d',
+     0.194559633),
+    ('audit|Master|Revenue Q0 ($)',
+     1224601.94),
+    ('reader|A2 Coordination|Customer revenue, 90 days',
+     1224601.94),
+    ('reader|A2 Coordination|Free float ÷ ARR (x)',
+     15.3537103),
+    ('reader|A2 Coordination|Supplier earnings: customers ($)',
+     1224601.94),
+    ('reader|Business|Fees, last 90 days',
+     1224601.94),
+    ('reader|Business|Holder revenue (S13), 90 days',
+     188439.169),
+    ('reader|Business|Holder share (S13)',
+     0.153877895),
+    ('reader|Business|Protocol revenue, annualised',
+     4966441.19),
+    ('reader|Business|Protocol revenue, last 90 days',
+     1224601.94),
+    ('reader|Business|Revenue change, 30d vs prior 30d',
+     0.194559633),
+    ('reader|Comparison|Fees (S13), 90 days',
+     1224601.94),
+    ('reader|Comparison|Fees ÷ FDV, a year',
+     0.0458261591),
+    ('reader|Comparison|Holder revenue (S13), 90 days',
+     188439.169),
+    ('reader|Comparison|Holder share (S13)',
+     0.153877895),
+    ('reader|Comparison|Holder value yield',
+     0.00523254987),
+    ('reader|Comparison|Payout ratio',
+     0.153877895),
+    ('reader|Comparison|Revenue (S13), 90 days',
+     1224601.94),
+    ('reader|Comparison|Revenue ÷ market cap, a year',
+     0.0512282706),
+    ('reader|Summary|Confidence (share green)',
+     0.714285714),
+    ('reader|Summary|Holder value yield',
+     0.00523254987),
+    ('reader|Summary|Payout ratio',
+     0.153877895),
+    ('reader|Summary|Protocol revenue, annualised',
+     4966441.19),
+)
+for _k, _to in _R44OT4_MOVES:
+    declare_later_move("OriginTrail", _k, _to, _R44OT4, "2026-12-08")
