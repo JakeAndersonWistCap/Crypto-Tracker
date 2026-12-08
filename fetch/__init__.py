@@ -59,6 +59,7 @@ from .pendle_epochs import PendleEpochs
 from .pendle_buyback_chain import PendleBuybackChain
 from .ultrasound import UltrasoundHistory
 from .artemis import ArtemisCSV
+from .allium import AlliumSolanaP2P
 from .plume_settlement import PlumeSettlement
 from .mev_relays import MevRelays
 from .browser_capture import BrowserCapture
@@ -245,6 +246,9 @@ TIER_ORDER = [
     # dry runs only until Jake approves (config SETTLEMENT_REBUILD.ethereum_rebuild), on NEAR's quota ledger
     ("eth_nft_volume", 1, lambda ctx: EthNftVolume()),
     ("eth_p2p_bigquery", 1, lambda ctx: EthP2PBigQuery(stored_long=ctx["stored_long"])),
+    # R44 lane AL (Jake 2026-12-08, item E.15): Solana P2P from Allium's Explorer API (solana.assets.transfers) — GATED:
+    # stores nothing until config.ALLIUM_SOLANA_P2P["approved"] is set; a missing ALLIUM_API_KEY is a SKIPPED line
+    ("allium_solana_p2p", 1, lambda ctx: AlliumSolanaP2P(stored_long=ctx.get("stored_long"))),
     # Maple's own transparency page — server-rendered, so a plain GET (no browser).
     ("maple_page", 3, lambda ctx: MapleTransparency()),
     # Sky's accounting (Block Analitica's documented API): monthly NPS, buyback spending, staking rewards (2026-10-07).
@@ -2288,6 +2292,8 @@ TIER_BUDGET_S = {
     "plume_settlement": 300,
     "near_bigquery": 300,
     "eth_nft_volume": 60, "eth_p2p_bigquery": 300,
+    # R44 AL: at most 2 Allium query runs of <= 180 s each (config ALLIUM_SOLANA_P2P), polled every 5 s
+    "allium_solana_p2p": 420,
     # ~45 relay pages + ~700 non-relay blocks' receipts a day; the adapter stops itself at 240s
     "mev_relays": 300,
     "browser_capture": 180,

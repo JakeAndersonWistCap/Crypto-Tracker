@@ -57359,3 +57359,70 @@ def defillama_reread(project, metric, source) -> bool:
     if src == "defillama" and metric in DEFILLAMA_REREAD_METRICS:
         return True
     return (src == "defillama" or src.startswith("defillama:")) and (project, metric) in DEFILLAMA_REREAD_SERIES
+
+# =====================================================================================================================
+# ROUND 44 LANE AL — SOLANA P2P FROM ALLIUM: THE READER, BUILT AND GATED (Jake 2026-12-08, item E.15). docs/r44_lane_al.md
+# =====================================================================================================================
+# Jake: "Build the reader for Solana's P2P transfer volume from Allium now, reading the key from .env as ALLIUM_API_KEY
+# ... Don't move any frozen Solana cell until I've seen the test." Reader: fetch/allium.py; SQL:
+# sql/solana/allium_p2p_daily.sql. Route: Allium's Explorer API (docs.allium.so/api/explorer/query-workflow: a saved
+# query, POST /queries/{id}/run-async, poll /query-runs/{run_id}/status, GET /query-runs/{run_id}/results) over the
+# table solana.assets.transfers (native SOL + SPL legacy + Token-2022, usd_amount per row; history from December 2020).
+# THE GATE: `approved` is None, so the daily tier calls nothing and stores NOTHING (one SKIPPED line); the CLI's
+# --dry-run prints Allium's days beside Artemis's stored days and writes nothing to the store. Once Jake has seen the
+# laptop test (docs/r44_laptop_block_al.md) and approves, `approved` carries his words and date; only then the tier
+# writes p2p_transfer_volume_usd from `handover_on` and apply_allium_p2p_handover() declares the handover from Artemis on
+# Solana's series_handover. The frozen cells that then move (settlement, NRR, the A1 key and rank, the gap text) are
+# declared moves of that later round, not of this one.
+_R44AL = "Jake 2026-12-08 (R44 lane AL, item E.15)"
+ALLIUM_SOLANA_P2P = {
+    "project": "Solana", "metric": "p2p_transfer_volume_usd",
+    "api": "https://api.allium.so/api/v1/explorer", "key_env": "ALLIUM_API_KEY", "query_id_env": "ALLIUM_P2P_QUERY_ID",
+    "user_agent": "token-metrics-check/1.0",
+    "table": "solana.assets.transfers", "sql": "solana/allium_p2p_daily.sql",
+    "query_title": "token-metrics: Solana P2P transfer volume per UTC day",
+    "source_label": "allium:solana.assets.transfers/p2p_top_level (Explorer API)",
+    "tier": 1,
+    # BUDGET: Allium bills Explorer Units per query (docs.allium.so/app/organization-management/usage-and-billing); no
+    # per-query price is published. Small pieces, few per run: one query per piece of at most chunk_days days, at most
+    # max_pieces_per_run pieces a daily run, oldest missing day first; a run not finished in run_timeout_s is cancelled
+    # and its days stay unknown (read again next run). fetch.TIER_BUDGET_S["allium_solana_p2p"] = 420 s.
+    "chunk_days": 7, "max_pieces_per_run": 2, "poll_s": 5.0, "run_timeout_s": 180.0, "row_limit": 1000,
+    # a day is complete only if Allium holds a transfer within its last 10 minutes — a day still landing stays unknown
+    "complete_after": "23:50:00",
+    "history_from": "2020-12-01",      # the transfers history backfill "from December 2020" (Allium changelog, Oct 2026)
+    "handover_on": "2026-08-26",       # the day after Artemis's last P2P day (ARTEMIS_SERIES[("Solana", "p2p")])
+    # VALIDATION BEFORE THE HANDOVER IS USED (the Ethereum rebuild's rule, SETTLEMENT_REBUILD.ethereum_rebuild): the 90
+    # days to Artemis's last day, every complete week within ±10% of Artemis's; daily gaps reported, not gated
+    "validation": {"from": "2026-05-28", "to": "2026-08-25", "min_days": 90, "weekly_tol": 0.10},
+    "approved": None,                  # set ONLY by Jake after the laptop test: {"by": "Jake, <date>", "on": "<date>"}
+    "status": "BUILT, GATED — stores nothing until Jake has seen the laptop test (docs/r44_laptop_block_al.md)",
+    "decided": _R44AL,
+    "handover": {
+        "ordered_points": ("artemis:p2p_transfer_volume (CSV export, Jake 2026-11-30)",
+                           "allium:solana.assets.transfers/p2p_top_level (Explorer API)"),
+        "why": "Artemis's P2P Transfer Volume CSV to 2026-08-25 (its series stopped at the source), then our read of "
+               "Allium's solana.assets.transfers: native SOL + SPL transfers at the top level of a transaction (signed "
+               "by a wallet, not moved by a program), sender != receiver, no mint or burn, SPL priced from an external "
+               "feed only — the same definition, a different indexer: a declared change of measuring point"},
+}
+SOLANA_P2P_ROUTES["allium"].update({
+    "reader": "fetch/allium.py (AlliumSolanaP2P), sql/solana/allium_p2p_daily.sql — built " + _R44AL + "; GATED: "
+              "ALLIUM_SOLANA_P2P['approved'] is None, nothing is stored until Jake has seen the laptop test",
+    "endpoint": "Allium Explorer API run-async / status / results (api.allium.so/api/v1/explorer)",
+    "table": "solana.assets.transfers"})
+
+
+def apply_allium_p2p_handover() -> bool:
+    """Once Jake approves (ALLIUM_SOLANA_P2P['approved'] set): Solana's P2P series declares the handover from Artemis to
+    the Allium read on ALLIUM_SOLANA_P2P['handover_on']. Before that nothing is declared and nothing changes."""
+    a = ALLIUM_SOLANA_P2P
+    if not a.get("approved"):
+        return False
+    PROJECT_BY_NAME["Solana"].setdefault("series_handover", {})[a["metric"]] = dict(
+        a["handover"], handover_on=a["handover_on"], declared=a["approved"].get("by"),
+        declared_on=a["approved"].get("on"))
+    return True
+
+
+apply_allium_p2p_handover()
