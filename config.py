@@ -57342,3 +57342,133 @@ FROZEN_PROJECTS["Plume"] = {
     "why": "the freeze (Jake 2026-12-07; Plume on its re-dump 8033c71): the full gate on 3ccb55e clean (guard 0 "
            "violations); its 339 cells unchanged by the re-dump; the Archetype key revisable to 2027-05-31"}
 FROZEN_MOVES.setdefault("Plume", {})
+
+
+# =====================================================================================================================
+# R43 LANE CS — CIRCULATING SUPPLY AND THE THREE SIZE FIGURES (Jake 2026-12-07, item 1; replaces the 2026-11-17 rule's
+# circulating figure). PROTOTYPE, NOT APPROVED: docs/r43_lane_cs.md lists every frozen cell it moves.
+#   FDV                    = price x total supply (net of burns) — unchanged.
+#   Market cap             = price x the INDUSTRY circulating figure: the project's own published circulating where it
+#                            matches CoinGecko / CoinMarketCap, else CoinGecko's (CoinMarketCap the check).
+#   Free-float market cap  = price x the free float.
+# OUR OWN VIEW (the 2026-11-17 rule's figure: total − burned − what is unreleased, immovable and idle) goes ONLY into the
+# free float: staked, locked, vote-locked, treasury, foundation and held-buyback tokens come off it, and only where they
+# sit INSIDE the industry figure. Built (free_float.views): each component is read on our own view as before, then the
+# part the industry figure already leaves out (our own view − the industry figure, per day, never below 0) is taken off
+# the components in the declared order — so nothing the industry figure leaves out is subtracted again. A day without
+# either figure holds no float (unknown, never 0). A gap larger than every component means the industry figure leaves
+# out more than our off-float stock: the float is then the industry figure itself (nothing inside it is taken off).
+# EXCEPTIONS (named: the industry figure is provably stale) keep our figure.
+# References 2026-12-07: CoinGecko from a keyless /coins/markets read (19:01 UTC); CoinMarketCap and the others as
+# Jake gave them.
+INDUSTRY_CIRCULATING = {
+    "decided": "PROPOSED — Jake 2026-12-07 item 1 (R43 lane CS); not yet approved",
+    "switched": {
+        "Aerodrome": {"ours": 2_164e6, "coingecko": 792_987_651, "coinmarketcap": 832e6,
+                      "ours_extra": "the whole supply incl. ~1.13bn vote-locked (veAERO / sAERO) and the protocol "
+                                    "holdings (the filing wallets' liquid AERO and stakes)",
+                      "outside_order": ("lock", "issuer", "held")},
+        "Pendle": {"ours": 281_527_448, "coingecko": 174_168_761, "coinmarketcap": 174e6,
+                   "ours_extra": "the whole supply incl. vePENDLE (63.2M on 2026-11-17) and ~43.6M in the Ecosystem "
+                                 "Fund, Governance and Team multisigs",
+                   # CoinGecko leaves out all four issuer wallets and the legacy vePENDLE, and counts sPENDLE
+                   # (CIRCULATING_ONCHAIN coingecko_counts_lock_legs): the issuer legs first, then the lock
+                   "outside_order": ("issuer", "held", "lock")},
+        "Uniswap": {"ours": 885e6, "coingecko": 606_359_896, "coinmarketcap": 622e6,
+                    "ours_extra": "the whole supply net of burns incl. ~262M in the DAO Timelock and the Uniswap "
+                                  "Foundation's 13.3M",
+                    "outside_order": ("issuer", "held", "lock")},
+        "Morpho": {"ours": 968e6, "coingecko": 706_628_963, "coinmarketcap": 635e6, "tokenops": 707e6,
+                   "ours_extra": "the DAO treasury 0xcBa28b38… (283.7M), the Association and the rewards multisig",
+                   "outside_order": ("issuer", "held", "lock")},
+        "Fluid": {"ours": 100e6, "coingecko": 83_696_997, "coinmarketcap": 84e6,
+                  "ours_extra": "the governance Treasury DSA 0x28849D2b… (16.3M); the team multisig and the IGP-137 "
+                                "wallet sit inside CoinGecko's figure and stay off the float",
+                  "outside_order": ("issuer", "held", "lock")},
+        "Maple": {"ours": 1_268e6, "coingecko": 1_167_271_959, "coinmarketcap": 1_177e6,
+                  "ours_extra": "the whole supply incl. ~100M: the DAO multisig 42.3M, the SSF Safe's held buybacks "
+                                "48.6M, syrupDrip 0.2M and 9.5M not named",
+                  "outside_order": ("issuer", "held", "lock")},
+        "GEODNET": {"ours": 835e6, "coingecko": 754_303_398, "coinmarketcap": 484e6, "geodnet_own": 777e6,
+                    "blockworks": 462e6,
+                    "ours_extra": "total − burned − the two Mining wallets: it counts the Ecosystem, Team, Investor, "
+                                  "Vendor / Marketing and Public-sale wallets of GEODNET's tokenomics page (R22) — "
+                                  "about 58M more than GEODNET's own 777M (not split by wallet: GEODNET publishes no "
+                                  "method)",
+                    "own_figure": "NOT SOURCED FIRST-HAND: geodnet.com/geod loads its figures from a Dune-backed "
+                                  "worker; docs.geodnet.com/geod-token/tokenomics publishes no circulating figure "
+                                  "(read 2026-12-07). A first-hand read would be a new reader, so CoinGecko, per the rule",
+                    "outside_order": ("issuer", "lock", "held"),
+                    # A NAMED STALE SPAN: CoinGecko's figure was the static ~462M (Blockworks = CoinGecko = Kraken,
+                    # CIRCULATING_ONCHAIN["GEODNET"]["static_cross_check"]: "frozen since ~mid-2025") until 2026-10-29;
+                    # it reads 745.3M from 2026-10-30 and 754.7M from 2026-11-10 (CoinGecko market_chart, market cap
+                    # / price per day, keyless read 2026-12-07). Our own view stands before the first day it moved.
+                    "from": "2026-10-30",
+                    "stale_before": "CoinGecko 462.4M flat 2026-09-09..2026-10-29 (and since ~mid-2025, config "
+                                    "static_cross_check); 745.3M on 2026-10-30; 754.7M from 2026-11-10"},
+    },
+    "exceptions": {
+        "Aethir": {"keep": "circulating_supply_first_party", "ours": 25.54e9,
+                   "why": "Aethir's own page reads 25.54bn; CoinGecko and CoinMarketCap have sat at 20.13bn since June "
+                          "2026 while unlocks continued (CoinGecko 20,128,764,593 on 2026-10-13 and on 2026-12-07)"},
+        "Hyperliquid": {"keep": "circulating_supply_first_party", "ours": 300.5e6, "tokendetails": 300.8e6,
+                        "why": "Hyperliquid's own tokenDetails reads 300.8M; CoinGecko sat flat at 222M from June to "
+                               "October and reads 238M now (237,577,640 on 2026-12-07); CoinMarketCap 251M"},
+    },
+    "others_within_pct": 5.0,
+}
+INDUSTRY_SWITCHED = tuple(INDUSTRY_CIRCULATING["switched"])
+for _n in INDUSTRY_SWITCHED:
+    _s = CIRCULATING_ONCHAIN[_n]
+    _s["own_view_metric"] = circulating_primary_metric(_n)     # our own view: the float's basis and the cross-check
+    _s["own_view_was_ratios_use"] = _s.get("ratios_use")
+    _s["ratios_use"] = "coingecko"
+
+
+def own_view_metric(project_name: str) -> str | None:
+    """R43 CS: our own circulating view where the industry figure is used for circulating (the float's basis), else None."""
+    if project_name not in INDUSTRY_SWITCHED:
+        return None
+    return (CIRCULATING_ONCHAIN.get(project_name) or {}).get("own_view_metric")
+
+
+def industry_from(project_name: str) -> str | None:
+    """R43 CS: the first day the industry figure is used, where the days before it are a NAMED STALE SPAN (our own view
+    stands on them) — GEODNET; None elsewhere."""
+    return (INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("from")
+
+
+def float_outside_order(project_name: str) -> tuple:
+    """R43 CS: the order in which the part the industry figure leaves out is taken off the float's components."""
+    return tuple((INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("outside_order") or ())
+
+
+_r43_excludes_declared = circulating_excludes_declared
+
+
+def circulating_excludes_declared(project_name: str) -> bool:   # noqa: F811
+    """R43 CS: where the industry figure is circulating, the float's components stay on our own view (the declared
+    exclusions still apply to them)."""
+    return _r43_excludes_declared(project_name) or project_name in INDUSTRY_SWITCHED
+
+
+# R43 CS: THE CHANGE OF MEASURING POINT IS A DECLARED HANDOVER. circulating_supply_used (and market cap, price x it)
+# moves from our own view to CoinGecko's figure: for six projects the whole stored series is restated on the new basis
+# (one point, no seam); for GEODNET our own view stands to 2026-10-29 and CoinGecko's figure from 2026-10-30 (a seam).
+for _n in INDUSTRY_SWITCHED:
+    _ov = own_view_metric(_n)
+    _frm = industry_from(_n)
+    _h = {"why": "R43 CS (Jake 2026-12-07, item 1; PROPOSED): circulating is the industry figure (CoinGecko's, "
+                 "CoinMarketCap the check); our own view goes only into the free float",
+          "composition_change": f"our own view ({_ov}: {INDUSTRY_CIRCULATING['switched'][_n]['ours_extra']}) -> "
+                                "CoinGecko's circulating"
+                                + (f" from {_frm} (before it a named stale span: "
+                                   f"{INDUSTRY_CIRCULATING['switched'][_n]['stale_before']})" if _frm else
+                                   " — the whole stored series restated on the new basis"),
+          "declared": "2026-12-07"}
+    _hs = PROJECT_BY_NAME[_n].setdefault("series_handover", {})
+    _hs["circulating_supply_used"] = dict(_h, ordered_points=(f"derived:circulating_used[{_ov}]",
+                                                              "derived:circulating_used[circulating_supply]"))
+    _burn = ", net of the un-netted burn" if supply_unnetted_burn(_n) else ""
+    _hs["market_cap_usd"] = dict(_h, ordered_points=(f"derived:price_x_circulating[{_ov}{_burn}]",
+                                                     f"derived:price_x_circulating[circulating_supply{_burn}]"))
