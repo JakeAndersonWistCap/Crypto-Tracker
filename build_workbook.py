@@ -5962,6 +5962,15 @@ def _pca_subscription_views(groups: dict) -> None:
         first = min(pd.Timestamp(int(a["created_ts"]), unit="s").normalize() for a in accounts)
         rec = pca_recognition(accounts, str(first.date()), str(px.index.max().date()))
         direct = _daily(groups.get((name, spec["direct_tokens"])))
+        # R44 OT4 (Jake 2026-12-08, item 3): a direct-fee day filled from a PUBLISHED figure (config spec "published":
+        # its point) says so on the day's source — a bracketed note, so the measuring point is unchanged
+        pub = spec.get("published") or {}
+        dsrc = {}
+        if pub:
+            from fetch.base import _measuring_point            # noqa: PLC0415
+            dg = groups.get((name, spec["direct_tokens"]))
+            if dg is not None and not dg.empty:
+                dsrc = {pd.Timestamp(d).normalize(): s for d, s in zip(dg["date"], dg["source"].astype(str))}
         days = sorted(pd.Timestamp(d) for d in rec if pd.Timestamp(d) in px.index)
         if not days:
             continue
@@ -5970,8 +5979,11 @@ def _pca_subscription_views(groups: dict) -> None:
             dv = direct.get(d)
             tok = rec[str(d.date())] + (float(dv) if dv is not None else 0.0)
             vals.append(tok * float(px[d]))
-            srcs.append(spec["source"] if dv is not None
-                        else config.mark_source(spec["source"], "PARTIAL") + spec["unread_why"])
+            src = (spec["source"] if dv is not None
+                   else config.mark_source(spec["source"], "PARTIAL") + spec["unread_why"])
+            if dv is not None and pub and _measuring_point(dsrc.get(d, "")) == pub["point"]:
+                src += pub["note"]
+            srcs.append(src)
         base_g = next((g for g in (groups.get((name, m)) for m in (*spec["targets"], spec["price"]))
                        if g is not None and not g.empty), None)
         for m in spec["targets"]:
