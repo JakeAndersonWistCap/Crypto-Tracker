@@ -57342,3 +57342,307 @@ FROZEN_PROJECTS["Plume"] = {
     "why": "the freeze (Jake 2026-12-07; Plume on its re-dump 8033c71): the full gate on 3ccb55e clean (guard 0 "
            "violations); its 339 cells unchanged by the re-dump; the Archetype key revisable to 2027-05-31"}
 FROZEN_MOVES.setdefault("Plume", {})
+
+# =====================================================================================================================
+# ROUND 44 — LANE OT (OriginTrail: revenue measured at the Publishing Conviction subscriptions). docs/r44_lane_ot.md.
+# Jake 2026-12-08, D12: "Count the PCA subscriptions as customer revenue. This reverses the R41/R42b treatment that read
+# them as a Trace Labs subsidy because the funding came through Trace Labs and related wallets on chain. The chain can't
+# show client payments made to Trace Labs off chain, and the accounts sit behind client-named nodes (SBB, DMaaST,
+# umanitek)." Names prefixed _R44OT_.
+#   FEES = REVENUE = CUSTOMER REVENUE (A2) = each account's committed TRAC recognised evenly over its 12 billing windows
+#     of 30 days from its creation (committed / 360 a day, to the second: the protocol books each window's allowance
+#     pro rata per epoch, and othub's "Network earnings" books committed / 360 a day), x that day's price_usd, PLUS the
+#     direct publishing fees already read (trac_publish_fees_tokens) x the same price. A day with no price is no value
+#     (never 0, never carried). A day the direct-fee read does not hold is the subscriptions alone, marked PARTIAL and
+#     named "direct publishing fees not read" (they were 31 TRAC over 90 days on othub, R43). build_workbook.
+#     _pca_subscription_views. A CHANGE OF MEASURING POINT for fees_usd / revenue_usd: a declared handover below.
+#   HOLDER REVENUE = what reaches stakers from them: StakingV10 RewardsClaimed (trac_staker_rewards_usd), which is AFTER
+#     the node operator fee (the protocol treasury fee is dormant, 0%). The reward pool is filled only by the
+#     subscriptions' schedule and the direct fees, so every claim is customer-revenue funded: the credited share is 1
+#     (was 0.00148%, R41). The node operator fee itself is NOT READ per node (R24): the claims already net it.
+#   EMISSIONS stay as they are (TRAC mints nothing; ZERO_NEW_SUPPLY).
+# THE REGISTER: the 15 accounts' own creation events, PublishingConviction (fetch.origintrail.PCA_ACCOUNT_TOPIC) in the
+# mint txs recorded in pca_r37 (Gnosis) and pca_r38 (Base), read keyless on 2026-12-08 (rpc.gnosischain.com,
+# base.gateway.tenderly.co): indexed accountId and creator; data committed TRAC, discount 7,500 bps, created epoch 18,
+# expiry epoch 31. Committed 15,000,000.895928 TRAC (othub's total to the 1e-6); the R37/R38 funding traces sum to
+# 15,000,001.90 (1.0 TRAC of tracing rounding: Gnosis 11,000,000.93 vs 11,000,000.83, Base 4,000,000.97 vs 4,000,000.07).
+# A NEW ACCOUNT is named on the Run Log by the daily read (fetch.origintrail._flows, pca_accounts) until it is added
+# here. A TOP-UP's event is not identified (none has happened: topUp 0 on all 15) — not built (docs/r44_lane_ot.md).
+_R44OT = "Jake 2026-12-08 R44 D12"
+_R44OT_NOTE = ("Subscriptions bought through Trace Labs for named clients; the client payments are off chain. 12-month "
+               "terms from June 2026; renewals due June 2027.")
+_R44OT_ACCOUNTS = (   # (chain, accountId, committed TRAC, created UTC seconds, mint block, primary node id)
+    ("gnosis", 1, 1000000.040134666492554781, 1782170750, 46_835_077, 63),    # 2026-06-22 23:25:50
+    ("gnosis", 2, 1000000.0, 1782172490, 46_835_417, 62),                    # 2026-06-22 23:54:50
+    ("gnosis", 3, 1000000.0, 1782174820, 46_835_875, 65),                    # 2026-06-23 00:33:40
+    ("gnosis", 4, 1000000.0, 1782174925, 46_835_895, 66),                    # 2026-06-23 00:35:25
+    ("gnosis", 5, 1000000.049513438924568212, 1782228360, 46_846_313, 67),   # 2026-06-23 15:26:00
+    ("gnosis", 6, 1000000.021789415990398474, 1782228480, 46_846_337, 64),   # 2026-06-23 15:28:00
+    ("gnosis", 7, 1000000.0, 1782235165, 46_847_630, 71),                    # 2026-06-23 17:19:25
+    ("gnosis", 8, 1000000.0, 1782235240, 46_847_645, 70),                    # 2026-06-23 17:20:40
+    ("gnosis", 9, 1000000.0, 1782235325, 46_847_662, 68),                    # 2026-06-23 17:22:05
+    ("gnosis", 10, 1000000.0, 1782235425, 46_847_681, 69),                   # 2026-06-23 17:23:45
+    ("gnosis", 11, 1000000.718329830450236769, 1782565575, 46_911_972, 72),  # 2026-06-27 13:06:15
+    ("base", 1, 1000000.056164791157398179, 1782228621, 47_719_637, 61),     # 2026-06-23 15:30:21
+    ("base", 2, 1000000.009996, 1782228711, 47_719_682, 63),                 # 2026-06-23 15:31:51
+    ("base", 3, 1000000.0, 1782235525, 47_723_089, 62),                      # 2026-06-23 17:25:25
+    ("base", 4, 1000000.0, 1782555939, 47_883_296, 60),                      # 2026-06-27 10:25:39
+)
+_R44OT_MINT = {("gnosis", a["id"]): a["mint_tx"] for a in PROJECT_BY_NAME["OriginTrail"]["pca_r37"]["accounts"]}
+_R44OT_MINT.update({("base", a["id"]): a["mint_tx"] for a in PROJECT_BY_NAME["OriginTrail"]["pca_r38"]["base_accounts"]})
+PROJECT_BY_NAME["OriginTrail"]["pca_r44"] = {
+    "accounts": [{"chain": c, "id": i, "committed": v, "created_ts": t, "block": b, "node_id": n,
+                  "mint_tx": _R44OT_MINT[(c, i)]} for c, i, v, t, b, n in _R44OT_ACCOUNTS],
+    "term_days": 360, "windows": 12, "window_days": 30,
+    "committed_total": sum(a[2] for a in _R44OT_ACCOUNTS),
+    "committed_by_chain": {c: sum(a[2] for a in _R44OT_ACCOUNTS if a[0] == c) for c in ("gnosis", "base")},
+    "committed_traced_r37_r38": 15_000_001.90,
+    "event": "PublishingConviction log topic0 0xd6aeadcb80a88c7129bee080941cb3bb0c8cfd42b1b861db7fd8d146c561d2a1 "
+             "(topics: accountId, creator; data: committed TRAC, discount bps, created epoch, expiry epoch)",
+    "recognition": "committed / 360 a day, to the second from the account's creation, for 360 days (12 x 30-day billing "
+                   "windows), x that day's price_usd",
+    "note": _R44OT_NOTE,
+    "treatment": "customer revenue (fees = revenue = A2 customer revenue); holder revenue = staker claims, all credited",
+    "supersedes": "pca_r41 (R41 credited share 0.00148%) and the R36-R42c 'issuer-funded / related, not outside demand' "
+                  "reading of the PCA TRAC in fees, revenue and holder value",
+    "read_on": "2026-12-08", "decided": _R44OT}
+PROJECT_BY_NAME["OriginTrail"]["pca_r41"]["superseded_by"] = "pca_r44 (" + _R44OT + ")"
+# THE VIEW (build_workbook._pca_subscription_views): which series it forms and from what
+PCA_SUBSCRIPTION_REVENUE: dict = {"OriginTrail": {
+    "register": "pca_r44", "direct_tokens": "trac_publish_fees_tokens", "price": "price_usd",
+    "targets": ("fees_usd", "revenue_usd", "customer_revenue_usd"),
+    "source": "derived:pca_subscriptions+publish_fees",
+    "unread_why": "[direct publishing fees not read]",
+    "note": _R44OT_NOTE}}
+# THE HANDOVER: fees_usd / revenue_usd move from the direct fees alone to the subscriptions + the direct fees
+for _m in ("fees_usd", "revenue_usd"):
+    PROJECT_BY_NAME["OriginTrail"].setdefault("series_handover", {})[_m] = {
+        "ordered_points": ("origintrail_chain:trac_publish_fees_tokens*price", "derived:pca_subscriptions+publish_fees"),
+        "why": _R44OT + ": the conviction subscriptions are customer revenue — each account's committed TRAC / 360 a "
+               "day over its 12 billing windows, priced on the day, plus the direct publishing fees; the view forms "
+               "every day of the series, so the two points never share a day",
+        "composition_change": "the subscriptions join the direct publishing fees (the direct fees stay in it)",
+        "declared": "2026-12-08", "decided": _R44OT}
+PROJECT_BY_NAME["OriginTrail"]["series_handover"]["customer_revenue_usd"] = {
+    "ordered_points": ("probe:customer_revenue_usd", "derived:pca_subscriptions+publish_fees"),
+    "why": _R44OT + ": A2 customer revenue = the same subscriptions (none was stored; the guard's placeholder only)",
+    "declared": "2026-12-08", "decided": _R44OT}
+# Base's PCA settlements (2026-07-09, blocks 48,382,944-48,383,288) are read by refresh_flows (the keyed endpoint) from
+# here, so the stored PCA schedule covers Base too (Jake: "Read Base's schedule too"). The daily keyless read keeps its
+# window (R40: a Base scan from before it fails on keyless endpoints).
+PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"]["base"]["pca_archive_from_block"] = 48_380_000
+# HOLDER REVENUE: every claim is customer-revenue funded
+HOLDER_VALUE["OriginTrail"]["extra_credit_share"] = {"trac_staker_rewards_usd": 1.0}
+HOLDER_VALUE["OriginTrail"]["extra_why"] = (
+    "the rewards that reach TRAC stakers (StakingV10 RewardsClaimed, after the node operator fee; the protocol treasury "
+    "fee is dormant at 0%), paid out of the reward pool, which only the conviction subscriptions' schedule and the "
+    "direct publishing fees fill — both customer revenue (" + _R44OT + "), so every claim is CREDITED (was 0.00148%, "
+    "R41: the subscriptions read as a Trace Labs subsidy). " + _R44OT_NOTE)
+METRICS["trac_staker_rewards_usd"]["label"] = (
+    "Value paid to TRAC stakers ($ per day) = trac_staker_rewards_tokens x that day's price — paid out of the reward "
+    "pool, filled by the conviction subscriptions and the direct publishing fees (customer revenue, R44): credited in "
+    "full as holder value")
+METRICS["trac_pca_schedule_tokens"]["label"] = (
+    "TRAC from Publishing Conviction Accounts credited to the staker reward pool per day, on the protocol's own schedule "
+    "(each TokensAddedToEpochRange spread evenly over its epoch range, each epoch over its 30 days) — the CONTRACT'S "
+    "payout schedule of the subscriptions, a record beside revenue: revenue recognises the same commitments as committed "
+    "/ 360 a day (R44, customer revenue). Gnosis read daily; Base's settlements read by refresh_flows (keyed endpoint)")
+METRICS["trac_publish_fees_tokens"]["label"] = (
+    "TRAC paid by publishers into the staker reward pool per day, DIRECT publishing fees — EpochStorageV8 "
+    "TokensAddedToEpochRange tokenAmount, Base + Gnosis, on the day paid, excluding the Publishing Conviction Account "
+    "transactions (the subscriptions, recognised apart as committed / 360 a day and added in fees / revenue, R44). Base "
+    "is read from 2026-09-07, Gnosis from V10's deploy (2026-06-23); before them NOT READ (R24)")
+PAYOUT_ABOVE_ONE["OriginTrail"] = (
+    "Can read above or below 1 — timing. Holder value is the staker claims (StakingV10 RewardsClaimed, after the node "
+    "operator fee) x the claim day's price; revenue recognises the subscriptions evenly (committed / 360 a day). The "
+    "contract pays the pool on a back-loaded epoch schedule (little in 2026, most in mid-2027), and claims land in lumps "
+    "when positions are touched (R44).")
+for _m in ("holder_value_revenue_usd", "holder_value_other_usd"):
+    SERIES_PENDING[("OriginTrail", _m)] = (
+        f"{_TRAC_LAPTOP_DATE} — {_m} is the view trac_staker_rewards_usd, every claim credited (R44: the pool is filled "
+        "by customer revenue); its input trac_staker_rewards_usd: " + _TRAC_LAPTOP)
+# S13: THE THREE LINES ARE SPLIT
+NOT_YET_SPLIT_PENDING.pop("OriginTrail", None)
+_R44OT_ROUTE = (_R44OT_NOTE + " Each Publishing Conviction Account's committed TRAC (15 accounts, 15,000,000.90 TRAC, "
+                "created 2026-06-22..27; PublishingConviction's creation event, config OriginTrail.pca_r44) recognised "
+                "evenly over its 12 billing windows of 30 days (committed / 360 a day, to the second), x that day's "
+                "price, plus the direct publishing fees (EpochStorageV8 TokensAddedToEpochRange outside the PCA "
+                "transactions, Base + Gnosis); a day whose direct fees were not read is the subscriptions alone, marked "
+                "PARTIAL. PRIMARY (on chain)")
+REVENUE_SPLIT["OriginTrail"] = {
+    "round": "R44 (Jake 2026-12-08, D12)",
+    "fees": {"metric": "fees_usd", "primary": True, "route": _R44OT_ROUTE},
+    "revenue": {"metric": "revenue_usd", "primary": True,
+                "route": "= fees (" + _R44OT + "): the subscriptions and the direct fees, nothing deducted. " + _R44OT_ROUTE},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "ON CHAIN: StakingV10 RewardsClaimed, Base + Gnosis (trac_staker_rewards_tokens x the "
+                                "claim day's price) — what reaches stakers, after the node operator fee (not read per "
+                                "node; the claims net it), the protocol treasury fee dormant at 0%; every claim credited "
+                                "(the pool holds only customer revenue). CLAIMS lag the recognised revenue"},
+    "holder_share": {"route": "holder revenue ÷ revenue per covered day: the stakers' claims against the subscriptions "
+                              "recognised evenly plus the direct fees — timing differs (PAYOUT_ABOVE_ONE)"},
+    "other_recipients": "NODE OPERATORS: their fee comes out of the pool before the claims (not read per node); the "
+                        "protocol treasury fee is dormant (protocolTreasury() is the zero address)",
+    "crosscheck": "othub 'Network earnings (TRAC)' = the same committed / 360 a day (41,666.67 TRAC a day for the 15 "
+                  "accounts) plus the direct fees (docs/r42b_othub_read.json)",
+}
+REVENUE_TIER["OriginTrail"] = ("revenue", _R44OT_ROUTE)
+# THE R41 "SCHEDULE-PAID IS SUPPLY" READING IS REVERSED: the unlock leg (R39) is what remains unmeasured
+UNLOCK_LEG_PENDING["OriginTrail"] = (
+    _TRAC_LIST_DATE + " — OriginTrail's unlock leg: TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in "
+    "wallets no first-party list names (the traced Trace Labs treasury chain, R37, holds 2,147,143 on Ethereum on "
+    "2026-12-01 and released 8,114,259 on 2026-05-08); needed: Jake's decision on the issuer wallet set. The staker "
+    "rewards are no longer read as supply: the subscriptions that fund them are customer revenue (" + _R44OT + ")")
+CP_PENDING_TEXT.pop(("OriginTrail", "SUBSIDY COVER"), None)
+DECLARED_NA_REASONS.setdefault("OriginTrail", []).append(
+    {"cols": (), "match": "no supply-side incentive (b) series on file", "source": _OT_SRC, "read_on": "2026-12-08",
+     "decided": _R44OT,
+     "why": "TRAC emits nothing and the staker rewards are paid from customer revenue (the conviction subscriptions and "
+            "the direct publishing fees, R44): there is no supply-side incentive (b) to cover or leak — subsidy cover "
+            "and leakage do not exist for it (the R36 declaration, dropped in R41, restored)"})
+ZERO_NEW_SUPPLY["OriginTrail"]["why"] = ZERO_NEW_SUPPLY["OriginTrail"]["why"].replace(
+    "(publishers' fees + the PCA schedule, R41)",
+    "(the conviction subscriptions' schedule + the direct publishing fees, customer revenue, R44)")
+PERIOD_GROWTH_PENDING[("OriginTrail", "revenue_usd")] = (
+    "history too short — OriginTrail's revenue_usd begins with the first conviction account on 2026-06-22 (R44: the "
+    "subscriptions recognised from each account's creation); two full 90-day periods are held 180 days after it")
+
+# (D14) ORIGINTRAIL'S DECLARED MOVES (frozen since 2026-12-04). Jake 2026-12-08, D14: "Show me OriginTrail's moved cells
+# (...) before committing, then declare them." The cells below move on the one build of the dumps with D12 wired (build
+# as-of 2026-10-13: Q0 holds the subscriptions on all 90 days, the direct fees on none and the staker claims on none);
+# every other frozen project reads 0 moves. The before -> after table: docs/r44_lane_ot.md.
+_R44OT_WHY = ("Jake 2026-12-08 R44 D14 (the moves of D12): OriginTrail's fees, revenue and A2 customer revenue are the "
+              "conviction subscriptions recognised as committed / 360 a day plus the direct publishing fees; holder "
+              "revenue is the staker claims, all credited; the R41 subsidy / supply reading is reversed")
+_R44OT_MOVES = (
+    ('audit|A2 Coordination|CUSTOMER REVENUE PER TOKEN EMITTED ($/token) — key ratio',
+     'n/a — emissions_tokens (q0): no rows stored'),
+    ('audit|A2 Coordination|Customer revenue Q0 ($)',
+     1224519.44),
+    ('audit|A2 Coordination|Customer revenue Δ30d',
+     0.194660592),
+    ('audit|A2 Coordination|Customer revenue Δ3m',
+     'BLOCKED — unequal coverage: Q0 (customer_revenue_usd, q0) covers 90 days of a 90-day window; Q1 (customer_revenue_usd, q1) covers 24 days of a 90-day window'),
+    ('audit|A2 Coordination|Customer revenue Δ6m',
+     'BLOCKED — unequal coverage: Q0 (customer_revenue_usd, q0) covers 90 days of a 90-day window; Q2 (customer_revenue_usd, q2) covers 0 days of a 90-day window'),
+    ('audit|A2 Coordination|Customer revenue Δ9m',
+     'BLOCKED — unequal coverage: Q0 (customer_revenue_usd, q0) covers 90 days of a 90-day window; Q3 (customer_revenue_usd, q3) covers 0 days of a 90-day window'),
+    ('audit|A2 Coordination|Customer share of supplier earnings',
+     'n/a — emissions_tokens (q0): no rows stored'),
+    ('audit|A2 Coordination|Rev ÷ emission at Q1 (−3m, $/token)',
+     'BLOCKED — unequal coverage: customer revenue (customer_revenue_usd, q1) covers 24 days of a 90-day window; emissions (emissions_tokens, q1) covers 90 days of a 90-day window'),
+    ('audit|A2 Coordination|Rev ÷ emission at Q2 (−6m)',
+     'BLOCKED — unequal coverage: customer revenue (customer_revenue_usd, q2) covers 0 days of a 90-day window; emissions (emissions_tokens, q2) covers 90 days of a 90-day window'),
+    ('audit|A2 Coordination|Rev ÷ emission at Q3 (−9m)',
+     'BLOCKED — unequal coverage: customer revenue (customer_revenue_usd, q3) covers 0 days of a 90-day window; emissions (emissions_tokens, q3) covers 90 days of a 90-day window'),
+    ('audit|A2 Coordination|Revenue per supply unit Q0 ($)',
+     'n/a — supply_units (now): gap — entry disabled in sources.yaml — EMPTY STUB, no url on file yet'),
+    ('audit|A2 Coordination|Supplier earnings from customers ($)',
+     1224519.44),
+    ('audit|A2 Coordination|Trend — a2_customer_revenue (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|A2 Coordination|Trend — a2_rev_per_token (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ("audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)",
+     "n/a — BLOCKED, clears by 2027-01-31 (review date) — OriginTrail's unlock leg: TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in wallets no first-party list names (the traced Trace Labs treasury chain, R37, holds 2,147,143 on Ethereum on 2026-12-01 and released 8,114,259 on 2026-05-08); needed: Jake's decision on the issuer wallet set. The staker rewards are no longer read as supply: the subscriptions that fund them are customer revenue (Jake 2026-12-08 R44 D12) — so dilution is not measured (unknown, not 0)"),
+    ('audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol',
+     1224519.44),
+    ('audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders',
+     "n/a — Data: no value in this window — COVERS 0 OF 30 DAYS — this series' history does not span the full window, so the figure is a 0-day total under a 30-day header, not a short 30 days"),
+    ('audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)',
+     'BLOCKED — unequal coverage: holder revenue (holder_value_revenue_usd, q0) covers 0 days of a 90-day window; revenue (revenue_usd, q0) covers 90 days of a 90-day window'),
+    ('audit|CP Comparability|Holder value funding by period (config HOLDER_VALUE)',
+     "credited payout to holders: trac_staker_rewards_usd (the rewards that reach TRAC stakers (StakingV10 RewardsClaimed, after the node operator fee; the protocol treasury fee is dormant at 0%), paid out of the reward pool, which only the conviction subscriptions' schedule and the direct publishing fees fill — both customer revenue (Jake 2026-12-08 R44 D12), so every claim is CREDITED (was 0.00148%, R41: the subscriptions read as a Trace Labs subsidy). Subscriptions bought through Trace Labs for named clients; the client payments are off chain. 12-month terms from June 2026; renewals due June 2027.)"),
+    ('audit|CP Comparability|LEAKAGE (ii) — incentive spend not returned as revenue = max(0, 1 − subsidy cover) (PROPOSED)',
+     'n/a — no supply-side incentive (b) series on file; outflows held: none — see the outflow basis column'),
+    ('audit|CP Comparability|NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float − total dilution ÷ free float − bought tokens returned to the float (revenue-funded buying + burns − new supply; all ÷ free float) (R21)',
+     "n/a — net float pressure: BLOCKED, clears by 2027-01-31 (review date) — OriginTrail's unlock leg: TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in wallets no first-party list names (the traced Trace La (no total dilution)"),
+    ("audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window",
+     "n/a — BLOCKED, clears by 2027-01-31 (review date) — OriginTrail's unlock leg: TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in wallets no first-party list names (the traced Trace Labs treasury chain, R37, holds 2,147,143 on Ethereum on 2026-12-01 and released 8,114,259 on 2026-05-08); needed: Jake's decision on the issuer wallet set. The staker rewards are no longer read as supply: the subscriptions that fund them are customer revenue (Jake 2026-12-08 R44 D12) — so dilution is not measured and net holder yield is not formed (unknown, not 0)"),
+    ('audit|CP Comparability|Payout ratio — gross = credited holder value ÷ fees',
+     'BLOCKED — unequal coverage: holder value (holder_value_revenue_usd, q0) covers 0 days of a 90-day window; revenue (fees_usd, q0) covers 90 days of a 90-day window'),
+    ("audit|CP Comparability|Payout ratio — the project's own net basis = credited holder value ÷ revenue (config revenue basis)",
+     'BLOCKED — unequal coverage: holder value (holder_value_revenue_usd, q0) covers 0 days of a 90-day window; revenue (revenue_usd, q0) covers 90 days of a 90-day window'),
+    ('audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them',
+     1224519.44),
+    ('audit|CP Comparability|SUBSIDY COVER = revenue ÷ $ supply-side incentives (b), per covered day',
+     'n/a — no supply-side incentive (b) series on file; outflows held: none — see the outflow basis column'),
+    ('audit|CP Comparability|Subsidy cover incl. demand-side = revenue ÷ $ (b + c), per covered day',
+     'n/a — no supply-side incentive (b) series on file; outflows held: none — see the outflow basis column'),
+    ('audit|CP Comparability|Supplier payout per $ of fees = (fees to suppliers + incentive $ to suppliers (b)) ÷ fees, per covered day (PROPOSED)',
+     0.0),
+    ('audit|CP Comparability|Supplier payout, fees only = (fees − revenue) ÷ fees, per covered day',
+     0.0),
+    ('audit|CP Comparability|Unlocks Q0 (tokens) — releases from the non-circulating wallets',
+     "n/a — BLOCKED, clears by 2027-01-31 (review date) — OriginTrail's unlock leg: TRAC's 52,725,882 tokens outside CoinGecko's circulating sit in wallets no first-party list names (the traced Trace Labs treasury chain, R37, holds 2,147,143 on Ethereum on 2026-12-01 and released 8,114,259 on 2026-05-08); needed: Jake's decision on the issuer wallet set. The staker rewards are no longer read as supply: the subscriptions that fund them are customer revenue (Jake 2026-12-08 R44 D12)"),
+    ('audit|Master|Buyback % of supply (annualised, implied, split as at this window)',
+     'n/a — Share Q0 (trailing window): n/a — no share of revenue to buyback documented for this window (declared in config)'),
+    ('audit|Master|Fees Q0 ($)',
+     1224519.44),
+    ('audit|Master|Fees ÷ FDV (annualised)',
+     0.0458230719),
+    ("audit|Master|Fees ÷ issuance ($, Q0; issuance at each day's price)",
+     'n/a — a ratio over zero: gross_issuance_tokens (q0) is 0 in the window it reads'),
+    ('audit|Master|Fees Δ30d',
+     0.194660592),
+    ('audit|Master|Fees Δ3m',
+     'BLOCKED — unequal coverage: Q0 (fees_usd, q0) covers 90 days of a 90-day window; Q1 (fees_usd, q1) covers 24 days of a 90-day window'),
+    ('audit|Master|Fees Δ6m',
+     'BLOCKED — unequal coverage: Q0 (fees_usd, q0) covers 90 days of a 90-day window; Q2 (fees_usd, q2) covers 0 days of a 90-day window'),
+    ('audit|Master|Fees Δ9m',
+     'BLOCKED — unequal coverage: Q0 (fees_usd, q0) covers 90 days of a 90-day window; Q3 (fees_usd, q3) covers 0 days of a 90-day window'),
+    ('audit|Master|Implied buyback Q0 ($) = revenue × the split that applied to this window',
+     'n/a — Share Q0 (trailing window): n/a — no share of revenue to buyback documented for this window (declared in config)'),
+    ('audit|Master|Revenue Q0 ($)',
+     1224519.44),
+    ('audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|Master|Trend — master_fees_issuance_q0_issuance_at_each_day_s_price (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|Master|Trend — master_fees_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|Master|Trend — master_implied_buyback_q0_revenue_the_split_that_applied_to_this_wi (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|Master|Trend — master_revenue_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('reader|A2 Coordination|$ per token emitted, −1 qtr',
+     'blocked'),
+    ('reader|A2 Coordination|$ per token emitted, −2 qtrs',
+     'blocked'),
+    ('reader|A2 Coordination|$ per token emitted, −3 qtrs',
+     'blocked'),
+    ('reader|A2 Coordination|Customer revenue, 90 days',
+     1224519.44),
+    ('reader|A2 Coordination|Free float ÷ ARR (x)',
+     15.3547447),
+    ('reader|A2 Coordination|Supplier earnings: customers ($)',
+     1224519.44),
+    ('reader|Business|Fees, last 90 days',
+     1224519.44),
+    ('reader|Business|Holder share (S13)',
+     'blocked'),
+    ('reader|Business|Protocol revenue, annualised',
+     4966106.62),
+    ('reader|Business|Protocol revenue, last 90 days',
+     1224519.44),
+    ('reader|Business|Revenue change, 30d vs prior 30d',
+     0.194660592),
+    ('reader|Comparison|Fees (S13), 90 days',
+     1224519.44),
+    ('reader|Comparison|Fees ÷ FDV, a year',
+     0.0458230719),
+    ('reader|Comparison|Holder share (S13)',
+     'blocked'),
+    ('reader|Comparison|Revenue (S13), 90 days',
+     1224519.44),
+    ('reader|Comparison|Revenue ÷ market cap, a year',
+     0.0512248195),
+    ('reader|Summary|Confidence (share green)',
+     0.8),
+    ('reader|Summary|Protocol revenue, annualised',
+     4966106.62),
+)
+for _k, _to in _R44OT_MOVES:
+    declare_later_move("OriginTrail", _k, _to, _R44OT_WHY, "2026-12-08")

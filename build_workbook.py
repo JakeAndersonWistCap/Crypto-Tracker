@@ -5941,6 +5941,45 @@ def _partial_sum_views(groups: dict) -> None:
                 groups[key] = g[~bad]
 
 
+def _pca_subscription_views(groups: dict) -> None:
+    """R44 (Jake 2026-12-08, D12; config.PCA_SUBSCRIPTION_REVENUE — OriginTrail): THE CONVICTION SUBSCRIPTIONS ARE
+    CUSTOMER REVENUE. Per day: (each account's committed TRAC / 360, to the second from its creation, over 360 days —
+    fetch.origintrail.pca_recognition on the config register) + the direct publishing fees read that day, x that day's
+    price. Forms every target series (fees, revenue, A2 customer revenue) whole, so one measuring point (the declared
+    handover). A day without a price is no value. A day the direct-fee read does not hold carries the subscriptions
+    alone, marked PARTIAL with the reason — never a 0 for the unread leg. No day after the price's last day."""
+    from fetch.origintrail import pca_recognition          # noqa: PLC0415 — the reader's own recognition
+    for p in scoped_projects():
+        name = p["name"]
+        spec = getattr(config, "PCA_SUBSCRIPTION_REVENUE", {}).get(name)
+        if not spec:
+            continue
+        accounts = (p.get(spec["register"]) or {}).get("accounts") or ()
+        px = _daily(groups.get((name, spec["price"])))
+        px = px[px > 0]
+        if not accounts or px.empty:
+            continue
+        first = min(pd.Timestamp(int(a["created_ts"]), unit="s").normalize() for a in accounts)
+        rec = pca_recognition(accounts, str(first.date()), str(px.index.max().date()))
+        direct = _daily(groups.get((name, spec["direct_tokens"])))
+        days = sorted(pd.Timestamp(d) for d in rec if pd.Timestamp(d) in px.index)
+        if not days:
+            continue
+        vals, srcs = [], []
+        for d in days:
+            dv = direct.get(d)
+            tok = rec[str(d.date())] + (float(dv) if dv is not None else 0.0)
+            vals.append(tok * float(px[d]))
+            srcs.append(spec["source"] if dv is not None
+                        else config.mark_source(spec["source"], "PARTIAL") + spec["unread_why"])
+        base_g = next((g for g in (groups.get((name, m)) for m in (*spec["targets"], spec["price"]))
+                       if g is not None and not g.empty), None)
+        for m in spec["targets"]:
+            groups[(name, m)] = _as_stored(pd.DataFrame(
+                {"date": days, "project": name, "metric": m, "value": vals, "tier": 2, "source": srcs}),
+                base_g.columns)
+
+
 def _customer_revenue_views(groups: dict) -> None:
     """CUSTOMER REVENUE = THE AGGREGATOR CORE + THE LINES THAT BYPASS IT (Chainlink, Jake 2026-10-05;
     config customer_revenue_components). A day is summed only when the core and EVERY plus line hold a
@@ -9196,6 +9235,7 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
     _native_fee_usd_views(groups)
     _mev_estimate_views(groups)
     _VIEW_BLOCKS_PENDING.clear()
+    _pca_subscription_views(groups)   # R44: OriginTrail's conviction subscriptions in fees / revenue / customer revenue
     _customer_revenue_views(groups)   # the aggregator core + the lines that bypass it (Chainlink)
     _utilisation_views(groups)
     _VIEW_BLOCKS.clear()

@@ -317,6 +317,57 @@ def pca_schedule(ranges: list, start: int, length: int) -> dict:
     return out
 
 
+# R44 (Jake 2026-12-08, D12): THE SUBSCRIPTIONS ARE CUSTOMER REVENUE. Each Publishing Conviction Account commits TRAC for
+# 12 billing windows of 30 days from its creation; the contract books the allowance per epoch pro rata to the second
+# (the mint tx's per-epoch allowance events: 13 of them, a part epoch at each end, summing to the committed TRAC), and
+# othub's "Network earnings" books committed / 360 a day. Recognised here the same way: committed / 360 a day, to the
+# second from the account's creation, over 360 days. The account's creation is PublishingConviction's own event in
+# the mint tx (topic below: indexed accountId and creator; data committed TRAC, discount bps, created epoch, expiry
+# epoch) — read on the 15 recorded mint txs on 2026-12-08 (config OriginTrail.pca_r44). The event's name is not in the
+# repo (no ABI is vendored); its topic hash is what the chain logged.
+PCA_TERM_DAYS = 360                     # 12 billing windows x 30 days
+PCA_ACCOUNT_TOPIC = "0xd6aeadcb80a88c7129bee080941cb3bb0c8cfd42b1b861db7fd8d146c561d2a1"
+
+
+def pca_recognition(accounts, first: str, last: str) -> dict:
+    """{YYYY-MM-DD: TRAC} — each account's committed TRAC recognised evenly over its term (committed / 360 a day), to
+    the second from `created_ts`: the creation day and the term's last day carry their share of the day only. Days
+    first..last (UTC) inclusive; a day no account covers is absent (nothing is recognised there), never 0-filled."""
+    out: dict = {}
+    term = PCA_TERM_DAYS * 86400
+    d0 = pd.Timestamp(first).normalize()
+    d1 = pd.Timestamp(last).normalize()
+    for a in accounts:
+        t0 = int(a["created_ts"])
+        t1 = t0 + term
+        rate = float(a["committed"]) / term
+        s0 = pd.Timestamp(t0, unit="s").normalize()
+        s1 = pd.Timestamp(t1, unit="s").normalize()
+        for d in pd.date_range(max(d0, s0), min(d1, s1)):
+            s = int(d.timestamp())
+            sec = min(s + 86400, t1) - max(s, t0)
+            if sec > 0:
+                k = str(d.date())
+                out[k] = out.get(k, 0.0) + rate * sec
+    return out
+
+
+def pca_accounts(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock) -> list:
+    """[{chain, id, committed, created_ts, block, tx}] — the account-creation events among the PublishingConviction logs
+    the PCA scan already reads (pca_txs: the same address, the same range; served from the prefetch where there is
+    one). Used to name an account the config register (OriginTrail.pca_r44) does not hold yet."""
+    c = spec["chains"][ch]
+    if not c.get("pca"):
+        return []
+    step = c.get("pca_log_step", c["log_step"])
+    out = []
+    for x in rpcs[ch].logs(addrs[ch][c["pca"]], [PCA_ACCOUNT_TOPIC], lo, hi, step):
+        b = int(x["blockNumber"], 16)
+        out.append({"chain": ch, "id": int(x["topics"][1], 16), "committed": int(x["data"][2:66], 16) / 1e18,
+                    "created_ts": clock.at(b), "block": b, "tx": x["transactionHash"]})
+    return out
+
+
 def reward_events(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock) -> dict:
     """{day: TRAC that reached stakers} from StakingV10 RewardsClaimed(tokenId, amount)."""
     c = spec["chains"][ch]
@@ -453,10 +504,19 @@ class OriginTrailChain:
                 r.prefetch([addrs[ch][n] for n in (c.get("pca"), c["fee_storage"], c["staking"]) if n], lo, head,
                            c["log_step"])
             txs = pca_txs(spec, rpcs, addrs, ch, p0, head)
-            fees, ranges = fee_split(spec, rpcs, addrs, ch, p0, head,
-                                     clock if p0 == lo else Clock(r, p0, head, c["anchor_every"] * 4), txs)
+            pclock = clock if p0 == lo else Clock(r, p0, head, c["anchor_every"] * 4)
+            fees, ranges = fee_split(spec, rpcs, addrs, ch, p0, head, pclock, txs)
+            # R44: an account created in the scanned range that the register (config OriginTrail.pca_r44) lacks is
+            # NAMED on the Run Log — its subscription is not in fees / revenue until it is added there
+            try:
+                known = {(a["chain"], a["id"]) for a in (config.PROJECT_BY_NAME[name].get("pca_r44") or {}).get(
+                    "accounts", ())}
+                unknown = [a for a in pca_accounts(spec, rpcs, addrs, ch, p0, head, pclock)
+                           if (ch, a["id"]) not in known]
+            except Exception as e:  # noqa: BLE001 — the check never costs the read
+                unknown = [{"error": str(e)[:120]}]
             return (clock.day(lo), fees, pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)),
-                    reward_events(spec, rpcs, addrs, ch, lo, head, clock))
+                    reward_events(spec, rpcs, addrs, ch, lo, head, clock), unknown)
 
         # R40: THE CHAINS ARE READ SIDE BY SIDE (each has its own endpoints and clock): Base's 30-day window alone is
         # ~230 log calls and ~470 block-time reads; one chain after the other took 230-255 s of the tier's 240 s
@@ -464,8 +524,16 @@ class OriginTrailChain:
         with ThreadPoolExecutor(max_workers=len(spec["chains"])) as ex:
             futs = [ex.submit(one, ch, c) for ch, c in spec["chains"].items()]
             got = [f.result() for f in futs]           # a chain that failed raises here: both chains or nothing
-        for day1, fees, pca, rewards in got:
+        for day1, fees, pca, rewards, unknown in got:
             first = max(first or day1, day1)
+            for a in unknown:
+                if "error" in a:
+                    out.skipped(SOURCE, name, f"conviction account check not read: {a['error']}", TIER)
+                    continue
+                when = datetime.fromtimestamp(a["created_ts"], tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
+                out.skipped(SOURCE, name, f"NEW CONVICTION ACCOUNT {a['chain']} #{a['id']}: {a['committed']:,.2f} TRAC "
+                                          f"created {when} UTC (tx {a['tx']}) — not in config OriginTrail.pca_r44, so "
+                                          f"not yet recognised in fees / revenue (R44): add it there", TIER)
             for key, part in (("fees", fees), ("pca", pca), ("rewards", rewards)):
                 for d, v in part.items():
                     rows[key][d] = rows[key].get(d, 0.0) + v
@@ -844,23 +912,37 @@ def _eth_block_at(rpc: Rpc, ts: int) -> int:
     return b
 
 
-def fee_and_pca(spec: dict, rpcs: dict, addrs: dict, bounds: dict, clocks: dict) -> tuple:
+class _NoDay:
+    """The clock of a PCA-only scan (R44): its non-PCA events are outside the fee window and are not booked."""
+
+    @staticmethod
+    def day(_block: int) -> str:
+        return ""
+
+
+def fee_and_pca(spec: dict, rpcs: dict, addrs: dict, bounds: dict, clocks: dict, pca_lo: dict | None = None) -> tuple:
     """({chain: {day: outside fees}}, {chain: {day: PCA schedule}}) over each chain's (lo, hi) block bounds. A PCA
     transaction's TokensAddedToEpochRange events are left out of the fees and booked on the protocol's epoch schedule
-    instead (Gnosis PCA #1-11, 11 x ~1,000,000 TRAC settled 2026-07-09 — R37: migrated V8 publisher balance + a
-    treasury top-up, config OriginTrail.pca_r37; not new outside demand)."""
+    instead (the 15 conviction accounts, ~1,000,000 TRAC each, settled 2026-07-09). R44: `pca_lo` {chain: block} reads
+    the chain's PCA settlements from that earlier block too (Base's four settled at 48,382,944-48,383,288, before its
+    fee window) — the same scan, PCA transactions only; the fees stay those of (lo, hi)."""
     fees, pca = {}, {}
     for ch in spec["chains"]:
-        txs = pca_txs(spec, rpcs, addrs, ch, *bounds[ch])
-        fees[ch], ranges = fee_split(spec, rpcs, addrs, ch, *bounds[ch], clocks[ch], txs)
+        lo, hi = bounds[ch]
+        plo = min(lo, (pca_lo or {}).get(ch, lo))
+        txs = pca_txs(spec, rpcs, addrs, ch, plo, hi)
+        fees[ch], ranges = fee_split(spec, rpcs, addrs, ch, lo, hi, clocks[ch], txs)
+        if plo < lo:
+            ranges += fee_split(spec, rpcs, addrs, ch, plo, lo - 1, _NoDay, txs)[1]
         pca[ch] = pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch))
     return fees, pca
 
 
 def flow_rows(spec: dict, fees: dict, rewards: dict, pca: dict, start_day: dict, prices: dict, day0: str,
-              asof: str) -> list:
+              asof: str, pca_why: str | None = PCA_PARTIAL_WHY) -> list:
     """[(metric, day, value, source)] — the daily fee, PCA-schedule and reward rows of the dump, day0..asof (no day
-    after the as-of is stored, the PCA schedule's later days included)."""
+    after the as-of is stored, the PCA schedule's later days included). R44: `pca_why` None = every chain's PCA
+    settlements were read (refresh_flows with Base's pca_archive_from_block), so the schedule rows are not PARTIAL."""
     rows = []
     px_src = "price[defillama_coins coingecko:origintrail]"
     for key, metric, ev in (("fees", "trac_publish_fees_tokens", fees), ("pca", "trac_pca_schedule_tokens", pca),
@@ -873,8 +955,8 @@ def flow_rows(spec: dict, fees: dict, rewards: dict, pca: dict, start_day: dict,
                 continue                                   # before V10's first event on Gnosis: nothing was read
             v = sum(ev.get(ch, {}).get(ds, 0.0) for ch in spec["chains"])
             src = f"{SOURCE}:{what}[base,gnosis]"
-            if key == "pca":
-                src = config.mark_source(src, "PARTIAL") + PCA_PARTIAL_WHY
+            if key == "pca" and pca_why:
+                src = config.mark_source(src, "PARTIAL") + pca_why
             elif part:
                 src = config.mark_source(src, "PARTIAL") + f"[base not read before {start_day['base']}]"
             rows.append((metric, ds, v, src))
@@ -890,12 +972,21 @@ def flow_rows(spec: dict, fees: dict, rewards: dict, pca: dict, start_day: dict,
 def refresh_flows(path: str) -> dict:
     """R36: rewrite ONLY the fee / PCA-schedule rows of an existing dump (fixtures/real_origintrail.json), from fresh
     event reads to its as-of and the dump's own price rows; every other row (rewards, supply, stake, market data,
-    prices) stays exactly as it was."""
+    prices) stays exactly as it was.
+    R44 (Jake 2026-12-08, D13 / D12): (1) THE KEYED ENDPOINT FIRST — each chain is asked through archive_urls (Base:
+    BASE_RPC_URL, else the Alchemy key's Base URL, from .env; then the keyless list), every Alchemy request counted
+    (alchemy_usage), as the R42 stake backfill does; only hosts are ever printed. (2) THE FEE ROWS START AT THE FIRST
+    DAY EVERY CHAIN READS (Base's first_readable_block, 2026-09-07), not at the dump's first stored fee row, so the
+    days the daily keyless read never reached are written; a day before it is not written (it stays unread). (3)
+    BASE'S PCA SCHEDULE: Base's settlements are read from its pca_archive_from_block (before 2026-07-09)."""
     from pathlib import Path
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     asof = payload["meta"]["asof"]
     spec = config.PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]
-    rpcs = {ch: Rpc(c["rpc"]) for ch, c in spec["chains"].items()}
+    rpcs = {ch: Rpc(archive_urls(ch, c), post=_counted_post) for ch, c in spec["chains"].items()}
+    for ch, r in rpcs.items():
+        from urllib.parse import urlsplit  # noqa: PLC0415
+        print(f"{ch}: endpoints " + ", ".join(urlsplit(u).netloc for u in r.urls))
     addrs = resolve(spec, rpcs)
     end = int(datetime.strptime(asof, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()) + 86399
     clocks, bounds = {}, {}
@@ -903,16 +994,21 @@ def refresh_flows(path: str) -> dict:
         first = c["first_readable_block"] if ch == "base" else 46_800_000
         clocks[ch] = Clock(rpcs[ch], first, rpcs[ch].head(), c["anchor_every"] * 2)
         bounds[ch] = (first, clocks[ch].block_at(end))
-    fees, pca = fee_and_pca(spec, rpcs, addrs, bounds, clocks)
+    pca_lo = {ch: c["pca_archive_from_block"] for ch, c in spec["chains"].items() if c.get("pca_archive_from_block")}
+    fees, pca = fee_and_pca(spec, rpcs, addrs, bounds, clocks, pca_lo)
     start_day = {ch: clocks[ch].day(bounds[ch][0]) for ch in spec["chains"]}
     old = payload["metrics"]
     flows = ("trac_publish_fees_tokens", "fees_usd", "revenue_usd", "trac_pca_schedule_tokens")
     prices = {r["date"]: r["value"] for r in old if r["metric"] == "price_usd"}
-    day0 = min(r["date"] for r in old if r["metric"] == "trac_publish_fees_tokens")
+    day0 = min([r["date"] for r in old if r["metric"] == "trac_publish_fees_tokens"] + [max(start_day.values())])
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    whole = all(ch in pca_lo or spec["chains"][ch].get("pca_from_block") for ch in spec["chains"])
+    print("fee rows from " + day0 + " (" + ", ".join(f"{ch} read from {d}" for ch, d in start_day.items()) + "); "
+          "PCA settlements read from " + ", ".join(f"{ch} block {min(bounds[ch][0], pca_lo.get(ch, bounds[ch][0])):,}"
+                                                  for ch in spec["chains"]))
     new = [{"date": ds, "metric": m, "value": float(v), "source": src, "tier": TIER, "fetched_at": stamp}
            for m, ds, v, src in flow_rows(spec, fees, {ch: {} for ch in spec["chains"]}, pca, start_day, prices, day0,
-                                          asof) if m in flows]
+                                          asof, pca_why=None if whole else PCA_PARTIAL_WHY) if m in flows]
     # in place: a row whose value is unchanged keeps its fetched_at; changed rows take the new value, source and stamp;
     # rows that did not exist before (the PCA schedule) are appended — the dump's row order is kept
     fresh = {(r["date"], r["metric"]): r for r in new}
@@ -1060,6 +1156,10 @@ if __name__ == "__main__":
                     help="R36: rewrite only the fee / PCA-schedule rows of the existing dump at --dump")
     a = ap.parse_args()
     if a.refresh_flows:
+        # R44: the keyed endpoint (archive_urls) needs .env loaded, as token_metrics.py and trac_base_pca_trace.py do
+        from pathlib import Path as _P
+        from dotenv import load_dotenv
+        load_dotenv(_P(__file__).resolve().parent.parent / ".env")
         out = refresh_flows(a.dump)
         print(a.dump, out["meta"]["counts"])
         raise SystemExit(0)
