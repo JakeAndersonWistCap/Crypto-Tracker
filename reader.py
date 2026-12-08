@@ -1532,7 +1532,11 @@ def _tvl_metric(p: dict) -> str:
     # R42 (lane HE): the SAME rule as Master's TVL column (build_workbook._master_tvl_metric, G11 C4): the chain's own TVL
     # for an A1 name that is a chain, the protocol's otherwise. It read the PRIMARY archetype, so Hyperliquid (A3 first,
     # an A1 chain) showed Master's chain TVL under Business "TVL" and the protocol TVL's change beside it.
-    return "tvl_usd" if 1 in (p.get("archetypes") or []) and p.get("is_chain") else "protocol_tvl_usd"
+    # R44 lane PL: the series Master's cell reads for it (config.metric_alias, as Refs.D applies on Master's row): a
+    # project that declares its own protocol TVL series (Plume: its vault deposits) reads it here too.
+    import config                                          # noqa: PLC0415 — as the module's other late imports
+    m = "tvl_usd" if 1 in (p.get("archetypes") or []) and p.get("is_chain") else "protocol_tvl_usd"
+    return config.metric_alias(p.get("name") or "", m)
 
 
 # ---------------------------------------------------------------------------------------------- Summary
@@ -2564,7 +2568,32 @@ def _put_key_quarter(sh: Sheet, data: Data, row: int, col: Col, name: str, tab: 
     return put_code(sh, row, col, code_of(said) if said else "n/a",
                     f"The key cannot be formed for {span} — its own formula, shifted, reads: {head}."
                     + (f"\n\nThe Trajectory row says: {why}." if why else "")
+                    + _key_quarter_until(said, why, i, pdays)
                     + f"\n\nWorking: audit file, Trajectory row {t['row']}, {q}.")
+
+
+_YOUNGEST_INPUT = re.compile(r"HISTORY [A-Z-]+(?: \([^)]*\))?: (\w+) from (\d{4}-\d{2}-\d{2})")
+
+
+def _key_quarter_until(said: str, why: str, i: int, pdays: int) -> str:
+    """R44 lane PL (Jake 2026-12-08: Plume's −1/−2/−3 qtr key cells read 'blocked' with no date): a past quarter blocked
+    by unequal coverage because its youngest input starts inside the window says until when — the as-of from which the
+    whole window lies on that input's held days (window start = as-of − (i + 1) × period + 1). The day is computed from
+    the Trajectory row's own 'HISTORY …: <series> from <first day>' (build_workbook._history_class); nothing is said
+    where that day is already passed (a hole inside the window blocks, not the series' start)."""
+    if i == 0 or code_of(said) != "blocked" or "unequal coverage" not in str(said):
+        return ""
+    m = _YOUNGEST_INPUT.search(why or "")
+    asof = _BUILD_ASOF.get("day")
+    if not m or asof is None:
+        return ""
+    first = pd.Timestamp(m.group(2))
+    forms = first + pd.Timedelta(days=(i + 1) * pdays - 1)
+    if forms <= pd.Timestamp(asof).normalize():
+        return ""
+    return (f"\n\nUntil when: {m.group(1)} is held from {first.date()}, inside this quarter's window. The window "
+            f"({pdays} days, ending {i * pdays} days before the latest) lies wholly on its held days from the as-of "
+            f"{forms.date()}: the quarter forms then, if the series is still read to that day.")
 
 
 def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:

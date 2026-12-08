@@ -80,7 +80,10 @@ def test_projects_not_on_the_list_keep_their_tags():
             assert p["archetypes"] == [2]    # not exist (was [2, 3])
         elif p["name"] not in JAKE_TAGS:
             assert p["archetypes"] == config.ARCHETYPES_BEFORE_R20[p["name"]], p["name"]
-    assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [1]                  # R22: active again, tags unchanged
+    # R44 lane PL (Jake 2026-12-08): Plume moved to A3 "vault revenue not reaching holders"; its series stay on the old
+    # tag (metric_archetypes). Was: == [1] (R22: active again, tags unchanged)
+    assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [3]
+    assert config.PROJECT_BY_NAME["Plume"]["metric_archetypes"] == [1]
     assert config.PROJECT_BY_NAME["World Mobile"]["archetypes"] == [2, 3]        # tags unchanged
     assert reader.parked_reason("World Mobile") == ""     # R37 / R38b (Jake 2026-11-30): unparked, READY
     assert 1 not in config.PROJECT_BY_NAME["Chainlink"]["archetypes"] and 1 in config.ARCHETYPE_OFF["Chainlink"]

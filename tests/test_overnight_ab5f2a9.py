@@ -69,6 +69,12 @@ def test_plume_total_yield_is_na_while_its_reward_payouts_are_unmeasured(tmp_pat
     import xlcalc
     wb, _ = _built(tmp_path, monkeypatch, "Plume")
     X = xlcalc.Workbook(wb)
+    if 1 not in config.PROJECT_BY_NAME["Plume"]["archetypes"]:
+        # R44 lane PL (Jake 2026-12-08): Plume is A3 only, so it has no A1 Total Yield cell (as Chainlink above). Was: the
+        # three asserts below on Plume's A1 row; they are checked again the day the tag returns
+        ws = wb["A1 Infrastructure"]
+        assert "Plume" not in [ws.cell(r, 1).value for r in range(1, ws.max_row + 1)]
+        return
     o = _row(wb, X, "A1 Infrastructure", "Plume")
     assert str(_get(o, "TOTAL YIELD — stakers")).startswith("n/a — staking rewards are paid out of the PRE-MINTED")
     assert str(_get(o, "Total yield — non-stakers")).startswith("n/a — staking rewards")

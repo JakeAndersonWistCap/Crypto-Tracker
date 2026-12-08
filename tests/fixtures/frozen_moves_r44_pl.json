@@ -1,0 +1,2540 @@
+{
+ "Plume": {
+  "audit|A1 Infrastructure|3-MONTH T-BILL — risk-free benchmark (US Treasury 13-week coupon equivalent; the reading at the quarter's end on a shifted quarter)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — Data: no rows stored",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Active addresses (latest, low weight)": [
+   {
+    "date": "2026-12-08",
+    "from": 335.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Circulating supply (used, tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Detail — Community staking pool rate (communityBase emission ÷ community principal; the blend's community leg)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Detail — NEAR still UNVESTED in lockup contracts (tokens, latest; out of circulating where idle, off the float where staked)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Detail — Settlement leg: DEX volume Q0 ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 4145230.39,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Detail — Settlement leg: P2P transfer volume Q0 ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 219536442.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Detail — Validator commission, stake-weighted (latest)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.1,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|FEES ÷ ISSUANCE (x) — key ratio": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — no issuance to divide by: 10,000,000,000 PLUME minted at genesis; gross_issuance_tokens is 0 on every stored day",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|FREE FLOAT (tokens) = circulating − staked/locked/earning − issuer/foundation/treasury holdings − held buybacks — the one series every tab reads (free_float_tokens, R20)": [
+   {
+    "date": "2026-12-08",
+    "from": 6913832880.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fee per transaction ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.000349792303,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fee per transaction — what it divides": [
+   {
+    "date": "2026-12-08",
+    "from": "the chain's GAS (explorer txnsFee x that day's price — the gas leg of FEES, read as revenue_usd, which is the gas day for day) ÷ tx_count, Q0 per covered day — both the Plume chain's; the vault yield in Fees Q0 is not a fee of a Plume transaction (R42b)",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees Q0 ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 2505750.78,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees ÷ issuance at Q1 (−3m window)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — no issuance to divide by: 10,000,000,000 PLUME minted at genesis; gross_issuance_tokens is 0 on every stored day",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees ÷ issuance at Q2 (−6m)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — no issuance to divide by: 10,000,000,000 PLUME minted at genesis; gross_issuance_tokens is 0 on every stored day",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees ÷ issuance at Q3 (−9m)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — no issuance to divide by: 10,000,000,000 PLUME minted at genesis; gross_issuance_tokens is 0 on every stored day",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees Δ30d": [
+   {
+    "date": "2026-12-08",
+    "from": 0.187215027,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees Δ3m": [
+   {
+    "date": "2026-12-08",
+    "from": 1.39072925,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees Δ6m": [
+   {
+    "date": "2026-12-08",
+    "from": 5.61690229,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Fees Δ9m": [
+   {
+    "date": "2026-12-08",
+    "from": "BLOCKED — unequal coverage: Q0 (fees_usd, q0) covers 90 days of a 90-day window; Q3 (fees_usd, q3) covers 75 days of a 90-day window — holes: 2025-12-12",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Gross burn Q0 (tokens) — every burn, fee-market included": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — Data: not applicable to this project — PLUME IS NOT BURNED. Plume's own mainnet registry (assets.plume.org) shows an Arbitrum Orbit chain whose network and infrastructure fees are both COLLECTED at 0x6CBb552855CE5Eb70af49B76a8048be8E3",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Gross issuance Q0 ($, each day's issuance × that day's price)": [
+   {
+    "date": "2026-12-08",
+    "from": "0 — fixed supply: 10,000,000,000 PLUME minted at genesis; gross_issuance_tokens is 0 on every stored day",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Gross issuance Q0 (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "0 — fixed supply: 10,000,000,000 PLUME minted at genesis; gross_issuance_tokens is 0 on every stored day",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Issuance as % of supply (annualised)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Market cap ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NET ISSUANCE AFTER BURN Q0 (tokens) — issuance − every burn, on the basis A4 uses": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR HEADROOM (settlement) = M2/GDP ÷ NRR — valuation headroom, not a target": [
+   {
+    "date": "2026-12-08",
+    "from": 10.093668,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR HEADROOM (trading throughput) = M2/GDP ÷ NRR — valuation headroom, not a target": [
+   {
+    "date": "2026-12-08",
+    "from": 0.376693639,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR ON SETTLEMENT VOLUME — FULL YEAR, incentive-inflated (includes the incentive period; Plume: Points Season 2 farming to 2026-03-31)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — Data: BLOCKED — NOT AVAILABLE — the full year needs 365 days of settlement_volume_usd and 266 are held (2026-03-13..2026-12-06); the incentive period's native transfers are not read (config Plume.settlement_rebuild native_from / nativ",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR ON SETTLEMENT VOLUME — market cap ÷ trailing-365d settlement volume (Artemis definition: DEX + NFT + P2P), same end date": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0703411286,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR ON TRADING THROUGHPUT — market cap ÷ trailing-365d DEX + perps volume (DefiLlama)": [
+   {
+    "date": "2026-12-08",
+    "from": 1.88482078,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Notes": [
+   {
+    "date": "2026-12-08",
+    "from": "ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and the live staking reward is emissions-funded against zero fee revenue (the Bittensor failure mode). PLUME IS A NATIVE GAS TOKEN: its address really is 0x0, there is no ERC-20, and no contract read is attempted — supply comes from CoinGecko. WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) is a real ERC-20 but captures wrapped supply only and is NOT a supply proxy. SUPPLY PRESSURE IS VESTING, NOT INFLATION: 10bn total, 2bn at TGE, ~6.18bn (61.8%) unlocked — total supply stays flat while circulating expands, so read the circulating series, not the delta-total-supply line. RWA is the real story: 280,000+ RWA wallet holders and $645m tokenized (Feb 2026), the largest chain by RWA participants.",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Price — 90d average ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0140287237,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Price — spot ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|RWA on chain — DefiLlama RWA category ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 61339993.4,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Settlement volume, trailing 365d ($) — Artemis: DEX + NFT + P2P transfers": [
+   {
+    "date": "2026-12-08",
+    "from": 839566132.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Settlement volume: last date of the NRR inputs (both end here) — the Artemis export, then any declared rebuild": [
+   {
+    "date": "2026-12-08",
+    "from": "2026-12-06",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Sky Savings Rate — the on-chain dollar savings rate (sUSDS ssr(), fetch/sky_ssr.py), beside the T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — Data: no rows stored",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Stablecoin supply on chain ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 14622687.1,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Stablecoins Δ30d": [
+   {
+    "date": "2026-12-08",
+    "from": 0.584256454,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Stablecoins Δ3m": [
+   {
+    "date": "2026-12-08",
+    "from": -0.944036296,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Stablecoins Δ6m": [
+   {
+    "date": "2026-12-08",
+    "from": -0.933166147,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Stablecoins Δ9m": [
+   {
+    "date": "2026-12-08",
+    "from": -0.829901338,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Staked tokens (locked_tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": 116541518.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Staking rate = staked inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-08",
+    "from": 0.016576858,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Symbol": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|TOTAL YIELD — stakers = validator staking yield − net inflation − issuer releases (annual; rewards and foundation releases paid from issuer reserves count)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|TVL Δ30d": [
+   {
+    "date": "2026-12-08",
+    "from": -0.897907112,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|TVL Δ3m": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — SERIES BREAK 2026-07-30: DefiLlama reclassification: $11.5M -> $6.8M in a day (inside this comparison)",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|TVL Δ6m": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — SERIES BREAK 2026-03-11: DefiLlama reclassification: $44.8M -> $14.8M in a day (inside this comparison)",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|TVL Δ9m": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — SERIES BREAK 2025-12-30: DefiLlama moved RWA vaults out of Plume Mainnet's chain TVL: $166.8M -> $20.8M in a day (inside this comparison)",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|TVL — chain ($) [primary demand metric]": [
+   {
+    "date": "2026-12-08",
+    "from": 583463.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Total yield — non-stakers = − (net inflation + issuer releases) (annual)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trading throughput, trailing 365d ($) — DefiLlama DEX + perps; NOT settlement volume": [
+   {
+    "date": "2026-12-08",
+    "from": 31332437.4,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Transactions Q0": [
+   {
+    "date": "2026-12-08",
+    "from": 18007202.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_fees_issuance (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_gross_burn (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_gross_issuance (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_net_issuance (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · 0/2 improved · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_net_issuance_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "SERIES BREAK 2026-01-01 · – · STEP CHANGE at Q-3 · 0/2 improved · QoQ +0.0 pp",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_nrr_settlement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a — Q-1 is part-held",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_nrr_settlement_headroom (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a — Q-1 is part-held",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_nrr_throughput (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_nrr_throughput_headroom (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_settlement_volume (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a — Q-1 is part-held",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_throughput_volume (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_total_yield_holders (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_total_yield_stakers (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_tvl (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "SERIES BREAK 2026-07-30 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Trend — a1_validator_yield (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|VALIDATOR STAKING YIELD (annual) — securing the chain, NOT a protocol revenue share": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Validator yield GROSS of commission (where the headline is net)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0499657769,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A1 Infrastructure|Which NRR is meaningful here": [
+   {
+    "date": "2026-12-08",
+    "from": "both, read apart: settlement is REBUILT by Artemis's method (UNVALIDATED until checked on Ethereum; P2P expected to dominate — few DEXs); throughput is DefiLlama DEX only",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "audit|A3 Revenue Buyback|3-MONTH T-BILL — risk-free benchmark (US Treasury 13-week coupon equivalent; the reading at the quarter's end on a shifted quarter)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: no rows stored",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback Q0 ($) — observed": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback Q0 (tokens) — observed": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback Q0 BURNED (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback Q0 DISTRIBUTED to stakers (tokens) — staking yield, not retirement": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback Q0 HELD (tokens) — treasury, reserve, foundation-locked": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback Q0 RETIRED (tokens) = burned + held": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Average lock duration (days)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|BURNED ÷ (EMISSIONS + UNLOCKS) (x) = BURNED buyback ÷ (emissions + unlocks), per covered day, at the emission rate IN FORCE — a reference (A3's rank key until Round 20)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — buyback_burned_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|BUYBACK AS % OF SUPPLY (annualised, implied)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|BUYING PRESSURE ON FLOAT, % a year = revenue-funded buying, held or paid out (tokens, annualised) ÷ free float — the demand side of net float pressure; a burned buyback is a burn (R21)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Base for the implied buyback ($) — revenue, or the metric the protocol's share names": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 6298.78066,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback destination": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback status": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — no buyback programme declared (config fee_split)",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback to LOCKED supply (destination = hold) — off the free float while held": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — buyback_fund_balance (now): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback to YIELD PAYOUT (destination = distribute) — re-enters float, never netted against burn": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — buyback_distributed_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_usd (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 7030374400.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Contract vs dashboard divergence (flagged when beyond tolerance)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — buyback_fund_balance (now): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Coverage ratio = actual buyback ÷ revenue (>1 ⇒ treasury-funded)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — actual_buyback_usd (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Current documented share (may differ from the window above)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Destination effect on float": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "none",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Emissions Q0 (tokens) — same period": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 7024974.97,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|FDV ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 90879899.8,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|FDV RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ FDV supply (the total supply FDV uses) — always read with the rate to its left": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|FDV retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ FDV — alongside": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_usd (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|FREE FLOAT (tokens) = circulating − staked/locked/earning − issuer/foundation/treasury holdings − held buybacks — the one series every tab reads (free_float_tokens, R20)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 6913832880.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Fees Q0 ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 2505750.78,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Fees ÷ FDV (annualised)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.111820232,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Implied buyback Q0 ($) = revenue × share": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Implied buyback Q0 (tokens) = $ ÷ avg price": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Implied − actual ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — actual_buyback_usd (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Lock rate = locked inside circulating ÷ circulating (stake held by wallets outside circulating excluded)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.016576858,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Lock: contract vs dashboard divergence (flagged beyond tolerance)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — locked_tokens_dashboard (now): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 63891972.1,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Materiality": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "medium",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Net absorption Q0 (tokens) = RETIRED buyback (burned + held) − emissions": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Net absorption incl. unlocks Q0 (tokens) = RETIRED buyback − emissions − unlocks": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Net absorption, implied basis (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": -7024974.97,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Notes": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and the live staking reward is emissions-funded against zero fee revenue (the Bittensor failure mode). PLUME IS A NATIVE GAS TOKEN: its address really is 0x0, there is no ERC-20, and no contract read is attempted — supply comes from CoinGecko. WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) is a real ERC-20 but captures wrapped supply only and is NOT a supply proxy. SUPPLY PRESSURE IS VESTING, NOT INFLATION: 10bn total, 2bn at TGE, ~6.18bn (61.8%) unlocked — total supply stays flat while circulating expands, so read the circulating series, not the delta-total-supply line. RWA is the real story: 280,000+ RWA wallet holders and $645m tokenized (Feb 2026), the largest chain by RWA participants.; ZERO. Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and DefiLlama shows zero fee revenue for the chain. The live staking reward is EMISSIONS-funded — the Bittensor failure mode. Do not re-add archetype 3 without a documented, live revenue-to-staker route. R22 (Jake 2026-11-25): re-read 2026-11-23 — the token docs and the tokenomics post list gas, governance, staking and ecosystem incentives only; the 'being explored' staking page no longer serves (docs/r19_plume_brief.md). Still ZERO.",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|PENDLE still in the OLD vePENDLE contract (deprecated, unmigrated) — NEVER summed into locked_tokens": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Per-product split (never collapsed into one number)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — one split for every product (no per-product shares)",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Price — 90d average ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0140287237,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Price — spot ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.00908798998,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Programmed? (contract-enforced vs revisable by governance)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); 'Programmed?' read 'yes' from a fee split that no source says is contract-enforced (share 0, no programme): not documented, as Ethereum's and Uniswap's read"
+   }
+  ],
+  "audit|A3 Revenue Buyback|RETIREMENT ÷ DILUTION (x) = RETIRED buyback ÷ (emissions + unlocks), per covered day — 1.0 is the crossover": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|REVENUE TO HOLDERS ÷ NEW SUPPLY (x) = revenue sent to holders ($) ÷ value of new supply ($), same window, per covered day — A3's rank key (R20)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Reserve balance — cross-check (protocol dashboard)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Revenue Δ30d": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.298134979,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Revenue Δ3m": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": -0.0197189578,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Revenue Δ6m": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": -0.885691283,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Revenue Δ9m": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "BLOCKED — unequal coverage: Q0 (revenue_usd, q0) covers 90 days of a 90-day window; Q3 (revenue_usd, q3) covers 76 days of a 90-day window",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Share applied to this window (not necessarily today's)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Sky Savings Rate — the on-chain dollar savings rate (sUSDS ssr(), fetch/sky_ssr.py), beside the T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: no rows stored",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Status of that window's split": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — no split documented for this window",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Symbol": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "PLUME",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|TOTAL DILUTION = emissions + unlocks, annualised % of free float": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.372025382,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Tokens locked (ve)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 116541518.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Tokens locked — cross-check (protocol dashboard)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "SERIES BREAK 2026-01-01 · – · STEP CHANGE at Q-3 · QoQ n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_burned_vs_new_supply (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · T12M n/a · growth n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_buyback_locked (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · 4Q n/a · QoQ n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "SERIES BREAK 2026-01-01 · – · STEP CHANGE at Q-3 · QoQ n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_fdv_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · 4Q n/a · QoQ n/a — Q0 is part-held",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "SERIES BREAK 2026-01-01 · – · STEP CHANGE at Q-3 · 0/2 improved · QoQ n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_net_absorption (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · T12M n/a · growth n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_protocol_yield (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — no trajectory row",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_retire_vs_dilution (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · T12M n/a · growth n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_retire_vs_dilution_now (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — no trajectory row",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_retired_tokens (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · 4Q n/a · QoQ n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_revenue_vs_new_supply (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "– · 4Q n/a · QoQ n/a — Q-1 is part-held",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|UNLOCK DILUTION Q0 (tokens) — released from the non-circulating wallets, NOT emissions": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 627193952.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Umbrella staked $ (Aave only) — protocol risk cover, NOT AAVE supply, excluded from every float figure": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — Data: not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Unlock dilution, annualised % of free float": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.367903009,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|A3 Revenue Buyback|sPENDLE + old vePENDLE (tokens) — sanity check against the press's >100M figures": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — locked_tokens_legacy_vependle (now): not applicable to this project — not applicable to this project's archetypes",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "audit|CP Comparability|Unlocks Q0 (tokens) — releases from the non-circulating wallets": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — no non-circulating wallet set on this project (config.unlock_stock_metrics)",
+    "to": 627193952.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "audit|Master|Archetypes (primary first)": [
+   {
+    "date": "2026-12-08",
+    "from": "1",
+    "to": "3",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "audit|Master|TVL ($) — chain for A1 names, protocol otherwise": [
+   {
+    "date": "2026-12-08",
+    "from": 583463.0,
+    "to": 234456914.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ],
+  "audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · 0/2 improved · QoQ n/a",
+    "to": "SERIES BREAK 2026-01-01 · – · STEP CHANGE at Q-3 · 0/2 improved · QoQ n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "audit|Master|Trend — master_tvl_chain_for_a1_names_protocol_otherwise (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "SERIES BREAK 2026-07-30 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "to": "– · NEW since Q-3 · 2/2 improved · QoQ +92.9%",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|A1 Infrastructure|3-month T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|6 months on 6 (interim)": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Active addresses": [
+   {
+    "date": "2026-12-08",
+    "from": 335.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Chain TVL": [
+   {
+    "date": "2026-12-08",
+    "from": 583463.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Circulating supply": [
+   {
+    "date": "2026-12-08",
+    "from": 7030374400.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|FDV": [
+   {
+    "date": "2026-12-08",
+    "from": 90879899.8,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fee per transaction": [
+   {
+    "date": "2026-12-08",
+    "from": 0.000349792303,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fee per transaction: basis": [
+   {
+    "date": "2026-12-08",
+    "from": "the chain's GAS (explorer txnsFee x that day's price — the gas leg of FEES, read as revenue_usd, which is the gas day fo",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees growth, selected period": [
+   {
+    "date": "2026-12-08",
+    "from": 1.37169222,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ FDV, a year": [
+   {
+    "date": "2026-12-08",
+    "from": 0.111820232,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ issuance, Q0 (interim)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ issuance, latest": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ issuance, qtr change": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ issuance, −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ issuance, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees ÷ issuance, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Fees, last 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": 2505750.78,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Free float (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": 6913832880.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Gross burn, 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Gross issuance, 90 days ($)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Gross issuance, 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Issuance, % of supply a year": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Issuer releases, 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Key: change vs previous quarter": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Market cap": [
+   {
+    "date": "2026-12-08",
+    "from": 63891972.1,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|NRR headroom (settlement)": [
+   {
+    "date": "2026-12-08",
+    "from": 10.093668,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|NRR headroom (throughput)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.376693639,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|NRR on settlement": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0703411286,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|NRR on trading throughput": [
+   {
+    "date": "2026-12-08",
+    "from": 1.88482078,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Net issuance after burn (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Net issuance after burn, % a year": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Non-stakers' yield minus T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Price": [
+   {
+    "date": "2026-12-08",
+    "from": 0.00908798998,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Price, 90-day average": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0140287237,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Quarter change [45]": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Quarter change [48]": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Quarter change [57]": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|RWA on chain": [
+   {
+    "date": "2026-12-08",
+    "from": 61339993.4,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Rank in A1": [
+   {
+    "date": "2026-12-08",
+    "from": "unranked",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement inputs: last date": [
+   {
+    "date": "2026-12-08",
+    "from": "2026-12-06",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement per token, 1-yr change": [
+   {
+    "date": "2026-12-08",
+    "from": "history filling - forms on 2027-04-30",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement volume, 365 days": [
+   {
+    "date": "2026-12-08",
+    "from": 839566132.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement/token 1-yr chg, latest": [
+   {
+    "date": "2026-12-08",
+    "from": "history filling - forms on 2027-04-30",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement/token 1-yr chg, −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement/token 1-yr chg, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Settlement/token 1-yr chg, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Stablecoins on chain": [
+   {
+    "date": "2026-12-08",
+    "from": 14622687.1,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Stablecoins, selected period": [
+   {
+    "date": "2026-12-08",
+    "from": -0.29824939,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Staked tokens": [
+   {
+    "date": "2026-12-08",
+    "from": 116541518.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Stakers' yield minus T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Staking rate": [
+   {
+    "date": "2026-12-08",
+    "from": 0.016576858,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|TVL change, selected period": [
+   {
+    "date": "2026-12-08",
+    "from": -0.771897693,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Token": [
+   {
+    "date": "2026-12-08",
+    "from": "PLUME",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Total yield, non-stakers": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Total yield, stakers": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Trading throughput, 365 days": [
+   {
+    "date": "2026-12-08",
+    "from": 31332437.4,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Transactions, last 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": 18007202.0,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Validator yield": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0449691992,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Validator yield caveat": [
+   {
+    "date": "2026-12-08",
+    "from": "—",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Validator yield, gross": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0499657769,
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A1 Infrastructure|Which NRR is meaningful": [
+   {
+    "date": "2026-12-08",
+    "from": "both, read apart: settlement is REBUILT by Artemis's method (UNVALIDATED until checked on Ethereum; P2P expected to domi",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+   }
+  ],
+  "reader|A3 Revenue Buyback|3-month T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Actual buyback, 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Actual buyback, last 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Average lock duration (days)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Bought back and burned (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Bought back and held (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Bought back, paid to stakers": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Burned ÷ (emissions + unlocks)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Buyback destination": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Buyback paid out as yield": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Buyback status": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — no buyback programme declared",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Buyback to locked supply": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Buyback ÷ revenue (x)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Buying pressure on float, % a year": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 7030374400.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Current documented share": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Effect on float": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "none",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Emissions in force, a year (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Emissions, last 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 7024974.97,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|FDV": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 90879899.8,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Fees ÷ FDV, a year": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.111820232,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Fees, last 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 2505750.78,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Free float (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 6913832880.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 3 months ago": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 9 months ago": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback, % of supply a year": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback, 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback, last 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied minus actual buyback ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Key: change vs previous quarter": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Lock rate, % of circulating": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.016576858,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Locked: chain vs dashboard gap": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 63891972.1,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Materiality": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "medium",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Net absorption incl. unlocks": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Net absorption, 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Net absorption, implied (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": -7024974.97,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Payout ratio": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Per-product split": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — one split for every product (no per-product shares)",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Price": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.00908798998,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Price, 90-day average": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0140287237,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); 'Programmed?' read 'yes' from a fee split that no source says is contract-enforced (share 0, no programme): not documented, as Ethereum's and Uniswap's read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: FDV retirement": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: buyback locked": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: implied buyback": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: net absorption": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: retired %": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Rank in A3": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "unranked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Reserve balance, dashboard": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Reserve: chain vs dashboard gap": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), change": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), latest": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "blocked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "blocked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "blocked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emissions + unlocks)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired, % of supply a year": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired: burned + held (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate ($), % of FDV": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate, % of FDV supply": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate, % of circulating": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Revenue base, last 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 6298.78066,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Revenue growth, selected period": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": -0.0275895917,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Revenue share applied, 90 days": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Revenue to holders ÷ new supply (x)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking APR, as published": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking yield ($)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking yield (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking yield minus T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Status of that share": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — no split documented for this window",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Supply figure complete?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "—",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, latest": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "blocked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "blocked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "blocked",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Token": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "PLUME",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Tokens locked or staked": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 116541518.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Tokens locked, protocol dashboard": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Total dilution, % of float a year": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.372025382,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Unlocks, % of free float a year": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.367903009,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Unlocks, last 90 days (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 627193952.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); A3 emissions = Plume's outflows (a)+(b)+(c) (ABSORPTION_EMISSIONS) and its unlocks = outflow (e) (METRIC_ALIASES[('Plume', 'unlock_release_tokens')]), so A3's total dilution reads Summary's, on the same series"
+   }
+  ],
+  "reader|Business|Primary archetype": [
+   {
+    "date": "2026-12-08",
+    "from": "A1 Infrastructure",
+    "to": "A3 Revenue to holders",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|Business|TVL": [
+   {
+    "date": "2026-12-08",
+    "from": 583463.0,
+    "to": 234456914.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ],
+  "reader|Business|TVL change at constant prices": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "not wired",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ],
+  "reader|Business|TVL change, selected period": [
+   {
+    "date": "2026-12-08",
+    "from": -0.771897693,
+    "to": 0.569933106,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ],
+  "reader|Business|TVL change, start-of-window prices": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "not wired",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ],
+  "reader|Comparison|Primary archetype": [
+   {
+    "date": "2026-12-08",
+    "from": "A1 Infrastructure",
+    "to": "A3 Revenue to holders",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|Comparison|Staking yield minus T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a",
+    "to": "by design",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|Summary|Archetype key": [
+   {
+    "date": "2026-12-08",
+    "from": "history filling - forms on 2027-04-30",
+    "to": 0.0,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|Summary|Archetypes": [
+   {
+    "date": "2026-12-08",
+    "from": "A1",
+    "to": "A3 vault revenue not reaching holders",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-08",
+    "from": 0.461538462,
+    "to": 0.5,
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "date": "2026-12-08",
+    "from": "over 90D: Price +112% · Market cap +135% · Fees +137% · TVL -77% · Circulating supply +11% · ",
+    "to": "over 90D: Price +112% · Market cap +135% · Fees +137% · TVL +57% · Circulating supply +11% · ",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ]
+ }
+}
