@@ -71,6 +71,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 import time
 from pathlib import Path
@@ -89,6 +90,9 @@ WORKBOOK = ROOT / "token_metrics.xlsx"               # P1: THE READER (reader.py
 AUDIT_WORKBOOK = ROOT / "token_metrics_audit.xlsx"  # P1: the full workbook — every tab and working column
 REFETCH_WINDOW_DAYS = 30
 SEED_WINDOW_DAYS = 365     # --seed nearblocks reads a year
+RERUN_DIR = ROOT / "logs" / "rerun"   # R44 SP: the scoped rerun's plans (one per troubled run)
+PRIME_WAIT_MIN = 45                   # R44 SP: the most this run waits for the primed Credibility build after its own
+_START_ENV = dict(os.environ)         # R44 SP: the environment as started (before .env), for the primed build
 
 
 class _RemovedEdition(argparse.Action):
@@ -189,9 +193,28 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--wait", type=float, default=0.0, metavar="N",
                     help="R15.11: when another run holds the store (logs/store.lock), wait up to N minutes for it "
                          "(default 0: print one line and exit 76)")
+    # R44 SP (Jake 2026-12-08: "the rerun: re-read only the sources that had the trouble, not the whole run, then rebuild
+    # once. Same stored result as a full rerun." and "run independent steps side by side"). windows/daily_run.ps1 passes
+    # these; by hand a plain run is unchanged.
+    ap.add_argument("--rerun-plan", default=None, metavar="FILE",
+                    help="R44 SP: the scoped rerun - read again only the tiers the plan names (the run that wrote it hit "
+                         "NETWORK-WIDE TROUBLE; its 'RERUN PLAN:' line names the file) and replay every other tier's "
+                         "output of that run, then build once. A plan from another day, scope or adapter version is "
+                         "refused and the run is a full one")
+    ap.add_argument("--defer-build-on-trouble", action="store_true",
+                    help="R44 SP: when this run ends with NETWORK-WIDE TROUBLE, do not build the workbook (the rerun "
+                         "builds it once); 'BUILD DEFERRED' names the run for --build-run")
+    ap.add_argument("--build-run", default=None, metavar="RUN_ID",
+                    help="R44 SP: build the workbook exactly as run RUN_ID's own build would have (its Run Log, gaps and "
+                         "review) and fetch nothing - daily_run.ps1 runs it when a deferred build got no rerun")
+    ap.add_argument("--prime-tail", action="store_true",
+                    help="R44 SP: beside this run's workbook build, evaluate the daily run's Credibility build "
+                         "(credibility_report.py --prime) in a second process, so the closing steps find it ready")
     args = ap.parse_args(argv)
     if args.catch_up and (args.no_fetch or args.seed):
         ap.error("--catch-up runs alone: not with --no-fetch or --seed")
+    if args.build_run and (args.no_fetch or args.seed or args.catch_up or args.rerun_plan):
+        ap.error("--build-run runs alone: not with --no-fetch, --seed, --catch-up or --rerun-plan")
     return args
 
 
@@ -1143,7 +1166,8 @@ def main(argv=None) -> int:
     # 2026-10-11: piped output showed nothing for 40+ minutes): the step, n/N, elapsed, ETA (progress.tick)
     import progress
     what = (f"--seed {args.seed}" if args.seed else "--no-fetch build" if args.no_fetch
-            else "--catch-up" if args.catch_up else "run")
+            else "--catch-up" if args.catch_up else f"--build-run {args.build_run}" if args.build_run
+            else "rerun (scoped)" if args.rerun_plan else "run")
     # ONE WRITER OF THE STORE, scheduled or by hand (R15.11, storelock.py): every mode takes it, the --no-fetch build
     # too (it writes). A live holder: one line, exit 76 (or wait --wait N minutes); a stale one is taken over.
     # Released however this ends. Under daily_run.ps1 the run is nested in the daily run's lock.
@@ -1433,8 +1457,28 @@ def _main(args, log) -> int:
                  WORKBOOK.name, len(scope))
         asof, why = no_fetch_asof(st, scope)
         log.info("--no-fetch: as-of %s — %s", asof.date(), why)
+        prime = _start_prime(args, log)
         build_workbook(st, AUDIT_WORKBOOK, asof=asof, only=[p["name"] for p in scope], reader_path=WORKBOOK)
+        _finish_prime(prime, log)
         log.info("wrote %s and %s%s", WORKBOOK, AUDIT_WORKBOOK, _reader_note())
+        _highlights_report(log)
+        st.close()
+        return 0
+
+    # ===== THE DEFERRED BUILD (R44 SP). ===== A run that ended with NETWORK-WIDE TROUBLE under --defer-build-on-trouble
+    # left its build to the rerun; when no rerun built (the run budget, or the rerun failed), daily_run.ps1 builds it
+    # here exactly as that run would have: its run id (its Run Log, gaps and review), the default scope, as of today.
+    if args.build_run:
+        rendered = render_scope(args, log)
+        prime = _start_prime(args, log)
+        build_workbook(st, AUDIT_WORKBOOK, run_id=args.build_run, only=[p["name"] for p in rendered],
+                       reader_path=WORKBOOK)
+        _finish_prime(prime, log)
+        log.info("wrote %s (the reader) and %s (every working column) for run %s — %d project(s) rendered from the "
+                 "store%s", WORKBOOK, AUDIT_WORKBOOK.name, args.build_run, len(rendered), _reader_note())
+        import build_workbook as _bw                       # noqa: PLC0415
+        for line in _bw.SCOREBOARD_LINES:
+            log.info("%s", line)
         _highlights_report(log)
         st.close()
         return 0
@@ -1451,6 +1495,8 @@ def _main(args, log) -> int:
         return 0
 
     projects = resolve_scope(args, log)
+    # R44 SP: THE SCOPED RERUN reads again only the tiers its plan names and replays the rest of that run's output
+    plan = load_rerun_plan(args.rerun_plan, projects, log) if args.rerun_plan else None
     run_id = fetch.new_run_id()
     apply_run_cleanups(st, run_id, log)     # G14 1: declared one-offs (config.RUN_CLEANUPS), each row logged
     # G16 1: the series whose yesterday is provisional — declared, or read low on >= 2 days in this store's history
@@ -1550,6 +1596,11 @@ def _main(args, log) -> int:
         # just arrived; a level break is in the shape of the last month, which is why none of
         # them could see Morpho's source change after the day it happened.
         stored_long=st.load_long(),
+        # R44 SP: a scoped rerun runs the plan's tiers and replays the rest; every run keeps each tier's own output
+        # for a plan, should this run end with network-wide trouble
+        sources=plan["rerun"] if plan else None,
+        replay=plan["replay"] if plan else None,
+        keep_tier_outputs=True,
     )
 
     fetch.base.set_catch_up_owed({})
@@ -1575,6 +1626,7 @@ def _main(args, log) -> int:
     except Exception as e:  # noqa: BLE001
         log.warning("PYTH STOCKS (store only): not read — %s", e)
         st.record_fetch(run_id, "pyth_stocks", config.PYTH_STOCKS["project"], 0, "failed", f"not read — {e}", 2)
+    marks_now = DailyChecks.pending()                     # R44 SP: which tier set which mark, for a rerun plan
     log.info("daily checks: %d mark(s) written after the store write (none from an abandoned tier)",
              DailyChecks.commit(verify=_mark_stored(out.frame())))
     if DailyChecks.last_dropped:
@@ -1607,8 +1659,15 @@ def _main(args, log) -> int:
     # other. The row count beside the time is what separates "slow" from "doing a lot".
     elapsed = time.monotonic() - started
     # ===== ACTION FIRST (Jake's run 2026-10-06 11:01): what needs a human goes at the TOP of the summary.
+    banner = []
     for line in run_banner(out.log):
+        banner.append(line)
         log.warning(line)
+    trouble = any("NETWORK-WIDE TROUBLE" in line for line in banner)
+    if trouble:
+        # R44 SP: what a rerun must read again, and the rest of this run's output to replay (logs/rerun/<run id>.pkl)
+        for line in write_rerun_plan(out, run_id, projects, marks_now, DailyChecks.last_dropped, log):
+            log.warning("%s", line)
     # FAILED / WARN / SKIPPED-BY-DESIGN (Jake, 2026-10-11): one classifier (fetch.base.run_class) for every count,
     # so "FAILED … LAG GREW … stored" is a WARN and a robots.txt rule obeyed is a skip, not a failure
     from fetch.base import run_class
@@ -1659,7 +1718,16 @@ def _main(args, log) -> int:
     # drawn from the store — Jake's `--project Ether.fi` run wrote a one-project workbook ("1 project(s) rendered of
     # 30"). Each cell's as-of date and freshness marking say which values this run touched.
     rendered = render_scope(args, log)
+    if trouble and args.defer_build_on_trouble:
+        # R44 SP: "then rebuild once" — the rerun builds; daily_run.ps1 runs --build-run when no rerun built
+        log.warning("BUILD DEFERRED for run %s: the run ended with trouble on the network - the rerun builds the "
+                    "workbook once; if no rerun builds it, `python token_metrics.py --build-run %s` builds it as this "
+                    "run would have", run_id, run_id)
+        st.close()
+        return 0
+    prime = _start_prime(args, log)
     build_workbook(st, AUDIT_WORKBOOK, run_id=run_id, only=[p["name"] for p in rendered], reader_path=WORKBOOK)
+    _finish_prime(prime, log)
     log.info("wrote %s (the reader) and %s (every working column) — %d project(s) fetched, %d rendered from the "
              "store%s%s", WORKBOOK, AUDIT_WORKBOOK.name, len(projects), len(rendered),
              "" if len(rendered) == len(config.PROJECTS)
@@ -1707,6 +1775,17 @@ NETWORK_SIGNS = ("timed out", "timeout", "connection", "could not connect", "cou
 NETWORK_WIDE_MIN_SOURCES = 4
 
 
+def network_trouble(e) -> bool:
+    """A failed entry that counts towards NETWORK-WIDE TROUBLE: a tier timeout that was not CAUSE: CODE / THROTTLED, or
+    a failure whose message carries a network sign (NETWORK_SIGNS). run_banner and the rerun plan both use it."""
+    if e.status != "failed":
+        return False
+    m = e.message.lower()
+    if "tier timed out" in m and ("cause: code" in m or "cause: throttled" in m):
+        return False
+    return "tier timed out" in m or any(k in m for k in NETWORK_SIGNS)
+
+
 def run_banner(log_entries) -> list[str]:
     """The lines that need Jake BEFORE anything else in the run summary (2026-10-06):
 
@@ -1736,7 +1815,7 @@ def run_banner(log_entries) -> list[str]:
         if "tier timed out" in m and ("cause: code" in m or "cause: throttled" in m):
             work.setdefault(e.source, "THROTTLED" if "cause: throttled" in m else "CODE")
             continue
-        if "tier timed out" in m or any(k in m for k in NETWORK_SIGNS):
+        if network_trouble(e):
             net.setdefault(e.source, e.message)
     if work:
         out += ["=" * 78,
@@ -1753,6 +1832,199 @@ def run_banner(log_entries) -> list[str]:
     if out:
         out.append("=" * 78)
     return out
+
+
+
+
+# ===== THE SCOPED RERUN (R44 SP, Jake 2026-12-08). =====
+# "The rerun: re-read only the sources that had the trouble, not the whole run, then rebuild once. Same stored result as a
+# full rerun." A full rerun the same day runs every tier again. What each tier then does:
+#   * a tier with NETWORK TROUBLE, one that TIMED OUT, one with a FAILED read, or one whose daily mark was not kept: reads
+#     again - so the scoped rerun runs exactly these tiers again (the plan's `rerun`);
+#   * any other tier: its once-a-day reads find this morning's marks (fetch.logcache.DailyChecks, committed only after
+#     their rows reached the store) and read nothing; its every-run reads read the same source again and hand back the
+#     rows this run already stored. The scoped rerun does not call it: it REPLAYS this run's output of the tier, less the
+#     rows of the series its committed marks cover (the reads a same-day rerun skips), so the validation, the collision
+#     guards, the derivations, the checks and the gap report run over the same frame a full rerun's would.
+# The plan is kept only for that day, that scope and those adapter files; anything else is refused and the rerun is a
+# full one. A banner source that is no tier's own (nothing to scope by) leaves no plan: the rerun is a full one.
+
+def _mark_series(marks) -> dict:
+    """{tier: {(project, metric)}} — the series each tier's committed marks cover (a `<source>:<project>:<metric>[:…]`
+    key, or a per-project `…:project:<project>` key with its `:metrics` list). A key of any other shape covers nothing,
+    so its tier's rows are replayed (re-stored as they are), never dropped."""
+    vals = {str(k): v for _f, k, v, _t in marks}
+    out: dict = {}
+    for _f, key, _v, tier in marks:
+        parts = str(key).split(":")
+        cov = out.setdefault(tier, set())
+        if len(parts) >= 3 and parts[1] in config.PROJECT_BY_NAME and parts[2] in config.METRICS:
+            cov.add((parts[1], parts[2]))
+        elif len(parts) >= 3 and parts[-2] == "project" and parts[-1] in config.PROJECT_BY_NAME:
+            for m in str(vals.get(f"{key}:metrics") or "").split(","):
+                if m in config.METRICS:
+                    cov.add((parts[-1], m))
+    return out
+
+
+def _adapter_hashes() -> dict:
+    """{tier: sha1 of its adapter file} — a plan is replayed only on the same adapter code."""
+    import hashlib                                         # noqa: PLC0415
+    out = {}
+    for tier, (path, _prefix) in fetch.adapter_files().items():
+        try:
+            out[tier] = hashlib.sha1(Path(path).read_bytes()).hexdigest()
+        except OSError:
+            out[tier] = None
+    return out
+
+
+def rerun_plan(out, run_id: str, projects: list[dict], marks, dropped_keys=()) -> tuple[dict | None, str]:
+    """(plan, why) from this run's tier outputs (fetch_all keep_tier_outputs) — plan None when no scoped rerun can
+    stand in for a full one (why says so)."""
+    from fetch.base import FetchOutput, LogEntry, run_class   # noqa: PLC0415
+    outputs = getattr(out, "tier_outputs", None)
+    if not outputs:
+        return None, "this run kept no tier outputs"
+    why: dict = {}
+    covered_sources = set()
+    for name, _tier, sub, _secs, timed_out in outputs:
+        net = {e.source for e in sub.log if network_trouble(e)}
+        if net:
+            why[name] = "network trouble"
+            covered_sources |= net
+        elif timed_out:
+            why[name] = "timed out"
+        elif any(run_class(e) == "FAILED" for e in sub.log):
+            why[name] = "a failed read"
+    banner = {e.source for e in out.log if network_trouble(e)}
+    if banner - covered_sources:
+        return None, (f"{', '.join(sorted(banner - covered_sources))} had the trouble outside any tier's own output - "
+                      f"nothing to scope the rerun by")
+    dropped = set(dropped_keys or ())
+    for _f, key, _v, tier in marks:
+        if key in dropped and tier not in why:
+            why[tier] = "a daily mark not kept"
+    covered = _mark_series([m for m in marks if m[1] not in dropped])
+    import pandas as pd                                    # noqa: PLC0415
+    replay = {}
+    note = f" [replayed from run {run_id}: no trouble there, not read again]"
+    for name, tier, sub, _secs, _to in outputs:
+        if name in why:
+            continue
+        cov = covered.get(name, set())
+        frames = []
+        for f in sub.frames:
+            if f is None or f.empty:
+                continue
+            keep = pd.Series([(p, m) not in cov for p, m in zip(f["project"], f["metric"])], index=f.index)
+            if keep.any():
+                frames.append(f[keep])
+        # the review items and gaps the adapter raised on a series its marks cover are not replayed either: a same-day
+        # rerun skips that read, so it raises nothing on it
+        def kept(items, cov=cov):
+            return [i for i in items if (i.get("project"), i.get("metric")) not in cov]
+        replay[name] = (tier, FetchOutput(
+            frames=frames, log=[LogEntry(e.source, e.project, e.rows, e.status, f"{e.message}{note}", e.tier)
+                                for e in sub.log],
+            review=kept(sub.review), gaps=kept(sub.gaps), staged=list(sub.staged), current=set(sub.current)))
+    return {"version": 1, "date": fetch.today().date().isoformat(), "run_id": run_id,
+            "projects": [p["name"] for p in projects], "rerun": sorted(why), "why": why, "replay": replay,
+            "adapters": _adapter_hashes(), "tiers": len(outputs)}, ""
+
+
+def write_rerun_plan(out, run_id: str, projects: list[dict], marks, dropped_keys, log) -> list[str]:
+    """Keep the plan (logs/rerun/<run id>.pkl) and return the lines that name it: RERUN SCOPE and RERUN PLAN."""
+    import pickle                                          # noqa: PLC0415
+    try:
+        plan, why = rerun_plan(out, run_id, projects, marks, dropped_keys)
+    except Exception as e:  # noqa: BLE001 — a plan that cannot be formed leaves the full rerun
+        plan, why = None, f"{type(e).__name__}: {str(e)[:200]}"
+    if plan is None:
+        return [f"RERUN SCOPE: none - a rerun reads every tier ({why})"]
+    path = RERUN_DIR / f"{run_id}.pkl"
+    try:
+        RERUN_DIR.mkdir(parents=True, exist_ok=True)
+        for old in sorted(RERUN_DIR.glob("*.pkl"))[:-6]:      # a week of plans is plenty
+            old.unlink(missing_ok=True)
+        path.write_bytes(pickle.dumps(plan))
+    except OSError as e:
+        return [f"RERUN SCOPE: none - the plan could not be kept ({e}); a rerun reads every tier"]
+    groups: dict = {}
+    for t, w in sorted(plan["why"].items()):
+        groups.setdefault(w, []).append(t)
+    return [f"RERUN SCOPE: {len(plan['rerun'])} of {plan['tiers']} tier(s) read again on a rerun ("
+            + "; ".join(f"{w}: {', '.join(ts)}" for w, ts in groups.items())
+            + f"); the other {len(plan['replay'])} are replayed from this run, less the series their daily marks "
+              f"cover - the rerun stores what a full rerun stores",
+            f"RERUN PLAN: {path}"]
+
+
+def load_rerun_plan(path, projects: list[dict], log) -> dict | None:
+    """The plan, when it can stand in for a full rerun: written today, for this scope, on these adapter files. Else
+    None with one line saying why (the run is then a full one)."""
+    import pickle                                          # noqa: PLC0415
+    try:
+        plan = pickle.loads(Path(path).read_bytes())
+    except Exception as e:  # noqa: BLE001
+        log.warning("RERUN PLAN %s not readable (%s: %s) - a full rerun", path, type(e).__name__, str(e)[:200])
+        return None
+    bad = None
+    if plan.get("version") != 1:
+        bad = "an unknown plan version"
+    elif plan.get("date") != fetch.today().date().isoformat():
+        bad = f"written on {plan.get('date')}, not today"
+    elif plan.get("projects") != [p["name"] for p in projects]:
+        bad = "written for another project scope"
+    elif plan.get("adapters") != _adapter_hashes():
+        bad = "an adapter file changed since"
+    if bad:
+        log.warning("RERUN PLAN %s refused (%s) - a full rerun", path, bad)
+        return None
+    log.warning("RERUN (scoped) of run %s: reading again %d tier(s) - %s; %d tier(s) replayed from that run",
+                plan["run_id"], len(plan["rerun"]), ", ".join(plan["rerun"]), len(plan["replay"]))
+    return plan
+
+
+# ===== THE TAIL'S BUILD BESIDE THIS ONE (R44 SP). =====
+# The daily run's closing steps evaluate the full workbook as of today (credibility_report.evaluated, shared since R44 SP
+# with history_gaps.py and export_snapshot.py). That build reads the store as this run leaves it, so with --prime-tail it
+# starts in a second process when this run starts its own build, and the closing steps find it ready (its cache key is
+# every input of the build: a later write to the store, a code or config change, rebuilds as before).
+
+def _start_prime(args, log):
+    if not getattr(args, "prime_tail", False):
+        return None
+    import subprocess                                      # noqa: PLC0415
+    import tempfile                                        # noqa: PLC0415
+    fh = tempfile.TemporaryFile()
+    try:
+        p = subprocess.Popen([sys.executable, str(ROOT / "credibility_report.py"), "--prime"], cwd=str(ROOT),
+                             env=_START_ENV, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT)
+    except OSError as e:
+        log.warning("PRIME: the tail's Credibility build did not start (%s) - the closing steps build it", e)
+        fh.close()
+        return None
+    log.info("PRIME: the tail's Credibility build started beside this build (PID %d)", p.pid)
+    return p, fh, time.monotonic()
+
+
+def _finish_prime(handle, log) -> None:
+    if not handle:
+        return
+    import subprocess                                      # noqa: PLC0415
+    p, fh, t0 = handle
+    try:
+        rc = p.wait(timeout=PRIME_WAIT_MIN * 60)
+    except subprocess.TimeoutExpired:
+        p.kill()                                           # by its PID (Popen.kill)
+        p.wait()
+        rc = "stopped"
+    fh.seek(0)
+    lines = [ln for ln in fh.read().decode("utf-8", "replace").splitlines() if ln.strip()]
+    fh.close()
+    (log.info if rc == 0 else log.warning)("PRIME: exited %s after %.0fs - %s", rc, time.monotonic() - t0,
+                                           (lines[-1] if lines else "no output")[:300])
 
 
 if __name__ == "__main__":

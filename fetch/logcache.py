@@ -260,6 +260,13 @@ class DailyChecks:
         with cls._defer_lock:
             return [m for m in cls._defer["marks"] if m[3] == tier]
 
+    @classmethod
+    def pending(cls) -> list:
+        """Every buffered mark as (file, key, value, tier), a snapshot — R44 SP: which tier set which mark, for the
+        scoped rerun's plan (token_metrics.rerun_plan)."""
+        with cls._defer_lock:
+            return list(cls._defer["marks"])
+
     last_dropped: list = []
 
     @classmethod

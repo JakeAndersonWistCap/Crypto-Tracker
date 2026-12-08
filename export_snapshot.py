@@ -242,22 +242,33 @@ def main(argv=None) -> int:
     asof = pd.Timestamp(a.asof) if a.asof else pd.Timestamp.now("UTC").tz_localize(None).normalize()
     with tempfile.TemporaryDirectory() as tmp:
         path = a.workbook
+        cred_rows, heads, tab = list(bw.CREDIBILITY_ROWS), list(bw._HEADLINE_CELLS), None
         if not path:
             import store as store_mod
             if not Path(store_mod.DB_PATH).exists():
                 print(f"no {store_mod.DB_PATH} — run token_metrics.py first")
                 return 1
             path = str(Path(tmp) / "snapshot.xlsx")
-            st = store_mod.Store(store_mod.DB_PATH)
-            try:
-                bw.build_workbook(st, path, asof=asof)
-            finally:
-                st.close()
-        _summary, tab = read_tab(path, evaluate=True)
+            # R44 SP: the tail's own build of today (credibility_report.shared_build), when every input of the build is
+            # unchanged: the same workbook, its Credibility tab already evaluated with the same xlcalc
+            import credibility_report as cr                # noqa: PLC0415
+            got = cr.shared_build(asof) if not a.asof else None
+            if got is not None:
+                Path(path).write_bytes(got["xlsx"])
+                cred_rows, heads, tab = list(got["rows"]), list(got["headline_cells"]), got["tab"]
+                print(f"snapshot: the tail's build of {asof.date()} reused (its inputs are unchanged)")
+            else:
+                st = store_mod.Store(store_mod.DB_PATH)
+                try:
+                    bw.build_workbook(st, path, asof=asof)
+                finally:
+                    st.close()
+                cred_rows, heads = list(bw.CREDIBILITY_ROWS), list(bw._HEADLINE_CELLS)
+        if tab is None:
+            _summary, tab = read_tab(path, evaluate=True)
         wb = openpyxl.load_workbook(path)
         X = xlcalc.Workbook(wb)
-        rows = snapshot_rows(wb, lambda s, r, c: xlcalc.display(X.value(s, r, c)), list(bw.CREDIBILITY_ROWS), tab,
-                             list(bw._HEADLINE_CELLS), asof)
+        rows = snapshot_rows(wb, lambda s, r, c: xlcalc.display(X.value(s, r, c)), cred_rows, tab, heads, asof)
     out = write_csv(rows, Path(a.out) / f"snapshot_{asof.date()}.csv")
     print(f"snapshot: {len(rows)} project(s), {max((len(r) for r in rows), default=0)} column(s) -> {out}")
     return 0

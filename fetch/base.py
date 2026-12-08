@@ -82,7 +82,24 @@ def mask_v2(path: str) -> str:
     return f"{head}/v2/***" if sep else str(path)
 
 
+_ENV_SECRETS_MEMO: dict = {}
+
+
 def _env_secrets() -> list[str]:
+    """The secret values to mask (see redact). R44 SP: worked out once per state of the environment - a build calls
+    redact ~60,000 times; any change to any variable (added, removed, changed) works it out again."""
+    # the environment's own store (CPython keeps it in os.environ._data; any set or delete goes through it)
+    raw = getattr(os.environ, "_data", None)
+    key = tuple(raw.items()) if isinstance(raw, dict) else tuple(sorted(os.environ.items()))
+    got = _ENV_SECRETS_MEMO.get("v")
+    if got is not None and got[0] == key:
+        return list(got[1])
+    out = _env_secrets_now()
+    _ENV_SECRETS_MEMO["v"] = (key, tuple(out))
+    return list(out)
+
+
+def _env_secrets_now() -> list[str]:
     out = []
     for name, val in os.environ.items():
         val = (val or "").strip()
@@ -1391,13 +1408,31 @@ def derive_flow_from_cumulative(cumulative_value: float, prior_cumulative: float
     return point(project, metric, cumulative_value - prior_cumulative, source, tier, when)
 
 
+_MEASURING_POINT_MEMO: dict = {}
+
+
 def _measuring_point(source: str) -> str:
     """The part of a source string that says WHAT was read, ignoring how it was labelled.
 
     'chain:ethereum:burn_dead:PARTIAL' and 'chain:ethereum:burn_dead' measure the same address;
     'chain:ethereum:fire_pit' does not. Trailing markers are stripped so a figure becoming PARTIAL
     does not read as a change of address.
+
+    R44 SP: a build asks this ~10 million times of a few thousand distinct sources. The answer depends only on the string
+    and on config's markers and annotation pattern (immutable tuples and a compiled pattern), so it is kept per
+    (source, those objects); rebinding any of them in config starts a fresh memo.
     """
+    import config
+    key = (source, id(config.SOURCE_MARKERS), id(config.POINT_MARKERS), id(getattr(config, "_SOURCE_ANNOTATION", None)))
+    got = _MEASURING_POINT_MEMO.get(key)
+    if got is None:
+        if len(_MEASURING_POINT_MEMO) > 200_000:
+            _MEASURING_POINT_MEMO.clear()
+        got = _MEASURING_POINT_MEMO[key] = _measuring_point_now(source)
+    return got
+
+
+def _measuring_point_now(source: str) -> str:
     import config
     # SAME STRIPPER AS THE ORPHAN AND WITHDRAWN PARSERS, deliberately shared. This one had not
     # bitten yet: "chain:base:minter[tail@21bps]" and "chain:base:minter" are the same address,

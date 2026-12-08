@@ -42,6 +42,55 @@ def counts(verdicts: dict) -> dict:
     return out
 
 
+SLEEP_GAP_MIN = 5.0             # R44 SP: no poll / no heartbeat for longer than this = the laptop slept
+
+def _secs(hms: str) -> int:
+    h, m, s = (int(x) for x in hms.split(":"))
+    return h * 3600 + m * 60 + s
+
+
+def sleep_lines(log_text: str) -> list[str]:
+    """R44 SP (Jake 2026-12-08: "if the laptop slept mid-run (a heartbeat gap over 5 minutes), say so in the daily summary
+    as 'LAPTOP SLEPT for N min' so it's not mistaken for a slow run"). One line per gap, with its clock times:
+      * the daily run's own lines (windows/daily_run.ps1 polls each step every 2 s and the rerun pause every 5 s; two
+        polls more than 5 minutes apart mean the PowerShell did not run - "LAPTOP SLEPT for N min (no poll from A to B,
+        during STEP)"), and
+      * a HEARTBEAT GAP inside a token_metrics step: token_metrics prints a heartbeat line at least once a minute for its
+        whole run, so two of its timestamped lines more than 5 minutes apart mean the process did not run. This also
+        reads a log written before the PowerShell kept its own record (the 12-07 log). A heartbeat gap the PowerShell
+        already recorded (the windows overlap) is not listed twice.
+    N is the gap in minutes, rounded."""
+    import re
+    from datetime import datetime
+    ps = []
+    for m in re.finditer(r"LAPTOP SLEPT for (\d+) min \(no poll from (\d\d:\d\d:\d\d) to (\d\d:\d\d:\d\d), "
+                         r"during ([^)\r\n]*)\)", log_text):
+        a, b = _secs(m.group(2)), _secs(m.group(3))
+        ps.append((int(m.group(1)), m.group(2), m.group(3), m.group(4), a, b if b >= a else b + 86400))
+    out = [f"LAPTOP SLEPT for {n} min ({a} -> {b}, during {where}) - the clock moved while the laptop slept; "
+           f"not a slow run" for n, a, b, where, _s, _e in ps]
+    step, prev = None, None
+    for ln in log_text.splitlines():
+        m = re.match(r"\[\d\d:\d\d:\d\d\] === (.+?) (?::|exited)", ln)
+        if m:
+            step, prev = m.group(1).strip(), None
+            continue
+        m = re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)[,.]\d+ ", ln)
+        if not m or not (step or "").startswith("token_metrics"):
+            continue
+        t = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")
+        if prev is not None and (t - prev).total_seconds() > SLEEP_GAP_MIN * 60:
+            a, b = prev.strftime("%H:%M:%S"), t.strftime("%H:%M:%S")
+            sa, sb = _secs(a), _secs(b)
+            sb = sb if sb >= sa else sb + 86400
+            if not any(max(sa, s0) < min(sb, e0) for *_x, s0, e0 in ps):
+                n = int(round((t - prev).total_seconds() / 60))
+                out.append(f"LAPTOP SLEPT for {n} min ({a} -> {b}, during {step}: no heartbeat line) - the clock moved "
+                           f"while the laptop slept; not a slow run")
+        prev = t
+    return out
+
+
 def summarise(now: dict, prev: dict | None, prev_date: str | None, log_text: str, what: dict | None = None) -> list[str]:
     """The summary lines. `now` / `prev`: {"Project|row": verdict}; `what`: {"Project|row": label}."""
     what = what or {}
@@ -56,7 +105,7 @@ def summarise(now: dict, prev: dict | None, prev_date: str | None, log_text: str
     # BigQuery check failed on a scheduled run and the reads were skipped
     skipped = re.findall(r"(NEAR BigQuery skipped \u2014 log in: [^\r\n]*)", log_text)
     lines = ["=" * 78, *([skipped[-1].strip()] if skipped else []), f"DAILY SUMMARY {date.today().isoformat()}",
-             run_line, "",
+             *sleep_lines(log_text), run_line, "",
              "1. CREDIBILITY COUNTS" + (f" (change vs {prev_date})" if prev is not None else " (no previous run on file)")]
     c_prev = counts(prev) if prev is not None else None
     for k in VERDICTS:

@@ -398,7 +398,10 @@ def test_the_daily_run_catches_up_before_todays_tiers(tmp_path, monkeypatch):
 def test_daily_run_ps1_needs_no_change():
     """windows/daily_run.ps1 runs plain `token_metrics.py`: the catch-up is inside it; exit 75 is already handled."""
     ps1 = (ROOT / "windows" / "daily_run.ps1").read_text(encoding="utf-8")
-    assert 'Invoke-Step "token_metrics" @("token_metrics.py")' in ps1
+    # R44 SP moved this pin: the step passes --prime-tail and --defer-build-on-trouble (no catch-up flag); old value:
+    #   assert 'Invoke-Step "token_metrics" @("token_metrics.py")' in ps1
+    assert 'Invoke-Step "token_metrics" @("token_metrics.py", "--prime-tail", "--defer-build-on-trouble")' in ps1
+    assert "--catch-up" not in ps1
     assert "RUN LOCKED" in ps1 and "archive_backfill" not in ps1
 
 

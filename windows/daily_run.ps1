@@ -29,7 +29,8 @@ param(
     [int]$RunBudgetMinutes = 330,         # R15: the whole run stays under the task's 6 h ExecutionTimeLimit
     [int]$TailReserveMinutes = 60,        # R15: kept back for the closing steps (credibility .. snapshot)
     [int]$StaleHours = 6,                 # R15: a previous run still open after this many hours is recorded KILLED
-    [int]$LockWaitScheduledMinutes = 90   # R15.11: wait this long for ANOTHER SCHEDULED holder (the Sunday lockup read)
+    [int]$LockWaitScheduledMinutes = 90,  # R15.11: wait this long for ANOTHER SCHEDULED holder (the Sunday lockup read)
+    [int]$SleepGapMinutes = 5             # R44 SP: a clock gap over this between two polls = the laptop slept
 )
 
 $ErrorActionPreference = "Continue"
@@ -64,7 +65,7 @@ $StoreLockTaken = $false
 # R15: each step's wall-clock limit in minutes; Get-StepLimit also caps it by what is left of $RunBudgetMinutes
 # (the steps before the closing ones leave $TailReserveMinutes), so the run ends before the task's time limit.
 $StepMinutes = @{ "BigQuery check" = 3; "BigQuery check (after login)" = 3; "token_metrics" = 240;
-                  "token_metrics (rerun)" = 90; "NEAR lockups (weekly)" = 60; "NEAR stage 1 (November)" = 30;
+                  "token_metrics (rerun)" = 90; "workbook build" = 45; "NEAR lockups (weekly)" = 60; "NEAR stage 1 (November)" = 30;
                   "credibility roots" = 10; "credibility report" = 15; "credibility history" = 10;
                   "daily summary" = 5; "history gaps" = 10; "export snapshot" = 10 }
 $TailSteps = @("credibility roots", "credibility report", "credibility history", "daily summary", "history gaps",
@@ -89,6 +90,31 @@ $Log = Join-Path $LogDir ("run_{0}.log" -f (Get-Date -Format "yyyy-MM-dd"))
 function Write-Log([string]$text) {
     $line = "[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $text
     Add-Content -Path $Log -Value $line -Encoding UTF8
+}
+
+# LAPTOP SLEPT (R44 SP, Jake 2026-12-08: the 12-07 log had no line for 195.8 minutes; the heartbeats stopped because the
+# laptop slept mid-run). A step is polled every 2 seconds and the rerun pause every 5 seconds; a gap over
+# $SleepGapMinutes between two polls means this PowerShell did not run at all - the laptop slept (or was suspended). Each
+# gap is logged at once as one "LAPTOP SLEPT for N min" line with its clock times and the step it fell in; daily_summary.py
+# puts those lines at the top of the daily summary, and the console line names the total, so a slept run is never read
+# as a slow one.
+$SleepGaps = @()                          # (minutes, from, to, step) of every gap this run
+function Test-SleepGap([datetime]$before, [datetime]$after, [string]$where) {
+    # Returns the log line for a gap over $SleepGapMinutes (recorded in $SleepGaps), else "". The caller writes it (a
+    # step's own log writer holds the file while the step runs).
+    $gap = ($after - $before).TotalMinutes
+    if ($gap -le $SleepGapMinutes) { return "" }
+    $n = [int][Math]::Round($gap)
+    $a = $before.ToString("HH:mm:ss")
+    $b = $after.ToString("HH:mm:ss")
+    $script:SleepGaps += ,@($n, $a, $b, $where)
+    return "[$b] LAPTOP SLEPT for $n min (no poll from $a to $b, during $where) - the clock moved while the laptop slept; not a slow run"
+}
+
+function Get-SleptMinutes {
+    $t = 0
+    foreach ($g in $script:SleepGaps) { $t += [int]$g[0] }
+    return $t
 }
 
 function Show-Toast([string]$title, [string]$body) {
@@ -211,7 +237,9 @@ function Get-StepLimit([string]$label) {
     $cap = 30
     if ($StepMinutes.ContainsKey($label)) { $cap = [int]$StepMinutes[$label] }
     $left = $RunBudgetMinutes - ((Get-Date) - $RunT0).TotalMinutes
-    if ($TailSteps -notcontains $label) { $left = $left - $TailReserveMinutes }
+    # R44 SP: the deferred "workbook build" may use the reserve too - without it there is no workbook today, and the
+    # closing steps read the evaluation primed beside it
+    if (($TailSteps -notcontains $label) -and ($label -ne "workbook build")) { $left = $left - $TailReserveMinutes }
     return [int][Math]::Floor([Math]::Min([double]$cap, $left))
 }
 
@@ -276,6 +304,7 @@ function Invoke-Step([string]$label, [string[]]$arguments) {
     $errFile = Join-Path $LogDir ".step_$tag.err"
     $code = $null
     $p = $null
+    $slept = 0
     try {
         [System.IO.File]::WriteAllText($inFile, "")
         $argLine = (@($PyArgs + $arguments) | ForEach-Object { Format-Arg $_ }) -join " "
@@ -287,6 +316,7 @@ function Invoke-Step([string]$label, [string[]]$arguments) {
                      @{ Path = $errFile; Pos = 0; Rest = ""; Dec = (New-Object System.Text.UTF8Encoding($false)).GetDecoder() })
         $deadline = $t0.AddMinutes($limit)
         $timedOut = $false
+        $lastPoll = Get-Date
         while (-not $p.WaitForExit(2000)) {
             foreach ($st in $streams) {
                 foreach ($s in (Read-NewLines $st $false)) {
@@ -294,6 +324,15 @@ function Invoke-Step([string]$label, [string[]]$arguments) {
                     $out.Add($s)
                 }
             }
+            # R44 SP: two polls more than $SleepGapMinutes apart - the laptop slept during this step
+            $now = Get-Date
+            $s = Test-SleepGap $lastPoll $now $label
+            if ($s) {
+                if ($w) { $w.WriteLine($s) } else { Add-Content -Path $Log -Value $s -Encoding UTF8 }
+                $out.Add($s)
+                $slept += [int][Math]::Round(($now - $lastPoll).TotalMinutes)
+            }
+            $lastPoll = $now
             if ((Get-Date) -ge $deadline) { $timedOut = $true; break }
         }
         if ($timedOut) {
@@ -324,7 +363,9 @@ function Invoke-Step([string]$label, [string[]]$arguments) {
         if ($w) { $w.Dispose() }
         foreach ($f in @($inFile, $outFile, $errFile)) { Remove-Item -Path $f -Force -ErrorAction SilentlyContinue }
     }
-    Write-Log ("=== $label exited $code ({0:N0}s)" -f ((Get-Date) - $t0).TotalSeconds)
+    $sleptNote = ""
+    if ($slept -gt 0) { $sleptNote = "; LAPTOP SLEPT for $slept min of it" }
+    Write-Log ("=== $label exited $code ({0:N0}s$sleptNote)" -f ((Get-Date) - $t0).TotalSeconds)
     $script:Steps += ,@($label, $code)
     Save-State ""
     return @($code, ($out -join "`n"))
@@ -461,19 +502,48 @@ if ($adc[0] -ne 0) {
 }
 
 # 2. The run, rerun ONCE if the summary shows network-wide trouble.
-$run = Invoke-Step "token_metrics" @("token_metrics.py")
+#    R44 SP (Jake 2026-12-08: "re-read only the sources that had the trouble, not the whole run, then rebuild once"):
+#    --defer-build-on-trouble: a run that ends with NETWORK-WIDE TROUBLE leaves its workbook build to the rerun
+#    ("BUILD DEFERRED for run <id>") and keeps a plan ("RERUN PLAN: <file>"); the rerun reads again only the tiers the
+#    plan names and replays the rest of the run's output (--rerun-plan), then builds once. No plan line: a full rerun.
+#    No rerun, or a rerun that did not build: the "workbook build" step builds as the run would have (--build-run).
+#    --prime-tail: the closing steps' Credibility build runs beside the run's own build, in a second process.
+$run = Invoke-Step "token_metrics" @("token_metrics.py", "--prime-tail", "--defer-build-on-trouble")
+$DeferredRun = ""
+$m = [regex]::Match($run[1], "BUILD DEFERRED for run (\S+):")
+if ($m.Success) { $DeferredRun = $m.Groups[1].Value }
+$RerunPlan = ""
+$m = [regex]::Match($run[1], "RERUN PLAN: ([^\r\n]+)")
+if ($m.Success) { $RerunPlan = $m.Groups[1].Value.Trim() }
+$Built = -not $DeferredRun
 if ($run[1] -match "NETWORK-WIDE TROUBLE") {
     if (((Get-StepLimit "token_metrics (rerun)") - $RerunPauseMinutes) -lt 30) {
         # R15: the pause and the rerun would not fit in the run budget - the closing steps run instead
         Write-Log "NETWORK-WIDE TROUBLE in the summary - NO rerun: under 30 min of the run budget would be left after the pause"
     } else {
         Write-Log "NETWORK-WIDE TROUBLE in the summary - rerunning once in $RerunPauseMinutes minute(s)"
-        Start-Sleep -Seconds ($RerunPauseMinutes * 60)
-        $run = Invoke-Step "token_metrics (rerun)" @("token_metrics.py")
+        # the pause, polled every 5 s so a sleep inside it is seen too (R44 SP); it ends on the wall clock as before
+        $pauseEnd = (Get-Date).AddMinutes($RerunPauseMinutes)
+        $lastPoll = Get-Date
+        while ((Get-Date) -lt $pauseEnd) {
+            Start-Sleep -Seconds 5
+            $now = Get-Date
+            $s = Test-SleepGap $lastPoll $now "the rerun pause"
+            if ($s) { Add-Content -Path $Log -Value $s -Encoding UTF8 }
+            $lastPoll = $now
+        }
+        $rerunArgs = @("token_metrics.py", "--prime-tail")
+        if ($RerunPlan) { $rerunArgs += @("--rerun-plan", $RerunPlan) }
+        $run = Invoke-Step "token_metrics (rerun)" $rerunArgs
+        if ($run[1] -match "\(the reader\) and ") { $Built = $true }
         if ($run[1] -match "NETWORK-WIDE TROUBLE") {
             Show-Toast "Crypto-Tracker: network trouble twice" "Both runs hit NETWORK-WIDE TROUBLE. Stored values stand. Log: $Log"
         }
     }
+}
+if (-not $Built) {
+    # R44 SP: the deferred build, when no rerun built the workbook - exactly as the first run would have built it
+    [void](Invoke-Step "workbook build" @("token_metrics.py", "--build-run", $DeferredRun, "--prime-tail"))
 }
 if ($run[0] -eq 75) {
     # RUN LOCK (Round G 1.8): another run held metrics.db for the whole wait; nothing was fetched by this one
@@ -549,6 +619,8 @@ if ($failed.Count -gt 0) { $failText = "failed: " + ($failed -join ", ") }
 $summary = "daily_run: ran $($Steps.Count) step(s); token_metrics exit $($run[0]); $failText; log $Log"
 if ($BqSkipped) { $summary = "$BqSkipped | $summary" }      # the skip notice FIRST (item 16)
 if ($PrevKilled -like "*KILLED*") { $summary = "PREVIOUS RUN KILLED - see its log | $summary" }
+# R44 SP: a run the laptop slept through says so first - its long steps are not slow steps
+if ($SleepGaps.Count -gt 0) { $summary = "LAPTOP SLEPT for $(Get-SleptMinutes) min in $($SleepGaps.Count) gap(s) | $summary" }
 # NEARBLOCKS v1 SUNSET (2026-10-31; Jake 2026-10-13, Part E4): fetch/nearblocks.py logs "NEARBLOCKS API SUNSET" when a
 # call answers with a Deprecation / Sunset header, HTTP 410 or a sunset message - the console line names NearBlocks
 $NbSunset = (($run[1] -split "`n") | Where-Object { $_ -like "*NEARBLOCKS API SUNSET*" } | Select-Object -First 1)

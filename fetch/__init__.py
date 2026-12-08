@@ -2083,7 +2083,9 @@ def fetch_all(projects: list[dict], window_days: int | None, *,
               manual_keys: set | None = None,
               stored_long=None,
               sources: list[str] | None = None,
-              backfill: set | None = None) -> FetchOutput:
+              backfill: set | None = None,
+              replay: dict | None = None,
+              keep_tier_outputs: bool = False) -> FetchOutput:
     """Run every tier in order and return one FetchOutput carrying frames, log, review and gaps.
 
     prior_values  (project, metric) -> last stored value. Feeds the change-threshold check and
@@ -2101,6 +2103,12 @@ def fetch_all(projects: list[dict], window_days: int | None, *,
                   failed: no call was made, so there is no error to report.
     manual_keys   (project, metric) pairs covered by manual_overrides.csv, so the Gap Report
                   does not list something Jake has already entered by hand.
+    replay        R44 SP, the scoped rerun: {tier name: (tier number, FetchOutput)} — tiers NOT run this time; each
+                  hands back that output (an earlier run's, already reduced to what a same-day rerun would produce)
+                  and everything after the dispatch (validation, the collision guards, the derivations, the checks,
+                  the gaps) runs over it exactly as over a tier that ran. `sources` names the tiers that do run.
+    keep_tier_outputs  R44 SP: out.tier_outputs = [(name, tier, FetchOutput copy as the tier produced it, seconds,
+                  timed_out)] — what token_metrics keeps for a scoped rerun when the run hits network-wide trouble.
     """
     # prior_values is the newest figure of ANY date, for the change-threshold check.
     # prior_values_for_delta is the last EARLIER-DATED figure, for differencing — see
@@ -2123,10 +2131,24 @@ def fetch_all(projects: list[dict], window_days: int | None, *,
     BREAKER.reset()
     host_stall_reset()
     out = FetchOutput()
+    replay = dict(replay or {})
     todo = [(name, tier, build) for name, tier, build in TIER_ORDER
-            if not sources or name in sources or name.split("@", 1)[0] == "chain" and "chain" in sources]
+            if name not in replay
+            and (not sources or name in sources or name.split("@", 1)[0] == "chain" and "chain" in sources)]
     results = _dispatch(todo, projects, window_days, ctx)
     results = _recheck_robots(results, todo, projects, window_days, ctx)
+    if replay:
+        # R44 SP: a replayed tier takes its place in TIER_ORDER, as if it had run — the merge below is order-sensitive
+        ran = {r[0]: r for r in results}
+        results = [ran[name] if name in ran else (name, tier, replay[name][1], 0.0, False)
+                   for name, tier, _b in TIER_ORDER if name in ran or name in replay]
+        log.info("rerun: %d tier(s) read again, %d replayed from the earlier run (not read again)", len(ran),
+                 len(replay))
+    if keep_tier_outputs:
+        out.tier_outputs = [(name, tier, FetchOutput(frames=[f.copy() for f in sub.frames if f is not None],
+                                                     log=list(sub.log), review=list(sub.review), gaps=list(sub.gaps),
+                                                     staged=list(sub.staged), current=set(sub.current)),
+                             seconds, timed_out) for name, tier, sub, seconds, timed_out in results]
     # THE CONNECTION CAPS' EFFECT, ONE LINE (Round G 1.1): how many calls waited for a slot and for how long
     from .base import MAX_CONN, MAX_CONN_PER_HOST, connection_stats
     cs = connection_stats()
