@@ -231,3 +231,127 @@ def test_a2_no_emissions_ranks_first():
     assert rd.key_number(src) == rd.NO_NEW_SUPPLY_KEY
     order = rd._rank_rows({"OriginTrail": rd.key_number(src), "A": 3.0, "B": None}, tiebreak={})
     assert order[0][:2] == ("OriginTrail", 1) and order[1][:2] == ("A", 2) and order[2] == ("B", None, None)
+
+
+# ===================================================================== R44 laptop fix (Jake 2026-12-08): W1 on Base
+# Jake's run, each endpoint's answer to a 50,000-block eth_getLogs, as the fixture texts
+ALCHEMY = "https://base-mainnet.g.alchemy.com/v2/KEY"
+PUBLICNODE, BASEORG = "https://base-rpc.publicnode.com", "https://mainnet.base.org"
+TENDERLY, NODIES, BLAST = "https://base.gateway.tenderly.co", "https://base-pokt.nodies.app", "https://base-mainnet.public.blastapi.io"
+
+
+class Endpoints:
+    """Stand-in endpoints answering eth_getLogs as they did on Jake's laptop. `alchemy_cap`: the range Alchemy accepts
+    (None: never). Every served call returns one log per block in its range, so a gap or a double read shows."""
+
+    def __init__(self, alchemy_cap=None, tenderly=True, alchemy_body=""):
+        self.alchemy_cap, self.tenderly, self.alchemy_body = alchemy_cap, tenderly, alchemy_body
+        self.calls = []
+
+    def post(self, url, body):
+        q = body["params"][0]
+        a, b = int(q["fromBlock"], 16), int(q["toBlock"], 16)
+        self.calls.append((url, a, b))
+        span = b - a + 1
+        logs = {"result": [{"blockNumber": hex(n)} for n in range(a, b + 1)]}
+        if url == ALCHEMY:
+            if self.alchemy_cap and span <= self.alchemy_cap:
+                return logs
+            raise ot.RpcHTTPError(400, "Bad Request", self.alchemy_body)
+        if url == PUBLICNODE:
+            raise ot.RpcHTTPError(403, "Forbidden", "")
+        if url == BASEORG:
+            raise ot.RpcHTTPError(429, "Too Many Requests", "")
+        if url == TENDERLY:
+            if not self.tenderly:
+                raise ConnectionError("timed out")
+            return logs if span <= 1000 else {"error": {"code": -32000, "message": "Block range too large: maximum 1000 blocks"}}
+        if url == NODIES:
+            return logs if span <= 50 else {"error": {"code": -32602, "message": "maximum allowed is 50 blocks on your current plan"}}
+        if url == BLAST:
+            raise ot.RpcHTTPError(400, "Bad Request", "")
+        raise AssertionError(url)
+
+
+def _rpc(e):
+    return ot.Rpc([ALCHEMY, PUBLICNODE, BASEORG, TENDERLY, NODIES, BLAST], post=e.post)
+
+
+def test_each_endpoints_refusal_is_read_as_jake_saw_it():
+    v = ot.log_range_verdict
+    assert v("HTTP Error 400: Bad Request", 50_000) == ("halve", 25_000)                       # Alchemy, plain 400
+    assert v('HTTP Error 400: Bad Request {"message":"Under the Free tier plan, you can make eth_getLogs requests '
+             'with up to a 10 block range."}', 50_000) == ("cap", 10)                         # Alchemy, stated
+    assert v("HTTP Error 403: Forbidden", 50_000) == ("next", None)                            # publicnode
+    assert v("HTTP Error 429: Too Many Requests", 50_000) == ("next", None)                    # mainnet.base.org
+    assert v("{'code': -32000, 'message': 'Block range too large: maximum 1000 blocks'}", 50_000) == ("cap", 1000)
+    assert v("{'code': -32602, 'message': 'maximum allowed is 50 blocks on your current plan'}", 50_000) == ("cap", 50)
+    assert v("HTTP Error 400: Bad Request", ot.LOG_STEP_FLOOR) == ("next", None)                # a 400 at the floor
+    assert v("timed out", 50_000) == ("next", None)
+
+
+def test_the_scan_completes_on_the_endpoint_that_serves_and_reads_every_block_once(monkeypatch):
+    monkeypatch.setattr(ot.time, "sleep", lambda s: None)
+    e = Endpoints()
+    r = _rpc(e)
+    got = r._scan("0xpc", [], 48_382_900, 48_385_399, 50_000)
+    assert [int(x["blockNumber"], 16) for x in got] == list(range(48_382_900, 48_385_400))   # no gap, no double
+    assert r.log_cap[TENDERLY] == 1000 and r.log_cap[NODIES] == 50
+    assert r.log_cap[ALCHEMY] == ot.LOG_STEP_FLOOR and r.log_cap[BLAST] == ot.LOG_STEP_FLOOR
+    assert {ALCHEMY, PUBLICNODE, BASEORG, BLAST} <= r._refused
+    # once learned, the widest endpoint serves: tenderly 1,000 blocks a call, not nodies' 50
+    served = [(u, a, b) for u, a, b in e.calls if u == TENDERLY and b - a + 1 <= 1000]
+    assert served[-1][2] == 48_385_399 and sum(b - a + 1 for _u, a, b in served) >= 2_400
+    assert len([c for c in e.calls if c[0] == NODIES]) <= 3          # tried once at 50 blocks, then the wider one serves
+
+
+def test_alchemy_stating_its_free_plan_range_is_used_at_that_range(monkeypatch):
+    monkeypatch.setattr(ot.time, "sleep", lambda s: None)
+    e = Endpoints(alchemy_cap=10, tenderly=False,
+                  alchemy_body='{"message":"Under the Free tier plan, you can make eth_getLogs requests with up to a '
+                               '10 block range."}')
+    r = ot.Rpc([ALCHEMY, PUBLICNODE], post=e.post)
+    got = r._scan("0xpc", [], 100, 134, 50_000)
+    assert [int(x["blockNumber"], 16) for x in got] == list(range(100, 135))
+    assert r.log_cap[ALCHEMY] == 10
+
+
+def test_a_400_halves_the_step_down_to_what_alchemy_accepts(monkeypatch):
+    monkeypatch.setattr(ot.time, "sleep", lambda s: None)
+    e = Endpoints(alchemy_cap=2_000, tenderly=False)          # a plan that accepts 2,000 blocks, says nothing
+    r = ot.Rpc([ALCHEMY], post=e.post)
+    got = r._scan("0xpc", [], 0, 4_999, 50_000)
+    assert len(got) == 5_000 and r.log_cap[ALCHEMY] <= 2_000
+
+
+def test_no_endpoint_serving_raises_never_an_empty_answer(monkeypatch):
+    monkeypatch.setattr(ot.time, "sleep", lambda s: None)
+    e = Endpoints(tenderly=False)
+    r = ot.Rpc([ALCHEMY, PUBLICNODE, BASEORG, TENDERLY, BLAST], post=e.post)
+    import pytest
+    with pytest.raises(ConnectionError) as x:
+        r._scan("0xpc", [], 1, 100_000, 50_000)
+    assert "eth_getLogs" in str(x.value) and "KEY" not in str(x.value)
+    assert "base-mainnet.g.alchemy.com" in str(x.value) and "/v2/" not in str(x.value)
+
+
+def test_refresh_flows_rewrites_the_schedule_only(tmp_path, monkeypatch):
+    """refresh_flows reads the declared settlement windows; the direct fee rows and every other row are kept."""
+    import json
+    path = tmp_path / "d.json"
+    rows = [{"date": "2026-11-02", "metric": "fees_usd", "value": 1.0, "source": "s", "tier": 2},
+            {"date": "2026-11-02", "metric": "trac_pca_schedule_tokens", "value": 5.0, "source": "old", "tier": 2},
+            {"date": "2026-11-02", "metric": "price_usd", "value": 0.3, "source": "cg", "tier": 1}]
+    path.write_text(json.dumps({"meta": {"asof": "2026-07-10", "counts": {"metrics": 3}}, "metrics": rows}))
+    monkeypatch.setattr(ot, "resolve", lambda spec, rpcs: {ch: {"PublishingConviction": "0xpc"} for ch in spec["chains"]})
+    monkeypatch.setattr(ot, "archive_urls", lambda ch, c: [f"https://{ch}.example"])
+    seen = []
+    monkeypatch.setattr(ot, "pca_txs", lambda spec, rpcs, addrs, ch, lo, hi: seen.append((ch, lo, hi)) or {"0x1"})
+    monkeypatch.setattr(ot, "fee_split", lambda *a: ({}, [(19, 19, 30.0, "0x1")]))
+    monkeypatch.setattr(ot, "chronos", lambda *a: (int(pd.Timestamp("2025-01-14").timestamp()), 30 * 86400))
+    out = ot.refresh_flows(str(path))
+    assert sorted(seen) == [("base", 48_382_900, 48_383_400), ("gnosis", 47_105_800, 47_106_000)]
+    sch = {r["date"]: r["value"] for r in out["metrics"] if r["metric"] == "trac_pca_schedule_tokens"}
+    assert min(sch) == "2026-07-08" and sch["2026-07-10"] == 2.0 and "2026-07-11" not in sch   # 2 chains x 30 / 30
+    assert sch["2026-11-02"] == 5.0                                   # after the as-of: never written, kept as stored
+    assert [r for r in out["metrics"] if r["metric"] in ("fees_usd", "price_usd")] == [rows[0], rows[2]]

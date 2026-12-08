@@ -87,6 +87,49 @@ def _hub_arg(name: str) -> str:
             + name.encode().hex().ljust(((len(name) + 31) // 32) * 64, "0"))
 
 
+# R44 lane OT, laptop fix (Jake 2026-12-08: the block stopped at W1 on Base eth_getLogs): EACH ENDPOINT'S LOG RANGE IS
+# LEARNED FROM ITS OWN ANSWER. Jake's run: Alchemy "HTTP 400 Bad Request" (its free plan caps the block range), publicnode
+# 403, mainnet.base.org 429, tenderly "Block range too large: maximum 1000 blocks", nodies "maximum allowed is 50 blocks
+# on your current plan", blastapi HTTP 400. A stated cap is taken as that endpoint's step; a bare 400 halves the step
+# down to LOG_STEP_FLOOR (then the endpoint is passed over); a 403, a 429 or any other refusal moves to the next endpoint
+# (the refusing one is asked last from then on). A range no endpoint serves raises: the read stores nothing for it —
+# never a 0, never a carried value.
+LOG_STEP_FLOOR = 10
+_CAP_PATTERNS = (r"maximum(?: allowed)?(?: is)?[^0-9]{0,20}([0-9][0-9,]*) blocks?",
+                 r"up to an? ([0-9][0-9,]*)[- ]block range",
+                 r"block range[^0-9]{0,40}([0-9][0-9,]*)")
+
+
+class RpcHTTPError(ConnectionError):
+    """An endpoint's HTTP error with its status and the start of its body (where a provider states its limit). The URL
+    is never in it (a keyed URL holds the key)."""
+
+    def __init__(self, code: int, reason: str, body: str, headers=None):
+        super().__init__(f"HTTP Error {code}: {reason} {body}".strip())
+        self.code, self.headers = code, headers or {}
+
+
+def log_range_verdict(message: str, span: int) -> tuple:
+    """('cap', n) when the endpoint states its block-range limit; ('halve', n) for a bare HTTP 400 (half the span, not
+    below LOG_STEP_FLOOR; ('next', None) once at the floor); ('next', None) for anything else (403, 429, timeouts)."""
+    import re  # noqa: PLC0415
+    t = str(message or "")
+    low = t.lower()
+    if re.search(r"\b(403|429)\b", low) or "too many requests" in low or "forbidden" in low:
+        return "next", None
+    for pat in _CAP_PATTERNS:
+        m = re.search(pat, low)
+        if m:
+            n = int(m.group(1).replace(",", ""))
+            if 0 < n < span:
+                return "cap", n
+            break
+    if re.search(r"\b400\b", low) or "bad request" in low:
+        n = max(LOG_STEP_FLOOR, span // 2)
+        return ("halve", n) if n < span else ("next", None)
+    return "next", None
+
+
 class Rpc:
     """JSON-RPC over HTTPS with retries. `urls` are tried in order; no key is ever added or printed."""
 
@@ -95,12 +138,23 @@ class Rpc:
         self.pace = pace
         self._post = post or self._http_post
         self._pre: list = []          # R40: (addresses, lo, hi, logs) read once by prefetch(), served by logs()
+        self.log_cap: dict = {}       # R44: {url: the block range it stated or accepted} (learned per run)
+        self._refused: set = set()    # R44: endpoints that refused a log range (403, 429, a 400 at the floor ...)
 
     @staticmethod
     def _http_post(url: str, body: dict):
+        import urllib.error  # noqa: PLC0415
         req = urllib.request.Request(url, data=json.dumps(body).encode(),
                                      headers={"content-type": "application/json", "User-Agent": UA})
-        return json.load(urllib.request.urlopen(req, timeout=60))
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=60))
+        except urllib.error.HTTPError as e:
+            try:
+                txt = e.read(400).decode(errors="replace")
+            except Exception:  # noqa: BLE001
+                txt = ""
+            txt = txt.split("/v2/")[0]                      # never a key: nothing after /v2/ of any URL in a body
+            raise RpcHTTPError(e.code, str(e.reason), " ".join(txt.split())[:300], getattr(e, "headers", None)) from None
 
     def call(self, method: str, params: list):
         # R40 (Jake's 2026-12-02 run: "eth_getLogs: HTTP Error 429"): the error raised names EVERY endpoint's own last
@@ -171,11 +225,49 @@ class Rpc:
     def _scan(self, address, topics: list, lo: int, hi: int, step: int) -> list:
         out, a = [], lo
         while a <= hi:
-            b = min(a + step - 1, hi)
-            out += self.call("eth_getLogs", [{"address": address, "topics": topics,
-                                              "fromBlock": hex(a), "toBlock": hex(b)}])
+            got, b = self._logs_chunk(address, topics, a, min(a + step - 1, hi))
+            out += got
             a = b + 1
         return out
+
+    def _logs_chunk(self, address, topics: list, a: int, b: int) -> tuple:
+        """(logs, the last block read) for [a, b] or its first part: the endpoints in order, each at the block range
+        it accepts (log_range_verdict). Rounds with a pause as call() does; every endpoint refusing raises — nothing
+        is read for the range, never an empty answer taken as no logs."""
+        from urllib.parse import urlsplit  # noqa: PLC0415
+
+        from .base import MAX_RETRY_WAIT_S  # noqa: PLC0415
+        errs: dict = {}
+        for i in range(RETRIES):
+            # the widest endpoint first (an unlearned one counts as widest, so each is tried once); a refuser last
+            order = sorted(self.urls, key=lambda u: (u in self._refused, -(self.log_cap.get(u) or float("inf"))))
+            for url in order:
+                while True:
+                    cap = self.log_cap.get(url)
+                    hi = b if cap is None else min(b, a + cap - 1)
+                    try:
+                        r = self._post(url, {"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs",
+                                             "params": [{"address": address, "topics": topics,
+                                                         "fromBlock": hex(a), "toBlock": hex(hi)}]})
+                        if "error" in r:
+                            raise ConnectionError(str(r["error"])[:300])
+                        if r.get("result") is None:
+                            raise ConnectionError("no result")
+                        if self.pace:
+                            time.sleep(self.pace)
+                        self._refused.discard(url)
+                        return r["result"], hi
+                    except Exception as e:  # noqa: BLE001 — classified, then the next step or endpoint
+                        kind, n = log_range_verdict(str(e), hi - a + 1)
+                        if kind in ("cap", "halve"):
+                            self.log_cap[url] = n
+                            continue
+                        errs[url] = e
+                        self._refused.add(url)                     # asked last from now on
+                        break
+            time.sleep(min(1.5 * (i + 1), MAX_RETRY_WAIT_S))
+        raise ConnectionError(f"eth_getLogs {a}..{b}: " + "; ".join(
+            f"{urlsplit(u).netloc}: {str(e)[:110]}" for u, e in errs.items()))
 
     def hub(self, hub: str, name: str) -> str:
         """The Hub's address for a contract name: getContractAddress, else getAssetStorageAddress (the storages)."""
@@ -1029,62 +1121,60 @@ def flow_rows(spec: dict, fees: dict, rewards: dict, pca: dict, start_day: dict,
 
 
 def refresh_flows(path: str) -> dict:
-    """R36: rewrite ONLY the fee / PCA-schedule rows of an existing dump (fixtures/real_origintrail.json), from fresh
-    event reads to its as-of and the dump's own price rows; every other row (rewards, supply, stake, market data,
-    prices) stays exactly as it was.
-    R44 (Jake 2026-12-08, D13 / D12): (1) THE KEYED ENDPOINT FIRST — each chain is asked through archive_urls (Base:
-    BASE_RPC_URL, else the Alchemy key's Base URL, from .env; then the keyless list), every Alchemy request counted
-    (alchemy_usage), as the R42 stake backfill does; only hosts are ever printed. (2) THE FEE ROWS START AT THE FIRST
-    DAY EVERY CHAIN READS (Base's first_readable_block, 2026-09-07), not at the dump's first stored fee row, so the
-    days the daily keyless read never reached are written; a day before it is not written (it stays unread). (3)
-    BASE'S PCA SCHEDULE: Base's settlements are read from its pca_archive_from_block (before 2026-07-09)."""
+    """R36: rewrite ONLY the flow rows of an existing dump (fixtures/real_origintrail.json); every other row (rewards,
+    supply, stake, market data, prices, and since R44 the direct fees) stays exactly as it was.
+    R44 laptop fix (Jake 2026-12-08, after the block stopped at W1 on Base eth_getLogs): IT REWRITES THE PCA SCHEDULE
+    ONLY, from the conviction settlements read in their declared block windows on both chains (config OriginTrail
+    origintrail_chain.chains.<chain>.pca_settlement_blocks: Gnosis 47,105,800..47,106,000, Base 48,382,900..48,383,400
+    — the 15 settle() transactions of 2026-07-09). Each chain is asked through archive_urls (the keyed endpoint first;
+    only hosts are printed), each endpoint at the log range it accepts (Rpc._logs_chunk). The schedule rows run from
+    the schedule's first day to the dump's as-of, both chains, not PARTIAL. A settlement outside the windows (a new
+    account, a top-up) is not in them: the daily read names a new account as ACTION NEEDED.
+    THE DIRECT FEES ARE NOT REWRITTEN. Base's 2026-09-07..11-01 would need ~2.4M blocks of logs: about 476,000 calls
+    at the Alchemy free plan's 10-block range, no keyed route in reasonable time. Those days stay unread (labelled
+    by the build); the dump's stored fee rows are kept as they are."""
     from pathlib import Path
+    from urllib.parse import urlsplit  # noqa: PLC0415
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     asof = payload["meta"]["asof"]
     spec = config.PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]
     rpcs = {ch: Rpc(archive_urls(ch, c), post=_counted_post) for ch, c in spec["chains"].items()}
     for ch, r in rpcs.items():
-        from urllib.parse import urlsplit  # noqa: PLC0415
         print(f"{ch}: endpoints " + ", ".join(urlsplit(u).netloc for u in r.urls))
     addrs = resolve(spec, rpcs)
-    end = int(datetime.strptime(asof, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()) + 86399
-    clocks, bounds = {}, {}
+    pca, read = {}, {}
     for ch, c in spec["chains"].items():
-        first = c["first_readable_block"] if ch == "base" else 46_800_000
-        clocks[ch] = Clock(rpcs[ch], first, rpcs[ch].head(), c["anchor_every"] * 2)
-        bounds[ch] = (first, clocks[ch].block_at(end))
-    pca_lo = {ch: c["pca_archive_from_block"] for ch, c in spec["chains"].items() if c.get("pca_archive_from_block")}
-    fees, pca = fee_and_pca(spec, rpcs, addrs, bounds, clocks, pca_lo)
-    start_day = {ch: clocks[ch].day(bounds[ch][0]) for ch in spec["chains"]}
-    old = payload["metrics"]
-    flows = ("trac_publish_fees_tokens", "fees_usd", "revenue_usd", "trac_pca_schedule_tokens")
-    prices = {r["date"]: r["value"] for r in old if r["metric"] == "price_usd"}
-    day0 = min([r["date"] for r in old if r["metric"] == "trac_publish_fees_tokens"] + [max(start_day.values())])
+        lo, hi = c["pca_settlement_blocks"]
+        txs = pca_txs(spec, rpcs, addrs, ch, lo, hi)
+        ranges = fee_split(spec, rpcs, addrs, ch, lo, hi, _NoDay, txs)[1]
+        pca[ch] = pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch))
+        read[ch] = (len({x[3] for x in ranges}), sum(x[2] for x in ranges))
+        print(f"{ch}: blocks {lo:,}..{hi:,}: {read[ch][0]} settlement tx(s), {read[ch][1]:,.2f} TRAC scheduled; "
+              f"log range used " + (", ".join(f"{urlsplit(u).netloc} {n:,}" for u, n in rpcs[ch].log_cap.items())
+                                    or "as asked"))
+    if any(n == 0 for n, _t in read.values()):
+        raise SystemExit("STOP: a chain's settlement window held no settlement — nothing written (" +
+                         ", ".join(f"{ch} {n}" for ch, (n, _t) in read.items()) + ")")
+    first = min(d for part in pca.values() for d, v in part.items() if v)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    whole = all(ch in pca_lo or spec["chains"][ch].get("pca_from_block") for ch in spec["chains"])
-    # R44 follow-up: with every chain's settlements read, the schedule rows start at the schedule's own first day
-    pca_day0 = min((d for part in pca.values() for d, v in part.items() if v), default=day0)
-    print("fee rows from " + day0 + " (" + ", ".join(f"{ch} read from {d}" for ch, d in start_day.items()) + "); "
-          "PCA settlements read from " + ", ".join(f"{ch} block {min(bounds[ch][0], pca_lo.get(ch, bounds[ch][0])):,}"
-                                                  for ch in spec["chains"])
-          + f"; schedule rows from {pca_day0 if whole else day0}")
-    new = [{"date": ds, "metric": m, "value": float(v), "source": src, "tier": TIER, "fetched_at": stamp}
-           for m, ds, v, src in flow_rows(spec, fees, {ch: {} for ch in spec["chains"]}, pca, start_day, prices, day0,
-                                          asof, pca_why=None if whole else PCA_PARTIAL_WHY,
-                                          pca_day0=pca_day0 if whole else None) if m in flows]
-    # in place: a row whose value is unchanged keeps its fetched_at; changed rows take the new value, source and stamp;
-    # rows that did not exist before (the PCA schedule) are appended — the dump's row order is kept
-    fresh = {(r["date"], r["metric"]): r for r in new}
+    src = f"{SOURCE}:{PCA_WHAT}[base,gnosis]"
+    new = {(str(d.date()), "trac_pca_schedule_tokens"): {
+        "date": str(d.date()), "metric": "trac_pca_schedule_tokens",
+        "value": float(sum(pca[ch].get(str(d.date()), 0.0) for ch in spec["chains"])), "source": src, "tier": TIER,
+        "fetched_at": stamp} for d in pd.date_range(first, asof)}
+    print(f"schedule rows {first}..{asof} ({len(new)} days); direct fee rows kept as stored")
     out = []
-    for r in old:
+    for r in payload["metrics"]:
         k = (r["date"], r["metric"])
-        if r["metric"] not in flows:
+        if r["metric"] != "trac_pca_schedule_tokens":
             out.append(r)
-        elif k in fresh:
-            n = fresh.pop(k)
+        elif k in new:
+            n = new.pop(k)
             out.append(r if (abs(n["value"] - r["value"]) <= 1e-9 * max(1.0, abs(r["value"]))
                              and n["source"] == r["source"]) else n)
-    payload["metrics"] = out + sorted(fresh.values(), key=lambda r: (r["metric"], r["date"]))
+        else:
+            out.append(r)                                  # a stored row this read does not cover is kept, never dropped
+    payload["metrics"] = out + sorted(new.values(), key=lambda r: r["date"])
     payload["meta"]["counts"]["metrics"] = len(payload["metrics"])
     payload["meta"]["r36_flows_refreshed_at"] = stamp
     Path(path).write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
