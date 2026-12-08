@@ -52,7 +52,8 @@ def _value(wb, cell):
 
 def _is_code(v) -> bool:
     """R20: "history filling - forms on <date>" is the code 'history filling' with its forming day."""
-    return v in reader.CODES or (isinstance(v, str) and v.startswith("history filling - "))
+    # R44 lane PL: "blocked until <date>" is the code 'blocked' with the day it clears (Plume only)
+    return v in reader.CODES or (isinstance(v, str) and v.startswith(("history filling - ", reader.BLOCKED_UNTIL)))
 
 
 def _heads(ws):
@@ -157,8 +158,10 @@ def test_quarters_the_key_cannot_form_read_its_code_and_reason_never_zero(built)
     ws3 = wb["A3 Revenue Buyback"]
     for i, lab in enumerate(reader.TRAJ_LABELS[1:], start=1):
         c = ws3.cell(_rows(ws3)["Plume"], _heads(ws3)[f"{KEY_STEM['A3 Revenue Buyback']}, {lab}"])
-        assert c.value == "blocked" and "unequal coverage" in c.comment.text and "Until when:" in c.comment.text, \
-            (lab, c.value, c.comment.text)
+        # R44 (Jake 2026-12-08, condition 3): the value carries the date. Was: c.value == "blocked"
+        want = {1: "2026-11-06", 2: "2027-02-04", 3: "2027-05-05"}[i]
+        assert c.value == f"blocked until {want}" and "unequal coverage" in c.comment.text \
+            and f"from the as-of {want}" in c.comment.text, (lab, c.value, c.comment.text)
     # Plume's A1 key (settlement held from 2026-05-01): the key's own reason in every quarter — two years of history
     # wanting while the quarter's end is held, the quarter's end itself not held before that
     # ws = wb["A1 Infrastructure"]

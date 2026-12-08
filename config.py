@@ -57406,11 +57406,28 @@ PROJECT_BY_NAME["Plume"]["fee_split"]["programmed"] = None
 # PLUME'S BUYBACK DESTINATION: a bare "n/a" on its new A3 row (the coverage audit's BLANK-UNEXPLAINED, as Morpho's in R20).
 # It now says why, the reason its "Buyback status" cell already reads. Text only: no figure moves.
 ATTRIBUTE_TEXT[("Plume", "buyback_destination")] = "n/a — no buyback programme declared: no Plume revenue reaches holders"
+# A PAST KEY QUARTER BLOCKED UNTIL A DAY: the cell itself reads "blocked until <day>" (Jake 2026-12-08, condition 3),
+# for the projects listed here only (reader._put_key_quarter). Every other project's cell keeps the code "blocked" with
+# the day in its comment: the same rule would move the value cells of Sky, Aave, Pyth, World Mobile and Aethir (frozen),
+# which Jake has not approved.
+KEY_QUARTER_BLOCKED_DATED = ("Plume",)
+# PLUME'S NOTES (Jake 2026-12-08, item 7): Plume as it is now, a vault business. The audit's Notes cells (Master, A3)
+# read this text.
+PROJECT_BY_NAME["Plume"]["notes"] = (
+    "A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no "
+    "buyback, no burn, no fee paid to stakers. Its protocol TVL is the vaults' deposits on every chain "
+    "(vault_deposits_usd, Plume's own vault API). The staking reward is paid from pre-minted supply, not from revenue. "
+    "PLUME is the native gas token of Plume's chain: there is no ERC-20 on it, and WPLUME "
+    "(0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) holds wrapped supply only and is not a supply proxy. Supply is fixed "
+    "at 10bn. What enters the float is released from it: staking rewards, incentives, airdrop claims and vesting "
+    "unlocks, read as the outflows (a), (b), (c) and (e).")
 
 
 # PLUME'S DECLARED MOVES OF THE ROUND (tests/fixtures/frozen_moves_r44_pl.json; the table: docs/r44_lane_pl.md). One build of
-# the dumps before (ac469c0) and after: Plume 339 -> 370 cells, 317 moves (135 A1 cells gone, 166 A3 cells added, 16
-# changed); every other frozen project 0. Each is declared with its value and why ("Jake 2026-12-08 R44 B10").
+# the dumps before (ac469c0) and after: Plume 339 -> 370 cells, 318 moves (135 A1 cells gone, 166 A3 cells added, 17
+# changed), each "Jake 2026-12-08 R44 B10". The reader's A3 header "Programmed or discretionary" is reworded
+# "Programmed (contract-enforced)?" (Jake 2026-12-08 R44 B10-header): on each of the 17 other frozen A3 projects the cell
+# keeps its value under the new header, two declared label moves each (34). No other cell moves.
 def _load_r44_pl_moves() -> int:
     import json as _json
     from pathlib import Path as _Path

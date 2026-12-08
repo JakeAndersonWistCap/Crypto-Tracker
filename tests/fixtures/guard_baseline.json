@@ -5176,12 +5176,6 @@
    "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.04975569580081862
   },
   "Plume": {
-   "A1 | Gross issuance Q0 (tokens)": 0.0,
-   "A1 | NET ISSUANCE AFTER BURN Q0 (tokens) \u2014 issuance \u2212 every burn, on the basis A4 uses": 0.0,
-   "A1 | NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": 0.0,
-   "A1 | NRR ON TRADING THROUGHPUT \u2014 market cap \u00f7 trailing-365d DEX + perps volume (DefiLlama)": 2.094836649754794,
-   "A1 | TVL \u2014 chain ($) [primary demand metric]": 2698815.0,
-   "A1 | VALIDATOR STAKING YIELD (annual) \u2014 securing the chain, NOT a protocol revenue share": 0.0449691991871184,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 231866640.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 73142001.40449437,
    "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 6471180752.254872,

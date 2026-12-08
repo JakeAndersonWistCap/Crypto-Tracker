@@ -1,4 +1,238 @@
 {
+ "Aave": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Aerodrome": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Aethir": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Chainlink": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Ether.fi": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Ethereum": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Fluid": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "GEODNET": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Hyperliquid": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Maple": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Morpho": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Near": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Pendle": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "yes",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "yes",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
  "Plume": {
   "audit|A1 Infrastructure|3-MONTH T-BILL — risk-free benchmark (US Treasury 13-week coupon equivalent; the reading at the quarter's end on a shifted quarter)": [
    {
@@ -261,7 +495,7 @@
     "date": "2026-12-08",
     "from": "ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and the live staking reward is emissions-funded against zero fee revenue (the Bittensor failure mode). PLUME IS A NATIVE GAS TOKEN: its address really is 0x0, there is no ERC-20, and no contract read is attempted — supply comes from CoinGecko. WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) is a real ERC-20 but captures wrapped supply only and is NOT a supply proxy. SUPPLY PRESSURE IS VESTING, NOT INFLATION: 10bn total, 2bn at TGE, ~6.18bn (61.8%) unlocked — total supply stays flat while circulating expands, so read the circulating series, not the delta-total-supply line. RWA is the real story: 280,000+ RWA wallet holders and $645m tokenized (Feb 2026), the largest chain by RWA participants.",
     "to": "<absent>",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its A1 row is gone"
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); Plume's Notes describe it as it is now, a vault business (Jake 2026-12-08, item 7)"
    }
   ],
   "audit|A1 Infrastructure|Price — 90d average ($)": [
@@ -956,8 +1190,8 @@
    {
     "date": "2026-12-08",
     "from": "<absent>",
-    "to": "ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and the live staking reward is emissions-funded against zero fee revenue (the Bittensor failure mode). PLUME IS A NATIVE GAS TOKEN: its address really is 0x0, there is no ERC-20, and no contract read is attempted — supply comes from CoinGecko. WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) is a real ERC-20 but captures wrapped supply only and is NOT a supply proxy. SUPPLY PRESSURE IS VESTING, NOT INFLATION: 10bn total, 2bn at TGE, ~6.18bn (61.8%) unlocked — total supply stays flat while circulating expands, so read the circulating series, not the delta-total-supply line. RWA is the real story: 280,000+ RWA wallet holders and $645m tokenized (Feb 2026), the largest chain by RWA participants.; ZERO. Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and DefiLlama shows zero fee revenue for the chain. The live staking reward is EMISSIONS-funded — the Bittensor failure mode. Do not re-add archetype 3 without a documented, live revenue-to-staker route. R22 (Jake 2026-11-25): re-read 2026-11-23 — the token docs and the tokenomics post list gas, governance, staking and ecosystem incentives only; the 'being explored' staking page no longer serves (docs/r19_plume_brief.md). Still ZERO.",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+    "to": "A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no buyback, no burn, no fee paid to stakers. Its protocol TVL is the vaults' deposits on every chain (vault_deposits_usd, Plume's own vault API). The staking reward is paid from pre-minted supply, not from revenue. PLUME is the native gas token of Plume's chain: there is no ERC-20 on it, and WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) holds wrapped supply only and is not a supply proxy. Supply is fixed at 10bn. What enters the float is released from it: staking rewards, incentives, airdrop claims and vesting unlocks, read as the outflows (a), (b), (c) and (e).; ZERO. Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and DefiLlama shows zero fee revenue for the chain. The live staking reward is EMISSIONS-funded — the Bittensor failure mode. Do not re-add archetype 3 without a documented, live revenue-to-staker route. R22 (Jake 2026-11-25): re-read 2026-11-23 — the token docs and the tokenomics post list gas, governance, staking and ecosystem incentives only; the 'being explored' staking page no longer serves (docs/r19_plume_brief.md). Still ZERO.",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); Plume's Notes describe it as it is now, a vault business (Jake 2026-12-08, item 7)"
    }
   ],
   "audit|A3 Revenue Buyback|PENDLE still in the OLD vePENDLE contract (deprecated, unmigrated) — NEVER summed into locked_tokens": [
@@ -997,7 +1231,7 @@
     "date": "2026-12-08",
     "from": "<absent>",
     "to": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); 'Programmed?' read 'yes' from a fee split that no source says is contract-enforced (share 0, no programme): not documented, as Ethereum's and Uniswap's read"
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); 'Programmed?' read 'yes' from a fee split that no source says is contract-enforced (share 0, no programme): not documented, as Ethereum's and Uniswap's read. The reader header is 'Programmed (contract-enforced)?' (Jake 2026-12-08 R44 B10-header)"
    }
   ],
   "audit|A3 Revenue Buyback|RETIREMENT ÷ DILUTION (x) = RETIRED buyback ÷ (emissions + unlocks), per covered day — 1.0 is the crossover": [
@@ -1254,6 +1488,14 @@
     "from": "1",
     "to": "3",
     "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed)"
+   }
+  ],
+  "audit|Master|Notes": [
+   {
+    "date": "2026-12-08",
+    "from": "ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEING EXPLORED, not live, and the live staking reward is emissions-funded against zero fee revenue (the Bittensor failure mode). PLUME IS A NATIVE GAS TOKEN: its address really is 0x0, there is no ERC-20, and no contract read is attempted — supply comes from CoinGecko. WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) is a real ERC-20 but captures wrapped supply only and is NOT a supply proxy. SUPPLY PRESSURE IS VESTING, NOT INFLATION: 10bn total, 2bn at TGE, ~6.18bn (61.8%) unlocked — total supply stays flat while circulating expands, so read the circulating series, not the delta-total-supply line. RWA is the real story: 280,000+ RWA wallet holders and $645m tokenized (Feb 2026), the largest chain by RWA participants.",
+    "to": "A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no buyback, no burn, no fee paid to stakers. Its protocol TVL is the vaults' deposits on every chain (vault_deposits_usd, Plume's own vault API). The staking reward is paid from pre-minted supply, not from revenue. PLUME is the native gas token of Plume's chain: there is no ERC-20 on it, and WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) holds wrapped supply only and is not a supply proxy. Supply is fixed at 10bn. What enters the float is released from it: staking rewards, incentives, airdrop claims and vesting unlocks, read as the outflows (a), (b), (c) and (e).",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); Plume's Notes describe it as it is now, a vault business (Jake 2026-12-08, item 7)"
    }
   ],
   "audit|Master|TVL ($) — chain for A1 names, protocol otherwise": [
@@ -2112,12 +2354,12 @@
     "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
    }
   ],
-  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
    {
     "date": "2026-12-08",
     "from": "<absent>",
     "to": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); 'Programmed?' read 'yes' from a fee split that no source says is contract-enforced (share 0, no programme): not documented, as Ethereum's and Uniswap's read"
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); 'Programmed?' read 'yes' from a fee split that no source says is contract-enforced (share 0, no programme): not documented, as Ethereum's and Uniswap's read. The reader header is 'Programmed (contract-enforced)?' (Jake 2026-12-08 R44 B10-header)"
    }
   ],
   "reader|A3 Revenue Buyback|Quarter change: FDV retirement": [
@@ -2380,24 +2622,24 @@
    {
     "date": "2026-12-08",
     "from": "<absent>",
-    "to": "blocked",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+    "to": "blocked until 2026-11-06",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); the key quarter blocked by unequal coverage reads 'blocked until <day>', the day its window lies wholly on held days (Jake 2026-12-08, condition 3; config.KEY_QUARTER_BLOCKED_DATED: Plume only)"
    }
   ],
   "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
    {
     "date": "2026-12-08",
     "from": "<absent>",
-    "to": "blocked",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+    "to": "blocked until 2027-02-04",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); the key quarter blocked by unequal coverage reads 'blocked until <day>', the day its window lies wholly on held days (Jake 2026-12-08, condition 3; config.KEY_QUARTER_BLOCKED_DATED: Plume only)"
    }
   ],
   "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
    {
     "date": "2026-12-08",
     "from": "<absent>",
-    "to": "blocked",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+    "to": "blocked until 2027-05-05",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); the key quarter blocked by unequal coverage reads 'blocked until <day>', the day its window lies wholly on held days (Jake 2026-12-08, condition 3; config.KEY_QUARTER_BLOCKED_DATED: Plume only)"
    }
   ],
   "reader|A3 Revenue Buyback|Token": [
@@ -2534,6 +2776,78 @@
     "from": "over 90D: Price +112% · Market cap +135% · Fees +137% · TVL -77% · Circulating supply +11% · ",
     "to": "over 90D: Price +112% · Market cap +135% · Fees +137% · TVL +57% · Circulating supply +11% · ",
     "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); a declared handover (R44_PLUME_TVL_HANDOVER): Plume's TVL cells read its Nest vault deposits (vault_deposits_usd via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]), no longer the chain's TVL (tvl_usd)"
+   }
+  ]
+ },
+ "Pyth": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Sky": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "Uniswap": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — not documented (no fee split on file says whether it is contract-enforced)",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ]
+ },
+ "World Mobile": {
+  "reader|A3 Revenue Buyback|Programmed (contract-enforced)?": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "no",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Programmed or discretionary": [
+   {
+    "date": "2026-12-08",
+    "from": "no",
+    "to": "<absent>",
+    "why": "Jake 2026-12-08 R44 B10-header: the reader's A3 header 'Programmed or discretionary' is reworded 'Programmed (contract-enforced)?' so the yes / no answer reads correctly. A label only: the cell keeps its value under the new header"
    }
   ]
  }
