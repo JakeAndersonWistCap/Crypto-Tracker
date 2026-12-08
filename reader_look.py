@@ -120,7 +120,8 @@ def _style_cells(ws, out: dict) -> None:
             cell.border = box
             if cell.fill.fill_type is None and rowset[r] % 2 == 1:
                 cell.fill = zebra
-            if isinstance(cell.value, str) and cell.value in reader.CODES:
+            if isinstance(cell.value, str) and (cell.value in reader.CODES
+                                                or cell.value.startswith(reader.BLOCKED_UNTIL)):   # R44: dated code
                 cell.font = _font(cell.font, italic=True, color=GREY)
                 cell.alignment = Alignment(horizontal="center", vertical=cell.alignment.vertical,
                                            wrap_text=cell.alignment.wrap_text)

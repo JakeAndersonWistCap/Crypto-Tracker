@@ -1746,8 +1746,10 @@ class DefiLlama:
                 f"({rows_s[-1][0]:%Y-%m-%d}) — weekly RWA turn complete", TIER)
 
     def rwa(self, projects: list[dict], window_days, out):
+        # R44 lane PL: the tags the project's SERIES are read under (metric_archetypes, config.apply_archetypes_r20: a
+        # re-tag moves no series). Plume left A1 for A3 (Jake 2026-12-08) and keeps its chain's RWA series.
         wanted = {p["defillama_chain"]: p["name"] for p in projects
-                  if p.get("defillama_chain") and 1 in p["archetypes"]}
+                  if p.get("defillama_chain") and 1 in (p.get("metric_archetypes") or p["archetypes"])}
         if not wanted:
             return
         # ONCE A DAY (2026-09-28): /protocols plus one full-history /protocol/{slug} per RWA
@@ -1902,7 +1904,8 @@ class DefiLlama:
         # R30: only part="all" (an unbounded read) still does it here; the daily run has it in tier defillama_rwa.
         rwa_after = True
         if self.part == "all":
-            wanted = [p for p in projects if p.get("defillama_chain") and 1 in p["archetypes"]]
+            wanted = [p for p in projects if p.get("defillama_chain")
+                      and 1 in (p.get("metric_archetypes") or p["archetypes"])]     # R44 lane PL, as rwa()
             if wanted and all(self._stored(p["name"], "rwa_defillama_usd") for p in wanted):
                 self.rwa(projects, window_days, out)
                 rwa_after = False

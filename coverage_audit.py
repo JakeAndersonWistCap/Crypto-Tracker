@@ -165,6 +165,10 @@ def audit(wb, trajectory_rows: list[dict] | None = None, flows_rows: list[dict] 
                 else:
                     reads = _refs(wb, raw)
                     ins = set(con.get("inputs") or ())
+                    # R44 lane PL: a project's declared definition of an input (config.METRIC_ALIASES, G13 2: Plume's
+                    # protocol TVL is its vault deposits, its unlock leg its outflow (e)) is that input for its row
+                    import config                                   # noqa: PLC0415
+                    ins |= {config.metric_alias(str(proj), i) for i in ins}
                     if not ins or not reads:
                         match = "yes — " + ("no inputs declared" if not ins else "reads no Data series")
                     elif _matches(reads, ins):

@@ -111,7 +111,9 @@ def test_p1_2_a_value_cell_is_a_number_or_one_short_code(built):
             if isinstance(v, (int, float)):
                 continue
             # R20: "history filling - forms on <date>" is the code with its forming day (was: v in CODES)
-            assert v in CODES or v.startswith("history filling - "), (tab, c.coordinate, h, v)
+            # R44 lane PL (Jake 2026-12-08): "blocked until <date>" is the code with the day it clears (Plume's key
+            # quarters, config.KEY_QUARTER_BLOCKED_DATED). Was: v in CODES or history filling only
+            assert v in CODES or v.startswith(("history filling - ", reader.BLOCKED_UNTIL)), (tab, c.coordinate, h, v)
             assert c.comment is not None and c.comment.text, (tab, c.coordinate)
             # P4-Q8: the reader carries the look - a code is grey italic centred (P2g-4), not its P1 colour
             assert c.font.color.rgb.endswith(reader_look.GREY) and c.font.i, (tab, c.coordinate)

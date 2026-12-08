@@ -30,6 +30,8 @@ JAKE_TAGS = {   # Jake's list, primary first
     "Ethereum": [1, 3, 4], "Near": [1, 3, 4], "Chainlink": [2, 3], "Aethir": [2, 3, 4], "GEODNET": [2, 3, 4],
     "Hyperliquid": [3, 1, 4], "Sky": [3, 4], "Aerodrome": [3, 4], "Pendle": [3], "Maple": [3], "Fluid": [3],
     "Ether.fi": [3], "Uniswap": [4, 3], "Morpho": [3],
+    # R44 lane PL (Jake 2026-12-08): Plume moved to A3. Was: not on the list (it kept its own tags, [1])
+    "Plume": [3],
 }
 
 
@@ -80,7 +82,10 @@ def test_projects_not_on_the_list_keep_their_tags():
             assert p["archetypes"] == [2]    # not exist (was [2, 3])
         elif p["name"] not in JAKE_TAGS:
             assert p["archetypes"] == config.ARCHETYPES_BEFORE_R20[p["name"]], p["name"]
-    assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [1]                  # R22: active again, tags unchanged
+    # R44 lane PL (Jake 2026-12-08): Plume moved to A3 "vault revenue not reaching holders"; its series stay on the old
+    # tag (metric_archetypes). Was: == [1] (R22: active again, tags unchanged)
+    assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [3]
+    assert config.PROJECT_BY_NAME["Plume"]["metric_archetypes"] == [1]
     assert config.PROJECT_BY_NAME["World Mobile"]["archetypes"] == [2, 3]        # tags unchanged
     assert reader.parked_reason("World Mobile") == ""     # R37 / R38b (Jake 2026-11-30): unparked, READY
     assert 1 not in config.PROJECT_BY_NAME["Chainlink"]["archetypes"] and 1 in config.ARCHETYPE_OFF["Chainlink"]
@@ -131,7 +136,9 @@ def test_the_status_labels():
                                        "Ether.fi": {3: "not executing since 1 Apr"}, "Morpho": {3: "off"},
                                        # R22 (Jake 2026-11-25, Aave on-chain first): ARFC pause effective 19 Apr 2026;
                                        # the label clears itself when a buy is stored (config.STATUS_CLEARS_ON_BUYS)
-                                       "Aave": {3: "paused since 19 Apr 2026"}}
+                                       "Aave": {3: "paused since 19 Apr 2026"},
+                                       # R44 lane PL (Jake 2026-12-08). Was: Plume not labelled (it was on A1)
+                                       "Plume": {3: "vault revenue not reaching holders"}}
     assert config.archetype_status("Fluid", 3).startswith("paused") and config.archetype_status("Morpho", 3) == "off"
     assert config.archetype_status("Maple", 3) == "" and config.archetype_status("Fluid", 4) == ""
 

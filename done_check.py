@@ -262,6 +262,8 @@ def judge_cell(project, tab, header, cell, value, asof, awb, is_rank=False, key_
     if not isinstance(value, str) or value.strip().upper() in _ERRORS or value.startswith("#ERROR"):    # an Excel error (xlcalc.XLError) or bool
         return out + [Blocker(tab, header, "error", f"evaluates to {value!r}", "error")]
     code = value.strip().lower()
+    if code.startswith(reader.BLOCKED_UNTIL):        # R44 lane PL: "blocked until <day>" is the code "blocked"
+        code = "blocked"
     if code.startswith(HISTORY_FILLING_PREFIX):
         # R20: the label is honoured only while its own reason still qualifies on THIS as-of day (the guards)
         d = reader.history_filling(comment, asof)

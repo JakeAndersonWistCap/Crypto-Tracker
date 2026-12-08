@@ -52,7 +52,8 @@ def _value(wb, cell):
 
 def _is_code(v) -> bool:
     """R20: "history filling - forms on <date>" is the code 'history filling' with its forming day."""
-    return v in reader.CODES or (isinstance(v, str) and v.startswith("history filling - "))
+    # R44 lane PL: "blocked until <date>" is the code 'blocked' with the day it clears (Plume only)
+    return v in reader.CODES or (isinstance(v, str) and v.startswith(("history filling - ", reader.BLOCKED_UNTIL)))
 
 
 def _heads(ws):
@@ -150,21 +151,32 @@ def test_quarters_the_key_cannot_form_read_its_code_and_reason_never_zero(built)
     # retired ÷ (emissions + unlocks) (was: the key's own column, burned ÷ (emissions + unlocks))
     c = ws.cell(_rows(ws)["Near"], _heads(ws)[f"{OTHER_STEM['A3 Revenue Buyback']}, {reader.TRAJ_LABELS[2]}"])
     assert c.value == "blocked" and "unequal coverage" in c.comment.text
+    # R44 lane PL (Jake 2026-12-08): Plume left A1 for A3 "vault revenue not reaching holders", so it has no A1 row and
+    # its A1 key quarters are gone. Its A3 key's earlier quarters are blocked by unequal coverage and say until when.
+    # Was (the A1 pin, kept below for the record): Plume's A1 key quarters read their own reason in every quarter.
+    assert "Plume" not in _rows(wb["A1 Infrastructure"])
+    ws3 = wb["A3 Revenue Buyback"]
+    for i, lab in enumerate(reader.TRAJ_LABELS[1:], start=1):
+        c = ws3.cell(_rows(ws3)["Plume"], _heads(ws3)[f"{KEY_STEM['A3 Revenue Buyback']}, {lab}"])
+        # R44 (Jake 2026-12-08, condition 3): the value carries the date. Was: c.value == "blocked"
+        want = {1: "2026-11-06", 2: "2027-02-04", 3: "2027-05-05"}[i]
+        assert c.value == f"blocked until {want}" and "unequal coverage" in c.comment.text \
+            and f"from the as-of {want}" in c.comment.text, (lab, c.value, c.comment.text)
     # Plume's A1 key (settlement held from 2026-05-01): the key's own reason in every quarter — two years of history
     # wanting while the quarter's end is held, the quarter's end itself not held before that
-    ws = wb["A1 Infrastructure"]
-    for i, lab in enumerate(reader.TRAJ_LABELS):
-        c = ws.cell(_rows(ws)["Plume"], _heads(ws)[f"{KEY_STEM['A1 Infrastructure']}, {lab}"])
-        # R42c (Jake's live Plume re-dump, read to 2026-12-03): the quarter ending 180 days back (2026-06-06) is held, so
-        # it too wants two years of history; only the oldest (2026-03-08) wants the quarter's end (was: i < 2)
-        want = "two years of history" if i < 3 else "the quarter's end"
-        # R20.A7: the latest quarter waits only on old history, so it reads "history filling - forms on <date>" (was
-        # "n/a" in every quarter); the reason is unchanged
-        # R42c lane PH / Jake's live Plume re-dumps (asof_exempt, read to 2026-12-03): the P2P leg is read on the organic
-        # window from 2026-04-01 (FROZEN_REVISABLE["Plume"], R42c), so the 365-day sum is held from 2026-04-30 and the key
-        # forms on 2027-04-30 (was: "held from 2026-05-01", the 2026-10-13 dump's P2P read from 2026-04-02)
-        assert (c.value == "n/a" or (i == 0 and str(c.value).startswith("history filling - "))) \
-            and want in c.comment.text and "held from 2026-04-30" in c.comment.text, (lab, c.value, c.comment.text)
+    # ws = wb["A1 Infrastructure"]
+    # for i, lab in enumerate(reader.TRAJ_LABELS):
+    #     c = ws.cell(_rows(ws)["Plume"], _heads(ws)[f"{KEY_STEM['A1 Infrastructure']}, {lab}"])
+    #     # R42c (Jake's live Plume re-dump, read to 2026-12-03): the quarter ending 180 days back (2026-06-06) is held, so
+    #     # it too wants two years of history; only the oldest (2026-03-08) wants the quarter's end (was: i < 2)
+    #     want = "two years of history" if i < 3 else "the quarter's end"
+    #     # R20.A7: the latest quarter waits only on old history, so it reads "history filling - forms on <date>" (was
+    #     # "n/a" in every quarter); the reason is unchanged
+    #     # R42c lane PH / Jake's live Plume re-dumps (asof_exempt, read to 2026-12-03): the P2P leg is read on the organic
+    #     # window from 2026-04-01 (FROZEN_REVISABLE["Plume"], R42c), so the 365-day sum is held from 2026-04-30 and the key
+    #     # forms on 2027-04-30 (was: "held from 2026-05-01", the 2026-10-13 dump's P2P read from 2026-04-02)
+    #     assert (c.value == "n/a" or (i == 0 and str(c.value).startswith("history filling - "))) \
+    #         and want in c.comment.text and "held from 2026-04-30" in c.comment.text, (lab, c.value, c.comment.text)
 
 
 # ---- A1: the key's own function, its end moved back (no build) ----------------------------------------------------

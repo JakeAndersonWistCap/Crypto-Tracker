@@ -43921,8 +43921,10 @@ UNLOCK_STOCKS["Aerodrome"] = ()        # R9.3: no vesting schedule in the docs �
 
 def has_unlock_leg(project_name: str) -> bool:
     """R9.3: the project's unlock series forms — from its vesting / release stocks, or as a DECLARED zero (no schedule in
-    its docs: UNLOCK_DECLARED_ZERO). A genuine zero reads 0, never blank."""
-    return bool(unlock_stock_metrics(project_name)) or project_name in UNLOCK_DECLARED_ZERO
+    its docs: UNLOCK_DECLARED_ZERO). A genuine zero reads 0, never blank. R44 lane PL: or the project declares its own
+    unlock series (METRIC_ALIASES, the one-definition rule: Plume's unlock leg is its outflow (e), no wallet set)."""
+    return (bool(unlock_stock_metrics(project_name)) or project_name in UNLOCK_DECLARED_ZERO
+            or metric_alias(project_name, "unlock_release_tokens") != "unlock_release_tokens")
 # R9.3: Aerodrome's unlock series changed its measuring point by decision — the falls of the filing wallets' stock
 # (the old non-circulating set) -> the declared zero (no vesting schedule; nothing out of circulating). A declared handover.
 PROJECT_BY_NAME["Aerodrome"].setdefault("series_handover", {})["unlock_release_tokens"] = {
@@ -58741,3 +58743,103 @@ def float_outside_cap(project_name: str) -> tuple:
     """R44 A2-float: the stored lock and wallet series whose sum caps the part of the gap taken off the float's components
     (what of our components the industry figure provably leaves out); () = no cap (the whole gap, as R43 CS)."""
     return tuple((INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("outside_cap") or ())
+
+# =====================================================================================================================
+# ROUND 44 — LANE PL: PLUME OFF A1, ONTO A3 "vault revenue not reaching holders" (Jake 2026-12-08, R44 B10)
+# =====================================================================================================================
+# The R43 lane OS prototype (docs/r43_lane_os.md section 5), committed. Jake 2026-12-07: Plume is no longer a chain
+# business. Jake 2026-12-08: "Move Plume to A3 'vault revenue not reaching holders', and remove its FROZEN_REVISABLE
+# entry". The hooks are Morpho's "fee switch off": the tag, a status label beside the key (the key reads 0 with the
+# label and is never ranked), and its reason. apply_archetypes_r20 keeps metric_archetypes at the old tags, so no series
+# is dropped. docs/r44_lane_pl.md has the cells before and after.
+ARCHETYPES_R20["Plume"] = [3]
+ARCHETYPES_NO_CHANGE_R20.pop("Plume", None)
+ARCHETYPE_STATUS["Plume"] = {3: "vault revenue not reaching holders"}
+ARCHETYPE_STATUS_WHY[("Plume", 3)] = (
+    "Plume is no longer a chain business (Jake 2026-12-07; moved to A3 Jake 2026-12-08): its revenue is the Nest "
+    "vaults' fees, and none of it reaches PLUME holders (no buyback, no burn, no fee paid to stakers)")
+# The A1 key's revisable window is moot once Plume is off A1. Left in, its Summary pattern would let the A3 key and rank
+# move without a declaration until 2027-05-31 (Jake 2026-12-08: remove it).
+FROZEN_REVISABLE.pop("Plume", None)
+apply_archetypes_r20()
+# PLUME'S PROTOCOL TVL = ITS STORED VAULT DEPOSITS (Jake 2026-12-08: "wire Plume's stored vault_deposits_usd as its
+# protocol TVL so Master and Business don't go blank"). Off A1, Master's TVL column reads protocol_tvl_usd (G11 C4:
+# chain TVL for A1 chains, protocol TVL otherwise), and Plume has no DefiLlama protocol listing. The route is the one
+# definition per project rule (G13 2, METRIC_ALIASES): every cell of Plume's row that reads protocol_tvl_usd reads
+# vault_deposits_usd, the series already stored and shown as Business slot 1. No new reader.
+METRIC_ALIASES[("Plume", "protocol_tvl_usd")] = "vault_deposits_usd"
+# A DECLARED HANDOVER of the TVL cells' measuring point. Before, Plume's TVL cells read the chain's TVL (tvl_usd,
+# DefiLlama's chain "Plume Mainnet", $583,463 at the 2026-10-13 as-of). From R44 they read the Nest vault deposits on
+# every chain (vault_deposits_usd, api.nest.credit). A different quantity, not a restatement: the chain series stays
+# stored and shown on A1-style cells where Plume keeps them (metric_archetypes [1]); no row is rewritten.
+R44_PLUME_TVL_HANDOVER = {
+    "cells": ("Master TVL ($) and its Trend; Business TVL and its change cells; Summary 'What changed' TVL"),
+    "from": "tvl_usd — DefiLlama chain TVL of 'Plume Mainnet' (defillama_chain), the cells' series while Plume was A1",
+    "to": "vault_deposits_usd — Plume's own vault API (api.nest.credit/v1/vaults/stats totalTvl, history from "
+          "/v1/vaults/tvl-history), via METRIC_ALIASES[('Plume', 'protocol_tvl_usd')]",
+    "composition_change": "the DeFi deposited in apps on Plume's chain -> the deposits in Plume's own Nest vaults on "
+                          "every chain their shares are issued on; a vault holding another vault's shares is counted in "
+                          "both (R42b)",
+    "declared": "2026-12-08", "decided": "Jake 2026-12-08 (R44 B10)", "doc": "docs/r44_lane_pl.md"}
+PROJECT_BY_NAME["Plume"].setdefault("metric_labels", {})["protocol_tvl_usd"] = (
+    "Protocol TVL — Plume's Nest vault deposits on every chain (vault_deposits_usd, Plume's own vault API). A declared "
+    "handover (Jake 2026-12-08, R44): until Plume left A1 this cell read the chain's TVL (DefiLlama 'Plume Mainnet')")
+# PLUME'S A3 EMISSIONS AND UNLOCKS = ITS WIRED OUTFLOWS (Jake 2026-12-08: the A3 emissions and unlocks cells read "by
+# design" though Plume's outflow categories (a) and (e) are wired). They read "by design" because the A3 tab's emissions
+# default to emissions_tokens (not carried for Plume, and its fixed supply declares it 0) and its unlock leg is the fall
+# of a non-circulating wallet set (Plume declares none). Plume's supply is pre-minted: everything that enters its float
+# is a release from the 10bn, already measured as its outflows. So, on the existing hooks:
+#   - emissions (ABSORPTION_EMISSIONS, the Aerodrome hook): the outflows paid as rewards and incentives, (a) staking
+#     rewards + (b) Merkl incentives + (c) the points airdrops' claims — as Pendle's, Morpho's and Fluid's A3 emissions
+#     are their incentive emissions (b), and Sky's its (c);
+#   - unlocks (METRIC_ALIASES): outflow (e), the insider and ecosystem / foundation releases.
+# A3's TOTAL DILUTION (emissions + unlocks) is then (a)+(b)+(c)+(e) ÷ free float: the outflows Summary's total dilution
+# sums ((d) and (f) are not declared for Plume), on the same series. Before, A3 read n/a beside Summary's 0.372.
+ABSORPTION_EMISSIONS["Plume"] = ("emissions_claimed_tokens", "merkl_campaigns_plume_tokens", "plume_airdrop_claims_tokens")
+METRIC_ALIASES[("Plume", "unlock_release_tokens")] = "outflow_e_tokens"
+# PLUME'S "PROGRAMMED?" (Jake 2026-12-08: A3 "Programmed or discretionary" read "yes"). The yes came from Plume's fee_split
+# (2026-09-14) carrying programmed: True beside a 0.0 share with status n/a. No source says any split is contract-enforced:
+# Plume's docs describe revenue sharing as being explored, and there is no programme to enforce (no buyback, no burn, no
+# fee to stakers). Unknown is never guessed, so it reads as Ethereum's and Uniswap's do where nothing documents it.
+PROJECT_BY_NAME["Plume"]["fee_split"]["programmed"] = None
+# PLUME'S BUYBACK DESTINATION: a bare "n/a" on its new A3 row (the coverage audit's BLANK-UNEXPLAINED, as Morpho's in R20).
+# It now says why, the reason its "Buyback status" cell already reads. Text only: no figure moves.
+ATTRIBUTE_TEXT[("Plume", "buyback_destination")] = "n/a — no buyback programme declared: no Plume revenue reaches holders"
+# A PAST KEY QUARTER BLOCKED UNTIL A DAY: the cell itself reads "blocked until <day>" (Jake 2026-12-08, condition 3),
+# for the projects listed here only (reader._put_key_quarter). Every other project's cell keeps the code "blocked" with
+# the day in its comment: the same rule would move the value cells of Sky, Aave, Pyth, World Mobile and Aethir (frozen),
+# which Jake has not approved.
+KEY_QUARTER_BLOCKED_DATED = ("Plume",)
+# PLUME'S NOTES (Jake 2026-12-08, item 7): Plume as it is now, a vault business. The audit's Notes cells (Master, A3)
+# read this text.
+PROJECT_BY_NAME["Plume"]["notes"] = (
+    "A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no "
+    "buyback, no burn, no fee paid to stakers. Its protocol TVL is the vaults' deposits on every chain "
+    "(vault_deposits_usd, Plume's own vault API). The staking reward is paid from pre-minted supply, not from revenue. "
+    "PLUME is the native gas token of Plume's chain: there is no ERC-20 on it, and WPLUME "
+    "(0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) holds wrapped supply only and is not a supply proxy. Supply is fixed "
+    "at 10bn. What enters the float is released from it: staking rewards, incentives, airdrop claims and vesting "
+    "unlocks, read as the outflows (a), (b), (c) and (e).")
+
+
+# PLUME'S DECLARED MOVES OF THE ROUND (tests/fixtures/frozen_moves_r44_pl.json; the table: docs/r44_lane_pl.md). One build of
+# the dumps before (ac469c0) and after: Plume 339 -> 370 cells, 318 moves (135 A1 cells gone, 166 A3 cells added, 17
+# changed), each "Jake 2026-12-08 R44 B10". The reader's A3 header "Programmed or discretionary" is reworded
+# "Programmed (contract-enforced)?" (Jake 2026-12-08 R44 B10-header): on each of the 17 other frozen A3 projects the cell
+# keeps its value under the new header, two declared label moves each (34). No other cell moves.
+def _load_r44_pl_moves() -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r44_pl.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R44_PL_MOVES_DECLARED = _load_r44_pl_moves()

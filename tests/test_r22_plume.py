@@ -35,8 +35,12 @@ def test_plume_is_off_hold_and_judged():
     assert "Plume" not in config.ARCHETYPES_NO_CHANGE_R20
     assert config.ARCHETYPES_NO_CHANGE_R20.get("World Mobile") == "parked"
     assert reader.parked_reason("Plume") == "" and "Plume" not in config.CREDIBILITY_PARKED
-    assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [1]          # token utility unchanged: A1 only
-    assert "Plume" not in config.FROZEN_PROJECTS                         # not frozen this round
+    # R44 lane PL (Jake 2026-12-08): Plume moved to A3 "vault revenue not reaching holders". Was: == [1] (R22: token
+    # utility unchanged, A1 only)
+    assert config.PROJECT_BY_NAME["Plume"]["archetypes"] == [3]
+    assert config.archetype_status("Plume", 3) == "vault revenue not reaching holders"
+    # R42h froze Plume (Jake 2026-12-07). Was: "Plume" not in config.FROZEN_PROJECTS (not frozen in R22)
+    assert "Plume" in config.FROZEN_PROJECTS and "Plume" not in config.FROZEN_REVISABLE
 
 
 def test_no_holder_value_is_a_declared_measured_zero():

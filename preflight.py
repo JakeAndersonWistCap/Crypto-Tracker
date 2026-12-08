@@ -55,7 +55,7 @@ def tier1_plan() -> list[tuple[str, str, str]]:
         if p.get("defillama_chain"):
             out.append((name, "tvl_usd", f"DefiLlama /v2/historicalChainTvl/{p['defillama_chain']}"))
             out.append((name, "stablecoin_supply_usd", f"DefiLlama /stablecoincharts/{p['defillama_chain']}"))
-            if 1 in p["archetypes"]:
+            if 1 in (p.get("metric_archetypes") or p["archetypes"]):     # R44 lane PL: as fetch/llama.rwa
                 out.append((name, "rwa_defillama_usd", "DefiLlama RWA category, aggregated per chain"))
         sched = p.get("issuance_schedule") or {}
         if sched.get("steps"):
