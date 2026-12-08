@@ -58169,3 +58169,27 @@ for _g, _per in _R44CS2_MOVES.items():
     for _p, _cells in _per.items():
         for _k, _to in _cells.items():
             declare_later_move(_p, _k, _to, _R44CS2_WHY[_g], _R44CS2_DATE)
+
+
+# =====================================================================================================================
+# R44 lane CS2, A2-float (Jake 2026-12-08 R44 A2-float): AERODROME'S FLOAT — ONLY THE MEASURED LOCKS AND RESERVE COME OFF
+# AS "OUTSIDE". The gap (our own view − CoinGecko's circulating) holds more than our off-float components on the new
+# token: the migration reserves' unswapped tokens and CoinGecko's stale total (297.05M on 2026-11-17) are in the gap but
+# in none of our components. Taking the whole gap off the components zeroed the issuer's liquid AERO, which IS inside
+# CoinGecko's figure (37.81M on 2026-11-17), so the float read 37.81M too high. Now the part of the gap taken off the
+# components is capped at what of our components CoinGecko provably leaves out, from the lock and wallet sums already
+# measured: every veAERO / sAERO lock (ve_locked_supply_tokens = the lock component plus the issuer stakes,
+# filing_managed_lock_tokens, inside the issuer component). The issuer component holds no reserve (aero_issuer_held_tokens
+# is the wallets' liquid AERO less the unclaimed Velodrome allocation), so nothing else of it is outside CoinGecko's
+# figure. The rest of the gap is not a float component and comes off nothing.
+# Jake's three tests: (a) the float never exceeds CoinGecko's circulating (every component stays >= 0); (b) nothing
+# CoinGecko leaves out is subtracted again (the cap is taken off first, lock then issuer); (c) only stored lock and
+# wallet reads (no CoinGecko total, no reserve split).
+INDUSTRY_CIRCULATING["switched"]["Aerodrome"]["outside_cap"] = ("ve_locked_supply_tokens",)
+INDUSTRY_CIRCULATING["switched"]["Aerodrome"]["outside_cap_why"] = "Jake 2026-12-08 R44 A2-float"
+
+
+def float_outside_cap(project_name: str) -> tuple:
+    """R44 A2-float: the stored lock and wallet series whose sum caps the part of the gap taken off the float's components
+    (what of our components the industry figure provably leaves out); () = no cap (the whole gap, as R43 CS)."""
+    return tuple((INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("outside_cap") or ())

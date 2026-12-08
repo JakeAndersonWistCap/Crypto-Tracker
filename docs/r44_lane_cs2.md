@@ -8,7 +8,7 @@ The frozen moves are declared in config, so `python project_freeze.py --compare 
 
 1. **A1, the rule.** The rule as built is approved. `config.INDUSTRY_CIRCULATING["decided"]` cites R44 A1. The `series_handover` declarations on `circulating_supply_used` and `market_cap_usd` now cite "approved Jake 2026-12-08 R44 A1" and are dated 2026-12-08. The frozen moves are declared with `declare_later_move` in the R44 CS2 block at the end of `config.py`, each with a why that starts "R44 lane CS2" and cites the item.
 2. **A2, GEODNET.** The split stands: our own view to 2026-10-29, CoinGecko from 2026-10-30. No GEODNET frozen cell moves, because its dump stops on 2026-10-13.
-3. **A3, Aerodrome's float.** Checked against the reads we hold. The sums are in their own section below. No code change.
+3. **A3, Aerodrome's float.** Checked against the reads we hold. The sums are in their own section below. The float on the new token was 37.81M too high. It is fixed under "A2-float" below (Jake 2026-12-08 R44 A2-float).
 4. **A4, Aerodrome dilution.** The issuer wallets' spending is now outflow (d), `issuer_spend_release_tokens`. It mirrors Uniswap's growth budget. Details below.
 5. **A5, our own view where it stays.** Confirmed in the code. The net supply change (`_circulating_change_views`) and the token-flow statement (`flow_statements`) read `circulating_supply_own_view` through `_supply_accounting_circ`. The lock rate and the whole-token yields divide by our own view through `_circ_own_view`. None of these cells moved on the 20 frozen projects.
 6. **A6, Aave.** Aave is in `config.INDUSTRY_CIRCULATING["switched"]` with the same handover declaration. Its market cap reads $1,487,732,080 at the dump's as-of (2026-12-02), down from $1,541,181,270. FDV stays $1,541,181,270. So market cap no longer equals FDV.
@@ -92,7 +92,50 @@ The float then reads CoinGecko's whole 724.17M. On the rule it should be 724.17M
 The float is 37.81M too high, 5.5%, on Jake's store from the merger on.
 The fixture dumps stop before the merger, so no frozen cell shows it.
 
-A fix needs a decision, so it is not made here. One way is to name the reserves as a part of the gap that is not a float component, so only the rest of the gap comes off the components. That reads the reserve and legacy-lock series we already store. An alternative is to put Aerodrome's issuer component last and never take the gap off it on the new token, because CoinGecko's formula leaves no issuer stock out.
+A fix needed a decision. Jake approved one on 2026-12-08; see the next section. One way is to name the reserves as a part of the gap that is not a float component, so only the rest of the gap comes off the components. That reads the reserve and legacy-lock series we already store. An alternative is to put Aerodrome's issuer component last and never take the gap off it on the new token, because CoinGecko's formula leaves no issuer stock out.
+
+## A2-float: the fix (Jake 2026-12-08 R44 A2-float)
+
+**Option taken: option 1**, which names the part of the gap that is not a float component. It is built from the component side. The part of the gap taken off our components is capped at the components CoinGecko provably leaves out. For Aerodrome that is every veAERO / sAERO lock, read as `ve_locked_supply_tokens`. Our lock component is `ve_locked_supply_tokens` less the issuer stakes. Our issuer component holds the issuer stakes, `filing_managed_lock_tokens`. So the cap is the vote-locked part of both components.
+
+The rest of the gap is not a float component and comes off nothing. On 2026-11-17 that rest is 297.05M: the reserves' unswapped tokens and CoinGecko's stale total.
+
+The cap does not name the reserves. Naming them would need the legacy-lock split and CoinGecko's own total, and CoinGecko's total is not a lock or wallet sum. The cap reaches the same float from one stored lock read.
+
+The code:
+
+- `config.INDUSTRY_CIRCULATING["switched"]["Aerodrome"]["outside_cap"] = ("ve_locked_supply_tokens",)`, read through `config.float_outside_cap`.
+- In `free_float.views`: the part taken off is min(our own view − CoinGecko, the cap), lock first, then issuer.
+- A day without the lock read holds no float (unknown, never 0).
+- No other project declares a cap, so every other float is unchanged.
+- The tests are in `tests/test_r44_aero_float.py`.
+
+**Option 2 fails test (b).** Option 2 never took the gap off the issuer component on the new token. But that component holds the issuer's 503,094,190.55 sAERO, and CoinGecko already leaves that stake out. Option 2 would have taken it off a second time: the float would read about 183M.
+
+How option 1 passes Jake's three tests:
+
+- **(a) The float is never above CoinGecko's circulating.** The float is CoinGecko's figure less components that never go below 0.
+- **(b) Nothing CoinGecko already leaves out is subtracted a second time.** The cap is taken off first, and in full where the gap allows. So every lock in our components is offset. On 2026-11-17 all 1,078,003,471.89 of sAERO is offset, the issuer's stakes among it. What still comes off is the issuer's liquid AERO, 37,810,154.01, plus the buyer Safe's liquid AERO. Both are inside CoinGecko's figure. The issuer component holds no reserve: `aero_issuer_held_tokens` is `noncirculating_holding_tokens` less `aero_velo_reserve_tokens`.
+- **(c) Only lock and wallet sums already measured.** The only new input is `ve_locked_supply_tokens`. It is already stored, and the lock component already reads it. There is no CoinGecko total and no reserve split.
+
+The float is now 686,356,395.92 on 2026-11-17, from `config.AERO_RULE_READ`. It was 724,166,549.93: 37.81M lower, as A3 found.
+
+### Aerodrome at its dump date, 2026-10-13 (fixture dump)
+
+The gap, 997,448,542.80, is under the cap, `ve_locked_supply_tokens` 1,058,042,675.72. So nothing changes on the dump.
+
+| Figure | Value | Moved? |
+|---|---|---|
+| Free float | 903,043,091 | No |
+| Free-float market cap | $813,313,211 (the float × the spot price, market cap $900,813,601 ÷ circulating 1,000,197,080 = $0.90064) | No |
+| Lock rate | 0.307244525 ((1,058,042,675.72 − 444,276,994.97) ÷ our own view 1,997,645,621.87) | No; the lock rate reads our own view (A5) |
+
+`python project_freeze.py --compare all` reads 0 undeclared on all 20 frozen projects, so the fix moves no frozen cell. No move needed declaring: the fixture dumps stop before the merger, and on every dump day the gap is under the cap.
+
+### 2026-12-07 on Jake's store
+
+The store here holds no lock or wallet read after 2026-11-17, so the 12-07 figures are not worked out here. The read-only block in `docs/r44_laptop_block_cs2.md` prints the free float, its market cap and the lock rate on Jake's store for 2026-12-07. It prints both the old (R43) and the new (R44) float.
+
 
 ## Frozen cells that move, per project
 
@@ -256,6 +299,16 @@ OriginTrail's free float differs between the two columns by an earlier declared 
 | World Mobile | 2026-12-02 | $30.7M → $30.7M | 851.9M → 851.9M | $13.1M → $13.1M | n/a → n/a | n/a → n/a |
 
 ## Checks run
+
+### After the A2-float fix
+
+- `python project_freeze.py --compare all`: 0 undeclared on all 20 frozen projects. The fix moves no frozen cell, so nothing new is declared.
+- `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations, 0 accepted losses, 0 sanity hits.
+- `python generate_metrics_doc.py --check`: METRICS.md is current.
+- ruff F/E9: 79.
+- `tests/test_r44_aero_float.py`, `tests/test_r21b_morpho.py` and `tests/test_r22_morpho.py`: 19 passed.
+
+### The CS2 commit (8fc4f1d)
 
 - `python project_freeze.py --compare all`: 0 undeclared moves on all 20 frozen projects, from one build of the dumps on this commit's code. Before the declarations the same build listed 291 moves on 7 projects: Aave 57, Aerodrome 64, Fluid 18, Maple 35, Morpho 23, Pendle 38, Uniswap 56. All 291 are declared.
 - `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations, 0 accepted losses, 0 sanity hits. The baseline was not rewritten.
