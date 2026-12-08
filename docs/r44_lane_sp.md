@@ -258,8 +258,9 @@ Each version built the reader and the audit file from its own copy of the same s
   This round does not touch it. Sorting that set in config.py would make the order fixed; it is a one-line change in
   the middle of config.py, outside this lane.
 - `credibility roots` before printed one more line than after: the build's own Hyperliquid OPTION C note, which the
-  build prints wherever it runs. After this change that build runs in the primed process, so the note is in the run's
-  log instead (the run's own build prints it too). The report from its first CREDIBILITY line is identical.
+  build prints wherever it runs. After this change that build runs in the primed process. Only the primed process's
+  last line is logged, so its copy of the note does not reach the daily log. The run's own build still prints the note.
+  The report from its first CREDIBILITY line is identical.
 
 ### The frozen projects
 
