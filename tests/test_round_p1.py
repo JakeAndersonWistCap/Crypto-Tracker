@@ -69,7 +69,9 @@ def test_p1_1_the_run_writes_the_reader_and_the_audit_file():
     import token_metrics as tm
     assert tm.WORKBOOK.name == "token_metrics.xlsx" and tm.AUDIT_WORKBOOK.name == "token_metrics_audit.xlsx"
     src = (ROOT / "token_metrics.py").read_text(encoding="utf-8")
-    assert src.count("build_workbook(st, AUDIT_WORKBOOK") == 2 and src.count("reader_path=WORKBOOK") == 2
+    # R44 lane SP (Jake 2026-12-08, speed item 2): a third call, --build-run, builds a rerun's deferred workbook once
+    # (was == 2 and == 2)
+    assert src.count("build_workbook(st, AUDIT_WORKBOOK") == 3 and src.count("reader_path=WORKBOOK") == 3
 
 
 # ================================================================================================== P1-2
@@ -227,10 +229,15 @@ def test_p1_6_each_group_is_ranked_by_its_key_and_the_unmeasured_rank_last(built
         labelled = [x for x in g if x[1] == "unranked" and x[2].startswith("Unranked — ")]
         assert all(x[2].startswith(f"Unranked — {config.archetype_status(x[3], x[4])}:") for x in labelled), labelled
         g = [x for x in g if x not in labelled]
+        # P4-Q5a / R44 (Jake 2026-11-03, 2026-12-08): "no new supply" (A3) and "no emissions" (A2) are measured
+        # answers that rank FIRST, above every number; every other text is unmeasured and sorts last
+        top = (reader.NO_NEW_SUPPLY, reader.NO_EMISSIONS)
+        lead = next((i for i, x in enumerate(g) if x[0] not in top), len(g))
+        assert all(x[0] not in top for x in g[lead:]), "a rank-first key sorts above every number"
         keys = [x[0] for x in g]
         nums = [k for k in keys if isinstance(k, float)]
         assert nums == sorted(nums, reverse=True)
-        first_text = next((i for i, k in enumerate(keys) if not isinstance(k, float)), len(keys))
+        first_text = next((i for i, k in enumerate(keys) if i >= lead and not isinstance(k, float)), len(keys))
         assert [x[1] for x in g[:first_text]] == list(range(1, first_text + 1))
         assert all(not isinstance(k, float) for k in keys[first_text:]), "the unmeasured sort last"
         # P2a A1: no measured key reads "unranked", the reason in the comment
@@ -381,6 +388,8 @@ def test_p2a_a1_no_measured_key_reads_unranked_and_a_parked_project_is_outside_t
         if reader.parked_reason(name):
             assert rank == "parked" and ws.cell(rr, rc).comment.text.startswith("PARKED"), name
             assert ws.cell(rr, 4).fill.fgColor.rgb.endswith("EDEDED"), "a parked row is greyed"
+        elif key in (reader.NO_NEW_SUPPLY, reader.NO_EMISSIONS):   # R44 (Jake 2026-12-08): measured, ranked first
+            assert rank != "unranked", (name, key, rank)
         elif isinstance(key, str) and not key.startswith("="):
             assert rank == "unranked" and "Unranked" in ws.cell(rr, rc).comment.text, (name, key, rank)
     wm = rows.get("World Mobile")      # R37 / R38b (Jake 2026-11-30): unparked — judged and ranked like the rest
