@@ -599,7 +599,9 @@ def test_8a_a_killed_run_gets_its_final_lines_on_the_next_start():
     plan = re.search(r"\$Plan = @\((.*?)\)\n", ps, re.S).group(1)
     plan = re.findall(r'"([^"]+)"', plan)
     steps = re.findall(r'Invoke-Step "([^"]+)"', ps)
-    assert set(plan) == {s for s in steps if s not in ("BigQuery check (after login)", "token_metrics (rerun)")}
+    # R44 SP: "workbook build" runs only when a deferred build got no rerun, like the rerun itself
+    assert set(plan) == {s for s in steps if s not in ("BigQuery check (after login)", "token_metrics (rerun)",
+                                                       "workbook build")}
     assert 'if ($PrevKilled -like "*KILLED*")' in ps
 
 

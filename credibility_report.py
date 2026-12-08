@@ -80,9 +80,22 @@ def read_tab(path: Path, evaluate: bool = True) -> tuple[list, list]:
 # store (metrics.db.credibility.pkl) with the asof it used, keyed by the store's CONTENT (not its mtime), the
 # narrowing, the evaluator and the code; any report run on the same store within EVAL_TTL_H reads that one result.
 # TOKEN_METRICS_FRESH_EVAL=1 forces a new evaluation.
+#
+# R44 SP (Jake 2026-12-08: "don't build anything twice; skip work whose inputs didn't change"): the daily run's tail built
+# the same full workbook (every project, as of today, no run id) three times - here, in history_gaps.py and in
+# export_snapshot.py. The evaluated workbook is now kept in the same cache entry (its bytes, with the headline cells),
+# and those two read it when the entry's key matches theirs (shared_build). THE KEY NAMES EVERY INPUT OF THE BUILD, so a
+# changed input always rebuilds: the store file's bytes (sha256), every code / config / data file of the repo (outputs,
+# logs, caches and the test suite aside; tests/fixtures/*.json are read by config and kept in), the provisional-held file
+# the build reads, the TOKEN_METRICS_* settings and the presence of the read keys, the previous snapshot the continuity
+# guard reads, the narrowing and the evaluator. An entry written while the store moved under the build is not kept.
 EVAL_TTL_H = 12
-_CODE_FILES = ("credibility.py", "config.py", "build_workbook.py", "credibility_report.py", "manual_refs.py",
-               "xlcalc.py")
+# never inputs of a build: its own outputs, logs, caches, the store and the test suite (its fixtures stay in)
+_SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "logs", "snapshots", "exports", "dumps", ".cache", ".venv", "venv",
+              "_scratch", ".claude", "node_modules"}
+_SKIP_FILES = {"token_metrics.xlsx", "token_metrics_audit.xlsx", "coverage_audit.csv", "wiring.json", "scoreboard.json",
+               "sanity_hits.json", "measured_vs_modelled.csv", "reader_column_map.csv"}
+_INPUT_SUFFIXES = {".py", ".json", ".csv", ".yaml", ".yml", ".txt", ".md", ".toml", ".sql", ".cfg", ".ini"}
 
 
 def _today():
@@ -91,33 +104,113 @@ def _today():
 
 
 def _store_fingerprint(db: str) -> str:
-    """The store's content, cheaply: row counts and the newest fetch per table, and the manual rows themselves."""
+    """The store's content: the file's bytes (sha256). Any write to the store changes it."""
     import hashlib
-    import sqlite3
-    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    h = hashlib.sha256()
     try:
-        h = hashlib.sha256()
-        for q in ("SELECT COUNT(*), MAX(fetched_at), SUM(value) FROM metrics",
-                  "SELECT date, project, metric, value, source_note FROM manual_overrides ORDER BY 1, 2, 3",
-                  "SELECT COUNT(*), MAX(ts) FROM run_log", "SELECT COUNT(*) FROM review_queue",
-                  "SELECT COUNT(*) FROM gap_report"):
-            try:
-                h.update(repr(con.execute(q).fetchall()).encode())
-            except sqlite3.Error:
-                h.update(b"-")
-        return h.hexdigest()
-    finally:
-        con.close()
+        with open(db, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                h.update(block)
+    except OSError:
+        h.update(b"-")
+    return h.hexdigest()
+
+
+def _input_files(root: Path) -> list[Path]:
+    """Every file a build can read from the repo: code, config, the hand-kept CSVs and JSONs, SPEC.md (the coverage
+    audit reads it), data/, projects/, and tests/fixtures/*.json (config reads the frozen-move records there)."""
+    import os
+    out = []
+    for d, dirs, files in os.walk(root):
+        rel = Path(d).relative_to(root).parts
+        dirs[:] = sorted(x for x in dirs if x not in _SKIP_DIRS)
+        for f in files:
+            p = Path(d) / f
+            if p.suffix.lower() not in _INPUT_SUFFIXES or f in _SKIP_FILES or f.startswith("metrics.db"):
+                continue
+            if rel[:1] == ("tests",) and not (rel[1:2] == ("fixtures",) and p.suffix == ".json"):
+                continue
+            out.append(p)
+    # read by config.provisional_series() during the build
+    held = Path(os.environ.get("TOKEN_METRICS_LOGCACHE", ".cache/logscan")) / "provisional-held.json"
+    if held.is_file():
+        out.append(held.resolve())
+    return sorted(out)
+
+
+_CODE_FP: dict = {}
 
 
 def _code_fingerprint() -> str:
+    """Every code, config and data input of a build (see above), and the settings that steer one. Taken once per process:
+    a process runs the code it imported, whatever changes on disk after."""
+    if "fp" not in _CODE_FP:
+        _CODE_FP["fp"] = _code_fingerprint_now()
+    return _CODE_FP["fp"]
+
+
+def _code_fingerprint_now() -> str:
     import hashlib
+    import os
     h = hashlib.sha256()
     root = Path(__file__).resolve().parent
-    for f in _CODE_FILES:
-        fp = root / f
-        h.update(fp.read_bytes() if fp.exists() else b"-")
+    for fp in _input_files(root):
+        try:
+            name = str(fp.relative_to(root))
+        except ValueError:
+            name = str(fp)
+        h.update(name.encode() + b"\0")
+        h.update(fp.read_bytes())
+        h.update(b"\0")
+    for k in sorted(os.environ):
+        if k.startswith("TOKEN_METRICS_") and k not in ("TOKEN_METRICS_STORE_LOCK_HELD", "TOKEN_METRICS_FRESH_EVAL"):
+            h.update(f"{k}={os.environ[k]}\0".encode())
+    try:
+        import config                                      # noqa: PLC0415 — the read keys' PRESENCE, never a value
+        h.update(repr([(e[0], bool((os.environ.get(e[0]) or "").strip())) for e in config.ENV_KEYS]).encode())
+    except Exception:  # noqa: BLE001
+        h.update(b"no-config")
     return h.hexdigest()
+
+
+def _previous_snapshot_fingerprint(db: str, asof) -> str:
+    """The snapshot the build's continuity guard reads (only for the real store, as build_workbook does)."""
+    import hashlib
+    if Path(db).resolve() != (Path(__file__).resolve().parent / "metrics.db"):
+        return "-"
+    import export_snapshot as es                           # noqa: PLC0415
+    d = es.SNAPSHOT_DIR
+    cut = str(asof.date())
+    files = sorted(f for f in d.glob("snapshot_*.csv") if f.stem[len("snapshot_"):] <= cut) if d.is_dir() else []
+    return files[-1].name + ":" + hashlib.sha256(files[-1].read_bytes()).hexdigest() if files else "none"
+
+
+def _cache_key(db: str, project, libreoffice: bool, asof, narrow: bool, day=None) -> str:
+    """`day`: the date the evaluation is (or was) made as of, for the previous snapshot it reads - today unless given (a
+    kept evaluation is checked against ITS day, so it still serves after midnight UTC, as before)."""
+    import pandas as pd
+    day = (pd.Timestamp(day).normalize() if day is not None
+           else _today() if asof is None else pd.Timestamp(asof).normalize())
+    return "|".join(str(x) for x in (Path(db).resolve(), _store_fingerprint(db), project if narrow else "*", narrow,
+                                     libreoffice, "" if asof is None else pd.Timestamp(asof).date(),
+                                     _code_fingerprint(), _previous_snapshot_fingerprint(db, day)))
+
+
+def _read_cache(db: str, project, libreoffice: bool, asof, narrow: bool):
+    """The kept evaluation when its key is the key of the same evaluation now (as of its own day), else None."""
+    import pickle
+    import time as _time
+    cache = Path(db + ".credibility.pkl")
+    if not cache.exists():
+        return None
+    try:
+        got = pickle.loads(cache.read_bytes())
+        if _time.time() - got["at"] < EVAL_TTL_H * 3600 and got.get("key") == _cache_key(
+                db, project, libreoffice, asof, narrow, day=got.get("asof")):
+            return got
+    except Exception:  # noqa: BLE001 — an unreadable cache is a cache miss
+        pass
+    return None
 
 
 SANITY: list = []               # (project, rule, detail) from the evaluated build (sanity.py, 2026-10-11)
@@ -136,21 +229,15 @@ def evaluated(project: str | None = None, libreoffice: bool = False, asof=None, 
     if not Path(db).exists():
         print(f"no {db} — run token_metrics.py first")
         return None, None, None, None
-    key = "|".join(str(x) for x in (Path(db).resolve(), _store_fingerprint(db), project if narrow else "*", narrow,
-                                     libreoffice, "" if asof is None else pd.Timestamp(asof).date(),
-                                     _code_fingerprint()))
     cache = Path(db + ".credibility.pkl")
-    fresh = os.environ.get("TOKEN_METRICS_FRESH_EVAL") == "1"
-    if not fresh and cache.exists():
-        try:
-            got = pickle.loads(cache.read_bytes())
-            if got.get("key") == key and _time.time() - got["at"] < EVAL_TTL_H * 3600:
-                CREDIBILITY_ROWS[:] = got["rows"]
-                SANITY[:] = got.get("sanity") or []
-                return got["rows"], got["summary"], got["tab"], got["asof"]
-        except Exception:  # noqa: BLE001 — an unreadable cache is a cache miss
-            pass
+    got = None if os.environ.get("TOKEN_METRICS_FRESH_EVAL") == "1" else _read_cache(db, project, libreoffice, asof,
+                                                                                    narrow)
+    if got is not None:
+        CREDIBILITY_ROWS[:] = got["rows"]
+        SANITY[:] = got.get("sanity") or []
+        return got["rows"], got["summary"], got["tab"], got["asof"]
     used = pd.Timestamp(asof) if asof is not None else _today()
+    key = _cache_key(db, project, libreoffice, asof, narrow, day=used)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "credibility.xlsx"
         st = store_mod.Store(db)
@@ -165,15 +252,50 @@ def evaluated(project: str | None = None, libreoffice: bool = False, asof=None, 
                 raise SystemExit(f"recalculation failed: {a(res['error'])} - run without --libreoffice to evaluate "
                                  f"in Python")
         summary, tab = read_tab(path, evaluate=not libreoffice)
+        # R44 SP: the evaluated workbook itself, for history_gaps.py and export_snapshot.py (shared_build)
+        xlsx = path.read_bytes() if not (libreoffice or narrow) else None
     rows = list(CREDIBILITY_ROWS)
     import build_workbook as _bw
     SANITY[:] = list(_bw.SANITY_HITS)
-    try:
-        cache.write_bytes(pickle.dumps({"key": key, "at": _time.time(), "rows": rows, "summary": summary, "tab": tab,
-                                        "asof": used, "sanity": list(SANITY)}))
-    except Exception:  # noqa: BLE001 — a read-only directory: no cache, same answer
-        pass
+    # A STORE THAT MOVED UNDER THE BUILD IS NOT CACHED (R44 SP): the key is taken again after the build
+    if _cache_key(db, project, libreoffice, asof, narrow, day=used) == key:
+        try:
+            cache.write_bytes(pickle.dumps({"key": key, "at": _time.time(), "rows": rows, "summary": summary,
+                                            "tab": tab, "asof": used, "sanity": list(SANITY), "xlsx": xlsx,
+                                            "headline_cells": list(_bw._HEADLINE_CELLS)}))
+        except Exception:  # noqa: BLE001 — a read-only directory: no cache, same answer
+            pass
     return rows, summary, tab, used
+
+
+def shared_build(asof) -> dict | None:
+    """R44 SP: the daily run's evaluated full build (every project, as of `asof`, no run id) when the cache entry's key
+    is the key of that build NOW and it was built as of `asof`; else None and the caller builds its own. Returns
+    {"xlsx": bytes, "rows", "tab", "headline_cells", "sanity", "asof", ...}. TOKEN_METRICS_FRESH_EVAL=1: always None."""
+    import os
+    import pandas as pd
+    import store as store_mod
+    if os.environ.get("TOKEN_METRICS_FRESH_EVAL") == "1":
+        return None
+    db = str(store_mod.DB_PATH)
+    if not Path(db).exists():
+        return None
+    got = _read_cache(db, None, False, None, False)
+    if got is None or not got.get("xlsx") or pd.Timestamp(got["asof"]).normalize() != pd.Timestamp(asof).normalize():
+        return None
+    return got
+
+
+def prime() -> int:
+    """R44 SP: evaluate the daily run's full build now and keep it (credibility_report.py --prime). token_metrics runs it
+    BESIDE its own build, so the tail's build is ready when the tail starts. Prints one line."""
+    import time as _time
+    t0 = _time.time()
+    rows, _s, _tab, used = evaluated(None)
+    if rows is None:
+        return 1
+    print(f"credibility evaluation primed as of {used.date()}: {len(rows)} row(s) in {_time.time() - t0:.0f}s")
+    return 0
 
 
 def evaluate(project: str | None = None, libreoffice: bool = False, asof=None, narrow: bool = False):
@@ -244,7 +366,11 @@ def main(argv=None) -> int:
     ap.add_argument("--roots", action="store_true", help="only the counts and the root-cause map")
     ap.add_argument("--libreoffice", action="store_true",
                     help="recalculate with LibreOffice instead of evaluating the formulas in Python")
+    ap.add_argument("--prime", action="store_true",
+                    help="only evaluate and keep the evaluation (token_metrics runs it beside its own build)")
     args = ap.parse_args(argv)
+    if args.prime:
+        return prime()
     from build_workbook import CREDIBILITY_ROWS
     _r, summary, rows, _used = evaluated(None, args.libreoffice)
     if summary is None:

@@ -214,8 +214,9 @@ def test_a_every_step_has_a_limit_and_the_worst_case_run_ends_before_the_task_li
     limit_h = int(re.search(r"\[int\]\$LimitHours = (\d+)", REG).group(1))
     # simulate Get-StepLimit with every step running to its limit, the login wait and the rerun pause included
     clock = 0.0
+    # R44 SP: "workbook build" (a deferred build no rerun made) may use the closing steps' reserve, like they do
     order = ["BigQuery check", "LOGIN", "BigQuery check (after login)", "token_metrics", "PAUSE", "token_metrics (rerun)",
-             "NEAR lockups (weekly)", "NEAR stage 1 (November)", *tail]
+             "workbook build", "NEAR lockups (weekly)", "NEAR stage 1 (November)", *tail]
     for s in order:
         if s == "LOGIN":
             clock += login + 1
@@ -225,7 +226,7 @@ def test_a_every_step_has_a_limit_and_the_worst_case_run_ends_before_the_task_li
             if left - pause >= 30:
                 clock += pause
             continue
-        left = budget - clock - (0 if s in tail else reserve)
+        left = budget - clock - (0 if s in tail or s == "workbook build" else reserve)
         lim = int(min(caps[s], left)) if left == left else 0
         if lim >= 1:
             clock += lim + 0.5                                  # + the stop and the 15 s wait after a timeout

@@ -279,6 +279,15 @@ def _build(workbook: str | None):
     import store as store_mod
     asof = pd.Timestamp.now("UTC").tz_localize(None).normalize()
     tmp = Path(tempfile.mkdtemp()) / "history_gaps.xlsx"
+    # R44 SP: the daily run's tail already built and evaluated this very workbook (every project, as of today, no run
+    # id) for the Credibility reports; it is read from that cache entry when every input of the build is unchanged
+    # (credibility_report.shared_build: the store's bytes, the code and config, the settings, the previous snapshot)
+    import credibility_report as cr                        # noqa: PLC0415
+    got = cr.shared_build(asof)
+    if got is not None:
+        tmp.write_bytes(got["xlsx"])
+        print(f"history_gaps: the tail's build of {asof.date()} reused (its inputs are unchanged)")
+        return openpyxl.load_workbook(tmp), asof
     st = store_mod.Store(store_mod.DB_PATH)
     try:
         bw.build_workbook(st, tmp, asof=asof)
