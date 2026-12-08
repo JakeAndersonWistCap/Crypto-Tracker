@@ -1221,11 +1221,13 @@ def restatement_lines(st, frame) -> list[tuple[str, str]]:
     import pandas as pd
     if frame is None or frame.empty:
         return []
-    f = frame[(frame["source"].astype(str) == "defillama") & frame["metric"].isin(config.DEFILLAMA_REREAD_METRICS)]
+    # R44 C11: plus the series named in config.DEFILLAMA_REREAD_SERIES, compared against rows of their own source
+    f = frame[[config.defillama_reread(p, m, s) for p, m, s in
+               zip(frame["project"], frame["metric"], frame["source"].astype(str))]]
     lines = []
-    for (proj, metric), g in f.groupby(["project", "metric"]):
+    for (proj, metric, src), g in f.groupby(["project", "metric", "source"]):
         rows = st.conn.execute("SELECT substr(date, 1, 10), value FROM metrics WHERE project=? AND metric=? AND "
-                               "source='defillama'", (proj, metric)).fetchall()
+                               "source=?", (proj, metric, str(src))).fetchall()
         if not rows:
             continue
         old = pd.Series({pd.Timestamp(d): float(v) for d, v in rows})

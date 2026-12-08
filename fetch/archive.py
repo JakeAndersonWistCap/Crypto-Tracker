@@ -2197,7 +2197,8 @@ def tier_fill_guard(store, frame: pd.DataFrame, owed: dict, window_days, keep_pa
     own = set(keep_pairs or ()) | set(config.FULL_HISTORY_SERIES)
     drop = [i for i, r in zip(cand.index, cand.itertuples(index=False))
             if (r.day_, r.project, r.metric) in have and (r.project, r.metric) not in own
-            and not (str(r.source).startswith("defillama") and r.metric in config.DEFILLAMA_REREAD_METRICS)]
+            and not (str(r.source).startswith("defillama") and r.metric in config.DEFILLAMA_REREAD_METRICS)
+            and not config.defillama_reread(r.project, r.metric, r.source)]
     return frame.drop(index=drop)
 
 

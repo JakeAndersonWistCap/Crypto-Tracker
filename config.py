@@ -57342,3 +57342,20 @@ FROZEN_PROJECTS["Plume"] = {
     "why": "the freeze (Jake 2026-12-07; Plume on its re-dump 8033c71): the full gate on 3ccb55e clean (guard 0 "
            "violations); its 339 cells unchanged by the re-dump; the Archetype key revisable to 2027-05-31"}
 FROZEN_MOVES.setdefault("Plume", {})
+
+
+# R44 C11 (Jake 2026-12-08): NEAR INTENTS AND PERPS ARE RE-READ WHOLE ON EVERY READ, LIKE THE FEE FAMILY (D5-0), so a day
+# DefiLlama restates is written over. They are stored under their slug source (defillama:<slug>), which the fee family's
+# source test (exactly "defillama") does not match, so they are named here by series. fetch.base.window keeps every day
+# the call returns; fetch.archive leaves them to their tier; token_metrics.restatement_lines logs their restatements.
+DEFILLAMA_REREAD_SERIES = frozenset(("Near", m) for m in (
+    "intents_revenue_usd", "intents_fees_usd", "near_perps_revenue_usd", "near_perps_fees_usd"))
+
+
+def defillama_reread(project, metric, source) -> bool:
+    """True for a DefiLlama series the store keeps whole on every read: the fee family from the `defillama` source
+    (DEFILLAMA_REREAD_METRICS), and the series named in DEFILLAMA_REREAD_SERIES from any defillama source."""
+    src = str(source)
+    if src == "defillama" and metric in DEFILLAMA_REREAD_METRICS:
+        return True
+    return (src == "defillama" or src.startswith("defillama:")) and (project, metric) in DEFILLAMA_REREAD_SERIES

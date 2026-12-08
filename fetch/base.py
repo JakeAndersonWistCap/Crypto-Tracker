@@ -1273,8 +1273,9 @@ def window(df: pd.DataFrame, window_days: int | None) -> pd.DataFrame:
         return df
     # D5-0: DEFILLAMA RESTATES OLD DAYS (Fluid's 2026-10-24 double-count fix moved 2025Q4 revenue −9.6%); the fee family
     # keeps every day the call returned, so the store follows the source (config.DEFILLAMA_REREAD_METRICS)
-    if {"metric", "source"} <= set(df.columns) and str(df["source"].iloc[0]) == "defillama" \
-            and df["metric"].iloc[0] in __import__("config").DEFILLAMA_REREAD_METRICS:
+    # R44 C11: and the series named in config.DEFILLAMA_REREAD_SERIES (Near Intents and Perps), whatever their slug source
+    if {"project", "metric", "source"} <= set(df.columns) and __import__("config").defillama_reread(
+            df["project"].iloc[0], df["metric"].iloc[0], df["source"].iloc[0]):
         return df
     if BACKFILL and {"project", "metric"} <= set(df.columns):
         key = (df["project"].iloc[0], df["metric"].iloc[0])

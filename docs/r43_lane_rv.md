@@ -57,3 +57,11 @@ Other DefiLlama series do keep old values. They are trimmed to the 30-day window
 ## Frozen cells
 
 The change is in the fetch path only. It changes no build input, so no frozen cell moves from the code: `python project_freeze.py --compare all` on this branch prints 0 undeclared moves for all 20 frozen projects. The laptop fill will change stored values Jake's next dumps carry: Aave, Aethir, Ether.fi, Pyth, Solana and Fluid revenue and fees to 12-06, Pyth's 12-03, and Near's Intents days. Those reach frozen cells only through a re-dump, which needs Jake's yes.
+
+## R44 C11 (Jake 2026-12-08): Near Intents and Perps re-read whole
+
+Jake said yes. Near's intents_revenue_usd, intents_fees_usd, near_perps_revenue_usd and near_perps_fees_usd are now kept
+whole on every read, like the fee family. They are named in config.DEFILLAMA_REREAD_SERIES, because their source is
+`defillama:<slug>` and the fee family's test matches only `defillama`. A restated day is written over on the next read,
+and token_metrics.restatement_lines logs each quarter that moves. Other component series keep the 30-day window.
+Tests: tests/test_r44_near_reread.py.
