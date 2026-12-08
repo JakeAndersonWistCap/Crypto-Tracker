@@ -394,3 +394,59 @@ the key now reads the code `no emissions`, which is not counted as a number.
 `docs/r44_laptop_block_ot.md` still fits the merged code. One change: W1 now prints `schedule rows from 2026-07-08`,
 and R2's schedule line starts on 2026-07-08 instead of 2026-09-07. The schedule rows start before the fee rows, so
 holder revenue covers Q0 after the fill.
+
+## 9. The laptop fix (Jake 2026-12-08: the block stopped at W1)
+
+**What stopped it.** `refresh_flows` asked Base for 50,000 blocks of logs a call. Every Base endpoint refused:
+- Alchemy answered HTTP 400.
+- publicnode answered 403.
+- mainnet.base.org answered 429.
+- tenderly answered "maximum 1000 blocks".
+- nodies answered "maximum allowed is 50 blocks".
+- blastapi answered HTTP 400.
+
+Nothing was written.
+
+**Each endpoint's log range is now learned from its answer** (`fetch/origintrail.py`: `log_range_verdict`,
+`Rpc._logs_chunk`):
+- A stated maximum becomes that endpoint's step. Three forms are read: "maximum 1000 blocks", "maximum allowed is 50
+  blocks", and Alchemy's "up to a 10 block range".
+- A bare HTTP 400 halves the step, down to 10 blocks. At 10 the endpoint is passed over.
+- A 403, a 429 or any other refusal moves to the next endpoint. A refuser is asked last from then on.
+- The widest endpoint serves first.
+- HTTP errors now carry the start of the provider's body, where a limit is usually stated. Nothing after `/v2/` is kept.
+- A range no endpoint serves raises. The read then stores nothing for it, never a 0 or a carried value.
+- This applies to every log scan of the reader, the daily read included.
+
+**Item 1: Base's conviction settlements.**
+- `refresh_flows` now reads only the settlement windows declared in config (`pca_settlement_blocks`): Gnosis
+  47,105,800..47,106,000 and Base 48,382,900..48,383,400.
+- It rewrites only the schedule rows, from the schedule's first day (2026-07-08) to the dump's as-of. Every other row
+  is kept.
+- I ran it keyless here on a copy of the dump. Base's 500-block window is inside every stated cap, so the line
+  reads `log range used as asked`. The read does not print which keyless host served it.
+  - It found 4 Base and 11 Gnosis settlements, scheduling 3,999,957.71 and 10,999,942.81 TRAC.
+  - It wrote 150 schedule rows. 2026-11-15 reads 15,507.43. Q0 holds 541,505.48 TRAC.
+  - Every other row was unchanged.
+- A settlement outside the windows is not read. That would be a new account or a top-up. The daily read names a new
+  account as ACTION NEEDED.
+
+**Item 2: the direct fees of 2026-09-07..11-01 stay unread.**
+- Base over those days is about 2.4M blocks.
+- The keyed route is Alchemy, and its free plan allows 10 blocks a call: about 476,000 calls.
+- We hold no explorer logs key for Base. Tenderly is keyless, and Jake asked for a keyed source.
+- So the days keep their `[direct publishing fees not read]` label. They are about 25 TRAC, about $10.
+
+**Tests** (`tests/test_r44_origintrail_pca.py`):
+- each endpoint's fixture error text is classified as on Jake's run;
+- a scan over the six stand-in endpoints reads every block once, on the widest endpoint that serves;
+- a stated Alchemy free-plan range is used at that range;
+- a bare 400 halves down to what the endpoint accepts;
+- no endpoint serving raises, with no key or `/v2/` in the error;
+- `refresh_flows` rewrites the schedule only.
+
+**The laptop block** (`docs/r44_laptop_block_ot.md`) is rewritten for the second run.
+- W0 deletes the first run's leftover copy, `fixtures\r44_ot_flows_refresh.json`. It is a plain copy that was never
+  written to.
+- W1 makes a fresh copy and runs the read on it.
+- The copy is never committed. The next lane moves the schedule rows into the dump and declares the moves.

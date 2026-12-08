@@ -57883,3 +57883,11 @@ REVIEW_ANSWERED.extend([
             "of PCA subscriptions, which are read from the chain separately"}
     for _m in ("fees_usd", "revenue_usd") for _r in ("level_break", "change_threshold")
     for _d in ("2026-12-01", "2026-12-02", "2026-12-03")])
+
+# R44 LANE OT — LAPTOP FIX (Jake 2026-12-08: the block stopped at W1 on Base eth_getLogs). refresh_flows reads the PCA
+# schedule from the 15 settle() transactions' own block windows (read keyless 2026-12-08 with the reader's functions:
+# Gnosis 11 txs, 10,999,942.81 TRAC; Base 4 txs, 3,999,957.71 TRAC), each endpoint at the log range it accepts
+# (fetch.origintrail.log_range_verdict). The Base direct fees of 2026-09-07..11-01 stay unread: no keyed route in
+# reasonable time (docs/r44_lane_ot.md § 9).
+for _ch, _w in (("gnosis", (47_105_800, 47_106_000)), ("base", (48_382_900, 48_383_400))):
+    PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"][_ch]["pca_settlement_blocks"] = _w
