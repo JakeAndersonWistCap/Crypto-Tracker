@@ -16111,8 +16111,20 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
             parts[1] = parts[1].replace("revenue (default", f"{cf['date']}..now: revenue (default", 1)
         return "; ".join(parts)
 
-    vyield = next(s for s in _a1_headline(R) if s[0].startswith("VALIDATOR STAKING YIELD"))[1]
-    tyield = _token_yield(R, data_by_key)[1]
+    _a1_vyield = next(s for s in _a1_headline(R) if s[0].startswith("VALIDATOR STAKING YIELD"))[1]
+    _tspec = _token_yield(R, data_by_key)
+    tyield = _tspec[1]
+
+    def vyield(r, p):
+        # R44 PL3 (Jake 2026-12-08, item 5a): blank where the column does not apply — off A1, the stored rate shown on
+        # A3 as an emissions-funded yield (Plume). Its spread and whole-token yield read this, so they blank with it.
+        if config.validator_yield_off_cp(p["name"]):
+            return ""
+        return _a1_vyield(r, p)
+
+    def tyield_flag(p):
+        # R44 PL3: the A3 cell's " · emissions-funded" mark and comment, on CP's protocol column (emissions-funded only)
+        return _tspec[5]["flag_fn"](p) if config.emissions_funded_staking_rate(p["name"]) else None
 
     def whole(yfn, lock_fn):
         def build(r, p):
@@ -16131,6 +16143,10 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
     def t_lock(r, p):
         spec = config.PROTOCOL_YIELD.get(p["name"])
         if not spec:
+            if config.validator_yield_off_cp(p["name"]):
+                # R44 PL3: the emissions-funded rate moved off the validator column takes the stake its whole-token
+                # yield used there (VALIDATOR_YIELD's stake), so the whole-token yield and UNIFORMITY keep working
+                return _stake_inside(R, r, p, config.VALIDATOR_YIELD[p["name"]].get("stake_metric") or "locked_tokens")
             return None
         base = R.D(r, spec["lock"], "now")
         if spec.get("lock_add"):
@@ -16444,7 +16460,8 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
          {"note_fn": _staker_yield_note}),
         ("Whole-token yield — validator = staker yield × staked share (locked ÷ circulating, now)",
          whole(vyield, v_lock), FMT_PCT, "calc"),
-        ("Staker yield — protocol, tokens (A3)", lambda r, p: tyield(r, p), FMT_PCT, "calc"),
+        ("Staker yield — protocol, tokens (A3)", lambda r, p: tyield(r, p), FMT_PCT, "calc", False,
+         {"flag_fn": tyield_flag}),
         ("Whole-token yield — protocol = staker yield × reward-bearing stake ÷ circulating (now)",
          whole(tyield, t_lock), FMT_PCT, "calc"),
         ("Lock terms per yield — lock / unstake / liquid wrapper", attr("lock_terms"), FMT_TEXT, "text"),

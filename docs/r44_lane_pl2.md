@@ -189,3 +189,46 @@ Where a Plume cell was already declared by lane PL, "Before" is lane PL's declar
    the same claims, so the two sides still net exactly.
 3. The guard holds no key for A3's emissions, unlocks, total dilution or the payout ratios (section 1). Making them
    headlines would change the headline set for every project.
+
+## 7. Lane PL3: Plume off CP's validator column (Jake 2026-12-08, item 5a)
+
+Jake asked for the 4.50% to read in one CP column only. Plume is off A1, so "Staker yield — validator (A1)" is now blank for it. The 4.50% stays in "Staker yield — protocol, tokens (A3)".
+
+### What changed
+
+- `config.validator_yield_off_cp` names the projects the validator column does not apply to. A project qualifies when it is off archetype 1 and its stored staking rate reads on A3 as an emissions-funded yield. Only Plume qualifies.
+- CP's validator column returns an empty cell for such a project. That is the house blank for a column that does not apply, as on every A2, A3 and A4 project without a validator yield. The reader shows an empty cell as "by design".
+- The T-bill spread and the whole-token yield on the validator side read the same yield, so they are blank with it.
+- Chainlink and Aethir keep the validator column. It is their declared nearest fit since R22, and they are not emissions-funded A3 rates.
+- CP's "Staker yield — protocol, tokens (A3)" now carries the A3 cell's " · emissions-funded" mark and its comment. The figure is unchanged at 0.0449692.
+- The whole-token yield moves to the protocol side with the 4.50%. It uses the same stake the validator side used. So UNIFORMITY keeps its value, 0.0166. Without this it would have read "nothing is paid to stakers", which is false.
+- No reader cell mirrored the validator column for Plume. The reader's T-bill spread already reads the protocol column for a non-A1 project.
+
+### What stays
+
+- `VALIDATOR_YIELD["Plume"]` stays. A3's emissions-funded rate reads its metric.
+- CREDIBILITY `a1_validator_yield` keeps the published-APY cross-check on A3's "Staking APR as the protocol publishes it" cell.
+- No guard key reads the CP validator column, because it is not a bold headline. No guard key was deleted.
+- Jake's items 5b and 5c needed no change. Claimed rewards stay as they are, and there are no new headlines.
+
+### Moved cells (4)
+
+Each is declared through `declare_later_move` from `tests/fixtures/frozen_moves_r44_pl3.json`, loaded by `config._load_r44_pl3_moves`. Each cites "Jake 2026-12-08 R44 PL3".
+
+| Project | Cell | Before | After |
+|---|---|---|---|
+| Plume | audit \| CP Comparability \| Staker yield — validator (A1) | 0.0449691992 | <absent> |
+| Plume | audit \| CP Comparability \| Spread over the 3-month T-bill: Staker yield — validator | n/a — tbill_3m_yield (now): no rows stored | <absent> |
+| Plume | audit \| CP Comparability \| Whole-token yield — validator = ... | 0.000745448027 | <absent> |
+| Plume | audit \| CP Comparability \| Whole-token yield — protocol = ... | <absent> | 0.000745448027 |
+
+### The CS2 laptop block (Jake 2026-12-08, item 4)
+
+`docs/r44_laptop_block_cs2.md` read "own" from `circulating_supply_onchain`, which the build makes at read time and the store never holds. Under Aerodrome's switched rule both subtract legs are rule-in legs, so own equals `total_supply` on the day. The block now reads `total_supply`. The doc lists the 12-07 figures that follow from Jake's reads and gives own and the lock rate as formulas in `total_supply`.
+
+### PL3 checks
+
+- `python project_freeze.py --compare all` reads 0 undeclared moves on all 20 frozen projects. Plume has 373 cells.
+- `python measuring_guard.py --compare tests/fixtures/guard_baseline.json` reads 0 violations, 0 accepted losses and 0 declared renames. Sanity's lost-headline check reads 0 hits.
+- test_r22_plume, test_r22_aethir and test_r44_aero_float: 18 passed, run with `TOKEN_METRICS_MIN_FREE_GB=0.5`.
+- No test pinned the moved cells, so nothing was repinned. No new tests were added.
