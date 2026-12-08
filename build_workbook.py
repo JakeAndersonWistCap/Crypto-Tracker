@@ -13104,7 +13104,15 @@ def _token_yield(R: Refs, data_by_key: dict | None = None):
         spec = config.PROTOCOL_YIELD.get(p["name"]) or {}
         if not spec:
             why = config.PROTOCOL_YIELD_NOT_APPLICABLE.get(p["name"])
-            return f"n/a — {why}" if why else ""
+            if why:
+                return f"n/a — {why}"
+            # R44 PL2-1 (Jake 2026-12-08): an EMISSIONS-FUNDED staking yield (Plume) — the stored rate its validator
+            # yield reads, shown here with the funding said on the cell; it nets out in net holder yield (R22's route)
+            em = config.emissions_funded_staking_rate(p["name"])
+            if em:
+                cell = R.D(r, em, "now")
+                return calc(f"IF(ISNUMBER({cell}),{cell},{NA})")
+            return ""
         ty = spec.get("token_yield")
         if ty and ty.get("payday"):               # payment-day prices (Jake's price convention, 2026-10-09)
             cell = R.D(r, ty["payday"]["metric"], "now")
@@ -13138,6 +13146,16 @@ def _token_yield(R: Refs, data_by_key: dict | None = None):
         return calc(f"IF(AND(ISNUMBER({tok}),ISNUMBER({base})),{_annualise(R, r, p, ty['tokens'], tok)}/{base},{NA})")
 
     def note(p):
+        em = config.emissions_funded_staking_rate(p["name"])
+        if em:                                               # R44 PL2-1: the funding, on the cell itself
+            sv = config.STAKER_EMISSION_VALUE[p["name"]]
+            return (" · emissions-funded",
+                    f"STAKING YIELD FUNDED BY EMISSIONS (Jake 2026-12-08, R44 PL2-1) — {em}, the stored rate the A1 "
+                    f"validator yield read: {(config.VALIDATOR_YIELD.get(p['name']) or {}).get('note', '')}. Paid from "
+                    f"the pre-minted supply, not from revenue. The PLUME paid to stakers ({sv['tokens']}) is outflow (a) "
+                    f"in dilution, and the same tokens x that day's price ({sv['metric']}) are value to stakers in holder "
+                    f"value yield, so the yield nets out in net holder yield (R22's route, config.STAKER_EMISSION_VALUE). "
+                    f"Not credited holder value: A3's key and the payout ratios read revenue to holders only.")
         ty = ((config.PROTOCOL_YIELD.get(p["name"]) or {}).get("token_yield") or {})
         if ty.get("note"):                                   # a project's own wording (Ether.fi, 2026-10-06)
             # ... with the programme's silence flag kept beside it (SILENT / last inflow), never dropped.
@@ -13156,7 +13174,8 @@ def _token_yield(R: Refs, data_by_key: dict | None = None):
             "convention 2026-10-09) over the mean stake in the same window",
             build, FMT_PCT, "calc", True,
             {"metric_fn": lambda n: (((config.PROTOCOL_YIELD.get(n) or {}).get("token_yield") or {}).get("tokens")
-                                     or (config.PROTOCOL_YIELD.get(n) or {}).get("revenue")),
+                                     or (config.PROTOCOL_YIELD.get(n) or {}).get("revenue")
+                                     or config.emissions_funded_staking_rate(n)),          # R44 PL2-1 (Plume)
              "partial_fn": lambda p: (config.lock_partial_reason(p["name"], config.PROTOCOL_YIELD[p["name"]]["lock"])
                                       or _virtual_missing(p["name"], data_by_key or {})
                                       if p["name"] in config.PROTOCOL_YIELD else None),
@@ -13206,12 +13225,13 @@ def _published_apr(R: Refs):
     a cross-check, never the headline."""
     def build(r, p):
         ty = ((config.PROTOCOL_YIELD.get(p["name"]) or {}).get("token_yield") or {})
-        m = ty.get("published_apr_metric")
+        # R44 PL2-1: beside an emissions-funded staking yield, the app's own figure (Plume)
+        m = ty.get("published_apr_metric") or config.emissions_funded_published_apr(p["name"])
         return pull(R.D(r, m, "now")) if m else ""
     return ("Staking APR as the protocol publishes it (Pendle lastEpochApr) — cross-check",
             build, FMT_PCT, "pull", False,
-            {"metric_fn": lambda n: ((config.PROTOCOL_YIELD.get(n) or {}).get("token_yield") or {})
-             .get("published_apr_metric")})
+            {"metric_fn": lambda n: (((config.PROTOCOL_YIELD.get(n) or {}).get("token_yield") or {})
+                                     .get("published_apr_metric") or config.emissions_funded_published_apr(n))})
 
 
 def _virtual_share(R: Refs):

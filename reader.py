@@ -2575,15 +2575,14 @@ def _put_key_quarter(sh: Sheet, data: Data, row: int, col: Col, name: str, tab: 
                      + (f"\n\nThe Trajectory row says: {why}." if why else "")
                      + until
                      + f"\n\nWorking: audit file, Trajectory row {t['row']}, {q}.")
-    import config                                          # noqa: PLC0415
-    if (forms is not None and name in getattr(config, "KEY_QUARTER_BLOCKED_DATED", ())
-            and sh.ws[coord].value == "blocked"):
-        # R44 lane PL (Jake 2026-12-08, condition 3): the cell itself carries the date, for the projects listed only
+    if forms is not None and sh.ws[coord].value == "blocked":
+        # R44 lane PL (Jake 2026-12-08, condition 3): the cell itself carries the date. R44 lane PL2 (Jake 2026-12-08,
+        # item 2): on every project, not Plume's alone (config.KEY_QUARTER_BLOCKED_DATED is gone)
         sh.ws[coord].value = f"{BLOCKED_UNTIL}{forms.date()}"
     return coord
 
 
-# R44 lane PL: the code "blocked" with the day it clears (config.KEY_QUARTER_BLOCKED_DATED) — the code is "blocked"
+# R44 lane PL: the code "blocked" with the day it clears — the code is "blocked"
 BLOCKED_UNTIL = "blocked until "
 _YOUNGEST_INPUT = re.compile(r"HISTORY [A-Z-]+(?: \([^)]*\))?: (\w+) from (\d{4}-\d{2}-\d{2})")
 
