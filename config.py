@@ -57871,3 +57871,15 @@ _R44OTF_RANKS = (
 for _p, _k, _to in _R44OTF_RANKS:
     FROZEN_MOVES.setdefault(_p, {})
     declare_later_move(_p, _k, _to, _R44OTF_WHY2, "2026-12-08")
+
+
+# R44 D-follow-up 6 (Jake 2026-12-08): ORIGINTRAIL'S 12-01..12-03 FEE FLAGS ARE ACCEPTED. The direct publishing fees fell
+# from about $0.05 a day to 0 on those days. That is noise against about $13k a day of subscriptions. othub also shows 0
+# on those days. Each entry is pinned to its row date, so a later flag on these series stays open.
+REVIEW_ANSWERED.extend([
+    {"project": "OriginTrail", "metric": _m, "reason": _r, "date": _d, "until": "2027-03-31", "decision": "ACCEPT",
+     "decided": "Jake 2026-12-08 R44 D-follow-up 6",
+     "why": "direct publishing fees went from about $0.05 a day to 0 (othub shows 0 too); noise against about $13k a day "
+            "of PCA subscriptions, which are read from the chain separately"}
+    for _m in ("fees_usd", "revenue_usd") for _r in ("level_break", "change_threshold")
+    for _d in ("2026-12-01", "2026-12-02", "2026-12-03")])
