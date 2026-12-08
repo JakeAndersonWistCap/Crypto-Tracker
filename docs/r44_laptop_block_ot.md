@@ -99,7 +99,7 @@ $check | python - fixtures\r44_ot_flows_refresh.json
   - `other rows:` a count and a fingerprint. R2 must print the same two numbers.
 - **W1.** It prints two `endpoints` lines (host names only), then
   `fee rows from 2026-09-07 (gnosis read from 2026-06-2x, base read from 2026-09-07); PCA settlements read from gnosis
-  block 46,800,000, base block 48,380,000`. It ends with
+  block 46,800,000, base block 48,380,000; schedule rows from 2026-07-08`. It ends with
   `fixtures\r44_ot_flows_refresh.json {'metrics': N, ...}`.
   - It reads Gnosis from block 46,800,000 and Base from block 51,000,000 to the dump's as-of. It also reads Base's
     conviction settlements from block 48,380,000. Expect several minutes.
@@ -115,7 +115,9 @@ $check | python - fixtures\r44_ot_flows_refresh.json
     dollar figure moves a little: refresh_flows prices each day with the dump's own CoinGecko price, where the daily
     read used DefiLlama's relay.
   - `revenue_usd days` equals the fee days on every line.
-  - `trac_pca_schedule_tokens:` now from 2026-09-07 to 2026-12-04, `PARTIAL: False`. On 2026-11-15 it reads about
+  - `trac_pca_schedule_tokens:` now from 2026-07-08 (the schedule's first day, epoch 19) to 2026-12-04,
+    `PARTIAL: False`. The schedule rows start before the fee rows: holder revenue is the schedule less the operator
+    fee, so these rows let it cover the build's 90-day window. On 2026-11-15 it reads about
     15,507.43: Gnosis 11,390.68 plus Base 4,116.75. The Base part was checked keyless on 2026-12-08 through
     base.gateway.tenderly.co, with the same reader functions over blocks 48,382,900..48,383,400: 4 settlement
     transactions, 3,999,957.71 TRAC scheduled over epochs 19-42. othub's epoch-23 Base budget is 4,117.66 a day. If it

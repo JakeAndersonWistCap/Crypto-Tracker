@@ -327,6 +327,7 @@ def pca_schedule(ranges: list, start: int, length: int) -> dict:
 # repo (no ABI is vendored); its topic hash is what the chain logged.
 PCA_TERM_DAYS = 360                     # 12 billing windows x 30 days
 PCA_ACCOUNT_TOPIC = "0xd6aeadcb80a88c7129bee080941cb3bb0c8cfd42b1b861db7fd8d146c561d2a1"
+PCA_NODE_TOPIC = "0x20fb9c107845bf5d3b2f0581d8183b003a0794ed635238948588d9441047d839"     # (accountId, 0, identityId)
 
 
 def pca_recognition(accounts, first: str, last: str) -> dict:
@@ -360,12 +361,69 @@ def pca_accounts(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int,
     if not c.get("pca"):
         return []
     step = c.get("pca_log_step", c["log_step"])
+    pc = addrs[ch][c["pca"]]
+    # R44 follow-up: the account's primary node is PublishingConviction's node event in the same mint tx (indexed
+    # accountId, 0, identityId — read on the 15 mint txs); its name is ProfileStorage.getName(identityId)
+    node = {x["transactionHash"]: int(x["topics"][3], 16) for x in rpcs[ch].logs(pc, [PCA_NODE_TOPIC], lo, hi, step)
+            if len(x.get("topics") or ()) > 3}
     out = []
-    for x in rpcs[ch].logs(addrs[ch][c["pca"]], [PCA_ACCOUNT_TOPIC], lo, hi, step):
+    for x in rpcs[ch].logs(pc, [PCA_ACCOUNT_TOPIC], lo, hi, step):
         b = int(x["blockNumber"], 16)
         out.append({"chain": ch, "id": int(x["topics"][1], 16), "committed": int(x["data"][2:66], 16) / 1e18,
-                    "created_ts": clock.at(b), "block": b, "tx": x["transactionHash"]})
+                    "created_ts": clock.at(b), "block": b, "tx": x["transactionHash"],
+                    "node_id": node.get(x["transactionHash"])})
     return out
+
+
+def node_name(rpcs: dict, addrs: dict, ch: str, node_id) -> str | None:
+    """ProfileStorage.getName(identityId) — the node name an operator set (a label, not proof of who paid); None when
+    the chain has no ProfileStorage resolved or the call fails."""
+    ps = (addrs.get(ch) or {}).get("ProfileStorage")
+    if ps is None or node_id is None:
+        return None
+    try:
+        r = rpcs[ch].eth_call(ps, "getName(uint72)", [int(node_id)])
+        n = int(r[66:130], 16)
+        return bytes.fromhex(r[130:130 + 2 * n]).decode(errors="replace")
+    except Exception:  # noqa: BLE001 — a name is a label; its absence never costs the read
+        return None
+
+
+def operator_fees(rpcs: dict, addrs: dict, ch: str, node_id) -> list | None:
+    """[(feePercentage, effectiveDate UTC seconds)] — ProfileStorage's whole operator-fee history of a node
+    (getOperatorFeesLength + getOperatorFeeByIndex, the same contract getName is read from). None = not read, never
+    an empty or 0 history."""
+    ps = (addrs.get(ch) or {}).get("ProfileStorage")
+    if ps is None or node_id is None:
+        return None
+    try:
+        n = int(rpcs[ch].eth_call(ps, "getOperatorFeesLength(uint72)", [int(node_id)]), 16)
+        out = []
+        for i in range(n):
+            r = rpcs[ch].eth_call(ps, "getOperatorFeeByIndex(uint72,uint256)", [int(node_id), i])
+            out.append((int(r[2:66], 16), int(r[66:130], 16)))
+        return out
+    except Exception:  # noqa: BLE001 — unread, said by the caller
+        return None
+
+
+def fee_at(history, ts: int):
+    """The operator fee (feePercentage) in force at `ts` from a fee history: the last entry whose effectiveDate is at
+    or before ts. None when the history is unread or no entry is in force yet (unknown, never 0)."""
+    if not history:
+        return None
+    got = [f for f, t in sorted(history, key=lambda x: x[1]) if t <= ts]
+    return got[-1] if got else None
+
+
+def new_account_line(a: dict) -> str:
+    """R44 follow-up (Jake 2026-12-08, item 4): the ACTION NEEDED line for a conviction account the register lacks —
+    in the run log as a WARN, so daily_summary.py lists it under ACTION NEEDED."""
+    when = datetime.fromtimestamp(a["created_ts"], tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
+    nm = a.get("node_name") or (f"node {a['node_id']}" if a.get("node_id") is not None else "node not read")
+    return (f"ACTION NEEDED — NEW CONVICTION ACCOUNT: {nm}, {a['chain']} account #{a['id']}, {a['committed']:,.2f} TRAC "
+            f"committed, created {when} UTC (tx {a['tx']}) — not in config OriginTrail.pca_r44, so not yet in "
+            f"OriginTrail's fees / revenue: add it there (R44)")
 
 
 def reward_events(spec: dict, rpcs: dict, addrs: dict, ch: str, lo: int, hi: int, clock: Clock) -> dict:
@@ -513,6 +571,8 @@ class OriginTrailChain:
                     "accounts", ())}
                 unknown = [a for a in pca_accounts(spec, rpcs, addrs, ch, p0, head, pclock)
                            if (ch, a["id"]) not in known]
+                for a in unknown:
+                    a["node_name"] = node_name(rpcs, addrs, ch, a.get("node_id"))
             except Exception as e:  # noqa: BLE001 — the check never costs the read
                 unknown = [{"error": str(e)[:120]}]
             return (clock.day(lo), fees, pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)),
@@ -530,10 +590,7 @@ class OriginTrailChain:
                 if "error" in a:
                     out.skipped(SOURCE, name, f"conviction account check not read: {a['error']}", TIER)
                     continue
-                when = datetime.fromtimestamp(a["created_ts"], tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
-                out.skipped(SOURCE, name, f"NEW CONVICTION ACCOUNT {a['chain']} #{a['id']}: {a['committed']:,.2f} TRAC "
-                                          f"created {when} UTC (tx {a['tx']}) — not in config OriginTrail.pca_r44, so "
-                                          f"not yet recognised in fees / revenue (R44): add it there", TIER)
+                out.warn(SOURCE, name, new_account_line(a), TIER)
             for key, part in (("fees", fees), ("pca", pca), ("rewards", rewards)):
                 for d, v in part.items():
                     rows[key][d] = rows[key].get(d, 0.0) + v
@@ -939,19 +996,21 @@ def fee_and_pca(spec: dict, rpcs: dict, addrs: dict, bounds: dict, clocks: dict,
 
 
 def flow_rows(spec: dict, fees: dict, rewards: dict, pca: dict, start_day: dict, prices: dict, day0: str,
-              asof: str, pca_why: str | None = PCA_PARTIAL_WHY) -> list:
+              asof: str, pca_why: str | None = PCA_PARTIAL_WHY, pca_day0: str | None = None) -> list:
     """[(metric, day, value, source)] — the daily fee, PCA-schedule and reward rows of the dump, day0..asof (no day
     after the as-of is stored, the PCA schedule's later days included). R44: `pca_why` None = every chain's PCA
-    settlements were read (refresh_flows with Base's pca_archive_from_block), so the schedule rows are not PARTIAL."""
+    settlements were read (refresh_flows with Base's pca_archive_from_block), so the schedule rows are not PARTIAL.
+    R44 follow-up: `pca_day0` starts the schedule rows earlier than the fee rows (from the schedule's first day, so the
+    holder line — the schedule less the operator fee — covers the days before the fee read starts)."""
     rows = []
     px_src = "price[defillama_coins coingecko:origintrail]"
     for key, metric, ev in (("fees", "trac_publish_fees_tokens", fees), ("pca", "trac_pca_schedule_tokens", pca),
                             ("rewards", "trac_staker_rewards_tokens", rewards)):
         what = {"fees": FEE_WHAT, "pca": PCA_WHAT, "rewards": "StakingV10.RewardsClaimed"}[key]
-        for d in pd.date_range(day0, asof):
+        for d in pd.date_range(min(day0, pca_day0) if key == "pca" and pca_day0 else day0, asof):
             ds = str(d.date())
             part = [ch for ch in ("gnosis", "base") if start_day[ch] > ds]
-            if "gnosis" in part:
+            if "gnosis" in part and not (key == "pca" and pca_day0):
                 continue                                   # before V10's first event on Gnosis: nothing was read
             v = sum(ev.get(ch, {}).get(ds, 0.0) for ch in spec["chains"])
             src = f"{SOURCE}:{what}[base,gnosis]"
@@ -1003,12 +1062,16 @@ def refresh_flows(path: str) -> dict:
     day0 = min([r["date"] for r in old if r["metric"] == "trac_publish_fees_tokens"] + [max(start_day.values())])
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     whole = all(ch in pca_lo or spec["chains"][ch].get("pca_from_block") for ch in spec["chains"])
+    # R44 follow-up: with every chain's settlements read, the schedule rows start at the schedule's own first day
+    pca_day0 = min((d for part in pca.values() for d, v in part.items() if v), default=day0)
     print("fee rows from " + day0 + " (" + ", ".join(f"{ch} read from {d}" for ch, d in start_day.items()) + "); "
           "PCA settlements read from " + ", ".join(f"{ch} block {min(bounds[ch][0], pca_lo.get(ch, bounds[ch][0])):,}"
-                                                  for ch in spec["chains"]))
+                                                  for ch in spec["chains"])
+          + f"; schedule rows from {pca_day0 if whole else day0}")
     new = [{"date": ds, "metric": m, "value": float(v), "source": src, "tier": TIER, "fetched_at": stamp}
            for m, ds, v, src in flow_rows(spec, fees, {ch: {} for ch in spec["chains"]}, pca, start_day, prices, day0,
-                                          asof, pca_why=None if whole else PCA_PARTIAL_WHY) if m in flows]
+                                          asof, pca_why=None if whole else PCA_PARTIAL_WHY,
+                                          pca_day0=pca_day0 if whole else None) if m in flows]
     # in place: a row whose value is unchanged keeps its fetched_at; changed rows take the new value, source and stamp;
     # rows that did not exist before (the PCA schedule) are appended — the dump's row order is kept
     fresh = {(r["date"], r["metric"]): r for r in new}

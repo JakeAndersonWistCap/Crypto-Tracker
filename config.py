@@ -57369,8 +57369,9 @@ FROZEN_MOVES.setdefault("Plume", {})
 # A NEW ACCOUNT is named on the Run Log by the daily read (fetch.origintrail._flows, pca_accounts) until it is added
 # here. A TOP-UP's event is not identified (none has happened: topUp 0 on all 15) — not built (docs/r44_lane_ot.md).
 _R44OT = "Jake 2026-12-08 R44 D12"
-_R44OT_NOTE = ("Subscriptions bought through Trace Labs for named clients; the client payments are off chain. 12-month "
-               "terms from June 2026; renewals due June 2027.")
+# R44 follow-up (Jake 2026-12-08, item 3): the cell note, replaced everywhere it is used
+_R44OT_NOTE = ("Subscriptions bought through Trace Labs; 3 of the 15 accounts sit behind client-named nodes (SBB, DMaaST, "
+               "umanitek). Client payments are off chain. 12-month terms from June 2026; renewals due June 2027.")
 _R44OT_ACCOUNTS = (   # (chain, accountId, committed TRAC, created UTC seconds, mint block, primary node id)
     ("gnosis", 1, 1000000.040134666492554781, 1782170750, 46_835_077, 63),    # 2026-06-22 23:25:50
     ("gnosis", 2, 1000000.0, 1782172490, 46_835_417, 62),                    # 2026-06-22 23:54:50
@@ -57646,3 +57647,142 @@ _R44OT_MOVES = (
 )
 for _k, _to in _R44OT_MOVES:
     declare_later_move("OriginTrail", _k, _to, _R44OT_WHY, "2026-12-08")
+
+# =====================================================================================================================
+# ROUND 44 — LANE OT FOLLOW-UP (Jake 2026-12-08: the merge approved on these changes). docs/r44_lane_ot.md § 8.
+# (1) HOLDER REVENUE = what the subscriptions pay into the staking pool — the stored schedule trac_pca_schedule_tokens
+#     (Gnosis, and Base once refresh_flows has read it) — less each account's primary node's operator fee, x the day's
+#     price (build_workbook._pca_subscription_views -> trac_pca_staker_share_usd; HOLDER_VALUE distributed_extra).
+#     Was: the staker claims (StakingV10 RewardsClaimed). A change of measuring point: declared below.
+#     THE OPERATOR FEE: ProfileStorage (the contract the node names come from), getOperatorFeesLength +
+#     getOperatorFeeByIndex per node — the whole fee history with effective dates — read keyless on 2026-12-08
+#     (rpc.gnosischain.com, base.gateway.tenderly.co; ProfileStorage 0x98b045da…75ef on both chains, version 10.0.4).
+#     All 15 primary nodes hold ONE entry, 0, effective at their profile's creation (2026-06-22..23, before the accounts).
+#     The node id is PublishingConviction's node event in each mint tx (topics accountId, 0, identityId). The fee is
+#     read per account's PRIMARY node; the pool pays every node by score, so this is the subscriptions' own nodes'
+#     fee, not a network average (stated, docs § 8). A fee unread, or not yet in force on a day, leaves that day
+#     unknown — never 0.
+# (2) A2 KEY: TRAC emits nothing, so the key reads "no emissions" where customer revenue is held, and ranks first in A2
+#     (the rule of 2026-11-03: zero emissions are seen and rewarded against projects that still emit; the same rank
+#     route as A3's "no new supply", reader.key_number). Overrides, for A2 only, the R24 zero-new-supply route (the A2
+#     key shown as net holder yield, Jake 2026-11-26).
+# (3) THE CELL NOTE: _R44OT_NOTE above, replaced everywhere it is read.
+# (4) A NEW CONVICTION ACCOUNT is a WARN "ACTION NEEDED — NEW CONVICTION ACCOUNT: <node name>, <chain> account #<id>,
+#     <committed> TRAC ..." (fetch.origintrail.new_account_line), so daily_summary.py lists it under ACTION NEEDED.
+_R44OTF = "Jake 2026-12-08 R44 D-follow-up"
+for _ch in ("gnosis", "base"):
+    _c = PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"][_ch]
+    if "ProfileStorage" not in _c["contracts"]:
+        _c["contracts"] = tuple(_c["contracts"]) + ("ProfileStorage",)
+_R44OT_FEES = {   # (chain, node id): (node name, [(feePercentage, effective UTC seconds)]) — ProfileStorage, 2026-12-08
+    ("gnosis", 63): ("Oliwav", [(0, 1782164675)]), ("gnosis", 62): ("Anacreon", [(0, 1782164675)]),
+    ("gnosis", 65): ("Rhodia", [(0, 1782164685)]), ("gnosis", 66): ("luna_lander", [(0, 1782164690)]),
+    ("gnosis", 67): ("Helicon", [(0, 1782164690)]), ("gnosis", 64): ("Terminus", [(0, 1782164680)]),
+    ("gnosis", 71): ("Trace Labs Node 7", [(0, 1782228895)]),
+    ("gnosis", 70): ("Decentralized Science", [(0, 1782228895)]),
+    ("gnosis", 68): ("cosmo_cluster", [(0, 1782228650)]), ("gnosis", 69): ("saturn_station", [(0, 1782228650)]),
+    ("gnosis", 72): ("Cinna", [(0, 1782228895)]),
+    ("base", 61): ("DMaaST", [(0, 1782164099)]), ("base", 63): ("EG - Luigi", [(0, 1782164101)]),
+    ("base", 62): ("umanitek", [(0, 1782164099)]), ("base", 60): ("SBB", [(0, 1782162509)]),
+}
+for _a in PROJECT_BY_NAME["OriginTrail"]["pca_r44"]["accounts"]:
+    _nm, _hist = _R44OT_FEES[(_a["chain"], _a["node_id"])]
+    _a.update({"node_name": _nm, "operator_fees": list(_hist)})
+PROJECT_BY_NAME["OriginTrail"]["pca_r44"]["operator_fee_read"] = (
+    "ProfileStorage getOperatorFeesLength / getOperatorFeeByIndex / getName per primary node, keyless, 2026-12-08: "
+    "every one of the 15 nodes holds a single entry, feePercentage 0, effective at its profile's creation")
+PCA_SUBSCRIPTION_REVENUE["OriginTrail"]["holder"] = {
+    "schedule": "trac_pca_schedule_tokens", "metric": "trac_pca_staker_share_usd",
+    "source": "derived:pca_schedule_less_operator_fee",
+    "partial_why": "[base PCA schedule not read: Gnosis only]"}
+HOLDER_VALUE["OriginTrail"]["distributed_extra"] = ("trac_pca_staker_share_usd",)
+HOLDER_VALUE["OriginTrail"]["extra_credit_share"] = {"trac_pca_staker_share_usd": 1.0}
+HOLDER_VALUE["OriginTrail"]["extra_why"] = (
+    "what the conviction subscriptions pay into the staking pool: the protocol's own schedule of their committed TRAC "
+    "(trac_pca_schedule_tokens) less each account's primary node's operator fee (ProfileStorage; 0% on all 15 nodes, "
+    "read 2026-12-08) x the day's price; the protocol treasury fee is dormant at 0%. Customer revenue, so CREDITED "
+    "(" + _R44OTF + " item 1; was the staker claims, R44 D12). " + _R44OT_NOTE)
+PROJECT_BY_NAME["OriginTrail"]["series_handover"]["holder_value_revenue_usd"] = {
+    "ordered_points": ("derived:holder_value", "derived:holder_value"),
+    "input_points": ("origintrail_chain:trac_staker_rewards_tokens*price", "derived:pca_schedule_less_operator_fee"),
+    "why": _R44OTF + " item 1: holder value's input moves from the staker claims (StakingV10 RewardsClaimed) to what the "
+           "subscriptions pay into the pool — the stored schedule less the primary nodes' operator fee; the holder "
+           "value view's own basis (derived:holder_value) is unchanged",
+    "declared": "2026-12-08", "decided": _R44OTF}
+REVENUE_SPLIT["OriginTrail"]["holder_revenue"]["route"] = (
+    "ON CHAIN: what the subscriptions pay into the staking pool — PublishingConviction's settlements booked on the "
+    "protocol's epoch schedule (trac_pca_schedule_tokens: each TokensAddedToEpochRange spread over its epochs, each "
+    "epoch over its 30 days) less each account's primary node's operator fee (ProfileStorage; 0% on all 15), x the "
+    "day's price; the protocol treasury fee is dormant at 0%. The schedule is back-loaded (most in mid-2027), so it "
+    "runs below the recognised revenue in 2026. A day whose schedule row lacks Base is marked PARTIAL. " + _R44OT_NOTE)
+PAYOUT_ABOVE_ONE["OriginTrail"] = (
+    "Reads below 1 now and above 1 from mid-2027 — timing. Holder value is what the subscriptions pay into the staking "
+    "pool on the protocol's own schedule, back-loaded over epochs 19-42 (2026-07-08..2028-06-26), less the operator fee; "
+    "revenue recognises the same commitments evenly (committed / 360 a day) over 2026-06-22..2027-06-22.")
+for _m in ("holder_value_revenue_usd", "holder_value_other_usd"):
+    SERIES_PENDING[("OriginTrail", _m)] = (
+        f"{_TRAC_LAPTOP_DATE} — {_m} is the view trac_pca_schedule_tokens less the primary nodes' operator fee x price "
+        "(R44 follow-up); its input trac_pca_schedule_tokens: " + _TRAC_LAPTOP)
+# (2) THE A2 "NO EMISSIONS" KEY
+A2_NO_EMISSIONS: dict = {"OriginTrail": {
+    "why": "TRAC emits nothing: totalSupply = TOTAL_NUM_TOKENS = 500,000,000 and mintingFinished() = true "
+           "(ZERO_NEW_SUPPLY['OriginTrail']); suppliers are paid from customer revenue",
+    "rule": "Jake 2026-11-03: zero emissions are seen and rewarded against projects that still emit",
+    "decided": _R44OTF + " item 2"}}
+
+
+def a2_no_emissions(project_name: str) -> dict | None:
+    """R44 follow-up: the declaration that an A2 project emits nothing, so its key reads 'no emissions' (ranked first)."""
+    return A2_NO_EMISSIONS.get(project_name)
+
+# (D-follow-up) THE DECLARED MOVES OF THE FOLLOW-UP (one build of the dumps with items 1-4 wired; docs/r44_lane_ot.md § 8)
+_R44OTF_WHY1 = ("Jake 2026-12-08 R44 D-follow-up 1-2: holder revenue is what the subscriptions pay into the staking pool "
+                "less the primary nodes' operator fee; A2's key reads 'no emissions' where customer revenue is held and "
+                "ranks first in A2 (rule 2026-11-03)")
+_R44OTF_WHY2 = ("Jake 2026-12-08 R44 D-follow-up 2: OriginTrail's A2 key reads 'no emissions' and ranks first in A2, so every "
+                "A2 project with a finite key ranks one place lower; no Leaderboard or Highlights code changed")
+_R44OTF_MOVES = (
+    ('audit|A2 Coordination|CUSTOMER REVENUE PER TOKEN EMITTED ($/token) — key ratio',
+     'no emissions'),
+    ('audit|A2 Coordination|Customer revenue ÷ emissions value (x)',
+     'no emissions'),
+    ('audit|A2 Coordination|Rev ÷ emission at Q1 (−3m, $/token)',
+     'no emissions'),
+    ('audit|A2 Coordination|Rev ÷ emission at Q2 (−6m)',
+     'BLOCKED — unequal coverage: customer revenue (customer_revenue_usd, q2) covers 0 days of a 90-day window'),
+    ('audit|A2 Coordination|Rev ÷ emission at Q3 (−9m)',
+     'BLOCKED — unequal coverage: customer revenue (customer_revenue_usd, q3) covers 0 days of a 90-day window'),
+    ('audit|A2 Coordination|Trend — a2_rev_vs_emissions_value (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)',
+     '– · 4Q n/a · QoQ n/a — Q-1 is part-held'),
+    ('audit|CP Comparability|Holder value funding by period (config HOLDER_VALUE)',
+     "credited payout to holders: trac_pca_staker_share_usd (what the conviction subscriptions pay into the staking pool: the protocol's own schedule of their committed TRAC (trac_pca_schedule_tokens) less each account's primary node's operator fee (ProfileStorage; 0% on all 15 nodes, read 2026-12-08) x the day's price; the protocol treasury fee is dormant at 0%. Customer revenue, so CREDITED (Jake 2026-12-08 R44 D-follow-up item 1; was the staker claims, R44 D12). Subscriptions bought through Trace Labs; 3 of the 15 accounts sit behind client-named nodes (SBB, DMaaST, umanitek). Client payments are off chain. 12-month terms from June 2026; renewals due June 2027.)"),
+    ('reader|A2 Coordination|$ per token emitted, latest',
+     'no emissions'),
+    ('reader|A2 Coordination|$ per token emitted, −1 qtr',
+     'no emissions'),
+    ('reader|A2 Coordination|Network economics: rev ÷ emissions',
+     'no emissions'),
+    ('reader|A2 Coordination|Rank in A2',
+     1.0),
+    ('reader|A2 Coordination|Revenue per token emitted ($)',
+     'no emissions'),
+    ('reader|A2 Coordination|Revenue ÷ emissions (x), latest',
+     'no emissions'),
+    ('reader|Summary|Archetype key',
+     'no emissions'),
+    ('reader|Summary|Rank in archetype',
+     1.0),
+)
+for _k, _to in _R44OTF_MOVES:
+    declare_later_move("OriginTrail", _k, _to, _R44OTF_WHY1, "2026-12-08")
+_R44OTF_RANKS = (
+    ('Aethir', 'reader|A2 Coordination|Rank in A2', 2.0),
+    ('Aethir', 'reader|Summary|Rank in archetype', 2.0),
+    ('Chainlink', 'reader|A2 Coordination|Rank in A2', 3.0),
+    ('Chainlink', 'reader|Summary|Rank in archetype', 3.0),
+    ('GEODNET', 'reader|A2 Coordination|Rank in A2', 4.0),
+    ('GEODNET', 'reader|Summary|Rank in archetype', 4.0),
+)
+for _p, _k, _to in _R44OTF_RANKS:
+    FROZEN_MOVES.setdefault(_p, {})
+    declare_later_move(_p, _k, _to, _R44OTF_WHY2, "2026-12-08")

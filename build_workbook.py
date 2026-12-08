@@ -5978,6 +5978,41 @@ def _pca_subscription_views(groups: dict) -> None:
             groups[(name, m)] = _as_stored(pd.DataFrame(
                 {"date": days, "project": name, "metric": m, "value": vals, "tier": 2, "source": srcs}),
                 base_g.columns)
+        # R44 follow-up (Jake 2026-12-08, item 1): HOLDER REVENUE = what the subscriptions pay into the staking pool
+        # (the stored schedule, trac_pca_schedule_tokens) less each account's primary node's operator fee in force that
+        # day (ProfileStorage, the register's fee history), x that day's price. An account whose fee is unread or not
+        # yet in force makes the day unknown — never a 0 fee. A schedule row marked PARTIAL stays PARTIAL.
+        hs = spec.get("holder")
+        if not hs:
+            continue
+        sched = groups.get((name, hs["schedule"]))
+        if sched is None or sched.empty:
+            continue
+        sched = sched.assign(date=pd.to_datetime(sched["date"]).dt.normalize()).sort_values("date") \
+            .drop_duplicates("date", keep="last").set_index("date")
+        tot = sum(float(a["committed"]) for a in accounts)
+        hdays, hvals, hsrcs = [], [], []
+        for d, row in sched.iterrows():
+            if d not in px.index:
+                continue
+            ts = int(d.timestamp()) + 86399
+            fees = [_fee_at(a.get("operator_fees"), ts) for a in accounts]
+            if any(f is None or not 0 <= f <= 100 for f in fees):
+                continue
+            share = sum(float(a["committed"]) * (1 - f / 100.0) for a, f in zip(accounts, fees)) / tot
+            hdays.append(d)
+            hvals.append(float(row["value"]) * share * float(px[d]))
+            partial = ":PARTIAL" in str(row["source"])
+            hsrcs.append(config.mark_source(hs["source"], "PARTIAL") + hs["partial_why"] if partial else hs["source"])
+        if hdays:
+            groups[(name, hs["metric"])] = _as_stored(pd.DataFrame(
+                {"date": hdays, "project": name, "metric": hs["metric"], "value": hvals, "tier": 2, "source": hsrcs}),
+                base_g.columns)
+
+
+def _fee_at(history, ts: int):
+    from fetch.origintrail import fee_at                   # noqa: PLC0415 — the reader's own rule
+    return fee_at(history, ts)
 
 
 def _customer_revenue_views(groups: dict) -> None:
@@ -12118,6 +12153,20 @@ def _rev_emissions_value_day(R, r: int, w: str = "q0", share: bool = False) -> s
                            f"{rev}/{den},{NA})")
 
 
+A2_NO_EMISSIONS = "no emissions"     # R44 follow-up (Jake 2026-12-08): A2's key where emissions are a declared 0
+
+
+def _a2_no_emissions(R, r: int, w: str = "q0") -> str:
+    """R44 follow-up (Jake 2026-12-08, item 2; the rule of 2026-11-03: zero emissions are seen and rewarded against
+    projects that still emit): an A2 project whose emissions are a declared zero (config.A2_NO_EMISSIONS) reads 'no
+    emissions' in its key and its quarters wherever its customer revenue is held and above 0 — the ratio has no
+    denominator, and the code ranks first (reader.key_number). Where the revenue is not held the coverage guard blocks
+    with its reason, as before."""
+    rev = R.D(r, "customer_revenue_usd", w)
+    return _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", w)],
+                           f'IF({rev}>0,"{A2_NO_EMISSIONS}","n/a — no customer revenue over no emissions (0 ÷ 0)")')
+
+
 def _circ_change_gap_text(p: dict) -> str:
     """Why the circulating change over Q0 is not measured on one basis (CIRC_CHANGE_GAPS), for the n/a text."""
     gaps = CIRC_CHANGE_GAPS.get(p["name"])
@@ -17180,11 +17229,11 @@ def write_a2(ws, R: Refs, data_by_key: dict, months: list[str]):
          lambda r, p: _day_priced_cell(R, r, "emissions_tokens", "emissions_day_priced_usd"), FMT_USD, "calc", False,
          {"metric": "emissions_day_priced_usd",
           "note_fn": lambda p: day_price_note(p["name"], "emissions_day_priced_usd")}),
-        ("CUSTOMER REVENUE PER TOKEN EMITTED ($/token) — key ratio", lambda r, p: _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q0"), ("emissions", "emissions_tokens", "q0")],
+        ("CUSTOMER REVENUE PER TOKEN EMITTED ($/token) — key ratio", lambda r, p: _a2_no_emissions(R, r) if config.a2_no_emissions(p["name"]) else _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q0"), ("emissions", "emissions_tokens", "q0")],
                                       f"{_flow_rate(R, r, 'customer_revenue_usd', 'q0')}/{_flow_rate(R, r, 'emissions_tokens', 'q0')}"), FMT_USD4, "calc", True),
         # PR1B.3 (lead 2026-11-09): the key's emissions $ is the Emissions Q0 $ column's series (each day's emissions x
         # that day's price) — was the window's tokens x the 90-day average price; one emissions $ figure on the tab
-        (A2_KEY_HEAD, lambda r, p: "" if config.zero_new_supply(p["name"]) else _rev_emissions_value_day(R, r), FMT_X, "calc", True,
+        (A2_KEY_HEAD, lambda r, p: _a2_no_emissions(R, r) if config.a2_no_emissions(p["name"]) else "" if config.zero_new_supply(p["name"]) else _rev_emissions_value_day(R, r), FMT_X, "calc", True,
          {"note_fn": lambda p: day_price_note(p["name"], "emissions_day_priced_usd")}),
         ("Supplier earnings from emissions ($, each day's emissions × that day's price)",
          lambda r, p: _day_priced_cell(R, r, "emissions_tokens", "emissions_day_priced_usd"), FMT_USD, "calc"),
@@ -17194,11 +17243,11 @@ def write_a2(ws, R: Refs, data_by_key: dict, months: list[str]):
         ("Revenue per supply unit Q0 ($)", lambda r, p: calc(f"{rev(r)}/{R.D(r, 'supply_units', 'now')}"), FMT_USD, "calc"),
         ("Publisher Conviction ($, OriginTrail)", lambda r, p: pull(R.D(r, "publisher_conviction_usd", "now")), FMT_USD, "pull", False, {"metric": "publisher_conviction_usd"}),
         ("Staked tokens (float metric, not demand)", lambda r, p: pull(R.D(r, "locked_tokens", "now")), FMT_NUM, "pull", False, {"metric": "locked_tokens"}),
-        ("Rev ÷ emission at Q1 (−3m, $/token)", lambda r, p: _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q1"), ("emissions", "emissions_tokens", "q1")],
+        ("Rev ÷ emission at Q1 (−3m, $/token)", lambda r, p: _a2_no_emissions(R, r, "q1") if config.a2_no_emissions(p["name"]) else _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q1"), ("emissions", "emissions_tokens", "q1")],
                                       f"{_flow_rate(R, r, 'customer_revenue_usd', 'q1')}/{_flow_rate(R, r, 'emissions_tokens', 'q1')}"), FMT_USD4, "calc"),
-        ("Rev ÷ emission at Q2 (−6m)", lambda r, p: _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q2"), ("emissions", "emissions_tokens", "q2")],
+        ("Rev ÷ emission at Q2 (−6m)", lambda r, p: _a2_no_emissions(R, r, "q2") if config.a2_no_emissions(p["name"]) else _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q2"), ("emissions", "emissions_tokens", "q2")],
                                       f"{_flow_rate(R, r, 'customer_revenue_usd', 'q2')}/{_flow_rate(R, r, 'emissions_tokens', 'q2')}"), FMT_USD4, "calc"),
-        ("Rev ÷ emission at Q3 (−9m)", lambda r, p: _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q3"), ("emissions", "emissions_tokens", "q3")],
+        ("Rev ÷ emission at Q3 (−9m)", lambda r, p: _a2_no_emissions(R, r, "q3") if config.a2_no_emissions(p["name"]) else _coverage_guard(R, r, [("customer revenue", "customer_revenue_usd", "q3"), ("emissions", "emissions_tokens", "q3")],
                                       f"{_flow_rate(R, r, 'customer_revenue_usd', 'q3')}/{_flow_rate(R, r, 'emissions_tokens', 'q3')}"), FMT_USD4, "calc"),
         *_trajectory(R, "customer_revenue_usd", "Customer revenue"),
         *_trajectory(R, "supply_units", "Supply units"),

@@ -58,7 +58,7 @@ declared in `series_handover`. The view forms every day of the series, so the tw
 `customer_revenue_usd` is declared too, from the guard's placeholder to the same point.
 
 **The cell note.** Jake's text is in the route of the fees and revenue lines and in the revenue tier note, word for
-word: "Subscriptions bought through Trace Labs for named clients; the client payments are off chain. 12-month terms from
+word (R44 D12; replaced in § 8, item 3): "Subscriptions bought through Trace Labs for named clients; the client payments are off chain. 12-month terms from
 June 2026; renewals due June 2027."
 
 **Emissions.** Unchanged. TRAC mints nothing. `emissions_tokens` has no rows, as before.
@@ -207,8 +207,7 @@ The staker claims cover none: the dump holds them from 2026-11-02 too.
 | Reader Summary: Confidence (share green) | 1.0 | 0.8 |
 
 - The +19.5% 30-day change is the price, not the accounts. The subscriptions are flat at 41,666.67 TRAC a day.
-- Confidence (share green) falls from 1.0 to 0.8. I did not trace which cells it counts. The likely cause is the new
-  numbers built on days marked PARTIAL (the direct fees not read). That is inferred, not checked.
+- Confidence (share green) falls from 1.0 to 0.8. Section 7 traces it.
 - The declarations are in config, `_R44OT_MOVES`, why "Jake 2026-12-08 R44 D14". `project_freeze.py --compare all`
   then reads 0 undeclared for every frozen project.
 
@@ -248,3 +247,150 @@ asks 50,000 blocks a call. If Alchemy refuses that, the block says to stop and p
   1 in mid-2027.
 - **Renewals.** The terms end 2027-06-17..22. From then revenue falls to the direct fees unless the accounts renew. A
   renewal is a new account or a top-up. The first is named on the Run Log; the second is not built.
+
+## 7. Follow-up: confidence 1.0 -> 0.8, and the owed compare
+
+**Which number turned non-green.** The Summary row now holds five numbers: market cap, FDV, protocol revenue
+annualised, and the two net supply change cells. Before, it held four, all green. The new number, protocol revenue
+annualised, reads Master's Revenue Q0. That cell is filled lavender, "FLAGGED — flagged in the Review Queue". So 4 of
+5 numbers are green: 0.8. The PARTIAL days play no part. Master's Fees Q0 carries the same flag.
+
+**Why it is flagged.** OriginTrail's dump holds open Review Queue rows on `fees_usd` and `revenue_usd`. They are
+`change_threshold` and `level_break` flags from the daily runs of 2026-12-02..12-04. The direct fees fell from about
+$0.05 a day to $0.00 on 12-01..12-03. The build flags any series that holds an open review row (keyed by project and
+metric). Before R44 the two cells read n/a, so no number carried the flag.
+
+**Correct, not a bug.** The flags are real open rows on a component of the new series, the direct fees. They are not
+answered. Clearing them needs a decision in `config.REVIEW_ANSWERED`, which is Jake's call. On the evidence, ACCEPT
+fits: othub's direct fees on those days are 0 too (R43: our stored days equal othub less its flat block to 1.4e-10).
+Nothing was changed. No further cell moves.
+
+**The owed compare.** The full `python project_freeze.py --compare all` on d0b9cbf was killed for memory (exit 137)
+while the cells were being read. Other lanes' test runs were holding the machine's memory. I then built the
+workbooks once from d0b9cbf (`project_freeze._build`) and ran `project_freeze.cells` and `report` on that build, for
+all 20 frozen projects. The result is below.
+
+- Result on d0b9cbf: all 20 frozen projects read 0 undeclared. OriginTrail's 64 moves are declared; the other 19
+  projects read 0 moves.
+
+## 8. The follow-up (Jake 2026-12-08: the merge approved on these changes)
+
+### Item 1: holder revenue is the pool inflow less the operator fee
+
+- **What it is now.** It is what the subscriptions pay into the staking pool, less the operator fee, times the day's
+  price. The pool inflow is the stored schedule `trac_pca_schedule_tokens`: each settlement's TokensAddedToEpochRange
+  spread over its epochs, each epoch over its 30 days. The fee is each account's primary node's operator fee on that
+  day. The view is `trac_pca_staker_share_usd` in `build_workbook._pca_subscription_views`. `HOLDER_VALUE` credits it
+  in full. Before, holder revenue was the staker claims.
+- **The operator fee.** It is read from ProfileStorage, the contract the node names come from. The read uses
+  `getOperatorFeesLength` and `getOperatorFeeByIndex` per node, the whole fee history with its effective dates.
+  `fetch/origintrail.py` has `operator_fees`, `fee_at` and `node_name`. ProfileStorage joins the Hub-resolved
+  contracts on both chains. These are the same Hub lookup and `eth_call` the reader already makes for
+  ParametersStorage. It is not a new method.
+- **What the chain says.** I read the fees keyless on 2026-12-08. ProfileStorage is at 0x98b045da…75ef on both chains,
+  version 10.0.4. Each of the 15 primary nodes has one fee entry: 0%, effective when its profile was created
+  (2026-06-22..23), before its account. The fee histories are in the register (`pca_r44.accounts[*].operator_fees`).
+- **Unknown fees.** A fee that is unread, or not yet in force on a day, leaves that day unknown. It is never read as 0.
+- **A limit, stated.** The pool pays every node by its score, not only the account's own node. I applied each
+  account's primary node fee, as Jake asked. That fee is the subscriptions' own nodes' fee, not a network average. It
+  matters only once a primary node sets a fee above 0.
+- **Base.** Where a schedule row lacks Base, the holder row is marked PARTIAL with `[base PCA schedule not read:
+  Gnosis only]`. The dump's rows lack Base until the laptop block runs.
+- **The handover.** The input to holder value moves from the claims (`origintrail_chain:trac_staker_rewards_tokens*price`)
+  to `derived:pca_schedule_less_operator_fee`. It is declared in `series_handover["holder_value_revenue_usd"]`. The view's
+  own basis, `derived:holder_value`, does not change.
+
+**At the 2026-10-13 as-of these four cells do not get a number yet.** The dump's schedule rows start on 2026-11-02,
+like its claims. So holder value covers 0 days of Q0. The laptop block now writes the schedule from its first day,
+2026-07-08, on both chains (`refresh_flows`, `pca_day0`). After it, Q0 holds the schedule on all 90 days.
+
+| Cell (as-of 2026-10-13) | Before (d0b9cbf) | After (this build) | After the laptop fill (computed here) |
+|---|---|---|---|
+| HOLDER REVENUE Q0 (S13) | n/a, covers 0 of 30 days | unchanged | about $188,439 |
+| Payout ratio, gross | blocked: holder value 0 days | unchanged | about 0.154 |
+| Payout ratio, net basis | blocked: holder value 0 days | unchanged | about 0.154 |
+| HOLDER VALUE YIELD | blocked: holder value 0 days | unchanged | about 0.52% a year |
+| NET HOLDER YIELD | n/a, BLOCKED: the unlock leg | unchanged | stays blocked: the unlock leg |
+
+- How the last column was computed: I read the 15 settlement transactions keyless, through the reader's own functions
+  (Gnosis 10,999,942.81 TRAC scheduled, Base 3,999,957.71). That gives 541,505 TRAC over Q0. I priced it with the
+  dump's prices and applied a 0% fee.
+- The yield uses Q0's average market cap from the dump, $146.05M. The build may average a different market-cap basis,
+  so read it as approximate.
+- On 2026-11-15 this schedule gives 15,507.43 TRAC. The stored Gnosis part is 11,390.68 to the cent.
+- Only `Holder value funding by period` changes its text at this build.
+
+### Item 2: the A2 key reads "no emissions" and ranks first
+
+- I looked for existing zero-emission handling first. A3's "no new supply" code ranks first through
+  `reader.key_number`. Its key value is `NO_NEW_SUPPLY_KEY`, which sorts above every number. I reused that route.
+- For OriginTrail, `config.A2_NO_EMISSIONS` now makes every A2 key cell read `no emissions` where customer revenue is
+  held and above 0. Those cells are the key ratio, the "Customer revenue ÷ emissions value" rank key and the
+  Rev ÷ emission quarters. Where revenue is not held, the coverage guard blocks with its reason.
+- The reader maps `no emissions` to the same first-place key. For A2 this overrides the R24 route, which showed net
+  holder yield as OriginTrail's key.
+- Q1 reads `no emissions` too. Its revenue covers 24 days of 90, enough for the guard's minimum. Q2 and Q3 have no
+  revenue: they stay blocked.
+
+| OriginTrail cell | Before | After |
+|---|---|---|
+| A2: CUSTOMER REVENUE PER TOKEN EMITTED, key ratio | n/a, revenue gap | no emissions |
+| A2: Customer revenue ÷ emissions value (x) | (empty) | no emissions |
+| A2: Rev ÷ emission at Q1 | n/a, revenue gap | no emissions |
+| A2: Rev ÷ emission at Q2 / Q3 | n/a, revenue gap | BLOCKED: customer revenue covers 0 days |
+| A2: Trend a2_rev_vs_emissions_value | n/a, no trajectory row | – · 4Q n/a · QoQ n/a — Q-1 is part-held |
+| Reader A2: Network economics: rev ÷ emissions | n/a | no emissions |
+| Reader A2: Revenue ÷ emissions (x), latest | n/a | no emissions |
+| Reader A2: Revenue per token emitted ($) | n/a | no emissions |
+| Reader A2: $ per token emitted, latest / −1 qtr | n/a | no emissions |
+| Reader A2: $ per token emitted, −2 / −3 qtrs | blocked (since R44) | unchanged |
+| Reader A2: Rank in A2 | unranked | 1 |
+| Reader Summary: Archetype key | n/a | no emissions |
+| Reader Summary: Rank in archetype | unranked | 1 |
+
+**Other frozen projects: six cells move, all rank cells.** Every A2 project with a finite key drops one place. They
+are declared with the why "Jake 2026-12-08 R44 D-follow-up 2".
+
+| Project | Reader A2: Rank in A2 | Reader Summary: Rank in archetype |
+|---|---|---|
+| Aethir | 1 -> 2 | 1 -> 2 |
+| Chainlink | 2 -> 3 | 2 -> 3 |
+| GEODNET | 3 -> 4 | 3 -> 4 |
+
+**Leaderboard and Highlights.** No code changed. Their output changes because they read Summary's ranks.
+- Leaderboard: the A2 group now reads OriginTrail 1, Aethir 2, Chainlink 3, GEODNET 4. Before it read Aethir 1,
+  Chainlink 2, GEODNET 3, OriginTrail unranked. The rows after that point one Summary row later, for example Bittensor
+  to Summary row 20.
+- Highlights: OriginTrail leaves the "no measured key" list, which is one row shorter (76 to 75 rows). The other rows
+  of that list point one Summary row later.
+
+### Item 3: the cell note
+
+It is replaced everywhere `_R44OT_NOTE` is read: the revenue tier note, the fees, revenue and holder-revenue routes,
+the holder value text and the register. The new text is: "Subscriptions bought through Trace Labs; 3 of the 15 accounts
+sit behind client-named nodes (SBB, DMaaST, umanitek). Client payments are off chain. 12-month terms from June 2026;
+renewals due June 2027." Notes are comments, not frozen values. The one frozen cell that quotes the note, `Holder value
+funding by period`, is declared in item 1's moves.
+
+### Item 4: a new account is ACTION NEEDED in the daily summary
+
+- The daily read finds an account the register lacks from its creation event. It reads the primary node from
+  PublishingConviction's node event in the same transaction, and the node's name from ProfileStorage.
+- It logs a WARN: `ACTION NEEDED — NEW CONVICTION ACCOUNT: <node name>, <chain> account #<id>, <committed> TRAC
+  committed, created <date> UTC (tx …) — not in config OriginTrail.pca_r44 ...`. Before, it was a Run Log skip.
+- `daily_summary.py` already lists every log line holding "ACTION NEEDED" under section 3. It needed no change.
+- Tests: `test_new_account_is_action_needed_in_the_daily_summary`, `test_pca_accounts_reads_the_primary_node`.
+
+### Item 5: confidence 1.0 -> 0.8
+
+This is section 7. Summary counts five numbers on OriginTrail's row now. Protocol revenue annualised is the new fifth.
+It reads Master's Revenue Q0, which is FLAGGED: the dump holds open Review Queue rows on `fees_usd` and `revenue_usd`
+(change_threshold and level_break, 2026-12-01..12-03: the direct fees fell from about $0.05 a day to 0). It is not a
+bug. An ACCEPT in `config.REVIEW_ANSWERED` would clear it, and that is Jake's call. The follow-up does not change it:
+the key now reads the code `no emissions`, which is not counted as a number.
+
+### The laptop block
+
+`docs/r44_laptop_block_ot.md` still fits the merged code. One change: W1 now prints `schedule rows from 2026-07-08`,
+and R2's schedule line starts on 2026-07-08 instead of 2026-09-07. The schedule rows start before the fee rows, so
+holder revenue covers Q0 after the fill.

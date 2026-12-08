@@ -82,7 +82,7 @@ def test_pca_accounts_reads_the_creation_event():
     addrs = {"gnosis": {"PublishingConviction": "0xpc"}}
     got = ot.pca_accounts(SPEC, rpcs, addrs, "gnosis", 0, 1_000, FakeClock)
     assert got == [{"chain": "gnosis", "id": 12, "committed": 1_000_000.0, "created_ts": 1_782_000_100, "block": 100,
-                    "tx": "0xabc"}]
+                    "tx": "0xabc", "node_id": None}]        # no node event in this stand-in: not read, not guessed
 
 
 def test_fee_and_pca_reads_base_settlements_before_the_fee_window(monkeypatch):
@@ -124,9 +124,10 @@ def test_flow_rows_pca_label_whole_when_every_chain_is_read():
 def test_treatment_is_customer_revenue():
     spec = config.PCA_SUBSCRIPTION_REVENUE["OriginTrail"]
     assert spec["targets"] == ("fees_usd", "revenue_usd", "customer_revenue_usd")
-    assert spec["note"] == ("Subscriptions bought through Trace Labs for named clients; the client payments are off "
-                            "chain. 12-month terms from June 2026; renewals due June 2027.")
-    assert config.HOLDER_VALUE["OriginTrail"]["extra_credit_share"] == {"trac_staker_rewards_usd": 1.0}
+    assert spec["note"] == ("Subscriptions bought through Trace Labs; 3 of the 15 accounts sit behind client-named "
+                            "nodes (SBB, DMaaST, umanitek). Client payments are off chain. 12-month terms from June "
+                            "2026; renewals due June 2027.")
+    assert config.HOLDER_VALUE["OriginTrail"]["extra_credit_share"] == {"trac_pca_staker_share_usd": 1.0}
     assert config.revenue_split("OriginTrail")["fees"]["metric"] == "fees_usd"
     for m in ("fees_usd", "revenue_usd"):
         h = P["series_handover"][m]
@@ -155,3 +156,78 @@ def test_view_forms_fees_revenue_and_customer_revenue(monkeypatch):
         assert abs(g.loc[pd.Timestamp("2026-11-03"), "value"] - full * 0.5) < 1e-6
         assert g.loc[pd.Timestamp("2026-11-03"), "source"].endswith("[direct publishing fees not read]")
         assert ":PARTIAL" in g.loc[pd.Timestamp("2026-11-03"), "source"]
+
+
+# ===================================================================== R44 follow-up (Jake 2026-12-08, items 1, 2, 4)
+def test_operator_fee_in_force_and_unknown():
+    assert ot.fee_at([(0, 100), (5, 200)], 150) == 0 and ot.fee_at([(0, 100), (5, 200)], 250) == 5
+    assert ot.fee_at([(0, 100)], 50) is None            # not yet in force: unknown, never 0
+    assert ot.fee_at(None, 50) is None and ot.fee_at([], 50) is None
+    for a in REG["accounts"]:                             # the register's read: 0% on every primary node, in force
+        assert ot.fee_at(a["operator_fees"], a["created_ts"]) == 0
+
+
+def test_holder_view_is_the_schedule_less_the_operator_fee(monkeypatch):
+    import build_workbook as bw
+    days = pd.date_range("2026-11-02", "2026-11-04")
+    px = pd.DataFrame({"date": days, "project": "OriginTrail", "metric": "price_usd", "value": 0.25, "source": "cg",
+                       "tier": 1})
+    sch = pd.DataFrame({"date": days, "project": "OriginTrail", "metric": "trac_pca_schedule_tokens",
+                        "value": [100.0, 200.0, 300.0], "source": ["x:PARTIAL[base]", "x", "x"], "tier": 2})
+
+    def run(project):
+        monkeypatch.setattr(bw, "scoped_projects", lambda: [project])
+        groups = {("OriginTrail", "price_usd"): px, ("OriginTrail", "trac_pca_schedule_tokens"): sch}
+        bw._pca_subscription_views(groups)
+        return groups.get(("OriginTrail", "trac_pca_staker_share_usd"))
+
+    g = run(P)
+    assert list(g["value"]) == [25.0, 50.0, 75.0]       # fee 0% on every node: the whole schedule x price
+    assert ":PARTIAL" in g["source"].iloc[0] and ":PARTIAL" not in g["source"].iloc[1]
+    # an unread fee makes the day unknown, never a 0 fee
+    acc = [dict(a) for a in REG["accounts"]]
+    acc[0]["operator_fees"] = None
+    assert run({**P, "pca_r44": {**REG, "accounts": acc}}) is None
+    # a 10% fee on every other account keeps that share of the schedule
+    acc = [dict(a, operator_fees=[(10 if i % 2 else 0, 0)]) for i, a in enumerate(REG["accounts"])]
+    tot = sum(a["committed"] for a in acc)
+    want = sum(a["committed"] * (0.9 if i % 2 else 1.0) for i, a in enumerate(acc)) / tot
+    g = run({**P, "pca_r44": {**REG, "accounts": acc}})
+    assert abs(g["value"].iloc[1] - 200 * want * 0.25) < 1e-9
+    assert config.HOLDER_VALUE["OriginTrail"]["distributed_extra"] == ("trac_pca_staker_share_usd",)
+
+
+def test_new_account_is_action_needed_in_the_daily_summary():
+    import daily_summary as ds
+    a = {"chain": "base", "id": 5, "committed": 2_000_000.0, "created_ts": 1_790_000_000, "tx": "0xfeed",
+         "node_id": 64, "node_name": "NewClient"}
+    line = ot.new_account_line(a)
+    assert line.startswith("ACTION NEEDED — NEW CONVICTION ACCOUNT: NewClient, base account #5, 2,000,000.00 TRAC")
+    log = f"2027-01-12 09:01 WARNING WARN origintrail_chain / OriginTrail: {line}\n"
+    out = ds.summarise({}, None, None, log)
+    i = out.index("3. ACTION NEEDED")
+    assert "NEW CONVICTION ACCOUNT: NewClient, base account #5, 2,000,000.00 TRAC" in out[i + 1]
+    assert "node 64" in ot.new_account_line({**a, "node_name": None})
+    # the daily read raises it as a WARN (the run-log line daily_summary scans), not a quiet skip
+    assert "out.warn(SOURCE, name, new_account_line(a), TIER)" in open(ot.__file__, encoding="utf-8").read()
+
+
+def test_pca_accounts_reads_the_primary_node():
+    ev = {"blockNumber": hex(100), "transactionHash": "0xabc",
+          "topics": [ot.PCA_ACCOUNT_TOPIC, "0x" + _w(12), "0x" + _w(0xBEEF)],
+          "data": "0x" + _w(1_000_000 * 10**18) + _w(7500) + _w(18) + _w(31)}
+    nd = {"blockNumber": hex(100), "transactionHash": "0xabc",
+          "topics": [ot.PCA_NODE_TOPIC, "0x" + _w(12), "0x" + _w(0), "0x" + _w(64)], "data": "0x" + _w(18)}
+    got = ot.pca_accounts(SPEC, {"base": FakeRpc([ev, nd])}, {"base": {"PublishingConviction": "0xpc"}}, "base", 0,
+                          1_000, FakeClock)
+    assert got[0]["node_id"] == 64 and got[0]["id"] == 12
+
+
+def test_a2_no_emissions_ranks_first():
+    import reader as rd
+    assert config.a2_no_emissions("OriginTrail") and not config.a2_no_emissions("GEODNET")
+    assert rd.code_of("no emissions") == "no emissions"
+    src = type("S", (), {"num": None, "text": "no emissions"})()
+    assert rd.key_number(src) == rd.NO_NEW_SUPPLY_KEY
+    order = rd._rank_rows({"OriginTrail": rd.key_number(src), "A": 3.0, "B": None}, tiebreak={})
+    assert order[0][:2] == ("OriginTrail", 1) and order[1][:2] == ("A", 2) and order[2] == ("B", None, None)
