@@ -3657,6 +3657,12 @@
   "Plume|fees_native_tokens": [
    "blockscout_stats:txnsFee"
   ],
+  "Plume|fees_total_usd": [
+   "derived:fees_total"
+  ],
+  "Plume|fees_total_usd_s13d": [
+   "derived:fees_total"
+  ],
   "Plume|fees_usd": [
    "derived:blockscout_stats:txnsFee*price"
   ],
@@ -3686,6 +3692,12 @@
   ],
   "Plume|holder_value_revenue_usd": [
    "declared:zero"
+  ],
+  "Plume|holder_value_revenue_usd_s13d": [
+   "declared:zero"
+  ],
+  "Plume|holder_value_staking_usd": [
+   "derived:staker_value"
   ],
   "Plume|insider_unlock_tokens": [
    "evidence:aggregator:insider_unlock_tokens"
@@ -3763,8 +3775,23 @@
   "Plume|revenue_usd": [
    "derived:revenue_from_fees"
   ],
+  "Plume|revenue_usd_s13d": [
+   "derived:revenue_from_fees"
+  ],
   "Plume|rwa_defillama_usd": [
    "defillama"
+  ],
+  "Plume|s13c_pl_fees_gas_usd": [
+   "derived:s13_component"
+  ],
+  "Plume|s13c_pl_fees_vaults_usd": [
+   "derived:s13_component"
+  ],
+  "Plume|s13x_pl_vaults_revenue_defillama_usd": [
+   "derived:s13_crosscheck"
+  ],
+  "Plume|s13x_pl_vaults_supply_side_usd": [
+   "derived:s13_crosscheck"
   ],
   "Plume|settlement_volume_usd": [
    "probe:settlement_volume_usd"
@@ -3805,6 +3832,18 @@
   ],
   "Plume|tx_count_growthepie": [
    "growthepie"
+  ],
+  "Plume|vault_deposits_usd": [
+   "scrape:api.nest.credit"
+  ],
+  "Plume|vault_fees_usd": [
+   "defillama:plume-vaults"
+  ],
+  "Plume|vault_revenue_usd_defillama": [
+   "defillama:plume-vaults"
+  ],
+  "Plume|vault_supply_side_usd": [
+   "defillama:plume-vaults"
   ],
   "Plume|volume_usd": [
    "coingecko"
@@ -5176,12 +5215,16 @@
    "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.04975569580081862
   },
   "Plume": {
+   "A3 | BUYBACK AS % OF SUPPLY (annualised, implied)": 0.0,
+   "A3 | PROTOCOL STAKING YIELD (tokens) \u2014 primary: tokens paid to stakers per year \u00f7 reward-bearing stake (real + virtual); dollars paid are converted at each PAYMENT DAY's price (Aerodrome, Sky \u2014 Jake's price convention 2026-10-09) over the mean stake in the same window": 0.0449691991871184,
    "CP | BUSINESS 1 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 231866640.0,
    "CP | BUSINESS 2 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 73142001.40449437,
+   "CP | BUSINESS 3 \u2014 core usage (a stock: now; a flow: Q0 annualised over its covered days)": 73029208.1111111,
    "CP | FREE FLOAT (tokens) = circulating \u2212 staked/locked/earning \u2212 issuer/foundation/treasury holdings \u2212 held buybacks \u2014 the one series every tab reads (free_float_tokens, R20)": 6471180752.254872,
    "CP | HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) \u00f7 average market cap over the window \u2014 treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": 0.0,
    "CP | MARKET SHARE vs its category (90-day mean; a shifted quarter: that quarter's mean) \u2014 peer set beside": 1.0,
    "CP | NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float \u2212 total dilution \u00f7 free float \u2212 bought tokens returned to the float (revenue-funded buying + burns \u2212 new supply; all \u00f7 free float) (R21)": -0.3930690717758246,
+   "CP | NET HOLDER YIELD = holder value yield \u2212 dilution (outflows a+b+c+d+e+f at each day's price, annualised) \u00f7 average market cap over the window": -0.4026778687235563,
    "CP | SUBSIDY COVER = revenue \u00f7 $ supply-side incentives (b), per covered day": 52.05459100960822
   },
   "Pyth": {

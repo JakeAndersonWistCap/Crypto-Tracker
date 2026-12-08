@@ -58805,11 +58805,11 @@ PROJECT_BY_NAME["Plume"]["fee_split"]["programmed"] = None
 # PLUME'S BUYBACK DESTINATION: a bare "n/a" on its new A3 row (the coverage audit's BLANK-UNEXPLAINED, as Morpho's in R20).
 # It now says why, the reason its "Buyback status" cell already reads. Text only: no figure moves.
 ATTRIBUTE_TEXT[("Plume", "buyback_destination")] = "n/a — no buyback programme declared: no Plume revenue reaches holders"
-# A PAST KEY QUARTER BLOCKED UNTIL A DAY: the cell itself reads "blocked until <day>" (Jake 2026-12-08, condition 3),
-# for the projects listed here only (reader._put_key_quarter). Every other project's cell keeps the code "blocked" with
-# the day in its comment: the same rule would move the value cells of Sky, Aave, Pyth, World Mobile and Aethir (frozen),
-# which Jake has not approved.
-KEY_QUARTER_BLOCKED_DATED = ("Plume",)
+# A PAST KEY QUARTER BLOCKED UNTIL A DAY: the cell itself reads "blocked until <day>" (Jake 2026-12-08, condition 3).
+# R44 lane PL listed Plume alone here (KEY_QUARTER_BLOCKED_DATED). R44 lane PL2 (Jake 2026-12-08, item 2) makes the
+# wording general in reader._put_key_quarter, so the list is gone: every past key quarter blocked until a computed day
+# reads it. On the frozen projects that moves Plume's three cells (already declared) and the 15 cells of Sky, Aave,
+# Pyth, World Mobile and Aethir (declared in tests/fixtures/frozen_moves_r44_pl2.json).
 # PLUME'S NOTES (Jake 2026-12-08, item 7): Plume as it is now, a vault business. The audit's Notes cells (Master, A3)
 # read this text.
 PROJECT_BY_NAME["Plume"]["notes"] = (
@@ -58843,3 +58843,84 @@ def _load_r44_pl_moves() -> int:
 
 
 R44_PL_MOVES_DECLARED = _load_r44_pl_moves()
+
+
+# =====================================================================================================================
+# ROUND 44 — LANE PL2 (Jake 2026-12-08: the guard baseline, Plume's staking yield on A3, the dated key quarters)
+# =====================================================================================================================
+# 1. PLUME'S STAKING YIELD ON ITS A3 ROW (Jake 2026-12-08 R44 PL2-1: "Plume still pays a staking yield. Keep it visible on
+#    its A3 row as an emissions-funded holder yield that nets against emissions."). Two existing routes, no new series:
+#    - THE RATE: the A3 staking yield (tokens) cell reads the stored series the A1 validator yield read,
+#      VALIDATOR_YIELD["Plume"]["metric"] = staking_yield_net_pct (the staking diamond's reward rate net of validator
+#      commission). build_workbook._token_yield reads it through emissions_funded_staking_rate below, and its note says
+#      the yield is funded by emissions.
+#    - THE NETTING: R22's route for Aethir (STAKER_EMISSION_VALUE). The PLUME paid to stakers, outflow (a)
+#      (emissions_claimed_tokens), x that day's price is value to stakers (holder_value_staking_usd). CP's holder value
+#      yield counts it beside the credited figure, and the same tokens are outflow (a) in dilution, so it nets out in
+#      net holder yield. It is not credited holder value: A3's key, the payout ratios and the S13 holder revenue line
+#      read holder_value_revenue_usd, a declared 0 for Plume.
+METRICS["holder_value_staking_usd"]["only_projects"] = tuple(
+    dict.fromkeys((*METRICS["holder_value_staking_usd"]["only_projects"], "Plume")))
+STAKER_EMISSION_VALUE["Plume"] = {
+    "tokens": "emissions_claimed_tokens", "metric": "holder_value_staking_usd",
+    "why": "Jake 2026-12-08 (R44 PL2-1): 'Plume still pays a staking yield. Keep it visible on its A3 row as an "
+           "emissions-funded holder yield that nets against emissions.' The staking rewards claimed (outflow (a), paid "
+           "from the pre-minted supply) are in holder value yield here AND in dilution (a), as Aethir's (R22)",
+    # the app's own NET APY (staking.plume.org, Jake's manual reading): the A1 validator yield's cross-check
+    # (CREDIBILITY a1_validator_yield), on A3's "Staking APR as the protocol publishes it" cell
+    "published_apr_metric": "staking_apy_published"}
+
+
+# THE DECLARED MOVES OF LANE PL2 (tests/fixtures/frozen_moves_r44_pl2.json; the table: docs/r44_lane_pl2.md), loaded as
+# lane PL's are. Plume's staking and holder value cells cite "Jake 2026-12-08 R44 PL2-1". The 15 key-quarter cells of
+# Sky, Aave, Pyth, World Mobile and Aethir that now read "blocked until <date>" cite "Jake 2026-12-08 R44 PL2-2".
+def _load_r44_pl2_moves() -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r44_pl2.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R44_PL2_MOVES_DECLARED = _load_r44_pl2_moves()
+
+# THE GUARD BASELINE (Jake 2026-12-08 R44 PL2-1: "the deletion of Plume's 6 A1 keys is approved; add Plume's new A3
+# headlines in their place"). One `measuring_guard.py --write` on this lane's code; Plume's entries that write holds and
+# the baseline lacked are ADDED, nothing removed (43 lines). Headlines: the guard's own set, the bold A3 / CP cells that
+# hold a number. Bases: the series behind TVL from vault deposits, the staking value and the S13 payout and holder lines.
+GUARD_REBASELINE_RECORD[("Plume", "A3 headlines added")] = {
+    "lines": ("headlines: A3 PROTOCOL STAKING YIELD (tokens) 0.0449692, A3 BUYBACK AS % OF SUPPLY (implied) 0.0, "
+              "CP NET HOLDER YIELD -0.4026779, CP BUSINESS 3 73,029,208",
+              "bases: vault_deposits_usd, vault_fees_usd, vault_revenue_usd_defillama, vault_supply_side_usd, "
+              "holder_value_staking_usd, fees_total_usd, fees_total_usd_s13d, revenue_usd_s13d, "
+              "holder_value_revenue_usd_s13d, s13c_pl_fees_gas_usd, s13c_pl_fees_vaults_usd, "
+              "s13x_pl_vaults_revenue_defillama_usd, s13x_pl_vaults_supply_side_usd"),
+    "why": "Plume moved A1 -> A3 (R44 lane PL): its six A1 headline keys were deleted; its A3 headlines take their "
+           "place so the guard compares them; add-only",
+    "decided": "Jake 2026-12-08 (R44 PL2-1)"}
+
+
+def emissions_funded_published_apr(project_name: str) -> str | None:
+    """R44 PL2-1: the published APR series beside an emissions-funded staking yield (Plume: the app's net APY)."""
+    if not emissions_funded_staking_rate(project_name):
+        return None
+    return STAKER_EMISSION_VALUE[project_name].get("published_apr_metric")
+
+
+def emissions_funded_staking_rate(project_name: str) -> str | None:
+    """R44 PL2-1: the stored staking-yield series an A3 row shows as an EMISSIONS-FUNDED yield — the project's stored
+    validator yield (VALIDATOR_YIELD method 'stored'), where its staking reward is declared value to stakers paid from
+    emissions (STAKER_EMISSION_VALUE) and no revenue-funded protocol yield is declared (PROTOCOL_YIELD). Plume only."""
+    if project_name in PROTOCOL_YIELD or project_name in PROTOCOL_YIELD_NOT_APPLICABLE:
+        return None
+    vy = VALIDATOR_YIELD.get(project_name) or {}
+    if project_name not in STAKER_EMISSION_VALUE or vy.get("method") != "stored":
+        return None
+    return vy.get("metric")

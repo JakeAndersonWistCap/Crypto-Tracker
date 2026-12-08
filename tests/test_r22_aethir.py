@@ -109,7 +109,8 @@ def test_the_switches():
         "locked_tokens_ai_onchain", "locked_tokens_gaming_onchain")
     assert config.declared_na_text("Aethir", "UNIFORMITY = whole-token yield") is None
     assert "Aethir" not in config.PROTOCOL_YIELD                       # never a revenue share (A3's protocol yield)
-    assert set(config.STAKER_EMISSION_VALUE) == {"Aethir"}
+    # R44 PL2-1 (Jake 2026-12-08): Plume's staking rewards take the same route. Was: == {"Aethir"}
+    assert set(config.STAKER_EMISSION_VALUE) == {"Aethir", "Plume"}
 
 
 # ============================================================================================ 3. the fixture's numbers

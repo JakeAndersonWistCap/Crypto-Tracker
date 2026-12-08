@@ -1,0 +1,270 @@
+{
+ "Aave": {
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-01-05",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-04-05",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ]
+ },
+ "Aethir": {
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-02-08",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-05-09",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-08-07",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A4 Permanent Burn|Burn ÷ issuance (x), −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-04-04",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A4 Permanent Burn|Burn ÷ issuance (x), −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-07-03",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A4 Permanent Burn|Burn ÷ issuance (x), −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-10-01",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ]
+ },
+ "Plume": {
+  "audit|A3 Revenue Buyback|PROTOCOL STAKING YIELD (tokens) — primary: tokens paid to stakers per year ÷ reward-bearing stake (real + virtual); dollars paid are converted at each PAYMENT DAY's price (Aerodrome, Sky — Jake's price convention 2026-10-09) over the mean stake in the same window": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0449691992,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Spread over the 3-month T-bill: Protocol staking yield (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — tbill_3m_yield (now): no rows stored",
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Staking APR as the protocol publishes it (Pendle lastEpochApr) — cross-check": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.045,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_protocol_yield (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "n/a — no trajectory row",
+    "to": "– · NEW since Q-3 · 0/2 improved · QoQ +0.0%",
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": 0.000166552189,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window": [
+   {
+    "date": "2026-12-08",
+    "from": -0.402844421,
+    "to": -0.402677869,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|CP Comparability|Spread over the 3-month T-bill: Staker yield — protocol, tokens": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": "n/a — tbill_3m_yield (now): no rows stored",
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|CP Comparability|Staker yield — protocol, tokens (A3)": [
+   {
+    "date": "2026-12-08",
+    "from": "<absent>",
+    "to": 0.0449691992,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-08",
+    "from": "– · 4Q n/a · 0/2 improved · QoQ n/a",
+    "to": "– · NEW since Q-3 · 1/2 improved · QoQ -42.4%",
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": 0.000166552189,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking APR, as published": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": 0.045,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking yield (tokens)": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": 0.0449691992,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Staking yield minus T-bill": [
+   {
+    "date": "2026-12-08",
+    "from": "by design",
+    "to": "n/a",
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|Comparison|Holder value yield": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": 0.000166552189,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|Comparison|Net holder yield": [
+   {
+    "date": "2026-12-08",
+    "from": -0.402844421,
+    "to": -0.402677869,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|Summary|Holder value yield": [
+   {
+    "date": "2026-12-08",
+    "from": 0.0,
+    "to": 0.000166552189,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ],
+  "reader|Summary|Net holder yield": [
+   {
+    "date": "2026-12-08",
+    "from": -0.402844421,
+    "to": -0.402677869,
+    "why": "Jake 2026-12-08 R44 PL2-1: Plume still pays a staking yield; it shows on its A3 row as an emissions-funded holder yield (the stored staking_yield_net_pct the A1 validator yield read) and nets against emissions in net holder yield by R22's route (config.STAKER_EMISSION_VALUE: the PLUME paid to stakers, outflow (a), x that day's price counted in holder value yield beside its dilution)"
+   }
+  ]
+ },
+ "Pyth": {
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-05-30",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-08-28",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-11-26",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ]
+ },
+ "Sky": {
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2026-10-28",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ]
+ },
+ "World Mobile": {
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-03-06",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-06-04",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-08",
+    "from": "blocked",
+    "to": "blocked until 2027-09-02",
+    "why": "Jake 2026-12-08 R44 PL2-2: a past key quarter blocked by unequal coverage reads 'blocked until <date>', the day the whole window lies on its youngest input's held days, on every project (was Plume only, config.KEY_QUARTER_BLOCKED_DATED). The code is still 'blocked'"
+   }
+  ]
+ }
+}
