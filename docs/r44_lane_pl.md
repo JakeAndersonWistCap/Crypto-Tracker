@@ -177,9 +177,20 @@ Cells that move with these, all on Plume's row:
 
 - `python project_freeze.py --compare all`: all 20 frozen projects 0 undeclared. Plume 370 cells. The other 19 read the
   same cell counts as before and move 0 cells.
-- Tests: see the lane's report. Pins repinned only where they asserted Plume's old A1 placement, each with the old
-  value in a comment: `tests/test_r20_arch.py`, `tests/test_r22_plume.py`, `tests/test_round_p2e2.py`,
-  `tests/test_overnight_ab5f2a9.py`.
+- Tests ran file by file on this branch. Disk and memory were shared with other lanes.
+  - Passed: test_pr1_freeze 21, test_alignment 8, test_final_round 40, test_real_dumps 18, test_signoff_fixtures 76,
+    test_round_p2e2 13, test_overnight_ab5f2a9 16, test_pr1_status 18, test_r18_plume 17, test_r22_plume 8,
+    test_r42c_plume_deposits 2, test_r17_geodnet_aethir_plume 16, test_round_g17 17, test_round_g18 15, test_phase2 7,
+    test_trajectory 12, test_decisions_6f8c86c 17, test_fix_round_2 15, test_fix_round_3 55.
+  - test_r20_arch: 33 passed and 2 failed on Plume's old A1 tags and labels. Both repinned. The repinned tests pass when
+    called directly; pytest then refused to start for lack of disk space.
+  - test_highlights: 40 passed, 3 errors "No space left on device". Not a code failure. Not rerun.
+  - test_adapters: not run. Its 666 tests need 3 GB free under the suite's disk guard, and the disk held 2 GB or less.
+  - The other files that name Plume, A3 or archetypes were not run in this lane. A first parallel run lost its workers to
+    the shared memory limit.
+- Repinned only where a pin asserted Plume's old A1 placement, each with the old value in a comment:
+  `tests/test_r20_arch.py`, `tests/test_r22_plume.py`, `tests/test_round_p2e2.py`, `tests/test_overnight_ab5f2a9.py`.
+- `METRICS.md` regenerated: Plume's tags and its A3 emissions series.
 
 ## 7. Points for Jake
 
