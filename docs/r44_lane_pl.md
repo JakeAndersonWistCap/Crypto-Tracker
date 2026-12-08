@@ -4,23 +4,34 @@ Jake 2026-12-08 (R44 B10): "Move Plume to A3 'vault revenue not reaching holders
 entry. Before committing: wire Plume's stored vault_deposits_usd as its protocol TVL so Master and Business don't go
 blank; and fix the odd A3 cells you flagged."
 
-This doc shows Plume's cells after the move. It is committed on the lane's branch and not merged. The parent session
-holds the merge until Jake has seen the cells.
+Jake then approved the merge on seven conditions (2026-12-08). This doc shows each one and Plume's cells after the
+move. It is committed on the lane's branch and not pushed or merged.
 
 ## Short answer
 
 - Plume reads A3 "vault revenue not reaching holders". Its key reads 0.0 with the label. It is unranked, as before.
-- Plume has 339 cells before and 370 after. 317 cells move: 135 A1 cells go, 166 A3 cells come, 16 cells change.
-- Every move is declared in `tests/fixtures/frozen_moves_r44_pl.json`, loaded by `config._load_r44_pl_moves`. Each why
-  cites "Jake 2026-12-08 R44 B10".
-- `python project_freeze.py --compare all` reads 0 undeclared moves on all 20 frozen projects. The other 19 move 0
-  cells.
-- Plume's TVL now reads its Nest vault deposits: **$234,456,914** on 2026-12-07, its last stored day. Before, it read
-  the chain's TVL, $583,463. This is a declared handover.
-- The four odd A3 cells are fixed for Plume (section 3). The −1/−2/−3 qtr cells still read "blocked", and now say what
-  blocks and until when.
-- One generic problem is reported and not changed. "Programmed or discretionary" reads "yes" or "no" on every A3
-  project. Relabelling it would move 15 other frozen projects.
+- Plume has 339 cells before and 370 after. 318 cells move: 135 A1 cells go, 166 A3 cells come, 17 cells change.
+- The reader's A3 header "Programmed or discretionary" now reads "Programmed (contract-enforced)?". On each of the 17
+  other frozen A3 projects that is 2 label moves: the old key goes, and the new key holds the same value. 34 in all.
+  No value cell moves on any project other than Plume.
+- Every move is declared in `tests/fixtures/frozen_moves_r44_pl.json`, loaded by `config._load_r44_pl_moves`. Plume's
+  cite "Jake 2026-12-08 R44 B10". The header moves cite "Jake 2026-12-08 R44 B10-header".
+- `python project_freeze.py --compare all` reads 0 undeclared moves on all 20 frozen projects.
+- The guard reads 0 violations.
+- Plume's TVL reads its Nest vault deposits: **$234,456,914** on 2026-12-07, its last stored day. Before, it read the
+  chain's TVL, $583,463. This is a declared handover.
+
+## Jake's seven conditions
+
+| # | Condition | State |
+|---|---|---|
+| 1 | Protocol TVL from vault_deposits_usd; no blank TVL cell on Master or Business | Met. No TVL cell is blank (section 2) |
+| 2 | "Programmed or discretionary" does not read "yes" | Met. Plume reads "n/a — not documented ..." (3.1) |
+| 3 | The −1/−2/−3 qtr cells carry their date in the value | Met for Plume: "blocked until <date>" (3.2) |
+| 4 | A3 dilution is not n/a beside Summary's number | Met. Both 0.372025382 (3.3) |
+| 5 | Emissions and unlocks do not read "by design" | Met (3.4) |
+| 6 | Reword the header for every A3 project; no value moves | Met. 34 label moves, 0 value moves (section 4) |
+| 7 | Plume's Notes describe it as a vault business | Met. 2 cells, declared (section 5) |
 
 ## 1. The move
 
@@ -40,7 +51,7 @@ It is Business slot 2. The read now uses `metric_archetypes`, the tags the serie
 the route the same way. Only Plume differs between the two tag sets among projects with a chain, so no other project's
 reads change. `tests/test_r18_plume.py` caught this.
 
-## 2. Plume's TVL: the vault deposits
+## 2. Plume's TVL: the vault deposits (condition 1)
 
 - Master's TVL column is "chain for A1 names, protocol otherwise". Off A1, Plume reads `protocol_tvl_usd`. Plume has no
   DefiLlama protocol listing, so it went blank.
@@ -49,12 +60,24 @@ reads change. `tests/test_r18_plume.py` caught this.
   reader.
 - The reader's TVL cells chose their series by `reader._tvl_metric`, which did not apply the alias. It now does, as
   `Refs.D` does on Master's row. No other project has a TVL alias, so nothing else moves.
-- Plume's TVL at its as-of: **$234,456,914** (vault_deposits_usd, 2026-12-07). Plume's dump is as-of exempt and read to
-  2026-12-07.
-- TVL change over the selected period (90 days): **+57.0%**. Summary "What changed" now reads "TVL +57%". Before it
-  read "TVL −77%", the chain's TVL.
-- TVL change at constant prices and at start-of-window prices read "not wired". No token breakdown exists for the
-  vaults.
+
+Every TVL cell of Plume's on Master and Business:
+
+| Cell | Value | Blank? |
+|---|---|---|
+| Master: TVL ($) — chain for A1 names, protocol otherwise | 234,456,914 (vault_deposits_usd, 2026-12-07) | no |
+| Master: Trend — master_tvl_chain_for_a1_names_protocol_otherwise | "– · NEW since Q-3 · 2/2 improved · QoQ +92.9%" | no |
+| Business: TVL | 234,456,914 | no |
+| Business: TVL change, selected period | +57.0% | no |
+| Business: TVL change at constant prices | "not wired" | no |
+| Business: TVL change, start-of-window prices | "not wired" | no |
+
+- No cell is blank, so nothing further was wired.
+- The two "not wired" cells cannot be formed from the same series. A constant-price or start-of-window TVL needs the
+  tokens behind the dollars, priced at a fixed day. `vault_deposits_usd` is one dollar total a day, so it holds no such
+  breakdown. Filling the cells from it would repeat the plain TVL change under another name. Each cell's comment says
+  no such series is wired for Plume.
+- Summary "What changed" now reads "TVL +57%". Before it read "TVL −77%", the chain's TVL.
 
 ### The declared handover
 
@@ -67,9 +90,9 @@ which Master's TVL cell carries as its note.
 - These are different quantities. No row is rewritten. The chain series stays stored.
 - The vault figure counts a vault holding another vault's shares in both (R42b).
 
-## 3. The four odd A3 cells
+## 3. The odd A3 cells
 
-### 3.1 "Programmed or discretionary": yes → n/a — not documented
+### 3.1 Programmed (condition 2): yes → n/a — not documented
 
 **After:** "n/a — not documented (no fee split on file says whether it is contract-enforced)".
 
@@ -78,41 +101,53 @@ which Master's TVL cell carries as its note.
   programme to enforce.
 - Unknown is never guessed. So it now reads as Ethereum's and Uniswap's do where nothing documents it.
 - The fix is Plume's config only: `PROJECT_BY_NAME["Plume"]["fee_split"]["programmed"] = None`.
+- The header above it is reworded for every A3 project (section 4).
 
-**Not fixed, reported:** the header asks "programmed or discretionary" and every A3 project answers "yes" or "no". That
-is the audit's "Programmed?" answer copied under a reworded header. A generic relabel (yes to programmed, no to
-discretionary) would move this cell on 15 other frozen projects: Aave, Aerodrome, Aethir, Hyperliquid, Morpho, Near and
-Pendle read "yes"; Chainlink, Ether.fi, Fluid, GEODNET, Maple, Pyth, Sky and World Mobile read "no". Per the brief I
-stopped there. It needs Jake's word and 15 declared moves.
+### 3.2 −1/−2/−3 qtrs (condition 3): "blocked until <date>"
 
-### 3.2 "To holders ÷ new supply, −1/−2/−3 qtrs": blocked, now with what blocks and until when
+**After:**
 
-**After:** the three cells still read "blocked". Each comment now ends with an "Until when" line.
+| Cell | Before | After | Blocked by |
+|---|---|---|---|
+| To holders ÷ new supply, −1 qtr | blocked | **blocked until 2026-11-06** | outflow c held from 2026-05-11 (66 of 90 days) |
+| To holders ÷ new supply, −2 qtrs | blocked | **blocked until 2027-02-04** | outflow c (0 of 90 days) |
+| To holders ÷ new supply, −3 qtrs | blocked | **blocked until 2027-05-05** | outflow c (0 of 90 days), outflow e (0 of 90 days) |
 
 - What blocks: the key's new-supply side sums outflows (a), (b), (c) and (e). Outflow (c), the points airdrops' claims
   (`plume_airdrop_claims_tokens`, read from Hedgey's ClaimCampaigns), is held from 2026-05-11. Each earlier quarter's
-  window starts before that day, so its coverage is unequal. The −3 qtr window also starts before outflow (e)'s first
-  day (2026-01-21, the insider cliffs).
-- Until when, on the build's as-of (2026-10-13):
-
-| Cell | Blocked by | Forms from the as-of |
-|---|---|---|
-| To holders ÷ new supply, −1 qtr | outflow c held from 2026-05-11 (66 of 90 days) | 2026-11-06 |
-| To holders ÷ new supply, −2 qtrs | outflow c (0 of 90 days) | 2027-02-04 |
-| To holders ÷ new supply, −3 qtrs | outflow c (0 of 90 days), outflow e (0 of 90 days) | 2027-05-05 |
-
-- The date is the as-of from which the whole window lies on the youngest input's held days. Window start = as-of −
-  (k + 1) × 90 + 1. Each cell forms then if the series is still read.
-- The fix is generic: `reader._key_quarter_until` adds the line to any past key quarter blocked by unequal coverage
-  whose youngest input starts after the window opens. It changes comments only. No frozen cell value moved on any
-  project. The same line now also appears in the comments of such cells on Sky, Aave, Pyth, World Mobile and Aethir
-  (A3), and Aethir (A4).
-- The value stays the code "blocked". The reader's dated code, "history filling - forms on", is kept for windows of a
-  year or more (`config.HISTORY_FILLING`). A 90-day window does not qualify, and that rule was not loosened.
+  window starts before that day, so its coverage is unequal.
+- The date is the as-of, from the build's 2026-10-13, from which the whole window lies on the youngest input's held
+  days. Window start = as-of − (k + 1) × 90 + 1. Each cell forms then if the series is still read.
+- The day is computed by `reader._key_quarter_until`, which puts it in the comment of any past key quarter blocked this
+  way. The value carries it only for the projects in `config.KEY_QUARTER_BLOCKED_DATED`, which holds Plume alone.
+- The value "blocked until <date>" is the code "blocked" with its day. `reader.code_of`, the reader's look and
+  `done_check` all read it as "blocked". done_check still counts it as a blocked cell.
 - On Jake's live store the as-of is past 2026-11-06. So the −1 qtr cell should form there, if outflow (c) is held from
   2026-05-11 on the store as on the dump.
 
-### 3.3 "Total dilution, % of float a year": n/a → 0.372, now equal to Summary's
+**Not moved, for Jake to decide.** The same code path holds 15 other frozen value cells blocked the same way. Listing
+them in `KEY_QUARTER_BLOCKED_DATED` would move each from "blocked" to "blocked until <date>". The dates are those their
+comments now carry, on the 2026-10-13 build:
+
+| Project | Tab | Cell | Would read |
+|---|---|---|---|
+| Sky | A3 | To holders ÷ new supply, −3 qtrs | blocked until 2026-10-28 |
+| Aave | A3 | To holders ÷ new supply, −2 qtrs | blocked until 2027-01-05 |
+| Aave | A3 | To holders ÷ new supply, −3 qtrs | blocked until 2027-04-05 |
+| Pyth | A3 | To holders ÷ new supply, −1 qtr | blocked until 2027-05-30 |
+| Pyth | A3 | To holders ÷ new supply, −2 qtrs | blocked until 2027-08-28 |
+| Pyth | A3 | To holders ÷ new supply, −3 qtrs | blocked until 2027-11-26 |
+| World Mobile | A3 | To holders ÷ new supply, −1 qtr | blocked until 2027-03-06 |
+| World Mobile | A3 | To holders ÷ new supply, −2 qtrs | blocked until 2027-06-04 |
+| World Mobile | A3 | To holders ÷ new supply, −3 qtrs | blocked until 2027-09-02 |
+| Aethir | A3 | To holders ÷ new supply, −1 qtr | blocked until 2027-02-08 |
+| Aethir | A3 | To holders ÷ new supply, −2 qtrs | blocked until 2027-05-09 |
+| Aethir | A3 | To holders ÷ new supply, −3 qtrs | blocked until 2027-08-07 |
+| Aethir | A4 | Burn ÷ issuance (x), −1 qtr | blocked until 2027-04-04 |
+| Aethir | A4 | Burn ÷ issuance (x), −2 qtrs | blocked until 2027-07-03 |
+| Aethir | A4 | Burn ÷ issuance (x), −3 qtrs | blocked until 2027-10-01 |
+
+### 3.3 A3 total dilution (condition 4): n/a → 0.372, equal to Summary's
 
 **After:** A3 **0.372025382**. Summary "Total dilution, % of float": **0.372025382**. They agree on the same series.
 
@@ -124,9 +159,7 @@ stopped there. It needs Jake's word and 15 declared moves.
   and the outflows measure all of it. A3's n/a was not a different answer. It was an unformed one.
 - Now A3 reads its emissions and unlocks from the same outflow series (3.4), so its total is the same sum.
 
-### 3.4 "Emissions, last 90 days" and "Unlocks, last 90 days": by design → the wired outflows
-
-**After:**
+### 3.4 Emissions and unlocks (condition 5): by design → the wired outflows
 
 | Cell | Before | After |
 |---|---|---|
@@ -153,7 +186,31 @@ Cells that move with these, all on Plume's row:
 - CP "Unlocks Q0 (tokens)": n/a → 627,193,952.
 - Audit A3: UNLOCK DILUTION Q0, Unlock dilution %, TOTAL DILUTION and Net absorption incl. unlocks now exist.
 
-## 4. Plume's key cells after the move
+## 4. The header (item 6): "Programmed (contract-enforced)?"
+
+- The reader's A3 header was "Programmed or discretionary", above a "yes" or "no" answer. It now reads "Programmed
+  (contract-enforced)?" (`reader.E_SHORT`). The answer itself is unchanged: it is the audit's "Programmed?" cell.
+- The freeze keys a reader cell by its header, so the cell's key moves on every A3 project. On each of the 17 other
+  frozen A3 projects that is two declared moves: "Programmed or discretionary" goes, and "Programmed (contract-enforced)?"
+  comes with the same value. That is 34 moves, each citing "Jake 2026-12-08 R44 B10-header".
+- Checked on the build: every non-Plume move is one of those two keys, and each project's new key holds exactly its old
+  value. No value cell moved. The table is at the end of the appendix.
+- On Plume the new key is one of its 166 added A3 cells.
+
+## 5. Plume's Notes (item 7)
+
+Plume's config `notes` now read:
+
+> A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no buyback,
+> no burn, no fee paid to stakers. Its protocol TVL is the vaults' deposits on every chain (vault_deposits_usd, Plume's
+> own vault API). The staking reward is paid from pre-minted supply, not from revenue. PLUME is the native gas token of
+> Plume's chain: there is no ERC-20 on it, and WPLUME (0xEa237441c92CAe6FC17Caaf9a7acB3f953be4bd1) holds wrapped supply
+> only and is not a supply proxy. Supply is fixed at 10bn. What enters the float is released from it: staking rewards,
+> incentives, airdrop claims and vesting unlocks, read as the outflows (a), (b), (c) and (e).
+
+Two cells read it: audit Master "Notes" (changed) and audit A3 "Notes" (one of the added A3 cells). Both are declared.
+
+## 6. Plume's key cells after the move
 
 - Summary Archetypes: "A3 vault revenue not reaching holders". Archetype key: 0.0, with the label. Rank: unranked.
 - A3 key (Revenue to holders ÷ new supply): 0.0. Holder value yield 0.0. Payout ratio 0.0.
@@ -162,7 +219,7 @@ Cells that move with these, all on Plume's row:
 - Master and Business TVL: $234,456,914 (vault deposits).
 - Summary total dilution 0.372 and A3 total dilution 0.372.
 
-## 5. What the tests asked for
+## 7. What the tests and the guard asked for
 
 - `tests/test_r18_plume.py`: the RWA read had dropped Plume off A1. Fixed in `fetch/llama.py` and `preflight.py`
   (section 1).
@@ -172,50 +229,57 @@ Cells that move with these, all on Plume's row:
 - `tests/test_alignment.py`: the coverage audit judged Plume's TVL and unlock cells "MATCHES-SPEC no", because they read
   the aliased series. `coverage_audit.py` now counts a project's declared alias of a SPEC input as that input. Only
   Plume's matches change. The Coverage tab is not frozen.
+- `tests/test_final_round.py`: `METRICS.md` regenerated, for Plume's tags and its A3 emissions series.
+- The guard (`measuring_guard.py --compare tests/fixtures/guard_baseline.json`) read 6 violations, all "HEADLINE LOST
+  Plume A1": Gross issuance Q0, Net issuance after burn Q0, Net issuance after burn %, NRR on trading throughput, TVL —
+  chain, Validator staking yield. They are lost because Plume has no A1 row, which is the move Jake decided. Those six
+  keys are removed from Plume's entry in the guard baseline, and nothing else in it changed (6 lines deleted). No
+  allowlist entry was added. The series behind them are still stored and read.
 
-## 6. Checks
+## 8. Checks
 
-- `python project_freeze.py --compare all`: all 20 frozen projects 0 undeclared. Plume 370 cells. The other 19 read the
-  same cell counts as before and move 0 cells.
-- Tests ran file by file on this branch. Disk and memory were shared with other lanes.
-  - Passed: test_pr1_freeze 21, test_alignment 8, test_final_round 40, test_real_dumps 18, test_signoff_fixtures 76,
-    test_round_p2e2 13, test_overnight_ab5f2a9 16, test_pr1_status 18, test_r18_plume 17, test_r22_plume 8,
-    test_r42c_plume_deposits 2, test_r17_geodnet_aethir_plume 16, test_round_g17 17, test_round_g18 15, test_phase2 7,
-    test_trajectory 12, test_decisions_6f8c86c 17, test_fix_round_2 15, test_fix_round_3 55.
-  - test_r20_arch: 33 passed and 2 failed on Plume's old A1 tags and labels. Both repinned. The repinned tests pass when
-    called directly; pytest then refused to start for lack of disk space.
-  - test_highlights: 40 passed, 3 errors "No space left on device". Not a code failure. Not rerun.
-  - test_adapters: not run. Its 666 tests need 3 GB free under the suite's disk guard, and the disk held 2 GB or less.
-  - The other files that name Plume, A3 or archetypes were not run in this lane. A first parallel run lost its workers to
-    the shared memory limit.
-- Repinned only where a pin asserted Plume's old A1 placement, each with the old value in a comment:
-  `tests/test_r20_arch.py`, `tests/test_r22_plume.py`, `tests/test_round_p2e2.py`, `tests/test_overnight_ab5f2a9.py`.
-- `METRICS.md` regenerated: Plume's tags and its A3 emissions series.
+- `python project_freeze.py --compare all` on the final code: 0 undeclared moves on all 20 frozen projects. Plume 370
+  cells. OriginTrail and Solana, with no A3 row, move 0 cells. The 17 other A3 projects move only their 2 header keys.
+- `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations, 0 accepted losses.
+- Tests on the final code, run file by file:
+  - test_r20_arch: 36 passed. test_round_p2e2: 13 passed. It pins Plume's three "blocked until" values and dates.
+  - test_round_p1 and test_highlights: not run. pytest's disk guard refused both: 0.1 GB free, 0.3 GB needed. The disk is
+    shared with other lanes. Their scratch builds are not this lane's to delete, and the guard's need was not lowered.
+    test_round_p1 holds the code-cell check that now accepts "blocked until <date>". test_highlights' earlier run had 40
+    passed and 3 errors, all "No space left on device".
+  - test_adapters: not run. Its 666 tests need 3 GB free.
+- Earlier on this branch, before items 3, 6 and 7: test_pr1_freeze 21, test_alignment 8, test_final_round 40,
+  test_real_dumps 18, test_signoff_fixtures 76, test_overnight_ab5f2a9 16, test_pr1_status 18, test_r18_plume 17,
+  test_r22_plume 8, test_r42c_plume_deposits 2, test_r17_geodnet_aethir_plume 16, test_round_g17 17, test_round_g18 15,
+  test_phase2 7, test_trajectory 12, test_decisions_6f8c86c 17, test_fix_round_2 15, test_fix_round_3 55, all passed.
+- Repinned only where a pin asserted Plume's old A1 placement or the old "blocked" value, each with the old value in a
+  comment: `tests/test_r20_arch.py`, `tests/test_r22_plume.py`, `tests/test_round_p2e2.py`,
+  `tests/test_overnight_ab5f2a9.py`, `tests/test_round_p1.py`.
 
-## 7. Points for Jake
+## 9. Points for Jake
 
-1. "Programmed or discretionary" reads "yes" or "no" on every A3 project. Relabelling it would move 15 frozen
-   projects. Not done.
-2. Plume's A3 "Notes" cell still reads "ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14 ...". That is Plume's config
-   `notes` text. It now contradicts the A3 placement. Not changed here.
-3. Plume's A3 staking cells read "by design", and Comparison "Staking yield minus T-bill" moved from n/a to by design.
+1. 15 value cells on Sky, Aave, Pyth, World Mobile and Aethir would read "blocked until <date>" under the same rule as
+   Plume's (3.2). They are not moved. Adding a project to `config.KEY_QUARTER_BLOCKED_DATED` does it, with its moves
+   declared.
+2. Plume's A3 staking cells read "by design", and Comparison "Staking yield minus T-bill" moved from n/a to by design.
    Plume has a validator staking yield (staking_yield_net_pct), but it is paid from pre-minted supply, not revenue.
-4. The Trajectory row calls outflow (c)'s short history "HISTORY BUG (a route exists and has not filled it)". The
+3. The Trajectory row calls outflow (c)'s short history "HISTORY BUG (a route exists and has not filled it)". The
    claims scan reads Hedgey's contract from its deploy block. Plume's earlier airdrop claims (April 2026, per the
    outflow basis note) are not in that series. Whether a route to them exists is not established.
-5. `tests/test_r22_plume.py` asserted Plume was not frozen. That pin was already stale at ac469c0 (Plume froze in R42h).
+4. `tests/test_r22_plume.py` asserted Plume was not frozen. That pin was already stale at ac469c0 (Plume froze in R42h).
    It now asserts the freeze and the removed revisable entry.
 
-## Appendix: every moved cell (317)
+## Appendix: every moved cell (352)
 
-Long values are cut at 110 characters with "...".
+Long values are cut at 110 characters with "...". Plume's 318 come first, then the 34 header moves.
 
-### Changed (16)
+### Plume: changed (17)
 
 | Cell | Before | After |
 |---|---|---|
 | audit \| CP Comparability \| Unlocks Q0 (tokens) — releases from the non-circulating wallets | n/a — no non-circulating wallet set on this project (config.unlock_stock_metrics) | 627193952.0 |
 | audit \| Master \| Archetypes (primary first) | 1 | 3 |
+| **audit \| Master \| Notes** | ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEI... | **A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no ...** |
 | audit \| Master \| TVL ($) — chain for A1 names, protocol otherwise | 583463.0 | 234456914.0 |
 | audit \| Master \| Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab) | – · 4Q n/a · 0/2 improved · QoQ n/a | SERIES BREAK 2026-01-01 · – · STEP CHANGE at Q-3 · 0/2 improved · QoQ n/a |
 | audit \| Master \| Trend — master_tvl_chain_for_a1_names_protocol_otherwise (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab) | SERIES BREAK 2026-07-30 · – · STEP CHANGE at Q0 · QoQ n/a | – · NEW since Q-3 · 2/2 improved · QoQ +92.9% |
@@ -231,9 +295,9 @@ Long values are cut at 110 characters with "...".
 | reader \| Summary \| Confidence (share green) | 0.461538462 | 0.5 |
 | reader \| Summary \| What changed | over 90D: Price +112% · Market cap +135% · Fees +137% · TVL -77% · Circulating supply +11% ·  | over 90D: Price +112% · Market cap +135% · Fees +137% · TVL +57% · Circulating supply +11% ·  |
 
-### A3 cells added (166)
+### Plume: A3 cells added (166)
 
-Plume's new A3 row. The four fixed cells are in bold.
+Plume's new A3 row. The fixed cells are in bold.
 
 | Cell | After (before: absent) |
 |---|---|
@@ -282,7 +346,7 @@ Plume's new A3 row. The four fixed cells are in bold.
 | audit \| A3 Revenue Buyback \| Net absorption Q0 (tokens) = RETIRED buyback (burned + held) − emissions | n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archet... |
 | audit \| A3 Revenue Buyback \| Net absorption incl. unlocks Q0 (tokens) = RETIRED buyback − emissions − unlocks | n/a — retired_buyback_tokens (q0): not applicable to this project — not applicable to this project's archet... |
 | audit \| A3 Revenue Buyback \| Net absorption, implied basis (tokens) | -7024974.97 |
-| audit \| A3 Revenue Buyback \| Notes | ARCHETYPE 1 ONLY — archetype 3 removed 2026-09-14: Plume's own staking docs describe revenue sharing as BEI... |
+| **audit \| A3 Revenue Buyback \| Notes** | **A VAULT BUSINESS. Plume's revenue is the fees of its Nest vaults, and none of it reaches PLUME holders: no ...** |
 | audit \| A3 Revenue Buyback \| PENDLE still in the OLD vePENDLE contract (deprecated, unmigrated) — NEVER summed into locked_tokens | n/a — Data: not applicable to this project — not applicable to this project's archetypes |
 | audit \| A3 Revenue Buyback \| Per-product split (never collapsed into one number) | n/a — one split for every product (no per-product shares) |
 | audit \| A3 Revenue Buyback \| Price — 90d average ($) | 0.0140287237 |
@@ -361,7 +425,7 @@ Plume's new A3 row. The four fixed cells are in bold.
 | reader \| A3 Revenue Buyback \| Per-product split | n/a — one split for every product (no per-product shares) |
 | reader \| A3 Revenue Buyback \| Price | 0.00908798998 |
 | reader \| A3 Revenue Buyback \| Price, 90-day average | 0.0140287237 |
-| **reader \| A3 Revenue Buyback \| Programmed or discretionary** | **n/a — not documented (no fee split on file says whether it is contract-enforced)** |
+| **reader \| A3 Revenue Buyback \| Programmed (contract-enforced)?** | **n/a — not documented (no fee split on file says whether it is contract-enforced)** |
 | reader \| A3 Revenue Buyback \| Quarter change: FDV retirement | n/a |
 | reader \| A3 Revenue Buyback \| Quarter change: buyback locked | n/a |
 | reader \| A3 Revenue Buyback \| Quarter change: implied buyback | n/a |
@@ -394,9 +458,9 @@ Plume's new A3 row. The four fixed cells are in bold.
 | reader \| A3 Revenue Buyback \| Status of that share | n/a — no split documented for this window |
 | reader \| A3 Revenue Buyback \| Supply figure complete? | — |
 | reader \| A3 Revenue Buyback \| To holders ÷ new supply, latest | 0.0 |
-| **reader \| A3 Revenue Buyback \| To holders ÷ new supply, −1 qtr** | **blocked** |
-| **reader \| A3 Revenue Buyback \| To holders ÷ new supply, −2 qtrs** | **blocked** |
-| **reader \| A3 Revenue Buyback \| To holders ÷ new supply, −3 qtrs** | **blocked** |
+| **reader \| A3 Revenue Buyback \| To holders ÷ new supply, −1 qtr** | **blocked until 2026-11-06** |
+| **reader \| A3 Revenue Buyback \| To holders ÷ new supply, −2 qtrs** | **blocked until 2027-02-04** |
+| **reader \| A3 Revenue Buyback \| To holders ÷ new supply, −3 qtrs** | **blocked until 2027-05-05** |
 | reader \| A3 Revenue Buyback \| Token | PLUME |
 | reader \| A3 Revenue Buyback \| Tokens locked or staked | 116541518.0 |
 | reader \| A3 Revenue Buyback \| Tokens locked, protocol dashboard | by design |
@@ -404,7 +468,7 @@ Plume's new A3 row. The four fixed cells are in bold.
 | reader \| A3 Revenue Buyback \| Unlocks, % of free float a year | 0.367903009 |
 | **reader \| A3 Revenue Buyback \| Unlocks, last 90 days (tokens)** | **627193952.0** |
 
-### A1 cells gone (135)
+### Plume: A1 cells gone (135)
 
 Plume has no A1 row any more.
 
@@ -545,3 +609,44 @@ Plume has no A1 row any more.
 | reader \| A1 Infrastructure \| Validator yield caveat | — |
 | reader \| A1 Infrastructure \| Validator yield, gross | 0.0499657769 |
 | reader \| A1 Infrastructure \| Which NRR is meaningful | both, read apart: settlement is REBUILT by Artemis's method (UNVALIDATED until checked on Ethereum; P2P exp... |
+
+### The header rename on the other frozen A3 projects (34)
+
+Each project's cell keeps its value. Only its key, the header text, moves.
+
+| Project | Cell | Before | After |
+|---|---|---|---|
+| Aave | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Aave | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Aerodrome | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Aerodrome | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Aethir | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Aethir | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Chainlink | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| Chainlink | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| Ether.fi | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| Ether.fi | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| Ethereum | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | n/a — not documented (no fee split on file says whether it is contract-enforced) |
+| Ethereum | reader \| A3 Revenue Buyback \| Programmed or discretionary | n/a — not documented (no fee split on file says whether it is contract-enforced) | <absent> |
+| Fluid | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| Fluid | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| GEODNET | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| GEODNET | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| Hyperliquid | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Hyperliquid | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Maple | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| Maple | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| Morpho | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Morpho | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Near | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Near | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Pendle | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | yes |
+| Pendle | reader \| A3 Revenue Buyback \| Programmed or discretionary | yes | <absent> |
+| Pyth | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| Pyth | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| Sky | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| Sky | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
+| Uniswap | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | n/a — not documented (no fee split on file says whether it is contract-enforced) |
+| Uniswap | reader \| A3 Revenue Buyback \| Programmed or discretionary | n/a — not documented (no fee split on file says whether it is contract-enforced) | <absent> |
+| World Mobile | reader \| A3 Revenue Buyback \| Programmed (contract-enforced)? | <absent> | no |
+| World Mobile | reader \| A3 Revenue Buyback \| Programmed or discretionary | no | <absent> |
