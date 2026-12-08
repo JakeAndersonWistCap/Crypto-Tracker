@@ -724,8 +724,8 @@
    {
     "date": "2026-12-08",
     "from": "<absent>",
-    "to": "n/a",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+    "to": "n/a — no buyback programme declared: no Plume revenue reaches holders",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row. 'Buyback destination' says why it is n/a (config.ATTRIBUTE_TEXT, as Morpho's in R20): a bare 'n/a' was the coverage audit's BLANK-UNEXPLAINED"
    }
   ],
   "audit|A3 Revenue Buyback|Buyback status": [
@@ -1836,8 +1836,8 @@
    {
     "date": "2026-12-08",
     "from": "<absent>",
-    "to": "n/a",
-    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row"
+    "to": "n/a — no buyback programme declared: no Plume revenue reaches holders",
+    "why": "Jake 2026-12-08 R44 B10: Plume moved off A1 onto A3 'vault revenue not reaching holders' (Jake 2026-12-07: no longer a chain business; the Morpho 'off' hooks: ARCHETYPES_R20, ARCHETYPE_STATUS, FROZEN_REVISABLE removed); its new A3 row. 'Buyback destination' says why it is n/a (config.ATTRIBUTE_TEXT, as Morpho's in R20): a bare 'n/a' was the coverage audit's BLANK-UNEXPLAINED"
    }
   ],
   "reader|A3 Revenue Buyback|Buyback paid out as yield": [

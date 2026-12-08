@@ -57403,6 +57403,9 @@ METRIC_ALIASES[("Plume", "unlock_release_tokens")] = "outflow_e_tokens"
 # Plume's docs describe revenue sharing as being explored, and there is no programme to enforce (no buyback, no burn, no
 # fee to stakers). Unknown is never guessed, so it reads as Ethereum's and Uniswap's do where nothing documents it.
 PROJECT_BY_NAME["Plume"]["fee_split"]["programmed"] = None
+# PLUME'S BUYBACK DESTINATION: a bare "n/a" on its new A3 row (the coverage audit's BLANK-UNEXPLAINED, as Morpho's in R20).
+# It now says why, the reason its "Buyback status" cell already reads. Text only: no figure moves.
+ATTRIBUTE_TEXT[("Plume", "buyback_destination")] = "n/a — no buyback programme declared: no Plume revenue reaches holders"
 
 
 # PLUME'S DECLARED MOVES OF THE ROUND (tests/fixtures/frozen_moves_r44_pl.json; the table: docs/r44_lane_pl.md). One build of

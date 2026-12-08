@@ -17,8 +17,10 @@ holds the merge until Jake has seen the cells.
   cells.
 - Plume's TVL now reads its Nest vault deposits: **$234,456,914** on 2026-12-07, its last stored day. Before, it read
   the chain's TVL, $583,463. This is a declared handover.
-- Three of the four odd A3 cells are fixed. The fourth, "Programmed or discretionary", is fixed for Plume. The
-  generic wording problem behind it would move 15 other frozen projects, so it is reported and not changed.
+- The four odd A3 cells are fixed for Plume (section 3). The −1/−2/−3 qtr cells still read "blocked", and now say what
+  blocks and until when.
+- One generic problem is reported and not changed. "Programmed or discretionary" reads "yes" or "no" on every A3
+  project. Relabelling it would move 15 other frozen projects.
 
 ## 1. The move
 
@@ -102,7 +104,9 @@ stopped there. It needs Jake's word and 15 declared moves.
 - The date is the as-of from which the whole window lies on the youngest input's held days. Window start = as-of −
   (k + 1) × 90 + 1. Each cell forms then if the series is still read.
 - The fix is generic: `reader._key_quarter_until` adds the line to any past key quarter blocked by unequal coverage
-  whose youngest input starts inside the window. It changes comments only. No frozen cell value moved on any project.
+  whose youngest input starts after the window opens. It changes comments only. No frozen cell value moved on any
+  project. The same line now also appears in the comments of such cells on Sky, Aave, Pyth, World Mobile and Aethir
+  (A3), and Aethir (A4).
 - The value stays the code "blocked". The reader's dated code, "history filling - forms on", is kept for windows of a
   year or more (`config.HISTORY_FILLING`). A 90-day window does not qualify, and that rule was not loosened.
 - On Jake's live store the as-of is past 2026-11-06. So the −1 qtr cell should form there, if outflow (c) is held from
@@ -158,7 +162,18 @@ Cells that move with these, all on Plume's row:
 - Master and Business TVL: $234,456,914 (vault deposits).
 - Summary total dilution 0.372 and A3 total dilution 0.372.
 
-## 5. Checks
+## 5. What the tests asked for
+
+- `tests/test_r18_plume.py`: the RWA read had dropped Plume off A1. Fixed in `fetch/llama.py` and `preflight.py`
+  (section 1).
+- `tests/test_alignment.py`: Plume's A3 "Buyback destination" read a bare "n/a". It now reads "n/a — no buyback
+  programme declared: no Plume revenue reaches holders" (`config.ATTRIBUTE_TEXT`, as Morpho's in R20). The two cells,
+  audit and reader, are among the 166 added A3 cells and are declared with this text.
+- `tests/test_alignment.py`: the coverage audit judged Plume's TVL and unlock cells "MATCHES-SPEC no", because they read
+  the aliased series. `coverage_audit.py` now counts a project's declared alias of a SPEC input as that input. Only
+  Plume's matches change. The Coverage tab is not frozen.
+
+## 6. Checks
 
 - `python project_freeze.py --compare all`: all 20 frozen projects 0 undeclared. Plume 370 cells. The other 19 read the
   same cell counts as before and move 0 cells.
@@ -166,7 +181,7 @@ Cells that move with these, all on Plume's row:
   value in a comment: `tests/test_r20_arch.py`, `tests/test_r22_plume.py`, `tests/test_round_p2e2.py`,
   `tests/test_overnight_ab5f2a9.py`.
 
-## 6. Points for Jake
+## 7. Points for Jake
 
 1. "Programmed or discretionary" reads "yes" or "no" on every A3 project. Relabelling it would move 15 frozen
    projects. Not done.
@@ -227,7 +242,7 @@ Plume's new A3 row. The four fixed cells are in bold.
 | audit \| A3 Revenue Buyback \| Buyback % supply at Q1 (−3m window, split as at Q1) | 0.0 |
 | audit \| A3 Revenue Buyback \| Buyback % supply at Q2 (−6m, split as at Q2) | 0.0 |
 | audit \| A3 Revenue Buyback \| Buyback % supply at Q3 (−9m, split as at Q3) | 0.0 |
-| audit \| A3 Revenue Buyback \| Buyback destination | n/a |
+| audit \| A3 Revenue Buyback \| Buyback destination | n/a — no buyback programme declared: no Plume revenue reaches holders |
 | audit \| A3 Revenue Buyback \| Buyback status | n/a — no buyback programme declared (config fee_split) |
 | audit \| A3 Revenue Buyback \| Buyback to LOCKED supply (destination = hold) — off the free float while held | n/a — buyback_fund_balance (now): not applicable to this project — not applicable to this project's archetypes |
 | audit \| A3 Revenue Buyback \| Buyback to YIELD PAYOUT (destination = distribute) — re-enters float, never netted against burn | n/a — buyback_distributed_tokens (q0): not applicable to this project — not applicable to this project's ar... |
@@ -300,7 +315,7 @@ Plume's new A3 row. The four fixed cells are in bold.
 | reader \| A3 Revenue Buyback \| Bought back and held (tokens) | by design |
 | reader \| A3 Revenue Buyback \| Bought back, paid to stakers | by design |
 | reader \| A3 Revenue Buyback \| Burned ÷ (emissions + unlocks) | by design |
-| reader \| A3 Revenue Buyback \| Buyback destination | n/a |
+| reader \| A3 Revenue Buyback \| Buyback destination | n/a — no buyback programme declared: no Plume revenue reaches holders |
 | reader \| A3 Revenue Buyback \| Buyback paid out as yield | by design |
 | reader \| A3 Revenue Buyback \| Buyback status | n/a — no buyback programme declared |
 | reader \| A3 Revenue Buyback \| Buyback to locked supply | by design |

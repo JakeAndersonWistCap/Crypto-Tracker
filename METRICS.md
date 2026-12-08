@@ -1617,7 +1617,7 @@ Funding: revenue (the default: the programme documented base)
 | Tron | 1 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Near | 1, 3, 4 | `circulating_supply_lockup_rule` | CoinGecko first | treasury_inflow | `gross_burn_tokens_bigquery` | `gross_issuance_tokens` | `emissions_tokens` | `near_foundation_accounts_tokens` |
 | Canton | 1 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
-| Plume | 1 | `circulating_supply_first_party` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
+| Plume | 3 | `circulating_supply_first_party` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_claimed_tokens` + `merkl_campaigns_plume_tokens` + `plume_airdrop_claims_tokens` | — |
 | Injective | 1, 4 | `circulating_supply` | CoinGecko first | burn | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Zcash | 1 | `circulating_supply` | CoinGecko first | none | `gross_burn_tokens` | `gross_issuance_tokens` | `emissions_tokens` | — |
 | Chainlink | 2, 3 | `circulating_supply_onchain` | on-chain first | treasury_inflow | `gross_burn_tokens` | `pool_release_tokens` | `emissions_tokens` | `noncirculating_holding_tokens` |

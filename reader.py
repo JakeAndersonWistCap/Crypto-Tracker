@@ -2591,7 +2591,7 @@ def _key_quarter_until(said: str, why: str, i: int, pdays: int) -> str:
     forms = first + pd.Timedelta(days=(i + 1) * pdays - 1)
     if forms <= pd.Timestamp(asof).normalize():
         return ""
-    return (f"\n\nUntil when: {m.group(1)} is held from {first.date()}, inside this quarter's window. The window "
+    return (f"\n\nUntil when: {m.group(1)} is held from {first.date()}, after this quarter's window opens. The window "
             f"({pdays} days, ending {i * pdays} days before the latest) lies wholly on its held days from the as-of "
             f"{forms.date()}: the quarter forms then, if the series is still read to that day.")
 
