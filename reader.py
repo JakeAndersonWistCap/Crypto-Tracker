@@ -54,7 +54,7 @@ TEXT_FMT = "@"
 
 # THE CODES (P1-2): the cell's text, its colour; the reason goes in the comment
 CODES = {"n/a": "808080", "blocked": "C00000", "not wired": "C65911", "by design": "44546A", "parked": "7F7F7F",
-         "unranked": "595959", "secondary": "2F5597", "no new supply": "375623",
+         "unranked": "595959", "secondary": "2F5597", "no new supply": "375623", "no emissions": "375623",
          "not yet split": "806000",                 # PR1.S13: a project's three revenue lines before its own round
          "lumpy": "7030A0",                         # PR1B.10a: a change whose window is carried by a few days
          "not verified": "7F7F7F",                  # R17: no source can evidence the cell (config.NOT_VERIFIED) — grey
@@ -62,6 +62,8 @@ CODES = {"n/a": "808080", "blocked": "C00000", "not wired": "C65911", "by design
 FILL_NOT_VERIFIED = PatternFill("solid", fgColor="D9D9D9")
 NO_NEW_SUPPLY = "no new supply"            # P4-Q5a: A3's key where emissions + unlocks are a measured 0, burn above 0
 NO_NEW_SUPPLY_KEY = float("inf")           # ... which ranks it first (_rank_rows sorts the key high to low)
+NO_EMISSIONS = "no emissions"              # R44 follow-up (Jake 2026-12-08): A2's key where emissions are a declared 0
+                                           # and customer revenue is held — the same rank key, first (rule 2026-11-03)
 PERIODS = (("1D", 1), ("7D", 7), ("30D", 30), ("90D", 90), ("6M", 182), ("1Y", 365), ("3Y", 1095), ("custom", None))
 DEFAULT_PERIOD = "90D"
 DEFAULT_CUSTOM_DAYS = 60
@@ -240,6 +242,8 @@ def code_of(text: str) -> str:
     t = str(text or "").strip().lower()
     if t == NO_NEW_SUPPLY:
         return NO_NEW_SUPPLY
+    if t == NO_EMISSIONS:
+        return NO_EMISSIONS
     if t.startswith("not yet split"):
         return "not yet split"
     if t.startswith("blocked") or "blocked —" in t or "cannot form" in t:
@@ -1144,7 +1148,7 @@ def key_number(src: Src | None) -> float | None:
         return None
     if src.num is not None:
         return src.num
-    return NO_NEW_SUPPLY_KEY if code_of(src.text) == NO_NEW_SUPPLY else None
+    return NO_NEW_SUPPLY_KEY if code_of(src.text) in (NO_NEW_SUPPLY, NO_EMISSIONS) else None
 
 
 def key_format(arch: int) -> str:
@@ -1373,7 +1377,7 @@ def _archetype_keys(A: Audit, groups, projects, config, bw) -> dict:
                        3: (A3_TAB, bw.A3_KEY_HEAD),
                        4: (A4_TAB, "BURN ÷ ISSUANCE (x)")}.get(arch, (None, None))
         src = A.cell(sheet, head, n) if sheet else None
-        if arch in (2, 3) and config.zero_new_supply(n):
+        if arch in (2, 3) and config.zero_new_supply(n) and not (arch == 2 and config.a2_no_emissions(n)):
             # R24: zero new supply — the key is NET HOLDER YIELD (labelled), ranked on it; no ratio and no "n/a"
             nsrc = A.cell(CP_TAB, "NET HOLDER YIELD", n)
             out[n] = (arch, nsrc.num if nsrc is not None else None, nsrc,
@@ -3612,7 +3616,7 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
                 out1.append(f"{p['name']} (no measured key)")
                 continue
             if kv == NO_NEW_SUPPLY_KEY:                     # P4-Q5a: a code, not a ratio — ranked first, not plotted
-                out1.append(f"{p['name']} (no new supply — ranked first)")
+                out1.append(f"{p['name']} ({NO_EMISSIONS if arch == 2 else NO_NEW_SUPPLY} — ranked first)")
                 continue
             rows1.append((f"A{arch} · {p['name']}", kv, 1.0))
     r1 = table(start, "chart 1: archetype key", ["project", "key (x)", "crossover"], rows1)
@@ -3792,6 +3796,9 @@ def _write_definitions(ws, sheets: dict) -> None:
                        "and that tab)"),
                       (NO_NEW_SUPPLY, "in A3's key column: the value of new supply is a measured 0 and revenue was "
                        "sent to holders, so the ratio has no denominator — it ranks first (ties by net holder yield)"),
+                      (NO_EMISSIONS, "in A2's key column: the project emits no tokens (a declared 0) and its customer "
+                       "revenue is held, so the ratio has no denominator — it ranks first (ties by net holder yield; "
+                       "Jake 2026-12-08)"),
                       ("history filling", "'history filling - forms on <date>': the cell is empty only because "
                        "history older than 12 months is still filling, for a series that is still being read (its "
                        "last day within 7 days of the as-of) — grey, not counted as a gap; the date is the day the "
