@@ -190,7 +190,9 @@ def test_divergence_headline_is_revenue_minus_price_with_capture_apart_on_the_re
 # ------------------------------------------------------------------------------------------- decisions 1-6
 def test_maple_switches_to_the_issuer_rule_with_the_safe_out():
     from fetch import archive as ar
-    assert config.circulating_primary_metric("Maple") == "circulating_supply_onchain"
+    # R44 CS2 (Jake 2026-12-08 R44 A1): Maple's circulating is CoinGecko's; the on-chain set (the issuer rule, Safe out)
+    # is its own view (was: circulating_primary_metric("Maple") == "circulating_supply_onchain")
+    assert config.own_view_metric("Maple") == "circulating_supply_onchain"
     keys = [k for k, _ in ar.serving_contracts(config.PROJECT_BY_NAME["Maple"], "noncirculating_holding_tokens")]
     assert "noncirc_ssf_safe" in keys
     safe = config.PROJECT_BY_NAME["Maple"]["contracts"]["noncirc_ssf_safe"]

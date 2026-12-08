@@ -36,6 +36,7 @@ same day, so it stays off the float.
 """
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 import config
@@ -180,6 +181,32 @@ def views(groups: dict, asof) -> None:
                         continue
                     part = pd.concat([s, issuer], axis=1).min(axis=1).fillna(0.0).clip(lower=0.0)
                     issuer, held = issuer - part, held + part
+            # R43 CS (Jake 2026-12-07, item 1; approved 2026-12-08 R44 A1): circulating is the industry figure; the components are read on
+            # OUR OWN VIEW (config.own_view_metric). Only what sits INSIDE the industry figure comes off: the part it
+            # already leaves out (our own view − the industry figure, never below 0) is taken off the components in
+            # the declared order (config.float_outside_order). A day without our own view holds no float (never 0).
+            own_m = config.own_view_metric(name)
+            if own_m and not any(s is None for s in (lock, issuer, held)):
+                own = carried(own_m)
+                if own is None:
+                    lock = None
+                    why_lock = f"{own_m} (our own view, the float's basis): no rows stored"
+                else:
+                    rem = (own - circ).clip(lower=0.0)
+                    # R44 A2-float (Jake 2026-12-08): where declared, only the measured locks and reserve our components
+                    # hold come off as outside; the rest of the gap is in none of them (was: the whole gap, R43 CS)
+                    cap_ms = config.float_outside_cap(name)
+                    if cap_ms:
+                        cap = pd.Series(0.0, index=rem.index)
+                        for m in cap_ms:
+                            s = carried(m)
+                            cap = cap + (s if s is not None else np.nan)      # a cap not read: no float (never 0)
+                        rem = pd.concat([rem, cap], axis=1).min(axis=1, skipna=False)
+                    comp = {"lock": lock, "issuer": issuer, "held": held}
+                    for k in config.float_outside_order(name):
+                        take = pd.Series(np.minimum(comp[k].values, rem.values), index=rem.index)
+                        comp[k], rem = comp[k] - take, rem - take
+                    lock, issuer, held = comp["lock"], comp["issuer"], comp["held"]
             PARTS[name] = {
                 "staked_locked": why_lock or _text(**sp["lock"]),
                 "issuer_treasury": _text(add=sp["issuer"]) + (f" − {' − '.join(moved)} (shown under held buybacks)"
@@ -200,7 +227,12 @@ def views(groups: dict, asof) -> None:
             days = pd.date_range(circ_raw.index.min(), circ_end)
         cols = g_c.columns
         src = (f"derived:free_float[circulating_supply_used − staked/locked({PARTS[name]['staked_locked']}) − "
-               f"issuer/treasury({PARTS[name]['issuer_treasury']}) − held buybacks({PARTS[name]['held_buybacks']})]")
+               f"issuer/treasury({PARTS[name]['issuer_treasury']}) − held buybacks({PARTS[name]['held_buybacks']})" + (
+            f"; R43: each component inside the industry figure only — {config.own_view_metric(name)} − "
+            f"circulating_supply_used taken off it first, in the order {'/'.join(config.float_outside_order(name))}"
+            + (f", at most {' + '.join(config.float_outside_cap(name))} (R44 A2-float)" if config.float_outside_cap(name)
+               else "")
+            if config.own_view_metric(name) else "") + "]")
 
         def store(metric: str, s: pd.Series, source: str) -> None:
             s = s.dropna()

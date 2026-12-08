@@ -57,11 +57,23 @@ def test_1_the_view_is_labelled_modelled_and_vesting_reaches_the_release():
     assert list(groups[("Morpho", "unlock_release_tokens")]["value"].round(2)) == pytest.approx(want, abs=0.02)
 
 
+def _own_view_now(built, project):
+    """R44 CS2: our own view at the as-of — the Data tab's 'now' of the on-chain set (config.own_view_metric)."""
+    import openpyxl
+    import xlcalc
+    wb = openpyxl.load_workbook(built["audit"])
+    ws = wb["Data"]
+    key = f"{project}|{config.own_view_metric(project)}"
+    r = next(i for i in range(2, ws.max_row + 1) if ws.cell(i, 1).value == key)
+    return xlcalc.Workbook(wb).value("Data", r, bw.DATA_COLS.index("now") + 1)
+
+
 def test_1_on_the_dumps_the_schedule_takes_121_2m_out_and_unlocks_27m(built):
     m = pf.cells(built["audit"], built["reader"], "Morpho")
     cp = "audit|CP Comparability|"
-    circ = next(v for k, v in m.items() if k.startswith(cp + "Circulating supply (tokens)"))
     # R9.2 (the rule): the DAO is in circulating (off the float) — the schedule's 121.2M is what stays out of the total
+    # R44 CS2 (Jake 2026-12-08 R44 A1): that is our own view now; the CP cell reads CoinGecko's figure (was: the CP cell)
+    circ = _own_view_now(built, "Morpho")
     assert circ == pytest.approx(1_000_000_000 - config.relocked_on("2026-10-13"), abs=1)
     unl = next(v for k, v in m.items() if k.startswith(cp + "Unlocks Q0"))
     # R22: Cohort 3's 67M + the Labs vester's vesting on schedule (was 219,000,000 x 90 / 730 = 27,000,000)
@@ -151,8 +163,11 @@ def test_5_morpho_is_frozen_with_round_4_4b_and_4cs_moves_declared(built):
     moves = config.frozen_moves_before_r9("Morpho")       # R9.2's moves (the rule) are their own record
     assert len(base) > 250 and moves
     assert all(d["why"].startswith(("PR4.", "PR4B.", "PR4C.", "PR4F.")) for d in moves.values())   # PR4F.2 moves
-    # THE FREEZE (2026-11-30) rewrote the baseline from one build: a recorded cell in it holds its LATEST declared value
-    # (was: the round's own `to`)
-    assert all(base[k] == pf._norm((d.get("then") or [d])[-1]["to"]) for k, d in moves.items() if k in base)
+    # every recorded cell still in the rewritten baseline holds its latest declared value AS OF THE REWRITE (the
+    # freeze of 2026-11-30); a step declared after it is a move away from that baseline (R44 CS2, Jake 2026-12-08: the
+    # industry circulating rule's moves — was: the LATEST step)
+    def at_rewrite(d):
+        return [s for s in [d] + d.get("then", []) if s["date"] <= "2026-11-30"][-1]["to"]
+    assert all(base[k] == pf._norm(at_rewrite(d)) for k, d in moves.items() if k in base)
     now = pf.cells(built["audit"], built["reader"], "Morpho")
     assert pf.undeclared(base, now, config.FROZEN_MOVES["Morpho"]) == []      # every round's record, R9.2's included

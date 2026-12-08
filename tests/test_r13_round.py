@@ -202,14 +202,17 @@ def test_a_aerodrome_is_frozen_with_its_rounds_moves_on_record():
     assert set(config.FROZEN_PROJECTS) == set(config.FROZEN_BEFORE_R16) | {"Ether.fi"} | new | new3 | new4 | new5
     base = json.loads(pf.baseline_path("Aerodrome").read_text(encoding="utf-8"))
     # R16: later rounds' declarations (R16's renamed headers and moves) are left out — the R13 record is 45 cells
-    rec = {k: m for k, m in config.FROZEN_MOVES["Aerodrome"].items() if not str(m.get("why", "")).startswith(("R16", "R17", "R18", "R20", "R21", "R28"))}   # R20, R21, R28 (Aerodrome max supply) added
+    rec = {k: m for k, m in config.FROZEN_MOVES["Aerodrome"].items() if not str(m.get("why", "")).startswith(("R16", "R17", "R18", "R20", "R21", "R28", "R44"))}   # R20, R21, R28 (Aerodrome max supply) added; R44 (CS2)
     # THE FREEZE rewrote the baseline from one build (was 365 cells)
     assert len(base) == 499 and len(rec) == 45
     # the record ends on the baseline: every recorded cell still in the rewritten baseline holds its LATEST declared value
     # (was: every cell's own `to`, absent included — a cell renamed away since is not in the new baseline)
+    # R44 CS2 (Jake 2026-12-08): the step in force at the rewrite (2026-11-30); a later step is a move away from the
+    # baseline (was: the LATEST step)
     for k, m in rec.items():
         if k in base:
-            assert pf._norm((m.get("then") or [m])[-1]["to"]) == base[k], k
+            at = [s for s in [m] + m.get("then", []) if s["date"] <= "2026-11-30"][-1]
+            assert pf._norm(at["to"]) == base[k], k
         assert m["why"].startswith("R") and m["date"] == "2026-11-19"
     assert pf.undeclared(base, dict(base), rec) == []
     # and a later, undeclared change of a frozen Aerodrome cell is caught

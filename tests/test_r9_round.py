@@ -178,6 +178,10 @@ def test_2_a_release_from_a_rule_wallet_is_not_a_circulating_change():
          ("Uniswap", "gross_burn_tokens"): _g("Uniswap", "gross_burn_tokens", list(zip(days, burn))),
          ("Uniswap", "gross_issuance_tokens"): _g("Uniswap", "gross_issuance_tokens", [(d, 0.0) for d in days]),
          ("Uniswap", "unlock_release_tokens"): _g("Uniswap", "unlock_release_tokens", [(d, 50_000.0) for d in days])}
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): Uniswap's circulating is CoinGecko's; the token-flow statement reads OUR OWN VIEW,
+    # the series _market_cap_views keeps beside it (bw.OWN_VIEW_SERIES) — here the same rows (was: it read
+    # circulating_supply_used itself)
+    g[("Uniswap", bw.OWN_VIEW_SERIES)] = g[("Uniswap", "circulating_supply_used")].assign(metric=bw.OWN_VIEW_SERIES)
     tf = _flow_rows("Uniswap", g, asof)
     assert not any(line.startswith("+ released") for line in tf)
     assert not any("one-off burn from issuer-side" in line for line in tf)
@@ -224,6 +228,10 @@ def test_2_maple_mints_to_the_dao_multisig_enter_circulating_when_minted():
                                                   "derived:circulating_onchain"),
          ("Maple", "issuer_mint_tokens"): _g("Maple", "issuer_mint_tokens", [(mint_day, 23_000_000.0)]),
          ("Maple", "unlock_release_tokens"): _g("Maple", "unlock_release_tokens", [(d, 100_000.0) for d in days])}
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): Maple's circulating is CoinGecko's; the token-flow statement reads OUR OWN VIEW,
+    # the series _market_cap_views keeps beside it (bw.OWN_VIEW_SERIES) — here the same rows (was: it read
+    # circulating_supply_used itself)
+    g[("Maple", bw.OWN_VIEW_SERIES)] = g[("Maple", "circulating_supply_used")].assign(metric=bw.OWN_VIEW_SERIES)
     tf = _flow_rows("Maple", g, asof)
     line = next(k for k in tf if k.startswith("+ minted to the DAO multisig"))
     assert tf[line]["Q0"] == 23_000_000.0 and tf[line]["Q-1"] == 0.0

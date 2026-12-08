@@ -85,6 +85,11 @@ def test_1_the_gauge_funding_netted_out_of_the_release_is_its_own_flows_line(mon
     circ = 281_527_448.0 + 0.0 * gov
     g[("Pendle", "circulating_supply_used")] = _rows("circulating_supply_used", days, circ,
                                                      "derived:circulating_used[circulating_supply_onchain]")
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): Pendle's circulating is CoinGecko's; the token-flow statement reads OUR OWN
+    # VIEW, the series _market_cap_views keeps beside it (bw.OWN_VIEW_SERIES) — here the same on-chain rows (was: the
+    # statement read circulating_supply_used itself)
+    g[("Pendle", bw.OWN_VIEW_SERIES)] = _rows(bw.OWN_VIEW_SERIES, days, circ,
+                                              "derived:circulating_used[circulating_supply_onchain]")
     bw._unlock_views(g)
     tf = {r["Line"]: r for r in bw.flow_statements(g, pd.Timestamp("2026-11-12"))
           if r["Project"] == "Pendle" and r["Statement"] == "Token flow"}

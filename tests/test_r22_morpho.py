@@ -206,6 +206,10 @@ def test_5_the_float_statement_balances_with_the_vesting_in_unlocks(monkeypatch)
     series = {"circulating_supply_used": [800.0] * n, "rule_in_off_float_tokens": [300.0] * n,
               "unlock_release_tokens": [7.0] * n, "unlock_release_outside_tokens": [0.0] * n,
               "morpho_vest_claims_tokens": [0.0] * n}
+    # R44 CS2 (Jake 2026-12-08 R44 A1): Morpho's circulating is CoinGecko's; the float's components are read on our
+    # own view (config.own_view_metric), here equal to circulating, so nothing is taken off as outside it (was: no
+    # own-view series)
+    series["circulating_supply_onchain"] = series["circulating_supply_used"]
     for m in (*sp["issuer"], *sp["lock"]["add"], *sp["lock"]["less"], *sp["held"]["add"], *sp["held"]["less"]):
         series.setdefault(m, [0.0] * n)
     groups = {(name, m): _rows(m, dd, v, "test") for m, v in series.items()}

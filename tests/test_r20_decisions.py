@@ -123,7 +123,10 @@ def test_aero_merger_issuance_line_still_stands(monkeypatch):
     monkeypatch.setattr(bw, "scoped_projects", lambda: [config.PROJECT_BY_NAME[A]])
     days = ["2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23"]
     vals = [2_002_000_000.0, 2_002_050_000.0, 2_119_350_000.0, 2_119_750_000.0]
-    g = {(A, "circulating_supply_used"): _rows(A, "circulating_supply_used", days, vals,
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {(A, bw.OWN_VIEW_SERIES): _rows(A, bw.OWN_VIEW_SERIES, days, vals, "derived:circulating_used[total_supply]", 1),
+         (A, "circulating_supply_used"): _rows(A, "circulating_supply_used", days, vals,
                                                "derived:circulating_used[total_supply]", 1),
          (A, "aero_merger_issuance_tokens"): _rows(A, "aero_merger_issuance_tokens", ["2026-10-22"], [117_000_000.0],
                                                    "derived:handover_step[total_supply]")}

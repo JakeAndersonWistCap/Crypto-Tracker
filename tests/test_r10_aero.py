@@ -199,7 +199,10 @@ def test_a1d_the_statement_balances_across_the_migration_quarter_on_every_mint(m
         circ.append(c)
     mk = lambda m, v, src="x:delta": pd.DataFrame({"date": days, "project": "Aerodrome", "metric": m, "value": v,  # noqa: E731
                                                   "tier": 2, "source": src})
-    g = {("Aerodrome", "circulating_supply_used"): mk("circulating_supply_used", circ, "derived:circulating_onchain"),
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {("Aerodrome", bw.OWN_VIEW_SERIES): mk(bw.OWN_VIEW_SERIES, circ, "derived:circulating_onchain"),
+         ("Aerodrome", "circulating_supply_used"): mk("circulating_supply_used", circ, "derived:circulating_onchain"),
          ("Aerodrome", "gross_issuance_tokens"): mk("gross_issuance_tokens", mint),
          ("Aerodrome", "emissions_tokens"): mk("emissions_tokens", rebase),
          ("Aerodrome", "issuer_mint_tokens"): mk("issuer_mint_tokens", team),

@@ -1,0 +1,1814 @@
+{
+ "Aerodrome": {
+  "audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only": [
+   {
+    "date": "2026-12-07",
+    "from": 0.003435424,
+    "to": 0.00686140748,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary": [
+   {
+    "date": "2026-12-07",
+    "from": 0.003435424,
+    "to": 0.00686140748,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0016197884,
+    "to": 0.00323512563,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 1997645620.0,
+    "to": 1000197080.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Circulating supply (used, tokens)": [
+   {
+    "date": "2026-12-07",
+    "from": 1997645620.0,
+    "to": 1000197080.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|ISSUANCE − BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.108863122,
+    "to": 0.217427089,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Trend — a4_net_change_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▲ · -4%/yr (4Q) · 3/4 improved · QoQ +0.8 pp",
+    "to": "▲ · -4%/yr (4Q) · 2/4 improved · QoQ +1.6 pp",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "date": "2026-12-07",
+    "from": 1997645620.0,
+    "to": 1000197080.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.118332287,
+    "to": 0.244942705,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (b) supply-side incentives (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.109127038,
+    "to": 0.217954195,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (c) demand-side incentives (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0124998634,
+    "to": 0.0249653773,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Discretionary supply ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0183014719,
+    "to": 0.0365526514,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0016197884,
+    "to": 0.00323512563,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Free float ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.452053698,
+    "to": 0.902865155,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": [
+   {
+    "date": "2026-12-07",
+    "from": 0.100678985,
+    "to": 0.208401134,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Holder value RECORDED, NOT CREDITED (treasury / emissions-funded) ÷ average market cap over the window": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00263357195,
+    "to": 0.00545137976,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Holder value yield — fees only (where liquid bribes are credited: Aerodrome, decision 4)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0917663631,
+    "to": 0.189952393,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.240701777,
+    "to": 0.0971348448,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 480836850.0,
+    "to": 97153988.1,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0176533027,
+    "to": -0.0365415714,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Retirement rate (RETIRED buyback tokens, burned + held, annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.003435424,
+    "to": 0.00686140748,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Staked / locked inside circulating (tokens)": [
+   {
+    "date": "2026-12-07",
+    "from": 613765681.0,
+    "to": 0.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.121626901,
+    "to": 0.242919572,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "date": "2026-12-07",
+    "from": 1997645620.0,
+    "to": 1000197080.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Issuance − burn, annualised % of circulating — a component, NOT the net supply change": [
+   {
+    "date": "2026-12-07",
+    "from": 0.108863122,
+    "to": 0.217427089,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "↑ · +13%/yr (4Q) · QoQ +3.2%",
+    "to": "↑ · +13%/yr (4Q) · QoQ +3.7%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▲ · +113%/yr (4Q) · 2/4 improved · QoQ +83.6%",
+    "to": "▲ · +114%/yr (4Q) · 2/4 improved · QoQ +84.5%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "date": "2026-12-07",
+    "from": 1.03457545,
+    "to": 2.0663079,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 1997645620.0,
+    "to": 1000197080.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.100678985,
+    "to": 0.208401134,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired, % of supply a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.003435424,
+    "to": 0.00686140748,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0016197884,
+    "to": 0.00323512563,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate, % of circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.003435424,
+    "to": 0.00686140748,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 1997645620.0,
+    "to": 1000197080.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Issuance − burn, % a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.108863122,
+    "to": 0.217427089,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Quarter change [43]": [
+   {
+    "date": "2026-12-07",
+    "from": 0.825627263,
+    "to": 1.55452874,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.118332287,
+    "to": 0.244942705,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.100678985,
+    "to": 0.208401134,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Net holder yield": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0176533027,
+    "to": -0.0365415714,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.056444144,
+    "to": 0.11273318,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.118332287,
+    "to": 0.244942705,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.100678985,
+    "to": 0.208401134,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 1799151770.0,
+    "to": 900813601.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Net holder yield": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0176533027,
+    "to": -0.0365415714,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ]
+ },
+ "Fluid": {
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 100000000.0,
+    "to": 83696996.8,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 224463249.0,
+    "to": 187868998.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "date": "2026-12-07",
+    "from": 100000000.0,
+    "to": 83696996.8,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00571177286,
+    "to": 0.00682434624,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Discretionary supply ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.163030032,
+    "to": 0.194785999,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Free float ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.779711949,
+    "to": 0.931588921,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.220288051,
+    "to": 0.0684110795,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 22028805.1,
+    "to": 5725801.9,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 224463249.0,
+    "to": 187868998.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "date": "2026-12-07",
+    "from": 100000000.0,
+    "to": 83696996.8,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 224463249.0,
+    "to": 187868998.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "→ · +0%/yr (4Q) · QoQ +0.0%",
+    "to": "↑ · +11%/yr (4Q) · QoQ +6.4%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▼ · -48%/yr (4Q) · 1/4 improved · QoQ +117.6%",
+    "to": "▼ · -42%/yr (4Q) · 1/4 improved · QoQ +131.4%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.467082803,
+    "to": 0.558063994,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 100000000.0,
+    "to": 83696996.8,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 224463249.0,
+    "to": 187868998.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0288184024,
+    "to": 0.0344318237,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 224463249.0,
+    "to": 187868998.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "date": "2026-12-07",
+    "from": "over 90D: Price +118% · Market cap +118% · TVL +20% · ",
+    "to": "over 90D: Price +118% · Market cap +131% · TVL +20% · ",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ]
+ },
+ "Maple": {
+  "audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0127114564,
+    "to": 0.0138070118,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0187248229,
+    "to": 0.0203386491,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0199762248,
+    "to": 0.0216979049,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0157798803,
+    "to": 0.0171398924,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0127114564,
+    "to": 0.0138070118,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00861120682,
+    "to": 0.00935337628,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 1267875000.0,
+    "to": 1167271960.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 306050482.0,
+    "to": 281766062.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "date": "2026-12-07",
+    "from": 1267875000.0,
+    "to": 1167271960.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0383844359,
+    "to": 0.0416926546,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Discretionary supply ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0718380829,
+    "to": 0.0780295531,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|ETF / ETP holdings ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00370897493,
+    "to": 0.00402863836,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00861120682,
+    "to": 0.00935337628,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107205979,
+    "to": 0.0114292285,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0718380829,
+    "to": "n/a — free_float_held_buybacks_tokens (now): no rows stored",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 306050482.0,
+    "to": 281766062.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Retirement rate (RETIRED buyback tokens, burned + held, annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0126078303,
+    "to": 0.0136944546,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "date": "2026-12-07",
+    "from": 1267875000.0,
+    "to": 1167271960.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 306050482.0,
+    "to": 281766062.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "↑ · +6%/yr (4Q) · QoQ +1.9%",
+    "to": "↑ · +17%/yr (4Q) · QoQ -6.2%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▼ · -42%/yr (4Q) · 2/4 improved · QoQ +28.5%",
+    "to": "▼ · -37%/yr (4Q) · 1/4 improved · QoQ +18.3%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.966967016,
+    "to": 1.05030648,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 1267875000.0,
+    "to": 1167271960.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107205979,
+    "to": 0.0114292285,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 3 months ago": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0187248229,
+    "to": 0.0203386491,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0199762248,
+    "to": 0.0216979049,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 9 months ago": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0157798803,
+    "to": 0.0171398924,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 306050482.0,
+    "to": 281766062.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired, % of supply a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0127114564,
+    "to": 0.0138070118,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00861120682,
+    "to": 0.00935337628,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate, % of circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0127114564,
+    "to": 0.0138070118,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107205979,
+    "to": 0.0114292285,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0571578728,
+    "to": 0.0620841076,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107205979,
+    "to": 0.0114292285,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 306050482.0,
+    "to": 281766062.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "date": "2026-12-07",
+    "from": "over 90D: Price +26% · Market cap +29% · Fees +11% · TVL +27% · ",
+    "to": "over 90D: Price +26% · Market cap +18% · Fees +11% · TVL +27% · ",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ]
+ },
+ "Morpho": {
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 962920548.0,
+    "to": 700529195.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 2299192310.0,
+    "to": 1672673140.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · – · 4Q n/a · QoQ n/a",
+    "to": "– · 4Q n/a · QoQ n/a",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · – · 4Q n/a · QoQ n/a",
+    "to": "– · 4Q n/a · QoQ n/a",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · – · 4Q n/a · 0/3 improved · QoQ n/a",
+    "to": "– · 4Q n/a · 0/3 improved · QoQ n/a",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "date": "2026-12-07",
+    "from": 962920548.0,
+    "to": 700529195.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0373883241,
+    "to": 0.0513925555,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Discretionary supply ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.470181703,
+    "to": 0.646293724,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|ETF / ETP holdings ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.000555756862,
+    "to": 0.000763922054,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Free float ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.529818297,
+    "to": 0.728267898,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.470181703,
+    "to": 0.271732102,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 452747623.0,
+    "to": 190356271.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 2299192310.0,
+    "to": 1672673140.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_float (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · ↑ · +82%/yr (4Q) · QoQ +5.6%",
+    "to": "↑ · +82%/yr (4Q) · QoQ +5.6%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "date": "2026-12-07",
+    "from": 962920548.0,
+    "to": 700529195.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 2299192310.0,
+    "to": 1672673140.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · – · 4Q n/a · 0/3 improved · QoQ n/a",
+    "to": "– · 4Q n/a · 0/3 improved · QoQ n/a",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "MODELLED Q0, Q-1, Q-2, Q-3, Q-4 · ↑ · +4%/yr (4Q) · QoQ +0.9%",
+    "to": "↑ · +46%/yr (4Q) · QoQ +7.0%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▲ · +96%/yr (4Q) · 3/4 improved · QoQ +16.8%",
+    "to": "▲ · +175%/yr (4Q) · 3/4 improved · QoQ +24.0%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.391422526,
+    "to": 0.538034383,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 962920548.0,
+    "to": 700529195.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 2299192310.0,
+    "to": 1672673140.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 2299192310.0,
+    "to": 1672673140.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "date": "2026-12-07",
+    "from": "over 90D: Price +16% · Market cap +17% · Fees +14% · TVL +55% · ",
+    "to": "over 90D: Price +16% · Market cap +24% · Fees +14% · TVL +55% · ",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ]
+ },
+ "Pendle": {
+  "audit|A3 Revenue Buyback|BUYBACK AS % OF SUPPLY (annualised, implied)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0108716334,
+    "to": 0.0176068616,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0288136627,
+    "to": 0.0466643928,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0227142211,
+    "to": 0.0367862061,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0291695846,
+    "to": 0.0472408166,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 281527448.0,
+    "to": 173833547.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 598324108.0,
+    "to": 369444624.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▼ · -66%/yr (4Q) · 1/3 improved · QoQ -62.3%",
+    "to": "▼ · -68%/yr (4Q) · 1/3 improved · QoQ -62.9%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "date": "2026-12-07",
+    "from": 281527448.0,
+    "to": 173833547.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0241336096,
+    "to": 0.0390849387,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Discretionary supply ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 1.15997099e-06,
+    "to": 1.87859983e-06,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|ETF / ETP holdings ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00122321219,
+    "to": 0.00198102042,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00711781743,
+    "to": 0.0115274699,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Free float ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.508329854,
+    "to": 0.82325195,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107164739,
+    "to": 0.0180284044,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.155013584,
+    "to": 0.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 43640578.6,
+    "to": 0.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 598324108.0,
+    "to": 369444624.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Staked / locked inside circulating (tokens)": [
+   {
+    "date": "2026-12-07",
+    "from": 94778063.0,
+    "to": 30724740.6,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · NEW since Q-2 · 0/1 improved · QoQ -31.8%",
+    "to": "– · NEW since Q-2 · 0/1 improved · QoQ -30.7%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Buyback % of supply (annualised, implied, split as at this window)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0108716334,
+    "to": 0.0176068616,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "date": "2026-12-07",
+    "from": 281527448.0,
+    "to": 173833547.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 598324108.0,
+    "to": 369444624.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▼ · -66%/yr (4Q) · 1/3 improved · QoQ -62.3%",
+    "to": "▼ · -68%/yr (4Q) · 1/3 improved · QoQ -62.9%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "→ · +0%/yr (4Q) · QoQ +0.0%",
+    "to": "↑ · +4%/yr (4Q) · QoQ +1.6%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▼ · -11%/yr (4Q) · 2/4 improved · QoQ +34.9%",
+    "to": "▼ · -7%/yr (4Q) · 2/4 improved · QoQ +37.0%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "date": "2026-12-07",
+    "from": 3.29923403,
+    "to": 5.34318579,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 281527448.0,
+    "to": 173833547.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107164739,
+    "to": 0.0180284044,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 3 months ago": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0288136627,
+    "to": 0.0466643928,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0227142211,
+    "to": 0.0367862061,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 9 months ago": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0291695846,
+    "to": 0.0472408166,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback, % of supply a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0108716334,
+    "to": 0.0176068616,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 598324108.0,
+    "to": 369444624.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: implied buyback": [
+   {
+    "date": "2026-12-07",
+    "from": -0.622691724,
+    "to": -0.628526486,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107164739,
+    "to": 0.0180284044,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.011946298,
+    "to": 0.0193473057,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0107164739,
+    "to": 0.0180284044,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 598324108.0,
+    "to": 369444624.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "date": "2026-12-07",
+    "from": "over 90D: Price +35% · Market cap +35% · Revenue -54% · Fees -54% · TVL +15% · ",
+    "to": "over 90D: Price +35% · Market cap +37% · Revenue -54% · Fees -54% · TVL +15% · ",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ]
+ },
+ "Uniswap": {
+  "audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0193992602,
+    "to": 0.0275403265,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 887142419.0,
+    "to": 624898422.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +35.6%",
+    "to": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +34.9%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +35.6%",
+    "to": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +34.9%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Circulating supply (used, tokens)": [
+   {
+    "date": "2026-12-07",
+    "from": 887142419.0,
+    "to": 624898422.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|ISSUANCE − BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0255728757,
+    "to": -0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Trend — a4_burn_yield (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +35.6%",
+    "to": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +34.9%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|A4 Permanent Burn|Trend — a4_net_change_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · 4Q n/a · 2/2 improved · QoQ -0.7 pp",
+    "to": "– · 4Q n/a · 2/2 improved · QoQ -0.9 pp",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Burn rate (every burn, fee-market included — A1's basis, annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "date": "2026-12-07",
+    "from": 887142419.0,
+    "to": 624898422.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0358705258,
+    "to": 0.0539412914,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (d) ecosystem / grant spend (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0228574098,
+    "to": 0.0324497183,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.000262883331,
+    "to": 0.000373204581,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Discretionary supply ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.295609804,
+    "to": 0.419665,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|ETF / ETP holdings ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.00222847218,
+    "to": 0.00316366969,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Free float ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.690317301,
+    "to": 0.980014892,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255455856,
+    "to": 0.0384148781,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.309682699,
+    "to": 0.0199851082,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)": [
+   {
+    "date": "2026-12-07",
+    "from": 274732659.0,
+    "to": 12488662.6,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0103249402,
+    "to": -0.0155264133,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0231202931,
+    "to": 0.0328229229,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_float (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "↓ · -3%/yr (4Q) · QoQ -0.1%",
+    "to": "↓ · -2%/yr (4Q) · QoQ -0.1%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +37.9%",
+    "to": "– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +44.0%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_nhy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "– · 4Q n/a · 0/2 improved · QoQ -0.3 pp",
+    "to": "– · 4Q n/a · 0/2 improved · QoQ -0.5 pp",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "date": "2026-12-07",
+    "from": 887142419.0,
+    "to": 624898422.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Issuance − burn, annualised % of circulating — a component, NOT the net supply change": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0255728757,
+    "to": -0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "↓ · -2%/yr (4Q) · QoQ -0.6%",
+    "to": "↑ · +2%/yr (4Q) · QoQ -0.1%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-07",
+    "from": "▲ · +53%/yr (4Q) · 2/4 improved · QoQ +105.9%",
+    "to": "▲ · +59%/yr (4Q) · 2/4 improved · QoQ +107.0%",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "date": "2026-12-07",
+    "from": 3.67304925,
+    "to": 5.21447594,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 887142419.0,
+    "to": 624898422.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255455856,
+    "to": 0.0384148781,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: retired %": [
+   {
+    "date": "2026-12-07",
+    "from": 0.356451808,
+    "to": 0.349468829,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired, % of supply a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0193992602,
+    "to": 0.0275403265,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate, % of circulating": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Circulating supply": [
+   {
+    "date": "2026-12-07",
+    "from": 887142419.0,
+    "to": 624898422.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Issuance − burn, % a year": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0255728757,
+    "to": -0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Permanent burn yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255728757,
+    "to": 0.0363047529,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|A4 Permanent Burn|Quarter change [43]": [
+   {
+    "date": "2026-12-07",
+    "from": -0.672010442,
+    "to": -0.94017581,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0358705258,
+    "to": 0.0539412914,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255455856,
+    "to": 0.0384148781,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Net holder yield": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0103249402,
+    "to": -0.0155264133,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0181445364,
+    "to": 0.0257590471,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0358705258,
+    "to": 0.0539412914,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Holder value yield": [
+   {
+    "date": "2026-12-07",
+    "from": 0.0255455856,
+    "to": 0.0384148781,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "date": "2026-12-07",
+    "from": 6734495710.0,
+    "to": 4743743120.0,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|Net holder yield": [
+   {
+    "date": "2026-12-07",
+    "from": -0.0103249402,
+    "to": -0.0155264133,
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "date": "2026-12-07",
+    "from": "over 90D: Price +107% · Market cap +106% · Revenue +128% · Fees +162% · TVL +23% · ",
+    "to": "over 90D: Price +107% · Market cap +107% · Revenue +128% · Fees +162% · TVL +23% · ",
+    "why": "R43 lane CS (Jake 2026-12-07, item 1) — PROPOSED, NOT APPROVED: circulating = the industry figure (CoinGecko's; CoinMarketCap the check); our own view only in the free float (config.INDUSTRY_CIRCULATING)"
+   }
+  ]
+ }
+}

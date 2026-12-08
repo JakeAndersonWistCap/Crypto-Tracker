@@ -109,7 +109,10 @@ def test_2_the_net_supply_change_leaves_the_merger_issuance_out(_aero):
     300,000 of ordinary mints), +400,000 on 10-23. Closing − opening = 117,750,000; less the one-off = 750,000."""
     days = ["2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23"]
     vals = [2_002_000_000.0, 2_002_050_000.0, 2_119_350_000.0, 2_119_750_000.0]
-    g = {(A, "circulating_supply_used"): _circ(days, vals),
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {(A, bw.OWN_VIEW_SERIES): _circ(days, vals).assign(metric=bw.OWN_VIEW_SERIES),
+         (A, "circulating_supply_used"): _circ(days, vals),
          (A, "aero_merger_issuance_tokens"): _rows("aero_merger_issuance_tokens", ["2026-10-22"], [117_000_000.0],
                                                    "derived:handover_step[total_supply]")}
     bw._circulating_change_views(g, pd.Timestamp("2026-10-23"))
@@ -123,7 +126,11 @@ def test_2_the_net_supply_change_leaves_the_merger_issuance_out(_aero):
 
 
 def test_2_a_multi_day_change_across_the_merger_leaves_it_out_too(_aero):
-    g = {(A, "circulating_supply_used"): _circ(["2026-10-20", "2026-10-23"], [2_002_000_000.0, 2_119_750_000.0]),
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {(A, bw.OWN_VIEW_SERIES): _circ(["2026-10-20", "2026-10-23"], [2_002_000_000.0, 2_119_750_000.0]).assign(
+            metric=bw.OWN_VIEW_SERIES),
+         (A, "circulating_supply_used"): _circ(["2026-10-20", "2026-10-23"], [2_002_000_000.0, 2_119_750_000.0]),
          (A, "aero_merger_issuance_tokens"): _rows("aero_merger_issuance_tokens", ["2026-10-22"], [117_000_000.0], "x")}
     bw._circulating_change_views(g)
     assert g[(A, "circulating_change_tokens")]["value"].tolist() == [pytest.approx(750_000.0)]
@@ -133,7 +140,12 @@ def test_2_no_other_project_has_a_one_off_left_out(monkeypatch):
     """The change is Aerodrome's alone: every other project's day-on-day change is the plain difference."""
     assert {k[0] for k, v in config.HANDOVER_STEP.items() if v.get("net_supply_change")} == {A}
     monkeypatch.setattr(bw, "scoped_projects", lambda: [config.PROJECT_BY_NAME["Uniswap"]])
-    g = {("Uniswap", "circulating_supply_used"): _circ(["2026-10-21", "2026-10-22", "2026-10-23"],
+    # R44 CS2 (Jake 2026-12-08 R44 A1/A5): this project's circulating is CoinGecko's; the supply accounting reads OUR OWN
+    # VIEW (bw.OWN_VIEW_SERIES), here the same rows (was: circulating_supply_used alone)
+    g = {("Uniswap", bw.OWN_VIEW_SERIES): _circ(["2026-10-21", "2026-10-22", "2026-10-23"],
+                                                [100.0, 117_000_100.0, 117_000_150.0]).assign(project="Uniswap",
+                                                                                             metric=bw.OWN_VIEW_SERIES),
+         ("Uniswap", "circulating_supply_used"): _circ(["2026-10-21", "2026-10-22", "2026-10-23"],
                                                        [100.0, 117_000_100.0, 117_000_150.0]).assign(project="Uniswap"),
          (A, "aero_merger_issuance_tokens"): _rows("aero_merger_issuance_tokens", ["2026-10-22"], [117_000_000.0], "x")}
     bw._circulating_change_views(g)

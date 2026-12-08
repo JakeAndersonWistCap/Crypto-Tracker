@@ -1366,7 +1366,7 @@ def _free_float_now(p, rows, long, asof, add_back=(), minus_released=False, **_)
     # ~102M). CoinGecko is never the fallback here: it is the reference this row is judged against.
     from build_workbook import chosen_circulating_metric
     proj = config.PROJECT_BY_NAME[p]
-    m = chosen_circulating_metric(proj)
+    m = config.own_view_metric(p) or chosen_circulating_metric(proj)    # R43 CS: our own view where circulating is CoinGecko's
 
     def now(metric):
         r = (rows or {}).get(f"{p}|{metric}") or {}
@@ -2812,7 +2812,10 @@ def circulating_input(name: str) -> dict:
     float + sPENDLE). With no on-chain set, CoinGecko is the reference of a first-party figure."""
     from build_workbook import chosen_circulating_metric
     p = config.PROJECT_BY_NAME[name]
-    ours_m = chosen_circulating_metric(p)
+    # R43 CS (approved Jake 2026-12-08 R44 A1): where circulating is the industry figure (CoinGecko), the row keeps judging it like for like
+    # against OUR OWN VIEW (config.own_view_metric), every named gap as before — the industry figure and our own view
+    # must still reconcile wallet by wallet; no CoinMarketCap series is stored to be the check
+    ours_m = config.own_view_metric(name) or chosen_circulating_metric(p)
     spec = config.circulating_onchain(name) or {}
     st = spec.get("status")
     pol = (config.CIRCULATING_POLICY.get(name) or {})

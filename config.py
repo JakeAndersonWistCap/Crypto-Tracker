@@ -57891,3 +57891,853 @@ REVIEW_ANSWERED.extend([
 # reasonable time (docs/r44_lane_ot.md § 9).
 for _ch, _w in (("gnosis", (47_105_800, 47_106_000)), ("base", (48_382_900, 48_383_400))):
     PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"][_ch]["pca_settlement_blocks"] = _w
+
+# =====================================================================================================================
+# R43 LANE CS — CIRCULATING SUPPLY AND THE THREE SIZE FIGURES (Jake 2026-12-07, item 1; replaces the 2026-11-17 rule's
+# circulating figure). Built as a prototype in R43 (docs/r43_lane_cs.md); APPROVED by Jake 2026-12-08 (R44 A1-A6, lane CS2:
+# docs/r44_lane_cs2.md; the frozen moves are declared in the R44 CS2 block at the end of this file).
+#   FDV                    = price x total supply (net of burns) — unchanged.
+#   Market cap             = price x the INDUSTRY circulating figure: the project's own published circulating where it
+#                            matches CoinGecko / CoinMarketCap, else CoinGecko's (CoinMarketCap the check).
+#   Free-float market cap  = price x the free float.
+# OUR OWN VIEW (the 2026-11-17 rule's figure: total − burned − what is unreleased, immovable and idle) goes ONLY into the
+# free float: staked, locked, vote-locked, treasury, foundation and held-buyback tokens come off it, and only where they
+# sit INSIDE the industry figure. Built (free_float.views): each component is read on our own view as before, then the
+# part the industry figure already leaves out (our own view − the industry figure, per day, never below 0) is taken off
+# the components in the declared order — so nothing the industry figure leaves out is subtracted again. A day without
+# either figure holds no float (unknown, never 0). A gap larger than every component means the industry figure leaves
+# out more than our off-float stock: the float is then the industry figure itself (nothing inside it is taken off).
+# EXCEPTIONS (named: the industry figure is provably stale) keep our figure.
+# References 2026-12-07: CoinGecko from a keyless /coins/markets read (19:01 UTC); CoinMarketCap and the others as
+# Jake gave them.
+INDUSTRY_CIRCULATING = {
+    "decided": "Jake 2026-12-08 R44 A1 (the rule as built in R43 lane CS, its moves and the handovers approved); GEODNET's split R44 A2; Aave added R44 A6",
+    "switched": {
+        "Aerodrome": {"ours": 2_164e6, "coingecko": 792_987_651, "coinmarketcap": 832e6,
+                      "ours_extra": "the whole supply incl. ~1.13bn vote-locked (veAERO / sAERO) and the protocol "
+                                    "holdings (the filing wallets' liquid AERO and stakes)",
+                      "outside_order": ("lock", "issuer", "held")},
+        "Pendle": {"ours": 281_527_448, "coingecko": 174_168_761, "coinmarketcap": 174e6,
+                   "ours_extra": "the whole supply incl. vePENDLE (63.2M on 2026-11-17) and ~43.6M in the Ecosystem "
+                                 "Fund, Governance and Team multisigs",
+                   # CoinGecko leaves out all four issuer wallets and the legacy vePENDLE, and counts sPENDLE
+                   # (CIRCULATING_ONCHAIN coingecko_counts_lock_legs): the issuer legs first, then the lock
+                   "outside_order": ("issuer", "held", "lock")},
+        "Uniswap": {"ours": 885e6, "coingecko": 606_359_896, "coinmarketcap": 622e6,
+                    "ours_extra": "the whole supply net of burns incl. ~262M in the DAO Timelock and the Uniswap "
+                                  "Foundation's 13.3M",
+                    "outside_order": ("issuer", "held", "lock")},
+        "Morpho": {"ours": 968e6, "coingecko": 706_628_963, "coinmarketcap": 635e6, "tokenops": 707e6,
+                   "ours_extra": "the DAO treasury 0xcBa28b38… (283.7M), the Association and the rewards multisig",
+                   "outside_order": ("issuer", "held", "lock")},
+        "Fluid": {"ours": 100e6, "coingecko": 83_696_997, "coinmarketcap": 84e6,
+                  "ours_extra": "the governance Treasury DSA 0x28849D2b… (16.3M); the team multisig and the IGP-137 "
+                                "wallet sit inside CoinGecko's figure and stay off the float",
+                  "outside_order": ("issuer", "held", "lock")},
+        "Maple": {"ours": 1_268e6, "coingecko": 1_167_271_959, "coinmarketcap": 1_177e6,
+                  "ours_extra": "the whole supply incl. ~100M: the DAO multisig 42.3M, the SSF Safe's held buybacks "
+                                "48.6M, syrupDrip 0.2M and 9.5M not named",
+                  "outside_order": ("issuer", "held", "lock")},
+        "GEODNET": {"ours": 835e6, "coingecko": 754_303_398, "coinmarketcap": 484e6, "geodnet_own": 777e6,
+                    "blockworks": 462e6,
+                    "ours_extra": "total − burned − the two Mining wallets: it counts the Ecosystem, Team, Investor, "
+                                  "Vendor / Marketing and Public-sale wallets of GEODNET's tokenomics page (R22) — "
+                                  "about 58M more than GEODNET's own 777M (not split by wallet: GEODNET publishes no "
+                                  "method)",
+                    "own_figure": "NOT SOURCED FIRST-HAND: geodnet.com/geod loads its figures from a Dune-backed "
+                                  "worker; docs.geodnet.com/geod-token/tokenomics publishes no circulating figure "
+                                  "(read 2026-12-07). A first-hand read would be a new reader, so CoinGecko, per the rule",
+                    "outside_order": ("issuer", "lock", "held"),
+                    # A NAMED STALE SPAN: CoinGecko's figure was the static ~462M (Blockworks = CoinGecko = Kraken,
+                    # CIRCULATING_ONCHAIN["GEODNET"]["static_cross_check"]: "frozen since ~mid-2025") until 2026-10-29;
+                    # it reads 745.3M from 2026-10-30 and 754.7M from 2026-11-10 (CoinGecko market_chart, market cap
+                    # / price per day, keyless read 2026-12-07). Our own view stands before the first day it moved.
+                    "from": "2026-10-30",
+                    "stale_before": "CoinGecko 462.4M flat 2026-09-09..2026-10-29 (and since ~mid-2025, config "
+                                    "static_cross_check); 745.3M on 2026-10-30; 754.7M from 2026-11-10"},
+        # R44 CS2 (Jake 2026-12-08 R44 A6): Aave switches too, so its market cap stops equalling its FDV. Ours is the
+        # whole 16,000,000 less the burn address (the DAO wallets counted in by the rule, R22); CoinGecko leaves out the
+        # Ecosystem Reserve (15,445,109.07 on 2026-12-02, the dump's as-of; 15,441,604.87 = 16,000,000 − 558,395 read
+        # 2026-11-25, RULE_IN["Aave"]["references"]). The Reserve is the float's issuer component, so it comes off first.
+        "Aave": {"ours": 16_000_000, "coingecko": 15_445_109, "coinmarketcap": 15_441_605,
+                 "ours_extra": "the Ecosystem Reserve 0x25F2… (~558k AAVE), which CoinGecko and CoinMarketCap leave out",
+                 "outside_order": ("issuer", "held", "lock")},
+    },
+    "exceptions": {
+        "Aethir": {"keep": "circulating_supply_first_party", "ours": 25.54e9,
+                   "why": "Aethir's own page reads 25.54bn; CoinGecko and CoinMarketCap have sat at 20.13bn since June "
+                          "2026 while unlocks continued (CoinGecko 20,128,764,593 on 2026-10-13 and on 2026-12-07)"},
+        "Hyperliquid": {"keep": "circulating_supply_first_party", "ours": 300.5e6, "tokendetails": 300.8e6,
+                        "why": "Hyperliquid's own tokenDetails reads 300.8M; CoinGecko sat flat at 222M from June to "
+                               "October and reads 238M now (237,577,640 on 2026-12-07); CoinMarketCap 251M"},
+    },
+    "others_within_pct": 5.0,
+}
+INDUSTRY_SWITCHED = tuple(INDUSTRY_CIRCULATING["switched"])
+for _n in INDUSTRY_SWITCHED:
+    _s = CIRCULATING_ONCHAIN[_n]
+    _s["own_view_metric"] = circulating_primary_metric(_n)     # our own view: the float's basis and the cross-check
+    _s["own_view_was_ratios_use"] = _s.get("ratios_use")
+    _s["ratios_use"] = "coingecko"
+
+
+def own_view_metric(project_name: str) -> str | None:
+    """R43 CS: our own circulating view where the industry figure is used for circulating (the float's basis), else None."""
+    if project_name not in INDUSTRY_SWITCHED:
+        return None
+    return (CIRCULATING_ONCHAIN.get(project_name) or {}).get("own_view_metric")
+
+
+def industry_from(project_name: str) -> str | None:
+    """R43 CS: the first day the industry figure is used, where the days before it are a NAMED STALE SPAN (our own view
+    stands on them) — GEODNET; None elsewhere."""
+    return (INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("from")
+
+
+def float_outside_order(project_name: str) -> tuple:
+    """R43 CS: the order in which the part the industry figure leaves out is taken off the float's components."""
+    return tuple((INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("outside_order") or ())
+
+
+_r43_excludes_declared = circulating_excludes_declared
+
+
+def circulating_excludes_declared(project_name: str) -> bool:   # noqa: F811
+    """R43 CS: where the industry figure is circulating, the float's components stay on our own view (the declared
+    exclusions still apply to them)."""
+    return _r43_excludes_declared(project_name) or project_name in INDUSTRY_SWITCHED
+
+
+# R43 CS: THE CHANGE OF MEASURING POINT IS A DECLARED HANDOVER. circulating_supply_used (and market cap, price x it)
+# moves from our own view to CoinGecko's figure: for six projects the whole stored series is restated on the new basis
+# (one point, no seam); for GEODNET our own view stands to 2026-10-29 and CoinGecko's figure from 2026-10-30 (a seam).
+for _n in INDUSTRY_SWITCHED:
+    _ov = own_view_metric(_n)
+    _frm = industry_from(_n)
+    _h = {"why": "R43 CS, approved Jake 2026-12-08 R44 " + ("A6" if _n == "Aave" else "A1") + ": circulating is the "
+                 "industry figure (CoinGecko's, CoinMarketCap the check); our own view goes only into the free float",
+          "composition_change": f"our own view ({_ov}: {INDUSTRY_CIRCULATING['switched'][_n]['ours_extra']}) -> "
+                                "CoinGecko's circulating"
+                                + (f" from {_frm} (before it a named stale span: "
+                                   f"{INDUSTRY_CIRCULATING['switched'][_n]['stale_before']})" if _frm else
+                                   " — the whole stored series restated on the new basis"),
+          "declared": "2026-12-08", "proposed": "2026-12-07 (R43 lane CS)"}
+    _hs = PROJECT_BY_NAME[_n].setdefault("series_handover", {})
+    _hs["circulating_supply_used"] = dict(_h, ordered_points=(f"derived:circulating_used[{_ov}]",
+                                                              "derived:circulating_used[circulating_supply]"))
+    _burn = ", net of the un-netted burn" if supply_unnetted_burn(_n) else ""
+    _hs["market_cap_usd"] = dict(_h, ordered_points=(f"derived:price_x_circulating[{_ov}{_burn}]",
+                                                     f"derived:price_x_circulating[circulating_supply{_burn}]"))
+
+
+
+# =====================================================================================================================
+# ROUND 44 — LANE CS2: THE INDUSTRY CIRCULATING RULE APPROVED (Jake 2026-12-08). docs/r44_lane_cs2.md.
+# =====================================================================================================================
+# A1 the rule as built in R43 lane CS, its frozen-cell moves and the series_handover declarations (above): approved.
+# A2 GEODNET keeps the split (our own view to 2026-10-29, CoinGecko from 2026-10-30): INDUSTRY_CIRCULATING["switched"].
+# A3 Aerodrome's float: checked against the stored lock and wallet reads (docs/r44_lane_cs2.md); no code change.
+# A4 below. A5 net supply change, the token-flow statement, lock rate and whole-token yields stay on our own view (as
+# built). A6 Aave switched (INDUSTRY_CIRCULATING["switched"]["Aave"]). A7 below (the hardening list). A8 "Discretionary
+# supply ÷ circulating" divides by our own view (build_workbook._cp_cols disc_pct). A9 nothing (the redesign round).
+_R44CS2 = "Jake 2026-12-08 R44"
+
+# A4 AERODROME'S ISSUER-WALLET SPENDING IS DILUTION (overrides R9.3 for that spending). Under the industry figure the
+# issuer wallets' AERO is outside circulating (CoinGecko leaves the issuer stock out), so what they spend crosses into
+# circulating. Same treatment as Uniswap's growth budget: its own category (d) line, the falls of the issuer-side stock
+# (config.UNLOCK_RELEASE_SUBSETS, build_workbook._unlock_release_view), counted once. The stock = the filing wallets'
+# liquid AERO (noncirculating_holding_tokens) less the unclaimed Velodrome allocation (aero_velo_reserve_tokens, a measured
+# 0 before the 2026-10-22 cutover: DIFFERENCE_ZERO_BEFORE) + their sAERO / managed-lock stakes
+# (filing_managed_lock_tokens) — the same reads the old unlock leg used before R9.3, no new reader. A move between the
+# liquid and the staked leg nets to 0; a rise (a purchase, a rebase into the stakes) releases 0; the migration's legacy
+# falls are cut (UNLOCK_LEGACY_CUT). Counted once: (b) is the Minter's emissions and (c) the veAERO rebase, neither paid
+# from these wallets; (e) stays the declared zero (no vesting schedule, R9.3); the token-flow statement keeps the rule's
+# legs (RULE_IN; our own view counts these wallets in, so their spending does not move it).
+UNLOCK_RELEASE_SUBSETS["Aerodrome"] = {
+    "issuer_spend_release_tokens": ("noncirculating_holding_tokens", "-aero_velo_reserve_tokens",
+                                    "filing_managed_lock_tokens")}
+METRICS["issuer_spend_release_tokens"] = {
+    "label": "Released from Aerodrome's issuer-side wallets (their liquid AERO less the unclaimed Velodrome allocation, "
+             "plus their stakes) — the fall in that stock: outflow (d), Jake 2026-12-08 R44 A4",
+    "kind": "flow", "unit": "tokens", "archetypes": [1, 2, 3, 4], "tiers": [1], "sanity_min": 0, "sanity_max": 1e12,
+    "view_only": True, "only_projects": ("Aerodrome",)}
+OUTFLOW_CATEGORIES["Aerodrome"]["d"] = ("issuer_spend_release_tokens",)
+OUTFLOW_CATEGORIES["Aerodrome"]["basis"] += (
+    "; (d) = the issuer-side wallets' spending (issuer_spend_release_tokens: the falls of their liquid AERO less the "
+    "unclaimed Velodrome allocation, plus their stakes), " + _R44CS2 + " A4 — as Uniswap's growth budget")
+DILUTION_OVERRIDES = {
+    ("Aerodrome", "R9.3"): {
+        "overrides": "R9.3 (Jake 2026-11-17): Aerodrome's unlocks are a declared zero (UNLOCK_DECLARED_ZERO) because the "
+                     "docs publish no vesting schedule; the issuer wallets' own spending was not counted as dilution",
+        "now": "the issuer wallets' spending counts as dilution, outflow (d) issuer_spend_release_tokens, counted once; "
+               "the unlock leg (e) stays the declared zero",
+        "why": _R44CS2 + " A4: under the industry circulating figure the issuer stock is outside circulating, so its "
+                         "spending crosses into circulating — the same treatment as Uniswap's growth budget (d)",
+        "decided": _R44CS2 + " A4"}}
+UNLOCK_DECLARED_ZERO["Aerodrome"]["overridden_for_spending"] = DILUTION_OVERRIDES[("Aerodrome", "R9.3")]["why"]
+
+# A7 THE HARDENING LIST (work held for a later round, each item with who asked and when).
+HARDENING_LIST = [
+    {"item": "CoinMarketCap circulating reader so CMC can be the second check",
+     "why": "the industry circulating rule names CoinMarketCap as the check on CoinGecko's figure; no CMC series is "
+            "stored, so the credibility in_circ row judges CoinGecko against our own view only",
+     "asked": _R44CS2 + " A7", "status": "not now — no new reader this round"},
+]
+
+# THE FROZEN MOVES OF R44 CS2 (one build of the dumps on this commit; docs/r44_lane_cs2.md lists each cell, from and to).
+# A1: the 225 cells R43 lane CS proposed (docs/r43_lane_cs_moves_proposed.json) less the six 'Discretionary supply ÷
+# circulating' cells A8 keeps on our own view. A1A4: Aerodrome cells A1 moves whose value A4's (d) line moves again.
+# A4: Aerodrome cells only A4 moves. A6: Aave's switch.
+_R44CS2_DATE = "2026-12-08"
+_R44CS2_WHY = {
+    "A1": "R44 lane CS2 — R43 lane CS approved (" + _R44CS2 + " A1): circulating is the industry figure (CoinGecko's, config."
+          "INDUSTRY_CIRCULATING); our own view goes only into the free float, each component inside the industry "
+          "figure only; FDV, net supply change, the token-flow statement, lock rate, whole-token yields and "
+          "discretionary supply ÷ circulating stay on our own view (A5, A8)",
+    "A1A4": "R44 lane CS2 — R43 lane CS approved (" + _R44CS2 + " A1: circulating is CoinGecko's figure) and " + _R44CS2 + " A4: "
+            "Aerodrome's issuer-wallet spending is dilution, outflow (d) issuer_spend_release_tokens (overrides R9.3 "
+            "for that spending; config.DILUTION_OVERRIDES)",
+    "A4": "R44 lane CS2 — " + _R44CS2 + " A4: Aerodrome's issuer-wallet spending is dilution, outflow (d) issuer_spend_release_tokens, as "
+          "Uniswap's growth budget (overrides R9.3 for that spending; config.DILUTION_OVERRIDES)",
+    "A6": "R44 lane CS2 — " + _R44CS2 + " A6: Aave's circulating is CoinGecko's figure (config.INDUSTRY_CIRCULATING, the same handover "
+          "declaration), so its market cap stops equalling FDV; CoinGecko's stored history gives market cap and the "
+          "market-cap ratios a window; the free float and insider share stay n/a (the stake read is blocked)",
+}
+_R44CS2_MOVES = {
+    'A1': {
+        'Aerodrome': {
+            'audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only':
+                0.00686140748,
+            'audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary':
+                0.00686140748,
+            'audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside':
+                0.00323512563,
+            'audit|A3 Revenue Buyback|Circulating supply':
+                1000197080.0,
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                900813601.0,
+            'audit|A4 Permanent Burn|Circulating supply (used, tokens)':
+                1000197080.0,
+            "audit|A4 Permanent Burn|ISSUANCE − BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)":
+                0.217427089,
+            'audit|A4 Permanent Burn|Market cap ($)':
+                900813601.0,
+            'audit|A4 Permanent Burn|Trend — a4_net_change_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▲ · -4%/yr (4Q) · 2/4 improved · QoQ +1.6 pp',
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                1000197080.0,
+            'audit|CP Comparability|Dilution (b) supply-side incentives (annualised) ÷ circulating':
+                0.217954195,
+            'audit|CP Comparability|Dilution (c) demand-side incentives (annualised) ÷ circulating':
+                0.0249653773,
+            'audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap':
+                0.00323512563,
+            'audit|CP Comparability|Free float ÷ circulating':
+                0.902865155,
+            'audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance':
+                0.208401134,
+            'audit|CP Comparability|Holder value RECORDED, NOT CREDITED (treasury / emissions-funded) ÷ average market cap over the window':
+                0.00545137976,
+            'audit|CP Comparability|Holder value yield — fees only (where liquid bribes are credited: Aerodrome, decision 4)':
+                0.189952393,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                0.0971348448,
+            'audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)':
+                97153988.1,
+            'audit|CP Comparability|Market cap ($)':
+                900813601.0,
+            'audit|CP Comparability|Retirement rate (RETIRED buyback tokens, burned + held, annualised) ÷ circulating':
+                0.00686140748,
+            'audit|CP Comparability|Staked / locked inside circulating (tokens)':
+                0.0,
+            'audit|Master|Circulating supply (used)':
+                1000197080.0,
+            'audit|Master|Issuance − burn, annualised % of circulating — a component, NOT the net supply change':
+                0.217427089,
+            'audit|Master|Market cap ($)':
+                900813601.0,
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +13%/yr (4Q) · QoQ +3.7%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▲ · +114%/yr (4Q) · 2/4 improved · QoQ +84.5%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                2.0663079,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                1000197080.0,
+            'reader|A3 Revenue Buyback|Holder value yield':
+                0.208401134,
+            'reader|A3 Revenue Buyback|Market cap':
+                900813601.0,
+            'reader|A3 Revenue Buyback|Retired, % of supply a year':
+                0.00686140748,
+            'reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap':
+                0.00323512563,
+            'reader|A3 Revenue Buyback|Retirement rate, % of circulating':
+                0.00686140748,
+            'reader|A4 Permanent Burn|Circulating supply':
+                1000197080.0,
+            'reader|A4 Permanent Burn|Issuance − burn, % a year':
+                0.217427089,
+            'reader|A4 Permanent Burn|Market cap':
+                900813601.0,
+            'reader|A4 Permanent Burn|Quarter change [43]':
+                1.55452874,
+            'reader|Comparison|Holder value yield':
+                0.208401134,
+            'reader|Comparison|Revenue ÷ market cap, a year':
+                0.11273318,
+            'reader|Summary|Holder value yield':
+                0.208401134,
+            'reader|Summary|Market cap':
+                900813601.0,
+        },
+        'Fluid': {
+            'audit|A3 Revenue Buyback|Circulating supply':
+                83696996.8,
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                187868998.0,
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                83696996.8,
+            'audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating':
+                0.00682434624,
+            'audit|CP Comparability|Free float ÷ circulating':
+                0.931588921,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                0.0684110795,
+            'audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)':
+                5725801.9,
+            'audit|CP Comparability|Market cap ($)':
+                187868998.0,
+            'audit|Master|Circulating supply (used)':
+                83696996.8,
+            'audit|Master|Market cap ($)':
+                187868998.0,
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +11%/yr (4Q) · QoQ +6.4%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▼ · -42%/yr (4Q) · 1/4 improved · QoQ +131.4%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                0.558063994,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                83696996.8,
+            'reader|A3 Revenue Buyback|Market cap':
+                187868998.0,
+            'reader|Comparison|Revenue ÷ market cap, a year':
+                0.0344318237,
+            'reader|Summary|Market cap':
+                187868998.0,
+            'reader|Summary|What changed':
+                'over 90D: Price +118% · Market cap +131% · TVL +20% · ',
+        },
+        'Maple': {
+            'audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only':
+                0.0138070118,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)':
+                0.0203386491,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)':
+                0.0216979049,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)':
+                0.0171398924,
+            'audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary':
+                0.0138070118,
+            'audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside':
+                0.00935337628,
+            'audit|A3 Revenue Buyback|Circulating supply':
+                1167271960.0,
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                281766062.0,
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                1167271960.0,
+            'audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating':
+                0.0416926546,
+            'audit|CP Comparability|ETF / ETP holdings ÷ circulating':
+                0.00402863836,
+            'audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap':
+                0.00935337628,
+            'audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance':
+                0.0114292285,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                'n/a — free_float_held_buybacks_tokens (now): no rows stored',
+            'audit|CP Comparability|Market cap ($)':
+                281766062.0,
+            'audit|CP Comparability|Retirement rate (RETIRED buyback tokens, burned + held, annualised) ÷ circulating':
+                0.0136944546,
+            'audit|Master|Circulating supply (used)':
+                1167271960.0,
+            'audit|Master|Market cap ($)':
+                281766062.0,
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +17%/yr (4Q) · QoQ -6.2%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▼ · -37%/yr (4Q) · 1/4 improved · QoQ +18.3%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                1.05030648,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                1167271960.0,
+            'reader|A3 Revenue Buyback|Holder value yield':
+                0.0114292285,
+            'reader|A3 Revenue Buyback|Implied buyback %, 3 months ago':
+                0.0203386491,
+            'reader|A3 Revenue Buyback|Implied buyback %, 6 months ago':
+                0.0216979049,
+            'reader|A3 Revenue Buyback|Implied buyback %, 9 months ago':
+                0.0171398924,
+            'reader|A3 Revenue Buyback|Market cap':
+                281766062.0,
+            'reader|A3 Revenue Buyback|Retired, % of supply a year':
+                0.0138070118,
+            'reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap':
+                0.00935337628,
+            'reader|A3 Revenue Buyback|Retirement rate, % of circulating':
+                0.0138070118,
+            'reader|Comparison|Holder value yield':
+                0.0114292285,
+            'reader|Comparison|Revenue ÷ market cap, a year':
+                0.0620841076,
+            'reader|Summary|Holder value yield':
+                0.0114292285,
+            'reader|Summary|Market cap':
+                281766062.0,
+            'reader|Summary|What changed':
+                'over 90D: Price +26% · Market cap +18% · Fees +11% · TVL +27% · ',
+        },
+        'Morpho': {
+            'audit|A3 Revenue Buyback|Circulating supply':
+                700529195.0,
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                1672673140.0,
+            'audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · QoQ n/a',
+            'audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · QoQ n/a',
+            'audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · 0/3 improved · QoQ n/a',
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                700529195.0,
+            'audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating':
+                0.0513925555,
+            'audit|CP Comparability|ETF / ETP holdings ÷ circulating':
+                0.000763922054,
+            'audit|CP Comparability|Free float ÷ circulating':
+                0.728267898,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                0.271732102,
+            'audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)':
+                190356271.0,
+            'audit|CP Comparability|Market cap ($)':
+                1672673140.0,
+            'audit|CP Comparability|Trend — cp_float (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +82%/yr (4Q) · QoQ +5.6%',
+            'audit|Master|Circulating supply (used)':
+                700529195.0,
+            'audit|Master|Market cap ($)':
+                1672673140.0,
+            'audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · 0/3 improved · QoQ n/a',
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +46%/yr (4Q) · QoQ +7.0%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▲ · +175%/yr (4Q) · 3/4 improved · QoQ +24.0%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                0.538034383,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                700529195.0,
+            'reader|A3 Revenue Buyback|Market cap':
+                1672673140.0,
+            'reader|Summary|Market cap':
+                1672673140.0,
+            'reader|Summary|What changed':
+                'over 90D: Price +16% · Market cap +24% · Fees +14% · TVL +55% · ',
+        },
+        'Pendle': {
+            'audit|A3 Revenue Buyback|BUYBACK AS % OF SUPPLY (annualised, implied)':
+                0.0176068616,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)':
+                0.0466643928,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)':
+                0.0367862061,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)':
+                0.0472408166,
+            'audit|A3 Revenue Buyback|Circulating supply':
+                173833547.0,
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                369444624.0,
+            'audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▼ · -68%/yr (4Q) · 1/3 improved · QoQ -62.9%',
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                173833547.0,
+            'audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating':
+                0.0390849387,
+            'audit|CP Comparability|ETF / ETP holdings ÷ circulating':
+                0.00198102042,
+            'audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap':
+                0.0115274699,
+            'audit|CP Comparability|Free float ÷ circulating':
+                0.82325195,
+            'audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance':
+                0.0180284044,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                0.0,
+            'audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)':
+                0.0,
+            'audit|CP Comparability|Market cap ($)':
+                369444624.0,
+            'audit|CP Comparability|Staked / locked inside circulating (tokens)':
+                30724740.6,
+            'audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-2 · 0/1 improved · QoQ -30.7%',
+            'audit|Master|Buyback % of supply (annualised, implied, split as at this window)':
+                0.0176068616,
+            'audit|Master|Circulating supply (used)':
+                173833547.0,
+            'audit|Master|Market cap ($)':
+                369444624.0,
+            'audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▼ · -68%/yr (4Q) · 1/3 improved · QoQ -62.9%',
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +4%/yr (4Q) · QoQ +1.6%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▼ · -7%/yr (4Q) · 2/4 improved · QoQ +37.0%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                5.34318579,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                173833547.0,
+            'reader|A3 Revenue Buyback|Holder value yield':
+                0.0180284044,
+            'reader|A3 Revenue Buyback|Implied buyback %, 3 months ago':
+                0.0466643928,
+            'reader|A3 Revenue Buyback|Implied buyback %, 6 months ago':
+                0.0367862061,
+            'reader|A3 Revenue Buyback|Implied buyback %, 9 months ago':
+                0.0472408166,
+            'reader|A3 Revenue Buyback|Implied buyback, % of supply a year':
+                0.0176068616,
+            'reader|A3 Revenue Buyback|Market cap':
+                369444624.0,
+            'reader|A3 Revenue Buyback|Quarter change: implied buyback':
+                -0.628526486,
+            'reader|Comparison|Holder value yield':
+                0.0180284044,
+            'reader|Comparison|Revenue ÷ market cap, a year':
+                0.0193473057,
+            'reader|Summary|Holder value yield':
+                0.0180284044,
+            'reader|Summary|Market cap':
+                369444624.0,
+            'reader|Summary|What changed':
+                'over 90D: Price +35% · Market cap +37% · Revenue -54% · Fees -54% · TVL +15% · ',
+        },
+        'Uniswap': {
+            'audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only':
+                0.0363047529,
+            'audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary':
+                0.0363047529,
+            'audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside':
+                0.0275403265,
+            'audit|A3 Revenue Buyback|Circulating supply':
+                624898422.0,
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                4743743120.0,
+            'audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +34.9%',
+            'audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +34.9%',
+            'audit|A4 Permanent Burn|Circulating supply (used, tokens)':
+                624898422.0,
+            "audit|A4 Permanent Burn|ISSUANCE − BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)":
+                -0.0363047529,
+            'audit|A4 Permanent Burn|Market cap ($)':
+                4743743120.0,
+            'audit|A4 Permanent Burn|PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)':
+                0.0363047529,
+            'audit|A4 Permanent Burn|Trend — a4_burn_yield (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +34.9%',
+            'audit|A4 Permanent Burn|Trend — a4_net_change_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · 2/2 improved · QoQ -0.9 pp',
+            "audit|CP Comparability|Burn rate (every burn, fee-market included — A1's basis, annualised) ÷ circulating":
+                0.0363047529,
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                624898422.0,
+            "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)":
+                0.0539412914,
+            'audit|CP Comparability|Dilution (d) ecosystem / grant spend (annualised) ÷ circulating':
+                0.0324497183,
+            'audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating':
+                0.000373204581,
+            'audit|CP Comparability|ETF / ETP holdings ÷ circulating':
+                0.00316366969,
+            'audit|CP Comparability|Free float ÷ circulating':
+                0.980014892,
+            'audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance':
+                0.0384148781,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                0.0199851082,
+            'audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)':
+                12488662.6,
+            'audit|CP Comparability|Market cap ($)':
+                4743743120.0,
+            "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window":
+                -0.0155264133,
+            'audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating':
+                0.0328229229,
+            'audit|CP Comparability|Trend — cp_float (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↓ · -2%/yr (4Q) · QoQ -0.1%',
+            'audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 (fee switch executed 2025-12-27) · 2/2 improved · QoQ +44.0%',
+            'audit|CP Comparability|Trend — cp_nhy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · 0/2 improved · QoQ -0.5 pp',
+            'audit|Master|Circulating supply (used)':
+                624898422.0,
+            'audit|Master|Issuance − burn, annualised % of circulating — a component, NOT the net supply change':
+                -0.0363047529,
+            'audit|Master|Market cap ($)':
+                4743743120.0,
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '↑ · +2%/yr (4Q) · QoQ -0.1%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '▲ · +59%/yr (4Q) · 2/4 improved · QoQ +107.0%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                5.21447594,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                624898422.0,
+            'reader|A3 Revenue Buyback|Holder value yield':
+                0.0384148781,
+            'reader|A3 Revenue Buyback|Market cap':
+                4743743120.0,
+            'reader|A3 Revenue Buyback|Quarter change: retired %':
+                0.349468829,
+            'reader|A3 Revenue Buyback|Retired, % of supply a year':
+                0.0363047529,
+            'reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap':
+                0.0275403265,
+            'reader|A3 Revenue Buyback|Retirement rate, % of circulating':
+                0.0363047529,
+            'reader|A4 Permanent Burn|Circulating supply':
+                624898422.0,
+            'reader|A4 Permanent Burn|Issuance − burn, % a year':
+                -0.0363047529,
+            'reader|A4 Permanent Burn|Market cap':
+                4743743120.0,
+            'reader|A4 Permanent Burn|Permanent burn yield':
+                0.0363047529,
+            'reader|A4 Permanent Burn|Quarter change [43]':
+                -0.94017581,
+            'reader|Comparison|Dilution, % of market cap':
+                0.0539412914,
+            'reader|Comparison|Holder value yield':
+                0.0384148781,
+            'reader|Comparison|Net holder yield':
+                -0.0155264133,
+            'reader|Comparison|Revenue ÷ market cap, a year':
+                0.0257590471,
+            'reader|Summary|Dilution, % of market cap':
+                0.0539412914,
+            'reader|Summary|Holder value yield':
+                0.0384148781,
+            'reader|Summary|Market cap':
+                4743743120.0,
+            'reader|Summary|Net holder yield':
+                -0.0155264133,
+            'reader|Summary|What changed':
+                'over 90D: Price +107% · Market cap +107% · Revenue +128% · Fees +162% · TVL +23% · ',
+        },
+    },
+    'A1A4': {
+        'Aerodrome': {
+            "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)":
+                0.245558626,
+            "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window":
+                -0.0371574924,
+            'audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating':
+                0.243459624,
+            'reader|Comparison|Dilution, % of market cap':
+                0.245558626,
+            'reader|Comparison|Net holder yield':
+                -0.0371574924,
+            'reader|Summary|Dilution, % of market cap':
+                0.245558626,
+            'reader|Summary|Net holder yield':
+                -0.0371574924,
+        },
+    },
+    'A4': {
+        'Aerodrome': {
+            "audit|A3 Revenue Buyback|REVENUE TO HOLDERS ÷ NEW SUPPLY (x) = revenue sent to holders ($) ÷ value of new supply ($), same window, per covered day — A3's rank key (R20)":
+                0.848681787,
+            'audit|CP Comparability|Dilution (d) ecosystem / grant spend (annualised) ÷ circulating':
+                0.000540051842,
+            'audit|CP Comparability|Dilution (d) ecosystem / grant spend (annualised) ÷ free float':
+                0.000598153377,
+            "audit|CP Comparability|Outflow (d) ecosystem / grant spend — $ a year (each day's tokens x that day's price, annualised)":
+                329264.302,
+            'audit|CP Comparability|Outflow categories — basis and what has no series yet (config OUTFLOW_CATEGORIES)':
+                "(b) gross_issuance_accrued_tokens, (c) emissions_tokens, (d) issuer_spend_release_tokens, (e) unlock_release_tokens; the Minter's gauge emissions pay LPs (supply side, b); the veAERO anti-dilution rebase (RewardsDistributor, emissions_tokens) is its own line — PROPOSED (c), paid to lockers of the token itself, not for securing anything, so not (a); filing-wallet releases are unlocks (e) (b) is counted AS IT ACCRUES from the v3 activation (gross_issuance_accrued_tokens, R16): the Minter's rate a day, not the claim batches it mints in; R20: the Gauge Caps' unminted surplus is netted out of the accrual from its first stored day, so (b) counts what can mint, and a surplus governance spends counts on the day it mints; (d) = the issuer-side wallets' spending (issuer_spend_release_tokens: the falls of their liquid AERO less the unclaimed Velodrome allocation, plus their stakes), Jake 2026-12-08 R44 A4 — as Uniswap's growth budget",
+            'audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ free float':
+                0.269652254,
+            'reader|A3 Revenue Buyback|Revenue to holders ÷ new supply (x)':
+                0.848681787,
+            'reader|A3 Revenue Buyback|To holders ÷ new supply, latest':
+                0.848681787,
+            'reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr':
+                0.624924316,
+            'reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs':
+                0.593331632,
+            'reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs':
+                0.573821155,
+            'reader|Comparison|Total dilution, % of float':
+                0.269652254,
+            'reader|Summary|Archetype key':
+                0.848681787,
+            'reader|Summary|Total dilution, % of float':
+                0.269652254,
+            'reader|Summary|Total dilution, tokens a year':
+                243507605.0,
+        },
+    },
+    'A6': {
+        'Aave': {
+            'audit|A3 Revenue Buyback|BUYBACK AS % OF SUPPLY (annualised, implied)':
+                0.0314147027,
+            'audit|A3 Revenue Buyback|BUYING PRESSURE ON FLOAT, % a year = revenue-funded buying, held or paid out (tokens, annualised) ÷ free float — the demand side of net float pressure; a burned buyback is a burn (R21)':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)':
+                0.0620023556,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)':
+                0.061279405,
+            'audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)':
+                0.0394279003,
+            'audit|A3 Revenue Buyback|Circulating supply':
+                15445109.1,
+            'audit|A3 Revenue Buyback|FREE FLOAT (tokens) = circulating − staked/locked/earning − issuer/foundation/treasury holdings − held buybacks — the one series every tab reads (free_float_tokens, R20)':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|A3 Revenue Buyback|Market cap ($)':
+                1487732080.0,
+            'audit|A3 Revenue Buyback|TOTAL DILUTION = emissions + unlocks, annualised % of free float':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 · 0/2 improved · QoQ -47.5%',
+            'audit|A3 Revenue Buyback|Unlock dilution, annualised % of free float':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|BUYING PRESSURE ON FLOAT, % a year = revenue-funded buying, held or paid out (tokens, annualised) ÷ free float — the demand side of net float pressure; a burned buyback is a burn (R21)':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use':
+                15445109.1,
+            "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)":
+                0.0040239472,
+            'audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ circulating':
+                0.00354481148,
+            'audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ free float':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ free float':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|FREE FLOAT (tokens) = circulating − staked/locked/earning − issuer/foundation/treasury holdings − held buybacks — the one series every tab reads (free_float_tokens, R20)':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|Free float ÷ circulating':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance':
+                0.0,
+            'audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating':
+                'n/a — free_float_issuer_treasury_tokens (now): no rows stored',
+            'audit|CP Comparability|Market cap ($)':
+                1487732080.0,
+            'audit|CP Comparability|NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float − total dilution ÷ free float − bought tokens returned to the float (revenue-funded buying + burns − new supply; all ÷ free float) (R21)':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window":
+                -0.0040239472,
+            'audit|CP Comparability|Retirement rate (RETIRED buyback tokens, burned + held, annualised) ÷ free float':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|Spread over the 3-month T-bill: Holder value yield':
+                'n/a — tbill_3m_yield (now): no rows stored',
+            'audit|CP Comparability|Spread over the 3-month T-bill: Net holder yield':
+                'n/a — tbill_3m_yield (now): no rows stored',
+            'audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating':
+                0.00354481148,
+            'audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ free float':
+                'n/a — free float: a component is not read — circulating_supply_used (circulating): last read 2026-12-02, not within its limit on 2026-10-13; locked_tokens (staked / locked): BLOCKED, clears by 2026-12-08 (review date) — AAVE staked = AAVE.b',
+            'audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · 0/1 improved · QoQ -100.0%',
+            'audit|CP Comparability|Trend — cp_nhy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · 4Q n/a · 0/1 improved · QoQ -0.0 pp',
+            'audit|Master|Buyback % of supply (annualised, implied, split as at this window)':
+                0.0314147027,
+            'audit|Master|Circulating supply (used)':
+                15445109.1,
+            'audit|Master|Issuance − burn, annualised % of circulating — a component, NOT the net supply change':
+                0.00354481148,
+            'audit|Master|Market cap ($)':
+                1487732080.0,
+            'audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 · 0/2 improved · QoQ -47.5%',
+            'audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 · QoQ -3.5%',
+            'audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)':
+                '– · NEW since Q-3 · 0/2 improved · QoQ -6.0%',
+            'audit|Master|Turnover = 30d volume ÷ market cap (x)':
+                6.75052443,
+            'reader|A3 Revenue Buyback|Circulating supply':
+                15445109.1,
+            'reader|A3 Revenue Buyback|Holder value yield':
+                0.0,
+            'reader|A3 Revenue Buyback|Implied buyback %, 3 months ago':
+                0.0620023556,
+            'reader|A3 Revenue Buyback|Implied buyback %, 6 months ago':
+                0.061279405,
+            'reader|A3 Revenue Buyback|Implied buyback %, 9 months ago':
+                0.0394279003,
+            'reader|A3 Revenue Buyback|Implied buyback, % of supply a year':
+                0.0314147027,
+            'reader|A3 Revenue Buyback|Market cap':
+                1487732080.0,
+            'reader|A3 Revenue Buyback|Quarter change: implied buyback':
+                -0.475127562,
+            'reader|Comparison|Dilution, % of market cap':
+                0.0040239472,
+            'reader|Comparison|Holder value yield':
+                0.0,
+            'reader|Comparison|Net holder yield':
+                -0.0040239472,
+            'reader|Comparison|Revenue ÷ market cap, a year':
+                0.0398311546,
+            'reader|Summary|Confidence (share green)':
+                0.75,
+            'reader|Summary|Dilution, % of market cap':
+                0.0040239472,
+            'reader|Summary|Holder value yield':
+                0.0,
+            'reader|Summary|Market cap':
+                1487732080.0,
+            'reader|Summary|Net holder yield':
+                -0.0040239472,
+            'reader|Summary|What changed':
+                'over 90D: Price +59% · Market cap +90% · Revenue -29% · Fees -26% · TVL +27% · ',
+        },
+    },
+}
+for _g, _per in _R44CS2_MOVES.items():
+    for _p, _cells in _per.items():
+        for _k, _to in _cells.items():
+            declare_later_move(_p, _k, _to, _R44CS2_WHY[_g], _R44CS2_DATE)
+
+
+# =====================================================================================================================
+# R44 lane CS2, A2-float (Jake 2026-12-08 R44 A2-float): AERODROME'S FLOAT — ONLY THE MEASURED LOCKS AND RESERVE COME OFF
+# AS "OUTSIDE". The gap (our own view − CoinGecko's circulating) holds more than our off-float components on the new
+# token: the migration reserves' unswapped tokens and CoinGecko's stale total (297.05M on 2026-11-17) are in the gap but
+# in none of our components. Taking the whole gap off the components zeroed the issuer's liquid AERO, which IS inside
+# CoinGecko's figure (37.81M on 2026-11-17), so the float read 37.81M too high. Now the part of the gap taken off the
+# components is capped at what of our components CoinGecko provably leaves out, from the lock and wallet sums already
+# measured: every veAERO / sAERO lock (ve_locked_supply_tokens = the lock component plus the issuer stakes,
+# filing_managed_lock_tokens, inside the issuer component). The issuer component holds no reserve (aero_issuer_held_tokens
+# is the wallets' liquid AERO less the unclaimed Velodrome allocation), so nothing else of it is outside CoinGecko's
+# figure. The rest of the gap is not a float component and comes off nothing.
+# Jake's three tests: (a) the float never exceeds CoinGecko's circulating (every component stays >= 0); (b) nothing
+# CoinGecko leaves out is subtracted again (the cap is taken off first, lock then issuer); (c) only stored lock and
+# wallet reads (no CoinGecko total, no reserve split).
+INDUSTRY_CIRCULATING["switched"]["Aerodrome"]["outside_cap"] = ("ve_locked_supply_tokens",)
+INDUSTRY_CIRCULATING["switched"]["Aerodrome"]["outside_cap_why"] = "Jake 2026-12-08 R44 A2-float"
+
+
+def float_outside_cap(project_name: str) -> tuple:
+    """R44 A2-float: the stored lock and wallet series whose sum caps the part of the gap taken off the float's components
+    (what of our components the industry figure provably leaves out); () = no cap (the whole gap, as R43 CS)."""
+    return tuple((INDUSTRY_CIRCULATING["switched"].get(project_name) or {}).get("outside_cap") or ())
