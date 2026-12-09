@@ -21,7 +21,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-READER_TABS = ("Summary", "A1 ", "A2 ", "A3 ", "A4 ", "Comparison", "Business")
+# R45 (Jake 2026-12-09): the reader's tabs were renamed. OLD_READER_TABS are the names the 20 baselines were written
+# under; READER_TABS are the same tabs' names now. A reader of either age is read by the tabs it has.
+OLD_READER_TABS = ("Summary", "A1 ", "A2 ", "A3 ", "A4 ", "Comparison", "Business")
+READER_TABS = ("All projects", "Chains (A1)", "Networks (A2)", "Pays holders (A3)", "Burns tokens (A4)", "Compare",
+               "Business")
 
 
 def baseline_path(project: str) -> Path:
@@ -42,7 +46,7 @@ def _reader_cells(rd, project: str) -> dict:
     X = xlcalc.Workbook(rd)
     out = {}
     for ws in rd.worksheets:
-        if not ws.title.startswith(READER_TABS):
+        if not ws.title.startswith(READER_TABS + OLD_READER_TABS):
             continue
         hr = next((r for r in range(1, min(ws.max_row, 12) + 1)
                    if str(ws.cell(r, 1).value or "").strip() == "Project"), None)
@@ -63,6 +67,10 @@ def _reader_cells(rd, project: str) -> dict:
                 key = f"reader|{ws.title}|{h}" + (f" [{c}]" if seen[h] > 1 else "")
                 try:
                     out[key] = _norm(xlcalc.display(X.value(ws.title, r, c)))
+                    # R45: a dated label shown short in a narrow column is frozen as its full label (the hover's
+                    # first line), so the date it carries is still compared
+                    import reader_handover                            # noqa: PLC0415
+                    out[key] = reader_handover.full_label(out[key], ws.cell(r, c))
                 except Exception as e:  # noqa: BLE001 — an unevaluable cell is frozen as what it says
                     out[key] = f"#ERROR {type(e).__name__}"
     return out
@@ -80,25 +88,80 @@ def cells(audit_path, reader_path, project: str) -> dict:
     return out
 
 
-def undeclared(base: dict, now: dict, declared: dict, revisable=()) -> list[str]:
+def handover():
+    """The R45 presentation handover's maps (reader_handover.load) where config declares it, else None."""
+    import config
+    if not getattr(config, "R45_PRESENTATION_HANDOVER", None):
+        return None
+    import reader_handover
+    return reader_handover.load()
+
+
+def undeclared(base: dict, now: dict, declared: dict, revisable=(), project: str = "", h="declared") -> list[str]:
     """Every cell that moved, appeared or disappeared and is not declared with the value it now reads. A cell matching a
     REVISABLE declaration of the project (config.frozen_revisable: a series whose history is declared still to land,
-    with its reason and end date) may move without a per-move declaration."""
+    with its reason and end date) may move without a per-move declaration.
+
+    R45: where config.R45_PRESENTATION_HANDOVER is declared, a reader key of the baseline is read under its new key and
+    a code under its new label (reader_handover.judge: exact rules, nothing fuzzy). A per-cell declaration still names
+    the cell by its baseline key and the value as the old reader wrote it. Audit keys are compared as before."""
     import re
+    import reader_handover as rh
+    if h == "declared":
+        h = handover()
     bad = []
     pats = [re.compile(r["pattern"]) for r in revisable or ()]
-    for k in sorted(set(base) | set(now)):
-        b, n = base.get(k, "<absent>"), now.get(k, "<absent>")
-        if b == n:
-            continue
-        if any(p.search(k) for p in pats):
-            continue
+
+    def new_key(k):
+        return rh.new_key(k, h) if h is not None else k
+
+    def same(old, new, k):
+        if old == new:
+            return True
+        if h is None or not k.startswith("reader|"):
+            return False
+        unr = None
+        if old == "unranked":
+            tab, header, _ = rh._split(k)
+            ref = rh.RANK_KEY.get(f"{tab}|{header}")
+            key_text = base.get(f"reader|{ref}", declared_to(f"reader|{ref}")) if ref else None
+            unr = rh.unranked_expected(project, tab, header, key_text)
+        return bool(rh.judge(old, new, unranked=unr, h=h))
+
+    def latest(k):
         d = declared.get(k)
         if d is not None and d.get("then"):               # R7D.A1: a later declared move of the same cell — the
             d = d["then"][-1]                             # earlier declaration stays on record; the latest is judged
-        if d is not None and _norm(d.get("to")) == n and d.get("why") and d.get("date"):
+        return d
+
+    def declared_to(k):
+        d = latest(k)
+        return _norm(d.get("to")) if d is not None else None
+
+    seen = {}
+    for k in sorted(base):
+        nk = new_key(k)
+        if nk in seen:
+            bad.append(f"{k}: lands on {nk}, which {seen[nk]} already lands on")
             continue
-        bad.append(f"{k}: {b!r} -> {n!r}")
+        seen[nk] = k
+    added = set(h["added"]) if h is not None else set()
+    keys = [(k, new_key(k)) for k in sorted(base)]
+    for nk in sorted(set(now) - set(seen)):
+        parts = rh._split(nk)
+        if parts is not None and f"{parts[0]}|{parts[1]}" in added:
+            continue                                      # a column the handover declares as new on a frozen tab
+        keys.append((rh.old_key(nk, h) if h is not None else nk, nk))   # a declaration names the cell the old way
+    for k, nk in keys:
+        b, n = base.get(k, "<absent>"), now.get(nk, "<absent>")
+        if same(b, n, k):
+            continue
+        if any(p.search(k) or p.search(nk) for p in pats):
+            continue
+        d = latest(k)
+        if d is not None and d.get("why") and d.get("date") and same(_norm(d.get("to")), n, k):
+            continue
+        bad.append(f"{k}: {b!r} -> {n!r}" + (f" (now read at {nk})" if nk != k else ""))
     return bad
 
 
@@ -167,7 +230,8 @@ def report(now: dict) -> int:
     code = 0
     for project, got in now.items():
         base = json.loads(baseline_path(project).read_text(encoding="utf-8"))
-        bad = undeclared(base, got, config.FROZEN_MOVES.get(project, {}), config.frozen_revisable(project))
+        bad = undeclared(base, got, config.FROZEN_MOVES.get(project, {}), config.frozen_revisable(project),
+                         project=project)
         print(f"{project}: {len(got)} cells, {len(bad)} undeclared move(s)")
         for line in bad:
             print("  " + line)

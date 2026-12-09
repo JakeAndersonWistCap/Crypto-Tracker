@@ -19,7 +19,9 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-_CELL = re.compile(r'<c r="([A-Z]+[0-9]+)"([^>]*)><f([^>]*)>(.*?)</f><v\s*/>', re.S)
+# An empty value cell, as openpyxl writes it: `<v/>` or `<v />` through the standard library's XML writer, and `<v></v>`
+# through lxml (R45: with lxml installed no formula got a cached value, on any reader). Nothing else is matched.
+_CELL = re.compile(r'<c r="([A-Z]+[0-9]+)"([^>]*)><f([^>]*)>(.*?)</f>(?:<v\s*/>|<v></v>)', re.S)
 _CELL_V = re.compile(r'<c r="([A-Z]+[0-9]+)"([^>]*)><f([^>]*)>(.*?)</f><v>[^<]*</v>', re.S)
 
 

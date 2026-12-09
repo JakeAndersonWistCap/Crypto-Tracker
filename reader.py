@@ -34,10 +34,27 @@ from openpyxl.worksheet.datavalidation import DataValidation
 FONT = "Arial"
 DATA_SHEET = "_data"
 SERIES_SHEET = "_series"
-ABOUT, SUMMARY, DEFS = "About", "Summary", "Definitions"
-A1_TAB, A2_TAB, A3_TAB, A4_TAB = "A1 Infrastructure", "A2 Coordination", "A3 Revenue Buyback", "A4 Permanent Burn"
-COMPARISON, BUSINESS, CHARTS = "Comparison", "Business", "Charts"
-NOTES = "Project notes"                    # P3-6: after Business, before Charts
+# R45 (Jake 2026-12-09, the reader redesign): the reader's tab names. The old names are in OLD_TAB_NAMES; the frozen
+# baselines still key reader cells by the old names and are compared through the declared presentation handover
+# (reader_handover, config.R45_PRESENTATION_HANDOVER).
+ABOUT, SUMMARY, DEFS = "Start here", "All projects", "Glossary"
+A1_TAB, A2_TAB, A3_TAB, A4_TAB = "Chains (A1)", "Networks (A2)", "Pays holders (A3)", "Burns tokens (A4)"
+COMPARISON, BUSINESS, CHARTS = "Compare", "Business", "Charts"
+NOTES = "Project notes"                    # P3-6. R45: kept whole, the last visible tab (the Project page quotes it)
+HOME, LEADERBOARDS, PROJECT = "Home", "Leaderboards", "Project"     # R45: reader_home / reader_boards / reader_project
+# the audit file's own sheet for each archetype tab (the audit file is not renamed)
+AUDIT_A1, AUDIT_A2, AUDIT_A3, AUDIT_A4 = "A1 Infrastructure", "A2 Coordination", "A3 Revenue Buyback", "A4 Permanent Burn"
+AUDIT_TAB = {A1_TAB: AUDIT_A1, A2_TAB: AUDIT_A2, A3_TAB: AUDIT_A3, A4_TAB: AUDIT_A4}
+OLD_TAB_NAMES = {"Summary": SUMMARY, AUDIT_A1: A1_TAB, AUDIT_A2: A2_TAB, AUDIT_A3: A3_TAB, AUDIT_A4: A4_TAB,
+                 "Comparison": COMPARISON, "Business": BUSINESS, "Project notes": NOTES, "Charts": CHARTS,
+                 "About": ABOUT, "Definitions": DEFS}
+
+
+def q(tab: str) -> str:
+    """A sheet name as a formula writes it (quoted when it holds a space or a bracket)."""
+    return f"'{tab}'" if re.search(r"[^A-Za-z0-9_]", tab) else tab
+
+
 CP_TAB = "CP Comparability"
 AUDIT_NAME = "token_metrics_audit.xlsx"
 READER_NAME = "token_metrics.xlsx"
@@ -68,7 +85,8 @@ PERIODS = (("1D", 1), ("7D", 7), ("30D", 30), ("90D", 90), ("6M", 182), ("1Y", 3
 DEFAULT_PERIOD = "90D"
 DEFAULT_CUSTOM_DAYS = 60
 SERIES_YEARS_BACK = 2200                   # days of daily rows on _series: both windows of a 3-year period
-SELECT_CELL, CUSTOM_CELL = f"{SUMMARY}!$B$2", f"{SUMMARY}!$D$2"
+# R45: the period picker lives on Compare (a detail page); All projects shows fixed 30- and 90-day changes only
+SELECT_CELL, CUSTOM_CELL = f"{q(COMPARISON)}!$B$2", f"{q(COMPARISON)}!$D$2"
 DAYS_REF = f"{SERIES_SHEET}!$B$1"          # the selected period in days — every period formula reads this one cell
 MOVE_THRESHOLD = 0.10                      # "what changed" lists moves above 10% over the selected period
 # R20 (Jake 2026-11-24): the archetype DISPLAY names. The sheet titles (A1_TAB .. A4_TAB) are unchanged — the frozen
@@ -798,6 +816,7 @@ class Col:
     audit: tuple | None = None              # (sheet, header) it reproduces, for the column map
     family: str = ""                        # status family for a status-driven 0 (P2a A4)
     is_text: bool = False
+    max_len: int = 0                        # R45: a header Jake worded himself may run past MAX_HEADER (0 = the rule)
 
 
 @dataclass
@@ -832,7 +851,7 @@ def write_headers(sh: Sheet, row: int = 4, block_row: int = 3) -> None:
     ws = sh.ws
     last_block = None
     for i, col in enumerate(sh.cols, start=1):
-        assert len(col.header) <= MAX_HEADER, col.header
+        assert len(col.header) <= (col.max_len or MAX_HEADER), col.header
         col.letter = get_column_letter(i)
         c = ws.cell(row, i, col.header)
         c.font, c.fill = F_HEAD, FILL_HEAD
@@ -932,6 +951,18 @@ def put_code(sh: Sheet, row: int, col: Col, code: str, reason: str, fill: Patter
     if fill is not None:
         c.fill = PatternFill("solid", fgColor=fill.fgColor.rgb)
     c.comment = _comment(reason or code)
+    sh.codes += 1
+    return c.coordinate
+
+
+def put_dash(sh: Sheet, row: int, col: Col, reason: str) -> str:
+    """R45 (Jake 2026-12-09): a change or a trend that cannot be worked out from stored series shows a grey dash, the
+    reason on hover. Never n/a, never 0, never an estimate."""
+    import reader_words                                    # noqa: PLC0415
+    c = sh.ws.cell(row, _idx(sh, col), reader_words.DASH)
+    c.font = Font(name=FONT, size=9, color=CODES["by design"])
+    c.alignment = Alignment(horizontal="center")
+    c.comment = _comment(_with_lead(reason or "", col, _row_project(sh, row)) or reason)
     sh.codes += 1
     return c.coordinate
 
@@ -1230,6 +1261,8 @@ def build_reader(wb, path, *, asof, groups: dict, headline_cells: list, projects
     _LEAD["asof"] = asof
     A = Audit(wb)
     _AUDIT_WB["wb"] = wb
+    import reader_words                                    # noqa: PLC0415 — R45: a note names a Data row by its cell
+    reader_words.DATA_ROW["fn"] = A.data_row
     out = Workbook()
     ws_about = out.active
     ws_about.title = ABOUT
@@ -1252,14 +1285,23 @@ def build_reader(wb, path, *, asof, groups: dict, headline_cells: list, projects
     ctx.notes = []
     _TIEBREAK.clear()                                      # P3-2b: ties on a key are broken by net holder yield
     _TIEBREAK.update(_net_holder_yields(A, projects))
-    _write_summary(sheets[SUMMARY], ctx, keys)
+    # R45 B4: the old Summary is written whole on a scratch sheet; its columns then move to All projects and Compare
+    legacy = Sheet(out.create_sheet(LEGACY_SUMMARY))
+    sheets[LEGACY_SUMMARY] = legacy
+    C = _write_summary(legacy, ctx, keys)
     for spec in tab_specs(bw):
         _write_arch_tab(sheets[spec.tab], ctx, spec)
     _write_comparison(sheets[COMPARISON], ctx, keys)
+    moved = _move_summary(legacy, C, sheets[COMPARISON], ctx)
+    N = _write_all_projects(sheets[SUMMARY], ctx, keys, legacy, C)
+    _relocate_headlines(legacy, C, {**{k: (COMPARISON, sheets[COMPARISON], col) for k, col in moved.items()},
+                                    **{k: (SUMMARY, sheets[SUMMARY], N[k]) for k in ALL_KEEP}})
+    del sheets[LEGACY_SUMMARY]
+    out.remove(legacy.ws)
     _write_business(sheets[BUSINESS], ctx)
     sheets[NOTES] = _write_project_notes(ws_notes, ctx)
     chart_notes = _write_charts(ws_charts, ctx, keys)
-    _write_definitions(ws_def, sheets)
+    _write_definitions(ws_def, sheets, about_more())
     _write_about(ws_about, asof, sheets, projects)
     blanks = (_blank_unexplained({k: v for k, v in sheets.items() if k != NOTES})
               + _notes_blanks(sheets[NOTES]))
@@ -1373,9 +1415,9 @@ def _archetype_keys(A: Audit, groups, projects, config, bw) -> dict:
                 v, why = None, (f"key {v:+.1%} measured, not ranked — " if v is not None else "") + blocks[n]
             out[n] = (arch, v, None, why)
             continue
-        sheet, head = {2: (A2_TAB, "Customer revenue ÷ emissions value (x)"),
-                       3: (A3_TAB, bw.A3_KEY_HEAD),
-                       4: (A4_TAB, "BURN ÷ ISSUANCE (x)")}.get(arch, (None, None))
+        sheet, head = {2: (AUDIT_A2, "Customer revenue ÷ emissions value (x)"),
+                       3: (AUDIT_A3, bw.A3_KEY_HEAD),
+                       4: (AUDIT_A4, "BURN ÷ ISSUANCE (x)")}.get(arch, (None, None))
         src = A.cell(sheet, head, n) if sheet else None
         if arch in (2, 3) and config.zero_new_supply(n) and not (arch == 2 and config.a2_no_emissions(n)):
             # R24: zero new supply — the key is NET HOLDER YIELD (labelled), ranked on it; no ratio and no "n/a"
@@ -1566,7 +1608,7 @@ WHAT_CHANGED = (("Price", "price_usd", "stock"), ("Market cap", "market_cap_usd"
                 ("Circulating supply", "circulating_supply_used", "stock"))
 
 
-def _write_summary(sh: Sheet, ctx: Ctx, keys: dict) -> None:
+def _write_summary(sh: Sheet, ctx: Ctx, keys: dict) -> dict:
     ws = sh.ws
     C = {k: Col(*v) for k, v in {
         "project": ("Project", "The project.", FMT_TOK, "", "", 0, 16),
@@ -1647,7 +1689,6 @@ def _write_summary(sh: Sheet, ctx: Ctx, keys: dict) -> None:
     C["changed"].is_text = True
     sh.cols = list(C.values())
     ws.cell(1, 1, "Summary — every project, grouped by primary archetype and ranked by its key").font = F_TITLE
-    _selector(ws)
     ws.cell(3, 1, f"As of {ctx.asof.date()} · hover any header for its definition, any cell for its source").font = F_SUB
     write_headers(sh)
     row = 5
@@ -1673,6 +1714,7 @@ def _write_summary(sh: Sheet, ctx: Ctx, keys: dict) -> None:
     for k in ("growth", "price"):
         code_style(ws, f"{C[k].letter}5:{C[k].letter}{last}")
     ws.auto_filter.ref = None
+    return C
 
 
 def _selector(ws) -> None:
@@ -1696,7 +1738,7 @@ def _selector(ws) -> None:
 
 
 def _period_ref(sheet: str) -> str:
-    return "the period chosen in Summary!B2" if sheet != SUMMARY else "the period in B2"
+    return "the period chosen in Compare!B2" if sheet != COMPARISON else "the period in B2"
 
 
 def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> None:
@@ -1714,7 +1756,7 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
     def number(k, src, extra=""):
         nonlocal greens, nums
         cell = put_src(sh, data, row, C[k], p, src, extra=extra)
-        ctx.record(src, SUMMARY, cell, name)
+        ctx.record(src, LEGACY_SUMMARY, cell, name)
         if src is not None and src.num is not None:
             nums += 1
             greens += _green(src.fill)
@@ -1756,7 +1798,7 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
     if kv is not None:
         if ksrc is not None:
             cell = put_src(sh, data, row, C["key"], p, ksrc)
-            ctx.record(ksrc, SUMMARY, cell, name)
+            ctx.record(ksrc, LEGACY_SUMMARY, cell, name)
             if ksrc.num is not None:                       # 'no new supply' (P4-Q5a) is a code, ranked first
                 nums += 1
                 greens += _green(ksrc.fill)
@@ -1831,7 +1873,7 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
     for k in ("nsc_pct", "nsc_tok"):
         why = nsc_not_carried(p, srcs[k], srcs["dil"])
         if why:                     # PR1.S9: unknown, never "by design" beside a supply that moves
-            ctx.record(srcs[k], SUMMARY, put_code(sh, row, C[k], "n/a", why), name)
+            ctx.record(srcs[k], LEGACY_SUMMARY, put_code(sh, row, C[k], "n/a", why), name)
         else:
             number(k, srcs[k])
     number("payout", srcs["payout"], _payout_note(p, srcs["payout"], srcs["payout_gross"]))
@@ -1987,6 +2029,361 @@ def _what_changed(sh, ctx: Ctx, row: int, col: Col, p: dict) -> None:
                          "series as the period columns are: " + "; ".join(used) + ".\n\nWorking: audit file, Data rows "
                          "of these series.")
     sh.texts += 1
+
+
+# ---------------------------------------------------------------------------------------------- R45: All projects
+# B4 (Jake 2026-12-09): the old Summary is written whole on a scratch sheet (LEGACY_SUMMARY, removed before the file is
+# saved) by the unchanged _write_summary / _summary_row. Four of its columns stay on the front page (ALL_KEEP); every
+# other column moves, cell for cell, into a collapsed group on Compare (_move_summary). Nothing is deleted and no value
+# is recomputed. All projects then adds the fixed 30- and 90-day changes, the two trend lines, the S13 revenue lines
+# annualised, the two ratios computed here, and the Data label.
+LEGACY_SUMMARY = "_summary_build"
+ALL_KEEP = {"fdv": "FDV", "hvy": "Holder value yield", "dil_mc": "Dilution % of market cap", "nhy": "Net holder yield"}
+MOVED_BLOCK = "Moved from the old Summary"
+MOVED_SUFFIX = " (moved)"                   # a moved column whose header Compare already holds keeps its own name
+CATEGORY = {1: "Chains", 2: "Networks", 3: "Pays holders", 4: "Burns tokens"}
+COMPUTED_HERE = "computed here"
+ALL_HEADERS = ("Project", "Token", "Category", "Price", "Price 30d", "Price 90d", "Price trend", "FDV",
+               "Revenue (annualised)", "Revenue 30d", "Revenue trend", "Holder revenue (annualised)",
+               "Holder value yield", "Dilution % of market cap", "Net holder yield", "FDV ÷ revenue",
+               "Free-float market cap ÷ holder revenue", "Data", "Updated")
+PROVISIONAL_LABEL = "Not yet frozen: provisional, not counted in the frozen projects above"
+S13_HEADS = {"revenue": "REVENUE Q0 ($) — S13", "holder_revenue": "HOLDER REVENUE Q0 ($) — S13", "fees": "FEES Q0 ($) — S13"}
+_Q0_DAYS = "Q0: days of the 90 the series existed for"
+
+
+def _copy_cell(src, dst) -> None:
+    """Value or formula, number format, font, fill, alignment and comment of one cell onto another."""
+    dst.value, dst.number_format = src.value, src.number_format
+    dst.font, dst.fill, dst.alignment = copy(src.font), copy(src.fill), copy(src.alignment)
+    if src.comment is not None:
+        dst.comment = _comment(src.comment.text, src.comment.width, src.comment.height)
+
+
+_STATUS_SUFFIX = re.compile(r'^(?P<head>.*;)(?P<zero>[^;"]*)" — (?P<label>[^"]+)"$')
+
+
+def _status_to_note(cell) -> None:
+    """A front-page number whose format carries a status beside a zero ('0.0% — halted since 2026-05-11') shows the
+    short number; the status moves to the first line of its hover note. The value is unchanged. The detail pages keep
+    the words beside the number."""
+    m = _STATUS_SUFFIX.match(str(cell.number_format or ""))
+    if not m:
+        return
+    cell.number_format = m.group("head") + m.group("zero")
+    lead = f"Status: {m.group('label')}."
+    old = cell.comment.text if cell.comment is not None else ""
+    cell.comment = _comment(f"{lead}\n\n{old}" if old else lead)
+
+
+def _move_summary(legacy: Sheet, C: dict, cmp_sh: Sheet, ctx) -> dict:
+    """Every old Summary column that leaves the front page, moved whole into a collapsed group on Compare (closed by
+    default). Returns {summary key: the Compare column}. A headline read on the scratch sheet follows its cell."""
+    lws, cws = legacy.ws, cmp_sh.ws
+    lrow = {lws.cell(r, 1).value: r for r in legacy.value_rows}
+    crow = {cws.cell(r, 1).value: r for r in cmp_sh.value_rows}
+    have = {c.header for c in cmp_sh.cols}
+    moved = {}
+    for k, old in C.items():
+        if k in ("project", "token") or k in ALL_KEEP:
+            continue
+        header = old.header + (MOVED_SUFFIX if old.header in have else "")
+        col = Col(header, old.definition, old.fmt, MOVED_BLOCK, old.source, 1, old.width, audit=old.audit,
+                  family=old.family, is_text=old.is_text, max_len=MAX_HEADER + len(MOVED_SUFFIX))
+        cmp_sh.cols.append(col)
+        moved[k] = col
+    write_headers(cmp_sh)
+    for k, col in moved.items():
+        ci, li = _idx(cmp_sh, col), _idx(legacy, C[k])
+        for name, r in crow.items():
+            if name in lrow:
+                _copy_cell(lws.cell(lrow[name], li), cws.cell(r, ci))
+                _cell_count(cmp_sh, cws.cell(r, ci).value, 1)
+        if k in ("growth", "price") and crow:
+            code_style(cws, f"{col.letter}{min(crow.values())}:{col.letter}{max(crow.values())}")
+    cws.sheet_properties.outlinePr.summaryRight = False
+    return moved
+
+
+def _relocate_headlines(legacy: Sheet, C: dict, where: dict) -> None:
+    """A headline recorded on the scratch Summary is read at the cell it moved to. `where` = {summary key: (tab, Sheet,
+    Col)}."""
+    names = {r: legacy.ws.cell(r, 1).value for r in legacy.value_rows}
+    by_letter = {col.letter: k for k, col in C.items()}
+    for key, (s, cell) in list(HEADLINE_LOCATIONS.items()):
+        if s != LEGACY_SUMMARY:
+            continue
+        m = re.match(r"([A-Z]+)(\d+)$", cell)
+        k, name = by_letter.get(m.group(1)), names.get(int(m.group(2)))
+        dest = where.get(k)
+        row = None
+        if dest is not None:
+            tab, sh, col = dest
+            row = next((r for r in sh.value_rows if sh.ws.cell(r, 1).value == name), None)
+        if dest is None or row is None:
+            del HEADLINE_LOCATIONS[key]                    # read on the audit file
+        else:
+            HEADLINE_LOCATIONS[key] = (tab, f"{col.letter}{row}")
+
+
+def s13_annualised(ctx, name: str, role: str) -> dict:
+    """An S13 revenue line a year (Jake 2026-12-09, A6: the front pages read the S13 lines only). The CP cell's 90-day
+    figure x 365 / the days of the 90 its series covers (the audit Data row of the line's own series). Returns
+    {"value", "src", "q0", "days", "metric", "why"}; value None where the line holds no number or its covered days are
+    not known. Nothing is estimated."""
+    src = ctx.A.cell(CP_TAB, S13_HEADS[role], name)
+    metric = ctx.bw.s13_metric(name, role)
+    out = {"value": None, "src": src, "q0": None, "days": None, "metric": metric, "why": ""}
+    if src is None or src.num is None:
+        out["why"] = "the line holds no number"
+        return out
+    days = ctx.A.data_field(f"{name}|{metric}", _Q0_DAYS) if metric else None
+    out["q0"] = src.num
+    if not isinstance(days, (int, float)) or days <= 0:
+        out["why"] = "the days its series covers in the last 90 are not known, so it is not annualised"
+        return out
+    out["days"], out["value"] = float(days), src.num * 365 / float(days)
+    return out
+
+
+def weekly_points(s: pd.Series, asof, kind: str, n: int = 13) -> list:
+    """The last `n` weekly points of a stored daily series, oldest first, for the trend line. A stock: the value on each
+    week's last day (the last day held in that week). A flow: each complete week's sum. A week with a day missing (flow)
+    or no day held (stock) is None: it is skipped, never filled."""
+    s = s[s.index <= pd.Timestamp(asof).normalize()]
+    if s.empty:
+        return []
+    end = s.index.max()
+    out = []
+    for k in range(n - 1, -1, -1):
+        hi = end - pd.Timedelta(days=7 * k)
+        lo = hi - pd.Timedelta(days=6)
+        w = s[(s.index >= lo) & (s.index <= hi)]
+        if kind == "flow":
+            out.append(float(w.sum()) if len(w) == 7 else None)
+        else:
+            out.append(float(w.iloc[-1]) if len(w) else None)
+    return out
+
+
+def fixed_change(ctx, name: str, metric: str, kind: str, days: int) -> tuple:
+    """(the fixed `days`-day change of a stored series, how it was formed) or (None, why not). A stock: the last day held
+    against the day `days` earlier. A flow: the last `days` days against the `days` before, every day held; a series
+    published once a month reads its latest complete month against the month before (the 30-day change only)."""
+    s = _series(ctx.groups, name, metric)
+    if s.empty:
+        return None, "no daily series is held"
+    if kind == "stock":
+        ex = (getattr(ctx.bw, "BAD_PRINTS", {}) or {}).get((name, metric), ())
+        return price_change(s, days, ctx.asof, excluded=ex)
+    if ctx.config.series_granularity(name, metric) == "monthly":
+        if days != 30:
+            return None, "a monthly series has no 90-day windows of daily rows"
+        m = s.groupby(s.index.to_period("M")).sum()
+        last = ctx.bw._published_last(m.set_axis(m.index.to_timestamp()), ctx.asof)
+        cur, prev = m.get(last), m.get(last - 1)
+        if cur is None or prev is None or not prev:
+            return None, f"no pair of complete published months ({last - 1}, {last})"
+        return float(cur) / float(prev) - 1, f"the month {last} against {last - 1} (a monthly series)"
+    return revenue_growth(s, days, ctx.asof)
+
+
+def _all_cols() -> dict:
+    d = {
+        "project": ("Project", "The project.", FMT_TOK, "", "", 16),
+        "token": ("Token", "The token's symbol.", FMT_TOK, "", "", 10.5),
+        "cat": ("Category", "How value reaches the token today: Chains, Networks, Pays holders or Burns tokens. Each "
+                "has its own page.", TEXT_FMT, "", "", 13),
+        "price": ("Price", "The token's price on the last day held.", FMT_PRICE, "Price", "Master, Price — spot ($)", 10),
+        "p30": ("Price 30d", "Price on the last day held against the price 30 days earlier.", FMT_PCT, "Price",
+                "computed here from the stored daily price", 9),
+        "p90": ("Price 90d", "Price on the last day held against the price 90 days earlier.", FMT_PCT, "Price",
+                "computed here from the stored daily price", 9),
+        "ptrend": ("Price trend", "The last 13 weeks of the price, one block a week.", TEXT_FMT, "Price",
+                   "computed here from the stored daily price", 15),
+        "fdv": ("FDV", "Fully diluted value: price × the total supply.", FMT_USD, "Size", "Master, FDV ($)", 11),
+        "rev": ("Revenue (annualised)", "Revenue a year: fees minus the cost of delivering them, over the last 90 "
+                "days, scaled to a year by the days the series covers. The revenue line every project is compared "
+                "on.", FMT_USD, "Business", "CP Comparability, REVENUE Q0 ($) — S13 line 2", 12),
+        "r30": ("Revenue 30d", "Revenue over the last 30 days against the 30 days before. Every day of both windows "
+                "must be held.", FMT_PCT, "Business", "computed here from the stored daily revenue", 9),
+        "rtrend": ("Revenue trend", "The last 13 complete weeks of revenue, one block a week.", TEXT_FMT, "Business",
+                   "computed here from the stored daily revenue", 15),
+        "hrev": ("Holder revenue (annualised)", "The part of revenue that reaches token holders a year: burns, "
+                 "buybacks and payments to stakers, over the last 90 days, scaled to a year.", FMT_USD, "Holders",
+                 "CP Comparability, HOLDER REVENUE Q0 ($) — S13 line 3", 13),
+        "hvy": ("Holder value yield", "What holders receive a year as a share of the market cap.", FMT_PCT, "Holders",
+                "CP Comparability, HOLDER VALUE YIELD", 10),
+        "dil_mc": ("Dilution % of market cap", "New supply a year, at each day's price, as a share of the market "
+                   "cap.", FMT_PCT, "Holders", "CP Comparability, DILUTION, % OF MARKET CAP", 11),
+        "nhy": ("Net holder yield", "Holder value yield minus dilution. Above zero the token pays holders more than it "
+                "dilutes them.", FMT_PCT, "Holders", "CP Comparability, NET HOLDER YIELD", 10),
+        "fdv_rev": ("FDV ÷ revenue", "FDV divided by revenue (annualised). Lower is cheaper.", FMT_X, COMPUTED_HERE,
+                    "computed here from this row's FDV and Revenue (annualised)", 10),
+        "ff_hrev": ("Free-float market cap ÷ holder revenue", "The free float at today's price, divided by holder "
+                    "revenue (annualised). Lower is cheaper.", FMT_X, COMPUTED_HERE,
+                    "computed here from CP's free float, Master's price and this row's holder revenue", 14),
+        "data": ("Data", "How much of this row rests on sound numbers: Good, OK or Thin. 'lumpy' means a number is "
+                 "sound but arrives in a few large payments.", TEXT_FMT, "Quality", "computed here", 12),
+        "updated": ("Updated", "The oldest last day held among the series behind this row's headline numbers.",
+                    "yyyy-mm-dd", "Quality", "computed here from the audit file's Data tab", 11),
+    }
+    out = {k: Col(v[0], v[1], v[2], v[3], v[4], 0, v[5], max_len=40) for k, v in d.items()}
+    assert tuple(c.header for c in out.values()) == ALL_HEADERS
+    for k in ("cat", "ptrend", "rtrend", "data"):
+        out[k].is_text = True
+    out["fdv"].audit = SUMMARY_SOURCES["fdv"]
+    out["hvy"].audit, out["hvy"].family = SUMMARY_SOURCES["hvy"], "buyback"
+    out["dil_mc"].audit, out["nhy"].audit = SUMMARY_SOURCES["dil_mc"], SUMMARY_SOURCES["nhy"]
+    return out
+
+
+def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> dict:
+    """B4: one sortable table, an autofilter over the frozen projects, Jake's 19 columns in his order. Projects not yet
+    frozen follow below a divider (as the old Leaderboard listed them), outside the filter."""
+    import reader_labels                                   # noqa: PLC0415
+    import reader_theme as T                               # noqa: PLC0415
+    ws, A, data, config = sh.ws, ctx.A, ctx.data, ctx.config
+    N = _all_cols()
+    sh.cols = list(N.values())
+    ws.cell(1, 1, "All projects").font = F_TITLE
+    ws.cell(2, 1, f"As of {ctx.asof.date()}. One row per project. Sort or filter on any column. Changes are fixed 30- "
+            "and 90-day changes. Hover a header for what it means, a cell for where it comes from.").font = F_SUB
+    write_headers(sh)
+    lrow = {legacy.ws.cell(r, 1).value: r for r in legacy.value_rows}
+    frozen = set(getattr(config, "FROZEN_PROJECTS", {}) or {})
+    fdv_of = {p["name"]: (A.cell(*SUMMARY_SOURCES["fdv"], p["name"]) or Src("", "")).num for p in ctx.projects}
+    order = sorted(ctx.projects, key=lambda p: (-(fdv_of[p["name"]] or -1), p["name"]))
+    main = [p for p in order if p["name"] in frozen] or order
+    rest = [p for p in order if p not in main]
+
+    def line(row: int, p: dict) -> None:
+        name = p["name"]
+        sh.value_rows.append(row)
+        put_text(sh, row, N["project"], name, parked_reason(name), bold=True)
+        put_text(sh, row, N["token"], p.get("symbol") or "—")
+        put_text(sh, row, N["cat"], CATEGORY.get(_primary(p), "—"))
+        psrc = A.cell("Master", "Price — spot ($)", name)
+        put_src(sh, data, row, N["price"], p, psrc)
+        for k, days in (("p30", 30), ("p90", 90)):
+            v, how = fixed_change(ctx, name, "price_usd", "stock", days)
+            if v is None:
+                put_dash(sh, row, N[k], f"No {days}-day price change: {how}. Nothing is estimated.\n\nWorking: "
+                         f"computed here from the stored daily price, audit file, Data {name}|price_usd.")
+            else:
+                put_number(sh, data, row, N[k], name, f"all|{k}", v, None, f"Price change over {days} days, {how}."
+                           f"\n\nWorking: computed here from the stored daily price, audit file, Data {name}|price_usd.")
+        _trend_cell(sh, row, N["ptrend"], weekly_points(_series(ctx.groups, name, "price_usd"), ctx.asof, "stock"),
+                    "price", T)
+        # the four columns that stay: the old Summary's own cells, moved whole
+        for k in ALL_KEEP:
+            _copy_cell(legacy.ws.cell(lrow[name], _idx(legacy, C[k])), ws.cell(row, _idx(sh, N[k])))
+            _status_to_note(ws.cell(row, _idx(sh, N[k])))
+            _cell_count(sh, ws.cell(row, _idx(sh, N[k])).value, 1)
+        ann = {}
+        for k, role, label in (("rev", "revenue", "Revenue"), ("hrev", "holder_revenue", "Holder revenue")):
+            a = ann[k] = s13_annualised(ctx, name, role)
+            src = a["src"]
+            if a["value"] is not None:
+                rq = data.put(name, f"all|{k}|q0", a["q0"])
+                rd = data.put(name, f"all|{k}|days", a["days"])
+                data.put(name, f"all|{k}|ann", a["value"])
+                put_formula(sh, row, N[k], f"={rq}*365/{rd}", src.fill,
+                            f"{label} over the last 90 days {a['q0']:,.0f} × 365 ÷ {int(a['days'])} covered days."
+                            + (f"\n\n{plain(src.comment)}" if src.comment else "")
+                            + f"\n\nWorking: {src.where}; Data {name}|{a['metric']}.")
+            elif src is not None and src.num is not None:
+                put_code(sh, row, N[k], "n/a", f"{label} over the last 90 days is {src.num:,.0f}, but {a['why']}."
+                         f"\n\nWorking: {src.where}.")
+            else:
+                put_src(sh, data, row, N[k], p, src)
+        rmetric = ann["rev"]["metric"]
+        if rmetric:
+            v, how = fixed_change(ctx, name, rmetric, "flow", 30)
+        else:
+            v, how = None, "the revenue line holds no series"
+        if v is None:
+            put_dash(sh, row, N["r30"], f"No 30-day revenue change: {how}. Nothing is estimated.\n\nWorking: "
+                     f"computed here from the stored daily revenue" + (f", audit file, Data {name}|{rmetric}."
+                                                                      if rmetric else "."))
+        else:
+            put_number(sh, data, row, N["r30"], name, "all|r30", v, None, f"Revenue over the last 30 days against the "
+                       f"30 before, {how}.\n\nWorking: computed here from the stored daily revenue, audit file, Data "
+                       f"{name}|{rmetric}.")
+        _trend_cell(sh, row, N["rtrend"], weekly_points(_series(ctx.groups, name, rmetric), ctx.asof, "flow")
+                    if rmetric else [], "revenue", T)
+        # the two ratios, computed here from the row's own cells: no tint
+        fdv = fdv_of[name]
+        fL, rL, hL = N["fdv"].letter, N["rev"].letter, N["hrev"].letter
+        if fdv and ann["rev"]["value"]:
+            put_formula(sh, row, N["fdv_rev"], f"={fL}{row}/{rL}{row}", None, "FDV ÷ revenue (annualised), both on "
+                        "this row.\n\nWorking: computed here from this row's FDV and Revenue (annualised).")
+        else:
+            put_code(sh, row, N["fdv_rev"], "n/a", "No ratio: " + ("revenue (annualised) holds no number above zero"
+                     if fdv else "FDV holds no number") + " on this row.\n\nWorking: computed here from this row's "
+                     "FDV and Revenue (annualised).")
+        ff = A.cell(*SUMMARY_SOURCES["float"], name)
+        if ff is not None and ff.num and psrc is not None and psrc.num and ann["hrev"]["value"]:
+            rf, rp = data.put(name, "all|float", ff.num), data.put(name, "all|price", psrc.num)
+            put_formula(sh, row, N["ff_hrev"], f"={rf}*{rp}/{hL}{row}", None,
+                        f"Free float {ff.num:,.0f} tokens × price {psrc.num:,.4g} ÷ holder revenue (annualised) on "
+                        f"this row.\n\nWorking: computed here from {ff.where}, {psrc.where} and this row's holder "
+                        "revenue.")
+        else:
+            miss = ("holder revenue (annualised) holds no number above zero" if (ff is not None and ff.num and psrc
+                    is not None and psrc.num) else "the free float or the price holds no number")
+            put_code(sh, row, N["ff_hrev"], "n/a", f"No ratio: {miss}.\n\nWorking: computed here from CP's free "
+                     "float, Master's price and this row's holder revenue.")
+        lab = reader_labels.data_label(ctx, name)
+        put_text(sh, row, N["data"], lab["label"] + "".join(f" · {t}" for t in lab["tags"]),
+                 reader_labels.label_note(lab))
+        ws.cell(row, _idx(sh, N["data"])).alignment = Alignment(horizontal="center")
+        uc = ws.cell(row, _idx(sh, N["updated"]))
+        if lab["updated"] is not None:
+            uc.value, uc.number_format, uc.font = lab["updated"], "yyyy-mm-dd", F_BODY
+            uc.alignment = Alignment(horizontal="center")
+            uc.comment = _comment("The oldest last day held among the series behind this row's headline numbers: "
+                                  + reader_labels.updated_note(lab) + "\n\nWorking: audit file, Data tab, Latest date.")
+            sh.texts += 1
+        else:
+            put_code(sh, row, N["updated"], "n/a", "No series behind this row's headline numbers is held.")
+        if parked_reason(name):
+            grey_row(sh, row)
+
+    row = 5
+    for p in main:
+        line(row, p)
+        row += 1
+    last_main = row - 1
+    if rest:
+        row += 1
+        g = ws.cell(row, 1, PROVISIONAL_LABEL + f" ({len(rest)} projects; open the group at the left to see them)")
+        g.font = F_BOLD
+        row += 1
+        for p in rest:
+            line(row, p)
+            ws.row_dimensions[row].outlineLevel = 1      # Jake asked for 20 rows: the rest are kept, in a closed group
+            ws.row_dimensions[row].hidden = True
+            row += 1
+        ws.sheet_properties.outlinePr.summaryBelow = False  # the divider above is the group's summary row
+    ws.auto_filter.ref = f"A4:{sh.cols[-1].letter}{max(last_main, 5)}"
+    ws.freeze_panes = "C5"
+    return N
+
+
+def _trend_cell(sh: Sheet, row: int, col, points: list, label: str, T) -> None:
+    """The 13-point weekly trend line as block characters, mint when the period is up and red when down. Fewer than two
+    points held: n/a, never a drawn guess."""
+    text, colour = T.spark(points)
+    held = sum(1 for v in points if v is not None)
+    if not text:
+        put_dash(sh, row, col, f"No trend line: fewer than two weekly points of {label} are held.")
+        return
+    put_text(sh, row, col, text, f"The last {held} weekly points of {label}, oldest on the left. Each block is one "
+             "week, scaled between the lowest and the highest of the period.\n\nWorking: computed here from the "
+             "stored daily series.")
+    c = sh.ws.cell(row, _idx(sh, col))
+    c.font = Font(name=FONT, size=10, color=colour)
 
 
 # ---------------------------------------------------------------------------------------------- archetype tabs
@@ -2640,7 +3037,7 @@ def _key_quarter_until(said: str, why: str, i: int, pdays: int) -> tuple:
 
 def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     A, data, config = ctx.A, ctx.data, ctx.config
-    ws, tab = sh.ws, spec.tab
+    ws, tab, rtab = sh.ws, AUDIT_TAB[spec.tab], spec.tab       # R45: the audit sheet, the reader tab
     pmap = {p["name"]: p for p in ctx.projects}
     names = [n for n in A.rows(tab) if n in pmap] if tab in A.wb.sheetnames else []
     if not names:
@@ -2812,7 +3209,7 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     # P3-6: a column that belongs to one project's mechanism is written exactly as before (the same writers, in the same
     # order, so `_data` and every formula are unchanged) but placed at the right of the tab, then lifted out to the
     # Project notes tab (_lift_notes) — the columns that stay keep their letters
-    moved = _note_cols(tab, cols, how)
+    moved = _note_cols(rtab, cols, how)
     moved_ids = {id(c) for c, _o in moved}
     sh.cols = [c for c in cols if id(c) not in moved_ids] + [c for c, _o in moved]
     ws.cell(1, 1, spec.title).font = F_TITLE
@@ -2869,7 +3266,7 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
             if j == 2 and kind == "audit" and zkey is not None:
                 # R24 gate fix: a declared zero new supply — the rank key cell reads what the rank is formed on (net
                 # holder yield, labelled, as on Summary), never the empty ratio column's "by design"
-                ctx.record(zkey[2], tab, put_src(sh, data, row, col, p, zkey[2], extra=zkey[3] + "."), name)
+                ctx.record(zkey[2], rtab, put_src(sh, data, row, col, p, zkey[2], extra=zkey[3] + "."), name)
                 continue
             if kind == "keytraj" and zkey is not None:
                 if h[2] == 0:
@@ -2882,7 +3279,7 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
                 src = A.at(tab, r_a, h[1]) if h[1] else None
                 extra = _premint_note(p, src) if src is not None and "ISSUANCE − BURN" in src.header.upper() else ""
                 cell = put_src(sh, data, row, col, p, src, extra=extra)
-                ctx.record(src, tab, cell, name)
+                ctx.record(src, rtab, cell, name)
             elif kind == "six":
                 iv, ihow = interim_key(ctx.groups, name)
                 if iv is not None:
@@ -2901,7 +3298,7 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
                     f"INTERIM — not the rank key and not ranked. {held} of {len(names)} projects on this tab hold the "
                     f"rank key ({spec.key_header.lower()}) on this build; this column is shown until more do. The rank "
                     "key changes only on Jake's go-ahead."))
-                ctx.record(src, tab, cell, name)
+                ctx.record(src, rtab, cell, name)
             elif kind == "a1key":
                 v, why = settlement_key(ctx.groups, name)
                 if v is not None:
@@ -2943,13 +3340,13 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
             elif kind == "dilution":
                 use = h[2] if (name in config.CURRENT_EMISSION_RATE and h[2]) else h[1]
                 src = A.at(tab, r_a, use) if use else None
-                ctx.record(src, tab, put_src(sh, data, row, col, p, src), name)
+                ctx.record(src, rtab, put_src(sh, data, row, col, p, src), name)
             elif kind == "other":
                 src = A.cell(h[1][0], h[1][1], name)
                 cell = put_src(sh, data, row, col, p, src,
                                extra=_payout_note(p, src, A.cell(CP_TAB, "Payout ratio — gross", name))
                                if col.header == "Payout ratio" else "")
-                ctx.record(src, tab, cell, name)
+                ctx.record(src, rtab, cell, name)
             elif kind == "issuance":
                 # PR1.S9 (Jake 2026-11-05, U2: Uniswap read 0 here while its key divides by a 17.30M release): the
                 # series the key divides by (config.crossover_issuance_metric)
@@ -3026,7 +3423,7 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
             status_label_cells(sh, srow, cols[2], cols[3], sname, spec.arch)
     kept = len(sh.cols) - len(moved)
     if moved:
-        _lift_notes(sh, ctx, tab, moved, kept, set(trend_cols), set(period_cols))
+        _lift_notes(sh, ctx, rtab, moved, kept, set(trend_cols), set(period_cols))
     last = 4 + len(order)
     for c in sorted(c for c in set(trend_cols) if c <= kept):
         L = get_column_letter(c)
@@ -3218,8 +3615,10 @@ def _write_comparison(sh: Sheet, ctx: Ctx, keys: dict) -> None:
     sh.cols = cols
     ws.cell(1, 1, "Comparison — every project on one row, on figures that mean the same for each, sorted by net holder "
             "yield").font = F_TITLE
-    ws.cell(2, 1, "Only like-for-like figures. Parked projects are shown greyed at the bottom. Hover a header for its "
-            "definition, a cell for its source.").font = F_SUB
+    _selector(ws)                                          # R45: the period picker lives here (a detail page)
+    ws.cell(2, 6, "Only like-for-like figures. Parked projects are shown greyed at the bottom. Hover a header for its "
+            "definition, a cell for its source. The columns moved from the old Summary are in the closed group on the "
+            "right: click + above the columns.").font = F_SUB
     write_headers(sh)
     nhy = {p["name"]: (A.cell(CP_TAB, "NET HOLDER YIELD", p["name"]) or Src("", "")).num for p in ctx.projects}
     live = [p for p in ctx.projects if not parked_reason(p["name"])]
@@ -3237,7 +3636,7 @@ def _write_comparison(sh: Sheet, ctx: Ctx, keys: dict) -> None:
             if isinstance(src, tuple):
                 s = A.cell(src[0], src[1], name)
                 extra = _payout_note(p, s, A.cell(CP_TAB, "Payout ratio — gross", name)) if k == "payout" else \
-                    subsidy_vs_key_note(ctx.config, name, s, A.cell(A2_TAB, A2_KEY_HEAD, name)) if k == "subsidy" else ""
+                    subsidy_vs_key_note(ctx.config, name, s, A.cell(AUDIT_A2, A2_KEY_HEAD, name)) if k == "subsidy" else ""
                 cell = put_src(sh, data, row, col, p, s, extra=extra)
                 ctx.record(s, COMPARISON, cell, name)
             elif src == "@rev_mcap":
@@ -3659,7 +4058,7 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
     dws = data.ws
     start = max(len(data.rows) + 4, 60)
     notes = {}
-    ws.cell(1, 1, "Charts — every chart reads the hidden _data sheet and recalculates with the file").font = F_TITLE
+    ws.cell(1, 1, "Charts").font = F_TITLE
     ws.cell(2, 1, "Parked projects are left out of every chart and listed under it. Values are as of "
             f"{ctx.asof.date()}.").font = F_SUB
     parked = sorted(p["name"] for p in ctx.projects if parked_reason(p["name"]))
@@ -3692,8 +4091,8 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
              + ("no measured key" if keys[p['name']][1] is None else "shown in panel 1b") + ")"
              for p in live if keys[p["name"]][0] == 1]
     bar = BarChart()
-    bar.type, bar.title = "col", "1. Archetype key against the 1.0x crossover (A2–A4)"
-    bar.y_axis.title, bar.x_axis.title = "key (x)", "project, grouped by archetype"
+    bar.type, bar.title = "col", "1. Category key against the 1.0x line (A2 to A4)"
+    bar.y_axis.title, bar.x_axis.title = "key (x)", "project, by category"
     if rows1:
         bar.add_data(Reference(dws, min_col=2, min_row=r1 - 1, max_row=r1 + len(rows1) - 1), titles_from_data=True)
         bar.set_categories(Reference(dws, min_col=1, min_row=r1, max_row=r1 + len(rows1) - 1))
@@ -3823,13 +4222,67 @@ def _name_labels(DataLabelList):
 
 
 # ---------------------------------------------------------------------------------------------- Definitions, About
-def _write_definitions(ws, sheets: dict) -> None:
-    ws.cell(1, 1, "Definitions — every reader column").font = F_TITLE
-    heads = ("Tab", "Column", "Header", "Definition", "Format", "Source")
-    for i, h in enumerate(heads, start=1):
+GLOSSARY_TERMS = (
+    ("Price", "The token's price on the last day held."),
+    ("Market cap", "Price times the tokens in circulation."),
+    ("FDV", "Fully diluted value: price times every token that will ever exist."),
+    ("Circulating supply", "The tokens that exist and are not locked away by the project itself."),
+    ("Free float", "The circulating tokens that are not staked or locked, so they can be sold today."),
+    ("Free-float market cap", "Price times the free float."),
+    ("Fees", "Everything users pay to use the protocol."),
+    ("Revenue", "The part of fees the protocol keeps after paying those who deliver the service."),
+    ("Revenue (annualised)", "Revenue over the last 90 days, scaled to a year by the days the series covers."),
+    ("Holder revenue", "The part of revenue that reaches token holders through burns, buybacks or payments to stakers."),
+    ("Holder value yield", "What holders receive in a year as a share of the market cap."),
+    ("Dilution", "New tokens reaching the market in a year from emissions and unlocks."),
+    ("Dilution % of market cap", "The value of a year's new tokens as a share of the market cap."),
+    ("Net holder yield", "Holder value yield minus dilution, so above zero holders are paid more than they are diluted."),
+    ("Payout ratio", "The share of revenue that is sent to holders."),
+    ("FDV ÷ revenue", "How many years of today's revenue the fully diluted value equals, so lower is cheaper."),
+    ("Free-float market cap ÷ holder revenue", "How many years of today's holder revenue the free float is priced "
+     "at, so lower is cheaper."),
+    ("Buyback", "The protocol buys its own token on the market with revenue."),
+    ("Burn", "Tokens destroyed for good, which lowers the supply."),
+    ("Emissions", "New tokens the protocol creates and hands out, mostly as rewards."),
+    ("Unlocks", "Tokens that were locked for the team or investors and become sellable."),
+    ("Lock rate", "The share of circulating tokens that holders have staked or locked."),
+    ("Category", "How value reaches the token: Chains, Networks, Pays holders or Burns tokens."),
+    ("Category key", "The one number each category is ranked by, where higher is better."),
+    ("Data label", "Good, OK or Thin: how many of a row's headline numbers are sound."),
+    ("lumpy", "The number is sound, but it arrives in a few large payments instead of a steady flow."),
+    ("Updated", "The oldest last day held among the series behind a row's headline numbers."),
+    ("Trend", "Thirteen small blocks, one a week, showing the direction of the last quarter."),
+    ("waiting on data", "A rule held the number back until a missing or stale input is read again."),
+    ("computed here", "Worked out on the page from other cells, so it carries no tint of its own."),
+)
+
+
+def _write_definitions(ws, sheets: dict, more: list | None = None) -> None:
+    """R45 B8: the Glossary. The front-page terms first, one sentence each; then every reader column's full
+    definition (the old Definitions tab, whole); then the codes, the revenue lines and the longer rules (`more`:
+    the lines that left Start here)."""
+    ws.cell(1, 1, "Glossary").font = F_TITLE
+    ws.cell(2, 1, "The front-page terms first, one sentence each. Every column's full definition follows below.").font = \
+        F_SUB
+    for i, h in ((1, "Front-page term"), (4, "What it means")):
         c = ws.cell(3, i, h)
         c.font, c.fill = F_HEAD, FILL_HEAD
+    for i in (2, 3, 5, 6):
+        ws.cell(3, i).fill = FILL_HEAD
     r = 4
+    for term, meaning in GLOSSARY_TERMS:
+        ws.cell(r, 1, term).font = F_BOLD
+        c = ws.cell(r, 4, meaning)
+        c.font, c.alignment = F_BODY, Alignment(wrap_text=True, vertical="top")
+        r += 1
+    r += 1
+    ws.cell(r, 1, "Every reader column").font = F_BOLD
+    r += 1
+    heads = ("Tab", "Column", "Header", "Definition", "Format", "Source")
+    for i, h in enumerate(heads, start=1):
+        c = ws.cell(r, i, h)
+        c.font, c.fill = F_HEAD, FILL_HEAD
+    r += 1
     seen = set()
     for name, sh in sheets.items():
         for col in sh.cols:
@@ -3877,7 +4330,14 @@ def _write_definitions(ws, sheets: dict) -> None:
         c = ws.cell(r, 1, code)
         c.font = Font(name=FONT, size=10, italic=True, color=CODES[code])
         ws.cell(r, 3, why).font = F_BODY
-    _write_revenue_line_defs(ws, r + 2)
+    r = _write_revenue_line_defs(ws, r + 2)
+    if more:
+        r += 2
+        ws.cell(r, 1, "The rules behind the categories and the cells").font = F_BOLD
+        for text in more:
+            r += 1
+            c = ws.cell(r, 3, text)
+            c.font, c.alignment = F_BODY, Alignment(wrap_text=True, vertical="top")
 
 
 def _write_revenue_line_defs(ws, r: int) -> int:
@@ -3911,88 +4371,104 @@ def _write_revenue_line_defs(ws, r: int) -> int:
     return r
 
 
-def _write_about(ws, asof, sheets: dict, projects: list) -> None:
+CATEGORY_LINES = (
+    (A1_TAB, "the token is the chain's own money. Ranked by settlement per token, 1-year change."),
+    (A2_TAB, "the token pays the suppliers of a service. Ranked by customer revenue ÷ emissions."),
+    (A3_TAB, "a documented programme sends revenue to holders. Ranked by revenue to holders ÷ new supply."),
+    (A4_TAB, "tokens are destroyed for good. Ranked by burn ÷ issuance."),
+)
+
+
+def about_more() -> list:
+    """The longer rules that stood on the old About tab. R45 B8 moves them to the end of the Glossary, whole."""
     import config                                          # noqa: PLC0415
-    parked = [f"{p['name']} — {parked_reason(p['name'])}" for p in projects if parked_reason(p["name"])]
-    tab_lines = {
-        SUMMARY: "every project on one row, grouped by its primary archetype and ranked by that archetype's key; the "
-                 "period selector is in B2.",
-        A1_TAB: "the infrastructure chains: settlement and fees against issuance, NRR, yields.",
-        A2_TAB: "the coordination networks: customer revenue against the emissions that pay suppliers (network "
-                "economics, not holder value), supply units, dilution.",
-        A3_TAB: "A3 Revenue to holders: revenue sent to holders against the value of new supply, valuation, payout "
-                "(the sheet keeps its title).",
-        A4_TAB: "the permanent-burn tokens: burn against issuance (or against release for a pre-minted supply).",
-        COMPARISON: "every project on the figures that mean the same for each, sorted by net holder yield.",
-        BUSINESS: "fees, revenue, TVL and each project's own unit of demand, with growth over the selected period.",
-        NOTES: "the columns that belong to one project's own mechanism (Chainlink's revenue split, Aethir's reward "
-               "split, vePENDLE, Umbrella, the Sky Savings Rate …), one block per project, each cell as it was on its "
-               "archetype tab.",
-        CHARTS: "four charts on the same numbers: the keys against 1.0x, holder value against dilution, revenue "
-                "against market cap, net supply change.",
-        DEFS: "every column's full definition and where its numbers come from.",
-    }
-    lines = [
-        ("Token metrics", F_TITLE),
-        (f"Data as of {pd.Timestamp(asof).date()}. Every figure is checked in {AUDIT_NAME}, built in the same run: it "
-         "holds every working column, the stored data, the checks and the run log.", F_BODY),
-        ("", F_BODY),
-        ("What this file measures", F_BOLD),
-        ("It measures whether a token's holders are paid by the business behind it, or diluted to keep it going. For "
-         "each project it sets what the business earns and returns to holders against the new tokens it hands out. A "
-         "token whose business returns more than it dilutes is building value for its holders; one that dilutes more "
-         "is spending them.", F_BODY),
-        ("", F_BODY),
-        ("The four archetypes, and the key each is ranked by (higher is better)", F_BOLD),
-        (config.ARCHETYPE_RULES[0], F_BODY),
-        *[(f"{d['name']} — {d['what']}. Key: {d['key']}"
-           + (f" — {d['key_reads']}" if d["key_reads"] != "holder value" else "") + ".", F_BODY)
+    return [
+        config.ARCHETYPE_RULES[0],
+        *[f"{d['name']} — {d['what']}. Key: {d['key']}"
+          + (f" — {d['key_reads']}" if d["key_reads"] != "holder value" else "") + "."
           for _a, d in sorted(config.ARCHETYPE_DEFINITIONS.items())],
-        ("A3 status labels: 'paused' (the programme is paused with stated intent to restart) and 'off' (the "
-         "mechanism is not switched on); the key reads 0 with the label beside it and beside the rank.", F_BODY),
-        (config.ARCHETYPE_RULES[1], F_BODY),
-        (config.ARCHETYPE_RULES[2], F_BODY),
-        ("On A1, '6 months on 6 (interim)' is a labelled, unranked figure for Near and Ethereum, shown only while "
-         "the chain's 1-year key cannot form. 'history filling - forms on <date>' (grey) marks a cell that is empty "
-         "only because history older than 12 months is still filling for a series that is still being read.", F_BODY),
-        ("", F_BODY),
-        ("How to read a cell", F_BOLD),
-        ("Fill is confidence: GREEN verified and usable · AMBER a real number with a caveat (hover it) · RED not usable "
-         "· no fill: computed here from the cells it names.", F_BODY),
-        ("A word in place of a number: n/a (no value), blocked (a rule refused it), not wired (no route yet), by design "
-         "(closed on purpose, or the column does not apply), parked (see below); 'unranked' in a rank column means no "
-         "measured key; 'secondary' in an archetype tab's rank column means the project is ranked under its primary "
-         "archetype (Summary and that tab show the same rank) and is shown there for comparison, below the ranked "
-         "projects. A missing figure is never shown as 0; a real 0 says why beside it.", F_BODY),
-        ("Comments: hover a header for its definition; hover a number for its source cell in the audit file.", F_BODY),
-        ("Formats: $m and $bn for dollars; % for shares and rates; 0.0x for ratios (1.0x is the crossover). 'Last 90 "
-         "days' is the trailing window to the as-of date.", F_BODY),
-        ("", F_BODY),
-        ("The period selector", F_BOLD),
-        ("Summary!B2 sets the period for every growth and price-change column on every tab: 1D, 7D, 30D, 90D, 6M, 1Y, "
-         "3Y or custom (the days in Summary!D2). A change needs every day of both windows; a shorter history reads "
-         "n/a with the reason in the comment.", F_BODY),
-        ("", F_BODY),
-        ("The tabs", F_BOLD),
+        "A3 status labels: 'paused' (the programme is paused with stated intent to restart) and 'off' (the "
+        "mechanism is not switched on); the key reads 0 with the label beside it and beside the rank.",
+        config.ARCHETYPE_RULES[1],
+        config.ARCHETYPE_RULES[2],
+        "On A1, '6 months on 6 (interim)' is a labelled, unranked figure for Near and Ethereum, shown only while "
+        "the chain's 1-year key cannot form. 'history filling - forms on <date>' (grey) marks a cell that is empty "
+        "only because history older than 12 months is still filling for a series that is still being read.",
+        "A word in place of a number: n/a (no value), blocked (a rule refused it), not wired (no route yet), by design "
+        "(closed on purpose, or the column does not apply), parked; 'unranked' in a rank column means no "
+        "measured key; 'secondary' in a category page's rank column means the project is ranked under its main "
+        "category and is shown there for comparison, below the ranked projects. A missing figure is never shown as "
+        "0; a real 0 says why beside it.",
+        "Formats: $m and $bn for dollars; % for shares and rates; 0.0x for ratios (1.0x is the crossover). 'Last 90 "
+        "days' is the trailing window to the as-of date.",
+        f"The period picker: {COMPARISON}!B2 sets the period for every growth and price-change column that says "
+        f"'selected period': 1D, 7D, 30D, 90D, 6M, 1Y, 3Y or custom (the days in {COMPARISON}!D2). A change needs "
+        "every day of both windows; a shorter history reads n/a with the reason in its note.",
     ]
-    for name, sh in sheets.items():
-        lines.append((f"{name} — {tab_lines.get(name, '')}", F_BODY))
-    lines.append((f"{CHARTS} — {tab_lines[CHARTS]}", F_BODY))
-    lines.append((f"{DEFS} — {tab_lines[DEFS]}", F_BODY))
-    lines += [
-        ("", F_BODY),
-        ("Parked projects", F_BOLD),
+
+
+def _freeze_lines(projects: list) -> list:
+    """The freeze dates and the provisional projects, which left the Leaderboard for this page (R45 B3):
+    reader_boards.provisional_lines. A build without that module says the same from config."""
+    from types import SimpleNamespace                      # noqa: PLC0415
+    import reader_boards                                   # noqa: PLC0415
+    return reader_boards.provisional_lines(SimpleNamespace(projects=projects))
+
+
+def _write_about(ws, asof, sheets: dict, projects: list) -> None:
+    """R45 B8: Start here, one screen. What the tracker measures, how to read a card, the tints, the Data label, the
+    four categories, then the freeze dates and the provisional projects (which left the Leaderboard). The coverage
+    counts follow below the first screen."""
+    import build_workbook as bw                            # noqa: PLC0415
+    parked = [f"{p['name']}: {parked_reason(p['name'])}" for p in projects if parked_reason(p["name"])]
+    lines = [
+        ("Start here", F_TITLE, None),
+        (f"Data as of {pd.Timestamp(asof).date()}. Every number is checked in the audit file, {AUDIT_NAME}, built in "
+         "the same run.", F_BODY, None),
+        ("", F_BODY, None),
+        ("What this tracker measures", F_BOLD, None),
+        ("It measures whether a token's holders are paid by the business behind it or diluted to keep it going. For "
+         "each project it sets what the business earns and sends to holders against the new tokens it hands out. A "
+         "token that returns more than it dilutes is building value for its holders, and one that dilutes more is "
+         "spending them.", F_BODY, None),
+        ("", F_BODY, None),
+        ("How to read a card", F_BOLD, None),
+        ("A card shows one number, its change over 30 and 90 days, and a trend line of the last 13 weeks. Green or "
+         "red text shows only whether a change is up or down. Hover a number for where it comes from.", F_BODY, None),
+        ("", F_BODY, None),
+        ("What the tints mean", F_BOLD, None),
+        ("Green tint: verified. The number is checked and usable.", F_BODY, bw.FILL_GREEN),
+        ("Amber tint: has a caveat. It is a real number with one qualification, and its note says which.", F_BODY,
+         bw.FILL_AMBER),
+        ("Red tint: not usable. Do not rely on this number.", F_BODY, bw.FILL_RED),
+        ("No tint: computed here, from other cells on the page.", F_BODY, None),
+        ("", F_BODY, None),
+        ("The Data label", F_BOLD, None),
+        ("Each row counts its headline numbers. Good means every one is sound, or all but one. OK means more than "
+         "half are. Thin means half or fewer are, or the category's key number is waiting on data. The tag 'lumpy' "
+         "means a number is sound but arrives in a few large payments. Updated is the oldest last day held among the "
+         "series behind the row.", F_BODY, None),
+        ("", F_BODY, None),
+        ("The four categories", F_BOLD, None),
+        *[(f"{tab}: {text}", F_BODY, None) for tab, text in CATEGORY_LINES],
+        ("", F_BODY, None),
+        ("Frozen and provisional projects", F_BOLD, None),
+        *[(t, F_BODY, None) for t in _freeze_lines(projects)],
+        ("", F_BODY, None),
+        ("Parked projects", F_BOLD, None),
         ("A parked project is shown greyed with its numbers, outside the ranks and the charts, until work on it "
-         "resumes.", F_BODY),
+         "resumes.", F_BODY, None),
     ]
-    lines += [(f"Parked: {x}", F_BODY) for x in parked] or [("No project is parked on this build.", F_BODY)]
-    for i, (t, f) in enumerate(lines, start=1):
+    lines += [(f"Parked: {x}", F_BODY, None) for x in parked] or [("No project is parked on this build.", F_BODY, None)]
+    for i, (t, f, fill) in enumerate(lines, start=1):
         c = ws.cell(i, 1, t)
         c.font = f
         c.alignment = Alignment(wrap_text=True, vertical="top")
+        if fill is not None:
+            c.fill = fill
     ws.column_dimensions["A"].width = 120
-    if SUMMARY in sheets:
-        _write_coverage(ws, len(lines) + 2, sheets[SUMMARY].ws)
+    if COMPARISON in sheets:
+        _write_coverage(ws, len(lines) + 2, sheets[COMPARISON])
 
 
 COVERAGE_CODES = (("blocked", "a rule refused the key: unequal coverage of its two legs, a stale input or a basis "
@@ -4022,51 +4498,60 @@ def _summary_sections(ws) -> list:
     return [tuple(x) for x in out if x[1]]
 
 
-def _write_coverage(ws, top: int, sws) -> None:
-    """P2c-8: the honest-coverage block — per archetype, how many projects are ranked, unranked (by the key's code) and
-    parked, as live formulas on the Summary tab. Its text is fixed; only its figures move."""
-    hdr = {sws.cell(4, c).value: c for c in range(1, sws.max_column + 1)}
-    kL, rL = get_column_letter(hdr["Archetype key"]), get_column_letter(hdr["Rank in archetype"])
-    ws.cell(top, 1, "Honest coverage — counted from the Summary tab (the figures follow the data)").font = F_BOLD
-    heads = ("Archetype", "Projects", "Ranked", "Unranked", "Parked") + tuple(f"Unranked: {c.rstrip('*')}" for c, _ in
-                                                                           COVERAGE_CODES)
+def _write_coverage(ws, top: int, cmp_sh) -> None:
+    """P2c-8: the honest-coverage block — per archetype, how many projects are ranked, unranked (by what the key cell
+    reads) and parked, as live formulas. R45: counted on Compare, where the rank and key columns now live, by the
+    project's primary archetype; the key-cell words are the reader's plain labels (reader_words)."""
+    import reader_words as W                               # noqa: PLC0415
+    hdr = {c.header: c.letter for c in cmp_sh.cols}
+    if not cmp_sh.value_rows or not {"Primary archetype", "Archetype key", "Rank in archetype"} <= set(hdr):
+        return
+    aL, kL, rL = hdr["Primary archetype"], hdr["Archetype key"], hdr["Rank in archetype"]
+    lo, hi = min(cmp_sh.value_rows), max(cmp_sh.value_rows)
+    rng = lambda L: f"{q(COMPARISON)}!${L}${lo}:${L}${hi}"                # noqa: E731
+    wild = {"history filling*": "history still loading*", "interim*": "6-month change, interim*"}
+    labels = [(wild.get(code) or W.relabel(code), why) for code, why in COVERAGE_CODES]
+    ws.cell(top, 1, "Coverage: counted from the Compare tab (the figures follow the data)").font = F_BOLD
+    heads = ("Category", "Projects", "Ranked", "Not ranked", "Parked") + tuple(f"Key reads: {lab.rstrip('*')}"
+                                                                               for lab, _ in labels)
     for j, h in enumerate(heads, start=1):
         c = ws.cell(top + 1, j, h)
         c.font, c.fill = F_HEAD, FILL_HEAD
+        c.alignment = Alignment(wrap_text=True, vertical="top")
     r = top + 2
     first = r
-    for label, a, b in _summary_sections(sws):
-        rng = lambda L: f"Summary!${L}${a}:${L}${b}"                     # noqa: E731
+    present = sorted({cmp_sh.ws[f"{aL}{x}"].value for x in cmp_sh.value_rows} - {None})
+    for label in present:
+        label = W.relabel(label)                           # the category's plain name, as the Compare cell will read
         ws.cell(r, 1, label).font = F_BODY
-        forms = [f"=COUNTA({rng('A')})", f'=COUNTIF({rng(rL)},">0")', f'=COUNTIF({rng(rL)},"unranked")',
-                 f'=COUNTIF({rng(rL)},"parked")']
-        forms += [f'=COUNTIFS({rng(rL)},"unranked",{rng(kL)},"{code}")' for code, _ in COVERAGE_CODES]
+        forms = [f'=COUNTIF({rng(aL)},"{label}")', f'=COUNTIFS({rng(aL)},"{label}",{rng(rL)},">0")',
+                 f"=B{r}-C{r}-E{r}", f'=COUNTIFS({rng(aL)},"{label}",{rng(rL)},"parked")']
+        forms += [f'=COUNTIFS({rng(aL)},"{label}",{rng(kL)},"{lab}")' for lab, _ in labels]
         for j, f in enumerate(forms, start=2):
             c = ws.cell(r, j, f)
             c.number_format, c.font = "0", F_BODY
         r += 1
-    ws.cell(r, 1, "All archetypes").font = F_BOLD
+    ws.cell(r, 1, "All categories").font = F_BOLD
     for j in range(2, len(heads) + 1):
         L = get_column_letter(j)
         c = ws.cell(r, j, "=" + "+".join(f"{L}{i}" for i in range(first, r)) if r > first else "=0")
         c.number_format, c.font = "0", F_BOLD
     r += 2
-    ws.cell(r, 1, "Why a project is unranked, by the code in its key cell").font = F_BOLD
-    for code, why in COVERAGE_CODES:
+    ws.cell(r, 1, "Why a project is not ranked, by what its key cell reads").font = F_BOLD
+    for (lab, _), (_code, why) in zip(labels, COVERAGE_CODES):
         r += 1
-        ws.cell(r, 1, f"{code.rstrip('*')} — {why}.").font = F_BODY
+        ws.cell(r, 1, f"{lab.rstrip('*')}: {why}.").font = F_BODY
     r += 1
-    ws.cell(r, 1, "parked — the project is parked: its row is greyed, its numbers shown, outside the ranks; the reason "
-                  "is listed under Parked projects above.").font = F_BODY
+    ws.cell(r, 1, "parked: the project is parked. Its row is greyed, its numbers shown, outside the ranks.").font = F_BODY
     r += 1
-    ws.cell(r, 1, "secondary — not counted here: each project is counted once, under its primary archetype; on an "
-                  "archetype tab that is not its primary one its rank cell reads 'secondary'.").font = F_BODY
+    ws.cell(r, 1, "also has this: not counted here. Each project is counted once, under its main category; on another "
+                  "category's page its rank cell reads 'also has this'.").font = F_BODY
     for j in range(2, len(heads) + 1):
         ws.column_dimensions[get_column_letter(j)].width = 12
 
 
 # ---------------------------------------------------------------------------------------------- the column map
-MAPPED_TABS = ("Master", A1_TAB, A2_TAB, A3_TAB, A4_TAB, CP_TAB)
+MAPPED_TABS = ("Master", AUDIT_A1, AUDIT_A2, AUDIT_A3, AUDIT_A4, CP_TAB)
 
 
 def _write_column_map(path: Path, A: Audit, sheets: dict) -> None:

@@ -747,7 +747,9 @@ def check_workbook(audit_path, reader_path=None, rel: float = 1e-9) -> list[str]
     if reader_path is not None:
         rb = openpyxl.load_workbook(reader_path, data_only=True, read_only=True)
         for wsname in rb.sheetnames:
-            if wsname.startswith(("Summary", "A1", "A2", "A3", "A4", "Comparison", "Leaderboard")):
+            if wsname.startswith(("Summary", "A1", "A2", "A3", "A4", "Comparison", "Leaderboard",       # before R45
+                                  "All projects", "Chains", "Networks", "Pays holders", "Burns tokens", "Compare",
+                                  "Leaderboards")):
                 tab(rb, wsname, "reader")
     return out
 

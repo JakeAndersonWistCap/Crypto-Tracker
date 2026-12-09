@@ -94,9 +94,13 @@ def headline_reader(wb, X, reader_path: Path):
         sheet, ref, book, calc = (loc[0], loc[1], rwb, RX) if loc else (hc["sheet"], hc["cell"], wb, X)
         cell = book[sheet][ref]
         try:
-            return calc.value(sheet, cell.row, cell.column)
+            v = calc.value(sheet, cell.row, cell.column)
         except Exception:  # noqa: BLE001
             return None
+        if loc:                                            # R45: the reader shows a code under its plain label; the
+            import reader_words                            # guard judges the code as the baseline was written
+            v = reader_words.old_code(v)
+        return v
     return value
 
 

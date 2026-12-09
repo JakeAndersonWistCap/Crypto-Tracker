@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 import reader  # noqa: E402
+import reader_handover  # noqa: E402
 
 MAX_REASONS = 10
 VALUE_TABS = (reader.SUMMARY, reader.A1_TAB, reader.A2_TAB, reader.A3_TAB, reader.A4_TAB, reader.COMPARISON,
@@ -56,6 +57,15 @@ def _project_rows(ws) -> dict:
 
 def _col(ws, header: str) -> int | None:
     return next((c for c in range(1, ws.max_column + 1) if ws.cell(4, c).value == header), None)
+
+
+def _rank_home(wb):
+    """R45: the sheet that holds the old Summary's 'Rank in archetype' column: Summary before the redesign, Compare
+    after it (the key sits in the column to its left on both)."""
+    for tab in (reader.SUMMARY, reader.COMPARISON):
+        if tab in wb.sheetnames and _col(wb[tab], "Rank in archetype") is not None:
+            return wb[tab]
+    return wb[reader.SUMMARY]
 
 
 def _rank_col(ws) -> int | None:
@@ -78,6 +88,14 @@ def _primary_archetypes(sws) -> dict:
     for label, lo, hi in reader._summary_sections(sws):
         for r in range(lo, hi + 1):
             out[sws.cell(r, 1).value] = int(label[1])
+    if not out:
+        # R45: All projects has no archetype sections. A project's primary archetype is the one its Summary section
+        # stated (reader._primary, the same rule the section rows were written from).
+        import config                                                     # noqa: PLC0415
+        for name in _project_rows(sws):
+            arch = reader._primary(config.PROJECT_BY_NAME.get(name) or {})
+            if arch:
+                out[name] = int(arch)
     return out
 
 
@@ -91,9 +109,10 @@ def _is_formula(v) -> bool:
 
 def _asof_of_reader(wb):
     """The as-of day the reader states on About ('Data as of YYYY-MM-DD.'), or None."""
-    if "About" not in wb.sheetnames:
+    about = reader_handover.find_tab(wb, "About")             # R45: the tab is "Start here" on a new reader
+    if about not in wb.sheetnames:
         return None
-    ws = wb["About"]
+    ws = wb[about]
     for r in range(1, min(ws.max_row, 30) + 1):
         m = re.search(r"Data as of (\d{4}-\d{2}-\d{2})", str(ws.cell(r, 1).value or ""))
         if m:
@@ -118,7 +137,7 @@ def check_ranks(wb, X=None) -> list:
     1..n in row order and only a primary holds one; 'secondary' reads only on a tab that is not the project's primary."""
     import xlcalc                                                        # noqa: PLC0415
     X = X or xlcalc.Workbook(wb)
-    s = wb[reader.SUMMARY]
+    s = _rank_home(wb)
     sr = _col(s, "Rank in archetype")
     if sr is None:
         return ["Summary has no 'Rank in archetype' column"]
@@ -130,7 +149,7 @@ def check_ranks(wb, X=None) -> list:
         rows, rc = _project_rows(ws), _rank_col(ws)
         if name not in rows or rc is None:
             continue
-        want, got = X.value(reader.SUMMARY, srows[name], sr), X.value(ws.title, rows[name], rc)
+        want, got = X.value(s.title, srows[name], sr), X.value(ws.title, rows[name], rc)
         if got != want:
             bad.append(f"{name}: rank {got!r} on {ws.title}, {want!r} on Summary")
     for arch, tab in ARCH_TABS.items():
@@ -160,7 +179,10 @@ def check_about_counts(wb, X=None) -> list:
     the Summary cells."""
     import xlcalc                                                        # noqa: PLC0415
     X = X or xlcalc.Workbook(wb)
-    s, a = wb[reader.SUMMARY], wb["About"]
+    about = reader_handover.find_tab(wb, "About")
+    if about not in wb.sheetnames:
+        return ["the reader has no About tab"]
+    s, a = wb[reader.SUMMARY], wb[about]
     top = next((r for r in range(1, a.max_row + 1) if str(a.cell(r, 1).value or "").startswith("Honest coverage")),
                None)
     if top is None:
@@ -255,18 +277,18 @@ def _is_key_trajectory(ws, c: int) -> bool:
 def check_parked(wb, asof=None) -> list:
     """Every non-number cell of a parked row's rank and key cells reads 'parked' (Summary: key and rank; a tab: its (a)
     Rank key block, the key's quarters and the key's change). A number stays shown."""
-    s = wb[reader.SUMMARY]
+    s = _rank_home(wb)
     parked = parked_projects(list(_project_rows(s)), asof)
     if not parked:
         return []
     bad = []
-    for tab in (reader.SUMMARY,) + tuple(ARCH_TABS.values()):
+    for tab in (s.title,) + tuple(ARCH_TABS.values()):
         ws = wb[tab]
         rows, rc = _project_rows(ws), _rank_col(ws)
         if rc is None:
             bad.append(f"{tab} has no 'Rank in' column")
             continue
-        block = ([rc - 1, rc] if tab == reader.SUMMARY else
+        block = ([rc - 1, rc] if tab == s.title else
                  [c for c in range(3, ws.max_column + 1)
                   if _block_of(ws, c) == "(a) Rank key" or str(ws.cell(4, c).value or "") == reader.KEY_CHANGE_HEADER
                   or _is_key_trajectory(ws, c)])
@@ -473,6 +495,7 @@ def run_checks(reader_path, audit_path, store, asof, guard_mode) -> list:
     rerr = aerr = ""
     try:
         rwb = openpyxl.load_workbook(reader_path)
+        reader_handover.as_built(rwb)                         # R45: the codes and notes as the reader wrote them
         X = xlcalc.Workbook(rwb)
     except Exception as e:
         rerr = f"cannot open {reader_path}: {type(e).__name__}: {e}"

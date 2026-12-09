@@ -303,15 +303,19 @@ def judge_reader(book: Book, project: str) -> list:
     """Blockers among the project's Summary and Comparison cells and its primary tab's key and rank."""
     rwb, X, out = book.rwb, book.X, []
     s = rwb[reader.SUMMARY]
-    srows = fc._project_rows(s)
     prim = fc._primary_archetypes(s).get(project)
-    hdr = _headers(s)
     key_reason = ""
-    if project in srows:
-        kc = next((c for c, h in hdr.items() if h == "Archetype key"), None)
-        if kc is not None:
-            kcell = s.cell(srows[project], kc)
+    # R45: the key and the rank moved from Summary to Compare. They are found by header on either tab.
+    for tab in (reader.SUMMARY, reader.COMPARISON):
+        if tab not in rwb.sheetnames:
+            continue
+        kws = rwb[tab]
+        krows = fc._project_rows(kws)
+        kc = next((c for c, h in _headers(kws).items() if h == "Archetype key"), None)
+        if kc is not None and project in krows:
+            kcell = kws.cell(krows[project], kc)
             key_reason = kcell.comment.text if kcell.comment else ""
+            break
     on_summary = {"key": False, "rank": False}
     for tab in (reader.SUMMARY, reader.COMPARISON):
         if tab not in rwb.sheetnames:
@@ -327,9 +331,8 @@ def judge_reader(book: Book, project: str) -> list:
             if c == 1:
                 continue
             is_rank = h.startswith("Rank in")
-            if tab == reader.SUMMARY:
-                on_summary["rank"] |= is_rank
-                on_summary["key"] |= h == "Archetype key"
+            on_summary["rank"] |= is_rank                    # R45: on Summary before, on Compare now
+            on_summary["key"] |= h == "Archetype key"
             out += judge_cell(project, tab, h, ws.cell(r, c), _value(X, tab, r, c), book.asof, book.awb,
                               is_rank=is_rank, key_reason=key_reason)
     # the primary tab's key and rank: judged there when Summary does not hold them (by header: P3-6 moves columns)
@@ -626,6 +629,8 @@ def main(argv=None) -> int:
     import openpyxl                                                       # noqa: PLC0415
     try:
         rwb = openpyxl.load_workbook(a.reader)
+        import reader_handover                                            # noqa: PLC0415
+        reader_handover.as_built(rwb)                         # R45: the codes and notes as the reader wrote them
     except Exception as e:                                                # noqa: BLE001
         print(f"DONE CHECK: cannot open {a.reader}: {type(e).__name__}: {e}")
         return 1

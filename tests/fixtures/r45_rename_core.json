@@ -1,0 +1,72 @@
+{
+ "_note": "R45 presentation handover, lane B-core. Old reader tab, header and code text to the new ones. Values do not change. 'unranked' is relabelled by rule (reader_words.unranked_label), not by this map.",
+ "tabs": {
+  "Summary": "All projects",
+  "A1 Infrastructure": "Chains (A1)",
+  "A2 Coordination": "Networks (A2)",
+  "A3 Revenue Buyback": "Pays holders (A3)",
+  "A4 Permanent Burn": "Burns tokens (A4)",
+  "Comparison": "Compare",
+  "Definitions": "Glossary",
+  "About": "Start here"
+ },
+ "headers": {
+  "Summary|Archetypes": "Compare|Categories",
+  "Summary|Market cap": "Compare|Market cap",
+  "Summary|Protocol revenue, annualised": "Compare|Protocol revenue, annualised",
+  "Summary|Revenue growth, selected period": "Compare|Revenue growth, selected period",
+  "Summary|Archetype key": "Compare|Category key",
+  "Summary|Rank in archetype": "Compare|Rank in category",
+  "Summary|Dilution, % of market cap": "All projects|Dilution % of market cap",
+  "Summary|Net float pressure": "Compare|Net float pressure (moved)",
+  "Summary|Buying pressure on float, % a year": "Compare|Buying pressure on float, % a year (moved)",
+  "Summary|Total dilution, % of float": "Compare|Total dilution, % of float (moved)",
+  "Summary|Total dilution, tokens a year": "Compare|Total dilution, tokens a year",
+  "Summary|Net supply change, % a year": "Compare|Net supply change, % a year",
+  "Summary|Net supply change, 90 days": "Compare|Net supply change, 90 days",
+  "Summary|Payout ratio": "Compare|Payout ratio (moved)",
+  "Summary|Price change, selected period": "Compare|Price change, selected period",
+  "Summary|Confidence (share green)": "Compare|Confidence (share green)",
+  "Summary|What changed": "Compare|What changed",
+  "Comparison|Primary archetype": "Compare|Main category",
+  "Business|Primary archetype": "Business|Main category",
+  "Comparison|Fees (S13), 90 days": "Compare|Fees, 90 days",
+  "Comparison|Revenue (S13), 90 days": "Compare|Revenue, 90 days",
+  "Comparison|Holder revenue (S13), 90 days": "Compare|Holder revenue, 90 days",
+  "Comparison|Holder share (S13)": "Compare|Holder share of revenue",
+  "Business|Holder revenue (S13), 90 days": "Business|Holder revenue, 90 days",
+  "Business|Holder share (S13)": "Business|Holder share of revenue"
+ },
+ "codes": {
+  "by design": "—",
+  "blocked": "waiting on data",
+  "not wired": "not built yet",
+  "secondary": "also has this",
+  "blocked until *": "waiting on data until *",
+  "history filling - forms on *": "history still loading, ready *",
+  "interim 6m on 6m: *": "6-month change, interim: *",
+  "A1 Infrastructure": "Chains",
+  "A2 Coordination": "Networks",
+  "A3 Revenue to holders": "Pays holders",
+  "A4 Permanent burn": "Burns tokens"
+ },
+ "added": [
+  "All projects|Category",
+  "All projects|Price",
+  "All projects|Price 30d",
+  "All projects|Price 90d",
+  "All projects|Price trend",
+  "All projects|Revenue (annualised)",
+  "All projects|Revenue 30d",
+  "All projects|Revenue trend",
+  "All projects|Holder revenue (annualised)",
+  "All projects|FDV ÷ revenue",
+  "All projects|Free-float market cap ÷ holder revenue",
+  "All projects|Data",
+  "All projects|Updated"
+ ],
+ "waits": {
+  "Leaderboard": "B-home",
+  "Highlights": "B-home"
+ }
+}
