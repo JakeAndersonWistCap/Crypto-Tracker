@@ -11,12 +11,12 @@
   "About": "Start here"
  },
  "headers": {
-  "Summary|Archetypes": "Compare|Archetypes",
+  "Summary|Archetypes": "Compare|Categories",
   "Summary|Market cap": "Compare|Market cap",
   "Summary|Protocol revenue, annualised": "Compare|Protocol revenue, annualised",
   "Summary|Revenue growth, selected period": "Compare|Revenue growth, selected period",
-  "Summary|Archetype key": "Compare|Archetype key",
-  "Summary|Rank in archetype": "Compare|Rank in archetype",
+  "Summary|Archetype key": "Compare|Category key",
+  "Summary|Rank in archetype": "Compare|Rank in category",
   "Summary|Dilution, % of market cap": "All projects|Dilution % of market cap",
   "Summary|Net float pressure": "Compare|Net float pressure (moved)",
   "Summary|Buying pressure on float, % a year": "Compare|Buying pressure on float, % a year (moved)",
@@ -27,7 +27,15 @@
   "Summary|Payout ratio": "Compare|Payout ratio (moved)",
   "Summary|Price change, selected period": "Compare|Price change, selected period",
   "Summary|Confidence (share green)": "Compare|Confidence (share green)",
-  "Summary|What changed": "Compare|What changed"
+  "Summary|What changed": "Compare|What changed",
+  "Comparison|Primary archetype": "Compare|Main category",
+  "Business|Primary archetype": "Business|Main category",
+  "Comparison|Fees (S13), 90 days": "Compare|Fees, 90 days",
+  "Comparison|Revenue (S13), 90 days": "Compare|Revenue, 90 days",
+  "Comparison|Holder revenue (S13), 90 days": "Compare|Holder revenue, 90 days",
+  "Comparison|Holder share (S13)": "Compare|Holder share of revenue",
+  "Business|Holder revenue (S13), 90 days": "Business|Holder revenue, 90 days",
+  "Business|Holder share (S13)": "Business|Holder share of revenue"
  },
  "codes": {
   "by design": "—",
@@ -36,7 +44,11 @@
   "secondary": "also has this",
   "blocked until *": "waiting on data until *",
   "history filling - forms on *": "history still loading, ready *",
-  "interim 6m on 6m: *": "6-month change, interim: *"
+  "interim 6m on 6m: *": "6-month change, interim: *",
+  "A1 Infrastructure": "Chains",
+  "A2 Coordination": "Networks",
+  "A3 Revenue to holders": "Pays holders",
+  "A4 Permanent burn": "Burns tokens"
  },
  "added": [
   "All projects|Category",

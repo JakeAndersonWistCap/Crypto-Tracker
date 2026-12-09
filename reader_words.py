@@ -40,6 +40,26 @@ UNRANKED_LABELS = ("buyback paused", "buyback not running", "fee switch off", "n
                    "interim key only", "no key yet", "not ranked")
 
 
+# a category's old archetype name, where a cell holds it as its whole text: the plain category name
+NAME_LABELS = {
+    "A1 Infrastructure": "Chains",
+    "A2 Coordination": "Networks",
+    "A3 Revenue to holders": "Pays holders",
+    "A4 Permanent burn": "Burns tokens",
+}
+# a column header's plain words (the header row of a table, and the Glossary's list of headers)
+HEADER_LABELS = {
+    "Fees (S13), 90 days": "Fees, 90 days",
+    "Revenue (S13), 90 days": "Revenue, 90 days",
+    "Holder revenue (S13), 90 days": "Holder revenue, 90 days",
+    "Holder share (S13)": "Holder share of revenue",
+    "Primary archetype": "Main category",
+    "Archetypes": "Categories",
+    "Archetype key": "Category key",
+    "Rank in archetype": "Rank in category",
+}
+
+
 def unranked_label(status: str = "", key_text: str = "") -> str:
     """The short reason an unranked project is unranked. `status` is the programme's own label
     (config.archetype_status: 'paused …', 'off', 'not executing …', '… not reaching holders'); `key_text` is what the
@@ -77,6 +97,8 @@ def relabel(text, unranked: str | None = None):
         return unranked or "not ranked"
     if text in CODE_LABELS:
         return CODE_LABELS[text]
+    if text in NAME_LABELS:
+        return NAME_LABELS[text]
     for old, new in CODE_PREFIX.items():
         if text.startswith(old):
             return new + text[len(old):]
@@ -89,7 +111,7 @@ def old_code(text):
         return text
     if text in UNRANKED_LABELS:
         return "unranked"
-    for old, new in CODE_LABELS.items():
+    for old, new in (*CODE_LABELS.items(), *NAME_LABELS.items()):
         if text == new:
             return old
     for old, new in CODE_PREFIX.items():
@@ -100,7 +122,8 @@ def old_code(text):
 
 def is_label(text) -> bool:
     """True where a cell's text is one of the plain labels (or a kept code)."""
-    return isinstance(text, str) and (text in CODES_KEPT or old_code(text) != text)
+    return isinstance(text, str) and text not in NAME_LABELS.values() and (
+        text in CODES_KEPT or old_code(text) != text)
 
 
 # ---- 2. plain names --------------------------------------------------------------------------------------------------
@@ -182,6 +205,10 @@ PLAIN_NAMES = {
     "a4_net_change_pct": "issuance − burn, % a year",
 }
 _IDENT = re.compile(r"(?<![\w/.\-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w])")
+_FILE_EXT = re.compile(r"\.(?:xlsx|csv|json|db|md|txt|py)\b")
+_RUN = re.compile(r"\btoken_metrics\.py run\b")
+_SCRIPT = re.compile(r"(?:\bfetch/)?\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\.py\b")
+_DOTTED = re.compile(r"(?<=[.:\-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w.])")
 _UNIT_TAIL = (("_usd", " ($)"), ("_tokens", " (tokens)"), ("_pct", " (%)"))
 _OUTFLOW = re.compile(r"^outflow_([a-f])_(usd|tokens)(_lagm)?$")
 _OUTFLOW_WHAT = {"a": "security emissions", "b": "supply-side incentives", "c": "demand-side incentives",
@@ -210,12 +237,16 @@ def humanize(text):
     if not isinstance(text, str) or "_" not in text:
         return text
 
+    text = _RUN.sub("daily run", text)
+    text = _SCRIPT.sub(lambda m: "the " + m.group(1).replace("_", " ") + " script", text)
+
     def sub(m):
         end = m.end()
-        if text[end:end + 1] == "." and text[end + 1:end + 2].isalpha():      # a file name: token_metrics.xlsx
+        if _FILE_EXT.match(text, end):                     # a file name: token_metrics.xlsx
             return m.group(0)
         return plain_name(m.group(0))
-    return _IDENT.sub(sub, text)
+    text = _IDENT.sub(sub, text)
+    return _DOTTED.sub(lambda m: m.group(0).replace("_", " "), text)          # a source's own field: blocks.total_supply
 
 
 def has_identifier(text) -> bool:
@@ -357,13 +388,23 @@ def plain_note(text: str) -> str:
 
 # reader tab words inside notes and text (the old tab names never show)
 TAB_WORDS = (("Summary!B2", "Compare!B2"), ("Summary!D2", "Compare!D2"), ("the Summary tab", "the Compare tab"),
-             ("Comparison", "Compare"), ("Definitions", "Glossary"), ("Summary", "Compare"))
+             ("Comparison", "Compare"), ("Definitions", "Glossary"), ("Summary", "Compare"),
+             ("the About tab", "Start here"), ("A1 Infrastructure", "Chains (A1)"),
+             ("A2 Coordination", "Networks (A2)"), ("A3 Revenue Buyback", "Pays holders (A3)"),
+             ("A4 Permanent Burn", "Burns tokens (A4)"), ("primary archetype", "main category"),
+             ("Primary archetype", "Main category"), ("archetype tab", "category page"),
+             ("archetype", "category"), ("Archetype", "Category"))
+_KEEP_WORDS = ("the old Summary",)                # a phrase that names the old tab on purpose
 
 
 def tab_words(text):
     if not isinstance(text, str):
         return text
+    for i, keep in enumerate(_KEEP_WORDS):
+        text = text.replace(keep, f"\x00{i}\x00")
     for old, new in TAB_WORDS:
         if old in text:
             text = text.replace(old, new)
+    for i, keep in enumerate(_KEEP_WORDS):
+        text = text.replace(f"\x00{i}\x00", keep)
     return text

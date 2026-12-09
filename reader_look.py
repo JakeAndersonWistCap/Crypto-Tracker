@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import re
 
-from openpyxl.formatting.rule import DataBarRule, FormulaRule
+from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
@@ -38,6 +38,7 @@ DATA_TABS = (reader.SUMMARY, reader.A1_TAB, reader.A2_TAB, reader.A3_TAB, reader
              reader.BUSINESS)
 TAB_ORDER = (reader.HOME, reader.LEADERBOARDS, reader.PROJECT, *DATA_TABS, reader.CHARTS, reader.DEFS, reader.ABOUT,
              reader.NOTES)
+LEGEND_COL = {reader.DEFS: 4, reader.NOTES: 3, reader.CHARTS: 8}      # where the tint legend starts on a text tab
 ARCH_OF_TAB = {reader.A1_TAB: 1, reader.A2_TAB: 2, reader.A3_TAB: 3, reader.A4_TAB: 4}
 
 # ---- fills: the light audit-era shade -> its dark shade. A TINT KEEPS ITS ONE MEANING, CONFIDENCE. ----
@@ -61,11 +62,8 @@ FILL_MAP = {
 DARK_FILLS = {T.BG, T.CARD, T.TINT_VERIFIED, T.TINT_CAVEAT, T.TINT_NOT_USABLE, NEUTRAL_NA, NEUTRAL_HISTORY,
               NEUTRAL_UNVERIFIED, REVIEW, GROUP, SELECT}
 KEEP_FONT = {T.UP, T.DOWN, T.CAVEAT, T.MUTED, T.TEXT}
-BAR_COLOUR = "1F6F5A"
 SIGN_WORDS = ("growth", "change")                                       # a change, by its header
 SIGN_ENDS = (" 30d", " 90d")
-BAR_COLUMNS = ("Holder value yield", "Total dilution, % of float")
-DIVERGING_COLUMN = "Net holder yield"
 
 # ---- number formats ----
 USD_BIG = '[>=1000000000]$#,##0.0,,,"bn";[>=1000000]$#,##0,,"m";$#,##0.0,"k"'      # = reader_theme.FMT_USD
@@ -75,6 +73,7 @@ TOK_SMALL = '#,##0'
 _OLD_USD = reader.FMT_USD.split(";")
 _OLD_TOK_LOOK = '[>=1000000000]#,##0.0,,,"bn";[>=1000000]#,##0.0,,"m";#,##0'.split(";")
 _DATA_REF = re.compile(r"^=_data!\$([A-Z]+)\$(\d+)$")
+_DATA_ANNUAL = re.compile(r"^=_data!\$([A-Z]+)\$(\d+)\*365/_data!\$([A-Z]+)\$(\d+)$")
 
 
 def _rgb(fill) -> str | None:
@@ -126,7 +125,7 @@ def _unranked_reason(ws, row: int, key_col: int | None) -> str:
 def _words(ws, out: dict) -> None:
     """Codes to labels, raw names to plain names, notes to the house form. A formula is never touched."""
     heads = {h: c for c, h in _header_cols(ws)} if _is_data_tab(ws) else {}
-    rank_cols = {c: (heads.get("Archetype key") if ws.title == reader.COMPARISON else 3)
+    rank_cols = {c: ((heads.get("Archetype key") or heads.get("Category key")) if ws.title == reader.COMPARISON else 3)
                  for h, c in heads.items() if h.startswith("Rank in")}
     rows = set(_project_rows(ws)) if heads else set()
     notes_tab = ws.title == reader.NOTES
@@ -149,6 +148,10 @@ def _words(ws, out: dict) -> None:
                 new = W.humanize(v)
                 if new != v:
                     out["names_made_plain"] += 1
+            if cell.row not in rows and not (notes_tab and cell.column == 2):
+                # a title, a header, a line of text: the old tab and column names never show
+                keep = cell.row <= HEADER_ROW or (ws.title == reader.DEFS and cell.column == 6)   # an audit header, as written
+                new = W.HEADER_LABELS.get(new, None) or W.tab_words(new if keep else W.scrub(new))
             if new != v:
                 cell.value = new
         if cell.comment is not None:
@@ -165,11 +168,34 @@ def _cell_number(wb, cell):
     v = cell.value
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return float(v)
-    m = _DATA_REF.match(v) if isinstance(v, str) else None
-    if not m or reader.DATA_SHEET not in wb.sheetnames:
+    if not isinstance(v, str) or reader.DATA_SHEET not in wb.sheetnames:
         return None
-    d = wb[reader.DATA_SHEET][f"{m.group(1)}{m.group(2)}"].value
-    return float(d) if isinstance(d, (int, float)) and not isinstance(d, bool) else None
+    ds = wb[reader.DATA_SHEET]
+
+    def at(col, row):
+        d = ds[f"{col}{row}"].value
+        return float(d) if isinstance(d, (int, float)) and not isinstance(d, bool) else None
+
+    m = _DATA_REF.match(v)
+    if m:
+        return at(m.group(1), m.group(2))
+    m = _DATA_ANNUAL.match(v)                              # a 90-day figure x 365 / its covered days
+    if m:
+        q0, days = at(m.group(1), m.group(2)), at(m.group(3), m.group(4))
+        return q0 * 365 / days if q0 is not None and days else None
+    return None
+
+
+def _price_format(n: float) -> str:
+    """A price is shown to the cent from $1, and to four figures below it. Never a raw run of decimals."""
+    n = abs(n)
+    if n >= 1000:
+        return "$#,##0"
+    if n >= 1:
+        return "$#,##0.00"
+    if n >= 0.01:
+        return "$0.0000"
+    return "$0.000000"
 
 
 def _swap(fmt: str, old: list, big: str, small: str, n) -> str | None:
@@ -196,7 +222,9 @@ def _formats(wb, ws, out: dict) -> None:
             continue
         n = _cell_number(wb, cell)
         new = None
-        if fmt.startswith(_OLD_USD[0]):
+        if fmt == reader.FMT_PRICE:
+            new = _price_format(n) if n is not None else None
+        elif fmt.startswith(_OLD_USD[0]):
             new = _swap(fmt, _OLD_USD, USD_BIG, USD_SMALL, n)
         elif fmt.startswith(_OLD_TOK_LOOK[0]):
             new = _swap(fmt, _OLD_TOK_LOOK, TOK_BIG, TOK_SMALL, n)
@@ -306,7 +334,8 @@ def _style_data_tab(ws, out: dict) -> None:
             cell.border = ROW_LINE
             if is_text_value and c > 2 and W.is_label(v):
                 cell.font = _f(cell.font, size=T.SIZE_LABEL, italic=v != W.DASH, color=T.MUTED, bold=False)
-                cell.alignment = Alignment(horizontal="center" if v == W.DASH else "right", vertical="center")
+                cell.alignment = Alignment(horizontal="center" if v == W.DASH else "right", vertical="center",
+                                           shrink_to_fit=True)
                 out["codes_styled"] += 1
                 continue
             if is_text_value and c > 2 and v.startswith(("Thin",)) and ws.cell(HEADER_ROW, c).value == "Data":
@@ -319,6 +348,12 @@ def _style_data_tab(ws, out: dict) -> None:
             continue
         cell.font = _f(cell.font, color=rgb if rgb in KEEP_FONT else (T.MUTED if rgb in ("7F7F7F", "595959", "808080")
                                                                      else T.TEXT))
+        if r in rowset and c > 2 and not cell.alignment.wrap_text and not is_text_value:
+            cell.alignment = Alignment(horizontal=cell.alignment.horizontal, vertical="center", shrink_to_fit=True)
+    for c, _h in cols:                                     # a number that carries its own words needs the room
+        dim = ws.column_dimensions[get_column_letter(c)]
+        if (dim.width or 8.43) < 17 and any('" ·' in (ws.cell(r, c).number_format or "") for r in rows):
+            dim.width = 17
     tall = any(len(str(h)) > 2.0 * (ws.column_dimensions[get_column_letter(c)].width or 8.43)
                and not ws.column_dimensions[get_column_letter(c)].hidden for c, h in cols)
     ws.row_dimensions[HEADER_ROW].height = HEADER_TALL if tall else HEADER_HEIGHT
@@ -345,7 +380,8 @@ def _has_rule(ws, sqref: str, kind: str, key: str) -> bool:
 
 
 def _sign_and_bars(ws, out: dict) -> None:
-    """Green and red text for the sign of a change only; the three in-cell bars on Compare."""
+    """Green and red text for the sign of a change only. No in-cell bars: colour means confidence (the tint) and
+    the sign of a change, nothing else."""
     rows = _project_rows(ws)
     if not rows:
         return
@@ -362,26 +398,6 @@ def _sign_and_bars(ws, out: dict) -> None:
                 # ISNUMBER guard: a spreadsheet ranks text above every number, so a bare "> 0" would colour the codes
                 ws.conditional_formatting.add(sq, FormulaRule(
                     formula=[f"AND(ISNUMBER({col}{lo}),{col}{lo}{op}0)"], font=Font(color=colour)))
-    if ws.title != reader.COMPARISON:
-        return
-    for c, h in _header_cols(ws):
-        want = next((b for b in (*BAR_COLUMNS, DIVERGING_COLUMN) if h == b), None)
-        if want is None or want in out["bar_columns"]:
-            continue
-        col = get_column_letter(c)
-        sq = f"{col}{lo}:{col}{hi}"
-        rng = f"${col}${lo}:${col}${hi}"
-        out["bar_columns"].append(want)
-        if _has_rule(ws, sq, "dataBar", BAR_COLOUR):
-            continue
-        if want == DIVERGING_COLUMN:
-            span = f"MAX(MAX({rng}),-MIN({rng}))"
-            rule = DataBarRule(start_type="formula", start_value=f"-{span}", end_type="formula", end_value=span,
-                               color=BAR_COLOUR)
-        else:
-            rule = DataBarRule(start_type="num", start_value=0, end_type="max", color=BAR_COLOUR)
-        ws.conditional_formatting.add(sq, rule)
-    out["bar_columns_missing"] = [b for b in (*BAR_COLUMNS, DIVERGING_COLUMN) if b not in out["bar_columns"]]
 
 
 def _style_text_tab(ws) -> None:
@@ -480,6 +496,8 @@ def apply_look(wb, ctx=None) -> dict:
             out["data_tabs"].append(ws.title)
         else:
             _style_text_tab(ws)
+            if ws.title in LEGEND_COL:                     # Start here explains the tints in its own lines
+                _legend(ws, 1, LEGEND_COL[ws.title])
         for ch in ws._charts:
             _dark_chart(ch)
             out["charts"] += 1

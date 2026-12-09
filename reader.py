@@ -1289,7 +1289,7 @@ def build_reader(wb, path, *, asof, groups: dict, headline_cells: list, projects
     _write_business(sheets[BUSINESS], ctx)
     sheets[NOTES] = _write_project_notes(ws_notes, ctx)
     chart_notes = _write_charts(ws_charts, ctx, keys)
-    _write_definitions(ws_def, sheets)
+    _write_definitions(ws_def, sheets, about_more())
     _write_about(ws_about, asof, sheets, projects)
     blanks = (_blank_unexplained({k: v for k, v in sheets.items() if k != NOTES})
               + _notes_blanks(sheets[NOTES]))
@@ -3997,7 +3997,7 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
     dws = data.ws
     start = max(len(data.rows) + 4, 60)
     notes = {}
-    ws.cell(1, 1, "Charts — every chart reads the hidden _data sheet and recalculates with the file").font = F_TITLE
+    ws.cell(1, 1, "Charts").font = F_TITLE
     ws.cell(2, 1, "Parked projects are left out of every chart and listed under it. Values are as of "
             f"{ctx.asof.date()}.").font = F_SUB
     parked = sorted(p["name"] for p in ctx.projects if parked_reason(p["name"]))
@@ -4030,8 +4030,8 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
              + ("no measured key" if keys[p['name']][1] is None else "shown in panel 1b") + ")"
              for p in live if keys[p["name"]][0] == 1]
     bar = BarChart()
-    bar.type, bar.title = "col", "1. Archetype key against the 1.0x crossover (A2–A4)"
-    bar.y_axis.title, bar.x_axis.title = "key (x)", "project, grouped by archetype"
+    bar.type, bar.title = "col", "1. Category key against the 1.0x line (A2 to A4)"
+    bar.y_axis.title, bar.x_axis.title = "key (x)", "project, by category"
     if rows1:
         bar.add_data(Reference(dws, min_col=2, min_row=r1 - 1, max_row=r1 + len(rows1) - 1), titles_from_data=True)
         bar.set_categories(Reference(dws, min_col=1, min_row=r1, max_row=r1 + len(rows1) - 1))
@@ -4161,13 +4161,67 @@ def _name_labels(DataLabelList):
 
 
 # ---------------------------------------------------------------------------------------------- Definitions, About
-def _write_definitions(ws, sheets: dict) -> None:
-    ws.cell(1, 1, "Definitions — every reader column").font = F_TITLE
-    heads = ("Tab", "Column", "Header", "Definition", "Format", "Source")
-    for i, h in enumerate(heads, start=1):
+GLOSSARY_TERMS = (
+    ("Price", "The token's price on the last day held."),
+    ("Market cap", "Price times the tokens in circulation."),
+    ("FDV", "Fully diluted value: price times every token that will ever exist."),
+    ("Circulating supply", "The tokens that exist and are not locked away by the project itself."),
+    ("Free float", "The circulating tokens that are not staked or locked, so they can be sold today."),
+    ("Free-float market cap", "Price times the free float."),
+    ("Fees", "Everything users pay to use the protocol."),
+    ("Revenue", "The part of fees the protocol keeps after paying those who deliver the service."),
+    ("Revenue (annualised)", "Revenue over the last 90 days, scaled to a year by the days the series covers."),
+    ("Holder revenue", "The part of revenue that reaches token holders through burns, buybacks or payments to stakers."),
+    ("Holder value yield", "What holders receive in a year as a share of the market cap."),
+    ("Dilution", "New tokens reaching the market in a year from emissions and unlocks."),
+    ("Dilution % of market cap", "The value of a year's new tokens as a share of the market cap."),
+    ("Net holder yield", "Holder value yield minus dilution, so above zero holders are paid more than they are diluted."),
+    ("Payout ratio", "The share of revenue that is sent to holders."),
+    ("FDV ÷ revenue", "How many years of today's revenue the fully diluted value equals, so lower is cheaper."),
+    ("Free-float market cap ÷ holder revenue", "How many years of today's holder revenue the free float is priced "
+     "at, so lower is cheaper."),
+    ("Buyback", "The protocol buys its own token on the market with revenue."),
+    ("Burn", "Tokens destroyed for good, which lowers the supply."),
+    ("Emissions", "New tokens the protocol creates and hands out, mostly as rewards."),
+    ("Unlocks", "Tokens that were locked for the team or investors and become sellable."),
+    ("Lock rate", "The share of circulating tokens that holders have staked or locked."),
+    ("Category", "How value reaches the token: Chains, Networks, Pays holders or Burns tokens."),
+    ("Category key", "The one number each category is ranked by, where higher is better."),
+    ("Data label", "Good, OK or Thin: how many of a row's headline numbers are sound."),
+    ("lumpy", "The number is sound, but it arrives in a few large payments instead of a steady flow."),
+    ("Updated", "The oldest last day held among the series behind a row's headline numbers."),
+    ("Trend", "Thirteen small blocks, one a week, showing the direction of the last quarter."),
+    ("waiting on data", "A rule held the number back until a missing or stale input is read again."),
+    ("computed here", "Worked out on the page from other cells, so it carries no tint of its own."),
+)
+
+
+def _write_definitions(ws, sheets: dict, more: list | None = None) -> None:
+    """R45 B8: the Glossary. The front-page terms first, one sentence each; then every reader column's full
+    definition (the old Definitions tab, whole); then the codes, the revenue lines and the longer rules (`more`:
+    the lines that left Start here)."""
+    ws.cell(1, 1, "Glossary").font = F_TITLE
+    ws.cell(2, 1, "The front-page terms first, one sentence each. Every column's full definition follows below.").font = \
+        F_SUB
+    for i, h in ((1, "Front-page term"), (4, "What it means")):
         c = ws.cell(3, i, h)
         c.font, c.fill = F_HEAD, FILL_HEAD
+    for i in (2, 3, 5, 6):
+        ws.cell(3, i).fill = FILL_HEAD
     r = 4
+    for term, meaning in GLOSSARY_TERMS:
+        ws.cell(r, 1, term).font = F_BOLD
+        c = ws.cell(r, 4, meaning)
+        c.font, c.alignment = F_BODY, Alignment(wrap_text=True, vertical="top")
+        r += 1
+    r += 1
+    ws.cell(r, 1, "Every reader column").font = F_BOLD
+    r += 1
+    heads = ("Tab", "Column", "Header", "Definition", "Format", "Source")
+    for i, h in enumerate(heads, start=1):
+        c = ws.cell(r, i, h)
+        c.font, c.fill = F_HEAD, FILL_HEAD
+    r += 1
     seen = set()
     for name, sh in sheets.items():
         for col in sh.cols:
@@ -4215,7 +4269,14 @@ def _write_definitions(ws, sheets: dict) -> None:
         c = ws.cell(r, 1, code)
         c.font = Font(name=FONT, size=10, italic=True, color=CODES[code])
         ws.cell(r, 3, why).font = F_BODY
-    _write_revenue_line_defs(ws, r + 2)
+    r = _write_revenue_line_defs(ws, r + 2)
+    if more:
+        r += 2
+        ws.cell(r, 1, "The rules behind the categories and the cells").font = F_BOLD
+        for text in more:
+            r += 1
+            c = ws.cell(r, 3, text)
+            c.font, c.alignment = F_BODY, Alignment(wrap_text=True, vertical="top")
 
 
 def _write_revenue_line_defs(ws, r: int) -> int:
@@ -4249,85 +4310,104 @@ def _write_revenue_line_defs(ws, r: int) -> int:
     return r
 
 
-def _write_about(ws, asof, sheets: dict, projects: list) -> None:
+CATEGORY_LINES = (
+    (A1_TAB, "the token is the chain's own money. Ranked by settlement per token, 1-year change."),
+    (A2_TAB, "the token pays the suppliers of a service. Ranked by customer revenue ÷ emissions."),
+    (A3_TAB, "a documented programme sends revenue to holders. Ranked by revenue to holders ÷ new supply."),
+    (A4_TAB, "tokens are destroyed for good. Ranked by burn ÷ issuance."),
+)
+
+
+def about_more() -> list:
+    """The longer rules that stood on the old About tab. R45 B8 moves them to the end of the Glossary, whole."""
     import config                                          # noqa: PLC0415
-    parked = [f"{p['name']} — {parked_reason(p['name'])}" for p in projects if parked_reason(p["name"])]
-    tab_lines = {
-        SUMMARY: "every project on one row, grouped by its primary archetype and ranked by that archetype's key; the "
-                 "period selector is in B2.",
-        A1_TAB: "the infrastructure chains: settlement and fees against issuance, NRR, yields.",
-        A2_TAB: "the coordination networks: customer revenue against the emissions that pay suppliers (network "
-                "economics, not holder value), supply units, dilution.",
-        A3_TAB: "A3 Revenue to holders: revenue sent to holders against the value of new supply, valuation, payout "
-                "(the sheet keeps its title).",
-        A4_TAB: "the permanent-burn tokens: burn against issuance (or against release for a pre-minted supply).",
-        COMPARISON: "every project on the figures that mean the same for each, sorted by net holder yield.",
-        BUSINESS: "fees, revenue, TVL and each project's own unit of demand, with growth over the selected period.",
-        NOTES: "the columns that belong to one project's own mechanism (Chainlink's revenue split, Aethir's reward "
-               "split, vePENDLE, Umbrella, the Sky Savings Rate …), one block per project, each cell as it was on its "
-               "archetype tab.",
-        CHARTS: "four charts on the same numbers: the keys against 1.0x, holder value against dilution, revenue "
-                "against market cap, net supply change.",
-        DEFS: "every column's full definition and where its numbers come from.",
-    }
-    lines = [
-        ("Token metrics", F_TITLE),
-        (f"Data as of {pd.Timestamp(asof).date()}. Every figure is checked in {AUDIT_NAME}, built in the same run: it "
-         "holds every working column, the stored data, the checks and the run log.", F_BODY),
-        ("", F_BODY),
-        ("What this file measures", F_BOLD),
-        ("It measures whether a token's holders are paid by the business behind it, or diluted to keep it going. For "
-         "each project it sets what the business earns and returns to holders against the new tokens it hands out. A "
-         "token whose business returns more than it dilutes is building value for its holders; one that dilutes more "
-         "is spending them.", F_BODY),
-        ("", F_BODY),
-        ("The four archetypes, and the key each is ranked by (higher is better)", F_BOLD),
-        (config.ARCHETYPE_RULES[0], F_BODY),
-        *[(f"{d['name']} — {d['what']}. Key: {d['key']}"
-           + (f" — {d['key_reads']}" if d["key_reads"] != "holder value" else "") + ".", F_BODY)
+    return [
+        config.ARCHETYPE_RULES[0],
+        *[f"{d['name']} — {d['what']}. Key: {d['key']}"
+          + (f" — {d['key_reads']}" if d["key_reads"] != "holder value" else "") + "."
           for _a, d in sorted(config.ARCHETYPE_DEFINITIONS.items())],
-        ("A3 status labels: 'paused' (the programme is paused with stated intent to restart) and 'off' (the "
-         "mechanism is not switched on); the key reads 0 with the label beside it and beside the rank.", F_BODY),
-        (config.ARCHETYPE_RULES[1], F_BODY),
-        (config.ARCHETYPE_RULES[2], F_BODY),
-        ("On A1, '6 months on 6 (interim)' is a labelled, unranked figure for Near and Ethereum, shown only while "
-         "the chain's 1-year key cannot form. 'history filling - forms on <date>' (grey) marks a cell that is empty "
-         "only because history older than 12 months is still filling for a series that is still being read.", F_BODY),
-        ("", F_BODY),
-        ("How to read a cell", F_BOLD),
-        ("Fill is confidence: GREEN verified and usable · AMBER a real number with a caveat (hover it) · RED not usable "
-         "· no fill: computed here from the cells it names.", F_BODY),
-        ("A word in place of a number: n/a (no value), blocked (a rule refused it), not wired (no route yet), by design "
-         "(closed on purpose, or the column does not apply), parked (see below); 'unranked' in a rank column means no "
-         "measured key; 'secondary' in an archetype tab's rank column means the project is ranked under its primary "
-         "archetype (Summary and that tab show the same rank) and is shown there for comparison, below the ranked "
-         "projects. A missing figure is never shown as 0; a real 0 says why beside it.", F_BODY),
-        ("Comments: hover a header for its definition; hover a number for its source cell in the audit file.", F_BODY),
-        ("Formats: $m and $bn for dollars; % for shares and rates; 0.0x for ratios (1.0x is the crossover). 'Last 90 "
-         "days' is the trailing window to the as-of date.", F_BODY),
-        ("", F_BODY),
-        ("The period selector", F_BOLD),
-        ("Summary!B2 sets the period for every growth and price-change column on every tab: 1D, 7D, 30D, 90D, 6M, 1Y, "
-         "3Y or custom (the days in Summary!D2). A change needs every day of both windows; a shorter history reads "
-         "n/a with the reason in the comment.", F_BODY),
-        ("", F_BODY),
-        ("The tabs", F_BOLD),
+        "A3 status labels: 'paused' (the programme is paused with stated intent to restart) and 'off' (the "
+        "mechanism is not switched on); the key reads 0 with the label beside it and beside the rank.",
+        config.ARCHETYPE_RULES[1],
+        config.ARCHETYPE_RULES[2],
+        "On A1, '6 months on 6 (interim)' is a labelled, unranked figure for Near and Ethereum, shown only while "
+        "the chain's 1-year key cannot form. 'history filling - forms on <date>' (grey) marks a cell that is empty "
+        "only because history older than 12 months is still filling for a series that is still being read.",
+        "A word in place of a number: n/a (no value), blocked (a rule refused it), not wired (no route yet), by design "
+        "(closed on purpose, or the column does not apply), parked; 'unranked' in a rank column means no "
+        "measured key; 'secondary' in a category page's rank column means the project is ranked under its main "
+        "category and is shown there for comparison, below the ranked projects. A missing figure is never shown as "
+        "0; a real 0 says why beside it.",
+        "Formats: $m and $bn for dollars; % for shares and rates; 0.0x for ratios (1.0x is the crossover). 'Last 90 "
+        "days' is the trailing window to the as-of date.",
+        f"The period picker: {COMPARISON}!B2 sets the period for every growth and price-change column that says "
+        f"'selected period': 1D, 7D, 30D, 90D, 6M, 1Y, 3Y or custom (the days in {COMPARISON}!D2). A change needs "
+        "every day of both windows; a shorter history reads n/a with the reason in its note.",
     ]
-    for name, sh in sheets.items():
-        lines.append((f"{name} — {tab_lines.get(name, '')}", F_BODY))
-    lines.append((f"{CHARTS} — {tab_lines[CHARTS]}", F_BODY))
-    lines.append((f"{DEFS} — {tab_lines[DEFS]}", F_BODY))
-    lines += [
-        ("", F_BODY),
-        ("Parked projects", F_BOLD),
+
+
+def _write_about(ws, asof, sheets: dict, projects: list) -> None:
+    """R45 B8: Start here, one screen. What the tracker measures, how to read a card, the tints, the Data label, the
+    four categories, then the freeze dates and the provisional projects (which left the Leaderboard). The coverage
+    counts follow below the first screen."""
+    import build_workbook as bw                            # noqa: PLC0415
+    import config                                          # noqa: PLC0415
+    parked = [f"{p['name']}: {parked_reason(p['name'])}" for p in projects if parked_reason(p["name"])]
+    frozen = getattr(config, "FROZEN_PROJECTS", {}) or {}
+    by_day: dict = {}
+    for name in (p["name"] for p in projects):
+        if name in frozen:
+            by_day.setdefault(str(frozen[name].get("since") or "date not recorded"), []).append(name)
+    provisional = [p["name"] for p in projects if p["name"] not in frozen]
+    lines = [
+        ("Start here", F_TITLE, None),
+        (f"Data as of {pd.Timestamp(asof).date()}. Every number is checked in the audit file, {AUDIT_NAME}, built in "
+         "the same run.", F_BODY, None),
+        ("", F_BODY, None),
+        ("What this tracker measures", F_BOLD, None),
+        ("It measures whether a token's holders are paid by the business behind it or diluted to keep it going. For "
+         "each project it sets what the business earns and sends to holders against the new tokens it hands out. A "
+         "token that returns more than it dilutes is building value for its holders, and one that dilutes more is "
+         "spending them.", F_BODY, None),
+        ("", F_BODY, None),
+        ("How to read a card", F_BOLD, None),
+        ("A card shows one number, its change over 30 and 90 days, and a trend line of the last 13 weeks. Green or "
+         "red text shows only whether a change is up or down. Hover a number for where it comes from.", F_BODY, None),
+        ("", F_BODY, None),
+        ("What the tints mean", F_BOLD, None),
+        ("Green tint: verified. The number is checked and usable.", F_BODY, bw.FILL_GREEN),
+        ("Amber tint: has a caveat. It is a real number with one qualification, and its note says which.", F_BODY,
+         bw.FILL_AMBER),
+        ("Red tint: not usable. Do not rely on this number.", F_BODY, bw.FILL_RED),
+        ("No tint: computed here, from other cells on the page.", F_BODY, None),
+        ("", F_BODY, None),
+        ("The Data label", F_BOLD, None),
+        ("Each row counts its headline numbers. Good means every one is sound, or all but one. OK means more than "
+         "half are. Thin means half or fewer are, or the category's key number is waiting on data. The tag 'lumpy' "
+         "means a number is sound but arrives in a few large payments. Updated is the oldest last day held among the "
+         "series behind the row.", F_BODY, None),
+        ("", F_BODY, None),
+        ("The four categories", F_BOLD, None),
+        *[(f"{tab}: {text}", F_BODY, None) for tab, text in CATEGORY_LINES],
+        ("", F_BODY, None),
+        ("Frozen and provisional projects", F_BOLD, None),
+        ("A frozen project's numbers have been checked line by line and now change only with a stated reason. A "
+         "project that is not yet frozen is provisional: it is listed, and it is not ranked.", F_BODY, None),
+        *[(f"Frozen {day}: {', '.join(names)}.", F_BODY, None) for day, names in sorted(by_day.items())],
+        (("Provisional: " + ", ".join(provisional) + ".") if provisional else "No project is provisional.", F_BODY,
+         None),
+        ("", F_BODY, None),
+        ("Parked projects", F_BOLD, None),
         ("A parked project is shown greyed with its numbers, outside the ranks and the charts, until work on it "
-         "resumes.", F_BODY),
+         "resumes.", F_BODY, None),
     ]
-    lines += [(f"Parked: {x}", F_BODY) for x in parked] or [("No project is parked on this build.", F_BODY)]
-    for i, (t, f) in enumerate(lines, start=1):
+    lines += [(f"Parked: {x}", F_BODY, None) for x in parked] or [("No project is parked on this build.", F_BODY, None)]
+    for i, (t, f, fill) in enumerate(lines, start=1):
         c = ws.cell(i, 1, t)
         c.font = f
         c.alignment = Alignment(wrap_text=True, vertical="top")
+        if fill is not None:
+            c.fill = fill
     ws.column_dimensions["A"].width = 120
     if COMPARISON in sheets:
         _write_coverage(ws, len(lines) + 2, sheets[COMPARISON])
@@ -4384,6 +4464,7 @@ def _write_coverage(ws, top: int, cmp_sh) -> None:
     first = r
     present = sorted({cmp_sh.ws[f"{aL}{x}"].value for x in cmp_sh.value_rows} - {None})
     for label in present:
+        label = W.relabel(label)                           # the category's plain name, as the Compare cell will read
         ws.cell(r, 1, label).font = F_BODY
         forms = [f'=COUNTIF({rng(aL)},"{label}")', f'=COUNTIFS({rng(aL)},"{label}",{rng(rL)},">0")',
                  f"=B{r}-C{r}-E{r}", f'=COUNTIFS({rng(aL)},"{label}",{rng(rL)},"parked")']
