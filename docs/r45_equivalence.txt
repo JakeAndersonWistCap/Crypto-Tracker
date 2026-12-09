@@ -1,7 +1,7 @@
 R45 PRESENTATION HANDOVER: VALUE EQUIVALENCE
 old reader: /tmp/claude-0/s/013016555984/scratchpad/r45_baseline/reader.xlsx
-new reader: /tmp/claude-0/s/013016555984/scratchpad/bint/final/reader.xlsx
-rename files: r45_rename_core.json, r45_rename_home.json
+new reader: /tmp/claude-0/s/013016555984/scratchpad/b7/final/reader.xlsx
+rename files: r45_rename_b7.json, r45_rename_core.json, r45_rename_home.json
 declared: config.R45_PRESENTATION_HANDOVER, 2026-12-09
 
 PER OLD TAB
@@ -105,6 +105,7 @@ NEW CELLS WITH NO OLD CELL (columns that are new, by tab and header: cells)
   All projects|Revenue 30d: 31
   All projects|Revenue trend: 31
   All projects|Updated: 31
+  Pays holders (A3)|Net holder yield: 21
 
 CELLS THAT DIFFER OR ARE ABSENT UNDER THE NEW KEY: 96
   old key | new key | old value | new value
@@ -664,7 +665,7 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   code | A1 Infrastructure|NRR on trading throughput|Injective | Chains (A1)|NRR on trading throughput|Injective | 'by design' | '—'
   code | A1 Infrastructure|NRR on trading throughput|Tron | Chains (A1)|NRR on trading throughput|Tron | 'by design' | '—'
   code | A1 Infrastructure|NRR on trading throughput|Zcash | Chains (A1)|NRR on trading throughput|Zcash | 'by design' | '—'
-  code | A1 Infrastructure|Quarter change [45]|Hyperliquid | Chains (A1)|Quarter change [45]|Hyperliquid | 'blocked' | 'waiting on data'
+  code | A1 Infrastructure|Quarter change [45]|Hyperliquid | Chains (A1)|Quarter change: net issuance|Hyperliquid | 'blocked' | 'waiting on data'
   code | A1 Infrastructure|RWA on chain|Hyperliquid | Chains (A1)|RWA on chain|Hyperliquid | 'by design' | '—'
   unranked | A1 Infrastructure|Rank in A1|Bitcoin | Chains (A1)|Rank in A1|Bitcoin | 'unranked' | 'no key yet'
   unranked | A1 Infrastructure|Rank in A1|Canton | Chains (A1)|Rank in A1|Canton | 'unranked' | 'no key yet'
@@ -675,7 +676,7 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   unranked | A1 Infrastructure|Rank in A1|Solana | Chains (A1)|Rank in A1|Solana | 'unranked' | 'no key yet'
   unranked | A1 Infrastructure|Rank in A1|Tron | Chains (A1)|Rank in A1|Tron | 'unranked' | 'no key yet'
   unranked | A1 Infrastructure|Rank in A1|Zcash | Chains (A1)|Rank in A1|Zcash | 'unranked' | 'no key yet'
-  shown short | A1 Infrastructure|Settlement per token, 1-yr change|Near | Chains (A1)|Settlement per token, 1-yr change|Near | 'history filling - forms on 2028-03-30' | 'history still loading (hover: history still loading, ready 2028-03-30)'
+  shown short | A1 Infrastructure|Settlement per token, 1-yr change|Near | Chains (A1)|Settlement per token 1-yr change|Near | 'history filling - forms on 2028-03-30' | 'history still loading (hover: history still loading, ready 2028-03-30)'
   code | A1 Infrastructure|Settlement volume, 365 days|Bitcoin | Chains (A1)|Settlement volume, 365 days|Bitcoin | 'by design' | '—'
   code | A1 Infrastructure|Settlement volume, 365 days|Canton | Chains (A1)|Settlement volume, 365 days|Canton | 'by design' | '—'
   code | A1 Infrastructure|Settlement volume, 365 days|Ethereum | Chains (A1)|Settlement volume, 365 days|Ethereum | 'blocked' | 'waiting on data'
@@ -722,12 +723,12 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   code | A1 Infrastructure|Validator yield, gross|Zcash | Chains (A1)|Validator yield, gross|Zcash | 'by design' | '—'
   code | A2 Coordination|$ per token emitted, −2 qtrs|OriginTrail | Networks (A2)|$ per token emitted, −2 qtrs|OriginTrail | 'blocked' | 'waiting on data'
   code | A2 Coordination|$ per token emitted, −3 qtrs|OriginTrail | Networks (A2)|$ per token emitted, −3 qtrs|OriginTrail | 'blocked' | 'waiting on data'
-  code | A2 Coordination|Customer revenue, 90 days|World Mobile | Networks (A2)|Customer revenue, 90 days|World Mobile | 'blocked' | 'waiting on data'
+  code | A2 Coordination|Customer revenue, 90 days|World Mobile | Networks (A2)|Customer revenue 90 days|World Mobile | 'blocked' | 'waiting on data'
   code | A2 Coordination|Customer share of earnings|World Mobile | Networks (A2)|Customer share of earnings|World Mobile | 'blocked' | 'waiting on data'
   code | A2 Coordination|FDV|Bittensor | Networks (A2)|FDV|Bittensor | 'by design' | '—'
   code | A2 Coordination|FDV|Virtuals | Networks (A2)|FDV|Virtuals | 'by design' | '—'
   code | A2 Coordination|FDV|peaq | Networks (A2)|FDV|peaq | 'by design' | '—'
-  code | A2 Coordination|Network economics: rev ÷ emissions|World Mobile | Networks (A2)|Network economics: rev ÷ emissions|World Mobile | 'blocked' | 'waiting on data'
+  code | A2 Coordination|Network economics: rev ÷ emissions|World Mobile | Networks (A2)|Revenue ÷ emissions|World Mobile | 'blocked' | 'waiting on data'
   code | A2 Coordination|Published unlocks, next 12 months|Bittensor | Networks (A2)|Published unlocks, next 12 months|Bittensor | 'by design' | '—'
   code | A2 Coordination|Published unlocks, next 12 months|Chainlink | Networks (A2)|Published unlocks, next 12 months|Chainlink | 'by design' | '—'
   code | A2 Coordination|Published unlocks, next 12 months|GEODNET | Networks (A2)|Published unlocks, next 12 months|GEODNET | 'by design' | '—'
@@ -737,7 +738,7 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   code | A2 Coordination|Published unlocks, next 12 months|Virtuals | Networks (A2)|Published unlocks, next 12 months|Virtuals | 'by design' | '—'
   code | A2 Coordination|Published unlocks, next 12 months|World Mobile | Networks (A2)|Published unlocks, next 12 months|World Mobile | 'by design' | '—'
   code | A2 Coordination|Published unlocks, next 12 months|peaq | Networks (A2)|Published unlocks, next 12 months|peaq | 'by design' | '—'
-  code | A2 Coordination|Quarter change [44]|Aethir | Networks (A2)|Quarter change [44]|Aethir | 'blocked' | 'waiting on data'
+  code | A2 Coordination|Quarter change [44]|Aethir | Networks (A2)|Quarter change: free float|Aethir | 'blocked' | 'waiting on data'
   unranked | A2 Coordination|Rank in A2|Bittensor | Networks (A2)|Rank in A2|Bittensor | 'unranked' | 'no key yet'
   unranked | A2 Coordination|Rank in A2|Render | Networks (A2)|Rank in A2|Render | 'unranked' | 'no key yet'
   unranked | A2 Coordination|Rank in A2|Venice AI | Networks (A2)|Rank in A2|Venice AI | 'unranked' | 'no key yet'
@@ -1043,14 +1044,14 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   code | A3 Revenue Buyback|Retirement rate, % of circulating|PancakeSwap | Pays holders (A3)|Retirement rate, % of circulating|PancakeSwap | 'by design' | '—'
   code | A3 Revenue Buyback|Retirement rate, % of circulating|Plume | Pays holders (A3)|Retirement rate, % of circulating|Plume | 'by design' | '—'
   code | A3 Revenue Buyback|Revenue base, last 90 days|World Mobile | Pays holders (A3)|Revenue base, last 90 days|World Mobile | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Aethir | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Aethir | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Ether.fi | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Ether.fi | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Fluid | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Fluid | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Maple | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Maple | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Morpho | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Morpho | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Near | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Near | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Pendle | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Pendle | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Pyth | Pays holders (A3)|Revenue to holders ÷ new supply (x)|Pyth | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Aethir | Pays holders (A3)|Revenue to holders ÷ new supply|Aethir | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Ether.fi | Pays holders (A3)|Revenue to holders ÷ new supply|Ether.fi | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Fluid | Pays holders (A3)|Revenue to holders ÷ new supply|Fluid | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Maple | Pays holders (A3)|Revenue to holders ÷ new supply|Maple | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Morpho | Pays holders (A3)|Revenue to holders ÷ new supply|Morpho | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Near | Pays holders (A3)|Revenue to holders ÷ new supply|Near | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Pendle | Pays holders (A3)|Revenue to holders ÷ new supply|Pendle | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Revenue to holders ÷ new supply (x)|Pyth | Pays holders (A3)|Revenue to holders ÷ new supply|Pyth | 'blocked' | 'waiting on data'
   code | A3 Revenue Buyback|Staking APR, as published|Aave | Pays holders (A3)|Staking APR, as published|Aave | 'by design' | '—'
   code | A3 Revenue Buyback|Staking APR, as published|Aethir | Pays holders (A3)|Staking APR, as published|Aethir | 'by design' | '—'
   code | A3 Revenue Buyback|Staking APR, as published|Chainlink | Pays holders (A3)|Staking APR, as published|Chainlink | 'by design' | '—'
@@ -1174,8 +1175,8 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   code | A3 Revenue Buyback|Tokens locked, protocol dashboard|Uniswap | Pays holders (A3)|Tokens locked, protocol dashboard|Uniswap | 'by design' | '—'
   code | A3 Revenue Buyback|Tokens locked, protocol dashboard|Venice AI | Pays holders (A3)|Tokens locked, protocol dashboard|Venice AI | 'by design' | '—'
   code | A3 Revenue Buyback|Tokens locked, protocol dashboard|World Mobile | Pays holders (A3)|Tokens locked, protocol dashboard|World Mobile | 'by design' | '—'
-  code | A3 Revenue Buyback|Total dilution, % of float a year|Morpho | Pays holders (A3)|Total dilution, % of float a year|Morpho | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Total dilution, % of float a year|Pendle | Pays holders (A3)|Total dilution, % of float a year|Pendle | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Total dilution, % of float a year|Morpho | Pays holders (A3)|Total dilution % of float a year|Morpho | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Total dilution, % of float a year|Pendle | Pays holders (A3)|Total dilution % of float a year|Pendle | 'blocked' | 'waiting on data'
   code | A3 Revenue Buyback|Unlocks, % of free float a year|Ethereum | Pays holders (A3)|Unlocks, % of free float a year|Ethereum | 'by design' | '—'
   code | A3 Revenue Buyback|Unlocks, % of free float a year|PancakeSwap | Pays holders (A3)|Unlocks, % of free float a year|PancakeSwap | 'by design' | '—'
   code | A3 Revenue Buyback|Unlocks, % of free float a year|Render | Pays holders (A3)|Unlocks, % of free float a year|Render | 'by design' | '—'
@@ -1215,7 +1216,7 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   names | A4 Permanent Burn|Burn split by source|Solana | Burns tokens (A4)|Burn split by source|Solana | 'A4 burn = gross_burn_tokens; every burn (A1) = gross_burn_tokens' | 'A4 burn = tokens burned; every burn (A1) = tokens burned'
   names | A4 Permanent Burn|Burn split by source|Uniswap | Burns tokens (A4)|Burn split by source|Uniswap | 'A4 burn = gross_burn_tokens; every burn (A1) = gross_burn_tokens' | 'A4 burn = tokens burned; every burn (A1) = tokens burned'
   names | A4 Permanent Burn|Burn split by source|Venice AI | Burns tokens (A4)|Burn split by source|Venice AI | 'A4 burn = gross_burn_tokens; every burn (A1) = gross_burn_tokens' | 'A4 burn = tokens burned; every burn (A1) = tokens burned'
-  code | A4 Permanent Burn|Burn ÷ issuance (x)|Aethir | Burns tokens (A4)|Burn ÷ issuance (x)|Aethir | 'blocked' | 'waiting on data'
+  code | A4 Permanent Burn|Burn ÷ issuance (x)|Aethir | Burns tokens (A4)|Burn ÷ issuance|Aethir | 'blocked' | 'waiting on data'
   code | A4 Permanent Burn|Burn ÷ issuance (x), latest|Aethir | Burns tokens (A4)|Burn ÷ issuance (x), latest|Aethir | 'blocked' | 'waiting on data'
   shown short | A4 Permanent Burn|Burn ÷ issuance (x), −1 qtr|Aethir | Burns tokens (A4)|Burn ÷ issuance (x), −1 qtr|Aethir | 'blocked until 2027-04-04' | 'waiting on data (hover: waiting on data until 2027-04-04)'
   shown short | A4 Permanent Burn|Burn ÷ issuance (x), −2 qtrs|Aethir | Burns tokens (A4)|Burn ÷ issuance (x), −2 qtrs|Aethir | 'blocked until 2027-07-03' | 'waiting on data (hover: waiting on data until 2027-07-03)'
@@ -1257,11 +1258,11 @@ CODES RELABELLED (the value is the same code under its new words): 1,083  code 9
   code | A4 Permanent Burn|One-off burns, 12 months (tokens)|Solana | Burns tokens (A4)|One-off burns, 12 months (tokens)|Solana | 'by design' | '—'
   code | A4 Permanent Burn|One-off burns, 12 months (tokens)|Venice AI | Burns tokens (A4)|One-off burns, 12 months (tokens)|Venice AI | 'by design' | '—'
   code | A4 Permanent Burn|Permanent burn yield|PancakeSwap | Burns tokens (A4)|Permanent burn yield|PancakeSwap | 'by design' | '—'
-  code | A4 Permanent Burn|Quarter change [41]|Hyperliquid | Burns tokens (A4)|Quarter change [41]|Hyperliquid | 'blocked' | 'waiting on data'
-  code | A4 Permanent Burn|Quarter change [41]|Sky | Burns tokens (A4)|Quarter change [41]|Sky | 'blocked' | 'waiting on data'
-  code | A4 Permanent Burn|Quarter change [43]|Hyperliquid | Burns tokens (A4)|Quarter change [43]|Hyperliquid | 'blocked' | 'waiting on data'
-  code | A4 Permanent Burn|Quarter change [43]|Near | Burns tokens (A4)|Quarter change [43]|Near | 'blocked' | 'waiting on data'
-  code | A4 Permanent Burn|Quarter change [43]|Sky | Burns tokens (A4)|Quarter change [43]|Sky | 'blocked' | 'waiting on data'
+  code | A4 Permanent Burn|Quarter change [41]|Hyperliquid | Burns tokens (A4)|Quarter change: issuance − burn|Hyperliquid | 'blocked' | 'waiting on data'
+  code | A4 Permanent Burn|Quarter change [41]|Sky | Burns tokens (A4)|Quarter change: issuance − burn|Sky | 'blocked' | 'waiting on data'
+  code | A4 Permanent Burn|Quarter change [43]|Hyperliquid | Burns tokens (A4)|Quarter change: issuance − burn %|Hyperliquid | 'blocked' | 'waiting on data'
+  code | A4 Permanent Burn|Quarter change [43]|Near | Burns tokens (A4)|Quarter change: issuance − burn %|Near | 'blocked' | 'waiting on data'
+  code | A4 Permanent Burn|Quarter change [43]|Sky | Burns tokens (A4)|Quarter change: issuance − burn %|Sky | 'blocked' | 'waiting on data'
   code | A4 Permanent Burn|Rank in A4|Aethir | Burns tokens (A4)|Rank in A4|Aethir | 'secondary' | 'also has this'
   code | A4 Permanent Burn|Rank in A4|Ethereum | Burns tokens (A4)|Rank in A4|Ethereum | 'secondary' | 'also has this'
   code | A4 Permanent Burn|Rank in A4|GEODNET | Burns tokens (A4)|Rank in A4|GEODNET | 'secondary' | 'also has this'

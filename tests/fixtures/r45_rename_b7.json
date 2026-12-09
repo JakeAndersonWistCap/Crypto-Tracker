@@ -1,0 +1,33 @@
+{
+ "_note": "R45 presentation handover, lane B7: the four category pages. A key column takes Jake's wording (config.CATEGORY_PAGES). The seven columns that all read 'Quarter change' on A1, A2 and A4 were frozen under their column number; each now has its own header, so a column can move without its key changing. Values do not change. Each entry maps the baseline key straight to the final key.",
+ "tabs": {},
+ "headers": {
+  "A1 Infrastructure|Settlement per token, 1-yr change": "Chains (A1)|Settlement per token 1-yr change",
+  "A1 Infrastructure|Fees ÷ FDV, a year": "Chains (A1)|Fees ÷ FDV",
+  "A1 Infrastructure|Net issuance after burn, % a year": "Chains (A1)|Net issuance after burn % a year",
+  "A1 Infrastructure|Stablecoins, selected period": "Chains (A1)|Stablecoins change",
+  "A1 Infrastructure|Quarter change [45]": "Chains (A1)|Quarter change: net issuance",
+  "A1 Infrastructure|Quarter change [48]": "Chains (A1)|Quarter change: trading throughput",
+  "A1 Infrastructure|Quarter change [57]": "Chains (A1)|Quarter change: NRR headroom",
+  "A2 Coordination|Network economics: rev ÷ emissions": "Networks (A2)|Revenue ÷ emissions",
+  "A2 Coordination|Customer revenue, 90 days": "Networks (A2)|Customer revenue 90 days",
+  "A2 Coordination|Customer revenue growth, period": "Networks (A2)|Customer revenue growth",
+  "A2 Coordination|Free float ÷ ARR (x)": "Networks (A2)|Free float ÷ ARR",
+  "A2 Coordination|Total dilution, % of float a year": "Networks (A2)|Total dilution % of float a year",
+  "A2 Coordination|Quarter change [36]": "Networks (A2)|Quarter change: revenue per token",
+  "A2 Coordination|Quarter change [44]": "Networks (A2)|Quarter change: free float",
+  "A3 Revenue Buyback|Revenue to holders ÷ new supply (x)": "Pays holders (A3)|Revenue to holders ÷ new supply",
+  "A3 Revenue Buyback|Revenue growth, selected period": "Pays holders (A3)|Revenue growth",
+  "A3 Revenue Buyback|Total dilution, % of float a year": "Pays holders (A3)|Total dilution % of float a year",
+  "A4 Permanent Burn|Burn ÷ issuance (x)": "Burns tokens (A4)|Burn ÷ issuance",
+  "A4 Permanent Burn|Issuance − burn, % a year": "Burns tokens (A4)|Issuance − burn % a year",
+  "A4 Permanent Burn|Fees ÷ FDV, a year": "Burns tokens (A4)|Fees ÷ FDV",
+  "A4 Permanent Burn|Burn growth, selected period": "Burns tokens (A4)|Burn growth",
+  "A4 Permanent Burn|Quarter change [41]": "Burns tokens (A4)|Quarter change: issuance − burn",
+  "A4 Permanent Burn|Quarter change [43]": "Burns tokens (A4)|Quarter change: issuance − burn %"
+ },
+ "codes": {},
+ "added": [
+  "Pays holders (A3)|Net holder yield"
+ ]
+}

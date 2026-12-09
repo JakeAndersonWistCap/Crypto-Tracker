@@ -110,6 +110,12 @@ def _is_data_tab(ws) -> bool:
     return ws.title in DATA_TABS and ws.cell(HEADER_ROW, 1).value is not None
 
 
+def _front_cols(ws) -> set:
+    """The columns of a table that show when its column groups are closed, after Project and Token."""
+    return {c for c, _h in _header_cols(ws)
+            if c > 2 and not ws.column_dimensions[get_column_letter(c)].outlineLevel}
+
+
 # ============================================================================================ 1. words
 def _unranked_reason(ws, row: int, key_col: int | None) -> str:
     import config                                          # noqa: PLC0415
@@ -129,6 +135,13 @@ def _words(ws, out: dict) -> None:
                  for h, c in heads.items() if h.startswith("Rank in")}
     rows = set(_project_rows(ws)) if heads else set()
     notes_tab = ws.title == reader.NOTES
+    # R45 B7: a category page's key columns take Jake's wording (config.CATEGORY_PAGES), and the band row is cleared
+    # over them. The header and the band as built go to the hidden sheet, as every other reworded cell does.
+    front = _front_cols(ws) if ws.title in ARCH_OF_TAB and heads else set()
+    key_labels = ({b: lab for (t, b), lab in reader.category_header_labels().items() if t == ws.title}
+                  if front else {})
+    lead = {c: (h, key_labels[h]) for h, c in heads.items() if h in key_labels}
+    defs_labels = reader.category_header_labels() if ws.title == reader.DEFS else {}     # the Glossary's column list
     # the rank column first: its reason reads the key cell as it was written (the old code)
     keep_built = bool(heads) or notes_tab                  # the tabs the read-only checks judge (AS_BUILT)
     built = out.setdefault("as_built", {})
@@ -154,13 +167,23 @@ def _words(ws, out: dict) -> None:
             if cell.row not in rows and not (notes_tab and cell.column == 2):
                 # a title, a header, a line of text: the old tab and column names never show
                 keep = cell.row <= HEADER_ROW or (ws.title == reader.DEFS and cell.column == 6)   # an audit header, as written
-                new = W.HEADER_LABELS.get(new, None) or W.tab_words(new if keep else W.scrub(new))
+                if cell.row == HEADER_ROW and new in key_labels:
+                    new = key_labels[new]
+                elif cell.row == BAND_ROW and front and cell.column > 2:
+                    new = None if cell.column in front else W.BAND_LABELS.get(new, new)
+                elif cell.column == 3 and (ws.cell(cell.row, 1).value, new) in defs_labels:
+                    new = defs_labels[(ws.cell(cell.row, 1).value, new)]
+                else:
+                    new = W.HEADER_LABELS.get(new, None) or W.tab_words(new if keep else W.scrub(new))
             if new != v:
                 if keep_built:
                     built.setdefault((ws.title, cell.coordinate), [None, None])[0] = v
                 cell.value = new
         if cell.comment is not None:
-            text = W.plain_note(W.tab_words(cell.comment.text))
+            text = cell.comment.text
+            if cell.column in lead and cell.row in rows and text.startswith(lead[cell.column][0] + " for "):
+                text = lead[cell.column][1] + text[len(lead[cell.column][0]):]      # the note names the header shown
+            text = W.plain_note(W.tab_words(text))
             if text != cell.comment.text:
                 if keep_built:
                     built.setdefault((ws.title, cell.coordinate), [None, None])[1] = cell.comment.text
@@ -176,6 +199,7 @@ _DATED_LABEL = re.compile(r"^(waiting on data|history still loading)(,? (?:until
 _STATUS_FORMAT = re.compile(r'^(?P<head>(?:.*;)?[^;"]*)"(?P<unit>[^"—]*?) — (?P<label>[^"]+)"$')
 NO_NOTE = "<no note>"                                      # the cell had no note as built (reader_handover.as_built)
 ROOM = 1.5                                                 # characters a unit of column width holds before the text is too small
+TEXT_ROOM = 1.2                                            # characters of 10 pt words a unit of column width shows
 
 
 def _width(ws, cell) -> float:
@@ -376,6 +400,7 @@ def _style_data_tab(ws, out: dict) -> None:
     ncols = max(c for c, _ in cols)
     rows = _project_rows(ws)
     rowset = set(rows)
+    front = _front_cols(ws) if ws.title in ARCH_OF_TAB else set()
     _title_rows(ws)
     if ws.title == reader.COMPARISON:
         for ref in ("B2", "D2"):
@@ -425,7 +450,14 @@ def _style_data_tab(ws, out: dict) -> None:
                                                                      else T.TEXT))
         if r in rowset and c > 2 and not cell.alignment.wrap_text and not is_text_value:
             _short_status(ws, cell, out)
-            cell.alignment = Alignment(horizontal=cell.alignment.horizontal, vertical="center", shrink_to_fit=True)
+            side = cell.alignment.horizontal
+            if side is None and ws.title in ARCH_OF_TAB and isinstance(v, str) and v.startswith("="):
+                side = "right"                             # a period formula that reads a code stands with the numbers
+            cell.alignment = Alignment(horizontal=side, vertical="center", shrink_to_fit=True)
+        elif r in rowset and c in front and is_text_value and len(v) > TEXT_ROOM * _width(ws, cell):
+            # words longer than their key column (Buyback status): the cell shows what fits, the hover opens with all
+            if not (cell.comment is not None and cell.comment.text.startswith(v)):
+                _lead_note(ws, cell, v, out)
     for c, _h in cols:                                     # a number that carries its own words needs the room
         dim = ws.column_dimensions[get_column_letter(c)]
         if _h == "Token" and (dim.width or 8.43) < 10.5:   # the longest tickers (MORPHO, VIRTUAL) fit
@@ -438,7 +470,8 @@ def _style_data_tab(ws, out: dict) -> None:
     heads = {h.strip().lower(): c for c, h in cols}
     tok = heads.get("token") or heads.get("project") or 1
     ws.freeze_panes = ws.cell(FIRST_DATA_ROW, tok + 1)
-    _legend(ws, 1, 4)
+    # the legend's five cells stand in columns that show: a category page with five key columns starts it one column in
+    _legend(ws, 1, max(3, min(4, max(front) - 4)) if front else 4)
 
 
 def _has_rule(ws, sqref: str, kind: str, key: str) -> bool:
