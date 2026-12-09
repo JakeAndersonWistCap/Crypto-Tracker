@@ -575,6 +575,30 @@ def supply_model(spec: dict, rpcs: dict) -> dict:
     return out
 
 
+def settlement_schedule(spec: dict, rpcs: dict, addrs: dict, ch: str, c: dict, injected: bool = False) -> tuple:
+    """({day: TRAC} or None, what was read) — the PCA schedule from the chain's declared settlement window
+    (`pca_settlement_blocks`), read with refresh_flows' functions (pca_txs, fee_split, pca_schedule) on its own Rpc over
+    archive_urls, each endpoint at the log range it accepts (Rpc._logs_chunk). The window gets its own Rpc so that an
+    endpoint refusing these old blocks is not pushed last for the daily window's scans. None when the window is not
+    declared, not read, or held no settlement (a read that found none is not taken as none)."""
+    from urllib.parse import urlsplit  # noqa: PLC0415
+    if not c.get("pca") or not c.get("pca_settlement_blocks"):
+        return None, "no settlement window declared"
+    lo, hi = c["pca_settlement_blocks"]
+    try:
+        win = dict(rpcs) if injected else {**rpcs, ch: Rpc(archive_urls(ch, c))}
+        txs = pca_txs(spec, win, addrs, ch, lo, hi)
+        ranges = fee_split(spec, win, addrs, ch, lo, hi, _NoDay, txs)[1]
+    except Exception as e:  # noqa: BLE001 — that chain's part is unknown
+        return None, f"blocks {lo:,}..{hi:,} NOT READ ({str(e)[:160]})"
+    n = len({x[3] for x in ranges})
+    if not n:
+        return None, f"blocks {lo:,}..{hi:,} NOT READ (no settlement found in the declared window)"
+    caps = ", ".join(f"{urlsplit(u).netloc} {k:,}" for u, k in win[ch].log_cap.items()) or "as asked"
+    return (pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)),
+            f"blocks {lo:,}..{hi:,}: {n} settlement tx(s), {sum(x[2] for x in ranges):,.2f} TRAC; log range used {caps}")
+
+
 # ============================================================================================== the adapter
 class OriginTrailChain:
     SOURCE = SOURCE
@@ -635,7 +659,8 @@ class OriginTrailChain:
         first = None
 
         def one(ch, c):
-            """(the chain's first day, {day: fees}, {day: PCA schedule}, {day: rewards}) — one chain's reads."""
+            """(the chain's first day, {day: fees}, {day: PCA schedule} or None, {day: rewards}, new accounts, what the
+            settlement window read) — one chain's reads."""
             r = rpcs[ch]
             head = r.head()
             lo = max(head - int(c["window_blocks"]), c.get("first_readable_block", 1))
@@ -646,7 +671,7 @@ class OriginTrailChain:
             if r.ts(lo) < t0:
                 lo = Clock(r, lo, head, max(1, (head - lo) // 16)).block_at(t0)
             clock = Clock(r, lo, head, c["anchor_every"])
-            # PCA settlements since the chain's first readable PCA block: booked on the protocol's epoch schedule
+            # PCA transactions since the chain's first readable PCA block: left out of the fees, and scanned for new accounts
             p0 = min(lo, c.get("pca_from_block", lo))         # a settlement long before the window still pays into it
             if p0 == lo:
                 # R40: every scan of this chain covers the window only (Base: config ROUND 40 — MISC drops its
@@ -655,7 +680,7 @@ class OriginTrailChain:
                            c["log_step"])
             txs = pca_txs(spec, rpcs, addrs, ch, p0, head)
             pclock = clock if p0 == lo else Clock(r, p0, head, c["anchor_every"] * 4)
-            fees, ranges = fee_split(spec, rpcs, addrs, ch, p0, head, pclock, txs)
+            fees, _ranges = fee_split(spec, rpcs, addrs, ch, p0, head, pclock, txs)
             # R44: an account created in the scanned range that the register (config OriginTrail.pca_r44) lacks is
             # NAMED on the Run Log — its subscription is not in fees / revenue until it is added there
             try:
@@ -667,8 +692,11 @@ class OriginTrailChain:
                     a["node_name"] = node_name(rpcs, addrs, ch, a.get("node_id"))
             except Exception as e:  # noqa: BLE001 — the check never costs the read
                 unknown = [{"error": str(e)[:120]}]
-            return (clock.day(lo), fees, pca_schedule(ranges, *chronos(spec, rpcs, addrs, ch)),
-                    reward_events(spec, rpcs, addrs, ch, lo, head, clock), unknown)
+            # R44 OT5a (Jake 2026-12-09): THE SCHEDULE IS READ FROM THE DECLARED SETTLEMENT WINDOWS on every chain
+            # (pca_settlement_blocks), as refresh_flows reads it; the scan above still names a new account. A window
+            # not read leaves that chain's part unknown (None): never a 0, never a carried value.
+            sched, how = settlement_schedule(spec, rpcs, addrs, ch, c, injected=bool(self._rpcs))
+            return (clock.day(lo), fees, sched, reward_events(spec, rpcs, addrs, ch, lo, head, clock), unknown, how)
 
         # R40: THE CHAINS ARE READ SIDE BY SIDE (each has its own endpoints and clock): Base's 30-day window alone is
         # ~230 log calls and ~470 block-time reads; one chain after the other took 230-255 s of the tier's 240 s
@@ -676,8 +704,13 @@ class OriginTrailChain:
         with ThreadPoolExecutor(max_workers=len(spec["chains"])) as ex:
             futs = [ex.submit(one, ch, c) for ch, c in spec["chains"].items()]
             got = [f.result() for f in futs]           # a chain that failed raises here: both chains or nothing
-        for day1, fees, pca, rewards, unknown in got:
+        unread = []
+        for (ch, _c), (day1, fees, pca, rewards, unknown, how) in zip(spec["chains"].items(), got):
             first = max(first or day1, day1)
+            out.skipped(SOURCE, name, f"conviction settlement window, {ch}: {how}", TIER)
+            if pca is None:
+                unread.append(ch)
+                pca = {}
             for a in unknown:
                 if "error" in a:
                     out.skipped(SOURCE, name, f"conviction account check not read: {a['error']}", TIER)
@@ -688,10 +721,15 @@ class OriginTrailChain:
                     rows[key][d] = rows[key].get(d, 0.0) + v
         cal = pd.date_range(max(first, start), end)         # the days every chain's window covers
         pv = [(d, rows["pca"].get(str(d.date()), 0.0)) for d in cal]
-        if pv:
-            why = PCA_PARTIAL_WHY if spec["chains"].get("base", {}).get("pca_from_block") else PCA_WINDOW_WHY
-            out.add(tidy(pv, name, "trac_pca_schedule_tokens", config.mark_source(f"{SOURCE}:{PCA_WHAT}", "PARTIAL") + why, TIER), SOURCE, name,
-                    f"trac_pca_schedule_tokens: {len(pv)} days to {end} (PCA commitments, not outside demand)", TIER)
+        if pv and len(unread) < len(spec["chains"]):     # every window unread: nothing is known, nothing is stored
+            # every window read: the source refresh_flows writes (both chains, not PARTIAL); else the chain read is
+            # the day's part only, marked PARTIAL as the Gnosis-only rows were (Base: the same words as before)
+            src = (f"{SOURCE}:{PCA_WHAT}[base,gnosis]" if not unread else
+                   config.mark_source(f"{SOURCE}:{PCA_WHAT}", "PARTIAL") + "".join(
+                       PCA_WINDOW_WHY if ch == "base" else f"[{ch} PCA settlement window not read]" for ch in unread))
+            out.add(tidy(pv, name, "trac_pca_schedule_tokens", src, TIER), SOURCE, name,
+                    f"trac_pca_schedule_tokens: {len(pv)} days to {end} (PCA commitments"
+                    + (f"; NOT READ: {', '.join(unread)}" if unread else "; base and gnosis") + ")", TIER)
         for key, metric, what in (("fees", "trac_publish_fees_tokens", FEE_WHAT),
                                   ("rewards", "trac_staker_rewards_tokens", "StakingV10.RewardsClaimed")):
             vals = [(d, rows[key].get(str(d.date()), 0.0)) for d in cal]
