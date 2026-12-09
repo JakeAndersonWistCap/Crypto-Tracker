@@ -1,0 +1,122 @@
+{
+ "Aave": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.75,
+    "to": 0.875,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Ether.fi": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.625,
+    "to": 0.75,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Ethereum": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.615384615,
+    "to": 0.692307692,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Fluid": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.875,
+    "to": 1.0,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "GEODNET": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.5,
+    "to": 0.571428571,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Maple": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.571428571,
+    "to": 0.714285714,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Near": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.857142857,
+    "to": 1.0,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "OriginTrail": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.857142857,
+    "to": 1.0,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Plume": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.5,
+    "to": 0.571428571,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Sky": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.666666667,
+    "to": 0.75,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Solana": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.6,
+    "to": 0.7,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ },
+ "Uniswap": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-09",
+    "from": 0.642857143,
+    "to": 0.714285714,
+    "why": "Jake 2026-12-09 R44 PB"
+   }
+  ]
+ }
+}

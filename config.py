@@ -59144,3 +59144,32 @@ _R44OT5B_MOVES = (
 )
 for _k, _to in _R44OT5B_MOVES:
     declare_later_move("OriginTrail", _k, _to, _R44OT5B, "2026-12-09")
+
+
+# =====================================================================================================================
+# ROUND 44 — LANE PB (Jake 2026-12-09). docs/r44_lane_pb.md.
+# "The payout cell takes the weaker band of its two inputs (holder_value_revenue_usd and revenue_usd), on every project
+# that shows a payout. If revenue is 0 or blank, the payout reads n/a and has no band. It doesn't count toward confidence
+# either way." Built in build_workbook._weaker_input_band: both CP payout columns (gross and net basis), on the series
+# each cell reads (payout_inputs: the fees-only holder value on Aerodrome, the S13 share series on Uniswap, the lag-matched
+# base on Pendle). An n/a payout and an input with no Data row or an N/A band give no band. The reader's Summary counts
+# the payout as green from its source cell's fill, as before. THE MOVES (one build of the dumps, as-of 2026-10-13): 12
+# Summary confidence cells (tests/fixtures/frozen_moves_r44_pb.json), each a later step under "then" where declared
+# before. No other frozen cell moves.
+# =====================================================================================================================
+def _load_r44_pb_moves() -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r44_pb.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R44_PB_MOVES_DECLARED = _load_r44_pb_moves()
