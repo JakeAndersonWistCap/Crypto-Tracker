@@ -240,6 +240,11 @@ Compared cell by cell, 642 cells differ in place between the baseline audit file
   follow-up. `done_check.py` runs but judges the new notes wrongly. `headline_check.py` stops on the first project.
 - **Tests that pin the old reader.** 26 test files name the old tabs, the old Highlights or the old look. This lane
   adapted the four freeze tests to the handover and ran the three named files. It did not repin the rest.
+  A run of nine of those files was stopped at its 45-minute cap. The 21 freeze tests in `test_pr1_freeze.py` passed.
+  Of the next 100 or so tests, about 70 failed. They are in `test_reader_look.py`, `test_highlights.py`,
+  `test_round_p4_q8.py`, `test_r17_round.py`, `test_own_checks.py` and `test_round_p1.py`. They pin the old tab
+  names, the old light look, the old Highlights and Leaderboard tabs and the old codes. The run ended before it
+  printed which test is which, so the split by file is not known.
 
 ## 4. For the sibling lanes
 
