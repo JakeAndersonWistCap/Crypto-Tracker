@@ -59173,3 +59173,171 @@ def _load_r44_pb_moves() -> int:
 
 
 R44_PB_MOVES_DECLARED = _load_r44_pb_moves()
+
+
+# ==== R45 B9 (Jake 2026-12-09): THE PROJECT BRIEF. Jake's text, his to edit. One entry per project: how the token gets
+# paid (one line), then the three things we look for. The reader's Project page shows it as written (reader_project.py).
+# Where a line states a status (paused, off), the page shows the status read from the data beside it, so this text never
+# has to carry a status that can change.
+PROJECT_BRIEF = {
+    "Ethereum": {
+        "paid": "The base layer most on-chain finance settles on. The fee burn and staking pay the token.",
+        "look_for": [
+            "Is settlement and stablecoin activity growing?",
+            "Is the fee burn keeping up with new issuance?",
+            "Does staking pay more than a T-bill?",
+        ],
+    },
+    "Solana": {
+        "paid": "A fast chain for trading and payments. Part of its fees is burned and stakers earn new issuance.",
+        "look_for": [
+            "Are fees growing against issuance?",
+            "Is stablecoin supply on the chain growing?",
+            "Is real settlement volume growing?",
+        ],
+    },
+    "Near": {
+        "paid": "Two businesses on one token: the chain and NEAR Intents. Fees fund buybacks.",
+        "look_for": [
+            "Are Intents volume and fees growing?",
+            "Do buybacks cover new issuance?",
+            "Is revenue growth holding?",
+        ],
+    },
+    "Hyperliquid": {
+        "paid": "A perps exchange on its own chain. Almost all revenue buys HYPE.",
+        "look_for": [
+            "Are volume and revenue growing?",
+            "Do buybacks outpace unlocks?",
+            "How far is the float from the full supply?",
+        ],
+    },
+    "OriginTrail": {
+        "paid": "A knowledge-graph network. Clients pay year-long subscriptions in TRAC, which reach stakers over time.",
+        "look_for": [
+            "Are new paying accounts joining?",
+            "Do the first subscriptions renew in mid-2027?",
+            "Is the share reaching stakers rising?",
+        ],
+    },
+    "Aethir": {
+        "paid": "A GPU compute network. Fees fund a daily burn.",
+        "look_for": [
+            "Is customer revenue growing against emissions?",
+            "How much supply unlocks this year?",
+            "Is the GPU fleet being used?",
+        ],
+    },
+    "Chainlink": {
+        "paid": "The main oracle and cross-chain network. Fees are converted into LINK for the Reserve.",
+        "look_for": [
+            "Is the Reserve growing?",
+            "Is customer revenue growing against emissions?",
+            "Is cross-chain usage growing?",
+        ],
+    },
+    "GEODNET": {
+        "paid": "A precision-location network. Most revenue buys and burns GEOD.",
+        "look_for": [
+            "Is revenue rising above emissions?",
+            "Is the station count growing?",
+            "Is the burn keeping up with new supply?",
+        ],
+    },
+    "World Mobile": {
+        "paid": "A community-run mobile network.",
+        "look_for": [
+            "Is revenue published?",
+            "Is there on-chain evidence of buybacks?",
+            "Are nodes and subscribers growing?",
+        ],
+    },
+    "Sky": {
+        "paid": "The issuer of the USDS stablecoin. Revenue buys SKY and pays stakers.",
+        "look_for": [
+            "Is USDS supply growing?",
+            "Are holders paid more than they are diluted?",
+            "Is the buyback growing?",
+        ],
+    },
+    "Pendle": {
+        "paid": "A marketplace for fixed yield. Most fees buy PENDLE for stakers.",
+        "look_for": [
+            "Are deposits and revenue recovering?",
+            "How much is bought back?",
+            "How much supply unlocks?",
+        ],
+    },
+    "Maple": {
+        "paid": "An on-chain credit manager. A share of revenue buys SYRUP, which the treasury holds.",
+        "look_for": [
+            "Are assets under management growing?",
+            "Is the buyback share rising?",
+            "Is revenue holding?",
+        ],
+    },
+    "Aerodrome": {
+        "paid": "The main exchange on Base. All trading fees go to locked AERO voters, and emissions pay liquidity providers.",
+        "look_for": [
+            "Do fees to voters cover emissions?",
+            "How much AERO is locked?",
+            "Is its share of trading volume growing?",
+        ],
+    },
+    "Aave": {
+        "paid": "The largest lending protocol. Its buyback is paused.",
+        "look_for": [
+            "Does the buyback restart?",
+            "Is revenue growing?",
+            "Is dilution staying near zero?",
+        ],
+    },
+    "Ether.fi": {
+        "paid": "Staking, vaults and a card. No revenue reaches holders.",
+        "look_for": [
+            "Does anything start reaching holders?",
+            "Is revenue growing?",
+            "How much supply unlocks?",
+        ],
+    },
+    "Fluid": {
+        "paid": "Lending and an exchange built together. Its buyback is paused.",
+        "look_for": [
+            "Does the buyback restart?",
+            "Is revenue growing?",
+            "Is its exchange gaining share?",
+        ],
+    },
+    "Morpho": {
+        "paid": "A lending network. The fee switch is off, so nothing reaches the token.",
+        "look_for": [
+            "Does the fee switch turn on, and where do fees go?",
+            "How much supply unlocks?",
+            "Are deposits growing?",
+        ],
+    },
+    "Plume": {
+        "paid": "A real-world-asset vault business. Vault fees do not reach PLUME.",
+        "look_for": [
+            "Do fees start reaching the token?",
+            "How much supply unlocks?",
+            "Are vault deposits growing?",
+        ],
+    },
+    "Pyth": {
+        "paid": "A price-data oracle. A share of revenue buys PYTH.",
+        "look_for": [
+            "Is recurring revenue growing?",
+            "How much is bought back?",
+            "What does the May 2027 unlock add?",
+        ],
+    },
+    "Uniswap": {
+        "paid": "The largest decentralised exchange. Protocol fees burn UNI.",
+        "look_for": [
+            "Does the burn outpace unlocks?",
+            "Are fees growing?",
+            "Is it holding its share of trading volume?",
+        ],
+    },
+}

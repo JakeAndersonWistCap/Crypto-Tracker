@@ -27,8 +27,10 @@ def apply_layout(wb, ctx) -> dict:
     # R17.D: the first sheet; Highlights is the second. It quotes the Summary: a workbook without one has no board
     board = (leaderboard.add_leaderboard(wb, ctx) if reader.SUMMARY in wb.sheetnames
              else {"ranked": {}, "provisional": [], "lines": {}})
+    import reader_project                                  # noqa: PLC0415 — R45 B6: the Project page (self-styled)
+    reader_project.add_project(wb, ctx)
     reader_look.apply_look(wb)
-    look = "reader_look.apply_look applied"
+    look ="reader_look.apply_look applied"
     LAST.clear()
     LAST.update({"cards": res["cards"], "rendered": res["rendered"], "omitted": res["omitted"],
                  "floor_met": res["floor_met"], "lines": res["lines"], "look": look,
