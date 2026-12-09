@@ -611,3 +611,77 @@ store. The rows come from the committed files, so the store gets what the dump r
 - `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations.
 - `tests/test_r44_origintrail_pca.py`: 19 passed. One pin was repinned: the fees and revenue handovers now hold three
   points. The test asserts the full tuple; the old pin, `ordered_points[1]`, is kept in a comment.
+
+## 12
+
+Lane OT5b, Jake 2026-12-09, items 2 and 3. Code: `build_workbook._pca_subscription_views` and `_read_before_close`.
+Config: the block "ROUND 44 — LANE OT5b" at the end of `config.py`.
+
+### Item 2: the dump's 12-04 is a day not yet read
+
+The dump's run read 12-04 at 09:33 UTC. The dump was taken at 14:40 UTC the same day. So 12-04 had not closed when it
+was read.
+
+The reader reads direct fees on closed days only. So the run held no direct-fee row for 12-04. The price is a stock, and
+it was stored for 12-04. The view formed a revenue day for every day with a price. So 12-04 got a row of the
+subscriptions alone, marked PARTIAL. That row was the series' latest, so it set the status of Master's Fees Q0 and
+Revenue Q0 to AMBER.
+
+The build already has a rule for a day not yet read. `config.drop_current_day` does not store today's row of a flow from
+a provider that publishes early. The as-of day not yet read has no row, and a window counts only the days its rows
+cover (PR1.S1). `_provisional_views` holds back a listed series' latest day until a later run re-reads it. In each case
+the day has no row. It is not filled and not carried forward.
+
+The view now follows that rule. A day whose price row was read before the day closed is a day not yet read. The view
+forms no row for it. That covers fees, revenue, A2 customer revenue and the holder value from the conviction schedule.
+On the dump this is 12-04 alone. It is the only price row of the 401 read before its day closed. The latest graded row
+of each series is now 12-03, which holds its direct fees. Nothing is filled from othub. No value is carried forward.
+
+On the live store the rule does the same thing every day. A run reads that day's price before the day closes. That day
+gets no revenue row until the next daily run, which reads its price again and its direct fees in full.
+
+### Why the rule is scoped to OriginTrail
+
+Jake preferred a general rule: a dump's cut day is not yet read. That rule would move other frozen projects' cells.
+Every one of the 20 dumps holds rows dated its cut day and read before that day closed. Twelve of the other 19 hold
+flows among them. Examples are Uniswap's 10-13 buyback of 38,000 UNI, GEODNET's 85,000 GEOD and Hyperliquid's 10-13
+burns. Those days lie inside Q0 of the 10-13 as-of, so dropping them would move Q0 sums. So the rule is a key on
+OriginTrail's view spec, `PCA_SUBSCRIPTION_REVENUE["OriginTrail"]["not_yet_read"]`. The view serves OriginTrail only.
+
+### The moved cells
+
+One cell moved on the one build of the dumps. Every other frozen project reads 0 moves.
+
+| Cell | Before | After |
+|---|---|---|
+| Reader Summary: Confidence (share green) | 0.714285714 (5 of 7) | 0.857142857 (6 of 7) |
+
+Master's Fees Q0 and Revenue Q0 keep their values, 1,224,601.94. Their fill turns from AMBER to GREEN. 12-04 lies
+outside Q0, so no sum changes. The move is declared in `_R44OT5B_MOVES` with why "Jake 2026-12-09 R44 OT5b". The cell
+was declared before, so the new value is a later step under "then".
+
+### Item 3: why CP's net payout cell is not green
+
+The cell is CP Comparability, column "Payout ratio — the project's own net basis", on OriginTrail's row. It reads
+0.153877895. It has no fill at all. It has no status reason, because no band is set on it. Its comment is the
+PAYOUT ABOVE 1 note: "Reads below 1 now and above 1 from mid-2027 — timing. Holder value is what the subscriptions pay
+into the staking pool on the protocol's own schedule ...".
+
+The cause is not 12-04. The cell had no fill before item 2 and has none after it. A CP cell gets a band only when its
+column names one metric. The build then copies that metric's Data-row band onto the cell. The payout columns name no
+metric, because they divide two series. So the build never grades them. No project's net payout cell carries a fill.
+Every project row of the column reads no fill on this build.
+
+The reader counts a number as green only when its source cell has the green fill. So the payout ratio is counted as a
+number and never as green, for every project that shows one.
+
+This is a real gap and it could be filled by a rule. The payout cell could take the weaker band of its two inputs.
+These are `holder_value_revenue_usd` and `revenue_usd`. On OriginTrail both are now GREEN, so the cell would read GREEN.
+That rule would change every project's payout cell and many confidence figures. It is Jake's decision. I changed
+nothing for it. So OriginTrail's confidence stays at 6 of 7.
+
+### Checks
+
+- `python project_freeze.py --compare all`: 0 undeclared on all 20 frozen projects.
+- `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations.
+- `tests/test_r44_origintrail_pca.py`: 19 passed. No pin was repinned.

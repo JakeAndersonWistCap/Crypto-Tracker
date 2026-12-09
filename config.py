@@ -59107,3 +59107,34 @@ _R44OT4_MOVES = (
 )
 for _k, _to in _R44OT4_MOVES:
     declare_later_move("OriginTrail", _k, _to, _R44OT4, "2026-12-08")
+
+
+# =====================================================================================================================
+# ROUND 44 — LANE OT5b (Jake 2026-12-09, item 2). docs/r44_lane_ot.md § 12.
+# "12-04: exclude it. The dump was cut mid-day, so 12-04 wasn't a hole. It hadn't finished. Treat the dump's part-day
+# the way a day not yet read is treated, so the series' latest graded row is 12-03. Don't fill it from othub."
+# The dump's run read 12-04's price at 09:33 UTC, before the day closed; the direct fees are read on closed days only, so
+# that run could not see 12-04's. build_workbook._pca_subscription_views now forms no row for a day whose price was read
+# before the day closed (drop_current_day's "today"; the as-of day not yet read of PR1.S1): no fee, revenue, customer
+# revenue or schedule-derived holder row. Never a fill, never a carried value. The live store reads the day in full on
+# the next daily run. SCOPED TO ORIGINTRAIL'S VIEW, not a general "a dump's cut day is not yet read": every one of the 20
+# dumps holds rows dated its cut day and read before it closed (flows in 12 of the other 19) (Uniswap's 10-13 buyback of 38,000 UNI,
+# GEODNET's 85,000 GEOD, Hyperliquid's 10-13 burns), inside Q0 of the 10-13 as-of, so a general rule would move other
+# frozen projects' cells.
+# =====================================================================================================================
+_R44OT5B = "Jake 2026-12-09 R44 OT5b"
+PCA_SUBSCRIPTION_REVENUE["OriginTrail"]["not_yet_read"] = {
+    "rule": "a day whose price row was read before the day closed is not yet read: no fee, revenue or schedule-derived "
+            "row for it (the direct fees are read on closed days only)",
+    "decided": _R44OT5B, "date": "2026-12-09"}
+# THE MOVES (one build of the dumps, as-of 2026-10-13): one OriginTrail cell; every other frozen project reads 0. With
+# 12-04 not yet read, the latest graded row of fees_usd / revenue_usd / customer_revenue_usd is 2026-12-03, which holds
+# its direct fees: Master Fees Q0 and Revenue Q0 turn from AMBER (PARTIAL) to GREEN, their values unchanged (12-04 lies
+# outside Q0). Confidence reads 6 of 7: the seventh, the payout ratio, reads CP's net payout cell, which no build grades
+# (docs/r44_lane_ot.md § 12). A cell declared before takes this as a later step under "then" (declare_later_move).
+_R44OT5B_MOVES = (
+    ('reader|Summary|Confidence (share green)',
+     0.857142857),   # was 0.714285714 (R44 OT4, 5 of 7)
+)
+for _k, _to in _R44OT5B_MOVES:
+    declare_later_move("OriginTrail", _k, _to, _R44OT5B, "2026-12-09")
