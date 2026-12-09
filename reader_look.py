@@ -1,69 +1,331 @@
-"""reader_look.py - the reader's LOOK (docs/highlights_spec.md section 3, SPEC.md P2g-4; every reader, P4-Q8).
+"""reader_look.py - THE READER'S LOOK AND WORDS (R45, Jake 2026-12-09: B0 the dark theme, B1 codes and wording).
 
-`apply_look(wb)` restyles the openpyxl READER workbook in place. STYLING ONLY: no cell value, formula, comment, rank,
-code, number format (bar the token-count format) or tab structure changes. A cell FILL keeps its one meaning -
-confidence - so the only fills added are the spec's own: the two alternating blue group bands (row 3) and the zebra
-#F7F8FA on data rows, and each only on a cell that has no fill yet. Everything else is font colour, data bars and
-borders. Idempotent.
+`apply_look(wb, ctx)` finishes the openpyxl READER workbook in place, just before it is saved. PRESENTATION ONLY: no
+stored number changes. It does four things to every visible tab it owns:
+
+    1. WORDS (reader_words): a code cell shows its plain label ("blocked" reads "waiting on data"), a raw series or
+       config name shows its plain name, and every hover note is cut to the house form (two plain sentences, one
+       caveat, "Full working: audit file, <cell>").
+    2. NUMBER FORMATS: $1.2bn / $345m / $12.3k, 1.2bn / 345m for token counts, one decimal for % and x. A format's own
+       words (" · revenue", " — paused since …") are kept. Formats change; values do not.
+    3. THE DARK THEME (reader_theme): the whole sheet dark through column styles, gridlines off, Segoe UI, the
+       confidence tints remapped to their dark shades, a one-line tint legend on every page, green and red text for
+       the sign of a change only, dark charts.
+    4. TAB ORDER: Home, Leaderboards, Project (when they exist), All projects, the four category pages, Compare,
+       Business, Charts, Glossary, Start here, Project notes. The first tab opens.
+
+A tab in SELF_STYLED styles itself (the sibling lanes' pages): it is placed in the order and otherwise left alone.
+Idempotent.
 """
 from __future__ import annotations
 
+import re
+
 from openpyxl.formatting.rule import DataBarRule, FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
 
 import reader
+import reader_theme as T
+import reader_words as W
 
-NAVY, WHITE, GREY = "14213D", "FFFFFF", "7F7F7F"
-BAND_BLUES = ("2F5597", "5B8DB8")
-ZEBRA = "F7F8FA"
-BORDER_GREY = "D9D9D9"
-SIGN_GREEN, SIGN_RED = "1B7F5C", "B23A48"
-BAR_TEAL = "8FD3CF"
-BODY = "Calibri"
+SELF_STYLED = {"Home", "Leaderboards", "Project"}
 ZOOM = 90
 HEADER_ROW, BAND_ROW, FIRST_DATA_ROW = 4, 3, 5
-HEADER_HEIGHT, HEADER_TALL = 32, 44
-
-# the same convention as reader.FMT_USD, without the $
-TOKEN_FMT = '[>=1000000000]#,##0.0,,,"bn";[>=1000000]#,##0.0,,"m";#,##0'
+HEADER_HEIGHT, HEADER_TALL = 34, 48
 
 DATA_TABS = (reader.SUMMARY, reader.A1_TAB, reader.A2_TAB, reader.A3_TAB, reader.A4_TAB, reader.COMPARISON,
              reader.BUSINESS)
-HIGHLIGHTS = "Highlights"
-LEADERBOARD = "Leaderboard"                                             # R17.D: the first sheet
-TAB_ORDER = (LEADERBOARD, HIGHLIGHTS, *DATA_TABS, reader.NOTES, reader.CHARTS, reader.ABOUT, reader.DEFS)   # P3-6: + Project notes
-TAB_COLOURS = {LEADERBOARD: "C55A11", HIGHLIGHTS: "1F8A8A", reader.SUMMARY: NAVY, reader.A1_TAB: "2F5597", reader.A2_TAB: "2F5597",
-               reader.A3_TAB: "2F5597", reader.A4_TAB: "2F5597", reader.COMPARISON: "5B6B7B",
-               reader.BUSINESS: "5B6B7B", reader.NOTES: "5B6B7B", reader.CHARTS: "BFBFBF", reader.ABOUT: "BFBFBF",
-               reader.DEFS: "BFBFBF"}
+TAB_ORDER = (reader.HOME, reader.LEADERBOARDS, reader.PROJECT, *DATA_TABS, reader.CHARTS, reader.DEFS, reader.ABOUT,
+             reader.NOTES)
+ARCH_OF_TAB = {reader.A1_TAB: 1, reader.A2_TAB: 2, reader.A3_TAB: 3, reader.A4_TAB: 4}
 
-SIGN_WORDS = ("growth", "change", "net holder yield", "net supply change", "staking yield minus")
-BAR_COLUMNS = ("Holder value yield", "Total dilution, % of float")      # plain single-colour bars
-DIVERGING_COLUMN = "Net holder yield"                                   # zero in the middle of the bar range
+# ---- fills: the light audit-era shade -> its dark shade. A TINT KEEPS ITS ONE MEANING, CONFIDENCE. ----
+# The three confidence shades are reader_theme's. A stale, hand-entered or modelled number is a real number with a
+# caveat, so it takes the caveat shade (its hover note says which). The others are neutral greys and one violet, none
+# of them near the three confidence shades.
+NEUTRAL_NA = "1B1D21"            # "no number here" (the audit's n/a and gap grey)
+NEUTRAL_HISTORY = "22252A"       # history still loading, a parked row, a section
+NEUTRAL_UNVERIFIED = "2A2C31"    # no source found
+REVIEW = "2A2140"                # flagged for review (violet)
+GROUP = "1A2233"                 # a group row or divider
+SELECT = "1D2A44"                # the period picker
+FILL_MAP = {
+    **T.TINT_FROM_LIGHT,
+    "FCE4D6": T.TINT_CAVEAT, "FFE699": T.TINT_CAVEAT, "FFFF00": T.TINT_CAVEAT,
+    "F2F2F2": NEUTRAL_NA, "EDEDED": NEUTRAL_HISTORY, "D9D9D9": NEUTRAL_UNVERIFIED, "E4DFEC": REVIEW,
+    "D9E1F2": GROUP, "1F3864": T.CARD,
+    "FFF2CC": None,              # the audit's "headline figure" highlight is not a confidence band: no tint
+    "F7F8FA": None, "2F5597": T.CARD, "5B8DB8": T.CARD,
+}
+DARK_FILLS = {T.BG, T.CARD, T.TINT_VERIFIED, T.TINT_CAVEAT, T.TINT_NOT_USABLE, NEUTRAL_NA, NEUTRAL_HISTORY,
+              NEUTRAL_UNVERIFIED, REVIEW, GROUP, SELECT}
+KEEP_FONT = {T.UP, T.DOWN, T.CAVEAT, T.MUTED, T.TEXT}
+BAR_COLOUR = "1F6F5A"
+SIGN_WORDS = ("growth", "change")                                       # a change, by its header
+SIGN_ENDS = (" 30d", " 90d")
+BAR_COLUMNS = ("Holder value yield", "Total dilution, % of float")
+DIVERGING_COLUMN = "Net holder yield"
+
+# ---- number formats ----
+USD_BIG = '[>=1000000000]$#,##0.0,,,"bn";[>=1000000]$#,##0,,"m";$#,##0.0,"k"'      # = reader_theme.FMT_USD
+USD_SMALL = '$#,##0'
+TOK_BIG = '[>=1000000000]#,##0.0,,,"bn";[>=1000000]#,##0,,"m";#,##0.0,"k"'         # = reader_theme.FMT_TOKENS
+TOK_SMALL = '#,##0'
+_OLD_USD = reader.FMT_USD.split(";")
+_OLD_TOK_LOOK = '[>=1000000000]#,##0.0,,,"bn";[>=1000000]#,##0.0,,"m";#,##0'.split(";")
+_DATA_REF = re.compile(r"^=_data!\$([A-Z]+)\$(\d+)$")
 
 
-def _font(f: Font, **kw) -> Font:
-    """The same font with Calibri 10 (or the overrides); bold, italic, colour and the rest kept."""
-    keep = dict(bold=f.b, italic=f.i, underline=f.u, strike=f.strike, vertAlign=f.vertAlign, color=f.color)
-    keep.update(name=BODY, size=10)
+def _rgb(fill) -> str | None:
+    if fill is None or fill.fill_type != "solid":
+        return None
+    v = fill.fgColor.rgb
+    return str(v)[-6:].upper() if isinstance(v, str) else None
+
+
+def _font_rgb(font) -> str | None:
+    if font is None or font.color is None or not isinstance(font.color.rgb, str):
+        return None
+    return font.color.rgb[-6:].upper()
+
+
+def _f(font, **kw) -> Font:
+    keep = dict(name=T.FONT_NAME, size=T.SIZE_BODY, bold=font.b, italic=font.i, underline=font.u, strike=font.strike,
+                vertAlign=font.vertAlign, color=T.TEXT)
     keep.update(kw)
     return Font(**keep)
 
 
 def _header_cols(ws) -> list:
-    """[(column index, header text)] of the header row."""
     return [(c, str(ws.cell(HEADER_ROW, c).value)) for c in range(1, ws.max_column + 1)
             if ws.cell(HEADER_ROW, c).value is not None]
 
 
 def _project_rows(ws) -> list:
-    """The project rows: a name in column A and something in column B (section labels and notes have no column B)."""
     return [r for r in range(FIRST_DATA_ROW, ws.max_row + 1)
             if ws.cell(r, 1).value not in (None, "") and ws.cell(r, 2).value is not None]
 
 
 def _is_data_tab(ws) -> bool:
     return ws.title in DATA_TABS and ws.cell(HEADER_ROW, 1).value is not None
+
+
+# ============================================================================================ 1. words
+def _unranked_reason(ws, row: int, key_col: int | None) -> str:
+    import config                                          # noqa: PLC0415
+    name = str(ws.cell(row, 1).value or "")
+    arch = ARCH_OF_TAB.get(ws.title)
+    if arch is None:
+        tags = (config.PROJECT_BY_NAME.get(name) or {}).get("archetypes") or []
+        arch = int(tags[0]) if tags else 0
+    key = ws.cell(row, key_col).value if key_col else ""
+    return W.unranked_label(config.archetype_status(name, arch), key if isinstance(key, str) else "")
+
+
+def _words(ws, out: dict) -> None:
+    """Codes to labels, raw names to plain names, notes to the house form. A formula is never touched."""
+    heads = {h: c for c, h in _header_cols(ws)} if _is_data_tab(ws) else {}
+    rank_cols = {c: (heads.get("Archetype key") if ws.title == reader.COMPARISON else 3)
+                 for h, c in heads.items() if h.startswith("Rank in")}
+    rows = set(_project_rows(ws)) if heads else set()
+    notes_tab = ws.title == reader.NOTES
+    # the rank column first: its reason reads the key cell as it was written (the old code)
+    for c, kc in rank_cols.items():
+        for r in rows:
+            cell = ws.cell(r, c)
+            if cell.value == "unranked":
+                cell.value = _unranked_reason(ws, r, kc)
+                out["codes_relabelled"] += 1
+    for cell in list(ws._cells.values()):
+        v = cell.value
+        if isinstance(v, str) and not v.startswith("="):
+            new = v
+            if (cell.row in rows and cell.column > 2) or (notes_tab and cell.column == 2 and cell.row >= FIRST_DATA_ROW):
+                new = W.relabel(v)
+                if new != v:
+                    out["codes_relabelled"] += 1
+            if new == v and "_" in v:
+                new = W.humanize(v)
+                if new != v:
+                    out["names_made_plain"] += 1
+            if new != v:
+                cell.value = new
+        if cell.comment is not None:
+            text = W.plain_note(W.tab_words(cell.comment.text))
+            if text != cell.comment.text:
+                cell.comment.text = text
+                out["notes_rewritten"] += 1
+            cell.comment.width, cell.comment.height = 340, 150
+
+
+# ============================================================================================ 2. number formats
+def _cell_number(wb, cell):
+    """The number a `=_data!$X$n` cell shows, or None where it is not such a cell (its size is then not known here)."""
+    v = cell.value
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    m = _DATA_REF.match(v) if isinstance(v, str) else None
+    if not m or reader.DATA_SHEET not in wb.sheetnames:
+        return None
+    d = wb[reader.DATA_SHEET][f"{m.group(1)}{m.group(2)}"].value
+    return float(d) if isinstance(d, (int, float)) and not isinstance(d, bool) else None
+
+
+def _swap(fmt: str, old: list, big: str, small: str, n) -> str | None:
+    """`fmt` with the old three-part money or token pattern replaced, each part's own trailing words kept. None where
+    `fmt` is not that pattern."""
+    parts = fmt.split(";")
+    if len(parts) != len(old) or not all(p.startswith(o) for p, o in zip(parts, old)):
+        return None
+    tails = [p[len(o):] for p, o in zip(parts, old)]
+    if n is not None and abs(n) < 1000:
+        return small + tails[-1]
+    return ";".join(b + t for b, t in zip(big.split(";"), tails))
+
+
+def _formats(wb, ws, out: dict) -> None:
+    for cell in ws._cells.values():
+        fmt = cell.number_format
+        if cell.value is None or not fmt or fmt in ("General", "@"):
+            if fmt == "General" and isinstance(cell.value, float) and cell.value != int(cell.value):
+                cell.number_format = "#,##0.0"                    # no raw decimals
+                out["formats"] += 1
+            continue
+        if isinstance(cell.value, str) and not cell.value.startswith("="):
+            continue
+        n = _cell_number(wb, cell)
+        new = None
+        if fmt.startswith(_OLD_USD[0]):
+            new = _swap(fmt, _OLD_USD, USD_BIG, USD_SMALL, n)
+        elif fmt.startswith(_OLD_TOK_LOOK[0]):
+            new = _swap(fmt, _OLD_TOK_LOOK, TOK_BIG, TOK_SMALL, n)
+        elif fmt == reader.FMT_TOK or (fmt.startswith(reader.FMT_TOK + '"') and ";" not in fmt):
+            tail = fmt[len(reader.FMT_TOK):]
+            if n is not None and abs(n) >= 1e6:
+                new = ";".join(p + tail for p in TOK_BIG.split(";"))
+        if new and new != fmt:
+            cell.number_format = new
+            out["formats"] += 1
+
+
+# ============================================================================================ 3. the dark theme
+_SIDE = Side(style="thin", color=T.CARD_BORDER)
+ROW_LINE = Border(bottom=_SIDE)
+BOX = Border(left=_SIDE, right=_SIDE, top=_SIDE, bottom=_SIDE)
+
+
+def _dark_fill(cell) -> None:
+    rgb = _rgb(cell.fill)
+    if rgb is None:
+        cell.fill = T.FILL_BG
+    elif rgb in DARK_FILLS:
+        return
+    else:
+        new = FILL_MAP.get(rgb, NEUTRAL_HISTORY)
+        cell.fill = T.fill(new) if new else T.FILL_BG
+
+
+def _dark_sheet(ws) -> None:
+    """The whole sheet dark through column styles: every used column, then one range to the last column."""
+    last = max(ws.max_column, 26) + 2
+    T.dark_sheet(ws, last_col=last)
+    tail = ws.column_dimensions[get_column_letter(last + 1)]
+    tail.min, tail.max = last + 1, 16384
+    tail.fill, tail.font = T.FILL_BG, T.font()
+    ws.sheet_view.zoomScale = ZOOM
+    ws.sheet_properties.tabColor = T.CARD_BORDER
+
+
+def _legend(ws, row: int, col: int) -> None:
+    """The one-line tint legend: four small cells, each in the shade it explains."""
+    lab = ws.cell(row, col, "Tint")
+    lab.font, lab.fill = T.font(T.SIZE_LABEL, color=T.MUTED), T.FILL_BG
+    lab.alignment = Alignment(horizontal="right", vertical="center")
+    for i, (text, shade) in enumerate((("verified", T.TINT_VERIFIED), ("has a caveat", T.TINT_CAVEAT),
+                                       ("not usable", T.TINT_NOT_USABLE), ("computed here", None)), start=1):
+        c = ws.cell(row, col + i, text)
+        c.font = T.font(T.SIZE_LABEL, color=T.TEXT if shade else T.MUTED)
+        c.fill = T.fill(shade) if shade else T.FILL_BG
+        c.alignment = Alignment(horizontal="center", vertical="center", shrink_to_fit=True)
+        c.border = BOX
+
+
+def _title_rows(ws) -> None:
+    """Row 1: the tab's name, then the legend. The old long title joins the line under it."""
+    a1 = ws.cell(1, 1)
+    old = str(a1.value or "")
+    sub_col = 6 if ws.title == reader.COMPARISON else 1
+    if old and old != ws.title and not old.startswith("="):
+        rest = old.split(" — ", 1)[1] if " — " in old else ""
+        a1.value = ws.title
+        sub = ws.cell(2, sub_col)
+        if rest and isinstance(sub.value, (str, type(None))) and rest.lower() not in str(sub.value or "").lower():
+            sub.value = (rest[:1].upper() + rest[1:] + ". " + str(sub.value or "")).strip()
+    a1.font = T.font(T.SIZE_TITLE, bold=True)
+    ws.row_dimensions[1].height = 26
+    for c in (ws.cell(2, sub_col), ws.cell(3, 1)):
+        if isinstance(c.value, str):
+            c.font = T.font(T.SIZE_LABEL, color=T.MUTED)
+            c.alignment = Alignment(vertical="center", wrap_text=False)
+
+
+def _style_data_tab(ws, out: dict) -> None:
+    cols = _header_cols(ws)
+    ncols = max(c for c, _ in cols)
+    rows = _project_rows(ws)
+    rowset = set(rows)
+    _title_rows(ws)
+    if ws.title == reader.COMPARISON:
+        for ref in ("B2", "D2"):
+            ws[ref].fill, ws[ref].border = T.fill(SELECT), BOX
+            ws[ref].font = T.font(11, bold=True)
+        ws["A2"].font = T.font(T.SIZE_BODY, bold=True)
+        ws["C2"].font = T.font(T.SIZE_LABEL, color=T.MUTED)
+    for cell in list(ws._cells.values()):
+        r, c = cell.row, cell.column
+        if r <= 2 or (r == 3 and c == 1):
+            if _rgb(cell.fill) not in DARK_FILLS:
+                cell.fill = T.FILL_BG
+            continue
+        if r == BAND_ROW:
+            cell.fill = T.FILL_BG
+            if cell.value is not None:
+                cell.font = T.font(T.SIZE_LABEL, bold=True, color=T.MUTED)
+            continue
+        if r == HEADER_ROW:
+            cell.fill, cell.border = T.FILL_CARD, ROW_LINE
+            cell.font = T.font(T.SIZE_LABEL, bold=True)
+            cell.alignment = Alignment(wrap_text=True, vertical="center", horizontal=cell.alignment.horizontal)
+            continue
+        _dark_fill(cell)
+        v = cell.value
+        rgb = _font_rgb(cell.font)
+        is_text_value = isinstance(v, str) and not v.startswith("=")
+        if r in rowset and c <= ncols:
+            cell.border = ROW_LINE
+            if is_text_value and c > 2 and W.is_label(v):
+                cell.font = _f(cell.font, size=T.SIZE_LABEL, italic=v != W.DASH, color=T.MUTED, bold=False)
+                cell.alignment = Alignment(horizontal="center" if v == W.DASH else "right", vertical="center")
+                out["codes_styled"] += 1
+                continue
+            if is_text_value and c > 2 and v.startswith(("Thin",)) and ws.cell(HEADER_ROW, c).value == "Data":
+                cell.font = _f(cell.font, color=T.CAVEAT)
+                continue
+        if r not in rowset and c == 1 and v is not None and ws.cell(r, 2).value is None:      # a divider row
+            cell.font = _f(cell.font, bold=True, color=T.MUTED)
+            for cc in range(1, ncols + 1):
+                ws.cell(r, cc).fill = T.fill(GROUP)
+            continue
+        cell.font = _f(cell.font, color=rgb if rgb in KEEP_FONT else (T.MUTED if rgb in ("7F7F7F", "595959", "808080")
+                                                                     else T.TEXT))
+    tall = any(len(str(h)) > 2.0 * (ws.column_dimensions[get_column_letter(c)].width or 8.43)
+               and not ws.column_dimensions[get_column_letter(c)].hidden for c, h in cols)
+    ws.row_dimensions[HEADER_ROW].height = HEADER_TALL if tall else HEADER_HEIGHT
+    heads = {h.strip().lower(): c for c, h in cols}
+    tok = heads.get("token") or heads.get("project") or 1
+    ws.freeze_panes = ws.cell(FIRST_DATA_ROW, tok + 1)
+    _legend(ws, 1, 4)
 
 
 def _has_rule(ws, sqref: str, kind: str, key: str) -> bool:
@@ -82,130 +344,145 @@ def _has_rule(ws, sqref: str, kind: str, key: str) -> bool:
     return False
 
 
-def _style_cells(ws, out: dict) -> None:
-    """Calibri 10 body, title, header row, band row, borders, zebra, codes - on one data tab."""
-    ncols = max(c for c, _ in _header_cols(ws))
-    rows = _project_rows(ws)
-    rowset = {r: i for i, r in enumerate(rows)}
-    side = Side(style="thin", color=BORDER_GREY)
-    box = Border(left=side, right=side, top=side, bottom=side)
-    zebra = PatternFill("solid", fgColor=ZEBRA)
-    # group bands: each block label runs to the next label; two alternating blues; a cell with a fill keeps it
-    labels = [c for c in range(1, ncols + 1) if ws.cell(BAND_ROW, c).value not in (None, "")
-              and not str(ws.cell(BAND_ROW, c).value).startswith("As of")]
-    for i, c0 in enumerate(labels):
-        c1 = (labels[i + 1] if i + 1 < len(labels) else ncols + 1) - 1
-        blue = PatternFill("solid", fgColor=BAND_BLUES[i % 2])
-        for c in range(c0, c1 + 1):
-            cell = ws.cell(BAND_ROW, c)
-            if cell.fill.fill_type is None:
-                cell.fill = blue
-            if c == c0:
-                cell.font = _font(cell.font, bold=True, color=WHITE)
-    out["bands"] += len(labels)
-    codes = 0
-    for cell in list(ws._cells.values()):
-        r, c = cell.row, cell.column
-        if r == 1 and c == 1:
-            cell.font = _font(cell.font, size=18, bold=True, color=NAVY)
-            continue
-        if r == HEADER_ROW and c <= ncols and cell.value is not None:
-            cell.font = _font(cell.font, bold=True, color=WHITE)
-            cell.alignment = Alignment(wrap_text=True, vertical="center", horizontal=cell.alignment.horizontal)
-            if cell.fill.fill_type is None:
-                cell.fill = reader.FILL_HEAD
-            continue
-        cell.font = _font(cell.font)
-        if r in rowset and c <= ncols:
-            cell.border = box
-            if cell.fill.fill_type is None and rowset[r] % 2 == 1:
-                cell.fill = zebra
-            if isinstance(cell.value, str) and (cell.value in reader.CODES
-                                                or cell.value.startswith(reader.BLOCKED_UNTIL)):   # R44: dated code
-                cell.font = _font(cell.font, italic=True, color=GREY)
-                cell.alignment = Alignment(horizontal="center", vertical=cell.alignment.vertical,
-                                           wrap_text=cell.alignment.wrap_text)
-                codes += 1
-    # 32 as specified; 44 only when a visible header needs three lines at its column width (it would clip at 32)
-    from openpyxl.utils import get_column_letter as L                   # noqa: PLC0415
-    tall = any(len(str(ws.cell(HEADER_ROW, c).value)) > 2.2 * (ws.column_dimensions[L(c)].width or 8.43)
-               and not ws.column_dimensions[L(c)].hidden for c in range(1, ncols + 1)
-               if ws.cell(HEADER_ROW, c).value is not None)
-    ws.row_dimensions[HEADER_ROW].height = HEADER_TALL if tall else HEADER_HEIGHT
-    out["codes_styled"] += codes
-    # freeze under the header row, after the Token column
-    heads = {h.strip().lower(): c for c, h in _header_cols(ws)}
-    tok = heads.get("token") or heads.get("project") or 1          # Business has no Token column: after Project
-    ws.freeze_panes = ws.cell(FIRST_DATA_ROW, tok + 1)
-
-
 def _sign_and_bars(ws, out: dict) -> None:
+    """Green and red text for the sign of a change only; the three in-cell bars on Compare."""
     rows = _project_rows(ws)
     if not rows:
         return
     lo, hi = rows[0], rows[-1]
-    from openpyxl.utils import get_column_letter as L                   # noqa: PLC0415
     for c, h in _header_cols(ws):
-        if not any(w in h.lower() for w in SIGN_WORDS):
+        low = h.lower()
+        if not (any(w in low for w in SIGN_WORDS) or low.endswith(SIGN_ENDS)) or low.startswith("what changed"):
             continue
-        col = L(c)
+        col = get_column_letter(c)
         sq = f"{col}{lo}:{col}{hi}"
         out["sign_columns"].append(f"{ws.title}!{h}")
-        for colour, op in ((SIGN_GREEN, ">"), (SIGN_RED, "<")):
+        for colour, op in ((T.UP, ">"), (T.DOWN, "<")):
             if not _has_rule(ws, sq, "expression", colour):
-                # ISNUMBER guard: Excel ranks text above every number, so a bare "> 0" would colour the codes
+                # ISNUMBER guard: a spreadsheet ranks text above every number, so a bare "> 0" would colour the codes
                 ws.conditional_formatting.add(sq, FormulaRule(
                     formula=[f"AND(ISNUMBER({col}{lo}),{col}{lo}{op}0)"], font=Font(color=colour)))
     if ws.title != reader.COMPARISON:
         return
     for c, h in _header_cols(ws):
-        want = next((b for b in (*BAR_COLUMNS, DIVERGING_COLUMN) if h.startswith(b)), None)
+        want = next((b for b in (*BAR_COLUMNS, DIVERGING_COLUMN) if h == b), None)
         if want is None or want in out["bar_columns"]:
             continue
-        col = L(c)
+        col = get_column_letter(c)
         sq = f"{col}{lo}:{col}{hi}"
         rng = f"${col}${lo}:${col}${hi}"
         out["bar_columns"].append(want)
-        if _has_rule(ws, sq, "dataBar", BAR_TEAL):
+        if _has_rule(ws, sq, "dataBar", BAR_COLOUR):
             continue
         if want == DIVERGING_COLUMN:
-            # symmetric range about zero: zero sits mid-bar, a negative reads short, a positive long (the sign
-            # font colour carries red/green). openpyxl cannot write Excel's negative-bar colour (x14 extLst).
             span = f"MAX(MAX({rng}),-MIN({rng}))"
-            rule = DataBarRule(start_type="formula", start_value=f"-{span}", end_type="formula",
-                               end_value=span, color=BAR_TEAL)
+            rule = DataBarRule(start_type="formula", start_value=f"-{span}", end_type="formula", end_value=span,
+                               color=BAR_COLOUR)
         else:
-            rule = DataBarRule(start_type="num", start_value=0, end_type="max", color=BAR_TEAL)
+            rule = DataBarRule(start_type="num", start_value=0, end_type="max", color=BAR_COLOUR)
         ws.conditional_formatting.add(sq, rule)
     out["bar_columns_missing"] = [b for b in (*BAR_COLUMNS, DIVERGING_COLUMN) if b not in out["bar_columns"]]
 
 
-def _token_format(ws) -> int:
-    n = 0
-    for cell in ws._cells.values():
-        if cell.number_format == reader.FMT_TOK and cell.value is not None \
-                and (not isinstance(cell.value, str) or cell.value.startswith("=")):
-            cell.number_format = TOKEN_FMT
-            n += 1
-    return n
+def _style_text_tab(ws) -> None:
+    """A tab of text (Glossary, Start here, Project notes, Charts): dark, the house font, its own emphasis kept."""
+    for cell in list(ws._cells.values()):
+        rgb = _rgb(cell.fill)
+        head = rgb == "1F3864"
+        _dark_fill(cell)
+        f = cell.font
+        frgb = _font_rgb(f)
+        size = f.sz or T.SIZE_BODY
+        if cell.row == 1 and cell.column == 1:
+            cell.font = T.font(T.SIZE_TITLE, bold=True)
+        elif head:
+            cell.font = T.font(T.SIZE_LABEL, bold=True)
+            cell.border = ROW_LINE
+        elif isinstance(cell.value, str) and not cell.value.startswith("=") and W.is_label(cell.value) \
+                and ws.title == reader.NOTES and cell.column == 2:
+            cell.font = _f(f, size=T.SIZE_LABEL, italic=cell.value != W.DASH, color=T.MUTED, bold=False)
+        else:
+            colour = frgb if frgb in KEEP_FONT else (T.MUTED if frgb in ("7F7F7F", "595959", "808080") or f.i
+                                                     else T.TEXT)
+            cell.font = _f(f, size=min(float(size), 12.0) if size else T.SIZE_BODY, color=colour)
 
 
-def apply_look(wb) -> dict:
-    """Apply the look to the reader workbook in place; returns what it styled."""
-    out = {"data_tabs": [], "codes_styled": 0, "bands": 0, "sign_columns": [], "bar_columns": [],
-           "bar_columns_missing": [], "token_format_cells": 0, "tab_order": [], "highlights": False}
-    visible = [ws for ws in wb._sheets if ws.sheet_state == "visible"]
-    for ws in visible:
+# ============================================================================================ charts
+def _dark_chart(ch) -> None:
+    """Chart and plot area filled dark, light grey axis text, no borders, thin gridlines, the house series colours."""
+    from openpyxl.chart.shapes import GraphicalProperties  # noqa: PLC0415
+    from openpyxl.chart.text import RichText               # noqa: PLC0415
+    from openpyxl.drawing.line import LineProperties       # noqa: PLC0415
+    from openpyxl.drawing.text import CharacterProperties, Paragraph, ParagraphProperties   # noqa: PLC0415
+
+    def text(colour: str, size: int = 900, bold: bool = False) -> RichText:
+        cp = CharacterProperties(sz=size, b=bold, solidFill=colour, latin=None)
+        return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=cp), endParaRPr=cp)])
+
+    def no_line() -> LineProperties:
+        return LineProperties(noFill=True)
+
+    ch.graphical_properties = GraphicalProperties(solidFill=T.BG, ln=no_line())
+    ch.plot_area.graphicalProperties = GraphicalProperties(solidFill=T.BG, ln=no_line())
+    for ax in (getattr(ch, "x_axis", None), getattr(ch, "y_axis", None)):
+        if ax is None:
+            continue
+        ax.txPr = text(T.MUTED)
+        ax.spPr = GraphicalProperties(ln=LineProperties(solidFill=T.GRIDLINE, w=6350))
+        if ax.majorGridlines is not None:
+            ax.majorGridlines.spPr = GraphicalProperties(ln=LineProperties(solidFill=T.GRIDLINE, w=6350))
+        if ax.title is not None and ax.title.tx is not None and ax.title.tx.rich is not None:
+            for p in ax.title.tx.rich.p:
+                for run in (p.r or []):
+                    run.rPr = CharacterProperties(sz=900, solidFill=T.MUTED)
+    if ch.title is not None and ch.title.tx is not None and ch.title.tx.rich is not None:
+        for p in ch.title.tx.rich.p:
+            for run in (p.r or []):
+                run.rPr = CharacterProperties(sz=1100, b=True, solidFill=T.TEXT)
+    if ch.legend is not None:
+        ch.legend.txPr = text(T.MUTED)
+    series = list(getattr(ch, "series", []) or [])
+    for i, s in enumerate(series):
+        colour = T.CHART_SERIES[i % len(T.CHART_SERIES)]
+        gp = s.graphicalProperties or GraphicalProperties()
+        tag = type(ch).__name__
+        if tag == "BarChart":
+            gp.solidFill, gp.ln = colour, no_line()
+        elif tag == "LineChart":
+            gp.ln = LineProperties(solidFill=colour, w=19050)
+        s.graphicalProperties = gp
+        if tag == "ScatterChart" and s.marker is not None and s.marker.symbol not in (None, "none"):
+            s.marker.graphicalProperties = GraphicalProperties(solidFill=colour, ln=LineProperties(solidFill=colour))
+        if s.dLbls is not None:
+            s.dLbls.txPr = text(T.MUTED, 800)
+    if getattr(ch, "dataLabels", None) is not None:
+        ch.dataLabels.txPr = text(T.MUTED, 800)
+
+
+# ============================================================================================ the pass
+def apply_look(wb, ctx=None) -> dict:
+    """Finish the reader workbook in place; returns what it did. `ctx` (the reader build's Ctx) is optional."""
+    out = {"data_tabs": [], "codes_relabelled": 0, "names_made_plain": 0, "notes_rewritten": 0, "codes_styled": 0,
+           "formats": 0, "sign_columns": [], "bar_columns": [], "bar_columns_missing": [], "charts": 0,
+           "tab_order": [], "self_styled": []}
+    for ws in list(wb._sheets):
+        if ws.sheet_state != "visible":
+            continue
+        if ws.title in SELF_STYLED:
+            out["self_styled"].append(ws.title)
+            continue
+        _words(ws, out)
+        _formats(wb, ws, out)
+        _dark_sheet(ws)
         if _is_data_tab(ws):
-            _style_cells(ws, out)
+            _style_data_tab(ws, out)
             _sign_and_bars(ws, out)
             out["data_tabs"].append(ws.title)
-        out["token_format_cells"] += _token_format(ws)
-        ws.sheet_view.showGridLines = False
-        ws.sheet_view.zoomScale = ZOOM
-        if ws.title in TAB_COLOURS:
-            ws.sheet_properties.tabColor = TAB_COLOURS[ws.title]
-    out["highlights"] = HIGHLIGHTS in wb.sheetnames
+        else:
+            _style_text_tab(ws)
+        for ch in ws._charts:
+            _dark_chart(ch)
+            out["charts"] += 1
     # tab order: the listed tabs, any other visible tab, then the hidden ones (as they were)
     by = {ws.title: ws for ws in wb._sheets}
     listed = [by[n] for n in TAB_ORDER if n in by]

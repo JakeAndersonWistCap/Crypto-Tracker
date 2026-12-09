@@ -415,9 +415,24 @@ class Lookup:
         self._rows: dict = {}
 
     def has(self, tab: str) -> bool:
-        return tab in self.wb.sheetnames
+        return self._tab(tab) in self.wb.sheetnames
+
+    def _tab(self, tab: str) -> str:
+        """R45: a tab asked for by its old name is the tab that replaced it (the presentation handover's rename map)."""
+        if tab in self.wb.sheetnames:
+            return tab
+        import reader_handover                             # noqa: PLC0415
+        return reader_handover.new_tab(tab)
+
+    def where(self, tab: str, header: str) -> tuple:
+        """R45: (tab, header) of a column asked for by an old or a new name. A column that moved tab or was renamed in
+        the redesign (a Summary column now on Compare) is found where it is now (reader_handover.resolve)."""
+        import reader_handover                             # noqa: PLC0415
+        tab = self._tab(tab)
+        return reader_handover.resolve(tab, header, lambda t, h: t in self.wb.sheetnames and h in self.headers(t))
 
     def headers(self, tab: str) -> dict:
+        tab = self._tab(tab)
         if tab not in self._hdr:
             if not self.has(tab):
                 raise Missing(f"tab {tab!r}")
@@ -431,6 +446,7 @@ class Lookup:
         return self._hdr[tab]
 
     def rows(self, tab: str) -> dict:
+        tab = self._tab(tab)
         if tab not in self._rows:
             if not self.has(tab):
                 raise Missing(f"tab {tab!r}")
@@ -444,6 +460,7 @@ class Lookup:
         return self._rows[tab]
 
     def ref(self, tab: str, project: str, header: str) -> Ref:
+        tab, header = self.where(tab, header)
         cols = self.headers(tab).get(header)
         if not cols:
             raise Missing(f"{tab}: no header {header!r}")
@@ -459,6 +476,7 @@ class Lookup:
 
     def column(self, tab: str, header: str, include_parked: bool = False) -> dict:
         """{project: value} down a column, parked projects left out."""
+        tab, header = self.where(tab, header)
         cols = self.headers(tab).get(header)
         if not cols or len(cols) > 1:
             raise Missing(f"{tab}: header {header!r} is {'missing' if not cols else 'not unique'}")
@@ -594,8 +612,9 @@ def card_c4(L: Lookup) -> Card:
     rank = L.ref(S, p, "Rank in archetype")
     rev = L.ref(S, p, "Protocol revenue, annualised")
     gro = L.ref(S, p, "Revenue growth, selected period")
-    sec = [lab for lab, lo, hi in reader._summary_sections(L.wb[S]) if lo <= rank.row <= hi]
-    in_a3 = bool(sec) and sec[0].startswith("A3")
+    import config                                          # noqa: PLC0415
+    # R45: All projects has no archetype sections; the project's primary archetype is what its Summary section was
+    in_a3 = reader._primary(config.PROJECT_BY_NAME.get(p) or {}) == 3
     if not c4_holds(rank.value, in_a3, k[0].value):
         _fail("C4", p, "needs Summary rank in archetype 1 (in A3) and the A3 key >= 0.9", rank=rank.value,
               in_A3=in_a3, key=k[0].value)
