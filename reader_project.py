@@ -40,7 +40,7 @@ DEFAULT_PROJECT = "Ethereum"
 FIRST = 5                          # the first project row on the helper sheet
 SERIES_TOP = 30                    # the chart series start here on the helper sheet
 N_DAILY = 366                      # points of a 12-month daily line
-N_WEEKS = 52                       # weekly revenue bars
+N_WEEKS = 53                       # weekly revenue bars: a label every 4th week lands on the first and the last
 N_NOTES = 6                        # Project notes rows shown
 N_WAIT = 7                         # "Waiting on" rows shown
 DASH = "—"
@@ -79,7 +79,7 @@ CARDS = (
     ("hvy", "Holder value yield", "pct"),
     ("dil", "Dilution, % of market cap", "pct"),
     ("nhy", "Net holder yield", "pct"),
-    ("payout", "Payout ratio", "pct"),
+    ("payout", "Payout ratio", "x"),
 )
 PP_CARDS = ("hvy", "dil", "nhy", "payout")        # a change of these is in percentage points
 FACTS = ("Buyback status", "Burn status", "Where bought tokens go", "Share of revenue applied",
@@ -118,6 +118,8 @@ def _level_text(v: float, kind: str) -> str:
         return _price_text(v)
     if kind == "usd":
         return "$0" if v == 0 else T.usd(v)
+    if kind == "x":
+        return T.mult(v)                                   # the tables show the payout ratio as a multiple
     return T.pct(v)
 
 
@@ -237,7 +239,7 @@ def _flow_changes(ctx, name: str, metric: str | None) -> tuple:
 
 
 def _weekly(s: pd.Series) -> list:
-    """[(week-ending day, the week's sum or None)] for the 52 weeks to the series' last day, oldest first. A week of a
+    """[(week-ending day, the week's sum or None)] for the N_WEEKS weeks to the series' last day, oldest first. A week of a
     daily series is given only when all 7 days hold a row. A series stored once a week (an epoch series) gives each
     week its one row. Nothing is filled."""
     if s.empty:
@@ -259,7 +261,7 @@ def _last_year(s: pd.Series, end=None) -> pd.Series:
     if s.empty:
         return s
     end = s.index.max() if end is None else end
-    return s[(s.index > end - pd.Timedelta(days=N_DAILY - 1)) & (s.index <= end)]
+    return s[(s.index >= end - pd.Timedelta(days=N_DAILY - 1)) & (s.index <= end)]
 
 
 # ====================================================================================================== the Data label
@@ -569,12 +571,47 @@ def _notes(ctx, wb, name: str) -> list:
     return out
 
 
+# TEMPORARY (R45 B-project): column headings in plain words for the "Waiting on" list, until B-core's label module
+# gives them. Each pair is (pattern, replacement), applied in order.
+WAIT_WORDS = (
+    (r"Retired ÷ \(emis \+ unlocks\)", "Burn ÷ new supply"),
+    (r"Burned ÷ \(emissions \+ unlocks\)", "Burn ÷ new supply"),
+    (r"^To holders ÷ new supply", "Paid to holders ÷ new supply"),
+    (r"^\$ per token emitted", "Dollars earned per token emitted"),
+    (r", −1 qtrs?$", ", one quarter back"),
+    (r", −2 qtrs?$", ", two quarters back"),
+    (r", −3 qtrs?$", ", three quarters back"),
+    (r"^Key: change vs previous quarter$", "Category key, change on the quarter before"),
+    (r"^Quarter change: (.+)$", r"\1, change on the quarter before"),
+    (r"^Quarter change$", "Change on the quarter before"),
+    (r"^Archetype key$", "Category key"),
+    (r"^Issuance − burn \(tokens\), change$", "New supply less burn in tokens, change"),
+    (r"^Issuance − burn \(\$\)$", "New supply less burn in dollars"),
+    (r"^Derived issuance − burn$", "New supply less burn, derived"),
+    (r" \(S13 line\)| \(S13\)", ""),
+    (r" \(x\)| \(ii\)", ""),
+    (r" \(tokens\)", ", in tokens"),
+    (r" \(\$\)", ", in dollars"),
+    (r"^Network economics: rev ÷ emissions$", "Network economics: revenue ÷ emissions"),
+    (r"^NRR\b", "Net revenue retention"),
+)
+
+
+def _wait_words(what: str) -> str:
+    import re                                              # noqa: PLC0415
+    out = str(what)
+    for pat, new in WAIT_WORDS:
+        out = re.sub(pat, new, out)
+    return out[:1].upper() + out[1:]
+
+
 def _waiting(ctx, name: str, cards: dict) -> list:
     """Everything blocked on the project's rows of the reader's tables, with the day it clears: [(what, until)]."""
     import reader                                          # noqa: PLC0415
     seen, out = set(), []
 
     def add(what, until):
+        what = _wait_words(what)
         if what not in seen:
             seen.add(what)
             out.append((what, until))
@@ -603,7 +640,7 @@ def _waiting(ctx, name: str, cards: dict) -> list:
             v = c.value
             if isinstance(v, str) and (v == "blocked" or v.startswith(reader.BLOCKED_UNTIL)):
                 add(col.header, _until(v, c.comment.text if c.comment else ""))
-    out.sort(key=lambda x: (x[1] is None, x[1] or "", x[0]))
+    out.sort(key=lambda x: (x[1] is None, x[1] or ""))
     return out
 
 
@@ -634,7 +671,7 @@ def _project(ctx, wb, p: dict, level_only: list, unresolved: list) -> dict:
         f[f"kq{i}"] = qv
     for i, v in enumerate(_facts(ctx, name), start=1):
         f[f"fact{i}"] = v
-    lines = [f"{what}: {'until ' + _date_words(u) if u else 'no date given'}" for what, u in waiting]
+    lines = [f"{what}: until {_date_words(u)}" if u else what for what, u in waiting]
     if len(lines) > N_WAIT:
         more = len(lines) - (N_WAIT - 1)
         lines = lines[:N_WAIT - 1] + [f"and {more} more, on the detail pages"]
@@ -663,16 +700,16 @@ def _project(ctx, wb, p: dict, level_only: list, unresolved: list) -> dict:
         w, _u = _why_text(ctx.A.cell(CP, "REVENUE Q0 ($) — S13", name))
         notes_c.append(f"Revenue chart: no revenue line series yet ({w}).")
     elif all(v is None for _d, v in weekly):
-        notes_c.append("Revenue chart: no week of the last 52 holds all 7 days.")
+        notes_c.append(f"Revenue chart: no week of the last {N_WEEKS} holds all 7 days.")
     elif cadence == "monthly":
         notes_c.append("Revenue chart: this series is monthly, so each bar is one month's revenue.")
     elif cadence == "weekly":
         n = sum(v is not None for _d, v in weekly)
-        notes_c.append(f"Revenue chart: this series is stored once a week, held for {n} of the last 52 weeks.")
+        notes_c.append(f"Revenue chart: this series is stored once a week, held for {n} of the last {N_WEEKS} weeks.")
     else:
         n = sum(v is not None for _d, v in weekly)
         if n < N_WEEKS:
-            notes_c.append(f"Revenue chart: {n} of 52 weeks hold every day, and only those show a bar.")
+            notes_c.append(f"Revenue chart: {n} of {N_WEEKS} weeks hold every day, and only those show a bar.")
     if 0 < len(circ) < 300:
         notes_c.append(f"Supply chart: circulating supply is held for {len(circ)} days of the last 12 months.")
     if not len(flt):
@@ -717,7 +754,7 @@ def _write_helper(ws, rows: list) -> dict:
     top = SERIES_TOP
     c0 = 1
 
-    def block(key: str, npts: int, xy: list, x_text: bool = False) -> None:
+    def block(key: str, npts: int, xy: list, gap_na: bool = False) -> None:
         """xy: per project [(x, y)] already padded to npts."""
         nonlocal c0
         ws.cell(top, c0, f"series: {key}")
@@ -735,28 +772,31 @@ def _write_helper(ws, rows: list) -> dict:
             xr = f"${L(x0)}{r}:${L(x0 + n - 1)}{r}"
             yr = f"${L(y0)}{r}:${L(y0 + n - 1)}{r}"
             ws.cell(r, c0, f'=IF(INDEX({xr},1,$B$1)="","",INDEX({xr},1,$B$1))')
-            ws.cell(r, c0 + 1, f'=IF(INDEX({yr},1,$B$1)="","",INDEX({yr},1,$B$1))')
+            miss = "NA()" if gap_na else '""'
+            ws.cell(r, c0 + 1, f'=IF(INDEX({yr},1,$B$1)="",{miss},INDEX({yr},1,$B$1))')
         series[key] = (c0, c0 + 1, top + 2, top + 1 + npts)
         c0 = y0 + n + 1
 
     import reader                                          # noqa: PLC0415
 
-    def daily(s: pd.Series, anchor=None) -> list:
-        """The held points, oldest first, then the last held point repeated to the end of the range: a repeated point
-        draws nothing new, so the line shows the held days only. No held point: the anchor point (a single point draws
-        no line), so the chart never reads text as a 0."""
+    def daily(s: pd.Series, end) -> list:
+        """The held points, oldest first. The rows after the last held point carry a date and NO value: their y is
+        empty here and #N/A in the selected column, so nothing is drawn on a day that holds no value. A date is kept on
+        those rows because one text x would make Excel number every point 1, 2, 3."""
         pts = [(reader.excel_serial(d), float(v)) for d, v in s.items()][-N_DAILY:]
-        if not pts:
-            pts = [anchor] if anchor else [(reader.excel_serial(pd.Timestamp("2026-01-01")), "")]
-        return pts + [pts[-1]] * (N_DAILY - len(pts))
+        last_x = pts[-1][0] if pts else reader.excel_serial(end)
+        return pts + [(last_x, "")] * (N_DAILY - len(pts))
 
-    block("price", N_DAILY, [daily(f["_series"]["price"]) for f in rows])
-    circs = [daily(f["_series"]["circ"]) for f in rows]
-    block("circ", N_DAILY, circs)
-    block("float", N_DAILY, [daily(f["_series"]["float"], anchor=circs[i][-1]) for i, f in enumerate(rows)])
+    ends = [next((x.index.max() for x in (f["_series"]["circ"], f["_series"]["price"]) if len(x)),
+                 pd.Timestamp("2026-01-01")) for f in rows]
+    block("price", N_DAILY, [daily(f["_series"]["price"], ends[i]) for i, f in enumerate(rows)], gap_na=True)
+    block("circ", N_DAILY, [daily(f["_series"]["circ"], ends[i]) for i, f in enumerate(rows)], gap_na=True)
+    block("float", N_DAILY, [daily(f["_series"]["float"], ends[i]) for i, f in enumerate(rows)], gap_na=True)
     wk = []
     for f in rows:
-        w = [(f"{d.day} {d:%b}", "" if v is None else v) for d, v in f["_series"]["weekly"]]
+        wl = f["_series"]["weekly"]
+        w = [(f"{d.day} {d:%b %y}", "" if v is None else v)
+             for k, (d, v) in enumerate(wl)]
         wk.append(w + [(" ", "")] * (N_WEEKS - len(w)))
     block("weekly", N_WEEKS, wk)
     return {"sel": sel, "series": series}

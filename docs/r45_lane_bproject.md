@@ -37,7 +37,7 @@ All levels are audit cells read through `ctx.A.cell`. Stock changes use the stor
 | Holder value yield | CP `HOLDER VALUE YIELD` | 90d from the Trajectory row `cp_hvy` |
 | Dilution | CP `DILUTION, % OF MARKET CAP` | 90d from Trajectory `cp_hvy` less `cp_nhy` |
 | Net holder yield | CP `NET HOLDER YIELD` | 90d from the Trajectory row `cp_nhy` |
-| Payout ratio | CP `Payout ratio — the project's own net basis` | none |
+| Payout ratio | CP `Payout ratio — the project's own net basis`, shown as a multiple like the tables | none |
 
 - A stock change is the series' own last day against the value 30 or 90 days before it, through `reader.price_change`.
 - The revenue series is the one `build_workbook.s13_metric(project, role)` names.
@@ -64,7 +64,7 @@ All levels are audit cells read through `ctx.A.cell`. Stock changes use the stor
 - The revenue chart reads the S13 revenue series. A bar is one week when all 7 days are held. A weekly or monthly series gets one bar per stored point. The caption under the charts says which.
 - The supply chart reads `circulating_supply_used` and `free_float_tokens`.
 - Project notes read the block for the project on the reader's Notes sheet, through `reader.NOTES`.
-- Waiting on lists the blocked cells of the project on the reader tabs and on the card sources. A date shows when the audit reason gives one.
+- Waiting on lists the blocked cells of the project on the reader tabs and on the card sources. The names are put in plain words by the local `WAIT_WORDS` map. A date shows only when the audit reason gives one.
 - Data label and Updated come from `reader_labels.data_label` when that module exists.
 
 ## Changes that show the level only
@@ -90,7 +90,9 @@ Counts are over the 20 projects in the last build.
 - The yield cards take a 90d change from the audit's Trajectory rows. No daily series of them is stored.
 - The verification tint sits on the number row of a card only. LibreOffice applies only the first matching rule of a range.
 - The revenue chart title reads Revenue per bar. Maple and Sky are monthly and Aerodrome is weekly epochs, so the bar is not always a week.
-- The supply chart pads a short series by repeating its last point. No value is made up and no gap reads as 0.
+- The revenue chart has 53 weekly slots. Every fourth slot carries a dated label with its year, so the first and the last week are labelled and each bar sits on its own date.
+- A line chart series shorter than its fixed range leaves the rest empty. Those rows carry a date and `NA()` as the value, so neither Excel nor LibreOffice draws anything there. The date stays because one text x makes Excel number every point 1, 2, 3.
+- A week with no bar holds an empty text. A bar chart draws nothing for it.
 - Notes show at most 6 rows and 260 characters each.
 - Waiting on shows at most 6 lines and then a count of the rest.
 - The page carries no hyperlinks.
@@ -98,14 +100,16 @@ Counts are over the 20 projects in the last build.
 ## Temporary parts to drop at merge
 
 - `_fallback_data_label` in `reader_project.py`. It runs only when `reader_labels.data_label` cannot be imported. Every render in this lane shows the fallback label.
-- `CODE_WORDS` and `DESTINATION_WORDS` in `reader_project.py`. They are a local plain-words map until B-core's label module lands.
+- `CODE_WORDS`, `DESTINATION_WORDS` and `WAIT_WORDS` in `reader_project.py`. They are local plain-words maps until B-core's label module lands.
 
 ## Checks
 
 - Card check: for all 20 projects the dropdown was switched in LibreOffice headless. 200 card cells were compared with the table sources. 0 mismatches.
-- `recalc_check` logic on the new reader with stored values: 5130 formulas, 0 mismatches, 0 errors.
+- `recalc_check` logic on the new reader with stored values: 5132 formulas, 0 mismatches, 0 errors.
+- That result holds for the stored default, Ethereum, whose three line series fill all 366 rows. A project with a shorter series puts `#N/A` in the helper's selected value column when it is picked. That is the intended chart gap. If Ethereum's own series ever gets shorter, `recalc_check` will count those cells as errors.
 - Audit workbook against the baseline `audit.xlsx`: 2,150,630 cells compared for value and comment. A strict cell by cell diff counts 642. One is the Run Log line that carries the build time. The other 641 are on the Data tab, where 157 `_sinceburn` rows sit in a different order. Compared as a set of rows the Data tab is identical: 0 rows only in the baseline and 0 rows only in the new build. Every other sheet has 0 differences.
 - The Data tab row order is not stable between builds. A second build of the same code differs from the baseline on 93 rows instead of 157, again with identical row content. This lane does not touch the audit build.
+- The four parent review fixes came after the full build. They change only `reader_project.py`, so the audit diff and the freeze compare were not run again. The card check, the recalc check and the renders were.
 - Freeze compare for all 20 frozen projects on one full build, through `project_freeze._build`, `cells` and `report`: 0 undeclared moves for every project.
 - `python -m pytest -q tests/test_r44_aero_float.py tests/test_r44_origintrail_pca.py tests/test_r42_origintrail_stake.py`: 31 passed.
 - Full build time: 500 seconds. It was 513 seconds before the reader change on the same machine under load.
