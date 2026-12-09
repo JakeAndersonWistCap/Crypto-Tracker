@@ -16,8 +16,21 @@ A relabelled code is listed under its own heading, apart from a cell that differ
 lane builds is listed under "waits on lane <lane>" until that lane's rename file maps it.
 
 A cell's key is `<tab>|<header>|<project>` on a table with a "Project" column. The old Leaderboard is keyed the same
-way (its Project column is B). The old Highlights is a page of cards, not a table: each of its cells is keyed by its
-card's title and its label, and its text cells by where they stand. Project notes is keyed `<project>|<label>`.
+way (its Project column is B); its new place is the "By category" table at the foot of Leaderboards. Project notes is
+keyed `<project>|<label>`.
+
+Three more rules serve the two old front tabs, whose pages were replaced (lane B-home's rename file declares them):
+    alternate   the old column's value is not under its first new key (a provisional project's row left Leaderboards,
+                the confidence decimal left the front page), and it is, unchanged, under another declared key
+                ("alternates"). The pair is judged by the same exact rules.
+    quoted      an old Highlights cell is a plain reference to a table cell (=Comparison!F5). The cell it quoted is
+                found under its new key, its value is judged by the same exact rules, and the listing says whether a
+                new front page quotes that same cell.
+    by value    an old Highlights cell that quotes no table cell (a title, a sentence, the coverage counts): the same
+                value is looked for on the declared new tabs ("by_value"), each new cell used once.
+    sentence    an old Leaderboard freeze date or "provisional" mark: Start here states it in a line that names the
+                project ("sentences"). It is not a cell with the same value, so every such cell is listed.
+Every old cell none of these finds is listed under "CELLS THAT DIFFER OR ARE ABSENT".
 Values are read as the workbook shows them (xlcalc), numbers to 9 significant digits, as project_freeze reads them.
 Exit code 1 where any cell differs or is absent and is not waiting on another lane.
 """
@@ -126,12 +139,159 @@ def card_cells(book: Book, ws) -> dict:
     return out
 
 
+def by_category_cells(book: Book, ws) -> dict:
+    """The new Leaderboards tab's "By category" table: {(header, project): value}. Its header row is the row that
+    holds "Category rank"; a header over merged cells stands in the first of them."""
+    hr = next((r for r in range(1, ws.max_row + 1)
+               if any(ws.cell(r, c).value == "Category rank" for c in range(1, ws.max_column + 1))), None)
+    if hr is None:
+        return {}
+    heads = {c: str(ws.cell(hr, c).value).strip() for c in range(1, ws.max_column + 1)
+             if isinstance(ws.cell(hr, c).value, str) and ws.cell(hr, c).value.strip()}
+    pc = next(c for c, h in heads.items() if h == "Project")
+    out = {}
+    for r in range(hr + 1, ws.max_row + 1):
+        if ws.cell(r, pc).value is None or all(ws.cell(r, c).value is None for c in heads if c != pc):
+            continue
+        project = str(book.value(ws, r, pc) or "").strip()          # the name is a link formula: read what it shows
+        for c, h in heads.items():
+            if c != pc and ws.cell(r, c).value is not None:
+                out[(h, project)] = book.value(ws, r, c)
+    return out
+
+
+def _plain_ref(v):
+    """(tab, row, column) where a formula is one plain reference to a cell on another tab, else None."""
+    import re
+    from openpyxl.utils import column_index_from_string
+    m = re.fullmatch(r"='?([^'!]+)'?!\$?([A-Z]{1,3})\$?(\d+)", str(v or ""))
+    return (m.group(1), int(m.group(3)), column_index_from_string(m.group(2))) if m else None
+
+
+def _table_key(book: Book, tab: str, row: int, col: int):
+    """(header, project) of a cell on a table tab, or None. Column A of a project row is ("Project", project)."""
+    if tab not in book.wb.sheetnames:
+        return None
+    ws = book.wb[tab]
+    at = _project_col(ws)
+    if at is None:
+        return None
+    hr, pc = at
+    project = str(ws.cell(row, pc).value or "").strip()
+    header = str(ws.cell(hr, col).value or "").strip()
+    if row <= hr or not project or not header:
+        return None
+    return header, project
+
+
+def _locate(book: Book, tab: str, header: str, project: str):
+    """(row, column) of a (header, project) cell on a table tab of `book`, or None."""
+    if tab not in book.wb.sheetnames:
+        return None
+    ws = book.wb[tab]
+    at = _project_col(ws)
+    if at is None:
+        return None
+    hr, pc = at
+    col = next((c for c in range(1, ws.max_column + 1) if str(ws.cell(hr, c).value or "").strip() == header), None)
+    row = next((r for r in range(hr + 1, ws.max_row + 1) if str(ws.cell(r, pc).value or "").strip() == project), None)
+    return (row, col) if row and col else None
+
+
+def _extras() -> dict:
+    """The rename files' keys this proof reads beyond reader_handover's: alternates, by_value, sentences."""
+    import json
+    import reader_handover as rh
+    out = {"alternates": {}, "by_value": {}, "sentences": {}}
+    for f in sorted(rh.FIXTURE_DIR.glob(rh.FIXTURE_GLOB)):
+        part = json.loads(f.read_text(encoding="utf-8"))
+        for k in out:
+            out[k].update(part.get(k) or {})
+    return out
+
+
+def highlights_pass(old: Book, new: Book, h: dict, ex: dict, new_tabs: dict, rh) -> dict:
+    """Every cell of the old Highlights page: {"quoted": [...], "by value": [...], "differs": [...], "relabelled": [...]}.
+    Each item is (old key, new key or place, old value, new value, rule)."""
+    from openpyxl.utils import get_column_letter
+    ws = old.wb["Highlights"]
+    dest = ex["by_value"].get("Highlights") or []
+    out = {"quoted": [], "by value": [], "differs": [], "relabelled": [], "cells": 0, "renamed": 0}
+    # every plain reference on the new front pages: {(tab, row, col): [where it is quoted]}
+    quotes: dict = {}
+    for t in dest:
+        if t not in new.wb.sheetnames:
+            continue
+        for row in new.wb[t].iter_rows():
+            for c in row:
+                ref = _plain_ref(c.value)
+                if ref:
+                    quotes.setdefault(ref, []).append(f"{t}!{c.coordinate}")
+    # the values on the declared tabs, each cell used once
+    pool: dict = {}
+    for t in dest:
+        if t not in new.wb.sheetnames:
+            continue
+        for row in new.wb[t].iter_rows():
+            for c in row:
+                if c.value is not None:
+                    pool.setdefault(repr(new.value(new.wb[t], c.row, c.column)), []).append(f"{t}!{c.coordinate}")
+    for row in ws.iter_rows():
+        for c in row:
+            if c.value is None:
+                continue
+            out["cells"] += 1
+            ov = old.value(ws, c.row, c.column)
+            okey = f"Highlights|{c.coordinate}"
+            ref = _plain_ref(c.value)
+            key = _table_key(old, *ref) if ref else None
+            if key is not None:
+                header, project = key
+                okey += f" (quotes {ref[0]}|{header}|{project})"
+                if header == "Project":
+                    nt, nh = rh.new_tab(ref[0], h), "Project"
+                    at = _locate(new, nt, "Project", project) if nt in new.wb.sheetnames else None
+                    nv = project if at or (nt in new_tabs and any(p == project for _h, p in new_tabs[nt])) else None
+                    at = at or next(((r, _project_col(new.wb[nt])[1]) for r in range(1, new.wb[nt].max_row + 1)
+                                     if new.wb[nt].cell(r, _project_col(new.wb[nt])[1]).value == project), None)
+                else:
+                    nk = rh.new_key(f"reader|{ref[0]}|{header}", h)
+                    _, nt, nh = nk.split("|", 2)
+                    nv = new_tabs.get(nt, {}).get((nh, project))
+                    at = _locate(new, nt, nh, project)
+                nkey = f"{nt}|{nh}|{project}"
+                unr = None
+                if ov == "unranked" and f"{ref[0]}|{header}" in rh.RANK_KEY:
+                    kh = rh.RANK_KEY[f"{ref[0]}|{header}"].split("|", 1)[1]
+                    src = old.wb[ref[0]]
+                    kat = _locate(old, ref[0], kh, project)
+                    unr = rh.unranked_expected(project, ref[0], header,
+                                               old.value(src, kat[0], kat[1]) if kat else None)
+                how = rh.judge(ov, nv, unranked=unr, h=h) if nv is not None else ""
+                if how:
+                    out["renamed"] += 1
+                    shown = quotes.get((nt, at[0], at[1]), []) if at else []
+                    where = ("quoted at " + ", ".join(shown)) if shown else "not quoted on a front page; it is on " + nt
+                    (out["quoted"] if how == "equal" else out["relabelled"]).append(
+                        (okey, f"{nkey} ({where})", ov, nv, "quoted" if how == "equal" else f"quoted, {how}"))
+                    continue
+            hits = pool.get(repr(ov)) or []
+            if hits:
+                out["by value"].append((okey, hits.pop(0), ov, ov, "by value"))
+                continue
+            out["differs"].append((okey, "<no cell with this value on " + ", ".join(dest) + ">", ov,
+                                   "<not found>"))
+    return out
+
+
 def tab_cells(book: Book, ws, projects: set, notes_tab: str):
     """(kind, cells) for one tab; kind None where the tab is not a table."""
     if ws.title == notes_tab:
         return "notes", notes_cells(book, ws, projects)
     if ws.title == "Highlights":
-        return "cards", card_cells(book, ws)
+        return "page", {}
+    if ws.title == "Leaderboards":
+        return "table", by_category_cells(book, ws)
     if _project_col(ws) is not None:
         return "table", table_cells(book, ws)
     return None, {}
@@ -163,11 +323,62 @@ def run(old_path, new_path, out=None) -> int:
               "waiting on another lane": 0}
     relabelled, differs, waits = [], [], {}
     summary = []
+    ex = _extras()
+    extra_rows = {"alternate": [], "sentence": [], "quoted": [], "by value": []}
+    for k in ("found under an alternate key", "quoted cell found under its new key", "found by value",
+              "stated in a sentence"):
+        totals[k] = 0
+
+    def alternate(tab, header, project, ov, cells):
+        """(new key, new value, how) from the declared alternates of an old column, or None."""
+        for alt in ex["alternates"].get(f"{tab}|{header}", []):
+            at, _, ah = alt.partition("|")
+            nv = new_tabs.get(at, {}).get((ah, project))
+            if nv is None:
+                continue
+            unr = None
+            if ov == "unranked":
+                unr = rh.unranked_expected(project, "Summary", "Rank in archetype", cells.get(("Key metric", project)))
+            how = rh.judge(ov, nv, unranked=unr, h=h)
+            if how:
+                return f"{at}|{ah}|{project}", nv, how
+        return None
+
+    def sentence(tab, header, project, ov):
+        """The Start here line that states an old Leaderboard fact about this project, or None."""
+        spec = ex["sentences"].get(f"{tab}|{header}")
+        if not spec or spec["tab"] not in new.wb.sheetnames:
+            return None
+        for row in new.wb[spec["tab"]].iter_rows():
+            for c in row:
+                t = c.value
+                if not isinstance(t, str) or project not in [x.strip(" .") for x in t.split(":", 1)[-1].split(",")]:
+                    continue
+                for old_text, opening in spec["openings"].items():
+                    want = opening.replace("<value>", str(ov))
+                    if (old_text == "*" or str(ov) == old_text) and t.startswith(want):
+                        return f"{spec['tab']}!{c.coordinate}", t
+        return None
+
     for ws in old.tabs():
         kind, cells = tab_cells(old, ws, projects, "Project notes")
         if not kind:
             continue
         tab = ws.title
+        if kind == "page":
+            res = highlights_pass(old, new, h, ex, new_tabs, rh)
+            n = {"old cells": res["cells"], "keys renamed": res["renamed"], "cells equal": 0,
+                 "codes relabelled": len(res["relabelled"]), "not equal": len(res["differs"]),
+                 "waiting on another lane": 0, "quoted cell found under its new key": len(res["quoted"]),
+                 "found by value": len(res["by value"])}
+            extra_rows["quoted"] += res["quoted"]
+            extra_rows["by value"] += res["by value"]
+            relabelled += [(a, b, c, d, e) for a, b, c, d, e in res["relabelled"]]
+            differs += res["differs"]
+            summary.append((tab, rh.new_tab(tab, h), n, None))
+            for k in n:
+                totals[k] = totals.get(k, 0) + n[k]
+            continue
         lane = h["waits"].get(tab)
         n = {"old cells": len(cells), "keys renamed": 0, "cells equal": 0, "codes relabelled": 0, "not equal": 0,
              "waiting on another lane": 0}
@@ -182,7 +393,25 @@ def run(old_path, new_path, out=None) -> int:
                 nt, nh = rh.new_tab(tab, h), header
             nkey = f"{nt}|{nh}|{project}"
             have = new_tabs.get(nt, {})
+
+            def second(nv_first) -> bool:
+                """An old cell that is not under its first new key: an alternate key, then a Start here sentence."""
+                alt = alternate(tab, header, project, ov, cells) if kind == "table" else None
+                if alt:
+                    n["found under an alternate key"] = n.get("found under an alternate key", 0) + 1
+                    n["keys renamed"] += 1
+                    extra_rows["alternate"].append((okey, alt[0], ov, alt[1], alt[2]))
+                    return True
+                sen = sentence(tab, header, project, ov) if kind == "table" else None
+                if sen:
+                    n["stated in a sentence"] = n.get("stated in a sentence", 0) + 1
+                    extra_rows["sentence"].append((okey, sen[0], ov, sen[1], "sentence"))
+                    return True
+                return False
+
             if (nh, project) not in have:
+                if second(None):
+                    continue
                 if lane and nt == tab:
                     n["waiting on another lane"] += 1
                     waits.setdefault(lane, []).append((okey, ov))
@@ -199,18 +428,23 @@ def run(old_path, new_path, out=None) -> int:
                 ref = rh.RANK_KEY.get(f"{parts[0]}|{parts[1]}")
                 key_text = cells.get((ref.split("|", 1)[1], project)) if ref else None
                 unr = rh.unranked_expected(project, parts[0], parts[1], key_text)
+                if tab == "Leaderboard" and header == "Rank":       # the old front tab's rank column: the same rule
+                    unr = rh.unranked_expected(project, "Summary", "Rank in archetype",
+                                               cells.get(("Key metric", project)))
             how = rh.judge(ov, nv, unranked=unr, h=h)
             if how == "equal":
                 n["cells equal"] += 1
             elif how:
                 n["codes relabelled"] += 1
                 relabelled.append((okey, nkey, ov, nv, how))
+            elif second(nv):
+                pass
             else:
                 n["not equal"] += 1
                 differs.append((okey, nkey, ov, nv))
         summary.append((tab, rh.new_tab(tab, h), n, lane))
         for k in totals:
-            totals[k] += n[k]
+            totals[k] += n.get(k, 0)
     say("PER OLD TAB")
     for tab, nt, n, lane in summary:
         say(f"  {tab} -> {nt}" + (f"  (destination built by lane {lane})" if lane else ""))
@@ -235,6 +469,17 @@ def run(old_path, new_path, out=None) -> int:
     for okey, nkey, ov, nv in differs:
         say(f"  {okey} | {nkey} | {ov!r} | {nv!r}")
     say("")
+    for title, key in (("FOUND UNDER AN ALTERNATE KEY (the value is unchanged; it is not under the column's first new "
+                        "key)", "alternate"),
+                       ("OLD HIGHLIGHTS CELLS THAT QUOTED A TABLE CELL: the quoted cell under its new key", "quoted"),
+                       ("OLD HIGHLIGHTS CELLS FOUND BY VALUE on a new tab (each new cell used once)", "by value"),
+                       ("STATED IN A START HERE SENTENCE (not a cell with the same value: review these)", "sentence")):
+        rows = extra_rows[key]
+        say(f"{title}: {len(rows):,}")
+        say("  rule | old key | new key or place | old value | new value")
+        for okey, nkey, ov, nv, how in rows:
+            say(f"  {how} | {okey} | {nkey} | {ov!r} | {nv!r}")
+        say("")
     for lane, items in sorted(waits.items()):
         say(f"WAITS ON LANE {lane}: {len(items):,} old cells whose new place that lane's rename file will map")
         say("  old key | old value")
@@ -254,7 +499,7 @@ def run(old_path, new_path, out=None) -> int:
         Path(out).write_text(text, encoding="utf-8")
         print("\n".join(lines[: lines.index("") + 1]))
         i = lines.index("TOTAL")
-        print("\n".join(lines[i:i + 8]))
+        print("\n".join(lines[i:i + 12]))
         print(f"differs or absent: {len(differs):,}; written to {out}")
     else:
         sys.stdout.write(text)

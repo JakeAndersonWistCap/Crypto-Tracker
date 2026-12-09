@@ -19,6 +19,7 @@ from openpyxl.worksheet.properties import PageSetupProperties
 
 import reader_home as H
 import reader_theme as T
+import reader_words as W
 
 SHEET = H.BOARDS_SHEET
 DASH = H.DASH
@@ -104,21 +105,23 @@ def last_price_day(model, p):
 
 def provisional_lines(ctx) -> list[str]:
     """The freeze dates and the "provisional" notes the old Leaderboard tab showed, as plain text lines for the Start
-    here tab. One line a frozen project, then one line naming the projects that are not frozen."""
+    here tab (reader._write_about): what frozen means, one line a freeze date naming its projects, then one line naming
+    the projects that are not frozen."""
     import config                                          # noqa: PLC0415
-    frozen = getattr(config, "FROZEN_PROJECTS", {})
+    frozen = getattr(config, "FROZEN_PROJECTS", {}) or {}
     names = [p["name"] for p in (getattr(ctx, "projects", None) or [])]
-    out = ["Freeze dates. A frozen project's numbers only change through a declared move."]
-    for n in sorted(n for n in names if n in frozen):
-        out.append(f"{n}: frozen since {frozen[n].get('since')}.")
-    prov = sorted(n for n in names if n not in frozen)
-    if prov:
-        out.append("Provisional, not frozen. Their figures can still move without a declaration and they have no rank: "
-                   + ", ".join(prov) + ".")
+    by_day: dict = {}
+    for n in names:
+        if n in frozen:
+            by_day.setdefault(str(frozen[n].get("since") or "date not recorded"), []).append(n)
+    out = ["A frozen project's numbers have been checked line by line and now change only with a stated reason. A "
+           "project that is not yet frozen is provisional: it is listed, and it is not ranked."]
+    out += [f"Frozen {day}: {', '.join(ns)}." for day, ns in sorted(by_day.items())]
+    prov = [n for n in names if n not in frozen]
+    out.append(("Provisional: " + ", ".join(prov) + ".") if prov else "No project is provisional.")
     return out
 
 
-# ====================================================================================================== the page
 class Boards:
     def __init__(self, wb, model, helper):
         self.wb, self.m, self.h = wb, model, helper
@@ -274,7 +277,7 @@ class Boards:
             H.height(ws, r + 1, 28)
             self._head(r + 2, c0, [(c0, "#", "right"), (c0 + 1, "Project", "left"), (c0 + 2, cols[0][2], "right"),
                                    (c0 + 3, "", "left"), (c0 + 4, cols[1][2], "right"), (c0 + 5, cols[2][2], "right"),
-                                   (end, "Data", "left")])
+                                   (end, " Data", "left")])
             H.height(ws, r + 2, 42)
             k0 = cols[0][0]
             have = sorted((p for p in m.projects if p.v.get(k0) is not None),
@@ -294,10 +297,10 @@ class Boards:
                     val = p.v[k0]
                     H.put(ws, rr, c0 + 3, c0 + 3, H.bar(val, scale), T.font(9, color=T.DOWN if val < 0 else T.UP),
                           H.al(vertical="center"))
-                self._data(rr, end, p)
+                self._data(rr, end, p, end + 1)
                 H.height(ws, rr, 17)
                 rr += 1
-            H.frame(ws, r, c0, rr - 1, end)
+            H.frame(ws, r, c0, rr - 1, end + 1)
         return r + 3 + m.n
 
     @staticmethod
@@ -345,9 +348,19 @@ class Boards:
                 lab = m.labels[p.name]
                 n = self._name(rr, c_proj, p, c_proj + 1)
                 n.alignment = H.al(vertical="top", indent=1)
-                rc = H.put(ws, rr, c_rank, c_rank, rank, T.font(10, color=T.TEXT if rank != UNRANKED else T.MUTED),
-                           H.al(horizontal="right", vertical="top"))
                 src_rank = p.cells.get("rank")
+                shown_rank = rank
+                if rank == UNRANKED:
+                    # "unranked" reads its short reason (reader_words.unranked_label), as on every other tab; a rank the
+                    # reader holds as another code (parked) reads that code's label
+                    kc = p.cells.get("key")
+                    held = src_rank.value if src_rank is not None and isinstance(src_rank.value, str) else UNRANKED
+                    shown_rank = (W.unranked_label(m.ctx.config.archetype_status(p.name, p.arch),
+                                                   kc.value if kc is not None and isinstance(kc.value, str) else "")
+                                  if held == UNRANKED else W.relabel(held))
+                rc = H.put(ws, rr, c_rank, c_rank, shown_rank,
+                           T.font(10 if rank != UNRANKED else 9, color=T.TEXT if rank != UNRANKED else T.MUTED),
+                           H.al(horizontal="right", vertical="top", wrap_text=True))
                 if rank == UNRANKED and src_rank is not None:
                     key_cell = p.cells.get("key")
                     why_cell = key_cell if key_cell is not None and isinstance(key_cell.value, str) else src_rank
@@ -364,7 +377,9 @@ class Boards:
                 self.lines[p.name] = text
                 H.put(ws, rr, c_line, LAST_COL, text, T.font(10), H.al(wrap_text=True, vertical="top"))
                 width = sum(ws.column_dimensions[get_column_letter(c)].width for c in range(c_line, LAST_COL + 1))
-                H.height(ws, rr, 14 * H.lines_for(text, width) + 4)
+                codes = [str(ws.cell(rr, c).value or "") for c in (c_rank, c_key, c_hvy, c_dil, c_nhy)]
+                tall = max((H.lines_for(t, 9.5) for t in codes if t and not t.startswith("=")), default=1)
+                H.height(ws, rr, 14 * max(H.lines_for(text, width), tall) + 4)
                 rr += 1
         H.frame(ws, top, B0, rr - 1, LAST_COL)
         self.ranked = ranked_out
@@ -375,8 +390,7 @@ class Boards:
         ws = self.ws
         if cell is None or cell.num is None:
             code = str(cell.value) if cell is not None and isinstance(cell.value, str) else ""
-            shown = ("history filling" if code.startswith("history filling") else
-                     code if code.startswith(("no emissions", "no new supply")) else DASH)
+            shown = W.relabel(code) if code else DASH       # the one code-label map: reader_words
             out = H.put(ws, r, c, c2 or c, shown, T.font(9 if shown != DASH else 10, color=T.MUTED),
                         H.al(horizontal="right", vertical="top", wrap_text=True))
             H.note(out, self.m.missing(cell, what))

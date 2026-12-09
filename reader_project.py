@@ -46,20 +46,11 @@ N_WAIT = 7                         # "Waiting on" rows shown
 DASH = "—"
 LAST: dict = {}                    # the last build: {"projects", "level_only", "unresolved", "label_source"}
 
-# ---- the Data label: lane B-core's reader_labels.data_label, or (until the merge) the temporary fallback below -------
-try:                                                       # pragma: no cover - present after the merge
-    from reader_labels import data_label as _data_label
-    LABEL_SOURCE = "reader_labels.data_label"
-except Exception:  # noqa: BLE001 - TEMPORARY: reader_labels is lane B-core's module, not on this branch yet
-    _data_label = None
-    LABEL_SOURCE = "reader_project._fallback_data_label (TEMPORARY - drop at the merge)"
+# ---- the Data label is reader_labels.data_label; the code words are reader_words (one map for every reader page) ------
+from reader_labels import data_label as _data_label        # noqa: E402
+import reader_words as W                                   # noqa: E402
 
-# ---- TEMPORARY local code-label map (lane B-core owns the real one; replace at the merge) ----------------------------
-CODE_WORDS = {"blocked": "waiting on data", "not wired": "not built yet", "not yet split": "not built yet",
-              "by design": DASH, "n/a": "not available", "parked": "parked", "unranked": "unranked",
-              "secondary": "also has this", "no new supply": "no new supply", "no emissions": "no emissions"}
-DESTINATION_WORDS = {"burn": "burned", "hold": "held by the project", "distribute": "paid out to stakers or lockers",
-                     "split": "split: part burned, part held or paid out"}
+LABEL_SOURCE = "reader_labels.data_label"
 PROGRAMME_WORDS = {3: "revenue-to-holders programme", 4: "burn programme"}
 _SHAPE = (("CONCENTRATED", "concentrated"), ("LUMPY", "lumpy"), ("ONE-OFF", "one-off"))
 _DATA_CAVEAT = (("STITCHED SERIES", "stitched series"), ("STALE", "stale"), ("COVERS", "coverage hole"),
@@ -265,63 +256,26 @@ def _last_year(s: pd.Series, end=None) -> pd.Series:
 
 
 # ====================================================================================================== the Data label
-def _fallback_data_label(ctx, project: str) -> dict:
-    """TEMPORARY (drop at the merge: lane B-core's reader_labels.data_label replaces it). Jake's B5 rules on the Summary
-    row's headline numbers: a number is sound when its cell is verified, or carries only a shape caveat (lumpy,
-    concentrated, one-off), which also gives a tag. Good: all sound, or all but one. OK: more than half. Thin: half or
-    fewer, or the category's key number is not a number. Updated: the audit's latest data date of the core series."""
-    import reader                                          # noqa: PLC0415
-    A = ctx.A
-    heads = [reader.SUMMARY_SOURCES[k] for k in ("mcap", "fdv", "rev_q0", "hvy", "dil_mc", "nhy", "nfp", "buy", "dil",
-                                                 "payout")]
-    sound, total, tags, waiting = 0, 0, [], []
-    for sheet, head in heads:
-        src = A.cell(sheet, head, project)
-        total += 1
-        if src is None or src.num is None:
-            words, until = _why_text(src)
-            if words.startswith("waiting"):
-                waiting.append({"what": reader.short_header(head) if hasattr(reader, "short_header") else head,
-                                "until": until})
-            continue
-        t, c = _tint(src), str(src.comment or "")
-        shape = [w for k, w in _SHAPE if k in c]
-        data_caveat = any(k in c for k, _w in _DATA_CAVEAT)
-        if t in ("v", "") or (t == "c" and shape and not data_caveat):
-            sound += 1
-            tags += shape if t == "c" else []
-    key = (ctx.keys or {}).get(project)
-    key_ok = bool(key) and key[1] is not None
-    label = "Good" if sound >= total - 1 else "OK" if sound * 2 > total else "Thin"
-    if not key_ok:
-        label = "Thin"
-        tags.append("key not formed")
-    upd = A.cell(MASTER, "Latest data date (core series)", project)
-    try:
-        updated = pd.Timestamp(str(upd.text)[:10]).date() if upd is not None and upd.text else None
-    except Exception:  # noqa: BLE001
-        updated = None
-    return {"label": label, "sound": sound, "total": total, "tags": list(dict.fromkeys(tags)), "updated": updated,
-            "waiting": waiting}
-
-
 def data_label(ctx, project: str) -> dict:
-    if _data_label is not None:
-        return _data_label(ctx, project)
-    return _fallback_data_label(ctx, project)
+    return _data_label(ctx, project)
 
 
 # ====================================================================================================== one project
 def _annualised_s13(ctx, name: str, role: str, head: str):
-    """(annualised value or None, the audit cell, the series' metric, covered days). The S13 line's last 90 days × 365 ÷
-    the days of the 90 its series covers - the Summary's own annualisation, on the S13 line."""
-    import build_workbook as bw                            # noqa: PLC0415
-    src = ctx.A.cell(CP, head, name)
-    metric = bw.s13_metric(name, role)
-    days = ctx.A.data_field(f"{name}|{metric}", "Q0: days of the 90 the series existed for") if metric else None
-    if src is None or src.num is None or not isinstance(days, (int, float)) or days <= 0:
-        return None, src, metric, days
-    return src.num * 365 / float(days), src, metric, days
+    """(annualised value or None, the audit cell, the series' metric, covered days): reader.s13_annualised, the one
+    annualised S13 line of the reader. All projects, Home and this page show the same figure."""
+    import reader                                          # noqa: PLC0415
+    a = reader.s13_annualised(ctx, name, role)
+    return a["value"], a["src"], a["metric"], a["days"]
+
+
+def _fixed(ctx, name: str, metric, kind: str, days: int) -> tuple:
+    """reader.fixed_change as (value or None, why not): the one fixed 30- or 90-day change of the reader."""
+    import reader                                          # noqa: PLC0415
+    if not metric:
+        return None, "no revenue line is wired"
+    v, how = reader.fixed_change(ctx, name, metric, kind, days)
+    return (v, how) if v is not None else (None, how)
 
 
 def _quarters(ctx, name: str, pp: bool = True):
@@ -341,7 +295,11 @@ def _quarters(ctx, name: str, pp: bool = True):
 _CACHE: dict = {}
 
 
+STOCK_METRIC = {"price": "price_usd", "fdv": "fdv_usd", "mcap": "market_cap_usd"}
+
+
 def _cards(ctx, name: str, level_only: list) -> dict:
+    import reader                                          # noqa: PLC0415
     A = ctx.A
     out = {}
     price = A.cell(MASTER, "Price — spot ($)", name)
@@ -358,18 +316,22 @@ def _cards(ctx, name: str, level_only: list) -> dict:
                       and price.num is not None else None)
     p_s, f_s = _s(ctx, name, "price_usd"), _s(ctx, name, "free_float_tokens")
     ffmc_s = (f_s * p_s).dropna() if not f_s.empty and not p_s.empty else pd.Series(dtype=float)
-    series = {"price": p_s, "fdv": _s(ctx, name, "fdv_usd"), "mcap": _s(ctx, name, "market_cap_usd"), "ffmc": ffmc_s}
+    series = {"ffmc": ffmc_s}
     q = _quarters(ctx, name)
     for cid, label, kind in CARDS:
         src, v = srcs[cid], levels[cid]
         c30 = c90 = None
         why30 = why90 = ""
         if v is not None:
-            if cid in series:
-                c30, why30 = _stock_change(series[cid], 30)
-                c90, why90 = _stock_change(series[cid], 90)
+            if cid in STOCK_METRIC:
+                c30, why30 = _fixed(ctx, name, STOCK_METRIC[cid], "stock", 30)
+                c90, why90 = _fixed(ctx, name, STOCK_METRIC[cid], "stock", 90)
+            elif cid in series:                            # free float x price: the same rule on the product series
+                c30, why30 = reader.price_change(series[cid], 30, ctx.asof) if len(series[cid]) else (None, "no daily series is held")
+                c90, why90 = reader.price_change(series[cid], 90, ctx.asof) if len(series[cid]) else (None, "no daily series is held")
             elif cid in ("rev", "hrev"):
-                (c30, why30), (c90, why90) = _flow_changes(ctx, name, rev_m if cid == "rev" else hrev_m)
+                c30, why30 = _fixed(ctx, name, rev_m if cid == "rev" else hrev_m, "flow", 30)
+                c90, why90 = _fixed(ctx, name, rev_m if cid == "rev" else hrev_m, "flow", 90)
             else:
                 why30 = "no daily series of this ratio is stored, and the audit forms it a quarter at a time"
                 if cid in ("hvy", "nhy") and cid in q and None not in q[cid]:
@@ -433,7 +395,7 @@ def _fact(src, kind: str = "text") -> str:
         return f"{DASH} {words[len('not available: '):] if words.startswith('not available: ') else words}"
     text = _clean(text)
     if kind == "destination":
-        return DESTINATION_WORDS.get(text.strip().lower(), text)
+        return W.DESTINATION_LABELS.get(text.strip().lower(), text)
     if kind == "programmed":
         return {"yes": "programmed (contract-enforced)", "no": "discretionary (revisable by governance)"}.get(
             text.strip().lower(), text)
@@ -470,7 +432,7 @@ def _fmt_by_format(v, fmt: str) -> str:
     if isinstance(v, str):
         if v.startswith(reader.BLOCKED_UNTIL):
             return f"waiting on data until {_date_words(v[len(reader.BLOCKED_UNTIL):].strip()[:10])}"
-        return CODE_WORDS.get(v, v)
+        return W.relabel(v)
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return str(v)
     f = str(fmt or "")
@@ -571,38 +533,8 @@ def _notes(ctx, wb, name: str) -> list:
     return out
 
 
-# TEMPORARY (R45 B-project): column headings in plain words for the "Waiting on" list, until B-core's label module
-# gives them. Each pair is (pattern, replacement), applied in order.
-WAIT_WORDS = (
-    (r"Retired ÷ \(emis \+ unlocks\)", "Burn ÷ new supply"),
-    (r"Burned ÷ \(emissions \+ unlocks\)", "Burn ÷ new supply"),
-    (r"^To holders ÷ new supply", "Paid to holders ÷ new supply"),
-    (r"^\$ per token emitted", "Dollars earned per token emitted"),
-    (r", −1 qtrs?$", ", one quarter back"),
-    (r", −2 qtrs?$", ", two quarters back"),
-    (r", −3 qtrs?$", ", three quarters back"),
-    (r"^Key: change vs previous quarter$", "Category key, change on the quarter before"),
-    (r"^Quarter change: (.+)$", r"\1, change on the quarter before"),
-    (r"^Quarter change$", "Change on the quarter before"),
-    (r"^Archetype key$", "Category key"),
-    (r"^Issuance − burn \(tokens\), change$", "New supply less burn in tokens, change"),
-    (r"^Issuance − burn \(\$\)$", "New supply less burn in dollars"),
-    (r"^Derived issuance − burn$", "New supply less burn, derived"),
-    (r" \(S13 line\)| \(S13\)", ""),
-    (r" \(x\)| \(ii\)", ""),
-    (r" \(tokens\)", ", in tokens"),
-    (r" \(\$\)", ", in dollars"),
-    (r"^Network economics: rev ÷ emissions$", "Network economics: revenue ÷ emissions"),
-    (r"^NRR\b", "Net revenue retention"),
-)
-
-
 def _wait_words(what: str) -> str:
-    import re                                              # noqa: PLC0415
-    out = str(what)
-    for pat, new in WAIT_WORDS:
-        out = re.sub(pat, new, out)
-    return out[:1].upper() + out[1:]
+    return W.heading_words(what)
 
 
 def _waiting(ctx, name: str, cards: dict) -> list:
@@ -656,7 +588,7 @@ def _project(ctx, wb, p: dict, level_only: list, unresolved: list) -> dict:
     notes = _notes(ctx, wb, name)
     look = list(brief.get("look_for") or []) + [DASH] * 3
     f = {"name": name, "token": p.get("symbol") or DASH,
-         "category": getattr(reader, f"A{arch}_TAB", DASH) if arch else DASH,
+         "category": reader.CATEGORY.get(arch, DASH) if arch else DASH,
          "label": lab.get("label") or DASH,
          "label_detail": (f"{lab.get('sound')} of {lab.get('total')} sound"
                           + (" · " + ", ".join(lab["tags"]) if lab.get("tags") else ""))[:40],

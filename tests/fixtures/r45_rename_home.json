@@ -1,13 +1,57 @@
-{"tabs": {"Leaderboard": "Leaderboards", "Highlights": "Home"},
- "headers": {"Leaderboard|Rank": "Leaderboards|Category rank",
-             "Leaderboard|Project": "Leaderboards|Project",
-             "Leaderboard|Key metric": "Leaderboards|Key number",
-             "Leaderboard|Holder value yield": "Leaderboards|Holder value yield",
-             "Leaderboard|Total dilution, % of float": "Leaderboards|Total dilution, % of float",
-             "Leaderboard|Net holder yield": "Leaderboards|Net holder yield",
-             "Leaderboard|Confidence (share green)": "Leaderboards|Data",
-             "Leaderboard|Freeze date": "Start here|Freeze date",
-             "Leaderboard|As-of date": "Leaderboards|Price as of",
-             "Leaderboard|In one line": "Leaderboards|In one line"},
- "codes": {"n/a": "–", "blocked": "–", "by design": "–", "not wired": "–",
-           "history filling - forms on <date>": "history filling"}}
+{
+ "tabs": {
+  "Leaderboard": "Leaderboards",
+  "Highlights": "Home"
+ },
+ "headers": {
+  "Leaderboard|Rank": "Leaderboards|Category rank",
+  "Leaderboard|Project": "Leaderboards|Project",
+  "Leaderboard|Key metric": "Leaderboards|Key number",
+  "Leaderboard|Holder value yield": "Leaderboards|Holder value yield",
+  "Leaderboard|Total dilution, % of float": "Leaderboards|Total dilution, % of float",
+  "Leaderboard|Net holder yield": "Leaderboards|Net holder yield",
+  "Leaderboard|Confidence (share green)": "Compare|Confidence (share green)",
+  "Leaderboard|As-of date": "Leaderboards|Price as of",
+  "Leaderboard|In one line": "Leaderboards|In one line"
+ },
+ "_note": "R45 lane B-home, completed by lane B-int. tabs and headers: reader_handover. alternates, by_value and sentences are read by r45_equivalence.py only: where an old Leaderboard or Highlights cell's value is shown when it is not under its first new key. Nothing here is fuzzy: every pair is judged by reader_handover.judge, and every cell that passes no rule is listed by the proof.",
+ "alternates": {
+  "Leaderboard|Rank": [
+   "Compare|Rank in category"
+  ],
+  "Leaderboard|Key metric": [
+   "Compare|Category key"
+  ],
+  "Leaderboard|Holder value yield": [
+   "All projects|Holder value yield"
+  ],
+  "Leaderboard|Total dilution, % of float": [
+   "Compare|Total dilution, % of float (moved)",
+   "Compare|Total dilution, % of float"
+  ],
+  "Leaderboard|Net holder yield": [
+   "All projects|Net holder yield"
+  ]
+ },
+ "sentences": {
+  "Leaderboard|Freeze date": {
+   "tab": "Start here",
+   "openings": {
+    "not frozen": "Provisional:",
+    "*": "Frozen <value>:"
+   }
+  },
+  "Leaderboard|Rank": {
+   "tab": "Start here",
+   "openings": {
+    "provisional": "Provisional:"
+   }
+  }
+ },
+ "by_value": {
+  "Highlights": [
+   "Home",
+   "Start here"
+  ]
+ }
+}

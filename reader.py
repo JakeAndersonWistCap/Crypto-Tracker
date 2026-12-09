@@ -955,6 +955,18 @@ def put_code(sh: Sheet, row: int, col: Col, code: str, reason: str, fill: Patter
     return c.coordinate
 
 
+def put_dash(sh: Sheet, row: int, col: Col, reason: str) -> str:
+    """R45 (Jake 2026-12-09): a change or a trend that cannot be worked out from stored series shows a grey dash, the
+    reason on hover. Never n/a, never 0, never an estimate."""
+    import reader_words                                    # noqa: PLC0415
+    c = sh.ws.cell(row, _idx(sh, col), reader_words.DASH)
+    c.font = Font(name=FONT, size=9, color=CODES["by design"])
+    c.alignment = Alignment(horizontal="center")
+    c.comment = _comment(_with_lead(reason or "", col, _row_project(sh, row)) or reason)
+    sh.codes += 1
+    return c.coordinate
+
+
 def put_text(sh: Sheet, row: int, col: Col, text: str, comment: str = "", bold: bool = False) -> str:
     comment = _with_lead(comment, col, _row_project(sh, row)) if comment and col.header != "Project" else comment
     c = sh.ws.cell(row, _idx(sh, col), text)
@@ -2048,6 +2060,22 @@ def _copy_cell(src, dst) -> None:
         dst.comment = _comment(src.comment.text, src.comment.width, src.comment.height)
 
 
+_STATUS_SUFFIX = re.compile(r'^(?P<head>.*;)(?P<zero>[^;"]*)" — (?P<label>[^"]+)"$')
+
+
+def _status_to_note(cell) -> None:
+    """A front-page number whose format carries a status beside a zero ('0.0% — halted since 2026-05-11') shows the
+    short number; the status moves to the first line of its hover note. The value is unchanged. The detail pages keep
+    the words beside the number."""
+    m = _STATUS_SUFFIX.match(str(cell.number_format or ""))
+    if not m:
+        return
+    cell.number_format = m.group("head") + m.group("zero")
+    lead = f"Status: {m.group('label')}."
+    old = cell.comment.text if cell.comment is not None else ""
+    cell.comment = _comment(f"{lead}\n\n{old}" if old else lead)
+
+
 def _move_summary(legacy: Sheet, C: dict, cmp_sh: Sheet, ctx) -> dict:
     """Every old Summary column that leaves the front page, moved whole into a collapsed group on Compare (closed by
     default). Returns {summary key: the Compare column}. A headline read on the scratch sheet follows its cell."""
@@ -2163,7 +2191,7 @@ def fixed_change(ctx, name: str, metric: str, kind: str, days: int) -> tuple:
 def _all_cols() -> dict:
     d = {
         "project": ("Project", "The project.", FMT_TOK, "", "", 16),
-        "token": ("Token", "The token's symbol.", FMT_TOK, "", "", 8),
+        "token": ("Token", "The token's symbol.", FMT_TOK, "", "", 10.5),
         "cat": ("Category", "How value reaches the token today: Chains, Networks, Pays holders or Burns tokens. Each "
                 "has its own page.", TEXT_FMT, "", "", 13),
         "price": ("Price", "The token's price on the last day held.", FMT_PRICE, "Price", "Master, Price — spot ($)", 10),
@@ -2240,7 +2268,7 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         for k, days in (("p30", 30), ("p90", 90)):
             v, how = fixed_change(ctx, name, "price_usd", "stock", days)
             if v is None:
-                put_code(sh, row, N[k], "n/a", f"No {days}-day price change: {how}. Nothing is estimated.\n\nWorking: "
+                put_dash(sh, row, N[k], f"No {days}-day price change: {how}. Nothing is estimated.\n\nWorking: "
                          f"computed here from the stored daily price, audit file, Data {name}|price_usd.")
             else:
                 put_number(sh, data, row, N[k], name, f"all|{k}", v, None, f"Price change over {days} days, {how}."
@@ -2250,6 +2278,7 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         # the four columns that stay: the old Summary's own cells, moved whole
         for k in ALL_KEEP:
             _copy_cell(legacy.ws.cell(lrow[name], _idx(legacy, C[k])), ws.cell(row, _idx(sh, N[k])))
+            _status_to_note(ws.cell(row, _idx(sh, N[k])))
             _cell_count(sh, ws.cell(row, _idx(sh, N[k])).value, 1)
         ann = {}
         for k, role, label in (("rev", "revenue", "Revenue"), ("hrev", "holder_revenue", "Holder revenue")):
@@ -2274,7 +2303,7 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         else:
             v, how = None, "the revenue line holds no series"
         if v is None:
-            put_code(sh, row, N["r30"], "n/a", f"No 30-day revenue change: {how}. Nothing is estimated.\n\nWorking: "
+            put_dash(sh, row, N["r30"], f"No 30-day revenue change: {how}. Nothing is estimated.\n\nWorking: "
                      f"computed here from the stored daily revenue" + (f", audit file, Data {name}|{rmetric}."
                                                                       if rmetric else "."))
         else:
@@ -2328,12 +2357,15 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
     last_main = row - 1
     if rest:
         row += 1
-        g = ws.cell(row, 1, PROVISIONAL_LABEL)
+        g = ws.cell(row, 1, PROVISIONAL_LABEL + f" ({len(rest)} projects; open the group at the left to see them)")
         g.font = F_BOLD
         row += 1
         for p in rest:
             line(row, p)
+            ws.row_dimensions[row].outlineLevel = 1      # Jake asked for 20 rows: the rest are kept, in a closed group
+            ws.row_dimensions[row].hidden = True
             row += 1
+        ws.sheet_properties.outlinePr.summaryBelow = False  # the divider above is the group's summary row
     ws.auto_filter.ref = f"A4:{sh.cols[-1].letter}{max(last_main, 5)}"
     ws.freeze_panes = "C5"
     return N
@@ -2345,7 +2377,7 @@ def _trend_cell(sh: Sheet, row: int, col, points: list, label: str, T) -> None:
     text, colour = T.spark(points)
     held = sum(1 for v in points if v is not None)
     if not text:
-        put_code(sh, row, col, "n/a", f"No trend line: fewer than two weekly points of {label} are held.")
+        put_dash(sh, row, col, f"No trend line: fewer than two weekly points of {label} are held.")
         return
     put_text(sh, row, col, text, f"The last {held} weekly points of {label}, oldest on the left. Each block is one "
              "week, scaled between the lowest and the highest of the period.\n\nWorking: computed here from the "
@@ -4375,6 +4407,14 @@ def about_more() -> list:
     ]
 
 
+def _freeze_lines(projects: list) -> list:
+    """The freeze dates and the provisional projects, which left the Leaderboard for this page (R45 B3):
+    reader_boards.provisional_lines. A build without that module says the same from config."""
+    from types import SimpleNamespace                      # noqa: PLC0415
+    import reader_boards                                   # noqa: PLC0415
+    return reader_boards.provisional_lines(SimpleNamespace(projects=projects))
+
+
 def _write_about(ws, asof, sheets: dict, projects: list) -> None:
     """R45 B8: Start here, one screen. What the tracker measures, how to read a card, the tints, the Data label, the
     four categories, then the freeze dates and the provisional projects (which left the Leaderboard). The coverage
@@ -4382,12 +4422,6 @@ def _write_about(ws, asof, sheets: dict, projects: list) -> None:
     import build_workbook as bw                            # noqa: PLC0415
     import config                                          # noqa: PLC0415
     parked = [f"{p['name']}: {parked_reason(p['name'])}" for p in projects if parked_reason(p["name"])]
-    frozen = getattr(config, "FROZEN_PROJECTS", {}) or {}
-    by_day: dict = {}
-    for name in (p["name"] for p in projects):
-        if name in frozen:
-            by_day.setdefault(str(frozen[name].get("since") or "date not recorded"), []).append(name)
-    provisional = [p["name"] for p in projects if p["name"] not in frozen]
     lines = [
         ("Start here", F_TITLE, None),
         (f"Data as of {pd.Timestamp(asof).date()}. Every number is checked in the audit file, {AUDIT_NAME}, built in "
@@ -4420,11 +4454,7 @@ def _write_about(ws, asof, sheets: dict, projects: list) -> None:
         *[(f"{tab}: {text}", F_BODY, None) for tab, text in CATEGORY_LINES],
         ("", F_BODY, None),
         ("Frozen and provisional projects", F_BOLD, None),
-        ("A frozen project's numbers have been checked line by line and now change only with a stated reason. A "
-         "project that is not yet frozen is provisional: it is listed, and it is not ranked.", F_BODY, None),
-        *[(f"Frozen {day}: {', '.join(names)}.", F_BODY, None) for day, names in sorted(by_day.items())],
-        (("Provisional: " + ", ".join(provisional) + ".") if provisional else "No project is provisional.", F_BODY,
-         None),
+        *[(t, F_BODY, None) for t in _freeze_lines(projects)],
         ("", F_BODY, None),
         ("Parked projects", F_BOLD, None),
         ("A parked project is shown greyed with its numbers, outside the ranks and the charts, until work on it "

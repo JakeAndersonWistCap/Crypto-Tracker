@@ -408,3 +408,52 @@ def tab_words(text):
     for i, keep in enumerate(_KEEP_WORDS):
         text = text.replace(f"\x00{i}\x00", keep)
     return text
+
+
+# ---- 4. words the front pages share (R45 merge: moved here from reader_home and reader_project) ----------------------
+# a code inside a sentence (a hover note, the Project page's "Waiting on" list): a dash cannot stand in a sentence
+SENTENCE_WORDS = {"by design": "does not apply to this project", "n/a": "no number", "not yet split": "not built yet",
+                  "unranked": "not ranked"}
+# where bought tokens go (the audit's Buyback destination cell)
+DESTINATION_LABELS = {"burn": "burned", "hold": "held by the project", "distribute": "paid out to stakers or lockers",
+                      "split": "split: part burned, part held or paid out"}
+# a column heading in plain words where it stands alone in a list. Each pair is (pattern, replacement), in order.
+HEADING_WORDS = (
+    (r"Retired ÷ \(emis \+ unlocks\)", "Burn ÷ new supply"),
+    (r"Burned ÷ \(emissions \+ unlocks\)", "Burn ÷ new supply"),
+    (r"^To holders ÷ new supply", "Paid to holders ÷ new supply"),
+    (r"^\$ per token emitted", "Dollars earned per token emitted"),
+    (r", −1 qtrs?$", ", one quarter back"),
+    (r", −2 qtrs?$", ", two quarters back"),
+    (r", −3 qtrs?$", ", three quarters back"),
+    (r"^Key: change vs previous quarter$", "Category key, change on the quarter before"),
+    (r"^Quarter change: (.+)$", r"\1, change on the quarter before"),
+    (r"^Quarter change$", "Change on the quarter before"),
+    (r"^Archetype key$", "Category key"),
+    (r"^Issuance − burn \(tokens\), change$", "New supply less burn in tokens, change"),
+    (r"^Issuance − burn \(\$\)$", "New supply less burn in dollars"),
+    (r"^Derived issuance − burn$", "New supply less burn, derived"),
+    (r" \(S13 line\)| \(S13\)", ""),
+    (r" \(x\)| \(ii\)", ""),
+    (r" \(tokens\)", ", in tokens"),
+    (r" \(\$\)", ", in dollars"),
+    (r"^Network economics: rev ÷ emissions$", "Network economics: revenue ÷ emissions"),
+    (r"^NRR\b", "Net revenue retention"),
+)
+
+
+def in_words(code) -> str:
+    """A code as it reads inside a sentence: its plain label, or words where the label is a dash."""
+    t = str(code or "").strip()
+    if t in SENTENCE_WORDS:
+        return SENTENCE_WORDS[t]
+    return relabel(t) or "no number"
+
+
+def heading_words(header: str) -> str:
+    """A column heading in plain words, for a list that names it (the Project page's "Waiting on")."""
+    out = str(header)
+    for pat, new in HEADING_WORDS:
+        out = re.sub(pat, new, out)
+    out = HEADER_LABELS.get(out, out)
+    return out[:1].upper() + out[1:]

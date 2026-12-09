@@ -34,16 +34,14 @@ from openpyxl.worksheet.properties import PageSetupProperties
 
 import reader_theme as T
 
-try:                                                        # lane B-core's Data label (R45 B5)
-    from reader_labels import data_label as _core_data_label, label_counts as _core_label_counts
-except Exception:  # noqa: BLE001 — TEMPORARY FALLBACK until reader_labels is merged: _fallback_label below. DROP AT MERGE.
-    _core_data_label = _core_label_counts = None
+import reader_words as W
+from reader_labels import data_label as _core_data_label, label_counts as _core_label_counts
 
 SHEET = "Home"
 HELPER = "_home"
 BOARDS_SHEET = "Leaderboards"
 TITLE = "Wiston Token Tracker"
-DASH = "–"
+DASH = W.DASH                                  # one grey dash on every reader page (reader_words)
 C0, NCOLS = 2, 20                              # the content grid: 20 equal columns from column B
 COL_W = 8.6
 CP = "CP Comparability"
@@ -68,10 +66,7 @@ CONCEPTS = {
     "rank": (None, "Rank in archetype"),
     "conf": (None, "Confidence (share green)"),
 }
-SHAPE_WORDS = re.compile(r"CONCENTRATED|LUMPY|ONE-OFF|one-off", re.I)
-_UNTIL = re.compile(r"(?:clears by|blocked until|forms on)\s+(\d{4}-\d{2}-\d{2})")
 _WORKING = re.compile(r"Working: (audit file, [^.;\n]+)")
-GREEN_HEX, AMBER_HEX, RED_HEX = "D6E9CE", "FDE9D0", "F4CCCC"
 
 
 def _num(v):
@@ -94,14 +89,8 @@ def first_sentences(text: str, n: int = 2, cap: int = 260) -> str:
 
 
 def plain_code(v) -> str:
-    """A reader code in plain words (R45 B1), for the hover note of a grey dash."""
-    t = str(v or "").strip()
-    if t.startswith("blocked until "):
-        return "waiting on data until " + t[len("blocked until "):]
-    if t.startswith("history filling"):
-        return "history still filling" + t[len("history filling"):].replace(" - ", ", ")
-    return {"blocked": "waiting on data", "not wired": "not built yet", "n/a": "no number", "by design": "not applicable",
-            "not yet split": "revenue lines not split yet", "parked": "parked"}.get(t, t or "no number")
+    """A reader code in plain words (R45 B1), for the hover note of a grey dash: reader_words, one map for every page."""
+    return W.in_words(v)
 
 
 # ====================================================================================================== the model
@@ -255,15 +244,30 @@ class Model:
                 return r
         return None
 
-    def find(self, concept: str, name: str, tabs=None) -> Cell | None:
-        src, header = CONCEPTS[concept]
+    def _places(self, concept: str, tabs=None) -> list:
+        """[(tab, header texts to try)] for a concept. A column the redesign moved or renamed is found through the
+        presentation handover (reader_handover.resolve), under its old header or its new one: the tabs are built
+        with the old header words and relabelled by the look afterwards."""
+        import reader                                      # noqa: PLC0415
+        import reader_handover                             # noqa: PLC0415
+        header = CONCEPTS[concept][1]
+        out = []
         for tab in tabs or self.tabs:
+            nt, nh = reader_handover.resolve(tab, header)
+            for t in dict.fromkeys((tab, nt)):
+                if t in self.wb.sheetnames:
+                    out.append((t, tuple(dict.fromkeys((header, nh, W.HEADER_LABELS.get(header, header))))))
+        return out
+
+    def find(self, concept: str, name: str, tabs=None) -> Cell | None:
+        src = CONCEPTS[concept][0]
+        for tab, headers in self._places(concept, tabs):
             hr, heads, audit = self._layout(tab)
             col = None
             if src is not None:
                 col = next((c for (s, h), c in audit.items() if s == src[0] and (h.startswith(src[1])
                                                                                  or src[1].startswith(h))), None)
-            col = col or heads.get(header)
+            col = col or next((heads[h] for h in headers if h in heads), None)
             row = self._name_row(tab, name)
             if col is None or row is None:
                 continue
@@ -325,12 +329,10 @@ class Model:
                 why[k] = self.missing(c, CONCEPTS[k][1])
         # the S13 lines, annualised as Summary annualises its revenue: the 90-day figure x 365 / the days it covers
         for k, cell_k in (("rev", "rev90"), ("hrev", "hrev90")):
-            c, days = pr.cells[cell_k], self._days(name, mets[k])
-            v[k + "_days"] = days
-            if c is not None and c.num is not None and days:
-                v[k + "_ann"] = c.num * 365 / days
-            else:
-                v[k + "_ann"] = None
+            c = pr.cells[cell_k]
+            a = self._annualised(name, {"rev": "revenue", "hrev": "holder_revenue"}[k], c, mets[k])
+            v[k + "_days"], v[k + "_ann"] = a["days"], a["value"]
+            if a["value"] is None:
                 why[k + "_ann"] = (self.missing(c, CONCEPTS[cell_k][1]) if c is None or c.num is None else
                                    f"{CONCEPTS[cell_k][1]}: no day of the last 90 is covered by the series.")
             pr.series[k] = self.series(name, mets[k])
@@ -367,15 +369,17 @@ class Model:
             v["new_supply"] = None
             why["new_supply"] = why.get("dil_mc") or "No outflow line is measured in $ for this project."
         # changes, from the stored daily series
-        v["growth90"], why["growth90"] = flow_change(pr.series["rev"], 90)
+        # one fixed change on every page (reader.fixed_change): All projects, Home, Leaderboards and Project agree
+        v["lumpy"] = self._lumpy(pr.series["rev"], 90)
+        how = pr.tags.setdefault("how", {})
+        for d in (30, 90):
+            v[f"rev_{d}"], why[f"rev_{d}"], how[f"rev_{d}"] = self._fixed(name, mets["rev"], "flow", d)
+            v[f"hrev_{d}"], why[f"hrev_{d}"], how[f"hrev_{d}"] = self._fixed(name, mets["hrev"], "flow", d)
+            v[f"price_{d}"], why[f"price_{d}"], how[f"price_{d}"] = self._fixed(name, "price_usd", "stock", d)
+            v[f"dil_{d}"], why[f"dil_{d}"] = self._dil_change(pr, d)
+        v["growth90"], why["growth90"] = v["rev_90"], why["rev_90"]
         if not mets["rev"]:
             why["growth90"] = why.get("rev_ann", "")
-        v["lumpy"] = self._lumpy(pr.series["rev"], 90)
-        for d in (30, 90):
-            v[f"rev_{d}"], why[f"rev_{d}"] = flow_change(pr.series["rev"], d)
-            v[f"hrev_{d}"], why[f"hrev_{d}"] = flow_change(pr.series["hrev"], d)
-            v[f"price_{d}"], why[f"price_{d}"] = stock_change(pr.series["price"], d)
-            v[f"dil_{d}"], why[f"dil_{d}"] = self._dil_change(pr, d)
         v["growth90_30"], why["growth90_30"] = self._growth_shift(pr.series["rev"])
         v["fdv_rev_30"], why["fdv_rev_30"] = self._ratio_shift(pr.series["fdv"], pr.series["rev"])
         ffm = (pr.series["ff"] * pr.series["price"]).dropna() if not pr.series["ff"].empty else _empty()
@@ -383,6 +387,23 @@ class Model:
         v["status"] = reader.status_note(p, "buyback")
         bp = p.get("buyback_programme") or {}
         v["status_on"] = bp.get("halted_on") or bp.get("ended_on") or bp.get("paused_on")
+
+    def _annualised(self, name: str, role: str, cell, metric) -> dict:
+        """reader.s13_annualised: the one annualised S13 line of the reader (All projects, Home, Project)."""
+        import reader                                      # noqa: PLC0415
+        if self.A is not None and self.bw is not None:
+            return reader.s13_annualised(self.ctx, name, role)
+        days = self._days(name, metric)                    # a fixture context without the audit lookup
+        ok = cell is not None and cell.num is not None and days
+        return {"value": cell.num * 365 / days if ok else None, "days": days}
+
+    def _fixed(self, name: str, metric, kind: str, days: int):
+        """reader.fixed_change as (value or None, why not, how it was formed)."""
+        import reader                                      # noqa: PLC0415
+        if not metric:
+            return None, "no stored daily series", ""
+        v, how = reader.fixed_change(self.ctx, name, metric, kind, days)
+        return (v, "", how) if v is not None else (None, how, "")
 
     def _lumpy(self, s: pd.Series, days: int) -> bool:
         """The declared lumpy rule (config.LUMPY_SHARE) on either window of a `days`-on-`days` change."""
@@ -453,62 +474,10 @@ class Model:
 
     # ---- the Data label
     def _label(self, pr: Project) -> dict:
-        if _core_data_label is not None:
-            return _core_data_label(self.ctx, pr.name)
-        return self._fallback_label(pr)
-
-    def _fallback_label(self, pr: Project) -> dict:
-        """TEMPORARY FALLBACK (drop at merge; reader_labels.data_label replaces it). Jake's B5 rule on the Summary row:
-        a headline number is a cell that carries a confidence tint, or one waiting on data. Green is sound. Amber with
-        only a shape caveat is sound and tagged "lumpy". Good: all sound, or all but one. OK: more than half. Thin:
-        half or fewer, or the category's key number is waiting on data."""
-        import reader                                      # noqa: PLC0415
-        tab = reader.SUMMARY
-        out = {"label": "Thin", "sound": 0, "total": 0, "tags": [], "updated": None, "waiting": []}
-        if tab not in self.wb.sheetnames:
-            return out
-        ws = self.wb[tab]
-        hr, heads, _a = self._layout(tab)
-        row = self._name_row(tab, pr.name)
-        if row is None:
-            return out
-        for h, c in heads.items():
-            cell = ws.cell(row, c)
-            fill = cell.fill.fgColor.rgb[-6:] if cell.fill is not None and cell.fill.fill_type == "solid" else None
-            try:
-                val = self.X.value(tab, row, c)
-            except Exception:  # noqa: BLE001
-                val = None
-            note = cell.comment.text if cell.comment else ""
-            if isinstance(val, str) and val.startswith("blocked"):
-                out["total"] += 1
-                m = _UNTIL.search(val) or _UNTIL.search(note)
-                out["waiting"].append({"what": h, "until": m.group(1) if m else None})
-            elif _num(val) is not None and fill in (GREEN_HEX, AMBER_HEX, RED_HEX, T.TINT_VERIFIED, T.TINT_CAVEAT,
-                                                    T.TINT_NOT_USABLE):
-                out["total"] += 1
-                if fill in (GREEN_HEX, T.TINT_VERIFIED):
-                    out["sound"] += 1
-                elif fill in (AMBER_HEX, T.TINT_CAVEAT) and SHAPE_WORDS.search(note) \
-                        and not re.search(r"STALE|coverage|stitched|reference", note, re.I):
-                    out["sound"] += 1
-                    if "lumpy" not in out["tags"]:
-                        out["tags"].append("lumpy")
-        key = pr.cells.get("key")
-        key_waiting = key is not None and isinstance(key.value, str) and key.value.startswith("blocked")
-        s, t = out["sound"], out["total"]
-        out["label"] = ("Thin" if key_waiting or t == 0 or s * 2 <= t else "Good" if s >= t - 1 else "OK")
-        lasts = [x.index.max().date() for x in (pr.series["price"], pr.series["rev"], pr.series["hrev"]) if not x.empty]
-        out["updated"] = min(lasts) if lasts else None
-        return out
+        return _core_data_label(self.ctx, pr.name)
 
     def label_counts(self) -> dict:
-        if _core_label_counts is not None:
-            return _core_label_counts(self.ctx)
-        out = {"Good": 0, "OK": 0, "Thin": 0}
-        for lab in self.labels.values():
-            out[lab["label"]] = out.get(lab["label"], 0) + 1
-        return out
+        return _core_label_counts(self.ctx)
 
     # ---- the all-project totals and their changes
     def _weekly(self, series: list, end=None):
@@ -1272,7 +1241,7 @@ class Home:
             for b, chunk in enumerate(highlights._chunks(card.chips, 4)):
                 for k, chip in enumerate(chunk):
                     self._chip(r + 1 + 2 * b, c0 + 2 * k, chip)
-            put(ws, r_read, c0, c0 + 9, f"Reading: {card.reading}", T.font(10), al(wrap_text=True, vertical="top", indent=1))
+            put(ws, r_read, c0, c0 + 9, f"Reading: {W.tab_words(card.reading)}", T.font(10), al(wrap_text=True, vertical="top", indent=1))
             h_read = max(h_read, 14 * lines_for(card.reading, w) + 4)
             if card.caveat_formula:
                 cell = put(ws, r_cav, c0, c0 + 9, card.caveat_formula, T.font(10, color=T.CAVEAT),
@@ -1281,7 +1250,7 @@ class Home:
                 self.chips.append(cell)
                 h_cav = max(h_cav, 14 * (lines_for(card.caveat, w) + 1) + 4)
             elif card.caveat:
-                put(ws, r_cav, c0, c0 + 9, f"Caveat: {card.caveat}", T.font(10, color=T.CAVEAT),
+                put(ws, r_cav, c0, c0 + 9, f"Caveat: {W.tab_words(card.caveat)}", T.font(10, color=T.CAVEAT),
                     al(wrap_text=True, vertical="top", indent=1))
                 h_cav = max(h_cav, 14 * lines_for("Caveat: " + card.caveat, w) + 4)
             c = put(ws, r_link, c0, c0 + 9, f"Open {card.link_tab} →", T.font(9, color=T.CHART_SERIES[2]),
@@ -1319,18 +1288,18 @@ class Home:
                             ws.cell(r + 2 + i, c).fill = T.fill(tint)
                 note(v, f"{ref.header}, {ref.project}. It is the cell on {ref.tab}. Hover that cell for its working.")
         rr = r + 2 + max(len(h[1]) for h in halves)
-        put(ws, rr, C0, last, f"Reading: {card.reading}", T.font(10), al(wrap_text=True, vertical="top", indent=1))
+        put(ws, rr, C0, last, f"Reading: {W.tab_words(card.reading)}", T.font(10), al(wrap_text=True, vertical="top", indent=1))
         height(ws, rr, 14 * lines_for(card.reading, NCOLS * COL_W) + 4)
         if card.caveat:
             rr += 1
             if card.caveat_count:
                 args = ",".join(f"{quote(x.tab)}!{x.coord}" for x in card.caveat_count)
-                cell = put(ws, rr, C0, last, f'="Caveat: "&COUNTA({args})&" {card.caveat}"', T.font(10, color=T.CAVEAT),
+                cell = put(ws, rr, C0, last, f'="Caveat: "&COUNTA({args})&" {W.tab_words(card.caveat)}"', T.font(10, color=T.CAVEAT),
                            al(wrap_text=True, vertical="top", indent=1))
                 card.facts["_caveat_cell"] = cell
                 self.chips.append(cell)
             else:
-                put(ws, rr, C0, last, f"Caveat: {card.caveat}", T.font(10, color=T.CAVEAT),
+                put(ws, rr, C0, last, f"Caveat: {W.tab_words(card.caveat)}", T.font(10, color=T.CAVEAT),
                     al(wrap_text=True, vertical="top", indent=1))
             height(ws, rr, 14 * lines_for("Caveat: " + card.caveat, NCOLS * COL_W) + 4)
         c = put(ws, rr + 1, C0, last, f"Open {card.link_tab} →", T.font(9, color=T.CHART_SERIES[2]),
@@ -1369,12 +1338,14 @@ class Home:
         r += 1
         waiting = [(p, m.labels[p.name]) for p in m.projects if m.labels[p.name].get("waiting")]
         for p, lab in waiting:
-            what = "; ".join(dict.fromkeys(str(w.get("what")) for w in lab["waiting"]))
+            what, full = waiting_words(lab)
             untils = sorted({str(w["until"]) for w in lab["waiting"] if w.get("until")})
+            untils = untils if len(untils) < 3 else [f"{untils[0]} to {untils[-1]}"]
             n_ = put(ws, r, C0, C0 + 2, p.name, T.font(10, underline="single"), al(vertical="top", indent=1))
             link(n_, p.cat_tab, p.cat_row)
             put(ws, r, C0 + 3, C0 + 3, lab["label"], T.font(10), al(vertical="top", indent=1))
-            put(ws, r, C0 + 4, C0 + 13, what, T.font(10), al(wrap_text=True, vertical="top", indent=1))
+            wc = put(ws, r, C0 + 4, C0 + 13, what, T.font(10), al(wrap_text=True, vertical="top", indent=1))
+            note(wc, full, w=420, h=200)
             put(ws, r, C0 + 14, C0 + 16, ", ".join(untils) if untils else "no date given",
                 T.font(10, color=T.TEXT if untils else T.MUTED), al(vertical="top", indent=1))
             put(ws, r, C0 + 17, last, str(lab.get("updated") or DASH), T.font(10, color=T.MUTED),
@@ -1386,6 +1357,21 @@ class Home:
             r += 1
         frame(ws, top, C0, r - 1, last)
         return r
+
+
+WAIT_SHOWN = 3                                 # Data health names this many waiting numbers a project, then counts
+
+
+def waiting_words(lab: dict) -> tuple[str, str]:
+    """(the compact line, the full list for the hover note) of what a project is waiting on. The row's headline
+    numbers come first (reader_labels lists them first), each in plain words; the rest are counted, and named on hover."""
+    names = list(dict.fromkeys(W.heading_words(str(w.get("what"))) for w in lab.get("waiting") or []))
+    shown, rest = names[:WAIT_SHOWN], names[WAIT_SHOWN:]
+    line = "; ".join(shown)
+    if rest:
+        line += f"; and {len(rest)} more on the detail pages"
+    full = "Waiting on data: " + "; ".join(names) + "."
+    return line, (full if len(full) <= 1500 else full[:1497].rsplit(";", 1)[0] + "; and more.")
 
 
 def _count_ok() -> bool:
@@ -1435,6 +1421,10 @@ def feed_items(m: Model) -> list:
         if key == "price_30":
             text = f"price {'up' if v > 0 else 'down'} {T.pct(abs(v))} over 30 days."
             why = "Price on the last day held against the price 30 days earlier."
+        elif "monthly series" in p.tags.get("how", {}).get(key, ""):
+            text = f"{word} {'up' if v > 0 else 'down'} {T.pct(abs(v))} on the month before."
+            why = (f"The series is published once a month. This is {p.tags['how'][key]}, from the stored {word} "
+                   "series.")
         else:
             text = f"{word} {'up' if v > 0 else 'down'} {T.pct(abs(v))} on the 30 days before."
             why = f"The last 30 days held against the 30 days before, from the stored daily {word} series."
