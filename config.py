@@ -59446,3 +59446,114 @@ CATEGORY_PAGES = {
         ],
     },
 }
+
+
+# =====================================================================================================================
+# ROUND 45 — LANE A-FIX, ITEM A5 (Jake 2026-12-09). docs/r45_lane_afix.md. WAITS ON JAKE'S YES: it moves frozen cells.
+# "The three revenue lines read n/a for Aave, Solana and Pyth, and not wired for World Mobile. Wire them from the
+# series those projects already hold." Each leg below reads a series the store already holds for the project. No new
+# reader and no new method. A leg with no series held keeps "metric": None and says why under "pending": its cell stays
+# a code, never 0 (build_workbook._revenue_line_cols). Every DefiLlama leg is SECONDARY (primary False).
+# =====================================================================================================================
+_R45A5 = "R45 A5 (Jake 2026-12-09)"
+REVENUE_SPLIT["Aave"] = {
+    "round": _R45A5,
+    "fees": {"metric": "fees_usd", "primary": False,
+             "route": "DefiLlama 'aave' dailyFees: the interest borrowers pay and the other fees its adapter counts, "
+                      "per UTC day. An aggregator's figure: SECONDARY"},
+    "revenue": {"metric": "revenue_usd", "primary": False,
+                "route": "DefiLlama 'aave' dailyRevenue: fees less what is paid to suppliers, the part the protocol "
+                         "keeps. An aggregator's figure: SECONDARY. Master's revenue cell reads the same series"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "the buy scan on chain: AAVE and aAAVE bought into the DAO's wallets from a swap venue "
+                                "(actual_buyback_tokens, fetch/aave_chain.py), revenue-funded, valued at the day's "
+                                "price. The buying has been paused since 19 Apr 2026, so the scanned days read a "
+                                "measured 0"},
+    "holder_share": {"route": "holder revenue ÷ revenue: the on-chain buy scan over DefiLlama's revenue, on the days "
+                              "both hold"},
+    "other_recipients": "suppliers: fees − revenue (the interest passed through). The DAO's treasury keeps the revenue "
+                        "that is not spent on buying AAVE",
+    "crosscheck": "DefiLlama's 'aave' dailyHoldersRevenue (holders_revenue_usd): $0 after 2026-06-24, stored beside "
+                  "the buy scan"}
+
+REVENUE_SPLIT["Solana"] = {
+    "round": _R45A5,
+    "fees": {"metric": "fees_usd", "primary": False,
+             "route": "DefiLlama 'solana' dailyFees: base fees plus priority fees paid by users, per UTC day. An "
+                      "aggregator's figure: SECONDARY"},
+    "revenue": {"metric": "revenue_usd", "primary": False,
+                "route": "DefiLlama 'solana' dailyRevenue: the burned half of the base fee. The leader's half of the "
+                         "base fee and all priority fees (since SIMD-0096) go to validators and are not revenue. An "
+                         "aggregator's figure: SECONDARY, not yet checked against the chain's own burn"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": False,
+                       "route": "THE SAME BURN: the burned base fee is destroyed by protocol rule, so all of the "
+                                "revenue reaches every holder as a smaller supply. Nothing is distributed and nothing "
+                                "is bought. It is formed from DefiLlama's revenue line: SECONDARY"},
+    "holder_share": {"route": "holder revenue ÷ revenue = the burn over itself: 1 BY DEFINITION. It restates the burn "
+                              "rule and measures nothing about a split"},
+    "other_recipients": "validators: the leader's half of the base fee, all priority fees and MEV tips (FEES − "
+                        "REVENUE). They are also paid by issuance",
+    "crosscheck": "DefiLlama's 'solana' dailyHoldersRevenue (holders_revenue_usd): the same burned fees"}
+
+REVENUE_SPLIT["Pyth"] = {
+    "round": _R45A5,
+    "fees": {"metric": "fees_usd", "primary": False,
+             "route": "DefiLlama's parent 'pyth' dailyFees: Pyth Pro subscriptions grossed up from Douro's transfers, "
+                      "plus Entropy and Core update fees. An aggregator's figure: SECONDARY"},
+    "revenue": {"metric": "revenue_usd", "primary": False,
+                "route": "DefiLlama's parent 'pyth' dailyRevenue: the DAO's share. Pyth Pro is Douro's transfers to "
+                         "the DAO grossed up at 60/40 by the adapter. It is NOT checked line by line against Douro's "
+                         "monthly reports, and LaaS is 90/10 where the adapter assumes 60/40. An aggregator's figure: "
+                         "SECONDARY"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "the Council's held buyback, credited where it is revenue-funded: the scan of the "
+                                "Council vault (fetch/pyth_chain.py), valued at the day's price. The series is held "
+                                "only from its first stored day, so a window it does not span reads a code, never 0"},
+    "holder_share": {"route": "holder revenue ÷ revenue: the held buyback over DefiLlama's revenue, on the days both "
+                              "hold. It reads a code until the holder line spans the window"},
+    "other_recipients": "Douro Labs and the data publishers: fees − revenue. The DAO's treasury keeps the revenue that "
+                        "is not spent on buying PYTH",
+    "crosscheck": "DefiLlama's 'pyth' dailyHoldersRevenue (holders_revenue_usd) is stored beside it. It is not the "
+                  "basis of the holder line"}
+
+_R45A5_WM_NO_REVENUE = (
+    "n/a — NOT WIRED: no revenue series is held for World Mobile. The company publishes no revenue per day. "
+    "DefiLlama's world-mobile-token is World Mobile Chain gas, not the company's revenue, and it is not stored. "
+    "Wiring a revenue line needs a new source: Jake decides")
+REVENUE_SPLIT["World Mobile"] = {
+    "round": _R45A5,
+    "fees": {"metric": "own_chain_fees_usd", "primary": False,
+             "route": "WORLD MOBILE CHAIN GAS ONLY: Blockscout's txnsFee for World Mobile Chain per UTC day x that "
+                      "day's WMTX price, the series Master's fee cell reads. It is the chain's gas, not what World "
+                      "Mobile's customers pay the company. An explorer's index: SECONDARY"},
+    "revenue": {"metric": None, "primary": False, "pending": _R45A5_WM_NO_REVENUE,
+                "route": "not wired: no revenue series is held"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "the revenue-funded buyback: WMTX the buyback contract bought with a stablecoin on "
+                                "Base and BNB Chain, on the days both chains are read (fetch/wm_chain.py), then paid "
+                                "to stakers"},
+    "holder_share": {"route": "holder revenue ÷ revenue: not formed, no revenue series is held",
+                     "pending": _R45A5_WM_NO_REVENUE},
+    "other_recipients": "not known: no revenue series is held",
+    "crosscheck": "none stored"}
+for _n in ("Aave", "Solana", "Pyth", "World Mobile"):
+    NOT_YET_SPLIT_PENDING.pop(_n, None)
+
+
+def _load_r45_afix_moves() -> int:
+    """The frozen cells R45 A5 moves, each with its reason (tests/fixtures/frozen_moves_r45_afix.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r45_afix.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45_AFIX_MOVES_DECLARED = _load_r45_afix_moves()

@@ -1,0 +1,290 @@
+{
+ "Aave": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Aave's three revenue lines (fees, revenue, holder revenue) are not split: DefiLlama 'aave' serves all three (fees_usd, revenue_usd, holders_revenue_usd are stored) but no REVENUE_SPLIT route is declared for Aave — which line each is, and the holder line's basis (DefiLlama's holders revenue, $0 after 2026-06-24, or the on-chain buy scan, paused since 19 Apr 2026), is Aave's own S13 round",
+    "to": 102416016.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Aave's three revenue lines (fees, revenue, holder revenue) are not split: DefiLlama 'aave' serves all three (fees_usd, revenue_usd, holders_revenue_usd are stored) but no REVENUE_SPLIT route is declared for Aave — which line each is, and the holder line's basis (DefiLlama's holders revenue, $0 after 2026-06-24, or the on-chain buy scan, paused since 19 Apr 2026), is Aave's own S13 round",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Aave's three revenue lines (fees, revenue, holder revenue) are not split: DefiLlama 'aave' serves all three (fees_usd, revenue_usd, holders_revenue_usd are stored) but no REVENUE_SPLIT route is declared for Aave — which line each is, and the holder line's basis (DefiLlama's holders revenue, $0 after 2026-06-24, or the on-chain buy scan, paused since 19 Apr 2026), is Aave's own S13 round",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Aave's three revenue lines (fees, revenue, holder revenue) are not split: DefiLlama 'aave' serves all three (fees_usd, revenue_usd, holders_revenue_usd are stored) but no REVENUE_SPLIT route is declared for Aave — which line each is, and the holder line's basis (DefiLlama's holders revenue, $0 after 2026-06-24, or the on-chain buy scan, paused since 19 Apr 2026), is Aave's own S13 round",
+    "to": 14611583.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 102416016.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 14611583.0,
+    "why": "Jake R45 A5"
+   }
+  ]
+ },
+ "Pyth": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Pyth's three revenue lines (fees, revenue, holder revenue) are not split — no REVENUE_SPLIT is declared for Pyth. The series exist (DefiLlama's parent 'pyth' fees_usd and revenue_usd; the Council's held buyback in tokens) but the revenue line is the adapter's 60/40 gross-up of Douro's transfers, not checked against Douro's monthly reports (LaaS is 90/10), and holder revenue waits on the holder-value wiring — Jake's decision on the split's basis (docs/r22_pyth.md §5)",
+    "to": 2183507.25,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Pyth's three revenue lines (fees, revenue, holder revenue) are not split — no REVENUE_SPLIT is declared for Pyth. The series exist (DefiLlama's parent 'pyth' fees_usd and revenue_usd; the Council's held buyback in tokens) but the revenue line is the adapter's 60/40 gross-up of Douro's transfers, not checked against Douro's monthly reports (LaaS is 90/10), and holder revenue waits on the holder-value wiring — Jake's decision on the split's basis (docs/r22_pyth.md §5)",
+    "to": "n/a — Data: no value in this window — COVERS 0 OF 30 DAYS — this series' history does not span the full window, so the figure is a 0-day total under a 30-day header, not a short 30 days",
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Pyth's three revenue lines (fees, revenue, holder revenue) are not split — no REVENUE_SPLIT is declared for Pyth. The series exist (DefiLlama's parent 'pyth' fees_usd and revenue_usd; the Council's held buyback in tokens) but the revenue line is the adapter's 60/40 gross-up of Douro's transfers, not checked against Douro's monthly reports (LaaS is 90/10), and holder revenue waits on the holder-value wiring — Jake's decision on the split's basis (docs/r22_pyth.md §5)",
+    "to": "BLOCKED — unequal coverage: holder revenue (holder_value_revenue_usd, q0) covers 0 days of a 90-day window — BLOCKED, clears by 2027-01-31 (review date): Pyth holder value has only the days fetch/pyth_chain.py's Council-vault scan has stored (from 2026-11-23); its earlier days and its $ credit by funding wait on Jake's holder-value decision (R39); revenue (revenue_usd, q0) covers 90 days of a 90-day window",
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Pyth's three revenue lines (fees, revenue, holder revenue) are not split — no REVENUE_SPLIT is declared for Pyth. The series exist (DefiLlama's parent 'pyth' fees_usd and revenue_usd; the Council's held buyback in tokens) but the revenue line is the adapter's 60/40 gross-up of Douro's transfers, not checked against Douro's monthly reports (LaaS is 90/10), and holder revenue waits on the holder-value wiring — Jake's decision on the split's basis (docs/r22_pyth.md §5)",
+    "to": 1321965.81,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": "blocked",
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 2183507.25,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": "blocked",
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 1321965.81,
+    "why": "Jake R45 A5"
+   }
+  ]
+ },
+ "Solana": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Solana's three revenue lines (fees, revenue, holder revenue) are stored from DefiLlama (fees_usd, revenue_usd = the burned base fees, holders_revenue_usd) but not yet checked against the protocol's own split (50% base-fee burn; the leader's 50% and all priority fees since SIMD-0096); no REVENUE_SPLIT route is declared",
+    "to": 67322683.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Solana's three revenue lines (fees, revenue, holder revenue) are stored from DefiLlama (fees_usd, revenue_usd = the burned base fees, holders_revenue_usd) but not yet checked against the protocol's own split (50% base-fee burn; the leader's 50% and all priority fees since SIMD-0096); no REVENUE_SPLIT route is declared",
+    "to": 7330969.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Solana's three revenue lines (fees, revenue, holder revenue) are stored from DefiLlama (fees_usd, revenue_usd = the burned base fees, holders_revenue_usd) but not yet checked against the protocol's own split (50% base-fee burn; the leader's 50% and all priority fees since SIMD-0096); no REVENUE_SPLIT route is declared",
+    "to": 1.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): Solana's three revenue lines (fees, revenue, holder revenue) are stored from DefiLlama (fees_usd, revenue_usd = the burned base fees, holders_revenue_usd) but not yet checked against the protocol's own split (50% base-fee burn; the leader's 50% and all priority fees since SIMD-0096); no REVENUE_SPLIT route is declared",
+    "to": 7330969.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 7330969.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 1.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 67322683.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 7330969.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 1.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a",
+    "to": 7330969.0,
+    "why": "Jake R45 A5"
+   }
+  ]
+ },
+ "World Mobile": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue series — checked: DefiLlama world-mobile-token (read 2026-12-02: World Mobile Chain gas fees in WMTX from 2026-08-02, $22,705 over 30 days, holders revenue 0 — the chain's gas, not the company's revenue; not wired, Jake decides); the company publishes none per day; Jake is asking World Mobile for an official feed; nothing primary or company-stated on file gives it",
+    "to": 43214.5619,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue series — checked: DefiLlama world-mobile-token (read 2026-12-02: World Mobile Chain gas fees in WMTX from 2026-08-02, $22,705 over 30 days, holders revenue 0 — the chain's gas, not the company's revenue; not wired, Jake decides); the company publishes none per day; Jake is asking World Mobile for an official feed; nothing primary or company-stated on file gives it",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue series — checked: DefiLlama world-mobile-token (read 2026-12-02: World Mobile Chain gas fees in WMTX from 2026-08-02, $22,705 over 30 days, holders revenue 0 — the chain's gas, not the company's revenue; not wired, Jake decides); the company publishes none per day; Jake is asking World Mobile for an official feed; nothing primary or company-stated on file gives it",
+    "to": "n/a — NOT WIRED: no revenue series is held for World Mobile. The company publishes no revenue per day. DefiLlama's world-mobile-token is World Mobile Chain gas, not the company's revenue, and it is not stored. Wiring a revenue line needs a new source: Jake decides",
+    "why": "Jake R45 A5"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "date": "2026-12-09",
+    "from": "n/a — BLOCKED, clears by 2027-01-31 (review date): World Mobile's three revenue lines (fees, revenue, holder revenue) need a revenue series — checked: DefiLlama world-mobile-token (read 2026-12-02: World Mobile Chain gas fees in WMTX from 2026-08-02, $22,705 over 30 days, holders revenue 0 — the chain's gas, not the company's revenue; not wired, Jake decides); the company publishes none per day; Jake is asking World Mobile for an official feed; nothing primary or company-stated on file gives it",
+    "to": "n/a — NOT WIRED: no revenue series is held for World Mobile. The company publishes no revenue per day. DefiLlama's world-mobile-token is World Mobile Chain gas, not the company's revenue, and it is not stored. Wiring a revenue line needs a new source: Jake decides",
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "not wired",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "not wired",
+    "to": 43214.5619,
+    "why": "Jake R45 A5"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-09",
+    "from": "not wired",
+    "to": 0.0,
+    "why": "Jake R45 A5"
+   }
+  ]
+ }
+}

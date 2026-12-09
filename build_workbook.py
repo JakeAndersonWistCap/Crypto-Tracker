@@ -15388,6 +15388,9 @@ def _revenue_line_cols(R: Refs) -> list[tuple]:
             split = config.revenue_split(p["name"])
             if not split:
                 return config.not_yet_split_text(p["name"])
+            if not (split.get(role) or {}).get("metric"):
+                # R45 A5: a line with no series held stays a code with its reason, never 0 (World Mobile's revenue)
+                return (split.get(role) or {}).get("pending") or config.not_yet_split_text(p["name"])
             return pull(R.D(r, s13_metric(p["name"], role), "q0"))
         return build
 
@@ -15396,6 +15399,8 @@ def _revenue_line_cols(R: Refs) -> list[tuple]:
         if not split:
             return config.not_yet_split_text(p["name"])
         hv, rv = s13_metric(p["name"], "holder_revenue"), s13_metric(p["name"], "revenue")
+        if not hv or not rv:             # R45 A5: a share needs both lines; one with no series held is a code
+            return split["holder_share"].get("pending") or config.not_yet_split_text(p["name"])
         rv = lag_matched(p, rv)          # R5.3: the holder revenue stops at a declared publish lag (Pendle)
         hv, rv = s13_share_metrics(p["name"]) or (hv, rv)     # R13: both lines on one basis (Uniswap), never capped
         f = _coverage_guard(R, r, [("holder revenue", hv, "q0"), ("revenue", rv, "q0")],
