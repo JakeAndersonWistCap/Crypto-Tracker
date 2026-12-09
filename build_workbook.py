@@ -14718,6 +14718,60 @@ def _no_value_cause(formula: str, p: dict, data_by_key: dict) -> str:
     return ""
 
 
+_BAND_ORDER = ("RED", "AMBER", "GREEN")      # the house order of bands, weakest first
+_BAND_EVAL: dict = {}
+
+
+def _reads_number(ws, formula: str) -> bool:
+    """True where `formula`, written on `ws`, evaluates (xlcalc, as the file's stored values) to a number. The cell's
+    row is already written up to this column, and the Data and Config tabs before any table."""
+    import xlcalc                                          # noqa: PLC0415
+    X = _BAND_EVAL.get("X")
+    if X is None or X.wb is not ws.parent:
+        X = xlcalc.Workbook(ws.parent)
+        _BAND_EVAL["X"] = X
+    X._raw.pop(ws.title, None)                             # this tab is still being written: read it afresh
+    try:
+        val = X.formula(formula, ws.title)
+    except Exception:  # noqa: BLE001 — a cell that cannot be evaluated is not a number
+        return False
+    return isinstance(val, (int, float)) and not isinstance(val, bool)
+
+
+def _weaker_input_band(c, name: str, inputs: list[str], data_by_key: dict) -> str | None:
+    """R44 PB (Jake 2026-12-09): a cell that divides two series takes the WEAKER band of the two (RED < AMBER < GREEN),
+    with the reason of the input that sets it, and each input's status note (manual, stale, review) as a one-series cell
+    carries it. An input with no Data row or an N/A band gives the cell no band: no GREEN is assumed for it. The caller
+    bands only a cell that reads a number. Returns the band set, or None."""
+    rows = [(m, data_by_key.get(f"{name}|{m}")) for m in dict.fromkeys(inputs)]
+    if not rows or any(st is None or st.get("confidence") not in _BAND_ORDER for _m, st in rows):
+        return None
+    band = min((st["confidence"] for _m, st in rows), key=_BAND_ORDER.index)
+    c.fill = CONFIDENCE_FILL[band]
+    each = ", ".join(f"{m} {st['confidence']}" for m, st in rows)
+    head = f"{band} — the weaker band of the two series this ratio divides ({each})."
+    if band == "AMBER":
+        head = "AMBER — a real number, qualified: " + head[len("AMBER — "):]
+    whys = [f"{m}: {st['why_amber']}" for m, st in rows if st["confidence"] == band and band != "GREEN"
+            and st.get("why_amber")]
+    text = "\n\n".join([head, *whys])
+    for m, st in rows:
+        if st["status"] == "manual":
+            c.fill = FILL_MANUAL
+            text += f"\n\n{m}: MANUAL OVERRIDE entered_on {st['entered_on']}. {st['note']}"
+    for m, st in rows:
+        if st["status"] == "stale":
+            c.fill = FILL_STALE
+            text += f"\n\n{m}: STALE — {st['note']}"
+    for m, st in rows:
+        if st["status"] == "review":
+            c.fill = FILL_REVIEW
+            text += (f"\n\n{m}: FLAGGED — do not read this as a measured figure. {st['note']}\n\nSee the Review Queue "
+                     f"tab for the reason, and the Gap Report for what would settle it.")
+    c.comment = Comment(text, "token_metrics")
+    return band
+
+
 def _write_table(ws, R: Refs, projects: list[dict], specs: list[tuple], data_by_key: dict, flag_metrics: list[str],
                  start_row: int = 4, key_cols: set[int] | None = None) -> int:
     specs, key_cols = _with_trend_columns(ws.title, specs, key_cols)
@@ -14825,6 +14879,11 @@ def _write_table(ws, R: Refs, projects: list[dict], specs: list[tuple], data_by_
                             f"FLAGGED — do not read this as a measured figure. {st['note']}\n\n"
                             f"See the Review Queue tab for the reason, and the Gap Report for what "
                             f"would settle it.", "token_metrics")
+            bo = meta.get("band_of_fn")
+            if bo and not metric:
+                ins = bo(p)
+                if ins and isinstance(v, str) and v.startswith("=") and _reads_number(ws, v):
+                    _weaker_input_band(c, p["name"], [config.metric_alias(p["name"], m) for m in ins], data_by_key)
             gw = meta.get("gate_window")
             if gw:
                 from datetime import timedelta as _td
@@ -16202,6 +16261,26 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
             base = f"({base}+IF(ISNUMBER({add}),{add},0))"
         return base
 
+    def payout_inputs(base_fn, why_same, p):
+        """(holder value series, revenue series) the payout cell reads, or None where it is blank or a text n/a.
+        R44 PB (Jake 2026-12-09): the cell takes the weaker band of these two (_weaker_input_band)."""
+        if not hv_has(p):
+            return None
+        rv = base_fn(p)
+        if why_same and rv in ("fees_usd", "fees_total_usd"):
+            return None
+        if config.holder_value_absent(p["name"]):
+            # the declared 0 of holder value (P3-1b) over the revenue it divides
+            return "holder_value_revenue_usd", rv
+        hv = ("holder_value_fees_only_usd" if "holder_value_fees_only_usd" in config.metrics_for_project(p)
+              else "holder_value_revenue_usd")
+        rv = lag_matched(p, rv)          # R5.3: the holder value stops at a declared publish lag (Pendle)
+        if (s13_share_metrics(p["name"])
+                and rv == ((config.revenue_split(p["name"]) or {}).get("revenue") or {}).get("metric")):
+            # R13: the net payout ratio IS the holder share (PR1.U7) — the same one-basis quotient (Uniswap)
+            hv, rv = s13_share_metrics(p["name"])
+        return hv, rv
+
     def payout(base_fn, why_same=None):
         # THE REVENUE-FUNDED PART: where liquid bribes are credited (Aerodrome, decision 4) the payout ratio reads the
         # fees-only figure — bribes are holder income, not an allocation of the project's revenue
@@ -16216,13 +16295,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
                 q = R.D(r, rv, "q0")
                 return (f'=IF(AND(ISNUMBER({q}),{q}>0),0,"n/a — 0 ÷ 0: {rv} is 0 or not stored in this window, so '
                         f'there is no ratio (the holder value beside it is a measured 0)")')
-            hv = ("holder_value_fees_only_usd" if "holder_value_fees_only_usd" in config.metrics_for_project(p)
-                  else "holder_value_revenue_usd")
-            rv = lag_matched(p, rv)          # R5.3: the holder value stops at a declared publish lag (Pendle)
-            if (s13_share_metrics(p["name"])
-                    and rv == ((config.revenue_split(p["name"]) or {}).get("revenue") or {}).get("metric")):
-                # R13: the net payout ratio IS the holder share (PR1.U7) — the same one-basis quotient (Uniswap)
-                hv, rv = s13_share_metrics(p["name"])
+            hv, rv = payout_inputs(base_fn, why_same, p)
             return _coverage_guard(R, r, [("holder value", hv, "q0"), ("revenue", rv, "q0")],
                                    f"{_flow_rate(R, r, hv)}/{_flow_rate(R, r, rv)}")
         return build
@@ -16516,11 +16589,17 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         ("Payout currency per yield", attr("payout_currency"), FMT_TEXT, "text"),
         # ---- PAYOUT RATIO (item 3) ----
         # PR1.S11: a ratio, in x like every note about it (1.0x = the whole base credited) — it was a %
+        # R44 PB (Jake 2026-12-09): each payout cell that reads a number takes the weaker band of the two series it
+        # divides (band_of_fn: payout_inputs); an n/a payout has no band
         ("Payout ratio — gross = credited holder value ÷ fees", payout(lambda p: config.fees_headline_metric(p["name"])),
-         FMT_X, "calc", False, {"note_fn": lambda p: "\n\n".join(x for x in (_payout_note(p), lag_matched_note(p)) if x)}),
+         FMT_X, "calc", False, {"note_fn": lambda p: "\n\n".join(x for x in (_payout_note(p), lag_matched_note(p)) if x),
+                                "band_of_fn": lambda p: payout_inputs(
+                                    lambda q: config.fees_headline_metric(q["name"]), None, p)}),
         ("Payout ratio — the project's own net basis = credited holder value ÷ revenue (config revenue basis)",
          payout(lambda p: config.revenue_ratio_base_metric(p["name"]), "n/a — the project's net basis is gross fees (as left)"),
-         FMT_X, "calc", False, {"note_fn": lambda p: "\n\n".join(x for x in (
+         FMT_X, "calc", False, {"band_of_fn": lambda p: payout_inputs(
+             lambda q: config.revenue_ratio_base_metric(q["name"]), "n/a", p),
+             "note_fn": lambda p: "\n\n".join(x for x in (
              _payout_note(p), lag_matched_note(p),
              # R13: this ratio is the holder share (PR1.U7) — on the same one basis where that is formed (Uniswap)
              s13_share_note(p["name"]) if config.revenue_ratio_base_metric(p["name"]) == (
