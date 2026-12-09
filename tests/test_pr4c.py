@@ -170,4 +170,4 @@ def test_5_morpho_is_frozen_with_round_4_4b_and_4cs_moves_declared(built):
         return [s for s in [d] + d.get("then", []) if s["date"] <= "2026-11-30"][-1]["to"]
     assert all(base[k] == pf._norm(at_rewrite(d)) for k, d in moves.items() if k in base)
     now = pf.cells(built["audit"], built["reader"], "Morpho")
-    assert pf.undeclared(base, now, config.FROZEN_MOVES["Morpho"]) == []      # every round's record, R9.2's included
+    assert pf.undeclared(base, now, config.FROZEN_MOVES["Morpho"], project="Morpho") == []      # every round's record, R9.2's included

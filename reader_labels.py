@@ -49,6 +49,7 @@ DATA_MARKS = (
     "DOES NOT RECONCILE", "THIS IS THE CAP", "VALIDATION", "flagged to the Review Queue", "FLAGGED", "hand-entered",
     "months NOT FORMED", "MANUAL OVERRIDE", "MODELLED", "organic window", "the burn MECHANISM", "HANDOVER",
     "SERIES BREAK", "RESTATEMENT", "LOCKUP", "not yet checked", "unconfirmed", "Q0 days not held",
+    "Q0 COVERS", "SCHEDULE leg", "NOT YET RESTATED",       # a coverage hole, a schedule (modelled) leg, a restatement due
 )
 # the second and later windows of one concentration note ("CONCENTRATED — Now (…): … | Q0 (…): …")
 _SHAPE_CONTINUED = re.compile(r"^(?:Now|Q0|Q-?\d|Prior 30d|Y1)\b.*\bof this window\b")

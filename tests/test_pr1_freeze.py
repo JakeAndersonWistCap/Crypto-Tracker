@@ -21,10 +21,18 @@ def test_gate_a_frozen_project_moves_only_by_declaration(built, project):
     now = pf.cells(built["audit"], built["reader"], project)
     # the baseline is whole: the cells the build writes for the project, any cell on one side only declared (PR4C.5 — was
     # a floor of 300 cells, which Morpho, an A2 project with 285, cannot meet; the cell set itself is the stronger check)
-    one_side = set(base) ^ set(now)
-    assert len(base) > 250 and one_side <= set(config.FROZEN_MOVES.get(project, {})), (
+    # R45 (Jake 2026-12-09, the presentation handover): the reader's tabs and headers were renamed, so a baseline key is
+    # compared under its new key and the columns the handover declares as new are left out. Was: set(base) ^ set(now)
+    # against the declared keys, on the keys as written.
+    import reader_handover as rh
+    h = pf.handover()
+    added = set(h["added"]) if h else set()
+    new_keys = {k for k in now if not (rh._split(k) and "|".join(rh._split(k)[:2]) in added)}
+    one_side = {rh.new_key(k, h) for k in base} ^ new_keys
+    declared_keys = {rh.new_key(k, h) for k in config.FROZEN_MOVES.get(project, {})}
+    assert len(base) > 250 and one_side <= declared_keys, (
         f"{project}'s baseline holds {len(base)} cells, the build {len(now)}; undeclared on one side: {sorted(one_side)[:5]}")
-    bad = pf.undeclared(base, now, config.FROZEN_MOVES.get(project, {}))
+    bad = pf.undeclared(base, now, config.FROZEN_MOVES.get(project, {}), project=project)
     assert not bad, (f"{len(bad)} {project} cell(s) moved without a declared reason (config.FROZEN_MOVES; then "
                      f"python project_freeze.py --write {project}):\n" + "\n".join(bad[:40]))
 
