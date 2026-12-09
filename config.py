@@ -57478,6 +57478,10 @@ _R44OT_ACCOUNTS = (   # (chain, accountId, committed TRAC, created UTC seconds, 
 )
 _R44OT_MINT = {("gnosis", a["id"]): a["mint_tx"] for a in PROJECT_BY_NAME["OriginTrail"]["pca_r37"]["accounts"]}
 _R44OT_MINT.update({("base", a["id"]): a["mint_tx"] for a in PROJECT_BY_NAME["OriginTrail"]["pca_r38"]["base_accounts"]})
+# THE PCA ACCOUNT REGISTER. When a new account is added here, its settlement window goes into that chain's
+# pca_settlement_blocks with it (the "R44 LANE OT — LAPTOP FIX" block below). The daily read builds the schedule from
+# those windows only, so an account without its window drops out of the schedule once its settlement ages past the
+# daily read's 30-day window (Jake 2026-12-09, R44 OT5a).
 PROJECT_BY_NAME["OriginTrail"]["pca_r44"] = {
     "accounts": [{"chain": c, "id": i, "committed": v, "created_ts": t, "block": b, "node_id": n,
                   "mint_tx": _R44OT_MINT[(c, i)]} for c, i, v, t, b, n in _R44OT_ACCOUNTS],
@@ -57891,6 +57895,8 @@ REVIEW_ANSWERED.extend([
 # Gnosis 11 txs, 10,999,942.81 TRAC; Base 4 txs, 3,999,957.71 TRAC), each endpoint at the log range it accepts
 # (fetch.origintrail.log_range_verdict). The Base direct fees of 2026-09-07..11-01 stay unread: no keyed route in
 # reasonable time (docs/r44_lane_ot.md § 9).
+# R44 OT5a (Jake 2026-12-09): the daily read (fetch.origintrail._flows) reads these same windows every day, so each daily
+# schedule row is Base and Gnosis together and not PARTIAL. A new account's settlement window goes in here with it.
 for _ch, _w in (("gnosis", (47_105_800, 47_106_000)), ("base", (48_382_900, 48_383_400))):
     PROJECT_BY_NAME["OriginTrail"]["origintrail_chain"]["chains"][_ch]["pca_settlement_blocks"] = _w
 

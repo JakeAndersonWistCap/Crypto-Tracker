@@ -611,3 +611,48 @@ store. The rows come from the committed files, so the store gets what the dump r
 - `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: 0 violations.
 - `tests/test_r44_origintrail_pca.py`: 19 passed. One pin was repinned: the fees and revenue handovers now hold three
   points. The test asserts the full tuple; the old pin, `ordered_points[1]`, is kept in a comment.
+
+## 11. Lane OT5a (Jake 2026-12-09: the daily read reads Base's settlement windows)
+
+**What changed.** The daily read (`OriginTrailChain._flows`) now builds the PCA schedule from the declared settlement
+windows on both chains. These are the windows `refresh_flows` reads: Gnosis 47,105,800..47,106,000 and Base
+48,382,900..48,383,400. The read uses refresh_flows' own functions: `pca_txs`, `fee_split` and `pca_schedule`. The new
+helper `settlement_schedule` holds those calls. Each window is asked through `archive_urls` on its own `Rpc`. So an
+endpoint that refuses these old blocks is not pushed to the back for the daily window's scans. Each endpoint is asked
+at the log range it accepts.
+
+**The rows.** Each daily schedule row is Base and Gnosis together. Its source is the one `refresh_flows` writes, so it
+is not PARTIAL. The Run Log names each chain's window read: the settlements found, the TRAC scheduled and the log range
+used.
+
+**Unknown stays unknown.** A window that cannot be read leaves that chain's part of the day unknown. A window that
+answers with no settlement counts as not read. The row then holds the other chain's part and is marked PARTIAL. If
+Base is the chain not read, the row is exactly today's Gnosis-only row with today's words. If no window is read, no
+schedule row is stored. No 0 is written and no value is carried forward. I checked the Base case by forcing its window
+unread: 2026-11-15 read 11,390.68, PARTIAL, as before.
+
+**Unchanged.** The 30-day window scan is as it was. Gnosis keeps its scan from 46,800,000. A new account in that scan
+is still named ACTION NEEDED. The fees and rewards are read as before.
+
+**Config.** A comment beside the PCA account register says that a new account's settlement window goes into
+`pca_settlement_blocks` with it. Without it, the account would drop out of the schedule once it ages past the 30-day
+window. A schedule read only from the windows also misses a top-up settled outside them.
+
+**The timing, keyless here, with no `.env`.** I timed the whole daily OriginTrail read (`OriginTrailChain.run`).
+- Before: 127.1 s, 755 calls, 354 of them `eth_getLogs`.
+- After: 126.7 s, 761 calls, 360 of them `eth_getLogs`.
+- The difference is within run-to-run noise. The windows add six log calls and a few seconds at most.
+- Base's window was served by `base.gateway.tenderly.co` at the step asked, 501 blocks, one call for each scan.
+  `base-rpc.publicnode.com` refused it first with 403, an archive request. `mainnet.base.org` answered 429.
+- Gnosis's window was served by `rpc.gnosischain.com` at the step asked, 201 blocks.
+- On Jake's laptop the Alchemy URL is asked first. At its 10 blocks a call, Base's window is about 50 calls per scan.
+
+**The overlap check.** The read covered 2026-11-09..12-08. The fixture's 150 rows run 2026-07-08..12-04. On the 26
+overlapping days every value and every source matches exactly. The largest difference is 0.0. 2026-11-15 reads
+15,507.43 in both. Before the change the daily read gave 11,390.68 there, Gnosis alone.
+
+**Checks.**
+- `python project_freeze.py --compare all`: 0 undeclared on all 20 frozen projects. OriginTrail has 277 cells, none
+  moved. No move was declared. The dump already holds the full rows, and the dump is not built by the daily read.
+- `tests/test_r44_origintrail_pca.py` and `tests/test_r42_origintrail_stake.py`: 27 passed. No pin needed a repin, and
+  no test was added.
