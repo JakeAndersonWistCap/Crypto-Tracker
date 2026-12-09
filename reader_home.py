@@ -163,19 +163,6 @@ def flow_change(s: pd.Series, days: int, end=None):
     return w[0] / w[1] - 1, ""
 
 
-def stock_change(s: pd.Series, days: int):
-    """(value on the last day held ÷ the value `days` earlier − 1, why not)."""
-    if s is None or s.empty:
-        return None, "no stored daily series"
-    end = s.index.max()
-    then = end - pd.Timedelta(days=days)
-    if then not in s.index:
-        return None, f"no stored value on {then.date()}"
-    if float(s.loc[then]) == 0:
-        return None, f"the value on {then.date()} is 0"
-    return float(s.loc[end]) / float(s.loc[then]) - 1, ""
-
-
 def trailing_sum(s: pd.Series, days: int, end):
     w = s.reindex(pd.date_range(end - pd.Timedelta(days=days - 1), end))
     return None if w.isna().any() else float(w.sum())
@@ -248,7 +235,6 @@ class Model:
         """[(tab, header texts to try)] for a concept. A column the redesign moved or renamed is found through the
         presentation handover (reader_handover.resolve), under its old header or its new one: the tabs are built
         with the old header words and relabelled by the look afterwards."""
-        import reader                                      # noqa: PLC0415
         import reader_handover                             # noqa: PLC0415
         header = CONCEPTS[concept][1]
         out = []

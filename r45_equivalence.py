@@ -75,6 +75,18 @@ def _project_col(ws):
     return None
 
 
+# A label that carries a date is shown short where its column is narrow ("waiting on data"), and the full label opens
+# the cell's hover note ("Waiting on data until 2027-01-31."). FULL holds that full label by (tab, header, project).
+FULL: dict = {}
+
+
+def _full_label(shown, cell):
+    """The full label a short label's hover note opens with, or None."""
+    import reader_handover as rh                           # noqa: PLC0415
+    full = rh.full_label(shown, cell)
+    return full if full != shown else None
+
+
 def table_cells(book: Book, ws) -> dict:
     """{(header, project): value} for a table with a Project column. A header that repeats carries its column."""
     hr, pc = _project_col(ws)
@@ -92,7 +104,11 @@ def table_cells(book: Book, ws) -> dict:
         for c, h in heads.items():
             if ws.cell(r, c).value is None:
                 continue
-            out[(h + (f" [{c}]" if seen[h] > 1 else ""), project)] = book.value(ws, r, c)
+            key = (h + (f" [{c}]" if seen[h] > 1 else ""), project)
+            out[key] = book.value(ws, r, c)
+            full = _full_label(out[key], ws.cell(r, c))
+            if full:
+                FULL[(ws.title, *key)] = full
     return out
 
 
@@ -213,7 +229,6 @@ def _extras() -> dict:
 def highlights_pass(old: Book, new: Book, h: dict, ex: dict, new_tabs: dict, rh) -> dict:
     """Every cell of the old Highlights page: {"quoted": [...], "by value": [...], "differs": [...], "relabelled": [...]}.
     Each item is (old key, new key or place, old value, new value, rule)."""
-    from openpyxl.utils import get_column_letter
     ws = old.wb["Highlights"]
     dest = ex["by_value"].get("Highlights") or []
     out = {"quoted": [], "by value": [], "differs": [], "relabelled": [], "cells": 0, "renamed": 0}
@@ -268,6 +283,9 @@ def highlights_pass(old: Book, new: Book, h: dict, ex: dict, new_tabs: dict, rh)
                     unr = rh.unranked_expected(project, ref[0], header,
                                                old.value(src, kat[0], kat[1]) if kat else None)
                 how = rh.judge(ov, nv, unranked=unr, h=h) if nv is not None else ""
+                full = FULL.get((nt, nh, project))
+                if not how and full and rh.judge(ov, full, unranked=unr, h=h):
+                    how, nv = "shown short", f"{nv} (hover: {full})"      # the full label opens the hover note
                 if how:
                     out["renamed"] += 1
                     shown = quotes.get((nt, at[0], at[1]), []) if at else []
@@ -326,7 +344,7 @@ def run(old_path, new_path, out=None) -> int:
     ex = _extras()
     extra_rows = {"alternate": [], "sentence": [], "quoted": [], "by value": []}
     for k in ("found under an alternate key", "quoted cell found under its new key", "found by value",
-              "stated in a sentence"):
+              "stated in a sentence", "label shown short, in full in the hover"):
         totals[k] = 0
 
     def alternate(tab, header, project, ov, cells):
@@ -432,11 +450,17 @@ def run(old_path, new_path, out=None) -> int:
                     unr = rh.unranked_expected(project, "Summary", "Rank in archetype",
                                                cells.get(("Key metric", project)))
             how = rh.judge(ov, nv, unranked=unr, h=h)
+            full = FULL.get((nt, nh, project))
             if how == "equal":
                 n["cells equal"] += 1
             elif how:
                 n["codes relabelled"] += 1
                 relabelled.append((okey, nkey, ov, nv, how))
+            elif full and rh.judge(ov, full, unranked=unr, h=h):
+                # the cell shows the label without its date; the full label is the first line of its hover note
+                n["codes relabelled"] += 1
+                n["label shown short, in full in the hover"] = n.get("label shown short, in full in the hover", 0) + 1
+                relabelled.append((okey, nkey, ov, f"{nv} (hover: {full})", "shown short"))
             elif second(nv):
                 pass
             else:

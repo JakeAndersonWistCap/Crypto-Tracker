@@ -15,7 +15,7 @@ and the stored daily series. Nothing is estimated, nothing is carried forward, a
 dash with the reason in plain words.
 
 Changes are fixed 30-day and 90-day changes worked out from the stored daily series. Where one cannot be worked out the
-card shows the level only (the change cell is empty). `LAST["level_only"]` lists each such card with its reason.
+card shows the level and a grey dash in the change cell. `LAST["level_only"]` lists each such card with its reason.
 
 Formulas: INDEX, MATCH, IF, IFERROR only (Excel, LibreOffice and xlcalc all evaluate them).
 
@@ -181,54 +181,6 @@ def _s(ctx, name: str, metric: str | None) -> pd.Series:
     return reader._series(ctx.groups, name, metric) if metric else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
 
 
-def _stock_change(s: pd.Series, days: int) -> tuple[float | None, str]:
-    """value on the last day held ÷ value `days` earlier − 1; both days must hold a row (reader.price_change)."""
-    import reader                                          # noqa: PLC0415
-    if s.empty:
-        return None, "no daily series is held"
-    return reader.price_change(s, days, s.index.max())
-
-
-def _flow_changes(ctx, name: str, metric: str | None) -> tuple:
-    """((30-day change, why), (90-day change, why)) of a revenue line, from the sums the audit's Data tab holds for the
-    line's own series: the last 30 days against the 30 before, and the last 90 days against the 90 before, each per
-    covered day (the level is annualised over covered days in the same way). A change is given only when both windows
-    are covered and the earlier one is not 0. A monthly series has no 30-day change. Unknown stays unknown."""
-    if not metric:
-        return (None, "no revenue line is wired"), (None, "no revenue line is wired")
-    key = f"{name}|{metric}"
-
-    def num(head):
-        v = ctx.A.data_field(key, head)
-        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v else None
-
-    basis = str(ctx.A.data_field(key, "Q0 basis (flows): trailing days, or three complete calendar months for a "
-                                      "monthly series") or "")
-    monthly = "month" in basis.lower()
-    now, prior = num("Now (flow: trailing 30d sum · stock: latest)"), num(
-        "Prior 30d (flow: 30d ending -30d · stock: value at -30d)")
-    dn, dp = num("Now: days of the 30 the series covered"), num("Prior 30d: days covered")
-    if monthly:
-        c30 = (None, "the series is monthly, so it has no 30-day change")
-    elif None in (now, prior, dn, dp) or dn < 30 or dp < 30:
-        c30 = (None, f"the last 30 days cover {dn if dn is None else int(dn)} days and the 30 before cover "
-                     f"{dp if dp is None else int(dp)}; both must cover 30")
-    elif prior == 0:
-        c30 = (None, "the 30 days before sum to 0, so there is no rate of change")
-    else:
-        c30 = (now / prior - 1, "audit Data tab: last 30 days ÷ the 30 days before − 1")
-    q0, q1 = num("Q0 (flow: trailing 90d sum, or 3 complete months for a monthly series — see Q0 basis · stock: 90d "
-                 "avg)"), num("Q1 (90d ending -90d)")
-    d0, d1 = num("Q0: days of the 90 the series existed for"), num("Q1: days of the 90 covered")
-    if None in (q0, q1, d0, d1) or d0 <= 0 or d1 < 89:
-        c90 = (None, f"the 90 days before cover {d1 if d1 is None else int(d1)} days; they must cover all of them")
-    elif q1 == 0:
-        c90 = (None, "the 90 days before sum to 0, so there is no rate of change")
-    else:
-        c90 = ((q0 / d0) / (q1 / d1) - 1, "audit Data tab: last 90 days ÷ the 90 days before − 1, per covered day")
-    return c30, c90
-
-
 def _weekly(s: pd.Series) -> list:
     """[(week-ending day, the week's sum or None)] for the N_WEEKS weeks to the series' last day, oldest first. A week of a
     daily series is given only when all 7 days hold a row. A series stored once a week (an epoch series) gives each
@@ -357,8 +309,9 @@ def _cards(ctx, name: str, level_only: list) -> dict:
                 note = "computed here: free float × price"
             nd = 1 if cid in PP_CARDS else 3                # one decimal as shown: a change never reads "-0.0"
             out[cid] = {"txt": _level_text(v, kind), "num": float(v),
-                        "c30": "" if c30 is None else round(float(c30), nd) + 0.0,
-                        "c90": "" if c90 is None else round(float(c90), nd) + 0.0, "note": note,
+                        # a change that cannot be worked out is a grey dash, as on All projects, Home and Leaderboards
+                        "c30": f"30d  {DASH}" if c30 is None else round(float(c30), nd) + 0.0,
+                        "c90": f"90d  {DASH}" if c90 is None else round(float(c90), nd) + 0.0, "note": note,
                         "tint": "" if cid == "ffmc" else _tint(src)}
     out["_rev_metric"] = rev_m
     return out
@@ -734,6 +687,25 @@ def _write_helper(ws, rows: list) -> dict:
     return {"sel": sel, "series": series}
 
 
+def _full(f: dict) -> bool:
+    """True where the project's three line series each fill the whole chart range, so the selected columns hold no
+    #N/A when it is the stored selection."""
+    return all(len(f["_series"][k]) >= N_DAILY for k in ("price", "circ", "float"))
+
+
+def default_project(rows: list) -> str:
+    """The project the file is saved with. A line series shorter than its chart range shows #N/A in the helper's
+    selected column, which is how a chart draws nothing there. The stored selection is therefore a project whose three
+    line series are full, so the file as saved holds no error value and recalc_check stays clean without any rule of
+    its own for this sheet: DEFAULT_PROJECT when it is full, else the first full project. With no full project the
+    default stands and LAST["default_full"] says False."""
+    names = [f["name"] for f in rows]
+    full = [f["name"] for f in rows if _full(f)]
+    if DEFAULT_PROJECT in full or not full:
+        return DEFAULT_PROJECT if DEFAULT_PROJECT in names else names[0]
+    return full[0]
+
+
 def _px(width: float) -> int:
     return int(width * 7 + 5)
 
@@ -890,7 +862,7 @@ def _put(ws, r: int, c: int, value, font: Font, *, merge_to: int | None = None, 
     return cell
 
 
-def _write_page(ws, hws, names: list, refs: dict) -> None:
+def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT) -> None:
     sel, series = refs["sel"], refs["series"]
     T.dark_sheet(ws, last_col=60, headings=False)
     ws.sheet_properties.tabColor = T.CHART_SERIES[0]
@@ -915,7 +887,7 @@ def _write_page(ws, hws, names: list, refs: dict) -> None:
     _put(ws, 2, 5, "Choose a project", T.label_font(), merge_to=6,
          align=Alignment(horizontal="right", vertical="center"))
     sr, sc = int(SELECT[1:]), 8
-    pick = _put(ws, sr, sc, DEFAULT_PROJECT if DEFAULT_PROJECT in names else names[0], T.font(12, bold=True),
+    pick = _put(ws, sr, sc, default if default in names else names[0], T.font(12, bold=True),
                 merge_to=sc + 1, align=Alignment(horizontal="center", vertical="center"))
     edge = Side(style="medium", color=T.CAVEAT)
     for c in (sc, sc + 1):
@@ -1069,7 +1041,7 @@ def _write_page(ws, hws, names: list, refs: dict) -> None:
     small = T.font(8, color=T.MUTED)
     _put(ws, r + 1, 2, T.LEGEND + " · a change is green when up, red when down", small, merge_to=15)
     _put(ws, r + 2, 2, "Changes are fixed 30-day and 90-day changes from the stored daily series (pp = percentage "
-         "points). An empty change cannot be worked out, so only the level shows.", small, merge_to=15)
+         "points). A dash means the change cannot be worked out, so only the level shows.", small, merge_to=15)
     _put(ws, r + 3, 2, "A revenue change compares the last 30 or 90 days with the 30 or 90 before. A yield's 90-day "
          "change is the latest quarter less the one before.", small, merge_to=15)
     r += 1
@@ -1099,9 +1071,11 @@ def add_project(wb, ctx) -> dict:
     hws = wb.create_sheet(HELPER)
     hws.sheet_state = "hidden"
     refs = _write_helper(hws, rows)
-    _write_page(ws, hws, [f["name"] for f in rows], refs)
+    default = default_project(rows)
+    _write_page(ws, hws, [f["name"] for f in rows], refs, default)
     _CACHE.clear()
     LAST.clear()
-    LAST.update({"projects": [f["name"] for f in rows], "level_only": level_only, "unresolved": unresolved,
+    LAST.update({"default": default, "default_full": _full(next(f for f in rows if f["name"] == default)),
+                 "projects": [f["name"] for f in rows], "level_only": level_only, "unresolved": unresolved,
                  "label_source": LABEL_SOURCE, "fields": {fid: refs["sel"][fid] for fid in FIELD_ORDER}})
     return dict(LAST)

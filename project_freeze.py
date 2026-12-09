@@ -67,6 +67,10 @@ def _reader_cells(rd, project: str) -> dict:
                 key = f"reader|{ws.title}|{h}" + (f" [{c}]" if seen[h] > 1 else "")
                 try:
                     out[key] = _norm(xlcalc.display(X.value(ws.title, r, c)))
+                    # R45: a dated label shown short in a narrow column is frozen as its full label (the hover's
+                    # first line), so the date it carries is still compared
+                    import reader_handover                            # noqa: PLC0415
+                    out[key] = reader_handover.full_label(out[key], ws.cell(r, c))
                 except Exception as e:  # noqa: BLE001 — an unevaluable cell is frozen as what it says
                     out[key] = f"#ERROR {type(e).__name__}"
     return out

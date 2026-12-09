@@ -204,3 +204,59 @@ def compare(base: dict, now: dict, project: str, h: dict | None = None) -> dict:
         else:
             out["undeclared_new"].append(nk)
     return out
+
+
+AS_BUILT = "_asbuilt"
+NO_NOTE = "<no note>"                                      # the cell had no note as built (reader_look writes it)
+
+
+def as_built(wb) -> int:
+    """Put a loaded reader workbook's table cells back as the reader wrote them, IN MEMORY ONLY: the old code text and
+    the full note of every cell the look reworded (the hidden sheet `_asbuilt`, written by reader_look). The read-only
+    checks call this once after they load the reader, so they judge the codes and the reasons they judged before the
+    plain words. Tab names and the places of moved columns are not changed: a check finds those through resolve().
+    Returns the number of cells put back (0 for a reader built before R45, which has no such sheet)."""
+    from openpyxl.comments import Comment                  # noqa: PLC0415
+    if AS_BUILT not in wb.sheetnames:
+        return 0
+    n = 0
+    for tab, coord, code, note in wb[AS_BUILT].iter_rows(min_row=2, max_col=4, values_only=True):
+        if tab not in wb.sheetnames or not coord:
+            continue
+        cell = wb[tab][coord]
+        if code is not None:
+            cell.value = code
+        if note == NO_NOTE:
+            cell.comment = None
+        elif note is not None:
+            cell.comment = Comment(str(note), "token-metrics")
+        n += 1
+    return n
+
+
+# the two labels that carry a date, and how the full label goes on (reader_words.CODE_PREFIX)
+SHORT_LABELS = {"waiting on data": "waiting on data until ", "history still loading": "history still loading, ready "}
+
+
+def full_label(shown, cell):
+    """The full label of a cell that shows a dated label short. Where a column is too narrow for 'waiting on data
+    until 2027-01-31' the cell shows 'waiting on data' and its hover note opens with the full label as a sentence
+    (reader_look._short_label). Returns that full label, or `shown` unchanged for any other cell."""
+    if shown not in SHORT_LABELS or cell.comment is None:
+        return shown
+    first = cell.comment.text.split("\n", 1)[0].strip()
+    if not first.endswith("."):
+        return shown
+    full = first[:1].lower() + first[1:-1]
+    return full if full.startswith(SHORT_LABELS[shown]) and len(full) > len(SHORT_LABELS[shown]) else shown
+
+
+def find_tab(wb, old_or_new: str) -> str:
+    """The name a tab has in this workbook, asked for by its old or its new name."""
+    if old_or_new in wb.sheetnames:
+        return old_or_new
+    h = load()
+    if h["tabs"].get(old_or_new) in wb.sheetnames:
+        return h["tabs"][old_or_new]
+    back = {v: k for k, v in h["tabs"].items()}
+    return back.get(old_or_new, old_or_new)

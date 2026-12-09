@@ -130,10 +130,13 @@ def _words(ws, out: dict) -> None:
     rows = set(_project_rows(ws)) if heads else set()
     notes_tab = ws.title == reader.NOTES
     # the rank column first: its reason reads the key cell as it was written (the old code)
+    keep_built = bool(heads) or notes_tab                  # the tabs the read-only checks judge (AS_BUILT)
+    built = out.setdefault("as_built", {})
     for c, kc in rank_cols.items():
         for r in rows:
             cell = ws.cell(r, c)
             if cell.value == "unranked":
+                built.setdefault((ws.title, cell.coordinate), ["unranked", None])
                 cell.value = _unranked_reason(ws, r, kc)
                 out["codes_relabelled"] += 1
     for cell in list(ws._cells.values()):
@@ -153,13 +156,83 @@ def _words(ws, out: dict) -> None:
                 keep = cell.row <= HEADER_ROW or (ws.title == reader.DEFS and cell.column == 6)   # an audit header, as written
                 new = W.HEADER_LABELS.get(new, None) or W.tab_words(new if keep else W.scrub(new))
             if new != v:
+                if keep_built:
+                    built.setdefault((ws.title, cell.coordinate), [None, None])[0] = v
                 cell.value = new
         if cell.comment is not None:
             text = W.plain_note(W.tab_words(cell.comment.text))
             if text != cell.comment.text:
+                if keep_built:
+                    built.setdefault((ws.title, cell.coordinate), [None, None])[1] = cell.comment.text
                 cell.comment.text = text
                 out["notes_rewritten"] += 1
             cell.comment.width, cell.comment.height = 340, 150
+
+
+AS_BUILT = "_asbuilt"
+# A label with a date, or a number with a status in its format, is shown short where its column cannot hold it at a
+# readable size. The full words open the hover note. The value is unchanged.
+_DATED_LABEL = re.compile(r"^(waiting on data|history still loading)(,? (?:until|ready) .+)$")
+_STATUS_FORMAT = re.compile(r'^(?P<head>(?:.*;)?[^;"]*)"(?P<unit>[^"—]*?) — (?P<label>[^"]+)"$')
+NO_NOTE = "<no note>"                                      # the cell had no note as built (reader_handover.as_built)
+ROOM = 1.5                                                 # characters a unit of column width holds before the text is too small
+
+
+def _width(ws, cell) -> float:
+    return ws.column_dimensions[get_column_letter(cell.column)].width or 8.43
+
+
+def _lead_note(ws, cell, lead: str, out: dict) -> None:
+    """Put `lead` as the first line of the cell's hover note. The note as built is kept for the read-only checks."""
+    from openpyxl.comments import Comment                  # noqa: PLC0415
+    old = cell.comment.text if cell.comment is not None else ""
+    slot = out.setdefault("as_built", {}).setdefault((ws.title, cell.coordinate), [None, None])
+    if slot[1] is None:
+        slot[1] = old or NO_NOTE
+    cell.comment = Comment(f"{lead}\n\n{old}" if old else lead, "token-metrics")
+    cell.comment.width, cell.comment.height = 340, 150
+
+
+def _short_label(ws, cell, out: dict) -> None:
+    m = _DATED_LABEL.match(cell.value)
+    if len(cell.value) <= ROOM * _width(ws, cell):
+        return
+    if not m:                                              # a long label with no date (a rank's reason): room for it
+        dim = ws.column_dimensions[get_column_letter(cell.column)]
+        dim.width = max(dim.width or 8.43, min(20.0, round(len(cell.value) * 0.85, 1)))
+        return
+    full = cell.value
+    slot = out.setdefault("as_built", {}).setdefault((ws.title, cell.coordinate), [None, None])
+    if slot[0] is None:
+        slot[0] = W.old_code(full)                         # the code as built, for reader_handover.as_built
+    cell.value = m.group(1)
+    _lead_note(ws, cell, full[0].upper() + full[1:] + ".", out)
+    out["labels_shortened"] = out.get("labels_shortened", 0) + 1
+
+
+def _short_status(ws, cell, out: dict) -> None:
+    m = _STATUS_FORMAT.match(str(cell.number_format or ""))
+    if not m or 7 + len(m.group("label")) <= ROOM * _width(ws, cell):
+        return
+    cell.number_format = m.group("head") + (f'"{m.group("unit")}"' if m.group("unit") else "")
+    _lead_note(ws, cell, f"Status: {m.group('label')}.", out)
+    out["statuses_to_notes"] = out.get("statuses_to_notes", 0) + 1
+
+
+def _write_as_built(wb, built: dict, out: dict) -> None:
+    """The hidden sheet `_asbuilt`: for every table cell this pass reworded, the code text and the note as the reader
+    wrote them, before the plain words. Nothing is deleted from the reader (R45): the read-only checks that judge a
+    cell by its code and its full reason (done_check, friday_check, headline_check, contradictions) read these through
+    reader_handover.as_built, so they judge what they judged before. One row a cell: tab, cell, code, note. An empty
+    code or note means that part was not reworded."""
+    if AS_BUILT in wb.sheetnames:
+        del wb[AS_BUILT]
+    ws = wb.create_sheet(AS_BUILT)
+    ws.sheet_state = "hidden"
+    ws.append(["tab", "cell", "code as built", "note as built"])
+    for (tab, coord), (code, note) in built.items():
+        ws.append([tab, coord, code, note])
+    out["as_built_cells"] = len(built)
 
 
 # ============================================================================================ 2. number formats
@@ -333,6 +406,8 @@ def _style_data_tab(ws, out: dict) -> None:
         if r in rowset and c <= ncols:
             cell.border = ROW_LINE
             if is_text_value and c > 2 and W.is_label(v):
+                _short_label(ws, cell, out)
+                v = cell.value
                 cell.font = _f(cell.font, size=T.SIZE_LABEL, italic=v != W.DASH, color=T.MUTED, bold=False)
                 cell.alignment = Alignment(horizontal="center" if v == W.DASH else "right", vertical="center",
                                            shrink_to_fit=True)
@@ -349,9 +424,12 @@ def _style_data_tab(ws, out: dict) -> None:
         cell.font = _f(cell.font, color=rgb if rgb in KEEP_FONT else (T.MUTED if rgb in ("7F7F7F", "595959", "808080")
                                                                      else T.TEXT))
         if r in rowset and c > 2 and not cell.alignment.wrap_text and not is_text_value:
+            _short_status(ws, cell, out)
             cell.alignment = Alignment(horizontal=cell.alignment.horizontal, vertical="center", shrink_to_fit=True)
     for c, _h in cols:                                     # a number that carries its own words needs the room
         dim = ws.column_dimensions[get_column_letter(c)]
+        if _h == "Token" and (dim.width or 8.43) < 10.5:   # the longest tickers (MORPHO, VIRTUAL) fit
+            dim.width = 10.5
         if (dim.width or 8.43) < 17 and any('" ·' in (ws.cell(r, c).number_format or "") for r in rows):
             dim.width = 17
     tall = any(len(str(h)) > 2.0 * (ws.column_dimensions[get_column_letter(c)].width or 8.43)
@@ -501,6 +579,7 @@ def apply_look(wb, ctx=None) -> dict:
         for ch in ws._charts:
             _dark_chart(ch)
             out["charts"] += 1
+    _write_as_built(wb, out.pop("as_built", {}), out)
     # tab order: the listed tabs, any other visible tab, then the hidden ones (as they were)
     by = {ws.title: ws for ws in wb._sheets}
     listed = [by[n] for n in TAB_ORDER if n in by]

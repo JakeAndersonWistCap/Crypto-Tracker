@@ -4420,7 +4420,6 @@ def _write_about(ws, asof, sheets: dict, projects: list) -> None:
     four categories, then the freeze dates and the provisional projects (which left the Leaderboard). The coverage
     counts follow below the first screen."""
     import build_workbook as bw                            # noqa: PLC0415
-    import config                                          # noqa: PLC0415
     parked = [f"{p['name']}: {parked_reason(p['name'])}" for p in projects if parked_reason(p["name"])]
     lines = [
         ("Start here", F_TITLE, None),

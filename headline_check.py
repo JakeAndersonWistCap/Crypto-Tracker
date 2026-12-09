@@ -157,10 +157,11 @@ class Check:
         lines = [f"### {project}", ""]
         if project not in self.L.rows("Summary"):
             return lines + ["Not in this build.", ""]
-        srow = self.L.rows("Summary")[project]
 
         def summary(h):
-            return self.L.X.value("Summary", srow, self.L.headers("Summary")[h][0])
+            # R45: a Summary column that moved or was renamed is read where it is now (reader_handover.resolve)
+            tab, head = self.L.where("Summary", h)
+            return self.L.X.value(tab, self.L.rows(tab)[project], self.L.headers(tab)[head][0])
         lines += [f"Confidence (share green): {_fmt(summary('Confidence (share green)'))} · rank in archetype: "
                   f"{_fmt(summary('Rank in archetype'))}", "",
                   "| Figure / input | Value | Coverage status | Credibility verdict | Second source, or single-source |",

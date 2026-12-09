@@ -81,9 +81,13 @@ def _family(header: str) -> str | None:
 
 def _cells(wb):
     """(sheet, row, col, project, header, value, comment) for every project cell on SHEETS, values evaluated."""
+    import reader_handover                                  # noqa: PLC0415
     import xlcalc                                           # noqa: PLC0415
+    # R45: the codes, the headers and the reasons as the reader wrote them (in memory), and each tab by the name it has
+    # in this workbook. The families below are matched on those old header texts, as before.
+    reader_handover.as_built(wb)
     X = xlcalc.Workbook(wb)
-    for sh in SHEETS:
+    for sh in dict.fromkeys(reader_handover.find_tab(wb, s) for s in SHEETS):
         if sh not in wb.sheetnames:
             continue
         ws = wb[sh]
@@ -112,10 +116,12 @@ def _is_number(v) -> bool:
 
 def find(wb) -> list[dict]:
     from openpyxl.utils import get_column_letter            # noqa: PLC0415
+    import reader_handover                                  # noqa: PLC0415
     rows = list(_cells(wb))
+    a4_tab = reader_handover.find_tab(wb, A4_KEY[0])
     evidence: dict = {}
     for sh, r, c, proj, h, v, _cm in rows:
-        fam = "a4_key" if (sh == A4_KEY[0] and re.match(A4_KEY[1], h)) else _family(h)
+        fam = "a4_key" if (sh == a4_tab and re.match(A4_KEY[1], h)) else _family(h)
         if fam and _is_number(v) and v != 0:
             evidence.setdefault((proj, fam), []).append((sh, f"{get_column_letter(c)}{r}", h, v))
         if re.match(BUYBACK_HEADS, h or "") and _is_number(v) and v != 0:
