@@ -1,0 +1,13 @@
+{"tabs": {"Leaderboard": "Leaderboards", "Highlights": "Home"},
+ "headers": {"Leaderboard|Rank": "Leaderboards|Category rank",
+             "Leaderboard|Project": "Leaderboards|Project",
+             "Leaderboard|Key metric": "Leaderboards|Key number",
+             "Leaderboard|Holder value yield": "Leaderboards|Holder value yield",
+             "Leaderboard|Total dilution, % of float": "Leaderboards|Total dilution, % of float",
+             "Leaderboard|Net holder yield": "Leaderboards|Net holder yield",
+             "Leaderboard|Confidence (share green)": "Leaderboards|Data",
+             "Leaderboard|Freeze date": "Start here|Freeze date",
+             "Leaderboard|As-of date": "Leaderboards|Price as of",
+             "Leaderboard|In one line": "Leaderboards|In one line"},
+ "codes": {"n/a": "–", "blocked": "–", "by design": "–", "not wired": "–",
+           "history filling - forms on <date>": "history filling"}}

@@ -21,7 +21,7 @@ LAST: dict = {}                     # the last reader build: {"cards", "rendered
 # reader_boards.add_leaderboards, reader_project.add_project): (module, function). A module that is not on the branch
 # yet is skipped, so the reader builds with or without it. The old Highlights and Leaderboard tabs are no longer built:
 # Home and Leaderboards replace them (highlights.py and leaderboard.py stay, their cards are quoted by Home).
-PAGE_HOOKS: list = []
+PAGE_HOOKS: list = [("reader_home", "add_front"), ("reader_project", "add_project")]
 
 
 def apply_layout(wb, ctx) -> dict:
