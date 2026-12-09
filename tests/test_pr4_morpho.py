@@ -56,7 +56,7 @@ def test_0a_maple_is_frozen_with_round_3_and_3bs_moves_declared(built):
         return [s for s in [d] + d.get("then", []) if s["date"] <= "2026-11-30"][-1]["to"]
     assert all(base[k] == pf._norm(at_rewrite(d)) for k, d in moves.items() if k in base)
     now = pf.cells(built["audit"], built["reader"], "Maple")
-    assert pf.undeclared(base, now, config.FROZEN_MOVES["Maple"]) == []       # every round's record, R9.2's included
+    assert pf.undeclared(base, now, config.FROZEN_MOVES["Maple"], project="Maple") == []       # every round's record, R9.2's included
 
 
 # =========================================================================================== 0b: the probe wiring, pinned

@@ -59182,3 +59182,27 @@ def _load_r44_pb_moves() -> int:
 
 
 R44_PB_MOVES_DECLARED = _load_r44_pb_moves()
+
+
+# =====================================================================================================================
+# ROUND 45 — THE READER REDESIGN, PART B (Jake 2026-12-09). docs/r45_lane_bcore.md.
+# THE ONE DECLARED PRESENTATION HANDOVER. The reader's tabs, headers and code words change; no value does. Jake's brief:
+# "The reader's frozen keys are `reader|<tab>|<header>`, so renames would read as thousands of moves. Handle it as one
+# declared presentation handover: a rename map (old tab and header to new tab and header) and a code-label map (old code
+# text to new text). Then prove value-equivalence". The maps are the fixture files below, one per lane, merged by
+# reader_handover.load (a missing file is fine). project_freeze applies the handover when it compares a build with the
+# 20 baselines, which are NOT rewritten: an old key is read under its new key, an old code equals its new label, and
+# every other difference is still a move that needs its own declaration. Audit keys are untouched. The proof is
+# r45_equivalence.py (docs/r45_equivalence_core.txt).
+# =====================================================================================================================
+R45_PRESENTATION_HANDOVER = {
+    "date": "2026-12-09",
+    "decision": ("Jake 2026-12-09, R45 Part B: presentation only. One declared presentation handover: a rename map "
+                 "(old tab and header to new tab and header) and a code-label map (old code text to new text), then a "
+                 "value-equivalence proof. The audit workbook does not change: 0 audit moves."),
+    "fixtures": "tests/fixtures/r45_rename_*.json",
+    "rules": ("equal: the value is unchanged. code: an old code reads its mapped label. dated: an old code that "
+              "carries a date or figure keeps it after the mapped opening words. unranked: the code 'unranked' reads "
+              "the short reason reader_words.unranked_label gives for the row. names: a raw series or config name "
+              "reads reader_words.humanize of it. Nothing is fuzzy; anything else is a move."),
+}

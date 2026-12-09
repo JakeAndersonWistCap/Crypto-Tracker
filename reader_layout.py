@@ -17,23 +17,34 @@ MIN_CARDS = 5                       # the production floor; tests on the fixture
 LAST: dict = {}                     # the last reader build: {"cards", "rendered", "omitted", "floor_met", "lines", "look"}
 
 
+# R45 (Jake 2026-12-09): the front pages. Each sibling lane adds its page here with one line (reader_home.add_home,
+# reader_boards.add_leaderboards, reader_project.add_project): (module, function). A module that is not on the branch
+# yet is skipped, so the reader builds with or without it. The old Highlights and Leaderboard tabs are no longer built:
+# Home and Leaderboards replace them (highlights.py and leaderboard.py stay, their cards are quoted by Home).
+PAGE_HOOKS: list = []
+
+
 def apply_layout(wb, ctx) -> dict:
-    """Add the Highlights tab to the reader workbook `wb` (just before it is saved), then apply the look."""
-    import highlights                                      # noqa: PLC0415
+    """Add the front pages to the reader workbook `wb` (just before it is saved), then apply the look."""
+    import importlib                                       # noqa: PLC0415
     import reader_look                                     # noqa: PLC0415
-    res = highlights.add_highlights(wb, ctx, min_cards=MIN_CARDS)
-    import leaderboard                                     # noqa: PLC0415
-    import reader                                          # noqa: PLC0415
-    # R17.D: the first sheet; Highlights is the second. It quotes the Summary: a workbook without one has no board
-    board = (leaderboard.add_leaderboard(wb, ctx) if reader.SUMMARY in wb.sheetnames
-             else {"ranked": {}, "provisional": [], "lines": {}})
-    reader_look.apply_look(wb)
+    pages = {}
+    for mod, fn in PAGE_HOOKS:
+        try:
+            m = importlib.import_module(mod)
+        except ModuleNotFoundError:
+            continue
+        pages[mod] = getattr(m, fn)(wb, ctx)
+    res = {"cards": 0, "rendered": [], "omitted": [], "floor_met": True, "lines": []}
+    for r in pages.values():                               # a page that renders the Highlights cards reports them
+        if isinstance(r, dict) and "rendered" in r:
+            res.update({k: r[k] for k in res if k in r})
+    out = reader_look.apply_look(wb, ctx)
     look = "reader_look.apply_look applied"
     LAST.clear()
     LAST.update({"cards": res["cards"], "rendered": res["rendered"], "omitted": res["omitted"],
-                 "floor_met": res["floor_met"], "lines": res["lines"], "look": look,
-                 "leaderboard": {"ranked": board["ranked"], "provisional": board["provisional"],
-                                 "lines": board["lines"]}})
+                 "floor_met": res["floor_met"], "lines": res["lines"], "look": look, "pages": sorted(pages),
+                 "leaderboard": {"ranked": {}, "provisional": [], "lines": {}}, "look_stats": out})
     return {"cards": res["cards"], "rendered": res["rendered"], "omitted": res["omitted"],
             "floor_met": res["floor_met"], "look": look}
 
