@@ -18,16 +18,18 @@ LAST: dict = {}                     # the last reader build: {"cards", "rendered
 
 
 def apply_layout(wb, ctx) -> dict:
-    """Add the Highlights tab to the reader workbook `wb` (just before it is saved), then apply the look."""
-    import highlights                                      # noqa: PLC0415
+    """Add Home and Leaderboards to the reader workbook `wb` (just before it is saved), then apply the look. R45: they
+    replace the Highlights and Leaderboard tabs; the Highlights cards are Home's "Insights" (highlights.build_cards,
+    the card rules and the floor unchanged)."""
+    import reader_boards                                   # noqa: PLC0415
+    import reader_home                                     # noqa: PLC0415
     import reader_look                                     # noqa: PLC0415
-    res = highlights.add_highlights(wb, ctx, min_cards=MIN_CARDS)
-    import leaderboard                                     # noqa: PLC0415
-    import reader                                          # noqa: PLC0415
-    # R17.D: the first sheet; Highlights is the second. It quotes the Summary: a workbook without one has no board
-    board = (leaderboard.add_leaderboard(wb, ctx) if reader.SUMMARY in wb.sheetnames
-             else {"ranked": {}, "provisional": [], "lines": {}})
+    model = reader_home.model_for(wb, ctx)
+    helper = reader_home.Helper(wb, model)
+    board = reader_boards.add_leaderboards(wb, ctx, model=model, helper=helper)
+    res = reader_home.add_home(wb, ctx, min_cards=MIN_CARDS, anchors=board["anchors"], model=model, helper=helper)
     reader_look.apply_look(wb)
+    _front(wb, (reader_home.SHEET, reader_boards.SHEET))
     look = "reader_look.apply_look applied"
     LAST.clear()
     LAST.update({"cards": res["cards"], "rendered": res["rendered"], "omitted": res["omitted"],
@@ -36,6 +38,15 @@ def apply_layout(wb, ctx) -> dict:
                                  "lines": board["lines"]}})
     return {"cards": res["cards"], "rendered": res["rendered"], "omitted": res["omitted"],
             "floor_met": res["floor_met"], "look": look}
+
+
+def _front(wb, names) -> None:
+    """Home opens first and Leaderboards is second, whatever order the look left the tabs in."""
+    first = [wb[n] for n in names if n in wb.sheetnames]
+    wb._sheets = first + [ws for ws in wb._sheets if ws not in first]
+    for ws in wb._sheets:
+        ws.sheet_view.tabSelected = ws is wb._sheets[0]
+    wb.active = 0
 
 
 def report_lines(path=None) -> list:
