@@ -1719,7 +1719,7 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
             nums += 1
             greens += _green(src.fill)
 
-    number("mcap", srcs["mcap"], _mcap_basis_note(config, name))
+    number("mcap", srcs["mcap"], _mcap_basis_note(config, name, A, p.get("symbol") or ""))
     number("fdv", srcs["fdv"])
     rq = srcs["rev_q0"]
     metric = _revenue_metric(config, name)
@@ -1867,10 +1867,39 @@ def nsc_not_carried(p: dict, src: Src | None, dil: Src | None) -> str:
             f"zero.{moves}\n\nWorking: {src.where} (outside {name}'s archetypes' metrics).")
 
 
-def _mcap_basis_note(config, name: str) -> str:
-    """The circulating basis market cap uses (P2a D6: the reader's market cap comment states it)."""
+def _mcap_basis_note(config, name: str, A=None, symbol: str = "") -> str:
+    """The circulating basis market cap uses (P2a D6: the reader's market cap comment states it). R45 A4: the note's
+    figures are this build's stored ones with their dates (_mcap_basis_figures), never typed."""
     note = (getattr(config, "MCAP_BASIS_NOTE", {}) or {}).get(name)
-    return note or ""
+    if not note:
+        return ""
+    figs = _mcap_basis_figures(A, name, symbol) if A is not None else ""
+    return note + (" " + figs if figs else "")
+
+
+def _mcap_basis_figures(A, name: str, symbol: str = "") -> str:
+    """R45 A4 (Jake 2026-12-09): the circulating figure in use and CoinGecko's stored figure, each with the last day it
+    holds, and the gap between them — read from the audit's Data tab at build time. '' when either is not held: a
+    figure that is not stored is not stated."""
+    def latest(metric):
+        key = f"{name}|{metric}"
+        try:
+            v, d = A.data_field(key, _DATA_NOW), A.data_field(key, "Latest date")
+            src = str(A.data_field(key, "Source (of latest point)") or "")
+        except Exception:  # noqa: BLE001 — no Data row: nothing to state
+            return None, "", ""
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not v or d in (None, ""):
+            return None, "", ""
+        return float(v), str(d)[:10], src
+    used, d_used, _ = latest("circulating_supply_used")
+    cg, d_cg, src = latest("circulating_supply")
+    if used is None or cg is None or not src.startswith("coingecko"):
+        return ""
+    unit = f" {symbol}" if symbol else ""
+    gap = cg - used
+    return (f"THIS BUILD: the figure in use is {used / 1e6:,.2f}M{unit} (last day held {d_used}). CoinGecko's circulating "
+            f"figure as stored is {cg / 1e6:,.2f}M (last day held {d_cg}), {abs(gap) / 1e6:,.2f}M "
+            f"({abs(gap) / used:.1%}) {'lower' if gap < 0 else 'higher'}.")
 
 
 def _premint_note(p: dict, src: Src | None) -> str:

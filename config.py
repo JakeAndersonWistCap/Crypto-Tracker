@@ -35804,13 +35804,22 @@ PYTH_STOCKS = {
 MCAP_BASIS_NOTE = {
     "Hyperliquid": (
         "Market cap = price × Hyperliquid's own circulating supply: tokenDetails.circulatingSupply (which already "
-        "excludes the team wallet, the Assistance Fund and the unminted staking-reward reserve), less the Hyper "
-        "Foundation (0xd57e…de5d) and Community Grants (0xa20f…bdba) wallets from 2026-10-11 and the HyperEVM burn — "
-        "238.10M HYPE on 2026-10-27. CoinGecko's circulating figure (222.45M, unchanged since 2026-05-27) is 15.65M "
-        "(7.0%) lower; CoinGecko publishes no wallet list, so that difference is not attributed. Before Hyperliquid's "
-        "own figure was first stored (2026-09-30) the figure is CoinGecko's: a period spanning that date is a change "
-        "of basis, not a flow."),
+        "excludes the team wallet, the Assistance Fund and the unminted staking-reward reserve), less the HyperEVM "
+        "burn. The Hyper Foundation (0xd57e…de5d) and Community Grants (0xa20f…bdba) wallets are counted in: their "
+        "HYPE is staked and earning, so it counts as released (the rule set on 2026-11-16). On the read of 2026-11-16 "
+        "that was the gap to CoinGecko's circulating figure: the Foundation's stake 60.63M plus Grants' stake 2.87M, "
+        "with 0.06M not explained. CoinGecko publishes no wallet list. Before Hyperliquid's own figure was first "
+        "stored (2026-09-30) the figure is CoinGecko's: a period spanning that date is a change of basis, not a "
+        "flow."),
 }
+# R45 A4 (Jake 2026-12-09: "Correct the note's stale figures"). WAS (typed 2026-10-27): "... less the Hyper Foundation
+# (0xd57e…de5d) and Community Grants (0xa20f…bdba) wallets from 2026-10-11 and the HyperEVM burn — 238.10M HYPE on
+# 2026-10-27. CoinGecko's circulating figure (222.45M, unchanged since 2026-05-27) is 15.65M (7.0%) lower; CoinGecko
+# publishes no wallet list, so that difference is not attributed." Both figures were stale (CoinGecko read 237,565,627 on
+# 2026-12-09 against 300,343,896 in use), and so was the composition: since R7.C1 (2026-11-16) and R22 the two wallets
+# are counted IN (CIRC_RELEASED_STAKED, HYPERLIQUID_CIRC_R7 above, whose read the note now quotes with its date). The
+# current figure in use and CoinGecko's stored figure, each with its last day held, are written by the build from the
+# stored series (reader._mcap_basis_figures): no typed figure that ages. The exception itself is unchanged.
 
 # ======================================================================================================================
 # P2a D4 / D5 (Jake 2026-10-27): MEASURING-POINT HANDOVERS DECLARED (SPEC §1 rule 10), EACH WITH ITS OVERLAP CHECK
