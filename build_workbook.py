@@ -5941,22 +5941,58 @@ def _partial_sum_views(groups: dict) -> None:
                 groups[key] = g[~bad]
 
 
+PCA_NOT_YET_READ: dict = {}     # project -> the days _pca_subscription_views left out as not yet read (R44 OT5b)
+
+
+def _read_before_close(g: pd.DataFrame) -> set:
+    """The days of a stored series whose row (the last of the day) was read before the day closed (fetched_at earlier
+    than the next midnight UTC). A row with no readable read time is not one."""
+    if g is None or g.empty or "fetched_at" not in g:
+        return set()
+    x = g.assign(_d=pd.to_datetime(g["date"]).dt.normalize()).sort_values("_d", kind="stable") \
+        .drop_duplicates("_d", keep="last")
+    out = set()
+    for d, fa in zip(x["_d"], x["fetched_at"]):
+        try:
+            t = pd.Timestamp(fa)
+        except (ValueError, TypeError):
+            continue
+        if pd.isna(t):
+            continue
+        t = t.tz_convert(None) if t.tzinfo else t
+        if t < d + pd.Timedelta(days=1):
+            out.add(d)
+    return out
+
+
 def _pca_subscription_views(groups: dict) -> None:
     """R44 (Jake 2026-12-08, D12; config.PCA_SUBSCRIPTION_REVENUE — OriginTrail): THE CONVICTION SUBSCRIPTIONS ARE
     CUSTOMER REVENUE. Per day: (each account's committed TRAC / 360, to the second from its creation, over 360 days —
     fetch.origintrail.pca_recognition on the config register) + the direct publishing fees read that day, x that day's
     price. Forms every target series (fees, revenue, A2 customer revenue) whole, so one measuring point (the declared
     handover). A day without a price is no value. A day the direct-fee read does not hold carries the subscriptions
-    alone, marked PARTIAL with the reason — never a 0 for the unread leg. No day after the price's last day."""
+    alone, marked PARTIAL with the reason — never a 0 for the unread leg. No day after the price's last day, and (spec
+    "not_yet_read", R44 OT5b) no day whose price was read before the day closed: that day is not yet read."""
     from fetch.origintrail import pca_recognition          # noqa: PLC0415 — the reader's own recognition
+    PCA_NOT_YET_READ.clear()
     for p in scoped_projects():
         name = p["name"]
         spec = getattr(config, "PCA_SUBSCRIPTION_REVENUE", {}).get(name)
         if not spec:
             continue
         accounts = (p.get(spec["register"]) or {}).get("accounts") or ()
-        px = _daily(groups.get((name, spec["price"])))
+        pg = groups.get((name, spec["price"]))
+        px = _daily(pg)
         px = px[px > 0]
+        # R44 OT5b (Jake 2026-12-09, item 2; config spec "not_yet_read"): A DAY NOT YET READ IS NO ROW. A day whose price
+        # was read before the day closed was read by a run that could not see that day's direct fees (the reader reads
+        # closed days only), as drop_current_day treats today. So the view forms no fee, revenue or schedule-derived
+        # row for it, as for the as-of day not yet read (PR1.S1). Never a carried value, never a fill from elsewhere.
+        if spec.get("not_yet_read") and pg is not None and not pg.empty:
+            open_days = _read_before_close(pg)
+            if open_days:
+                PCA_NOT_YET_READ[name] = sorted(str(d.date()) for d in open_days)
+                px = px[~px.index.isin(open_days)]
         if not accounts or px.empty:
             continue
         first = min(pd.Timestamp(int(a["created_ts"]), unit="s").normalize() for a in accounts)
