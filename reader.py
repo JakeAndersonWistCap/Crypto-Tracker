@@ -2402,6 +2402,71 @@ def _secondary_note(name: str, keys: dict) -> str:
                                                        "key)."))
 
 
+# ---- R45 B7 (Jake 2026-12-09): the category page's front. config.CATEGORY_PAGES holds Jake's text: the three lines of
+# the "What we look for" box and the key columns that show after Project and Token.
+LOOK_FOR_LABEL = "What we look for"
+ALSO_HAS_DIVIDER = "Also has this mechanism"       # the row between the category's own projects and the others
+CATEGORY_HINT = ("Ranked by the first column. Click + above the columns for the rest. Changes follow the period picked "
+                 "on Compare (B2).")
+KEY_COL_WIDTH = 15.0
+KEY_TEXT_WIDTH = 40.0                              # a key column of words (Buyback status)
+_FORMAT_WORDS = re.compile(r'"([^"]*)"')
+LOOK_FOR_HEIGHT = 50                               # row 2: three lines of 10 pt
+
+
+def category_page(config, arch: int) -> dict:
+    return (getattr(config, "CATEGORY_PAGES", None) or {}).get(arch) or {}
+
+
+def category_key_cols(config, arch: int, cols: list, skip_ids=()) -> list:
+    """The page's key columns, in Jake's order (config.CATEGORY_PAGES names each by the header the reader builds it
+    under). The rank key, cols[2], is always first: the look and the read-only checks read the key in column C. A
+    column the build did not form is left out."""
+    by: dict = {}
+    for c in cols[3:]:
+        if id(c) not in skip_ids:
+            by.setdefault(c.header, c)
+    out = [cols[2]]
+    for _label, built in category_page(config, arch).get("key_columns", ()):
+        c = by.get(built)
+        if c is not None and all(c is not k for k in out):
+            out.append(c)
+    return out
+
+
+def category_header_labels(config=None) -> dict:
+    """{(category tab, header as built): the header the page shows}. The page is built under the old headers, so every
+    writer and every page that reads it finds its column; the look writes Jake's wording last (reader_look._words)."""
+    if config is None:
+        import config                                      # noqa: PLC0415
+    tabs = {1: A1_TAB, 2: A2_TAB, 3: A3_TAB, 4: A4_TAB}
+    return {(tabs[a], built): label for a, page in (getattr(config, "CATEGORY_PAGES", None) or {}).items()
+            if a in tabs for label, built in page.get("key_columns", ()) if label != built}
+
+
+def _look_for_box(ws, config, arch: int, last_col: int) -> None:
+    """Row 2 of a category page: the box "What we look for" with the category's three lines as Jake wrote them. The
+    label stands in A2:B2 and the lines in one cell across the key columns. It is not a project row: column B of the
+    row holds no value of its own."""
+    import reader_theme as T                               # noqa: PLC0415
+    lines = [str(x) for x in category_page(config, arch).get("look_for") or ()]
+    if not lines:
+        return
+    last_col = max(last_col, 4)
+    for c in range(1, last_col + 1):
+        ws.cell(2, c).fill = T.FILL_CARD
+    label, body = ws.cell(2, 1, LOOK_FOR_LABEL), ws.cell(2, 3, "\n".join(lines))
+    label.font, label.border = T.font(T.SIZE_LABEL, bold=True, color=T.MUTED), T.BORDER_CARD
+    label.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+    body.font, body.border = T.font(T.SIZE_BODY), T.BORDER_CARD
+    body.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
+    ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=2)
+    ws.merge_cells(start_row=2, start_column=3, end_row=2, end_column=last_col)
+    for c in range(1, last_col + 1):                       # a merged cell keeps its own fill in some viewers
+        ws.cell(2, c).fill = T.FILL_CARD
+    ws.row_dimensions[2].height = LOOK_FOR_HEIGHT
+
+
 @dataclass
 class TabSpec:
     tab: str                                # reader tab (= the audit tab of the same name)
@@ -2484,6 +2549,9 @@ def tab_specs(bw) -> list:
                 valuation=((None, "Price — spot ($)", "Price", ""), (None, "Market cap ($)", "Market cap", ""),
                            (None, "FDV ($)", "FDV", ""), (None, "Circulating supply", "Circulating supply", ""),
                            (CP_TAB, "HOLDER VALUE YIELD", "Holder value yield", "buyback"),
+                           # R45 B7: a key column Jake names for this page. The page had no such column. It shows the
+                           # audit cell that Compare and All projects show, written the same way. No new value.
+                           (CP_TAB, "NET HOLDER YIELD", "Net holder yield", ""),
                            (None, "BUYING PRESSURE ON FLOAT", BUYING_PRESSURE_SHORT, "buyback")),
                 key_traj=(bw.A3_KEY_TRAJECTORY_ID, "To holders ÷ new supply", FMT_X,
                           "REVENUE TO HOLDERS ÷ NEW SUPPLY (x) — the rank key (R20): revenue sent to holders ($) ÷ the "
@@ -3211,13 +3279,25 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     # Project notes tab (_lift_notes) — the columns that stay keep their letters
     moved = _note_cols(rtab, cols, how)
     moved_ids = {id(c) for c, _o in moved}
-    sh.cols = [c for c in cols if id(c) not in moved_ids] + [c for c, _o in moved]
-    ws.cell(1, 1, spec.title).font = F_TITLE
-    ws.cell(2, 1, "Blocks: (a) rank key · (b) valuation · (c) the last four quarters, the key first · (d) drivers · "
-            "(e) more, "
-            "collapsed (click + above the columns). Growth columns follow the period chosen on Summary (B2). "
-            "Hover a header for its definition, a cell for its source.").font = F_SUB
+    # R45 B7 (Jake 2026-12-09): after Project and Token the category's KEY COLUMNS show, in the order of
+    # config.CATEGORY_PAGES. Every other column sits in a closed column group: blocks (a) to (d) at outline level 1,
+    # the (e) blocks at level 2 inside it. Only places change. `cols` and `how` keep the build order, so every writer
+    # below finds its column as before; a cell is placed through sh.cols.
+    keycols = category_key_cols(config, spec.arch, cols, moved_ids)
+    key_ids = {id(c) for c in keycols}
+    for c in cols[2:]:
+        c.group = 0 if id(c) in key_ids else 2 if c.block.startswith("(e)") else 1
+    for c in keycols:
+        c.width = max(c.width, KEY_TEXT_WIDTH if c.is_text else KEY_COL_WIDTH)
+    sh.cols = (cols[:2] + keycols + [c for c in cols[2:] if id(c) not in moved_ids and id(c) not in key_ids]
+               + [c for c, _o in moved])
+    ws.cell(1, 1, rtab).font = F_TITLE
+    _look_for_box(ws, config, spec.arch, 2 + len(keycols))
+    ws.cell(3, 1, CATEGORY_HINT).font = F_SUB
     write_headers(sh)
+    for i, c in enumerate(sh.cols[2:], start=3):           # a header of numbers stands over them, on the right
+        if not c.is_text:
+            ws.cell(4, i).alignment = Alignment(wrap_text=True, vertical="top", horizontal="right")
     traj = _trajectory(A)
     a1traj = ({n: settlement_key_trajectory(ctx.groups, n, ctx.asof, pdays) for n in names}
               if spec.key_traj and spec.key_traj[0] == "@a1key" else {})
@@ -3240,14 +3320,22 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     primary = [x for x in _arch_ranking(keys, spec.arch) if x[0] in keyvals]
     secondary = [(n, None, v) for n, _rk, v in _rank_rows({n: v for n, v in keyvals.items()
                                                            if keys.get(n, (None,))[0] != spec.arch})]
-    order = primary + secondary + [(n, None, None) for n in sorted(n for n in names if parked_reason(n))]
+    # R45 B7: the category's own projects first (a parked one last among them), then the divider row, then the
+    # projects that also have this mechanism and are ranked under another category
+    parked_all = sorted(n for n in names if parked_reason(n))
+    parked_main = [n for n in parked_all if _primary(pmap[n]) == spec.arch]
+    main = primary + [(n, None, None) for n in parked_main]
+    order = main + secondary + [(n, None, None) for n in parked_all if n not in parked_main]
+    divider = 5 + len(main) if len(order) > len(main) else None
+    if divider:
+        ws.cell(divider, 1, ALSO_HAS_DIVIDER).font = F_BOLD
     is_secondary = {n for n, _rk, _v in secondary}
     trend_cols, period_cols = [], []
     status_rows: list = []                                              # R20: (row, project) — the status labels
     held = sum(1 for v in keyvals.values() if v is not None)            # projects on this tab holding the rank key
     ranked = sum(1 for _n, rk, _v in primary if rk is not None)
     for i, (name, rank, kv) in enumerate(order):
-        row = 5 + i
+        row = 5 + i + (1 if divider and i >= len(main) else 0)
         p = pmap[name]
         parked = bool(parked_reason(name))
         sh.value_rows.append(row)
@@ -3424,7 +3512,13 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     kept = len(sh.cols) - len(moved)
     if moved:
         _lift_notes(sh, ctx, rtab, moved, kept, set(trend_cols), set(period_cols))
-    last = 4 + len(order)
+    last = 4 + len(order) + (1 if divider else 0)
+    for c in keycols:                                      # a number that carries words (" issuance − burn") gets room
+        i = _idx(sh, c)
+        words = max((len(w) for r in sh.value_rows for w in _FORMAT_WORDS.findall(ws.cell(r, i).number_format or "")
+                     if " — " not in w and " ·" not in w), default=0)      # a status goes to the hover
+        if words > 4:
+            ws.column_dimensions[get_column_letter(i)].width = max(c.width, round(8 + 0.95 * words, 1))
     for c in sorted(c for c in set(trend_cols) if c <= kept):
         L = get_column_letter(c)
         icon_arrows(ws, f"{L}5:{L}{last}")
@@ -3492,6 +3586,15 @@ TREND_SHORT = {
     "a3_retire_vs_dilution_now": "Quarter change: at rate in force",
     "a3_protocol_yield": "Quarter change: staking yield",
     "a3_buyback_locked": "Quarter change: buyback locked",
+    # R45 B7: the seven columns that all read "Quarter change" on A1, A2 and A4. A header that repeats is frozen under
+    # its column number, so it could not move. Each now says what it is the change of (r45_rename_b7.json maps them).
+    "a1_net_issuance": "Quarter change: net issuance",
+    "a1_throughput_volume": "Quarter change: trading throughput",
+    "a1_nrr_throughput_headroom": "Quarter change: NRR headroom",
+    "a2_rev_per_token": "Quarter change: revenue per token",
+    "a2_free_float": "Quarter change: free float",
+    "a4_net_change": "Quarter change: issuance − burn",
+    "a4_net_change_pct": "Quarter change: issuance − burn %",
 }
 
 

@@ -58,6 +58,17 @@ HEADER_LABELS = {
     "Archetype key": "Category key",
     "Rank in archetype": "Rank in category",
 }
+# R45 B7: the name over each closed column group of a category page (the band row), in plain words
+BAND_LABELS = {
+    "(a) Rank key": "Rank and key",
+    "(b) Valuation": "Valuation",
+    "(c) Trajectory": "Last four quarters",
+    "(d) Drivers": "Drivers",
+    "(e) More: capture": "More: value to holders",
+    "(e) More: supply and dilution": "More: supply and dilution",
+    "(e) More: business": "More: business",
+    "(e) More: context": "More: context",
+}
 
 
 def unranked_label(status: str = "", key_text: str = "") -> str:

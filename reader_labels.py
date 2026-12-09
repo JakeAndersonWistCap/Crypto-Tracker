@@ -252,6 +252,8 @@ def _updated(ctx, name: str) -> tuple:
 def _blocked_cells(ctx, name: str) -> list:
     """Every cell on the project's reader rows written so far that reads 'blocked', with the day it clears where the
     cell or its reason says one."""
+    import reader                                          # noqa: PLC0415
+    shown = reader.category_header_labels(ctx.config)      # R45 B7: a category page's key column by the header it shows
     out = []
     for tab, sh in (ctx.sheets or {}).items():
         if tab.startswith("_"):
@@ -266,7 +268,7 @@ def _blocked_cells(ctx, name: str) -> list:
                     until = (_ISO.search(v) or [None])[0] if _ISO.search(v) else None
                     if until is None and ws.cell(r, i).comment is not None:
                         until = _until(ws.cell(r, i).comment.text)
-                    out.append({"what": f"{col.header} ({tab})", "until": until})
+                    out.append({"what": f"{shown.get((tab, col.header), col.header)} ({tab})", "until": until})
     return out
 
 

@@ -89,6 +89,12 @@ def new_key(key: str, h: dict | None = None) -> str:
     if parts is None:
         return key
     tab, header, suffix = parts
+    h = h or load()
+    # a header that repeated on its tab was frozen under its column number ("Quarter change [45]"). Where the handover
+    # names it with that number, it has its own new header (lane B7 gave each such column its own name).
+    hit = h["headers"].get(f"{tab}|{header}{suffix}") if suffix else None
+    if hit:
+        return "reader|" + hit
     t, hd = new_place(tab, header, h)
     moved = (t, hd) != (new_tab(tab, h), header)
     return f"reader|{t}|{hd}" + ("" if moved else suffix)

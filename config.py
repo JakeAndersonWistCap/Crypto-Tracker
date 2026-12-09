@@ -59374,3 +59374,75 @@ PROJECT_BRIEF = {
         ],
     },
 }
+
+
+# ==== R45 B7 (Jake 2026-12-09): THE FOUR CATEGORY PAGES. Jake's text, his to edit. One entry per category (1 Chains,
+# 2 Networks, 3 Pays holders, 4 Burns tokens).
+#   "look_for"     the three lines of the page's "What we look for" box (row 2), shown as written.
+#   "key_columns"  the columns that show after Project and Token, in this order. Each pair is (the header the page
+#                  shows, the column as the reader builds it). The first is the category's rank key. Every other column
+#                  of the page sits in a closed column group. A changed header is a rename in the presentation
+#                  handover: tests/fixtures/r45_rename_b7.json must name it too.
+CATEGORY_PAGES = {
+    1: {
+        "look_for": [
+            "Is real money moving on the chain, and is it growing?",
+            "Do fees and burns pass that activity to the token?",
+            "Is new supply outrunning it?",
+        ],
+        "key_columns": [
+            ("Settlement per token 1-yr change", "Settlement per token, 1-yr change"),
+            ("FDV", "FDV"),
+            ("Fees ÷ FDV", "Fees ÷ FDV, a year"),
+            ("Net issuance after burn % a year", "Net issuance after burn, % a year"),
+            ("Stakers' yield minus T-bill", "Stakers' yield minus T-bill"),
+            ("Stablecoins on chain", "Stablecoins on chain"),
+            ("Stablecoins change", "Stablecoins, selected period"),
+        ],
+    },
+    2: {
+        "look_for": [
+            "Are real customers paying for the service?",
+            "Is their revenue catching up with the tokens paid to suppliers?",
+            "How much new supply is coming?",
+        ],
+        "key_columns": [
+            ("Revenue ÷ emissions", "Network economics: rev ÷ emissions"),
+            ("Customer revenue 90 days", "Customer revenue, 90 days"),
+            ("Customer revenue growth", "Customer revenue growth, period"),
+            ("Free float ÷ ARR", "Free float ÷ ARR (x)"),
+            ("Total dilution % of float a year", "Total dilution, % of float a year"),
+            ("Utilisation", "Utilisation"),
+        ],
+    },
+    3: {
+        "look_for": [
+            "How much revenue reaches holders?",
+            "Is it more than the new supply diluting them?",
+            "Is it growing?",
+        ],
+        "key_columns": [
+            ("Revenue to holders ÷ new supply", "Revenue to holders ÷ new supply (x)"),
+            ("Holder value yield", "Holder value yield"),
+            ("Net holder yield", "Net holder yield"),
+            ("Payout ratio", "Payout ratio"),
+            ("Revenue growth", "Revenue growth, selected period"),
+            ("Total dilution % of float a year", "Total dilution, % of float a year"),
+            ("Buyback status", "Buyback status"),
+        ],
+    },
+    4: {
+        "look_for": [
+            "Is more being burned than issued?",
+            "Is the burn paid for by real fees?",
+            "Is it growing?",
+        ],
+        "key_columns": [
+            ("Burn ÷ issuance", "Burn ÷ issuance (x)"),
+            ("Issuance − burn % a year", "Issuance − burn, % a year"),
+            ("Burn share of fees", "Burn share of fees"),
+            ("Fees ÷ FDV", "Fees ÷ FDV, a year"),
+            ("Burn growth", "Burn growth, selected period"),
+        ],
+    },
+}

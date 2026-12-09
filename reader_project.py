@@ -514,6 +514,7 @@ def _waiting(ctx, name: str, cards: dict) -> list:
             words, until = _why_text(src)
             if words.startswith("waiting"):
                 add(label, until)
+    shown = reader.category_header_labels(ctx.config)      # R45 B7: a category page's key column by the header it shows
     for tab, sh in (ctx.sheets or {}).items():
         if tab == reader.NOTES:
             continue
@@ -524,7 +525,7 @@ def _waiting(ctx, name: str, cards: dict) -> list:
             c = sh.ws.cell(r, i)
             v = c.value
             if isinstance(v, str) and (v == "blocked" or v.startswith(reader.BLOCKED_UNTIL)):
-                add(col.header, _until(v, c.comment.text if c.comment else ""))
+                add(shown.get((tab, col.header), col.header), _until(v, c.comment.text if c.comment else ""))
     out.sort(key=lambda x: (x[1] is None, x[1] or ""))
     return out
 
