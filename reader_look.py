@@ -48,19 +48,22 @@ ARCH_OF_TAB = {reader.A1_TAB: 1, reader.A2_TAB: 2, reader.A3_TAB: 3, reader.A4_T
 NEUTRAL_NA = "1B1D21"            # "no number here" (the audit's n/a and gap grey)
 NEUTRAL_HISTORY = "22252A"       # history still loading, a parked row, a section
 NEUTRAL_UNVERIFIED = "2A2C31"    # no source found
-REVIEW = "2A2140"                # flagged for review (violet)
+# R45d item 2 (Jake 2026-12-10: "Violet tint: drop it. A cell flagged in the review queue takes the caveat shade, with
+# 'under review: <why>' on hover."): the audit's review fill (build_workbook.FILL_REVIEW) maps to the caveat shade. The
+# violet shade it had was "2A2140". The hover is written by _review_notes.
+REVIEW_LIGHT = "E4DFEC"
 GROUP = "1A2233"                 # a group row or divider
 SELECT = "1D2A44"                # the period picker
 FILL_MAP = {
     **T.TINT_FROM_LIGHT,
     "FCE4D6": T.TINT_CAVEAT, "FFE699": T.TINT_CAVEAT, "FFFF00": T.TINT_CAVEAT,
-    "F2F2F2": NEUTRAL_NA, "EDEDED": NEUTRAL_HISTORY, "D9D9D9": NEUTRAL_UNVERIFIED, "E4DFEC": REVIEW,
+    "F2F2F2": NEUTRAL_NA, "EDEDED": NEUTRAL_HISTORY, "D9D9D9": NEUTRAL_UNVERIFIED, REVIEW_LIGHT: T.TINT_CAVEAT,
     "D9E1F2": GROUP, "1F3864": T.CARD,
     "FFF2CC": None,              # the audit's "headline figure" highlight is not a confidence band: no tint
     "F7F8FA": None, "2F5597": T.CARD, "5B8DB8": T.CARD,
 }
 DARK_FILLS = {T.BG, T.CARD, T.TINT_VERIFIED, T.TINT_CAVEAT, T.TINT_NOT_USABLE, NEUTRAL_NA, NEUTRAL_HISTORY,
-              NEUTRAL_UNVERIFIED, REVIEW, GROUP, SELECT}
+              NEUTRAL_UNVERIFIED, GROUP, SELECT}
 KEEP_FONT = {T.UP, T.DOWN, T.CAVEAT, T.MUTED, T.TEXT}
 SIGN_WORDS = ("growth", "change")                                       # a change, by its header
 SIGN_ENDS = (" 30d", " 90d")
@@ -490,6 +493,10 @@ def _style_data_tab(ws, out: dict) -> None:
         words = [len(m) for r in rows for m in re.findall(r'" ·([^"]*)"', ws.cell(r, c).number_format or "")]
         if words and (dim.width or 8.43) < max(17, max(words) + 8):
             dim.width = max(17, max(words) + 8)
+        # R45d: a key column's header takes two lines at most ("Emissions and unlocks, % of float" took three and ran
+        # into the header beside it)
+        if c in front and len(str(_h)) > 2.0 * (dim.width or 8.43):
+            dim.width = round(len(str(_h)) / 2.0 + 3, 1)
     tall = any(len(str(h)) > 2.0 * (ws.column_dimensions[get_column_letter(c)].width or 8.43)
                and not ws.column_dimensions[get_column_letter(c)].hidden for c, h in cols)
     ws.row_dimensions[HEADER_ROW].height = HEADER_TALL if tall else HEADER_HEIGHT
@@ -612,9 +619,112 @@ def _dark_chart(ch) -> None:
         ch.dataLabels.txPr = text(T.MUTED, 800)
 
 
+# ============================================================================================ review-queue cells
+# R45d item 2 (Jake 2026-12-10). A cell whose audit cell is flagged to the Review Queue takes the caveat shade (FILL_MAP)
+# and its hover opens with "under review: <why>". The why is the open Review Queue row of the series the audit cell
+# reads, in plain words (reader_words.review_why). Presentation only: the audit cell, its fill and its note are what the
+# Data label reads (reader_labels), and they do not change.
+_WORKING_REF = re.compile(r"(?:'([^']+)'|([A-Za-z][A-Za-z0-9 &()]*?))!\$?([A-Z]{1,3})\$?(\d+)")
+_DATA_KEY = re.compile(r'&"\|([A-Za-z0-9_]+)"')
+_CELL_REF = re.compile(r"(?:'([^']+)'|([A-Za-z][A-Za-z0-9_]*))!\$?([A-Z]{1,3})\$?(\d+)\b(?!:)")
+
+
+_REVIEW_CACHE: dict = {}
+REVIEW_HITS: list = []                                     # (tab, cell, project, series read, why) of the last build
+
+
+def _review_sources(ws) -> dict:
+    """{coordinate: [(audit sheet, coordinate)]} of the cells on `ws` that carry the audit's review fill, read from the
+    "Working:" line of each note as built (before the look puts the tab names into plain words)."""
+    out = {}
+    for cell in ws._cells.values():
+        if _rgb(cell.fill) != REVIEW_LIGHT or cell.comment is None:
+            continue
+        text = cell.comment.text
+        at = text.rfind("Working:")
+        refs = [(m.group(1) or m.group(2).strip(), f"{m.group(3)}{m.group(4)}")
+                for m in _WORKING_REF.finditer(text[at:] if at >= 0 else "")]
+        out[cell.coordinate] = refs
+    return out
+
+
+def _series_read(awb, sheet: str, coord: str, depth: int = 0) -> tuple:
+    """(project, {series}) an audit cell reads: the Data keys its formula names, following plain cell references."""
+    if sheet not in awb.sheetnames or depth > 3:
+        return None, set()
+    ws = awb[sheet]
+    c = ws[coord]
+    if sheet == "Data":
+        key = str(ws.cell(c.row, 1).value or "")
+        proj, _, m = key.partition("|")
+        return (proj or None), ({m} if m else set())
+    proj = ws.cell(c.row, 1).value
+    v = c.value
+    found = set(_DATA_KEY.findall(v)) if isinstance(v, str) and v.startswith("=") else set()
+    if isinstance(v, str) and v.startswith("="):
+        for m in _CELL_REF.finditer(v):
+            t = m.group(1) or m.group(2)
+            if t == "Data" or t == sheet and f"{m.group(3)}{m.group(4)}" == coord:
+                continue
+            p2, s2 = _series_read(awb, t, f"{m.group(3)}{m.group(4)}", depth + 1)
+            found |= s2
+            proj = proj or p2
+    return (str(proj) if proj else None), found
+
+
+def _review_rows(awb) -> dict:
+    """{project: [row as a dict]} of the OPEN rows of the audit's Review Queue (an answered row is not open)."""
+    if "Review Queue" not in awb.sheetnames:
+        return {}
+    ws = awb["Review Queue"]
+    heads = [ws.cell(4, c).value for c in range(1, 13)]
+    out: dict = {}
+    for r in range(5, ws.max_row + 1):
+        a = ws.cell(r, 1).value
+        if isinstance(a, str) and a.startswith("ANSWERED"):
+            break
+        if not a or ws.cell(r, 2).value is None:
+            continue
+        out.setdefault(str(a), []).append({h: ws.cell(r, c).value for c, h in enumerate(heads, start=1) if h})
+    return out
+
+
+def _review_notes(ws, flagged: dict, ctx, out: dict) -> None:
+    if not flagged:
+        return
+    A = getattr(ctx, "A", None)
+    awb = getattr(A, "wb", None)
+    if awb is None:
+        return
+    if _REVIEW_CACHE.get("wb") is not awb:
+        _REVIEW_CACHE.update(wb=awb, rows=_review_rows(awb))
+    rows = _REVIEW_CACHE["rows"]
+    for coord, refs in flagged.items():
+        cell = ws[coord]
+        proj, series = None, set()
+        for sheet, ac in refs:
+            p, s = _series_read(awb, sheet, ac)
+            proj, series = proj or p, series | s
+        mine = rows.get(proj or "", [])
+        hit = [r for r in mine if r.get("Metric") in series]
+        if not hit:                                        # a derived series named after the one flagged
+            hit = [r for r in mine if any(str(r.get("Metric")) in s or s in str(r.get("Metric")) for s in series)]
+        why = W.review_why(hit)
+        if cell.comment is not None:                       # the audit's own FLAGGED caveat gives way to the reason
+            keep = [p for p in cell.comment.text.split("\n\n") if not p.startswith("Caveat: FLAGGED")]
+            slot = out.setdefault("as_built", {}).setdefault((ws.title, cell.coordinate), [None, None])
+            if slot[1] is None:
+                slot[1] = cell.comment.text
+            cell.comment.text = "\n\n".join(keep)
+        _lead_note(ws, cell, f"under review: {why}", out)
+        out["review_cells"] = out.get("review_cells", 0) + 1
+        REVIEW_HITS.append((ws.title, coord, proj, sorted(series), why))
+
+
 # ============================================================================================ the pass
 def apply_look(wb, ctx=None) -> dict:
     """Finish the reader workbook in place; returns what it did. `ctx` (the reader build's Ctx) is optional."""
+    REVIEW_HITS.clear()
     out = {"data_tabs": [], "codes_relabelled": 0, "names_made_plain": 0, "notes_rewritten": 0, "codes_styled": 0,
            "formats": 0, "sign_columns": [], "bar_columns": [], "bar_columns_missing": [], "charts": 0,
            "tab_order": [], "self_styled": []}
@@ -624,7 +734,9 @@ def apply_look(wb, ctx=None) -> dict:
         if ws.title in SELF_STYLED:
             out["self_styled"].append(ws.title)
             continue
+        flagged = _review_sources(ws)
         _words(ws, out)
+        _review_notes(ws, flagged, ctx, out)
         _formats(wb, ws, out)
         _dark_sheet(ws)
         if _is_data_tab(ws):

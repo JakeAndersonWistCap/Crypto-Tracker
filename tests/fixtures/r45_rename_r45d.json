@@ -1,0 +1,10 @@
+{
+ "_note": "R45d item 1 (Jake 2026-12-10): \"keep 'Total dilution, % of float' for the full outflows (a) to (f) on Compare and Leaderboards, because net holder yield uses that one. On the category pages rename it 'Emissions and unlocks, % of float'.\" The category pages' column is the audit's TOTAL DILUTION = emissions + unlocks. Each entry maps the baseline key straight to the final key. The A2 and A3 entries say the same as r45_rename_b7.json, whose two entries now name the final key too, because a later file may not contradict an earlier one. The A4 column sits in a closed group. The look renames it through reader_words.HEADER_LABELS. Values do not change.",
+ "tabs": {},
+ "headers": {
+  "A2 Coordination|Total dilution, % of float a year": "Networks (A2)|Emissions and unlocks, % of float",
+  "A3 Revenue Buyback|Total dilution, % of float a year": "Pays holders (A3)|Emissions and unlocks, % of float",
+  "A4 Permanent Burn|Total dilution, % of float a year": "Burns tokens (A4)|Emissions and unlocks, % of float"
+ },
+ "codes": {}
+}

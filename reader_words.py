@@ -61,6 +61,9 @@ HEADER_LABELS = {
     # R45b decision 6 (Jake 2026-12-10): no header over 35 characters. tests/fixtures/r45_rename_r45b_home.json
     "Free-float market cap ÷ holder revenue": "Free-float cap ÷ holder revenue",
     "Buying pressure on float, % a year (moved)": "Buying pressure, % a year (moved)",
+    # R45d item 1 (Jake 2026-12-10): the category pages' emissions plus unlocks is not Compare's "Total dilution, % of
+    # float" (outflows a to f). tests/fixtures/r45_rename_r45d.json
+    "Total dilution, % of float a year": "Emissions and unlocks, % of float",
 }
 # R45 B7: the name over each closed column group of a category page (the band row), in plain words
 BAND_LABELS = {
@@ -519,3 +522,59 @@ def status_short(text, declared: str = "") -> str | None:
 def is_status_short(shown) -> bool:
     s = str(shown or "")
     return s in STATUS_SHORTS or s.startswith("paused since ")
+
+
+# ---- 6. R45d (Jake 2026-12-10): why a cell is under review, in plain words -------------------------------------------
+# The reason codes of the audit's Review Queue (build_workbook.write_review_queue, column "Reason") as plain words. The
+# hover of a flagged cell opens "under review: <why>" (reader_look._review_notes).
+REVIEW_REASON_WORDS = {
+    "change_threshold": "it moved more than its change limit in one step",
+    "level_break": "its level broke away from its recent median",
+    "anchor_unconfirmed": "a scraped figure no second source has confirmed yet",
+    "onchain_vs_coingecko": "our on-chain figure and CoinGecko's disagree",
+    "supply_partial": "the read covers only part of the supply",
+    "out_of_bounds": "the value fell outside its sanity bounds and was rejected",
+    "tier_collision": "two sources of different tiers disagreed",
+    "address_unverified": "a contract address not yet checked against the project's own docs",
+    "flat_supply": "the supply figure has not moved",
+}
+
+
+def _review_num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _review_fig(v: float) -> str:
+    a = abs(v)
+    if a >= 1e9:
+        return f"{v / 1e9:,.2f}bn"
+    if a >= 1e6:
+        return f"{v / 1e6:,.1f}m"
+    return f"{v:,.0f}" if a >= 1000 else f"{v:.4g}"
+
+
+def review_why(rows: list) -> str:
+    """'<series>: <reason in plain words> (<the two values and their dates>)' for each open Review Queue row, joined by
+    '; '. With no row found: where the reason is kept."""
+    parts = []
+    for r in rows:
+        series = plain_name(str(r.get("Metric"))) if r.get("Metric") else "this series"
+        code = str(r.get("Reason") or "")
+        words = REVIEW_REASON_WORDS.get(code) or code.replace("_", " ") or "flagged"
+        v, pv = _review_num(r.get("Value")), _review_num(r.get("Prior value"))
+        d, pd_ = (str(r.get(k) or "") for k in ("Date", "Prior date"))
+        d, pd_ = ("" if x.lower() in ("nan", "none", "nat") else x for x in (d, pd_))
+        if v is not None and pv is not None and v != pv and code == "onchain_vs_coingecko":
+            words += f" (ours {_review_fig(v)}, CoinGecko's {_review_fig(pv)}" + (f", on {d})" if d else ")")
+        elif v is not None and pv is not None and v != pv and code != "anchor_unconfirmed":
+            words += (f" ({_review_fig(v)}" + (f" on {d}" if d else "") + f" against {_review_fig(pv)}"
+                      + (f" on {pd_})" if pd_ else ")"))
+        part = f"{series}: {words}"
+        if part not in parts:
+            parts.append(part)
+    if not parts:
+        return "flagged to the Review Queue; the reason is on the audit file's Review Queue tab"
+    return "; ".join(parts)

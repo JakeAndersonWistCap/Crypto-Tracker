@@ -1,7 +1,7 @@
 R45 PRESENTATION HANDOVER: VALUE EQUIVALENCE
-old reader: the shared R45 baseline build at 8889fa3, reader.xlsx
-new reader: lane R build of claude/post-freeze at cb7c4df with the lane R presentation fixes (the 15 dumps, as of 2026-10-13), reader.xlsx
-rename files: r45_rename_b7.json, r45_rename_core.json, r45_rename_home.json, r45_rename_r45b_home.json
+old reader: /tmp/claude-0/s/013016555984/scratchpad/r45_baseline/reader.xlsx
+new reader: /tmp/claude-0/s/013016555984/scratchpad/r45d/reader_final.xlsx
+rename files: r45_rename_b7.json, r45_rename_core.json, r45_rename_home.json, r45_rename_r45b_home.json, r45_rename_r45d.json
 declared: config.R45_PRESENTATION_HANDOVER, 2026-12-09
 
 PER OLD TAB
@@ -74,10 +74,10 @@ PER OLD TAB
   Business -> Business
       old cells: 527
       keys renamed: 93
-      cells equal: 410
+      cells equal: 409
       codes relabelled: 110
       not equal: 0
-      declared value move: 7
+      declared value move: 8
   Project notes -> Project notes
       old cells: 40
       keys renamed: 0
@@ -88,11 +88,11 @@ PER OLD TAB
 TOTAL
   old cells: 5,968
   keys renamed: 5,294
-  cells equal: 4,405
+  cells equal: 4,404
   codes relabelled: 1,114
   not equal: 96
   waiting on another lane: 0
-  declared value move: 97
+  declared value move: 98
   moved on a project not frozen, column declared: 7
   found under an alternate key: 44
   quoted cell found under its new key: 80
@@ -120,7 +120,7 @@ NEW CELLS WITH NO OLD CELL (columns that are new, by tab and header: cells)
   All projects|Updated: 31
   Pays holders (A3)|Net holder yield: 21
 
-DECLARED VALUE MOVES (the new value is the value config.FROZEN_MOVES declares for the cell): 97
+DECLARED VALUE MOVES (the new value is the value config.FROZEN_MOVES declares for the cell): 98
   declared in | old key | new key | old value | new value
   frozen_moves_r45b_8a.json (declared on Summary, the column the old Leaderboard tab copied) | Leaderboard|Confidence (share green)|Aave | Compare|Confidence (share green)|Aave | 0.875 | 1.0
   frozen_moves_r45b_8a.json (declared on Summary, the column the old Leaderboard tab copied) | Leaderboard|Confidence (share green)|Aerodrome | Compare|Confidence (share green)|Aerodrome | 0.153846154 | 0.166666667
@@ -212,6 +212,7 @@ DECLARED VALUE MOVES (the new value is the value config.FROZEN_MOVES declares fo
   frozen_moves_r45b_a5.json | Comparison|Revenue (S13), 90 days|Pyth | Compare|Revenue, 90 days|Pyth | 'n/a' | 1321965.81
   frozen_moves_r45b_a5.json | Comparison|Revenue (S13), 90 days|Solana | Compare|Revenue, 90 days|Solana | 'n/a' | 7330969.0
   frozen_moves_r45b_8d.json | Comparison|Revenue ÷ market cap, a year|Hyperliquid | Compare|Revenue ÷ market cap, a year|Hyperliquid | 0.0304619834 | 0.0413328056
+  frozen_moves_r45d_burn.json | Business|Burn change, 30d vs prior 30d|Sky | Business|Burn change, 30d vs prior 30d|Sky | 1.57687274 | 'lumpy'
   frozen_moves_r45b_a5.json | Business|Holder revenue (S13), 90 days|Aave | Business|Holder revenue, 90 days|Aave | 'n/a' | 0.0
   frozen_moves_r45b_a5.json | Business|Holder revenue (S13), 90 days|Solana | Business|Holder revenue, 90 days|Solana | 'n/a' | 7330969.0
   frozen_moves_r45b_a5.json | Business|Holder revenue (S13), 90 days|World Mobile | Business|Holder revenue, 90 days|World Mobile | 'not wired' | 0.0
@@ -1317,8 +1318,8 @@ CODES RELABELLED (the value is the same code under its new words): 1,114  code 9
   code | A3 Revenue Buyback|Tokens locked, protocol dashboard|Uniswap | Pays holders (A3)|Tokens locked, protocol dashboard|Uniswap | 'by design' | '—'
   code | A3 Revenue Buyback|Tokens locked, protocol dashboard|Venice AI | Pays holders (A3)|Tokens locked, protocol dashboard|Venice AI | 'by design' | '—'
   code | A3 Revenue Buyback|Tokens locked, protocol dashboard|World Mobile | Pays holders (A3)|Tokens locked, protocol dashboard|World Mobile | 'by design' | '—'
-  code | A3 Revenue Buyback|Total dilution, % of float a year|Morpho | Pays holders (A3)|Total dilution % of float a year|Morpho | 'blocked' | 'waiting on data'
-  code | A3 Revenue Buyback|Total dilution, % of float a year|Pendle | Pays holders (A3)|Total dilution % of float a year|Pendle | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Total dilution, % of float a year|Morpho | Pays holders (A3)|Emissions and unlocks, % of float|Morpho | 'blocked' | 'waiting on data'
+  code | A3 Revenue Buyback|Total dilution, % of float a year|Pendle | Pays holders (A3)|Emissions and unlocks, % of float|Pendle | 'blocked' | 'waiting on data'
   code | A3 Revenue Buyback|Unlocks, % of free float a year|Ethereum | Pays holders (A3)|Unlocks, % of free float a year|Ethereum | 'by design' | '—'
   code | A3 Revenue Buyback|Unlocks, % of free float a year|PancakeSwap | Pays holders (A3)|Unlocks, % of free float a year|PancakeSwap | 'by design' | '—'
   code | A3 Revenue Buyback|Unlocks, % of free float a year|Render | Pays holders (A3)|Unlocks, % of free float a year|Render | 'by design' | '—'
