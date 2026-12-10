@@ -2619,7 +2619,7 @@ def handover_overlap(groups: dict, project: str, spec: dict) -> dict:
                 .set_index("d")["value"].astype(float))
     a, b = daily(spec["a"], spec.get("a_point")), daily(spec["b"], spec.get("b_point"))
     if spec.get("seam_window_days"):
-        return _seam_window_overlap(a, b, spec)
+        return _seam_window_overlap(a, b, spec, daily(spec["old"], spec.get("old_point")) if spec.get("old") else None)
     tol, need = float(spec.get("tolerance_pct", 2.0)), int(spec.get("min_days", 3))
     common = a.index.intersection(b.index)
     common = common[a[common] != 0]
@@ -2670,48 +2670,76 @@ def handover_overlap(groups: dict, project: str, spec: dict) -> dict:
     return out
 
 
-def _seam_window_overlap(a: pd.Series, b: pd.Series, spec: dict) -> dict:
-    """R45f THE SEAM WINDOW (Jake 2026-12-10: "A stitched price passes when the 5 days either side of the seam agree
-    within 2%"). The seam is the later leg's first stored day. The window is the N days before it, the seam day and the
-    N days after it. Every day in the window where both legs hold a value is compared. Fewer than min_each_side common
-    days before the seam or after it: UNCHECKED, never passed. Otherwise PASSED only when every compared day is within
-    tolerance_pct. The seam day is in the window and the test, and counts on neither side."""
+def _seam_window_overlap(a: pd.Series, b: pd.Series, spec: dict, old: pd.Series | None = None) -> dict:
+    """R45g THE SEAM RULE (Jake 2026-12-10, fourth message, item 2: "A stitched price passes when the 5 days after the
+    seam agree within 2% AND the move from the old source's last day to the new source's first day is under 10%. Pyth
+    and Solana have no overlap, so they stay unchecked."). It replaces R45f's 5-days-either-side window.
+    - The seam day is the later leg's first stored day (b: CoinGecko's own rows of price_usd).
+    - The 5 days after the seam are the calendar days seam+1 .. seam+N (N = seam_window_days). Each is compared where
+      both legs hold a value (a: DefiLlama coins). Fewer than N such days reads UNCHECKED, never passed. Every compared
+      day must be within tolerance_pct. The seam day itself is not one of them.
+    - The jump: `old` is the stitched series' older leg (spec "old" / "old_point": price_usd's defillama_coins:history
+      rows, the days the stitched price takes from DefiLlama). Its last day before the seam is the old source's last
+      day; b's value on the seam day is the new source's first day. jump = new first / old last - 1. It passes when
+      abs(jump) is under jump_pct. No old-leg day before the seam reads UNCHECKED.
+    PASSED only when both parts pass; NOT PASSED when both are measured and either fails."""
     n, tol = int(spec["seam_window_days"]), float(spec.get("tolerance_pct", 2.0))
-    need = int(spec.get("min_each_side", n))
+    jtol = float(spec.get("jump_pct", 10.0))
     la = spec["a"] + (f" [{spec['a_label']}]" if spec.get("a_label") else "")
     lb = spec["b"] + (f" [{spec['b_label']}]" if spec.get("b_label") else "")
-    out = {"a_metric": spec["a"], "b_metric": spec["b"], "tolerance_pct": tol, "min_each_side": need,
-           "passed": False, "unchecked": True, "common_days": 0, "before": 0, "after": 0}
+    out = {"a_metric": spec["a"], "b_metric": spec["b"], "tolerance_pct": tol, "jump_pct": jtol, "after_days": n,
+           "passed": False, "unchecked": True, "common_days": 0, "after": 0}
     if b.empty:
-        out["text"] = f"OVERLAP CHECK UNCHECKED (the seam window): {lb} holds no day, so there is no seam"
+        out["text"] = f"OVERLAP CHECK UNCHECKED (the seam rule): {lb} holds no day, so there is no seam"
         return out
     seam = b.index.min()
-    lo, hi = seam - pd.Timedelta(days=n), seam + pd.Timedelta(days=n)
+    hi = seam + pd.Timedelta(days=n)
     common = a.index.intersection(b.index)
-    common = common[(a[common] != 0) & (common >= lo) & (common <= hi)]
-    before, after = int((common < seam).sum()), int((common > seam).sum())
-    out.update(seam=str(seam.date()), common_days=int(len(common)), before=before, after=after,
-               window=(str(lo.date()), str(hi.date())))
-    # the verdict opens the text, as handover_overlap's does: reader_labels reads "OVERLAP CHECK PASSED" as a sound seam
-    where = (f" (the seam window on {seam.date()}: {lb} vs {la}, the {n} days either side and the seam day, "
-             f"{lo.date()}..{hi.date()})")
+    common = common[(a[common] != 0) & (common > seam) & (common <= hi)]
+    out.update(seam=str(seam.date()), common_days=int(len(common)), after=int(len(common)),
+               window=(str((seam + pd.Timedelta(days=1)).date()), str(hi.date())))
+    parts = []
+    after_ok = None
     if len(common):
         gap = (b[common] / a[common] - 1.0) * 100.0
         worst = gap.abs().idxmax()
         out.update(worst_gap=float(gap[worst]), worst_day=str(worst.date()),
                    per_day={str(d.date()): float(gap[d]) for d in common})
         days = ", ".join(f"{d.strftime('%m-%d')} {gap[d]:+.2f}%" for d in common)
-    if before < need or after < need:
-        out["text"] = ("OVERLAP CHECK UNCHECKED" + where + f": {before} common day(s) before the seam and {after} "
-                       f"after; at least {need} each side are needed"
-                       + (f" (compared: {days}; worst {out['worst_gap']:+.2f}%)" if len(common) else "")
-                       + (f" ({spec['why_unchecked']})" if spec.get("why_unchecked") and before < need else ""))
+        if len(common) >= n:
+            after_ok = float(gap.abs().max()) <= tol
+        parts.append(f"the {n} days after the seam ({out['window'][0]}..{out['window'][1]}), {lb} vs {la}: "
+                     f"{len(common)} compared, worst {out['worst_gap']:+.2f}% on {out['worst_day']} — {days}; "
+                     + ("every day within" if after_ok else "needs every day within") + f" ±{tol:g}%")
+    else:
+        parts.append(f"the {n} days after the seam ({out['window'][0]}..{out['window'][1]}): {la} and {lb} share "
+                     f"no day")
+    jump_ok = None
+    prev = old[old.index < seam] if old is not None and not old.empty else pd.Series(dtype=float)
+    prev = prev[prev != 0]
+    if not prev.empty:
+        od, nd = prev.index.max(), seam
+        ov, nv = float(prev[od]), float(b[seam])
+        jump = (nv / ov - 1.0) * 100.0
+        jump_ok = abs(jump) < jtol
+        out.update(old_last_day=str(od.date()), old_last=ov, new_first_day=str(nd.date()), new_first=nv,
+                   jump=float(jump))
+        parts.append(f"the move from the old source's last day ({od.date()}: {ov:,.6g}) to the new source's first "
+                     f"day ({nd.date()}: {nv:,.6g}) is {jump:+.2f}%, " + ("under" if jump_ok else "NOT under")
+                     + f" {jtol:g}%")
+    else:
+        parts.append("the stitched series takes no day from the old source before the seam, so the move is not "
+                     "measured")
+    where = f" (the seam rule on {seam.date()}): "
+    if after_ok is None or jump_ok is None:
+        out["text"] = ("OVERLAP CHECK UNCHECKED" + where + "; ".join(parts)
+                       + (f"; at least {n} common days after the seam are needed" if after_ok is None else "")
+                       + (f" ({spec['why_unchecked']})" if spec.get("why_unchecked") and after_ok is None
+                          and not len(common) else ""))
         return out
     out["unchecked"] = False
-    out["passed"] = float(gap.abs().max()) <= tol
-    out["text"] = (f"OVERLAP CHECK {'PASSED' if out['passed'] else 'NOT PASSED'}" + where
-                   + f": {before} day(s) before, {after} after; "
-                   f"worst {out['worst_gap']:+.2f}% on {out['worst_day']}; every day must be within ±{tol:g}% — {days}"
+    out["passed"] = bool(after_ok and jump_ok)
+    out["text"] = (f"OVERLAP CHECK {'PASSED' if out['passed'] else 'NOT PASSED'}" + where + "; ".join(parts)
                    + ("" if out["passed"] else f" — {spec.get('if_not_passed', 'a CHANGE OF BASIS at the seam')}"))
     return out
 
