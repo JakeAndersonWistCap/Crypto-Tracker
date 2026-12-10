@@ -1,0 +1,123 @@
+{
+ "Plume": {
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "date": "2026-12-10",
+    "to": 185577.118,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "audit|Master|Revenue Q0 ($)": [
+   {
+    "date": "2026-12-10",
+    "to": 185577.118,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "audit|Master|Trend — master_revenue_q0 (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-10",
+    "to": "– · NEW since Q0 · QoQ n/a — NEW since Q0",
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Revenue growth, selected period": [
+   {
+    "date": "2026-12-10",
+    "to": "n/a",
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Business|Protocol revenue, annualised": [
+   {
+    "date": "2026-12-10",
+    "to": 752618.313,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Business|Protocol revenue, last 90 days": [
+   {
+    "date": "2026-12-10",
+    "to": 185577.118,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Business|Revenue change, 30d vs prior 30d": [
+   {
+    "date": "2026-12-10",
+    "to": 0.830959024,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Business|Revenue growth, selected period": [
+   {
+    "date": "2026-12-10",
+    "to": "n/a",
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Business|Revenue per unit of demand": [
+   {
+    "date": "2026-12-10",
+    "to": 0.00321004956,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "date": "2026-12-10",
+    "to": 185577.118,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "date": "2026-12-10",
+    "to": 0.0117795443,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Summary|Confidence (share green)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.538461538,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Summary|Protocol revenue, annualised": [
+   {
+    "date": "2026-12-10",
+    "to": 752618.313,
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ],
+  "reader|Summary|Revenue growth, selected period": [
+   {
+    "date": "2026-12-10",
+    "to": "n/a",
+    "why": "Jake 2026-12-10 R45i plume"
+   }
+  ]
+ }
+}

@@ -60202,3 +60202,77 @@ def _load_r45i_moves(item: str) -> int:
 
 
 R45I_MOVES_DECLARED = {"chainlink": _load_r45i_moves("chainlink")}
+
+# =====================================================================================================================
+# R45i LANE REVD — PLUME'S REVENUE (Jake 2026-12-10, sixth message, item 2: "count the traced vault fees as revenue now
+# (gas plus the $277.2k). The four untraced vaults' fees (nBASIS, nCREDIT, nONRE, nREAH1, $235) stay out of revenue,
+# with the reason on the cell. Re-check them when they're first paid. Holder revenue stays 0. Set confidence honestly
+# for a line resting on a wallet trace."). docs/r45f_lane_plume.md sections 2 and 3, docs/r45i_lane_revd.md.
+#   REVENUE = the chain's gas (fees_usd, which revenue_usd equals: REVENUE_FROM_FEES) + the fees of the vaults whose payout wallet the trace ties to Plume or Nest
+#   (vault_charged_fees_traced_usd: the same API answer as vault_charged_fees_usd, summed over those vaults only; the
+#   vault list is config.PLUME_PAYOUT_TRACE, class "plume"). A day only where both legs hold a row (REVENUE_TOTAL).
+#   LEFT OUT: the vaults of class "untraced" (nBASIS, nCREDIT, nONRE, nREAH1, nUSDGO+) and any vault the trace does not
+#   list. Their fees were 235.29 dollars of 277,448.82 in the 90 days to 2026-12-09 (433.58 of 179,711.91 in the dumps'
+#   window). The reason is on the cell, through its confidence note.
+#   RE-CHECK: each daily read (fetch/nest_history.payout_flags) puts a vault whose fees are left out on the Review Queue
+#   the first time it records a fee claim (reason plume_payout_untraced_claim), and any vault the trace does not list.
+#   CONFIDENCE: the revenue cell is AMBER. Its larger leg rests on an on-chain trace of plain wallets that no published
+#   label names (CELL_QUALIFIERS, the R41 mechanism for a declared qualifier said on the figure).
+# =====================================================================================================================
+_R45I_PL_DECIDED = "Jake 2026-12-10 R45i plume"
+_R45I_PL_LEFT_OUT = (
+    "Four vaults' fees are left out of revenue: nBASIS, nCREDIT, nONRE and nREAH1 (and nUSDGO+, whose payout is not "
+    "found). Their payout wallets have never sent or received a transaction, so nothing ties them to anyone. Their fees "
+    "were 235.29 dollars of the vaults' 277,448.82 in the 90 days to 2026-12-09. They are re-checked when first paid: "
+    "the daily read puts a left-out vault's first fee claim on the Review Queue")
+PLUME_VAULT_FEES.update({
+    "traced_metric": "vault_charged_fees_traced_usd",
+    "traced_source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]"})
+METRICS["vault_charged_fees_traced_usd"] = {
+    "label": "Plume Vaults (Nest) fees CHARGED per day by the vaults whose payout wallet is traced to Plume or Nest ($, "
+             "the same API answer as vault_charged_fees_usd, summed over those vaults only: config.PLUME_PAYOUT_TRACE "
+             "class 'plume') — the VAULT FEES leg of the S13 REVENUE line (R45i)",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": 0, "sanity_max": 1e7,
+    "only_projects": ("Plume",),
+    "source_kind": METRICS["vault_charged_fees_usd"]["source_kind"],
+    "onchain_replacement": METRICS["vault_charged_fees_usd"]["onchain_replacement"]}
+FULL_HISTORY_SERIES[("Plume", "vault_charged_fees_traced_usd")] = FULL_HISTORY_SERIES[("Plume", "vault_charged_fees_usd")]
+FIXTURE_APPENDS["Plume"] = (*FIXTURE_APPENDS["Plume"], "fixtures/r45i_plume_traced_fees.json")
+# The gas leg is fees_usd: Plume's revenue_usd is formed from it later in the build (REVENUE_FROM_FEES: the protocol
+# captures 100% of gas), after the totals are summed, so the total reads the same gas series directly
+REVENUE_TOTAL["Plume"] = ("fees_usd", "vault_charged_fees_traced_usd")
+REVENUE_SPLIT["Plume"] = {
+    **REVENUE_SPLIT["Plume"],
+    "round": "R45i lane REVD (" + _R45I_PL_DECIDED + "; was R45f: REVENUE waiting on the trace; R42b: REVENUE = gas)",
+    "revenue": {"metric": "revenue_total_usd", "primary": False,
+                "route": "GAS (on chain: explorer.plume.org stats txnsFee x that day's price) + the VAULT FEES of the "
+                         "vaults whose payout wallet is Plume's or Nest's (Plume's vault API api.nest.credit/v1/vaults/"
+                         "fees, by vault; the payout wallets traced on chain " + _R45F_PL_READ + ", "
+                         "config.PLUME_PAYOUT_TRACE, docs/r45f_lane_plume.md). The traced vault fees were 277,213.53 "
+                         "dollars in the 90 days to 2026-12-09. " + _R45I_PL_LEFT_OUT + ". SECONDARY: the vault leg "
+                         "rests on a wallet trace that no published label confirms"},
+    "holder_share": {"route": "holder revenue ÷ revenue = 0 ÷ (gas + the traced vault fees): 0% (a measured 0 over a "
+                              "positive revenue)"},
+    "other_recipients": "VAULT DEPOSITORS: the vault yield leg of FEES (DefiLlama's supply-side revenue = its fees). "
+                        "The vaults' own fees go to each vault's payout wallet: Plume's or Nest's for every vault but "
+                        "four, whose wallets are not yet traced and whose fees are out of revenue. Of the "
+                        "RewardDistributor's gas receipts 87.5% goes to the unlabelled EOA 0x07DC8589… and 12.5% is "
+                        "bridged to Ethereum",
+    "composition": "FEES is mostly vault yield paid to depositors; the vaults' own fees are about a tenth of it and gas "
+                   "about 0.2%. REVENUE is gas plus the traced vaults' fees, so it is mostly vault fees",
+}
+S13_SAME_DAYS["Plume"] = ("fees", "revenue", "holder_revenue")     # was R45f's (fees, holder_revenue): revenue is held
+_R45I_PL_AMBER = (
+    "RESTS ON AN ON-CHAIN WALLET TRACE, NO PUBLISHED LABEL (" + _R45I_PL_DECIDED + "): most of this revenue is the "
+    "vaults' fees paid to payout wallets traced on chain to Plume or Nest. Six of them are plain wallets that no "
+    "published label names (docs/r45f_lane_plume.md section 3). " + _R45I_PL_LEFT_OUT)
+CELL_QUALIFIERS = globals().get("CELL_QUALIFIERS") or {}
+for _m in ("revenue_total_usd", "revenue_total_usd_s13d", "vault_charged_fees_traced_usd"):
+    CELL_QUALIFIERS[("Plume", _m)] = _R45I_PL_AMBER
+for _q in OPEN_QUESTIONS:
+    if _q.get("project") == "Plume" and str(_q.get("topic", "")).startswith("PLUME'S OWN CUT OF VAULT FEES"):
+        _q["reason"] += (" R45i (Jake 2026-12-10): the traced vaults' fees are counted as revenue. The four untraced "
+                         "vaults' fees stay out until their first claim is traced (the daily read flags it)")
+
+
+R45I_MOVES_DECLARED["plume"] = _load_r45i_moves("plume")

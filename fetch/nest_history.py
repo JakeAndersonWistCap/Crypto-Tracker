@@ -219,9 +219,11 @@ def _fees_cfg() -> dict:
     return config.PLUME_VAULT_FEES
 
 
-def fee_days(payload, first: pd.Timestamp, last: pd.Timestamp, row_max: float) -> tuple[dict, dict, int]:
+def fee_days(payload, first: pd.Timestamp, last: pd.Timestamp, row_max: float,
+             keep=None) -> tuple[dict, dict, int]:
     """({"YYYY-MM-DD": total}, {"YYYY-MM-DD": why not}, vaults) for every UTC day first..last. A day is unknown when
-    any vault's row of it is not a number or is above row_max."""
+    any vault's row of it is not a number or is above row_max. With `keep` (R45i), only the vaults whose slug it
+    accepts are summed, and only their rows can make a day unknown."""
     data = payload.get("data") if isinstance(payload, dict) else None
     if not isinstance(data, list) or not data:
         raise ValueError("no `data` list in the payload")
@@ -231,6 +233,8 @@ def fee_days(payload, first: pd.Timestamp, last: pd.Timestamp, row_max: float) -
         if not isinstance(v, dict):
             raise ValueError(f"a vault entry that is not an object ({type(v).__name__})")
         slug = str(v.get("slug") or "?")
+        if keep is not None and not keep(slug):
+            continue
         for kind in FEE_TYPES:
             rows = v.get(kind)
             if rows is None:
@@ -256,9 +260,47 @@ def fee_days(payload, first: pd.Timestamp, last: pd.Timestamp, row_max: float) -
     return {d: tot.get(d, 0.0) for d in days if d not in bad}, {d: bad[d] for d in days if d in bad}, len(data)
 
 
-def vault_fee_rows(get=None, end: pd.Timestamp | None = None) -> tuple[pd.DataFrame, list[str]]:
+def payout_classes() -> dict:
+    """R45i: {vault slug: class} from config.PLUME_PAYOUT_TRACE ("plume": the payout wallet is Plume's or Nest's;
+    "untraced": nothing ties it to anyone yet). A vault the trace does not list is not in this dict."""
+    out = {}
+    for _addr, t in (getattr(config, "PLUME_PAYOUT_TRACE", {}) or {}).items():
+        for slug in t.get("vaults") or ():
+            out[str(slug)] = str(t.get("class") or "")
+    return out
+
+
+def payout_flags(payload) -> list[tuple]:
+    """R45i (Jake 2026-12-10: "re-check them when they're first paid"): [(slug, date, value, why)] for every vault whose
+    fees are left out of revenue and that has now recorded a fee claim, and for every vault the trace does not list.
+    Each is a Review Queue item: the vault's payout wallet is traced by hand, then the trace is updated."""
+    cls = payout_classes()
+    out = []
+    for v in (payload.get("data") if isinstance(payload, dict) else None) or ():
+        if not isinstance(v, dict):
+            continue
+        slug = str(v.get("slug") or "?")
+        if slug not in cls:
+            out.append((slug, None, None, "a vault the payout trace does not list: its fees are left out of revenue "
+                                          "until its payout wallet is traced (config.PLUME_PAYOUT_TRACE)"))
+            continue
+        if cls[slug] == "plume":
+            continue
+        claims = [x for x in (v.get("feesClaimed") or ()) if isinstance(x, dict)]
+        if claims:
+            first = min(claims, key=lambda x: str(x.get("date") or ""))
+            out.append((slug, str(first.get("date") or "")[:10] or None, first.get("value"),
+                        f"FIRST FEE CLAIM of a vault whose payout wallet is not yet traced ({len(claims)} claim(s)): "
+                        f"trace where the claim was paid, then update config.PLUME_PAYOUT_TRACE. Until then its fees "
+                        f"stay out of Plume's revenue"))
+    return out
+
+
+def vault_fee_rows(get=None, end: pd.Timestamp | None = None, flags: list | None = None) -> tuple[pd.DataFrame, list[str]]:
     """(the rows to store, the lines to print): one GET of /v1/vaults/fees, every complete UTC day from
-    PLUME_VAULT_FEES["from"] to the day before `end` (default today)."""
+    PLUME_VAULT_FEES["from"] to the day before `end` (default today). R45i: where PLUME_VAULT_FEES names a
+    "traced_metric", the same days are also stored summed over the vaults whose payout wallet is traced to Plume or Nest
+    (the revenue leg), and `flags`, when given, receives payout_flags of the same answer."""
     from .base import tidy
     cfg = _fees_cfg()
     name, metric = cfg["project"], cfg["metric"]
@@ -279,6 +321,23 @@ def vault_fee_rows(get=None, end: pd.Timestamp | None = None) -> tuple[pd.DataFr
     q = [v for d, v in vals.items() if d > lo]
     lines.append(f"Plume vault fees {name}/{metric}: the 90 days to {last.date()}: sum {sum(q):,.2f} over {len(q)} "
                  f"day(s)")
+    tm = cfg.get("traced_metric")
+    if tm:
+        cls = payout_classes()
+        tv, tbad, _n = fee_days(body, first, last, float(cfg["row_max_usd"]), keep=lambda s: cls.get(s) == "plume")
+        rows = pd.concat([rows, tidy(sorted(tv.items()), name, tm, cfg["traced_source"], int(cfg["tier"]))],
+                         ignore_index=True)
+        tq = [v for d, v in tv.items() if d > lo]
+        lines.append(f"Plume vault fees {name}/{tm}: the vaults whose payout wallet is Plume's or Nest's; the 90 days "
+                     f"to {last.date()}: sum {sum(tq):,.2f} over {len(tq)} day(s); left out (payout not traced): "
+                     f"{sum(q) - sum(tq):,.2f}")
+        for d, why in sorted(tbad.items()):
+            lines.append(f"NOT WRITTEN {name}/{tm} {d}: {why} (never 0, never carried)")
+        fl = payout_flags(body)
+        for slug, d, v, why in fl:
+            lines.append(f"REVIEW {name}/{tm} {slug}" + (f" {d}" if d else "") + f": {why}")
+        if flags is not None:
+            flags.extend(fl)
     return rows, lines
 
 
@@ -313,8 +372,9 @@ class NestVaultFees:
         name, metric, tier = cfg["project"], cfg["metric"], int(cfg["tier"])
         if name not in {p["name"] for p in projects}:
             return
+        flags: list = []
         try:
-            rows, lines = vault_fee_rows(self.get)
+            rows, lines = vault_fee_rows(self.get, flags=flags)
         except Exception as e:  # noqa: BLE001 — a failed source must not kill the run
             out.fail(self.SOURCE, name, f"{metric}: {type(e).__name__}: {str(e)[:240]} — NOTHING STORED", tier)
             out.gap(name, metric, reason=f"api.nest.credit /v1/vaults/fees read failed: {str(e)[:200]}",
@@ -324,3 +384,7 @@ class NestVaultFees:
             out.fail(self.SOURCE, name, "; ".join(lines)[:400], tier)
             return
         out.add(rows, self.SOURCE, name, "; ".join(lines)[:600], tier)
+        # R45i: an untraced vault's first fee claim (or a vault the trace does not list) goes to the Review Queue
+        for slug, d, v, why in flags:
+            out.review_item(name, cfg.get("traced_metric") or metric, "plume_payout_untraced_claim", "review",
+                            value=v, date=d, source=cfg["url"], tier=tier, basis=f"vault {slug}: {why}")
