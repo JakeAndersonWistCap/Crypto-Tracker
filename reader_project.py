@@ -748,7 +748,7 @@ def _project(ctx, wb, p: dict, level_only: list, unresolved: list) -> dict:
                      "months." if short["price"] else "")
     if not weekly:
         w, _u = _why_text(ctx.A.cell(CP, "REVENUE Q0 ($) — S13", name))
-        f["cn_rev"] = f"No revenue chart: no revenue line series yet ({w})."
+        f["cn_rev"] = f"No revenue line yet: {w}."
     elif short["rev"]:
         unit = "month" if cadence == "monthly" else "week"
         f["cn_rev"] = (f"Too few {unit}s to chart: {n_bars} {unit}{'s' if n_bars != 1 else ''} of the last 12 months "
@@ -1218,12 +1218,12 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
     chart_top, chart_rows, row_pt = r + 2, 14, 16
     for rr in range(chart_top, chart_top + chart_rows):
         height(rr, row_pt)
-    mid = chart_top + chart_rows // 2 - 1
+    mid = chart_top + 4                                   # between the top gridline and the middle one
     for k, key in enumerate(("price", "rev", "supply")):
         c1, c2 = CHART_BLOCKS[k]
-        ws.merge_cells(start_row=mid, start_column=c1 + 1, end_row=mid + 1, end_column=c2)
-        c = ws.cell(mid, c1 + 1, f(f"cn_{key}"))
-        c.font = T.font(10, color=T.CAVEAT)
+        ws.merge_cells(start_row=mid - 1, start_column=c1 + 1, end_row=mid + 1, end_column=c2)
+        c = ws.cell(mid - 1, c1 + 1, f(f"cn_{key}"))
+        c.font = T.font(9, color=T.CAVEAT)
         c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     _charts(ws, hws, series, sel, chart_top, chart_rows, row_pt)
     r = chart_top + chart_rows
@@ -1238,7 +1238,7 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
     _box(ws, r + 1, 2, r + N_NOTES, 15)
     for i in range(1, N_NOTES + 1):
         rr = r + i
-        height(rr, 32)
+        height(rr, 28)
         _put(ws, rr, 2, f(f"nl{i}"), T.font(9), merge_to=3,
              align=Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1))
         _put(ws, rr, 5, f(f"nv{i}"), T.font(10, bold=True), merge_to=6)
