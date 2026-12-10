@@ -60212,3 +60212,32 @@ def _load_r45i_moves(item: str) -> int:
 
 
 R45I_MOVES_DECLARED = {"hyperliquid": _load_r45i_moves("hyperliquid")}
+
+
+# =====================================================================================================================
+# R45i LANE DILD, ITEM 6 (Jake 2026-12-10): UNISWAP'S 2020 AIRDROP DISTRIBUTOR ON THE R15 ENDING-SCHEDULE RULE.
+# docs/r45i_lane_dild.md. Self-contained. Jake: "Yes: cap the distributor leg with the R15 ending-schedule rule, as
+# Ether.fi and Morpho. This narrows my P5-1C.B1 call: the claims stay in the 90-day figures as a one-off, but the yearly
+# figure can't exceed what's left to claim."
+# The leg is Uniswap's (e) stock, noncirculating_holding_tokens: the 2020 airdrop merkle distributor 0x090D4613… and the
+# four treasury vesting contracts, which hold 0 UNI (ONE_OFF_DILUTION_NOTES["Uniswap"]["rest_of_set"]), so its balance
+# is what is left to claim. It is a STOCK leg (fn None, build_workbook._ending_schedule_views): its release on a day is
+# its measured fall, and what the year ahead can hold is its balance on the day, because the distributor has no claim
+# deadline. Every annualised figure of (e) is then the 90-day figure, annualised, less the leg's annualised trailing
+# falls plus MIN(those falls, the balance): it never exceeds what is left to claim. The 90-day figures are unchanged.
+# P5-1C.B1 (Jake 2026-11-04, ONE_OFFS_IN_RATES) is NARROWED for this leg only: the claims stay in every 90-day figure as
+# a one-off (ONE_OFF_DILUTION_NOTES), but no "a year" figure can exceed what is left to claim. Lane DIL found no frozen
+# cell moves on the dumps: Q0 to 2026-10-13 holds 57,505 UNI of claims, 0.23M a year, under the 12.44M balance.
+# =====================================================================================================================
+R45I_UNI_DECIDED = "Jake 2026-12-10 (R45i item 6)"
+ENDING_SCHEDULES["Uniswap"] = {
+    "leg": "noncirculating_holding_tokens", "fn": None,
+    "end": "never (no claim deadline: the year ahead can hold the whole balance)",
+    "into": ("unlock_release_tokens", "unlock_release_vesting_tokens", "outflow_e_tokens", "outflow_e_usd"),
+    "decided": R45I_UNI_DECIDED}
+ONE_OFFS_IN_RATES["narrowed"] = (
+    R45I_UNI_DECIDED + ": Uniswap's 2020 airdrop claims stay in every 90-day figure as a one-off, but the yearly figure "
+    "of (e) cannot exceed what is left to claim (ENDING_SCHEDULES['Uniswap'], the R15 rule)")
+for _m in ("schedule_release_tokens", "schedule_release_usd", "schedule_forward_365_tokens"):
+    METRICS[_m]["only_projects"] = tuple(ENDING_SCHEDULES)
+R45I_MOVES_DECLARED["uniswap"] = _load_r45i_moves("uniswap")

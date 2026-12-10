@@ -5614,8 +5614,24 @@ def _ending_schedule_views(groups: dict) -> None:
             continue
         days = pd.DatetimeIndex(sorted(pd.to_datetime(leg["date"]).dt.normalize().unique()))
         fn = es["fn"]
-        rel = pd.Series([max(fn(d - pd.Timedelta(days=1)) - fn(d), 0.0) for d in days], index=days)
-        fwd = pd.Series([max(fn(d) - fn(d + pd.Timedelta(days=365)), 0.0) for d in days], index=days)
+        if fn is None:
+            # R45i item 6 (config.ENDING_SCHEDULES, a STOCK leg: Uniswap's 2020 airdrop distributor): no schedule but
+            # the leg's own stored balance. Its release on a day is its measured fall (a fall over k days spread over
+            # them, as _unlock_release_view does); what a year ahead can hold is the balance on the day (no deadline)
+            s = _daily(leg)
+            gap = s.index.to_series().diff().dt.days
+            per = {}
+            for d, fall, k in zip(s.index[1:], (s.shift(1) - s).iloc[1:], gap.iloc[1:]):
+                if k <= config.unlock_max_gap_days(es["leg"]):
+                    for j in range(int(k)):
+                        per[d - pd.Timedelta(days=j)] = max(float(fall), 0.0) / int(k)
+            rel = pd.Series(per, dtype=float).reindex(days)
+            rel = rel.dropna()
+            days = rel.index
+            fwd = s.reindex(days).clip(lower=0.0)
+        else:
+            rel = pd.Series([max(fn(d - pd.Timedelta(days=1)) - fn(d), 0.0) for d in days], index=days)
+            fwd = pd.Series([max(fn(d) - fn(d + pd.Timedelta(days=365)), 0.0) for d in days], index=days)
         src = f"derived:ending_schedule[{es['leg']}, ends {es['end']}]"
         for m, v in (("schedule_release_tokens", rel), ("schedule_forward_365_tokens", fwd)):
             groups[(name, m)] = _as_stored(pd.DataFrame({"date": days, "project": name, "metric": m,
