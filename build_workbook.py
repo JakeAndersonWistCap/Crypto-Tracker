@@ -17451,8 +17451,11 @@ def write_a1(ws, R: Refs, data_by_key: dict, months: list[str]):
         ("Staked tokens (locked_tokens)",
          lambda r, p: pull(R.D(r, config.CP_STAKE_METRIC.get(p["name"], "locked_tokens"), "now")), FMT_NUM, "pull",
          False, {"metric_fn": lambda n: config.CP_STAKE_METRIC.get(n, "locked_tokens")}),
+        # R45b 8d: a stock-of-stake ratio divides by our own view where circulating is the industry figure (the lock
+        # rate's rule, R44 A5: _circ_own_view) — Hyperliquid is the first A1 chain on the industry figure. Was: ÷ _circ
         ("Staking rate = staked inside circulating ÷ circulating",
-         lambda r, p: calc(f"({_cp_lock(R, r, p)})/({_circ(R, r, p)})"), FMT_PCT, "calc"),
+         lambda r, p: calc(f"({_cp_lock(R, r, p)})/({_circ_own_view(R, r, p, lambda r_, p_: _circ(R, r_, p_))})"),
+         FMT_PCT, "calc"),
         # THE SAME FLOAT AS A2 AND CP (item 1): circulating − the lock inside it (_ff_lock; the declared stake series
         # where CP reads one)
         (FREE_FLOAT_HEAD, lambda r, p: _free_float_missing(p) or calc(_free_float(R, r, p)), FMT_NUM, "calc", False,

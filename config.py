@@ -59608,3 +59608,68 @@ R45B_MOVES_DECLARED["8c"] = _load_r45b_moves("8c")
 # of its own and reuses the fill of "Total dilution, % of float", which is counted once. THE MOVES (one build of the
 # dumps): 11 Summary confidence cells, each a later step where declared before.
 R45B_MOVES_DECLARED["8a"] = _load_r45b_moves("8a")
+
+
+# =====================================================================================================================
+# ROUND 45b — LANE D, ITEM 8d (Jake 2026-12-10). docs/r45b_lane_d.md.
+# "Hyperliquid: end the exception. CoinGecko is no longer stale and the gap is one rule about two issuer wallets.
+# Circulating reads CoinGecko's figure like the other eight. The Foundation and Community Grants wallets stay off the free
+# float, so the free float doesn't move. Rewrite the market cap note to say what the cell does."
+# The exception's test (the industry figure provably stale) no longer holds: CoinGecko sat at 222.45M from 2026-05-27 to
+# late October, then moved to about 238M and has tracked since (237,661,044 on 2026-11-25, 237,577,640 on 2026-12-07,
+# 237,565,627 on 2026-12-09). What is left of the gap is the two issuer wallets CoinGecko leaves out
+# (config.HYPERLIQUID_RULE_REFERENCES, read 2026-11-25: the Foundation's stake 60,663,960 and Grants' 2,980,905).
+# Hyperliquid joins INDUSTRY_CIRCULATING["switched"] the way the R43 lane CS rule built the other eight: circulating and
+# market cap read CoinGecko's figure; our own view (circulating_supply_first_party) goes only into the free float, the net
+# supply change and the token-flow statement. The free float's components stay on our own view, and the part CoinGecko
+# already leaves out (our own view − CoinGecko, per day, never below 0) is taken off them first from the issuer component
+# (Grants' spot), then from the staked component (which holds the Foundation's and Grants' stakes). So the float is our own
+# view less the same components as before, and both wallets stay off it.
+# THE CHANGE OF MEASURING POINT IS A DECLARED HANDOVER, recorded as R43 lane CS recorded it: series_handover on
+# circulating_supply_used and market_cap_usd, the whole stored series restated on the new basis (one point, no seam). It
+# replaces the G11 B8 handover of 2026-10-21 (CoinGecko before 2026-09-30, our figure from it).
+# =====================================================================================================================
+_R45B_8D = "Jake 2026-12-10 R45b 8d"
+_R45B_8D_EXCEPTION_WAS = INDUSTRY_CIRCULATING["exceptions"].pop("Hyperliquid")
+INDUSTRY_CIRCULATING["switched"]["Hyperliquid"] = {
+    "ours": 300_343_896, "coingecko": 237_565_627, "coinmarketcap": 251e6, "read_on": "2026-12-09 (lane A-R, R45)",
+    "ours_extra": "the Hyper Foundation wallet 0xd57ecca4… (its stake, 60,663,960 on 2026-11-25) and the Community "
+                  "Grants wallet 0xa20fcfa0… (2,880,000 staked and 105,001 spot), which CoinGecko leaves out",
+    # the issuer component is Grants' spot (RULE_IN), the staked component holds both wallets' stakes
+    "outside_order": ("issuer", "lock", "held"),
+    "decided": _R45B_8D, "was": "an exception: " + _R45B_8D_EXCEPTION_WAS["why"]}
+INDUSTRY_SWITCHED = tuple(INDUSTRY_CIRCULATING["switched"])
+_s = CIRCULATING_ONCHAIN["Hyperliquid"]
+_s["own_view_metric"] = circulating_primary_metric("Hyperliquid")     # circulating_supply_first_party
+_s["own_view_was_ratios_use"] = _s.get("ratios_use")
+_s["ratios_use"] = "coingecko"
+_hs = PROJECT_BY_NAME["Hyperliquid"].setdefault("series_handover", {})
+_R45B_8D_HANDOVER_WAS = {m: _hs.get(m) for m in ("circulating_supply_used", "market_cap_usd")}
+_h = {"why": _R45B_8D + ": circulating is the industry figure (CoinGecko's), as for the other eight projects on the "
+             "rule (R43 lane CS, approved R44 A1); the exception of R44 ends. Our own view goes only into the free float, "
+             "the net supply change and the token-flow statement",
+      "composition_change": f"our own view ({_s['own_view_metric']}: "
+                            f"{INDUSTRY_CIRCULATING['switched']['Hyperliquid']['ours_extra']}) -> CoinGecko's "
+                            "circulating — the whole stored series restated on the new basis",
+      "declared": "2026-12-10", "replaces": "G11 B8 (2026-10-21): CoinGecko before 2026-09-30, our figure from it"}
+_hs["circulating_supply_used"] = dict(_h, ordered_points=(
+    f"derived:circulating_used[{_s['own_view_metric']}]", "derived:circulating_used[circulating_supply]"))
+_hs["market_cap_usd"] = dict(_h, ordered_points=(
+    f"derived:price_x_circulating[{_s['own_view_metric']}]", "derived:price_x_circulating[circulating_supply]"))
+
+# THE MARKET CAP NOTE (reader Summary market cap comment): what the cell now does. The build adds one sentence with the
+# figure in use and our own figure, each with its last day held (reader._mcap_basis_figures): no typed figure that ages.
+# WAS (R45 A4): "Market cap = price × Hyperliquid's own circulating supply: tokenDetails.circulatingSupply ..., less the
+# HyperEVM burn. The Hyper Foundation ... and Community Grants ... wallets are counted in ..."
+MCAP_BASIS_NOTE["Hyperliquid"] = (
+    "Market cap = price × CoinGecko's circulating supply, as for the other projects on the industry rule. CoinGecko "
+    "leaves out the Hyper Foundation wallet (0xd57e…de5d) and the Community Grants wallet (0xa20f…bdba), and both "
+    "stay off the free float, which is unchanged. Hyperliquid's own figure counts both wallets in, because their HYPE "
+    "is staked and earning. Our own figure is still the basis of the free float, the staking rate, the net supply "
+    "change and the token-flow statement. Until 2026-12-10 this cell read Hyperliquid's own figure. The whole stored "
+    "history now reads CoinGecko's figure, so the series has no seam.")
+
+# THE MOVES OF 8d (one build of the dumps): 77 cells, all Hyperliquid — circulating and market cap, every ratio that
+# divides by them, the Summary confidence (market cap turns GREEN: its overlap check against CoinGecko is gone with the
+# seam), and the trends whose series break moved. The free float does not move (99,462,451.62 on the dumps).
+R45B_MOVES_DECLARED["8d"] = _load_r45b_moves("8d")

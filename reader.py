@@ -1950,10 +1950,22 @@ def _mcap_basis_figures(A, name: str, symbol: str = "") -> str:
             return None, "", ""
         return float(v), str(d)[:10], src
     used, d_used, _ = latest("circulating_supply_used")
+    unit = f" {symbol}" if symbol else ""
+    import config                                          # noqa: PLC0415
+    own_m = config.own_view_metric(name)
+    if own_m:
+        # R45b 8d (Jake 2026-12-10): circulating is CoinGecko's figure (the industry rule); our own figure is the free
+        # float's basis. The sentence states both as stored, each with its last day held.
+        own, d_own, _ = latest(own_m)
+        if used is None or own is None:
+            return ""
+        gap = own - used
+        return (f"THIS BUILD: the figure in use is CoinGecko's, {used / 1e6:,.2f}M{unit} (last day held {d_used}). "
+                f"{name}'s own figure, which the free float starts from, is {own / 1e6:,.2f}M (last day held "
+                f"{d_own}), {abs(gap) / 1e6:,.2f}M ({abs(gap) / used:.1%}) {'higher' if gap > 0 else 'lower'}.")
     cg, d_cg, src = latest("circulating_supply")
     if used is None or cg is None or not src.startswith("coingecko"):
         return ""
-    unit = f" {symbol}" if symbol else ""
     gap = cg - used
     return (f"THIS BUILD: the figure in use is {used / 1e6:,.2f}M{unit} (last day held {d_used}). CoinGecko's circulating "
             f"figure as stored is {cg / 1e6:,.2f}M (last day held {d_cg}), {abs(gap) / 1e6:,.2f}M "
