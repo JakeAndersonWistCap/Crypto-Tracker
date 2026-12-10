@@ -66,15 +66,15 @@ def test_s13_labels_say_the_line_and_never_substitute():
     assert s == " · fees" and "SECONDARY" in note
     s, note = config.revenue_tier_label("Uniswap", bw.CP_HREV_LINE_HEAD)
     assert s == " · holder revenue" and "PRIMARY" in note
-    # R6.1: Sky is split (Block Analitica's P&L); Aave is the project not yet split
-    assert config.revenue_tier_label("Aave", bw.CP_REV_LINE_HEAD) is None
+    # R6.1: Sky is split (Block Analitica's P&L). R45b A5 (Jake 2026-12-10): Aave is split too, its revenue line is
+    # DefiLlama's, SECONDARY. Was: assert config.revenue_tier_label("Aave", bw.CP_REV_LINE_HEAD) is None
+    s, note = config.revenue_tier_label("Aave", bw.CP_REV_LINE_HEAD)
+    assert s == " · revenue" and "SECONDARY" in note
     s, note = config.revenue_tier_label("Sky", bw.CP_REV_LINE_HEAD)
     assert s == " · revenue" and "SSR" in note and "DSR" in note
-    # R39 E (approved): a project whose round has looked and not split reads World Mobile's pattern — "n/a — BLOCKED,
-    # clears by <review date>" with what is on file (Aave since R39). Was: Aave "not yet split ..."
-    t = config.not_yet_split_text("Aave")
-    assert t.startswith("n/a — BLOCKED, clears by 2027-01-31") and "not split" in t and "REVENUE_SPLIT" in t
-    assert t == config.NOT_YET_SPLIT_PENDING["Aave"] and reader.code_of(t) == "n/a"
+    # R45b A5 (Jake 2026-12-10): Aave's three lines are wired, so it has no pending text. Was (R39 E): Aave read
+    # "n/a — BLOCKED, clears by 2027-01-31 ..." from config.NOT_YET_SPLIT_PENDING["Aave"], reader code "n/a"
+    assert config.revenue_split("Aave") is not None and "Aave" not in config.NOT_YET_SPLIT_PENDING
     # a project whose round has not come still reads "not yet split", with its existing cell's line
     assert "Render" not in config.NOT_YET_SPLIT_PENDING and config.revenue_split("Render") is None
     t = config.not_yet_split_text("Render")
@@ -265,11 +265,10 @@ def test_gate_the_new_lines_are_on_cp_and_every_reader_tab(built):
     ws = built["rd"][reader.COMPARISON]
     heads, rows = _table(ws)
     c = heads["Revenue (S13), 90 days"]
-    aave = ws.cell(rows["Aave"], c)                     # R6.1: Sky is split; Aave is not yet
-    # R39 E (approved): Aave's cell reads the pending text's code ("n/a"), the BLOCKED text in its comment. Was: the
-    # code "not yet split" with the existing cell's line
-    assert aave.value == reader.code_of(config.NOT_YET_SPLIT_PENDING["Aave"]) == "n/a"
-    assert "BLOCKED, clears by 2027-01-31" in aave.comment.text and "REVENUE_SPLIT" in aave.comment.text
+    # R45b A5 (Jake 2026-12-10): Aave is split, so its cell reads DefiLlama's 90-day revenue, 14,611,583 on the dumps.
+    # Was (R39 E): the pending text's code "n/a", with "BLOCKED, clears by 2027-01-31" and "REVENUE_SPLIT" in its comment
+    v = built["RX"].value(ws.title, rows["Aave"], c)
+    assert isinstance(v, (int, float)) and abs(v - 14611583) < 1, v
 
 
 def test_gate_uniswap_three_lines_are_the_routed_series(built):

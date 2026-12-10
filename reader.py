@@ -75,7 +75,8 @@ CODES = {"n/a": "808080", "blocked": "C00000", "not wired": "C65911", "by design
          "not yet split": "806000",                 # PR1.S13: a project's three revenue lines before its own round
          "lumpy": "7030A0",                         # PR1B.10a: a change whose window is carried by a few days
          "not verified": "7F7F7F",                  # R17: no source can evidence the cell (config.NOT_VERIFIED) — grey
-         "history filling": "7F7F7F"}               # R20: only old history is missing, the series is read — grey
+         "history filling": "7F7F7F",               # R20: only old history is missing, the series is read — grey
+         "not declared": "808080"}                  # R45b 8b: a documented share config leaves empty — never 0
 FILL_NOT_VERIFIED = PatternFill("solid", fgColor="D9D9D9")
 NO_NEW_SUPPLY = "no new supply"            # P4-Q5a: A3's key where emissions + unlocks are a measured 0, burn above 0
 NO_NEW_SUPPLY_KEY = float("inf")           # ... which ranks it first (_rank_rows sorts the key high to low)
@@ -264,6 +265,8 @@ def code_of(text: str) -> str:
         return NO_EMISSIONS
     if t.startswith("not yet split"):
         return "not yet split"
+    if t.startswith("not declared"):                   # R45b 8b (Jake 2026-12-10): an undeclared share, never 0
+        return "not declared"
     if t.startswith("blocked") or "blocked —" in t or "cannot form" in t:
         return "blocked"
     if "not wired" in t or "unwired" in t or "route not filled" in t or "route pending" in t:
@@ -1071,7 +1074,8 @@ _DATA_NOW_DAYS, _DATA_M1_DAYS = "Now: days of the 30 the series covered", "Prior
 _DATA_LAG = "Q0: days after the last row (read lag; not covered, not annualised over)"
 
 
-def _thirty_day_change(sh: Sheet, ctx, row: int, col: Col, p: dict, metric: str, label: str) -> None:
+def _thirty_day_change(sh: Sheet, ctx, row: int, col: Col, p: dict, metric: str, label: str,
+                       lumpy: bool = False) -> None:
     """PR1.U1: a flow's latest 30 days against the 30 before, from the audit Data row. PR1.S1: each window is a rate over
     the days it covered (numerator and denominator over the same kind of days); the latest window may lack only the read
     lag (the days after the last row, the same for both windows' end), never a hole."""
@@ -1086,6 +1090,17 @@ def _thirty_day_change(sh: Sheet, ctx, row: int, col: Col, p: dict, metric: str,
         put_code(sh, row, col, "n/a", f"No complete pair of 30-day windows for {key}: latest {now!r} over {dn!r} of 30 "
                  f"days ({lag!r} day(s) of read lag allowed), prior {m1!r} over {dm!r} of 30 days (a missing day is "
                  f"never 0).\n\nWorking: audit file, Data {key}.")
+        return
+    # R45b 8c (Jake 2026-12-10: "apply the lumpy rule inside the 30-day revenue change"): config.LUMPY_SHARE, the same
+    # test the other growth columns use (build_workbook._lumpy_of on the Data tab's own 'now' and 'm1' windows). A pair
+    # of windows either of which is carried by a few days reads "lumpy", the change it would read in the note.
+    bw = getattr(ctx, "bw", None)
+    lum = bw._lumpy_of(name, [metric], ("now", "m1")) if lumpy and bw is not None else None
+    if lum:
+        would = (float(now) / float(dn)) / (float(m1) / float(dm)) - 1
+        put_code(sh, row, col, "lumpy", f"{lum[1]}\n\nThe latest 30 days against the prior 30, per covered day, would "
+                 f"read {would:+.1%} ({now:,.0f} over {dn:,.0f} days against {m1:,.0f} over {dm:,.0f} days).\n\n"
+                 f"Working: audit file, Data {key}.")
         return
     rn, rp = data.put(name, f"{label}30|now", float(now)), data.put(name, f"{label}30|prior", float(m1))
     cn, cp = data.put(name, f"{label}30|now_days", float(dn)), data.put(name, f"{label}30|prior_days", float(dm))
@@ -1859,8 +1874,9 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
         put_formula(sh, row, C["dil_tok"], f"={rd}*{rf}", d.fill,
                     f"{d.num:.2%} × free float {f.num:,.0f}." + (f"\n\n{oo}" if oo else "")
                     + f"\n\nWorking: {d.where}; {f.where}.")
-        nums += 1
-        greens += _green(d.fill)
+        # R45b 8a (Jake 2026-12-10: "'Total dilution, tokens a year' stops counting twice"): it has no source cell of
+        # its own and shows the fill of "Total dilution, % of float", which is counted above, so it is not counted
+        # again (was: nums += 1; greens += _green(d.fill))
     else:
         bad = d if d is None or d.num is None else f
         if bad is not None and bad.num is None and not str(bad.text or "").strip():
@@ -1934,10 +1950,22 @@ def _mcap_basis_figures(A, name: str, symbol: str = "") -> str:
             return None, "", ""
         return float(v), str(d)[:10], src
     used, d_used, _ = latest("circulating_supply_used")
+    unit = f" {symbol}" if symbol else ""
+    import config                                          # noqa: PLC0415
+    own_m = config.own_view_metric(name)
+    if own_m:
+        # R45b 8d (Jake 2026-12-10): circulating is CoinGecko's figure (the industry rule); our own figure is the free
+        # float's basis. The sentence states both as stored, each with its last day held.
+        own, d_own, _ = latest(own_m)
+        if used is None or own is None:
+            return ""
+        gap = own - used
+        return (f"THIS BUILD: the figure in use is CoinGecko's, {used / 1e6:,.2f}M{unit} (last day held {d_used}). "
+                f"{name}'s own figure, which the free float starts from, is {own / 1e6:,.2f}M (last day held "
+                f"{d_own}), {abs(gap) / 1e6:,.2f}M ({abs(gap) / used:.1%}) {'higher' if gap > 0 else 'lower'}.")
     cg, d_cg, src = latest("circulating_supply")
     if used is None or cg is None or not src.startswith("coingecko"):
         return ""
-    unit = f" {symbol}" if symbol else ""
     gap = cg - used
     return (f"THIS BUILD: the figure in use is {used / 1e6:,.2f}M{unit} (last day held {d_used}). CoinGecko's circulating "
             f"figure as stored is {cg / 1e6:,.2f}M (last day held {d_cg}), {abs(gap) / 1e6:,.2f}M "
@@ -3880,7 +3908,7 @@ def _write_business(sh: Sheet, ctx: Ctx) -> None:
             s = A.cell(CP_TAB, head, name)                # PR1.S13: the third line and the holder share, from CP
             cell = put_src(sh, data, row, C[k], p, s)
             ctx.record(s, BUSINESS, cell, name)
-        _thirty_day_change(sh, ctx, row, C["rev30"], p, _revenue_metric(config, name), "revenue")
+        _thirty_day_change(sh, ctx, row, C["rev30"], p, _revenue_metric(config, name), "revenue", lumpy=True)
         bm = config.a1_burn_metric(name)
         if bm in config.metrics_for_project(p):
             _thirty_day_change(sh, ctx, row, C["burn30"], p, bm, "burn")

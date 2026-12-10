@@ -59469,3 +59469,230 @@ CATEGORY_PAGES = {
         ],
     },
 }
+
+
+# =====================================================================================================================
+# ROUND 45 — LANE A-FIX, ITEM A5 (Jake 2026-12-09). docs/r45_lane_afix.md. Approved by Jake 2026-12-10 (R45b 1).
+# "The three revenue lines read n/a for Aave, Solana and Pyth, and not wired for World Mobile. Wire them from the
+# series those projects already hold." Each leg below reads a series the store already holds for the project. No new
+# reader and no new method. A leg with no series held keeps "metric": None and says why under "pending": its cell stays
+# a code, never 0 (build_workbook._revenue_line_cols). Every DefiLlama leg is SECONDARY (primary False).
+# =====================================================================================================================
+_R45A5 = "R45 A5 (Jake 2026-12-09)"
+REVENUE_SPLIT["Aave"] = {
+    "round": _R45A5,
+    "fees": {"metric": "fees_usd", "primary": False,
+             "route": "DefiLlama 'aave' dailyFees: the interest borrowers pay and the other fees its adapter counts, "
+                      "per UTC day. An aggregator's figure: SECONDARY"},
+    "revenue": {"metric": "revenue_usd", "primary": False,
+                "route": "DefiLlama 'aave' dailyRevenue: fees less what is paid to suppliers, the part the protocol "
+                         "keeps. An aggregator's figure: SECONDARY. Master's revenue cell reads the same series"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "the buy scan on chain: AAVE and aAAVE bought into the DAO's wallets from a swap venue "
+                                "(actual_buyback_tokens, fetch/aave_chain.py), revenue-funded, valued at the day's "
+                                "price. The buying has been paused since 19 Apr 2026, so the scanned days read a "
+                                "measured 0"},
+    "holder_share": {"route": "holder revenue ÷ revenue: the on-chain buy scan over DefiLlama's revenue, on the days "
+                              "both hold"},
+    "other_recipients": "suppliers: fees − revenue (the interest passed through). The DAO's treasury keeps the revenue "
+                        "that is not spent on buying AAVE",
+    "crosscheck": "DefiLlama's 'aave' dailyHoldersRevenue (holders_revenue_usd): $0 after 2026-06-24, stored beside "
+                  "the buy scan"}
+
+REVENUE_SPLIT["Solana"] = {
+    "round": _R45A5,
+    "fees": {"metric": "fees_usd", "primary": False,
+             "route": "DefiLlama 'solana' dailyFees: base fees plus priority fees paid by users, per UTC day. An "
+                      "aggregator's figure: SECONDARY"},
+    "revenue": {"metric": "revenue_usd", "primary": False,
+                "route": "DefiLlama 'solana' dailyRevenue: the burned half of the base fee. The leader's half of the "
+                         "base fee and all priority fees (since SIMD-0096) go to validators and are not revenue. An "
+                         "aggregator's figure: SECONDARY, not yet checked against the chain's own burn"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": False,
+                       "route": "THE SAME BURN: the burned base fee is destroyed by protocol rule, so all of the "
+                                "revenue reaches every holder as a smaller supply. Nothing is distributed and nothing "
+                                "is bought. It is formed from DefiLlama's revenue line: SECONDARY"},
+    "holder_share": {"route": "holder revenue ÷ revenue = the burn over itself: 1 BY DEFINITION. It restates the burn "
+                              "rule and measures nothing about a split"},
+    "other_recipients": "validators: the leader's half of the base fee, all priority fees and MEV tips (FEES − "
+                        "REVENUE). They are also paid by issuance",
+    "crosscheck": "DefiLlama's 'solana' dailyHoldersRevenue (holders_revenue_usd): the same burned fees"}
+
+REVENUE_SPLIT["Pyth"] = {
+    "round": _R45A5,
+    "fees": {"metric": "fees_usd", "primary": False,
+             "route": "DefiLlama's parent 'pyth' dailyFees: Pyth Pro subscriptions grossed up from Douro's transfers, "
+                      "plus Entropy and Core update fees. An aggregator's figure: SECONDARY"},
+    "revenue": {"metric": "revenue_usd", "primary": False,
+                "route": "DefiLlama's parent 'pyth' dailyRevenue: the DAO's share. Pyth Pro is Douro's transfers to "
+                         "the DAO grossed up at 60/40 by the adapter. It is NOT checked line by line against Douro's "
+                         "monthly reports, and LaaS is 90/10 where the adapter assumes 60/40. An aggregator's figure: "
+                         "SECONDARY"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "the Council's held buyback, credited where it is revenue-funded: the scan of the "
+                                "Council vault (fetch/pyth_chain.py), valued at the day's price. The series is held "
+                                "only from its first stored day, so a window it does not span reads a code, never 0"},
+    "holder_share": {"route": "holder revenue ÷ revenue: the held buyback over DefiLlama's revenue, on the days both "
+                              "hold. It reads a code until the holder line spans the window"},
+    "other_recipients": "Douro Labs and the data publishers: fees − revenue. The DAO's treasury keeps the revenue that "
+                        "is not spent on buying PYTH",
+    "crosscheck": "DefiLlama's 'pyth' dailyHoldersRevenue (holders_revenue_usd) is stored beside it. It is not the "
+                  "basis of the holder line"}
+
+# R45b lane D, item 1 (Jake 2026-12-10): "World Mobile: remove the fees leg. Chain gas isn't what customers pay World
+# Mobile, so fees, revenue and holder share read 'not built yet' with the reason. Keep its holder revenue line." A-FIX's
+# fees leg read own_chain_fees_usd (World Mobile Chain gas); it is removed here. Each of the three cells is a code with
+# its reason, never 0; the reader shows "not wired" as "not built yet".
+_R45A5_WM_NO_FEES = (
+    "n/a — NOT WIRED: no fee series is held for World Mobile. The one fee series stored is World Mobile Chain gas "
+    "(own_chain_fees_usd), and chain gas is not what World Mobile's customers pay the company. Jake 2026-12-10: the "
+    "fees line stays not built until a company figure is held")
+_R45A5_WM_NO_REVENUE = (
+    "n/a — NOT WIRED: no revenue series is held for World Mobile. The company publishes no revenue per day. "
+    "DefiLlama's world-mobile-token is World Mobile Chain gas, not the company's revenue, and it is not stored. "
+    "Wiring a revenue line needs a new source: Jake decides")
+_R45A5_WM_NO_SHARE = (
+    "n/a — NOT WIRED: the holder share needs the revenue line, and no revenue series is held for World Mobile. "
+    "The company publishes no revenue per day")
+REVENUE_SPLIT["World Mobile"] = {
+    "round": _R45A5 + "; fees leg removed R45b (Jake 2026-12-10)",
+    "fees": {"metric": None, "primary": False, "pending": _R45A5_WM_NO_FEES,
+             "route": "not wired: chain gas is not what customers pay World Mobile, and no company fee series is "
+                      "held"},
+    "revenue": {"metric": None, "primary": False, "pending": _R45A5_WM_NO_REVENUE,
+                "route": "not wired: no revenue series is held"},
+    "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
+                       "route": "the revenue-funded buyback: WMTX the buyback contract bought with a stablecoin on "
+                                "Base and BNB Chain, on the days both chains are read (fetch/wm_chain.py), then paid "
+                                "to stakers"},
+    "holder_share": {"route": "holder revenue ÷ revenue: not formed, no revenue series is held",
+                     "pending": _R45A5_WM_NO_SHARE},
+    "other_recipients": "not known: no revenue series is held",
+    "crosscheck": "none stored"}
+for _n in ("Aave", "Solana", "Pyth", "World Mobile"):
+    NOT_YET_SPLIT_PENDING.pop(_n, None)
+
+
+# =====================================================================================================================
+# ROUND 45b — LANE D, THE DATA DECISIONS (Jake 2026-12-10). docs/r45b_lane_d.md. Jake said yes to decisions 1 and 8a to
+# 8d, so each moves frozen cells that are declared here: one fixture per item (tests/fixtures/frozen_moves_r45b_<item>.json),
+# each loaded by this one loader where its item's code sits, in the order the items were built (1, 8b, 8c, 8a, 8d). A cell
+# two items move takes the later item's value as a later step under "then". Reasons read "Jake 2026-12-10 R45b <item>".
+# Item 1 (A5): lane A-FIX's wiring above (its commit 84cc3ef, declared there as 35 moves in frozen_moves_r45_afix.json),
+# with World Mobile's fees leg removed. Re-derived on one build of the dumps: 34 moves. World Mobile's reader fees cell no
+# longer moves; its audit fees cell moves to the "not wired" text instead of a number.
+# =====================================================================================================================
+def _load_r45b_moves(item: str) -> int:
+    """Declare the frozen cells R45b item `item` moves (tests/fixtures/frozen_moves_r45b_<item>.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45b_{item}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45B_MOVES_DECLARED = {"a5": _load_r45b_moves("a5")}
+
+
+# R45b 8b (Jake 2026-12-10): "an empty share never reads 0. Show 100% where the destination is burn, the config split
+# where it is split, and a grey dash with the reason otherwise. An undeclared share reads 'not declared'. Don't declare a
+# share for Hyperliquid." Built at the source of the 0 (build_workbook._share_of_buyback_burned and
+# _documented_share_burned: the A3 and A4 cells no longer pull an empty Config cell through INDEX, which reads 0); the
+# reader shows the audit cell (the code "not declared", reader.code_of). No share is declared for anyone: Hyperliquid's
+# burn_split stays as it was. THE MOVES (one build of the dumps): 44 cells on 19 projects.
+R45B_MOVES_DECLARED["8b"] = _load_r45b_moves("8b")
+
+
+# R45b 8c (Jake 2026-12-10): "apply the lumpy rule inside the 30-day revenue change". reader._thirty_day_change tests
+# config.LUMPY_SHARE (build_workbook._lumpy_of, on the Data tab's 'now' and 'm1' windows) for the revenue column, the same
+# test the other growth columns use: a window carried by two days or fewer reads "lumpy", the change it would read on
+# hover. THE MOVES (one build of the dumps): Pyth's cell (99.8% of its latest 30 days on 2026-10-05). Aethir's cell reads
+# n/a on the dumps (its prior window holds 20 of 30 days), so it does not move here; on a store with the full window the
+# same rule judges it.
+R45B_MOVES_DECLARED["8c"] = _load_r45b_moves("8c")
+
+
+# R45b 8a (Jake 2026-12-10): "the dilution cells and the A2 and A4 keys take the weaker band of their inputs, as the
+# payout cells do. 'Total dilution, tokens a year' stops counting twice." Built with build_workbook._weaker_input_band
+# (band_of_fn), each input passed through the project's metric alias:
+#   CP "DILUTION, % OF MARKET CAP": each outflow's $ series as the cell reads it (outflow_<c>_usd, since the burn and
+#     lag-matched where this build cut it) and market_cap_usd;
+#   CP "TOTAL DILUTION ... ÷ free float": each outflow's tokens (outflow_<c>_tokens) and free_float_tokens;
+#   A2 key: customer_revenue_usd and emissions_day_priced_usd; A4 key: the burn and the issuance it divides.
+# An input with no Data row or no band gives the cell no band (no GREEN is assumed). The reader's Summary copies each
+# source cell's fill, as before. reader._summary_row no longer counts "Total dilution, tokens a year": it has no source
+# of its own and reuses the fill of "Total dilution, % of float", which is counted once. THE MOVES (one build of the
+# dumps): 11 Summary confidence cells, each a later step where declared before.
+R45B_MOVES_DECLARED["8a"] = _load_r45b_moves("8a")
+
+
+# =====================================================================================================================
+# ROUND 45b — LANE D, ITEM 8d (Jake 2026-12-10). docs/r45b_lane_d.md.
+# "Hyperliquid: end the exception. CoinGecko is no longer stale and the gap is one rule about two issuer wallets.
+# Circulating reads CoinGecko's figure like the other eight. The Foundation and Community Grants wallets stay off the free
+# float, so the free float doesn't move. Rewrite the market cap note to say what the cell does."
+# The exception's test (the industry figure provably stale) no longer holds: CoinGecko sat at 222.45M from 2026-05-27 to
+# late October, then moved to about 238M and has tracked since (237,661,044 on 2026-11-25, 237,577,640 on 2026-12-07,
+# 237,565,627 on 2026-12-09). What is left of the gap is the two issuer wallets CoinGecko leaves out
+# (config.HYPERLIQUID_RULE_REFERENCES, read 2026-11-25: the Foundation's stake 60,663,960 and Grants' 2,980,905).
+# Hyperliquid joins INDUSTRY_CIRCULATING["switched"] the way the R43 lane CS rule built the other eight: circulating and
+# market cap read CoinGecko's figure; our own view (circulating_supply_first_party) goes only into the free float, the net
+# supply change and the token-flow statement. The free float's components stay on our own view, and the part CoinGecko
+# already leaves out (our own view − CoinGecko, per day, never below 0) is taken off them first from the issuer component
+# (Grants' spot), then from the staked component (which holds the Foundation's and Grants' stakes). So the float is our own
+# view less the same components as before, and both wallets stay off it.
+# THE CHANGE OF MEASURING POINT IS A DECLARED HANDOVER, recorded as R43 lane CS recorded it: series_handover on
+# circulating_supply_used and market_cap_usd, the whole stored series restated on the new basis (one point, no seam). It
+# replaces the G11 B8 handover of 2026-10-21 (CoinGecko before 2026-09-30, our figure from it).
+# =====================================================================================================================
+_R45B_8D = "Jake 2026-12-10 R45b 8d"
+_R45B_8D_EXCEPTION_WAS = INDUSTRY_CIRCULATING["exceptions"].pop("Hyperliquid")
+INDUSTRY_CIRCULATING["switched"]["Hyperliquid"] = {
+    "ours": 300_343_896, "coingecko": 237_565_627, "coinmarketcap": 251e6, "read_on": "2026-12-09 (lane A-R, R45)",
+    "ours_extra": "the Hyper Foundation wallet 0xd57ecca4… (its stake, 60,663,960 on 2026-11-25) and the Community "
+                  "Grants wallet 0xa20fcfa0… (2,880,000 staked and 105,001 spot), which CoinGecko leaves out",
+    # the issuer component is Grants' spot (RULE_IN), the staked component holds both wallets' stakes
+    "outside_order": ("issuer", "lock", "held"),
+    "decided": _R45B_8D, "was": "an exception: " + _R45B_8D_EXCEPTION_WAS["why"]}
+INDUSTRY_SWITCHED = tuple(INDUSTRY_CIRCULATING["switched"])
+_s = CIRCULATING_ONCHAIN["Hyperliquid"]
+_s["own_view_metric"] = circulating_primary_metric("Hyperliquid")     # circulating_supply_first_party
+_s["own_view_was_ratios_use"] = _s.get("ratios_use")
+_s["ratios_use"] = "coingecko"
+_hs = PROJECT_BY_NAME["Hyperliquid"].setdefault("series_handover", {})
+_R45B_8D_HANDOVER_WAS = {m: _hs.get(m) for m in ("circulating_supply_used", "market_cap_usd")}
+_h = {"why": _R45B_8D + ": circulating is the industry figure (CoinGecko's), as for the other eight projects on the "
+             "rule (R43 lane CS, approved R44 A1); the exception of R44 ends. Our own view goes only into the free float, "
+             "the net supply change and the token-flow statement",
+      "composition_change": f"our own view ({_s['own_view_metric']}: "
+                            f"{INDUSTRY_CIRCULATING['switched']['Hyperliquid']['ours_extra']}) -> CoinGecko's "
+                            "circulating — the whole stored series restated on the new basis",
+      "declared": "2026-12-10", "replaces": "G11 B8 (2026-10-21): CoinGecko before 2026-09-30, our figure from it"}
+_hs["circulating_supply_used"] = dict(_h, ordered_points=(
+    f"derived:circulating_used[{_s['own_view_metric']}]", "derived:circulating_used[circulating_supply]"))
+_hs["market_cap_usd"] = dict(_h, ordered_points=(
+    f"derived:price_x_circulating[{_s['own_view_metric']}]", "derived:price_x_circulating[circulating_supply]"))
+
+# THE MARKET CAP NOTE (reader Summary market cap comment): what the cell now does. The build adds one sentence with the
+# figure in use and our own figure, each with its last day held (reader._mcap_basis_figures): no typed figure that ages.
+# WAS (R45 A4): "Market cap = price × Hyperliquid's own circulating supply: tokenDetails.circulatingSupply ..., less the
+# HyperEVM burn. The Hyper Foundation ... and Community Grants ... wallets are counted in ..."
+MCAP_BASIS_NOTE["Hyperliquid"] = (
+    "Market cap = price × CoinGecko's circulating supply, as for the other projects on the industry rule. CoinGecko "
+    "leaves out the Hyper Foundation wallet (0xd57e…de5d) and the Community Grants wallet (0xa20f…bdba), and both "
+    "stay off the free float, which is unchanged. Hyperliquid's own figure counts both wallets in, because their HYPE "
+    "is staked and earning. Our own figure is still the basis of the free float, the staking rate, the net supply "
+    "change and the token-flow statement. Until 2026-12-10 this cell read Hyperliquid's own figure. The whole stored "
+    "history now reads CoinGecko's figure, so the series has no seam.")
+
+# THE MOVES OF 8d (one build of the dumps): 77 cells, all Hyperliquid — circulating and market cap, every ratio that
+# divides by them, the Summary confidence (market cap turns GREEN: its overlap check against CoinGecko is gone with the
+# seam), and the trends whose series break moved. The free float does not move (99,462,451.62 on the dumps).
+R45B_MOVES_DECLARED["8d"] = _load_r45b_moves("8d")

@@ -1,0 +1,248 @@
+{
+ "Aave": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "to": 102416016.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "to": 14611583.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "to": 102416016.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "to": 14611583.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Pyth": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "to": 2183507.25,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "to": "n/a — Data: no value in this window — COVERS 0 OF 30 DAYS — this series' history does not span the full window, so the figure is a 0-day total under a 30-day header, not a short 30 days",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "to": "BLOCKED — unequal coverage: holder revenue (holder_value_revenue_usd, q0) covers 0 days of a 90-day window — BLOCKED, clears by 2027-01-31 (review date): Pyth holder value has only the days fetch/pyth_chain.py's Council-vault scan has stored (from 2026-11-23); its earlier days and its $ credit by funding wait on Jake's holder-value decision (R39); revenue (revenue_usd, q0) covers 90 days of a 90-day window",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "to": 1321965.81,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "to": "blocked",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "to": 2183507.25,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "to": "blocked",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "to": 1321965.81,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Solana": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "to": 67322683.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "to": 7330969.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "to": 7330969.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "to": 7330969.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Fees (S13), 90 days": [
+   {
+    "to": 67322683.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "to": 7330969.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "to": 7330969.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "World Mobile": {
+  "audit|CP Comparability|FEES Q0 ($) — S13 line 1: all fees paid by users of the protocol": [
+   {
+    "to": "n/a — NOT WIRED: no fee series is held for World Mobile. The one fee series stored is World Mobile Chain gas (own_chain_fees_usd), and chain gas is not what World Mobile's customers pay the company. Jake 2026-12-10: the fees line stays not built until a company figure is held",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "to": "n/a — NOT WIRED: the holder share needs the revenue line, and no revenue series is held for World Mobile. The company publishes no revenue per day",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "to": "n/a — NOT WIRED: no revenue series is held for World Mobile. The company publishes no revenue per day. DefiLlama's world-mobile-token is World Mobile Chain gas, not the company's revenue, and it is not stored. Wiring a revenue line needs a new source: Jake decides",
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 1 (A5): the S13 lines for Aave, Solana and Pyth wired as lane A-FIX built them; World Mobile's fees leg removed (chain gas is not what customers pay World Mobile), its fees, revenue and holder share read not built yet with the reason, its holder revenue line kept",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

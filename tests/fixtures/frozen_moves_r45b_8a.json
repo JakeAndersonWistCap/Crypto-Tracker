@@ -1,0 +1,101 @@
+{
+ "Aave": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Aerodrome": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.166666667,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Aethir": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.333333333,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Chainlink": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.230769231,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Ethereum": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.75,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "GEODNET": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.615384615,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Hyperliquid": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.363636364,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Plume": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.615384615,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Sky": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.818181818,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Solana": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.8,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Uniswap": {
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.769230769,
+    "why": "Jake 2026-12-10 R45b 8a: the CP dilution cells (DILUTION, % OF MARKET CAP and TOTAL DILUTION ÷ free float) and the A2 and A4 keys take the weaker band of their inputs, as the payout cells do; Total dilution, tokens a year no longer counts a second time toward the confidence share",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

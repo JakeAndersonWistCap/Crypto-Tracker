@@ -1,0 +1,543 @@
+{
+ "Hyperliquid": {
+  "audit|A1 Infrastructure|NET ISSUANCE AFTER BURN, annualised % of circulating (+ is net inflation; fee-market burns included)": [
+   {
+    "to": -0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR HEADROOM (trading throughput) = M2/GDP ÷ NRR — valuation headroom, not a target": [
+   {
+    "to": 110.488748,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A1 Infrastructure|NRR ON TRADING THROUGHPUT — market cap ÷ trailing-365d DEX + perps volume (DefiLlama)": [
+   {
+    "to": 0.00642599373,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Actual buyback as % of supply (annualised) — RETIRED (burned + held) only": [
+   {
+    "to": 0.043396347,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|BUYBACK AS % OF SUPPLY (annualised, implied)": [
+   {
+    "to": 0.0439674018,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q1 (−3m window, split as at Q1)": [
+   {
+    "to": 0.046617169,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "to": 0.0873376173,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|CIRCULATING RETIREMENT RATE (tokens) = RETIRED buyback tokens (burned + held, annualised) ÷ circulating — primary": [
+   {
+    "to": 0.043396347,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating retirement rate ($) = RETIRED buyback $ (burned + held, annualised) ÷ market cap — alongside": [
+   {
+    "to": 0.0410352733,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Circulating supply": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Market cap ($)": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_actual_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "SERIES BREAK 2026-09-12 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_circ_retirement (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "SERIES BREAK 2026-09-12 · – · STEP CHANGE at Q0 · QoQ n/a",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "▼ · -71%/yr (4Q) · 0/2 improved · QoQ -5.7%",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|Circulating supply (used, tokens)": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|ISSUANCE − BURN, annualised % of circulating (signed; + is net inflation; the cell says 'burn only' where nothing is minted)": [
+   {
+    "to": -0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|Market cap ($)": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|PERMANENT BURN YIELD = burn as % of supply (annualised, tokens)": [
+   {
+    "to": 0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Burn rate (every burn, fee-market included — A1's basis, annualised) ÷ circulating": [
+   {
+    "to": 0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Circulating supply (tokens) — our convention, the figure in use": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": 0.135309733,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ circulating": [
+   {
+    "to": 0.0204147756,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "to": 0.100961889,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|ETF / ETP holdings ÷ circulating": [
+   {
+    "to": 0.0248478361,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Flow demand — buyback $ (every funding source, annualised) ÷ market cap": [
+   {
+    "to": 0.0410352733,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Free float ÷ circulating": [
+   {
+    "to": 0.447131346,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|HOLDER VALUE YIELD = revenue-funded $ retired + $ distributed + liquid bribes to voters (annualised) ÷ average market cap over the window — treasury- or emissions-funded buybacks are NOT credited (LITMUS A); fee-market burns are on A1 net issuance": [
+   {
+    "to": 0.0454236928,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Insider share of circulating = insider-held tokens counted inside circulating ÷ circulating": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Issuer, foundation and treasury holdings inside circulating (tokens) — off the free float (R20)": [
+   {
+    "to": 0.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Market cap ($)": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window": [
+   {
+    "to": -0.0898860406,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Retirement rate (RETIRED buyback tokens, burned + held, annualised) ÷ circulating": [
+   {
+    "to": 0.043396347,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Staked / locked inside circulating (tokens)": [
+   {
+    "to": 122983262.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "to": 0.121376665,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Treasury-company (DAT) holdings ÷ circulating": [
+   {
+    "to": 0.183383619,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_float (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "– · 4Q n/a · QoQ n/a — Q0 is part-held",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "▼ · -65%/yr (4Q) · 0/4 improved · QoQ -2.6%",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_nhy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "– · 4Q n/a · 1/4 improved · QoQ -5.6 pp",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Buyback % of supply (annualised, implied, split as at this window)": [
+   {
+    "to": 0.0439674018,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Circulating supply (used)": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Issuance − burn, annualised % of circulating — a component, NOT the net supply change": [
+   {
+    "to": -0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Market cap ($)": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "▼ · -71%/yr (4Q) · 0/2 improved · QoQ -5.7%",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Trend — master_circulating_supply_used (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "↓ · -10%/yr (4Q) · QoQ +0.0%",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "▲ · +332%/yr (4Q) · 3/4 improved · QoQ +23.6%",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|Master|Turnover = 30d volume ÷ market cap (x)": [
+   {
+    "to": 1.52859051,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Circulating supply": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Market cap": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|NRR headroom (throughput)": [
+   {
+    "to": 110.488748,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|NRR on trading throughput": [
+   {
+    "to": 0.00642599373,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Net issuance after burn, % a year": [
+   {
+    "to": -0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Total yield, non-stakers": [
+   {
+    "to": -0.0762640889,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Total yield, stakers": [
+   {
+    "to": -0.0533418942,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Circulating supply": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Holder value yield": [
+   {
+    "to": 0.0454236928,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 3 months ago": [
+   {
+    "to": 0.046617169,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "to": 0.0873376173,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback, % of supply a year": [
+   {
+    "to": 0.0439674018,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Market cap": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Quarter change: implied buyback": [
+   {
+    "to": -0.0568410142,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired, % of supply a year": [
+   {
+    "to": 0.043396347,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate ($), % of mkt cap": [
+   {
+    "to": 0.0410352733,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retirement rate, % of circulating": [
+   {
+    "to": 0.043396347,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Circulating supply": [
+   {
+    "to": 222445714.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Issuance − burn, % a year": [
+   {
+    "to": -0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Market cap": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Permanent burn yield": [
+   {
+    "to": 0.0451125761,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "to": 0.135309733,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Holder value yield": [
+   {
+    "to": 0.0454236928,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Net holder yield": [
+   {
+    "to": -0.0898860406,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Revenue ÷ market cap, a year": [
+   {
+    "to": 0.0413328056,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.454545455,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "to": 0.135309733,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Holder value yield": [
+   {
+    "to": 0.0454236928,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Market cap": [
+   {
+    "to": 18010674600.0,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Net holder yield": [
+   {
+    "to": -0.0898860406,
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|What changed": [
+   {
+    "to": "over 90D: Price +24% · Market cap +24% · Revenue +24% · Fees +15% · TVL +80% · ",
+    "why": "Jake 2026-12-10 R45b 8d: Hyperliquid's circulating exception ends; circulating and market cap read CoinGecko's figure like the other eight projects on the industry rule (a declared handover, the whole stored series restated); the free float stays on our own view and does not move",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

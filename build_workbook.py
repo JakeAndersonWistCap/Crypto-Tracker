@@ -10442,6 +10442,59 @@ def _burn_base_flag(p: dict) -> tuple[str, str] | None:
                            f"each day's $ ÷ that day's price (PR1B.3).")
 
 
+# R45b 8b (Jake 2026-12-10): "an empty share never reads 0. Show 100% where the destination is burn, the config split
+# where it is split, and a grey dash with the reason otherwise. An undeclared share reads 'not declared'." The 0 came
+# from an EMPTY Config cell pulled through INDEX (an empty cell evaluates to 0). The Config cells stay as they are (the
+# implied-burn formulas test them with ISNUMBER); these two columns no longer pull an empty one.
+NOT_DECLARED = "not declared"
+_DEST_NOT_BURNED = {
+    "hold": "the bought-back tokens are held, not burned",
+    "distribute": "the bought-back tokens are paid out to holders, not burned",
+}
+
+
+def _is_share(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _share_of_buyback_burned(R: "Refs", r, p: dict) -> str:
+    """A3 'Destination split (share burned)': 1 where the buyback destination is burn (the Config destination cell
+    reads 'burn'), the declared split where it is split, else a by-design text with the reason — never an empty 0."""
+    dest, name = p.get("buyback_destination"), p["name"]
+    if dest == "split":
+        if _is_share(p.get("destination_split")):
+            return pull(R.C(r, "Destination split (share burned, where destination = split)"))
+        return (f'="{NOT_DECLARED} — {name}\'s buyback destination is split, and no share burned is declared '
+                f'(config destination_split is empty)"')
+    if dest == "burn":
+        return (f'=IF({R.C(r, "Buyback destination")}="burn",1,"n/a — the buyback destination on Config is not burn")')
+    why = _DEST_NOT_BURNED.get(dest) or f"no buyback programme is declared for {name}"
+    return f'="n/a — not applicable: {why} (buyback destination: {dest or "n/a"}), so no share of a buyback is burned"'
+
+
+def _share_of_buyback_burned_note(p: dict) -> str:
+    dest = p.get("buyback_destination")
+    if dest == "burn":
+        return ("SHARE OF THE BUYBACK BURNED = 100%: the buyback destination is burn (config buyback_destination), so "
+                "every bought-back token is burned. R45b 8b (Jake 2026-12-10): the share follows the destination; an "
+                "empty Config split no longer reads 0.")
+    if dest == "split":
+        return ("SHARE OF THE BUYBACK BURNED: the declared split (config destination_split), the buyback destination "
+                "being split between burning and holding.")
+    return ""
+
+
+def _documented_share_burned(R: "Refs", r, p: dict) -> str:
+    """A4 'Documented share burned (config)': the declared burn_split.share_of_fees_burned, else 'not declared' with the
+    reason — never the 0 an empty Config cell reads through INDEX."""
+    bs = p.get("burn_split") or {}
+    if _is_share(bs.get("share_of_fees_burned")):
+        return pull(R.C(r, "Share of fees burned"))
+    why = ("no documented share of fees burned is on file (config burn_split.share_of_fees_burned is empty)" if bs
+           else "no burn split is on file (config burn_split), so no documented share of fees burned")
+    return f'="{NOT_DECLARED} — {p["name"]}: {why}. Unknown, not 0"'
+
+
 IMPLIED_ACTUAL_ON = {"buyback": "'Actual buyback Q0 ($) — observed' (A3)", "burn": "'GROSS BURN Q0 (tokens)' (A4)"}
 
 
@@ -12164,7 +12217,10 @@ def _a4_headline(R: Refs, burn, data_by_key: dict | None = None) -> list[tuple]:
                        else "gross_issuance_tokens"), FMT_TEXT, "text"),
         ("BURN ÷ ISSUANCE (x) — crossover, on the basis to the left",
          lambda r, p: _a4_crossover(R, r, p), FMT_X, "calc", True,
-         {"fmt_fn": burn_since_fmt, "note_fn": burn_since_note}),
+         {"fmt_fn": burn_since_fmt, "note_fn": burn_since_note,
+          # R45b 8a (Jake 2026-12-10): the key takes the weaker band of the two series it divides
+          "band_of_fn": lambda p: [burn_since(p, config.a4_burn_metric(p["name"])),
+                                   burn_since(p, config.crossover_issuance_metric(p["name"]))]}),
         # RIGHT BESIDE THE TWO FIGURES IT QUALIFIES. Empty where the window is full and the burn
         # is a stream; otherwise it says, with numbers, why the pair is not yet a rate.
         ("Q0 WINDOW CAVEAT — read before the yield and crossover",
@@ -14750,6 +14806,9 @@ def _weaker_input_band(c, name: str, inputs: list[str], data_by_key: dict) -> st
     c.fill = CONFIDENCE_FILL[band]
     each = ", ".join(f"{m} {st['confidence']}" for m, st in rows)
     head = f"{band} — the weaker band of the two series this ratio divides ({each})."
+    if len(rows) > 2:            # R45b 8a: a summed numerator (the dilution cells) — every series it reads is listed
+        head = (f"{band} — the weaker band of the two series this ratio divides, the numerator being the sum of "
+                f"{len(rows) - 1} series ({each}).")
     if band == "AMBER":
         head = "AMBER — a real number, qualified: " + head[len("AMBER — "):]
     whys = [f"{m}: {st['why_amber']}" for m, st in rows if st["confidence"] == band and band != "GREEN"
@@ -15388,6 +15447,9 @@ def _revenue_line_cols(R: Refs) -> list[tuple]:
             split = config.revenue_split(p["name"])
             if not split:
                 return config.not_yet_split_text(p["name"])
+            if not (split.get(role) or {}).get("metric"):
+                # R45 A5: a line with no series held stays a code with its reason, never 0 (World Mobile's revenue)
+                return (split.get(role) or {}).get("pending") or config.not_yet_split_text(p["name"])
             return pull(R.D(r, s13_metric(p["name"], role), "q0"))
         return build
 
@@ -15396,6 +15458,8 @@ def _revenue_line_cols(R: Refs) -> list[tuple]:
         if not split:
             return config.not_yet_split_text(p["name"])
         hv, rv = s13_metric(p["name"], "holder_revenue"), s13_metric(p["name"], "revenue")
+        if not hv or not rv:             # R45 A5: a share needs both lines; one with no series held is a code
+            return split["holder_share"].get("pending") or config.not_yet_split_text(p["name"])
         rv = lag_matched(p, rv)          # R5.3: the holder revenue stops at a declared publish lag (Pendle)
         hv, rv = s13_share_metrics(p["name"]) or (hv, rv)     # R13: both lines on one basis (Uniswap), never capped
         f = _coverage_guard(R, r, [("holder revenue", hv, "q0"), ("revenue", rv, "q0")],
@@ -15966,7 +16030,11 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
                       lambda r, p, c=c: ann(r, p, f"outflow_{c}_tokens"),
                       blank_fn=lambda p, c=c: not config.outflow_metrics(p["name"], c))
     # R12.1: the two cells carry the as-published flag (a number format) and its note where a category is declared
-    rates += [(*col, False, {"fmt_fn": as_published_flag, "note_fn": _total_dilution_note}) for col in both(
+    # R45b 8a (Jake 2026-12-10): the ÷ free float cell takes the weaker band of the series it reads — each outflow's
+    # tokens and the free float — as the payout cells do (band_of_fn)
+    rates += [(*col, False, {"fmt_fn": as_published_flag, "note_fn": _total_dilution_note, **(
+        {"band_of_fn": lambda p: ([f"outflow_{c}_tokens" for c in _cp_cats(p)] + [config.FREE_FLOAT_METRIC])
+         if _cp_cats(p) else None} if col[0].endswith("÷ free float") else {})}) for col in both(
         "TOTAL DILUTION = outflows a+b+c+d+e+f (annualised)",
         lambda p: [(f"outflow {c}", f"outflow_{c}_tokens", "q0") for c in _cp_cats(p)],
         lambda r, p: "+".join(ann(r, p, f"outflow_{c}_tokens") for c in _cp_cats(p)),
@@ -16163,6 +16231,14 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         return _coverage_guard(R, r, legs, f"IF(ISNUMBER({m_}),({dil})/{m_},{NA})",
                                same_span=None if hv_has(p) else False,
                                as_published=tuple(om(c) for c in as_published_cats(p) if c in cats))
+
+    def dil_mc_inputs(p):
+        """R45b 8a (Jake 2026-12-10): the series DILUTION, % OF MARKET CAP divides — each outflow's $ leg as dil_mc reads
+        it (since the burn, lag-matched) and the market cap — for its weaker band (_weaker_input_band)."""
+        cats = _cp_cats(p)
+        if not cats:
+            return None
+        return [burn_since(p, lag_matched(p, f"outflow_{c}_usd")) for c in cats] + ["market_cap_usd"]
 
     td_head = next(c[0] for c in rates if c[0].startswith("TOTAL DILUTION = outflows") and c[0].endswith("÷ free float"))
 
@@ -16561,9 +16637,10 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         ("Holder value RECORDED, NOT CREDITED (treasury / emissions-funded) ÷ average market cap over the window",
          hv_other, FMT_PCT, "calc"),
         ("Holder value funding by period (config HOLDER_VALUE)", lambda r, p: funding_text(p), FMT_TEXT, "text"),
+        # R45b 8a (Jake 2026-12-10): the weaker band of its inputs, as the payout cells (band_of_fn: dil_mc_inputs)
         (DILUTION_MC_HEAD, dil_mc, FMT_PCT, "calc", False, {"note_fn": lambda p: "\n\n".join(
             x for x in (one_off_dilution_note(p), lag_matched_note(p), as_published_note(p), hv_since_note(p)) if x),
-            "fmt_fn": lambda n: _hvy_since_fmt(n) or as_published_flag(n)}),
+            "fmt_fn": lambda n: _hvy_since_fmt(n) or as_published_flag(n), "band_of_fn": dil_mc_inputs}),
         (CP_NHY_HEAD, nhy, FMT_PCT, "calc", True, {"metric": "holder_value_revenue_usd", "note_fn": lambda p: "\n\n".join(
             x for x in (_holder_value_note(p), one_off_dilution_note(p), lag_matched_note(p), as_published_note(p),
                         hv_since_note(p)) if x), "fmt_fn": lambda n: _hvy_since_fmt(n) or as_published_flag(n)}),
@@ -16995,7 +17072,7 @@ def write_a4(ws, R: Refs, data_by_key: dict):
         ("Burn status", lambda r, p: pull(R.C(r, "Burn status")), FMT_TEXT, "pull", False, {"status_fill": "burn_split"}),
         ("Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split."
          "fee_base_metric), else of fees; the cell names its base",
-         lambda r, p: pull(R.C(r, "Share of fees burned")), FMT_PCT, "pull", False,
+         lambda r, p: _documented_share_burned(R, r, p), FMT_PCT, "pull", False,
          {"gate": "burn_split", "flag_fn": _burn_base_flag}),
         _fees_q0_col(R),
         ("Price — 90d average ($)", lambda r, p: pull(price(r)), FMT_USD4, "pull", False, {"metric": "price_usd"}),
@@ -17130,7 +17207,9 @@ def write_a3(ws, R: Refs, data_by_key: dict):
         ("Buyback status", lambda r, p: pull(R.C(r, "Buyback status")), FMT_TEXT, "pull", False, {"status_fill": "fee_split"}),
         ("Programmed? (contract-enforced vs revisable by governance)", lambda r, p: pull(R.C(r, "Programmed (contract-enforced)")), FMT_TEXT, "pull"),
         ("Buyback destination", lambda r, p: pull(R.C(r, "Buyback destination")), FMT_TEXT, "pull"),
-        ("Destination split (share burned)", lambda r, p: pull(R.C(r, "Destination split (share burned, where destination = split)")), FMT_PCT, "pull"),
+        # R45b 8b (Jake 2026-12-10): an empty share never reads 0 (was: the empty Config cell pulled through INDEX)
+        ("Destination split (share burned)", lambda r, p: _share_of_buyback_burned(R, r, p), FMT_PCT, "pull", False,
+         {"note_fn": _share_of_buyback_burned_note}),
         ("Share applied to this window (not necessarily today's)", lambda r, p: no_buy(p) or pull(share(r)), FMT_PCT, "pull", False, {"gate_window": "q0"}),
         ("Status of that window's split", lambda r, p: pull(st(r)), FMT_TEXT, "pull", False, {"gate_window": "q0"}),
         ("Current documented share (may differ from the window above)", lambda r, p: no_buy(p) or pull(R.C(r, "Share of revenue to buyback")), FMT_PCT, "pull"),
@@ -17372,8 +17451,11 @@ def write_a1(ws, R: Refs, data_by_key: dict, months: list[str]):
         ("Staked tokens (locked_tokens)",
          lambda r, p: pull(R.D(r, config.CP_STAKE_METRIC.get(p["name"], "locked_tokens"), "now")), FMT_NUM, "pull",
          False, {"metric_fn": lambda n: config.CP_STAKE_METRIC.get(n, "locked_tokens")}),
+        # R45b 8d: a stock-of-stake ratio divides by our own view where circulating is the industry figure (the lock
+        # rate's rule, R44 A5: _circ_own_view) — Hyperliquid is the first A1 chain on the industry figure. Was: ÷ _circ
         ("Staking rate = staked inside circulating ÷ circulating",
-         lambda r, p: calc(f"({_cp_lock(R, r, p)})/({_circ(R, r, p)})"), FMT_PCT, "calc"),
+         lambda r, p: calc(f"({_cp_lock(R, r, p)})/({_circ_own_view(R, r, p, lambda r_, p_: _circ(R, r_, p_))})"),
+         FMT_PCT, "calc"),
         # THE SAME FLOAT AS A2 AND CP (item 1): circulating − the lock inside it (_ff_lock; the declared stake series
         # where CP reads one)
         (FREE_FLOAT_HEAD, lambda r, p: _free_float_missing(p) or calc(_free_float(R, r, p)), FMT_NUM, "calc", False,
@@ -17475,8 +17557,11 @@ def write_a2(ws, R: Refs, data_by_key: dict, months: list[str]):
                                       f"{_flow_rate(R, r, 'customer_revenue_usd', 'q0')}/{_flow_rate(R, r, 'emissions_tokens', 'q0')}"), FMT_USD4, "calc", True),
         # PR1B.3 (lead 2026-11-09): the key's emissions $ is the Emissions Q0 $ column's series (each day's emissions x
         # that day's price) — was the window's tokens x the 90-day average price; one emissions $ figure on the tab
+        # R45b 8a (Jake 2026-12-10): the key takes the weaker band of the two series it divides (band_of_fn)
         (A2_KEY_HEAD, lambda r, p: _a2_no_emissions(R, r) if config.a2_no_emissions(p["name"]) else "" if config.zero_new_supply(p["name"]) else _rev_emissions_value_day(R, r), FMT_X, "calc", True,
-         {"note_fn": lambda p: day_price_note(p["name"], "emissions_day_priced_usd")}),
+         {"note_fn": lambda p: day_price_note(p["name"], "emissions_day_priced_usd"),
+          "band_of_fn": lambda p: None if config.a2_no_emissions(p["name"]) or config.zero_new_supply(p["name"])
+          else ["customer_revenue_usd", "emissions_day_priced_usd"]}),
         ("Supplier earnings from emissions ($, each day's emissions × that day's price)",
          lambda r, p: _day_priced_cell(R, r, "emissions_tokens", "emissions_day_priced_usd"), FMT_USD, "calc"),
         ("Supplier earnings from customers ($)", lambda r, p: pull(rev(r)), FMT_USD, "pull"),

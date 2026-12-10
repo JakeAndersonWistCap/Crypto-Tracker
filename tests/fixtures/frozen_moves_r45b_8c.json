@@ -1,0 +1,11 @@
+{
+ "Pyth": {
+  "reader|Business|Revenue change, 30d vs prior 30d": [
+   {
+    "to": "lumpy",
+    "why": "Jake 2026-12-10 R45b 8c: the lumpy rule (config.LUMPY_SHARE) inside the 30-day revenue change: a window carried by two days or fewer reads lumpy, the change it would read on hover",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}
