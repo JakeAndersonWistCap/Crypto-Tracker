@@ -197,3 +197,130 @@ def deposits_backfill(store, project: dict, run: bool = True, get=None, end: pd.
     if len(refused) > 5:
         lines.append(f"REFUSED {name}/{metric}: {len(refused) - 5} more day(s)")
     return lines
+
+
+# =====================================================================================================================
+# R45f lane PLUME (Jake 2026-12-10, item 2): THE FEES THE VAULTS CHARGE, per UTC day — vault_charged_fees_usd.
+# Plume's own vault API, GET /v1/vaults/fees (keyless, robots checked), answers {"data": [{"slug", "managementFee",
+# "performanceFee", "redemptionFee", "instantRedemptionFee", "depositFee", "feesClaimed"}]}, each a list of {"date":
+# "YYYY-MM-DD", "value": <usd>}: the vault's accruals per UTC day from its first. The series is the sum over every vault
+# and the five CHARGE types of a day's rows. feesClaimed is a payout of what accrued and is never added. One read
+# answers the whole history, so the daily tier re-reads it all (config.FULL_HISTORY_SERIES) and the store follows the
+# source. NEVER A GUESS: a row that is not a number, or one vault-day above config.PLUME_VAULT_FEES["row_max_usd"],
+# makes its day unknown (not written). A day before config.PLUME_VAULT_FEES["from"] is not written. Inside the span a
+# day with no row is a MEASURED 0: the API is the accountants' accrual log (an accountant accrues only at a rate update,
+# and every update day that accrued holds a row, checked on chain in docs/r45f_lane_plume.md), and a redemption fee is
+# a row on the day it is charged.
+# =====================================================================================================================
+FEE_TYPES = ("managementFee", "performanceFee", "redemptionFee", "instantRedemptionFee", "depositFee")
+
+
+def _fees_cfg() -> dict:
+    return config.PLUME_VAULT_FEES
+
+
+def fee_days(payload, first: pd.Timestamp, last: pd.Timestamp, row_max: float) -> tuple[dict, dict, int]:
+    """({"YYYY-MM-DD": total}, {"YYYY-MM-DD": why not}, vaults) for every UTC day first..last. A day is unknown when
+    any vault's row of it is not a number or is above row_max."""
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(data, list) or not data:
+        raise ValueError("no `data` list in the payload")
+    tot: dict = {}
+    bad: dict = {}
+    for v in data:
+        if not isinstance(v, dict):
+            raise ValueError(f"a vault entry that is not an object ({type(v).__name__})")
+        slug = str(v.get("slug") or "?")
+        for kind in FEE_TYPES:
+            rows = v.get(kind)
+            if rows is None:
+                continue
+            if not isinstance(rows, list):
+                raise ValueError(f"vault {slug}: `{kind}` is not a list")
+            for x in rows:
+                d = str((x or {}).get("date") or "")[:10]
+                try:
+                    d = str(pd.Timestamp(d).date())
+                except (ValueError, TypeError):
+                    raise ValueError(f"vault {slug}: a {kind} row with no date ({x!r})") from None
+                val = (x or {}).get("value")
+                ok = isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val) and val >= 0
+                if not ok:
+                    bad[d] = f"{slug} {kind} is not a number ({val!r})"
+                    continue
+                if val > row_max:
+                    bad[d] = f"{slug} {kind} {val:,.2f} is above the declared bound {row_max:,.0f} for one vault-day"
+                    continue
+                tot[d] = tot.get(d, 0.0) + float(val)
+    days = [str(d.date()) for d in pd.date_range(first, last)] if first <= last else []
+    return {d: tot.get(d, 0.0) for d in days if d not in bad}, {d: bad[d] for d in days if d in bad}, len(data)
+
+
+def vault_fee_rows(get=None, end: pd.Timestamp | None = None) -> tuple[pd.DataFrame, list[str]]:
+    """(the rows to store, the lines to print): one GET of /v1/vaults/fees, every complete UTC day from
+    PLUME_VAULT_FEES["from"] to the day before `end` (default today)."""
+    from .base import tidy
+    cfg = _fees_cfg()
+    name, metric = cfg["project"], cfg["metric"]
+    ok, how = robots_ok(cfg["url"])
+    if not ok:
+        return (pd.DataFrame(columns=LONG_COLUMNS),
+                [f"NOT READ {name}/{metric}: robots.txt disallows {cfg['url']} — {how}"])
+    end = (end or today()).normalize()
+    first, last = pd.Timestamp(cfg["from"]), end - pd.Timedelta(days=1)
+    body = (get or _get)(cfg["url"])
+    vals, bad, nv = fee_days(body, first, last, float(cfg["row_max_usd"]))
+    rows = tidy(sorted(vals.items()), name, metric, cfg["source"], int(cfg["tier"]))
+    lines = [f"Plume vault fees {name}/{metric}: {nv} vault(s); {len(vals)} day(s) {first.date()}..{last.date()}, "
+             f"sum {sum(vals.values()):,.2f}: the five charge types per UTC day, {cfg['url']}"]
+    for d, why in sorted(bad.items()):
+        lines.append(f"NOT WRITTEN {name}/{metric} {d}: {why} (never 0, never carried)")
+    lo = str((last - pd.Timedelta(days=90)).date())
+    q = [v for d, v in vals.items() if d > lo]
+    lines.append(f"Plume vault fees {name}/{metric}: the 90 days to {last.date()}: sum {sum(q):,.2f} over {len(q)} "
+                 f"day(s)")
+    return rows, lines
+
+
+def fees_backfill(store, project: dict, run: bool = True, get=None, end: pd.Timestamp | None = None) -> list[str]:
+    """archive_backfill.py's Plume vault-fees pass: the lines to print. run=False is the PLAN (the store only). run=True
+    reads the history once and writes every complete day, following the source, as the daily tier does."""
+    cfg = _fees_cfg()
+    name, metric = project["name"], cfg["metric"]
+    held = store.conn.execute("SELECT COUNT(*), MIN(date), MAX(date) FROM metrics WHERE project=? AND metric=?",
+                              (name, metric)).fetchone()
+    lines = [f"Plume vault fees {name}/{metric}: {held[0]} day(s) stored ({held[1]}..{held[2]})"]
+    if not run:
+        return lines
+    try:
+        rows, more = vault_fee_rows(get, end)
+    except Exception as e:  # noqa: BLE001
+        return lines + [f"NOT READ {name}/{metric}: {str(e)[:240]} (nothing written; re-run to retry)"]
+    lines += more
+    n = store.upsert(rows) if not rows.empty else 0
+    return lines + [f"Plume vault fees {name}/{metric}: {n} row(s) written, source {cfg['source']}"]
+
+
+class NestVaultFees:
+    """The daily tier (fetch.TIER_ORDER `nest_fees`): the whole history every run, so a restated day is followed."""
+    SOURCE = "nest_fees"
+
+    def __init__(self, get=None, **_ignored):
+        self.get = get
+
+    def run(self, projects: list[dict], window_days, out):
+        cfg = _fees_cfg()
+        name, metric, tier = cfg["project"], cfg["metric"], int(cfg["tier"])
+        if name not in {p["name"] for p in projects}:
+            return
+        try:
+            rows, lines = vault_fee_rows(self.get)
+        except Exception as e:  # noqa: BLE001 — a failed source must not kill the run
+            out.fail(self.SOURCE, name, f"{metric}: {type(e).__name__}: {str(e)[:240]} — NOTHING STORED", tier)
+            out.gap(name, metric, reason=f"api.nest.credit /v1/vaults/fees read failed: {str(e)[:200]}",
+                    tiers_attempted=str(tier), suggestion="Re-run; one GET answers the whole history.")
+            return
+        if rows.empty:
+            out.fail(self.SOURCE, name, "; ".join(lines)[:400], tier)
+            return
+        out.add(rows, self.SOURCE, name, "; ".join(lines)[:600], tier)

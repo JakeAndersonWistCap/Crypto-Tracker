@@ -2348,6 +2348,12 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         if fdv and ann["rev"]["value"]:
             put_formula(sh, row, N["fdv_rev"], f"={fL}{row}/{rL}{row}", None, "FDV ÷ revenue (annualised), both on "
                         "this row.\n\nWorking: computed here from this row's FDV and Revenue (annualised).")
+        elif fdv and ann["rev"]["src"] is not None and ann["rev"]["src"].num is None and ann["rev"]["src"].text:
+            # R45f (Jake 2026-12-10): a revenue line that reads a code gives the ratio the same code and its reason
+            rs = ann["rev"]["src"]
+            put_code(sh, row, N["fdv_rev"], code_of(rs.text), "No ratio, because revenue (annualised) holds no "
+                     f"number on this row. {plain(rs.text)}\n\nWorking: computed here from this row's FDV and Revenue "
+                     f"(annualised), {rs.where}.")
         else:
             put_code(sh, row, N["fdv_rev"], "n/a", "No ratio: " + ("revenue (annualised) holds no number above zero"
                      if fdv else "FDV holds no number") + " on this row.\n\nWorking: computed here from this row's "

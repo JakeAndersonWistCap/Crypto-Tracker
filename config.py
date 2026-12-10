@@ -59896,3 +59896,198 @@ def _load_r45f_seam_moves() -> int:
 
 
 R45F_SEAM_MOVES_DECLARED = _load_r45f_seam_moves()
+
+# =====================================================================================================================
+# R45f LANE PLUME — PLUME'S VAULT FEES (Jake 2026-12-10, item 2). docs/r45f_lane_plume.md; laptop block
+# docs/r45f_laptop_block_plume.md. Self-contained: every name below starts _R45F_PL or is a new key.
+# Jake: "count the ~$277k over 90 days as fees, by my rule that Plume's fees are the chain plus the vaults. For revenue,
+# trace the payout wallets on chain ... If they're Plume's or Nest's, it's revenue. If they're outside managers or
+# curators, it's a cost of delivery. Until traced, revenue reads 'waiting on data' with the reason."
+# (1) FEES. A third leg on Plume's fees line: vault_charged_fees_usd, the fees the Nest vaults charge (management,
+#     performance, redemption, instant redemption, deposit), accrued per UTC day, summed over every vault Plume's vault
+#     API lists (api.nest.credit/v1/vaults/fees; fetch/nest_history.py: the daily tier nest_fees and the backfill pass
+#     archive_backfill.py --vault-fees-only). WHY THE API AND NOT THE ACCOUNTANTS: the accountants hold management and
+#     performance fees only (getAccountantState's fees owed, FeesClaimed per claim); redemption fees are charged by the
+#     NestVault contracts and are in neither. The API gives all five per vault per day for the whole span in one GET.
+#     CHECKED ON CHAIN (rpc.plume.org, 2026-12-10): for every vault that has claimed, the API's accrued management +
+#     performance fees equal the accountant's FeesClaimed sum plus its fees owed now, to the cent (nOPAL 238,491.62,
+#     nALPHA 26,267.21, nPRIME 6,110.79), and the API's feesClaimed rows equal the FeesClaimed events, date and amount.
+#     Two rows record on-chain accruals that were later cleared without a claim: nTBILL's 28,345,500 on 2026-06-12 (the
+#     accountant's fees owed jumped to 28,345,511.67 between 06-12 and 06-13, read at archive blocks 74,248,261 and
+#     74,466,949) and nREAH2's last 2,908.55 (fees owed 2,908.55 at block 106,500,000, cleared at block 110,119,635).
+#     The first is refused by the row bound below, so 2026-06-12 is not a stored day. The second is a fee the vault
+#     charged and then waived; it is counted as accrued, which is the measure.
+#     THE SPAN starts 2026-06-03, the first day the accountants accrue: the management fee rate is 0 and fees owed 0
+#     at the first block of 06-01 and of 06-03 (archive reads of nOPAL, nALPHA and nTBILL), and nALPHA accrues 66.879 on
+#     06-03. Before it the series is not written (unknown, not 0), though the API holds a few redemption rows from
+#     2026-05-14. DAY BY DAY the API equals the chain: fees owed at the next day's first block less fees owed at the
+#     day's first block plus that day's claims equals the API's management + performance rows of the day, including
+#     days with no row, which accrue 0 on chain (18 days of nOPAL, nALPHA and nPRIME, docs/r45f_lane_plume.md).
+#     90 days to 2026-12-09: 277,448.82 (management 173,895.41, performance 37,832.55, redemption 56,288.21, instant
+#     redemption 9,432.44, deposit 0.21); nOPAL 194,000.39 (70%), FACTOR 41,436.96, nALPHA 17,191.38, nREAH2 13,011.95.
+# (2) THE DUMPS. Plume's frozen dump (as of 2026-12-07) holds no row of the new series. Its rows 2026-06-03..2026-12-06
+#     are appended (fixtures/r45f_plume_vault_fees.json, lane BO's append format, cut to the dump's range: the complete
+#     days at its as-of), read from the same API on 2026-12-10 by the same code (fetch/nest_history.vault_fee_rows), as
+#     R44 OT4's append was read from othub. Without them the fees line, which holds a day only where every leg does,
+#     would be empty on the dumps. Jake's store fills the same days from the laptop block's backfill.
+# (3) REVENUE. Every payout wallet was traced on chain (docs/r45f_lane_plume.md section 3, each fact with its source and
+#     block). PLUME'S OR NEST'S: Plume's Owner Multisig 0xa08a0dc4…a982 (named in Plume's docs); the Nest operator
+#     0xc28e1cdf…716e (DEFAULT_ADMIN_ROLE on both of Plume's vault timelocks); the nTEST Safe 0x1d73129a…7715; and the six
+#     payout wallets that have been paid (nOPAL, nALPHA, nTBILL, nPRIME, FACTOR, nREAH2): their claims are pushed by the
+#     Safe 0x4371e7ec…7eb7, which the deployer of Plume's Owner Multisig created; their gas comes from one wallet whose
+#     first funder is in Merkl's own "plume" creator group; their money is held or moved into Nest's own contracts. No
+#     outside manager or curator address appears. NOT YET TRACED: the payout wallets of nBASIS, nCREDIT, nONRE, nREAH1
+#     (and nUSDGO+, whose accountant is not on Plume): none has ever sent or received a transaction on Plume or
+#     Ethereum, so nothing ties them to anyone. Their fees were 235.29 of the 277,448.82 in the 90 days to 2026-12-09.
+#     So the REVENUE line reads "waiting on data" with the reason (Jake: never a partial sum, never 0), and so does the
+#     holder share, which needs it. Holder revenue stays the declared measured 0: nothing reaches PLUME holders.
+# =====================================================================================================================
+_R45F_PL_DECIDED = "Jake 2026-12-10 R45f Plume vault fees"
+_R45F_PL_READ = "2026-12-10"
+PLUME_VAULT_FEES = {
+    "project": "Plume", "metric": "vault_charged_fees_usd",
+    "url": "https://api.nest.credit/v1/vaults/fees",
+    "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+    "from": "2026-06-03",                 # the first accrual day on chain (management fee rate 0 before)
+    # ONE VAULT-DAY above this is refused (its day unknown): the bound of a NEW series, set from what the source serves.
+    # The largest real vault-day in the API's span is nOPAL's performance fee crystallisations and FACTOR's redemption
+    # fees, all under $25,000; nTBILL's 28,345,500 on 2026-06-12 is an accrual the chain later cleared.
+    "row_max_usd": 1_000_000,
+    "user_agent": "token-metrics-check/1.0", "tier": 1,
+    "decided": _R45F_PL_DECIDED, "doc": "docs/r45f_lane_plume.md"}
+METRICS["vault_charged_fees_usd"] = {
+    "label": "Plume Vaults (Nest) fees CHARGED per day ($, Plume's own vault API api.nest.credit/v1/vaults/fees: "
+             "management + performance + redemption + instant redemption + deposit fees accrued, summed over every "
+             "vault it lists; a day with no row is a measured 0, from 2026-06-03) — the VAULT FEES leg of the S13 FEES "
+             "line (R45f)",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": 0, "sanity_max": 1e7,
+    "only_projects": ("Plume",),
+    "source_kind": "first-party API (Plume's vault API, api.nest.credit/v1/vaults/fees; the whole history every read; "
+                   "checked against the accountants' FeesClaimed events and fees owed on rpc.plume.org)",
+    "onchain_replacement": "each Nest accountant's fees owed (getAccountantState) and FeesClaimed events, plus each "
+                           "NestVault's redemption fees, on every chain"}
+FULL_HISTORY_SERIES[("Plume", "vault_charged_fees_usd")] = (
+    "R45f: one GET answers the whole history; the store follows the source (a restated day is written over)")
+SOURCE_REGISTER["api.nest.credit"]["paths"].append("/v1/vaults/fees")
+SOURCE_REGISTER["api.nest.credit"]["used_for"] += (
+    "; vault_charged_fees_usd — the fees each vault charges, per day (/v1/vaults/fees, the whole history every read; "
+    "fetch/nest_history.py, the nest_fees tier and archive_backfill.py --vault-fees-only, R45f)")
+
+# THE PAYOUT WALLETS, AS TRACED (docs/r45f_lane_plume.md section 3). "plume" = Plume's or Nest's (revenue); "untraced".
+PLUME_PAYOUT_TRACE = {
+    "0xa08a0dc480bd60d1d56c8eec6c722125eafea982": {
+        "vaults": ("nest-acrdx-vault", "nest-wisdom-vault", "nest-falconx-clo", "nest-cloa-vault", "nest-bnd-vault",
+                   "rwac", "njusd"), "class": "plume",
+        "why": "Plume's Owner Multisig, named in Plume's docs (app.plume.org/docs/developers/nest-protocol); a Safe, 3 of 6"},
+    "0xc28e1cdfb582953fef53f76c64426c2ac79c716e": {
+        "vaults": ("nest-lcrd-vault", "nest-axi-vault", "nest-perena-vault"), "class": "plume",
+        "why": "Nest's operator wallet: granted DEFAULT_ADMIN_ROLE on both vault timelocks whose proposer is Plume's Owner "
+               "Multisig; it created nTEST's accountant"},
+    "0x1d73129ac29377d7b3729fb5861c0c623c497715": {
+        "vaults": ("nest-test-vault",), "class": "plume",
+        "why": "a Safe, 4 of 6; two of its signers relay the vault-fee claims of Plume's claim Safe"},
+    **{a: {"vaults": (v,), "class": "plume",
+           "why": "a plain wallet: its fee claims are pushed by the Safe 0x4371e7ec…7eb7, created by the deployer of "
+                  "Plume's Owner Multisig; its first gas came from 0xd94f2468…90f6, first funded by 0x7a32ded5…3d57, "
+                  "which Merkl lists in its 'plume' creator group; its money is held or moved into Nest contracts"}
+       for a, v in (("0x36192f0703b8c0829bda63925161da8342f1b8e4", "nest-opal-vault"),
+                    ("0x88bc848039d521403cc2b10850cecc1c40c9c253", "nest-alpha-vault"),
+                    ("0x20bf117e094d08bdc4da9acf38e404ed4aa648c8", "nest-treasury-vault"),
+                    ("0xd7f8d99bbe14e745410233511781977d315a5807", "nprime"),
+                    ("0xaf200ebb8bbe718899d99cdbe9d58a2249797901", "plume-factor-vault"),
+                    ("0x818a587f3a278dcafe36f4e4b9b3bc25acda3c52", "nest-reah2-vault"))},
+    **{a: {"vaults": (v,), "class": "untraced",
+           "why": "a plain wallet that has never sent or received a transaction on Plume or Ethereum: no fee has been "
+                  "claimed to it, so nothing ties it to anyone"}
+       for a, v in (("0x67c2f3cf77983b97553707752adcee1f9b83148e", "nest-basis-vault"),
+                    ("0x016695d5f5e1852006ceb947e7e9a8e3db459d92", "nest-credit-vault"),
+                    ("0x99251a613e35707d3d53ae72c2e1baa0055e7be7", "nest-onre-vault"),
+                    ("0xd5cb945785e93fcea5e97126cacd73cc80238c12", "nest-reah1-vault"))},
+    "(accountant not on Plume)": {"vaults": ("nusdgo-plus",), "class": "untraced",
+                                  "why": "its accountant answers no getAccountantState on Plume; payout not found"},
+}
+
+
+
+# =====================================================================================================================
+# R45f LANE PLUME, PART B — THE WIRING THAT MOVES FROZEN CELLS. WAITS ON JAKE'S YES (Jake 2026-12-10: "change nothing
+# frozen without my yes"). Part A above adds the reader, the tier, the backfill pass and the trace, and moves no cell.
+# This part puts the vault fees on Plume's fees line, appends them to the frozen dump, makes the S13 revenue line and the
+# holder share read "waiting on data", and declares the 24 moves (tests/fixtures/frozen_moves_r45f_plume.json).
+# =====================================================================================================================
+# THE FEES LINE: gas + vault yield to depositors + the vaults' own fees. A day only where every leg holds a row.
+FEES_TOTAL["Plume"] = ("fees_usd", "vault_fees_usd", "vault_charged_fees_usd")
+MASTER_FEES_OVERRIDE["Plume"] = ("fees_total_usd", "gas + vault yield to depositors + vault fees charged")
+FIXTURE_APPENDS["Plume"] = ("fixtures/r45f_plume_vault_fees.json",)
+
+_R45F_PL_NO_REVENUE = (
+    "BLOCKED — waiting on data: Plume's revenue is the chain's gas plus the vault fees paid to Plume's or Nest's own "
+    "wallets (Jake 2026-12-10). The payout wallets of nBASIS, nCREDIT, nONRE and nREAH1 are not yet traced: each is a "
+    "plain wallet that has never sent or received a transaction on Plume or Ethereum, and nUSDGO+'s payout is not found. "
+    "Their fees were 235.29 dollars of the vaults' 277,448.82 in the 90 days to 2026-12-09. Every other payout wallet is "
+    "traced to Plume or Nest (docs/r45f_lane_plume.md). A partial sum would understate revenue, so the line waits")
+_R45F_PL_NO_SHARE = (
+    "BLOCKED — waiting on data: the holder share needs the revenue line, which waits on the trace of four vaults' "
+    "payout wallets (nBASIS, nCREDIT, nONRE, nREAH1). Holder revenue itself is a measured 0")
+REVENUE_SPLIT["Plume"] = {
+    **REVENUE_SPLIT["Plume"],
+    "round": "R45f lane PLUME (" + _R45F_PL_DECIDED + "; was R42b: FEES = gas + vault yield, REVENUE = gas)",
+    "fees": {"metric": "fees_total_usd", "primary": False,
+             "route": "GAS (on chain: explorer.plume.org stats txnsFee x that day's price) + VAULT YIELD to depositors "
+                      "(DefiLlama 'plume-vaults' dailyFees) + VAULT FEES CHARGED (Plume's own vault API, "
+                      "api.nest.credit/v1/vaults/fees: management, performance, redemption, instant redemption and "
+                      "deposit fees accrued per day, every vault; checked against the accountants' FeesClaimed events "
+                      "and fees owed on chain). SECONDARY as a whole: the yield leg is an aggregator's series. Vault "
+                      "fees charged, 90 days to 2026-12-09: $277,448.82, read " + _R45F_PL_READ},
+    "revenue": {"metric": None, "primary": False, "pending": _R45F_PL_NO_REVENUE,
+                "route": "waiting on data: GAS + the VAULT FEES whose payout wallet is Plume's or Nest's. Traced on "
+                         "chain " + _R45F_PL_READ + ": every payout wallet but four (nBASIS, nCREDIT, nONRE, nREAH1, and "
+                         "nUSDGO+'s, not found) is Plume's or Nest's (config.PLUME_PAYOUT_TRACE)"},
+    "holder_share": {**REVENUE_SPLIT["Plume"]["holder_share"], "pending": _R45F_PL_NO_SHARE},
+    "other_recipients": "VAULT DEPOSITORS: the vault yield leg of FEES (DefiLlama's supply-side revenue = its fees). "
+                        "The vaults' own fees go to each vault's payout wallet: Plume's or Nest's for every vault but "
+                        "four, whose wallets are not yet traced. Of the RewardDistributor's gas receipts 87.5% goes to "
+                        "the unlabelled EOA 0x07DC8589… and 12.5% is bridged to Ethereum",
+    "composition": "FEES is mostly vault yield paid to depositors; the vaults' own fees are about a tenth of it and gas "
+                   "about 0.2%. REVENUE waits on four payout wallets' trace",
+}
+S13_SAME_DAYS["Plume"] = ("fees", "holder_revenue")        # was (fees, revenue, holder_revenue): revenue holds no series
+S13_COMPONENTS["Plume"]["lines"]["fees"] = (
+    *S13_COMPONENTS["Plume"]["lines"]["fees"],
+    ("vault fees charged (Plume's vault API)", "vault_charged_fees_usd", "s13c_pl_fees_charged_usd"))
+METRICS["s13c_pl_fees_charged_usd"] = {
+    "label": "S13 FEES — of which VAULT FEES CHARGED (Plume's vault API /v1/vaults/fees: management, performance, "
+             "redemption, instant redemption and deposit fees accrued), on the FEES line's covered days",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [2], "sanity_min": 0, "sanity_max": 1e10,
+    "only_projects": ("Plume",), "view_only": True}
+VALUE_FLOW_COMPONENTS["Plume"] = (
+    *VALUE_FLOW_COMPONENTS["Plume"][:2],
+    ("S13 FEES — of which vault fees charged", "s13c_pl_fees_charged_usd",
+     "Plume's vault API /v1/vaults/fees: the fees each vault charges, accrued per day, every vault"),
+    *VALUE_FLOW_COMPONENTS["Plume"][2:])
+for _q in OPEN_QUESTIONS:
+    if _q.get("project") == "Plume" and str(_q.get("topic", "")).startswith("PLUME'S OWN CUT OF VAULT FEES"):
+        _q["reason"] += (" R45f (2026-12-10): traced on chain. Every paid payout wallet is Plume's or Nest's; four "
+                         "vaults' wallets (nBASIS, nCREDIT, nONRE, nREAH1) have never been used and are not yet "
+                         "traced (docs/r45f_lane_plume.md)")
+
+
+# THE DECLARED MOVES (tests/fixtures/frozen_moves_r45f_plume.json): every Plume cell this block moves on one build of
+# the dumps, at the value it now reads. Reason "Jake 2026-12-10 R45f Plume vault fees". They wait on Jake's yes.
+def _load_r45f_plume_moves() -> int:
+    """Declare the frozen cells R45f lane PLUME moves (tests/fixtures/frozen_moves_r45f_plume.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r45f_plume.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45F_PLUME_MOVES_DECLARED = _load_r45f_plume_moves()

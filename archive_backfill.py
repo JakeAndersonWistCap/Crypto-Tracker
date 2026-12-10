@@ -15,6 +15,10 @@ reason. --run reads, within a time budget, newest days first, and re-running con
                                                    Plume's vault deposits history only (R42c: Plume's own vault
                                                    API, /v1/vaults/tvl-history, keyless; fetch/nest_history.py);
                                                    without --deposits-only it runs first in a Plume --run
+    python archive_backfill.py --run --project Plume --vault-fees-only
+                                                   Plume's vault fees only (R45f: api.nest.credit /v1/vaults/fees,
+                                                   keyless, the whole history; fetch/nest_history.py); the daily
+                                                   run's nest_fees tier reads the same
 
 WHAT IT WRITES: only (date, project, metric) keys that hold nothing — never an overwrite — with
 source strings identical to the live reads plus the `archive` marker, then the flows of
@@ -86,6 +90,9 @@ def _main(argv=None) -> int:
     ap.add_argument("--no-solana", action="store_true")
     ap.add_argument("--deposits-only", action="store_true",
                     help="R42c: only Plume's vault deposits pass (Plume's own vault API history); no archive read")
+    ap.add_argument("--vault-fees-only", action="store_true",
+                    help="R45f: only Plume's vault fees pass (api.nest.credit /v1/vaults/fees, the whole history, "
+                         "following the source); no archive read")
     ap.add_argument("--wait", type=float, default=0.0, metavar="N",
                     help="R15.11: with --run, when another run holds the store (logs/store.lock), wait up to N minutes "
                          "(default 0: print one line and exit 76)")
@@ -136,6 +143,14 @@ def _work(a) -> int:
                   for _, spec in ar.serving_contracts(p, m)} - {"solana"}
     bf = ar.ArchiveBackfill(st, projects, budget_s=a.budget_min * 60, solana=sol)
 
+    if a.vault_fees_only:
+        # R45f (Jake 2026-12-10, item 2): the fees Plume's vaults charge, one keyless GET of the whole history
+        # (fetch/nest_history.fees_backfill); the plan prints what the store holds and reads nothing
+        from fetch import nest_history as nh
+        for p in _plume_deposits(projects):
+            for line in nh.fees_backfill(st, p, run=a.run):
+                print(f"  {line}")
+        return 0
     if not a.run and a.deposits_only:
         for p in _plume_deposits(projects):
             from fetch import nest_history as nh
