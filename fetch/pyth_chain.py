@@ -513,6 +513,176 @@ class PythChain:
                  self.clock() - t0)
 
 
+# ---------------------------------------------------------------------------------------------- R45i: the replay
+# R45i (Jake 2026-12-10, item 7): "Yes: backfill pyth_unvested_tokens from the schedule replay. Genesis leg exactly; the
+# other locks only from each account's creation date. This is an exception to R40 (8) for a replay of the contract's
+# own fixed schedule." Each StakeAccountMetadataV2 account stores its own schedule (initial balance, start, period,
+# number of periods; the genesis lock starts at the staking config's list time), and pyth_stocks.unvested is the
+# program's own rule, so the stock can be evaluated at any past moment:
+#   genesis (tag 2)  every account, exactly, at every moment (the schedule is fixed at the listing);
+#   other (tag 1)    an account counts only from its CREATION: the blockTime of the oldest successful transaction that
+#                    names it (getSignaturesForAddress, paged to the end; read, never assumed). An account whose
+#                    creation does not read stops the whole replay (ALL-OR-NO-ROW). Accounts closed before the read are
+#                    not on chain and cannot be replayed (said on every row's source).
+# A day's row is the stock at the END of that UTC day (23:59:59). Rows are written only for days before the store's
+# first stored pyth_unvested_tokens day: never an overwrite (archive_backfill.py --pyth-unvested-only).
+REPLAY_METRIC = "pyth_unvested_tokens"
+
+
+def vesting_accounts(rpc) -> tuple[list[dict], int | None, int]:
+    """([{pubkey, tag, initial, start, period, n}], list time, slot): every StakeAccountMetadataV2 lock of tag 1 and 2,
+    decoded as pyth_stocks.read decodes them (a malformed one, n or period 0, is kept here and skipped by the replay as
+    the live read skips it)."""
+    st = config.PYTH_STOCKS
+    r = rpc("getAccountInfo", [st["staking_config"], {"encoding": "base64", "commitment": "finalized",
+                                                       "dataSlice": {"offset": 0, "length": 188}}])
+    list_time = pyth_stocks.decode_list_time(base64.b64decode(r["value"]["data"][0]))
+    out, slot = [], 0
+    for tag in (2, 1):
+        g = rpc("getProgramAccounts", [st["staking_program"], {
+            "encoding": "base64", "withContext": True, "commitment": "finalized",
+            "dataSlice": {"offset": 12, "length": 72},
+            "filters": [{"dataSize": 200}, {"memcmp": {"offset": 0, "bytes": _disc("StakeAccountMetadataV2"),
+                                                       "encoding": "base64"}},
+                        {"memcmp": {"offset": 44, "bytes": base64.b64encode(bytes([tag])).decode(),
+                                    "encoding": "base64"}}]}])
+        slot = max(slot, int(g["context"]["slot"]))
+        for x in g["value"]:
+            b = base64.b64decode(x["account"]["data"][0])
+            if tag == 2:
+                ib, per, n = struct.unpack_from("<QQQ", b, 33)
+                start = list_time
+            else:
+                ib, start, per, n = struct.unpack_from("<QqQQ", b, 33)
+            out.append({"pubkey": x["pubkey"], "tag": tag, "initial": int(ib), "start": start, "period": int(per),
+                        "n": int(n)})
+    return sorted(out, key=lambda a: (a["tag"], a["pubkey"])), list_time, slot
+
+
+def creation_time(rpc, pubkey: str) -> tuple[int, int]:
+    """(blockTime of the oldest successful transaction naming the account, signatures listed): its creation."""
+    before, oldest, n = None, None, 0
+    while True:
+        page = rpc("getSignaturesForAddress", [pubkey, {"limit": 1000, "commitment": "finalized",
+                                                        **({"before": before} if before else {})}]) or []
+        n += len(page)
+        ok = [s for s in page if s.get("err") is None and s.get("blockTime")]
+        if ok:
+            oldest = int(ok[-1]["blockTime"])
+        if len(page) < 1000:
+            break
+        before = page[-1]["signature"]
+    if oldest is None:
+        raise RuntimeError(f"{pubkey}: no successful transaction with a block time — creation not read")
+    return oldest, n
+
+
+def creation_times(rpc, accounts: list[dict], cache_path: Path | None = None, say=print) -> dict:
+    """{pubkey: creation blockTime} for every tag-1 account, resumable through a cache file (an account's creation never
+    changes once read)."""
+    cache = {}
+    if cache_path and cache_path.exists():
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    todo = [a["pubkey"] for a in accounts if a["tag"] == 1 and a["pubkey"] not in cache]
+    for i, pk in enumerate(todo, 1):
+        cache[pk] = creation_time(rpc, pk)[0]
+        if cache_path and (i % 25 == 0 or i == len(todo)):
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps(cache, sort_keys=True), encoding="utf-8")
+        if i % 100 == 0:
+            say(f"  creation dates read: {i} of {len(todo)}")
+    return cache
+
+
+def replay_at(accounts: list[dict], created: dict, t: int) -> tuple[int, int]:
+    """(genesis raw, other raw) unvested at unix time t: genesis every account; other only once created."""
+    g = o = 0
+    for a in accounts:
+        if not a["n"] or not a["period"] or a["start"] is None:
+            continue
+        if a["tag"] == 2:
+            g += pyth_stocks.unvested(a["initial"], a["start"], a["period"], a["n"], t)
+        elif created.get(a["pubkey"]) is not None and created[a["pubkey"]] <= t:
+            o += pyth_stocks.unvested(a["initial"], a["start"], a["period"], a["n"], t)
+    return g, o
+
+
+def replay_source(accounts: list[dict], slot: int, read_on: str) -> str:
+    """The live row's source with the replay in its bracket and the `archive` marker (archive_backfill.py's rule: a
+    backfilled row carries the live read's source plus `archive`), so the replayed days and the daily reads are one
+    measuring point: the same accounts' schedules under the same rule, evaluated at a past moment."""
+    n_g = sum(a["tag"] == 2 for a in accounts)
+    n_o = sum(a["tag"] == 1 for a in accounts)
+    what = next(w for m, _legs, w in config.PYTH_CHAIN["sums"] if m == REPLAY_METRIC)
+    return (f"pyth_chain:sum[REPLAY of the staking program {config.PYTH_STOCKS['staking_program'][:8]}… vesting "
+            f"schedules read {read_on}, slot {slot}; genesis {n_g} accounts exactly, other locks {n_o} accounts each from "
+            f"its creation (its oldest transaction), closed accounts not on chain; stock at 23:59:59 UTC; R45i, Jake "
+            f"2026-12-10] ({what}):archive")
+
+
+def replay_rows(accounts: list[dict], created: dict, first_day: str, last_day: str, slot: int,
+                read_on: str) -> pd.DataFrame:
+    """The replay's daily rows of pyth_unvested_tokens, first_day..last_day, each the stock at 23:59:59 UTC that day."""
+    missing = [a["pubkey"] for a in accounts if a["tag"] == 1 and a["pubkey"] not in created]
+    if missing:
+        raise RuntimeError(f"{len(missing)} account(s) with no creation date read (e.g. {missing[0]}) — NOT STORED")
+    rows = []
+    for d in pd.date_range(first_day, last_day):
+        t = int((d + pd.Timedelta(days=1)).timestamp()) - 1
+        g, o = replay_at(accounts, created, t)
+        rows.append((d, _tok(g + o)))
+    return tidy(rows, PROJECT, REPLAY_METRIC, replay_source(accounts, slot, read_on), TIER)
+
+
+def replay_read(http: Http | None = None, cache_dir: str | None = None, say=print) -> tuple[list, dict, int, str]:
+    """Read the accounts and every tag-1 creation date: (accounts, created, slot, read_on)."""
+    spec = config.PYTH_CHAIN
+    http = http or Http(min_interval=float(spec["rpc_min_interval_s"]), retries=4,
+                        max_retry_wait=float(spec["max_retry_wait_s"]), timeout=180)
+
+    def rpc(method, params):
+        # the public RPC sometimes answers "Failed to query long-term storage; please try again" (code -32019) for an
+        # old signature page: asked again, up to 5 times, a few seconds apart; any other error stops the read
+        for attempt in range(6):
+            j = http.post(spec["rpc"], {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+            if isinstance(j, dict) and "result" in j and "error" not in j:
+                return j["result"]
+            err = (j or {}).get("error") if isinstance(j, dict) else j
+            if attempt < 5 and isinstance(err, dict) and err.get("code") == -32019:
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise RuntimeError(f"{method}: {str(err)[:200]}")
+    accounts, _list_time, slot = vesting_accounts(rpc)
+    say(f"  vesting accounts: {sum(a['tag'] == 2 for a in accounts)} genesis, {sum(a['tag'] == 1 for a in accounts)} "
+        f"other (slot {slot})")
+    cdir = Path(cache_dir or os.environ.get("TOKEN_METRICS_PYTH_STATE", ".cache/pyth_chain"))
+    created = creation_times(rpc, accounts, cdir / "vesting_created.json", say=say)
+    return accounts, created, slot, str(today().date())
+
+
+def replay_backfill(store, run: bool = True, days: int | None = None, http: Http | None = None, say=print) -> list[str]:
+    """archive_backfill.py's Pyth pass: the lines to print. run=False is the PLAN (the store only, no network). run=True
+    reads the schedules and the creation dates and writes every day from `days` ago (default: the trajectory's history,
+    config.TRAJECTORY["history_days"]) to the day before the first stored day of pyth_unvested_tokens — never an
+    overwrite."""
+    days = int(days if days is not None else config.TRAJECTORY["history_days"])
+    held = store.conn.execute("SELECT COUNT(*), MIN(date), MAX(date) FROM metrics WHERE project=? AND metric=?",
+                              (PROJECT, REPLAY_METRIC)).fetchone()
+    lines = [f"Pyth replay {PROJECT}/{REPLAY_METRIC}: {held[0]} day(s) stored ({held[1]}..{held[2]})"]
+    end = (pd.Timestamp(str(held[1])[:10]) if held[1] else today()) - pd.Timedelta(days=1)
+    start = today() - pd.Timedelta(days=int(days))
+    lines.append(f"Pyth replay plan: write {start.date()}..{end.date()} (the days before the first stored day)")
+    if not run or end < start:
+        return lines
+    try:
+        accounts, created, slot, read_on = replay_read(http, say=say)
+        rows = replay_rows(accounts, created, str(start.date()), str(end.date()), slot, read_on)
+    except Exception as e:  # noqa: BLE001
+        return lines + [f"NOT READ {PROJECT}/{REPLAY_METRIC}: {str(e)[:240]} (nothing written; re-run to retry)"]
+    n = store.upsert(rows) if not rows.empty else 0
+    return lines + [f"Pyth replay {PROJECT}/{REPLAY_METRIC}: {n} row(s) written {start.date()}..{end.date()}"]
+
+
 # A live look, nothing stored.
 if __name__ == "__main__":
     import progress                                    # stdout line-buffered when piped (2026-10-11)

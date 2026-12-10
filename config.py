@@ -60241,3 +60241,73 @@ ONE_OFFS_IN_RATES["narrowed"] = (
 for _m in ("schedule_release_tokens", "schedule_release_usd", "schedule_forward_365_tokens"):
     METRICS[_m]["only_projects"] = tuple(ENDING_SCHEDULES)
 R45I_MOVES_DECLARED["uniswap"] = _load_r45i_moves("uniswap")
+
+
+# =====================================================================================================================
+# R45i LANE DILD, ITEM 7 (Jake 2026-12-10): PYTH'S UNVESTED STOCK BACKFILLED FROM THE SCHEDULE REPLAY.
+# docs/r45i_lane_dild.md, docs/r45i_laptop_block_pyth.md. Self-contained. Jake: "Yes: backfill pyth_unvested_tokens
+# from the schedule replay. Genesis leg exactly; the other locks only from each account's creation date. This is an
+# exception to R40 (8) for a replay of the contract's own fixed schedule. Put the genesis leg on ENDING_SCHEDULES.
+# Dilution % of market cap guards only its own outflow legs; net holder yield keeps both."
+# (1) THE EXCEPTION TO R40 (8) ("no derived on-chain backfill", Jake 2026-12-02): a replay of the staking program's own
+#     fixed vesting schedules is allowed. fetch/pyth_chain.replay_backfill (archive_backfill.py --pyth-unvested-only)
+#     writes pyth_unvested_tokens for the days before its first stored day, never over a stored day. Its rows carry
+#     the live read's source with the replay in the bracket and the `archive` marker: one measuring point.
+#     Nothing else of R40 (8) changes: total_supply is not backfilled, so circulating on our basis still starts
+#     2026-12-01 (CIRC_CHANGE_DECLARED_GAP["Pyth"] stands).
+# (2) THE DUMPS: fixtures/r45i_pyth_unvested_replay.json (FIXTURE_APPENDS) holds the replay's days 2025-10-28 (the
+#     dump's first day) to 2026-11-30, read 2026-12-10, and the dump's own two rows (2026-12-01, 12-02) as dumped. It
+#     REPLACES the dump's pyth_unvested_tokens (FIXTURE_APPEND_REPLACES): the dump's two rows come back unchanged.
+# (3) THE GENESIS LEG ON ENDING_SCHEDULES: its four equal steps at the listing time 2023-05-20 14:00 UTC + 1, 2, 3 and
+#     4 x 365 days, read on chain 2026-12-10 (379 accounts, the program's integer rule per account). The last step,
+#     2,154,583,334.002472 PYTH, releases 2027-05-19 14:00 UTC; nothing follows it, so no yearly figure can annualise
+#     it (about 8.7B a year). The leg's day is a stored day of pyth_unvested_tokens, valued at 23:59:59 UTC.
+# (4) THE GUARD SPLIT is in build_workbook (_cp_cols.dil_mc): every project's dilution % of market cap guards only its
+#     outflow legs; net holder yield keeps holder value and the outflows.
+# =====================================================================================================================
+R45I_PYTH_DECIDED = "Jake 2026-12-10 (R45i item 7)"
+R45I_PYTH_FIXTURE = "fixtures/r45i_pyth_unvested_replay.json"
+R40_EXCEPTIONS = dict(globals().get("R40_EXCEPTIONS") or {})
+R40_EXCEPTIONS[("Pyth", "pyth_unvested_tokens")] = {
+    "rule": "R40 (8): no derived on-chain backfill (" + _R40M + ")",
+    "exception": "This is an exception to R40 (8) for a replay of the contract's own fixed schedule.",
+    "decided": R45I_PYTH_DECIDED,
+    "how": "genesis leg exactly; the other locks only from each account's creation date (its oldest transaction)"}
+PYTH_GENESIS_SCHEDULE = {
+    "list_time": 1684591200, "period_s": 31_536_000, "n": 4, "decimals": 6,
+    # unvested (raw, 6 decimals) after 0, 1, 2, 3 and 4 periods: the sum of the 379 accounts' own integer rule
+    "unvested_raw": (8_618_333_336_009_971, 6_463_750_002_007_467, 4_309_166_668_004_972, 2_154_583_334_002_472, 0),
+    "read": "Solana mainnet, staking program pytS9TjG…, 379 PeriodicVestingAfterListing accounts, slot 479,900,228, "
+            "read 2026-12-10",
+    "end": "2027-05-19"}
+
+
+def pyth_genesis_unvested_on(day, spec: dict | None = None) -> float:
+    """R45i: the genesis lockup still unvested at 23:59:59 UTC on `day` (the program's rule, exact)."""
+    import pandas as _pd
+    spec = spec or PYTH_GENESIS_SCHEDULE
+    t = int((_pd.Timestamp(day).normalize() + _pd.Timedelta(days=1)).timestamp()) - 1
+    k = 0 if t < spec["list_time"] else min((t - spec["list_time"]) // spec["period_s"], spec["n"])
+    return spec["unvested_raw"][int(k)] / 10 ** spec["decimals"]
+
+
+ENDING_SCHEDULES["Pyth"] = {
+    "leg": "pyth_unvested_tokens", "fn": pyth_genesis_unvested_on, "end": PYTH_GENESIS_SCHEDULE["end"],
+    "part": "the genesis lockup (its four steps; the other locks run on and are not capped)",
+    "into": ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"), "decided": R45I_PYTH_DECIDED}
+for _m in ("schedule_release_tokens", "schedule_release_usd", "schedule_forward_365_tokens"):
+    METRICS[_m]["only_projects"] = tuple(ENDING_SCHEDULES)
+if (_ROOT_R45I := __import__("pathlib").Path(__file__).resolve().parent / R45I_PYTH_FIXTURE).exists():
+    FIXTURE_APPENDS["Pyth"] = tuple(dict.fromkeys((*FIXTURE_APPENDS.get("Pyth", ()), R45I_PYTH_FIXTURE)))
+    FIXTURE_APPEND_REPLACES[("Pyth", "pyth_unvested_tokens")] = {
+        "file": R45I_PYTH_FIXTURE,
+        "why": "the staking program's own vesting schedules replayed (fetch/pyth_chain.replay_rows, read 2026-12-10): "
+               "the days 2025-10-28..2026-11-30 the dump does not hold, and the dump's own two rows (2026-12-01, "
+               "12-02) unchanged",
+        "decided": R45I_PYTH_DECIDED, "date": "2026-12-10"}
+    # (e) is no longer read only from 2026-12-01: the replay fills its quarter, so a block on another leg no longer
+    # names (e)'s first read (R40 (8)'s COVERAGE_PENDING text). The empty-series texts (SERIES_PENDING) stay for a
+    # store the backfill has not reached.
+    for _m in ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"):
+        COVERAGE_PENDING.pop(("Pyth", _m), None)
+R45I_MOVES_DECLARED["pyth"] = _load_r45i_moves("pyth")

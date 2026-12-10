@@ -19,6 +19,11 @@ reason. --run reads, within a time budget, newest days first, and re-running con
                                                    Plume's vault fees only (R45f: api.nest.credit /v1/vaults/fees,
                                                    keyless, the whole history; fetch/nest_history.py); the daily
                                                    run's nest_fees tier reads the same
+    python archive_backfill.py --run --project Pyth --pyth-unvested-only
+                                                   Pyth's pyth_unvested_tokens replayed from the staking program's
+                                                   own vesting schedules (R45i: the public Solana RPC; genesis
+                                                   exactly, the other locks from each account's creation), for
+                                                   the days before its first stored day only
 
 WHAT IT WRITES: only (date, project, metric) keys that hold nothing — never an overwrite — with
 source strings identical to the live reads plus the `archive` marker, then the flows of
@@ -93,6 +98,9 @@ def _main(argv=None) -> int:
     ap.add_argument("--vault-fees-only", action="store_true",
                     help="R45f: only Plume's vault fees pass (api.nest.credit /v1/vaults/fees, the whole history, "
                          "following the source); no archive read")
+    ap.add_argument("--pyth-unvested-only", action="store_true",
+                    help="R45i: only Pyth's unvested replay (fetch/pyth_chain.replay_backfill: the staking program's "
+                         "vesting schedules, genesis exactly, other locks from each account's creation); no archive read")
     ap.add_argument("--wait", type=float, default=0.0, metavar="N",
                     help="R15.11: with --run, when another run holds the store (logs/store.lock), wait up to N minutes "
                          "(default 0: print one line and exit 76)")
@@ -137,6 +145,13 @@ def _work(a) -> int:
     from fetch.base import install_redaction
     install_redaction()    # after .env: no key in any print or log line
     st = store_mod.Store(a.db)
+    if a.pyth_unvested_only:
+        # R45i (Jake 2026-12-10, item 7): pyth_unvested_tokens from the staking program's own fixed schedules, for the
+        # days before the store's first stored day (never an overwrite); the plan prints what the store holds only
+        from fetch import pyth_chain as pc
+        for line in pc.replay_backfill(st, run=a.run, say=lambda s: print(s, flush=True)):
+            print(f"  {line}")
+        return 0
     projects = scoped(a.project)
     sol = {} if a.no_solana else solana_providers(projects)
     chains_all = {spec["chain"] for p in projects for m in ar.state_metrics(p)

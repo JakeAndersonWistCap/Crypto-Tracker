@@ -16322,13 +16322,12 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         om = lambda c: burn_since(p, lag_matched(p, f"outflow_{c}_usd"))  # noqa: E731 — the same legs net holder yield reads (R5.3, R25)
         dil = "+".join(ann(r, p, om(c)) for c in cats)
         m_ = R.D(r, "market_cap_usd", "q0")
-        # THE SAME LEGS AS NET HOLDER YIELD'S GUARD (holder value beside the outflows), so the outflows are read over
-        # the windows net holder yield reads them over (a monthly leg anchors the others, P3-A1) and the two cells
-        # block together: holder value yield − this = net holder yield
-        legs = ([("holder value", burn_since(p, "holder_value_revenue_usd"), "q0")] + sv_legs(p) if hv_has(p) else []) + \
-            [(f"outflow {c}", om(c), "q0") for c in cats]
-        return _coverage_guard(R, r, legs, f"IF(ISNUMBER({m_}),({dil})/{m_},{NA})",
-                               same_span=None if hv_has(p) else False,
+        # R45i item 7 (Jake 2026-12-10): "Dilution % of market cap guards only its own outflow legs; net holder yield
+        # keeps both." Was: the same legs as net holder yield's guard (holder value beside the outflows), so the two
+        # cells blocked together. The outflows are read as a project without holder value reads them (same_span False:
+        # each outflow leg needs its own RATE_MIN_DAYS and is annualised over its own covered days)
+        legs = [(f"outflow {c}", om(c), "q0") for c in cats]
+        return _coverage_guard(R, r, legs, f"IF(ISNUMBER({m_}),({dil})/{m_},{NA})", same_span=False,
                                as_published=tuple(om(c) for c in as_published_cats(p) if c in cats))
 
     def dil_mc_inputs(p):
