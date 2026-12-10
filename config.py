@@ -60330,3 +60330,44 @@ PAYOUT_ABOVE_ONE["Uniswap"] = (
     "its bridge. The cross-check, the burn as it lands against revenue: {live}")
 
 R45I_MOVES_DECLARED["uniswap"] = _load_r45i_moves("uniswap")
+
+# =====================================================================================================================
+# R45i LANE REVD — SKY'S REVENUE (Jake 2026-12-10, sixth message, item 4: "the stUSDS rate is a savings cost. Revenue =
+# Block Analitica revenue less Savings less Staking."). docs/r45h_lane_rev.md section 3, docs/r45i_lane_revd.md (with
+# the trace of November). It replaces R6.1's revenue, which deducted the Savings items only.
+#   REVENUE (S13 line 2) = Block Analitica's P&L revenue (every income item) − the P&L expense items of subcategory
+#   "Savings" (SSR, DSR) − those of subcategory "Staking" (STR, the stUSDS rate), month by month, from the same two
+#   answers (fetch/sky_accounting.py): sky_revenue_after_savings_staking_usd_ba. The stUSDS rate is paid to USDS holders
+#   who lend to the SKY-backed vaults (LSEV2-SKY-A); it moves with that vault's stability fee, almost to the dollar.
+#   R6.1's series (revenue − Savings) stays stored beside it, as does the new Staking item (sky_staking_cost_usd_ba).
+#   The dumps hold neither new series: fixtures/r45i_sky_staking.json appends them, read 2026-12-10 by the same code.
+#   Today's answer equals the dump's stored revenue − Savings in all 21 months to the dollar.
+# =====================================================================================================================
+_R45I_SKY_DECIDED = "Jake 2026-12-10 R45i sky"
+PROJECT_BY_NAME["Sky"]["sky_accounting"]["metrics"].update({
+    "staking_cost": "sky_staking_cost_usd_ba", "revenue_after_savings_staking": "sky_revenue_after_savings_staking_usd_ba"})
+METRICS["sky_staking_cost_usd_ba"] = {
+    "label": "Sky's stUSDS rate cost per month ($, Block Analitica P&L expense subcategory 'Staking': STR 'USDS Staking "
+             "(stUSDS)') — a savings cost REVENUE subtracts from fees (R45i)", "kind": "flow", "unit": "usd",
+    "archetypes": [3], "tiers": [3], "sanity_min": -1e9, "sanity_max": 1e10, "only_projects": ("Sky",)}
+METRICS["sky_revenue_after_savings_staking_usd_ba"] = {
+    "label": "Sky REVENUE per month ($) = Block Analitica P&L revenue (every income item: PSM, the Primes / Stars, RWA, "
+             "crypto vaults) − the savings rate (SSR + DSR) − the stUSDS rate (STR) — S13 line 2 per Jake's decision "
+             "(R45i)", "kind": "flow", "unit": "usd", "archetypes": [3], "tiers": [3], "sanity_min": -1e10,
+    "sanity_max": 1e10, "only_projects": ("Sky",)}
+FIXTURE_APPENDS["Sky"] = (*FIXTURE_APPENDS.get("Sky", ()), "fixtures/r45i_sky_staking.json")
+REVENUE_SPLIT["Sky"] = {
+    **REVENUE_SPLIT["Sky"],
+    "round": "R45i lane REVD (" + _R45I_SKY_DECIDED + "; was R6.1, Jake 2026-11-16: revenue less Savings only)",
+    "revenue": {"metric": "sky_revenue_after_savings_staking_usd_ba", "primary": False,
+                "was": REVENUE_SPLIT["Sky"]["revenue"],
+                "route": "fees − the savings costs paid to USDS holders, month by month: the savings rate to sUSDS / "
+                         "sDAI holders (Block Analitica P&L expense items SSR 'USDS Savings (sUSDS)' + DSR 'DAI "
+                         "Savings') and the stUSDS rate (P&L expense item STR 'USDS Staking (stUSDS)', subcategory "
+                         "'Staking') (" + _R45I_SKY_DECIDED + "). DefiLlama deducts the stUSDS rate too. R6.1's "
+                         "revenue less the savings rate alone stays stored beside it (sky_revenue_after_savings_usd_ba)"},
+    "other_recipients": "sUSDS / sDAI holders: the savings rate; stUSDS holders: the stUSDS rate (both fees − revenue); "
+                        "the Stars' distribution rewards are other expenses inside revenue",
+}
+
+R45I_MOVES_DECLARED["sky"] = _load_r45i_moves("sky")

@@ -1,0 +1,224 @@
+{
+ "meta": {
+  "kind": "fixture_append",
+  "lane": "R45i lane REVD",
+  "made_on": "2026-12-10",
+  "why": "Jake 2026-12-10 R45i sky: Sky's revenue is Block Analitica revenue less Savings less Staking (the stUSDS rate). The frozen dump (as of 2026-10-13) holds neither the Staking item nor the new revenue: the complete months inside the dump's own range are appended",
+  "made_from": {
+   "sky_staking_cost_usd_ba": "sky.data.blockanalitica.com/v1/accounting/profit-and-loss/history/ and .../items/history/?type=expense (group_by=month, date_from=2025-01-01; keyless, robots.txt 404), read 2026-12-10T18:30:04Z, through fetch/sky_accounting.SkyAccounting.run with its day set to the dump's as-of 2026-10-13",
+   "sky_revenue_after_savings_staking_usd_ba": "sky.data.blockanalitica.com/v1/accounting/profit-and-loss/history/ and .../items/history/?type=expense (group_by=month, date_from=2025-01-01; keyless, robots.txt 404), read 2026-12-10T18:30:04Z, through fetch/sky_accounting.SkyAccounting.run with its day set to the dump's as-of 2026-10-13"
+  },
+  "lines": [
+   "sky_staking_cost_usd_ba: 12 complete month(s) 2025-10..2026-09, latest $839,073 — the stUSDS rate paid: P&L expense subcategory 'Staking' (STR)",
+   "sky_revenue_after_savings_staking_usd_ba: 12 complete month(s) 2025-10..2026-09, latest $16,565,736 — revenue (every P&L income item) − the savings rate (SSR + DSR) − the stUSDS rate (STR)"
+  ]
+ },
+ "projects": {
+  "Sky": {
+   "dump": {
+    "asof": "2026-10-13",
+    "dumped_at": "2026-10-13T17:45:52.539448+00:00"
+   },
+   "cut": {
+    "from": "2025-09-08",
+    "to": "2026-10-13",
+    "why": "the dump's own range (as-of less meta.days .. as-of)"
+   },
+   "replaces": [],
+   "metrics": [
+    {
+     "date": "2025-10-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 20327889.561203,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2025-11-30",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 366280.970377,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2025-12-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 11510456.780351,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-01-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 9997440.99484,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-02-28",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 35875745.334872,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-03-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 24116038.480314,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-04-30",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 13382619.726445,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-05-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 16090870.805013,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-06-30",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 18550497.678358,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-07-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 20442704.285474,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-08-31",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 16863119.067321,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "sky_revenue_after_savings_staking_usd_ba",
+     "value": 16565736.212363,
+     "source": "sky_accounting:pnl.revenue-expense.Savings-expense.Staking",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2025-10-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 493393.88056,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2025-11-30",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 867262.854103,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2025-12-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 1240723.738819,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-01-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 968347.183715,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-02-28",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 1178672.731626,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-03-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 955300.78263,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-04-30",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 1094061.324263,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-05-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 1060431.007197,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-06-30",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 1036142.230146,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-07-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 1021038.709382,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-08-31",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 967259.50115,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "sky_staking_cost_usd_ba",
+     "value": 839073.492572,
+     "source": "sky_accounting:pnl.expense.Staking[STR]",
+     "tier": 3,
+     "fetched_at": "2026-12-10T18:30:04Z"
+    }
+   ]
+  }
+ }
+}

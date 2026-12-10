@@ -1,0 +1,39 @@
+{
+ "Sky": {
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.161220637,
+    "why": "Jake 2026-12-10 R45i sky"
+   }
+  ],
+  "audit|CP Comparability|REVENUE Q0 ($) — S13 line 2, THE HEADLINE: fees − the cost of delivering them": [
+   {
+    "date": "2026-12-10",
+    "to": 53871559.6,
+    "why": "Jake 2026-12-10 R45i sky"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.161220637,
+    "why": "Jake 2026-12-10 R45i sky"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 0.161220637,
+    "why": "Jake 2026-12-10 R45i sky"
+   }
+  ],
+  "reader|Comparison|Revenue (S13), 90 days": [
+   {
+    "date": "2026-12-10",
+    "to": 53871559.6,
+    "why": "Jake 2026-12-10 R45i sky"
+   }
+  ]
+ }
+}

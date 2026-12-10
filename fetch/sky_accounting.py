@@ -324,6 +324,26 @@ class SkyAccounting:
                         self._store(out, name, rn, {k: v - sav.get(k, 0.0) for k, v in gross.items() if k in sav},
                                     last_complete, f"{SOURCE}:pnl.revenue-expense.Savings",
                                     "revenue (every P&L income item) − the savings rate (SSR + DSR)")
+                    # R45i (Jake 2026-12-10: "the stUSDS rate is a savings cost. Revenue = Block Analitica revenue
+                    # less Savings less Staking"): the P&L expense items of subcategory "Staking" (STR "USDS Staking
+                    # (stUSDS)") from the same answer, and REVENUE less both. A month without a Staking row is not
+                    # written (never a 0): Block Analitica lists the item in every month, 0 before stUSDS began
+                    km = spec["metrics"].get("staking_cost")
+                    if km:
+                        kst = [r for r in rows if str(r.get("subcategory")) == "Staking"]
+                        stk = monthly_sum(kst)
+                        kuids = sorted({str(r.get("uid")) for r in kst})
+                        self._store(out, name, km, stk, last_complete,
+                                    f"{SOURCE}:pnl.expense.Staking[{'+'.join(kuids)}]",
+                                    f"the stUSDS rate paid: P&L expense subcategory 'Staking' ({', '.join(kuids)})")
+                        rk = spec["metrics"].get("revenue_after_savings_staking")
+                        if rk and isinstance(bt, list):
+                            gross = monthly_sum([r for r in bt if str(r.get("type")) == "revenue"])
+                            self._store(out, name, rk, {k: v - sav[k] - stk[k] for k, v in gross.items()
+                                                        if k in sav and k in stk},
+                                        last_complete, f"{SOURCE}:pnl.revenue-expense.Savings-expense.Staking",
+                                        "revenue (every P&L income item) − the savings rate (SSR + DSR) − the stUSDS "
+                                        "rate (STR)")
             # 2-3. CASH-FLOW CATEGORIES (outflows are negative; stored as positive spending)
             for key, category in (("buyback", "Buyback Spending"), ("staking", "Staking Rewards")):
                 m = spec["metrics"].get(key)
