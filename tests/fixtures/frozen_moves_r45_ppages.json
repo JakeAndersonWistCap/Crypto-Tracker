@@ -1,0 +1,12 @@
+{
+ "World Mobile": {
+  "reader|A2 Coordination|Utilisation": [
+   {
+    "date": "2026-12-10",
+    "from": 600.0,
+    "to": "not wired",
+    "why": "Jake 2026-12-10 R45b: World Mobile's Utilisation reads 60000.0% on Networks (A2). The audit cell (A2 Coordination, Capacity utilisation (latest)) holds 600, World Mobile's own figure of 600+ TB of data processed a day (manual_overrides.csv, 2026-02-01), stored under utilisation_pct. It is a throughput, not a share of capacity. Until it is a real utilisation the reader shows 'not built yet' (the code 'not wired' under the R45 code-label map) with the reason on hover. A presentation move: the audit cell does not change"
+   }
+  ]
+ }
+}

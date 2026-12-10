@@ -248,6 +248,13 @@ def full_label(shown, cell):
     """The full label of a cell that shows a dated label short. Where a column is too narrow for 'waiting on data
     until 2027-01-31' the cell shows 'waiting on data' and its hover note opens with the full label as a sentence
     (reader_look._short_label). Returns that full label, or `shown` unchanged for any other cell."""
+    import reader_words as W                               # noqa: PLC0415
+    if cell.comment is not None and W.is_status_short(shown):
+        # R45b: a Buyback status or Burn status shown as one short status; the sentence follows STATUS_LEAD
+        first = cell.comment.text.split("\n", 1)[0]
+        if first.startswith(W.STATUS_LEAD) and first.endswith("."):
+            return first[len(W.STATUS_LEAD):-1]
+        return shown
     if shown not in SHORT_LABELS or cell.comment is None:
         return shown
     first = cell.comment.text.split("\n", 1)[0].strip()

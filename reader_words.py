@@ -471,3 +471,50 @@ def heading_words(header: str) -> str:
         out = re.sub(pat, new, out)
     out = HEADER_LABELS.get(out, out)
     return out[:1].upper() + out[1:]
+
+
+# ---- 5. R45b (Jake 2026-12-10): a buyback or burn status as one short status ------------------------------------------
+# The category pages and the Project page show "Buyback status" and "Burn status" as one short status. On a table the
+# full sentence opens the cell's hover note after STATUS_LEAD, so the read-only checks and project_freeze still read it
+# whole (reader_handover.full_label). The short status is derived by rule from the full sentence, in the order below. A
+# paused sentence that names no date takes the date of the project's declared status where that says "paused since
+# <date>" (config.archetype_status: the status line the Project page already shows).
+STATUS_HEADERS = {"Buyback status": 3, "Burn status": 4}  # the header and the category whose declared status it reads
+STATUS_SHORTS = ("active", "off", "none", "unconfirmed", "paused")
+STATUS_LEAD = "In full: "
+_SINCE = re.compile(r"\b(?:halted|paused) since (\d{4}-\d{2}-\d{2})")
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def status_short(text, declared: str = "") -> str | None:
+    """The short status of a full buyback or burn status sentence, or None where no rule covers it (the sentence then
+    shows as it is). `declared`: the project's declared programme status (config.archetype_status)."""
+    t = str(text or "").strip()
+    low = t.lower()
+    if not t or t == DASH:
+        return None
+    if low.startswith("n/a"):
+        return "none"                                      # no programme declared
+    m = _SINCE.search(low)
+    if m:                                                  # halted or paused since a stated day
+        y, mo, d = m.group(1).split("-")
+        return f"paused since {int(d)} {_MONTHS[int(mo) - 1]} {y}"
+    if "(declared paused)" in low:
+        d = str(declared or "")
+        return d if d.startswith("paused since ") else "paused"
+    if re.search(r"\bdeclared: 0% of revenue to buyback", low):
+        return "off"                                       # a declared share of 0% to the buyback: the switch is off
+    if re.search(r"\bdeclared: 0%", low):
+        return "none"                                      # a declared 0% burned: no burn programme
+    if low.startswith("active") or re.search(r"\b(?:buyback|burn) active\b", low):
+        return "active"
+    if low.startswith("unconfirmed") or (low.startswith("none measured") and "(declared active)" in low):
+        return "unconfirmed"                               # declared, not seen in the data
+    if low.startswith("none"):
+        return "none"
+    return None
+
+
+def is_status_short(shown) -> bool:
+    s = str(shown or "")
+    return s in STATUS_SHORTS or s.startswith("paused since ")

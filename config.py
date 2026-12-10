@@ -58982,6 +58982,29 @@ def _load_r44_pl3_moves() -> int:
 R44_PL3_MOVES_DECLARED = _load_r44_pl3_moves()
 
 
+# THE DECLARED PRESENTATION MOVE OF LANE P-PAGES (R45b, Jake 2026-12-10: "World Mobile's Utilisation reads 60000.0% on
+# Networks (A2). Until it is a real utilisation, the reader shows 'not built yet'. Don't change the audit cell.").
+# tests/fixtures/frozen_moves_r45_ppages.json: one reader cell, World Mobile's Utilisation, from 600 to the code
+# "not wired" (shown as "not built yet" through the R45 code-label map). The audit cell does not move. Table:
+# docs/r45b_lane_ppages.md. Loaded as lane PL3's are.
+def _load_r45_ppages_moves() -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r45_ppages.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45_PPAGES_MOVES_DECLARED = _load_r45_ppages_moves()
+
+
 # =====================================================================================================================
 # ROUND 44 — LANE OT4 (Jake 2026-12-08, items 1 and 3). docs/r44_lane_ot.md § 10.
 # (1) fixtures/real_origintrail.json holds the full conviction schedule (trac_pca_schedule_tokens, Base + Gnosis,

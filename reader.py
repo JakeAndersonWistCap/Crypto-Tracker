@@ -2408,8 +2408,20 @@ LOOK_FOR_LABEL = "What we look for"
 ALSO_HAS_DIVIDER = "Also has this mechanism"       # the row between the category's own projects and the others
 CATEGORY_HINT = ("Ranked by the first column. Click + above the columns for the rest. Changes follow the period picked "
                  "on Compare (B2).")
+# R45b (Jake 2026-12-10): a category page cell that reads "not built yet" while its audit cell is kept unchanged, with
+# the reason the hover gives. (project, audit header) -> reason. World Mobile's "Capacity utilisation (latest)" holds
+# 600, its own figure of 600+ TB of data processed a day (manual_overrides.csv, 2026-02-01), stored under the
+# utilisation series. It is a throughput, not a share of capacity, and the column's percent format shows it as 60000.0%.
+# A utilisation needs the network's capacity, which nothing on file gives. Declared as a presentation move of World
+# Mobile's frozen reader cell: tests/fixtures/frozen_moves_r45_ppages.json.
+READER_NOT_BUILT = {
+    ("World Mobile", "Capacity utilisation (latest)"): (
+        "Not built yet. The audit cell holds 600, World Mobile's own figure of 600+ TB of data processed a day (Feb "
+        "2026). That is a throughput, not a share of the network's capacity, so as a percentage it would read "
+        "60000.0%. A real utilisation needs the network's capacity, which nothing on file gives."),
+}
 KEY_COL_WIDTH = 15.0
-KEY_TEXT_WIDTH = 40.0                              # a key column of words (Buyback status)
+KEY_TEXT_WIDTH = 24.0                              # a key column of words (Buyback status: one short status, R45b)
 _FORMAT_WORDS = re.compile(r'"([^"]*)"')
 LOOK_FOR_HEIGHT = 50                               # row 2: three lines of 10 pt
 
@@ -3325,17 +3337,39 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     parked_all = sorted(n for n in names if parked_reason(n))
     parked_main = [n for n in parked_all if _primary(pmap[n]) == spec.arch]
     main = primary + [(n, None, None) for n in parked_main]
-    order = main + secondary + [(n, None, None) for n in parked_all if n not in parked_main]
-    divider = 5 + len(main) if len(order) > len(main) else None
+    also = secondary + [(n, None, None) for n in parked_all if n not in parked_main]
+    # R45b (Jake 2026-12-10, decision 5): the projects not yet frozen go into a closed row group below the rest, under
+    # their own divider, as on All projects. Only the order of rows changes: every value, rank included, is as built.
+    frozen = set(getattr(config, "FROZEN_PROJECTS", {}) or {})
+    prov = [x for x in main + also if x[0] not in frozen] if frozen else []
+    main = [x for x in main if x not in prov]
+    also = [x for x in also if x not in prov]
+    order = main + also + prov
+    row_of, at = {}, 5
+    for x in main:
+        row_of[x[0]], at = at, at + 1
+    divider = at if also else None
     if divider:
         ws.cell(divider, 1, ALSO_HAS_DIVIDER).font = F_BOLD
+        at += 1
+    for x in also:
+        row_of[x[0]], at = at, at + 1
+    if prov:
+        ws.cell(at, 1, PROVISIONAL_LABEL + f" ({len(prov)} projects; open the group at the left to see them)"
+                ).font = F_BOLD
+        at += 1
+        for x in prov:
+            row_of[x[0]], at = at, at + 1
+            ws.row_dimensions[row_of[x[0]]].outlineLevel = 1
+            ws.row_dimensions[row_of[x[0]]].hidden = True
+        ws.sheet_properties.outlinePr.summaryBelow = False  # the divider above is the group's summary row
     is_secondary = {n for n, _rk, _v in secondary}
     trend_cols, period_cols = [], []
     status_rows: list = []                                              # R20: (row, project) — the status labels
     held = sum(1 for v in keyvals.values() if v is not None)            # projects on this tab holding the rank key
     ranked = sum(1 for _n, rk, _v in primary if rk is not None)
     for i, (name, rank, kv) in enumerate(order):
-        row = 5 + i + (1 if divider and i >= len(main) else 0)
+        row = row_of[name]
         p = pmap[name]
         parked = bool(parked_reason(name))
         sh.value_rows.append(row)
@@ -3362,6 +3396,11 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
                 else:
                     put_code(sh, row, col, "by design", f"{zkey[3]}: the ratio's quarters are not formed (its "
                              "earlier quarters are net holder yield's, on the Trajectory tab's CP rows).")
+                continue
+            if kind == "audit" and h[1] and (name, A.header(tab, h[1])) in READER_NOT_BUILT:
+                # R45b: the audit cell is kept as it is; the reader shows "not built yet" with the reason
+                src = A.at(tab, r_a, h[1])
+                put_code(sh, row, col, "not wired", READER_NOT_BUILT[(name, src.header)] + f"\n\nWorking: {src.where}.")
                 continue
             if kind == "audit":
                 src = A.at(tab, r_a, h[1]) if h[1] else None
@@ -3512,7 +3551,7 @@ def _write_arch_tab(sh: Sheet, ctx: Ctx, spec: TabSpec) -> None:
     kept = len(sh.cols) - len(moved)
     if moved:
         _lift_notes(sh, ctx, rtab, moved, kept, set(trend_cols), set(period_cols))
-    last = 4 + len(order) + (1 if divider else 0)
+    last = max(row_of.values(), default=4)
     for c in keycols:                                      # a number that carries words (" issuance − burn") gets room
         i = _idx(sh, c)
         words = max((len(w) for r in sh.value_rows for w in _FORMAT_WORDS.findall(ws.cell(r, i).number_format or "")
