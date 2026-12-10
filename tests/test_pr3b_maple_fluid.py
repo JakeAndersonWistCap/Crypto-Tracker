@@ -48,7 +48,10 @@ def test_1_fluids_baseline_holds_the_blocked_b_and_declares_the_18(built):
     assert len(now) >= 353 and pf.undeclared(base, now, config.FROZEN_MOVES["Fluid"], project="Fluid") == []
     moves = [k for k, d in config.FROZEN_MOVES["Fluid"].items() if d["why"].startswith("PR3B.1")]
     assert len(moves) == 18
-    assert str(now["reader|Summary|Net holder yield"]) == "blocked"
+    # R45b lane T: the old key read through the handover (its new key; the code through the code-label map)
+    import reader_handover
+    nk = reader_handover.new_key("reader|Summary|Net holder yield")
+    assert reader_handover.judge("blocked", str(now[nk])) in ("equal", "code"), (nk, now.get(nk))
 
 
 def test_2_maples_uniformity_and_ended_b_carry_declared_reasons():
@@ -72,12 +75,13 @@ def test_2_a_monthly_revenue_reads_its_latest_complete_month(built):
     month before (not N daily windows that a monthly series can never fill)."""
     import openpyxl
     import xlcalc
-    wb = openpyxl.load_workbook(built["reader"])
-    X, ws = xlcalc.Workbook(wb), wb["Summary"]
+    import r45_read as R45                     # R45b lane T: the reader as written; the column where it moved
+    wb = R45.open_as_built(built["reader"])
+    ws, col = R45.place(wb, "Summary", "Revenue growth, selected period")
+    X = xlcalc.Workbook(wb)
     hr = next(r for r in range(1, 15) if ws.cell(r, 1).value == "Project")
     row = next(r for r in range(hr + 1, ws.max_row + 1) if ws.cell(r, 1).value == "Maple")
-    col = next(c for c in range(1, ws.max_column + 1) if str(ws.cell(hr, c).value or "").startswith("Revenue growth"))
-    v = X.value("Summary", row, col)
+    v = X.value(ws.title, row, col)
     note = ws.cell(row, col).comment.text
     assert isinstance(v, float) and "the latest complete published month against the month before" in note
     assert "2026-09 vs 2026-08" in note

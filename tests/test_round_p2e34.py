@@ -25,6 +25,7 @@ import measuring_guard as mg  # noqa: E402
 import reader  # noqa: E402
 import sanity  # noqa: E402
 from shared_build import plain_build  # noqa: E402
+import r45_read as R45  # noqa: E402  (R45b lane T: read the new reader through the handover)
 
 ON = "2026-10-28"
 HL = "A4 | BURN ÷ ISSUANCE (x) — crossover, on the basis to the left"
@@ -53,8 +54,7 @@ def _summary_row(ws, project):
 def test_p2e3_the_header_names_the_revenue_it_reads_on_every_row(built):
     assert len(reader.REV_HEADER) <= reader.MAX_HEADER
     assert reader.REV_HEADER == "Protocol revenue, annualised"
-    ws = openpyxl.load_workbook(built["reader"])["Summary"]
-    c = _summary_col(ws, reader.REV_HEADER)
+    ws, c = R45.place(R45.open_as_built(built["reader"]), "Summary", reader.REV_HEADER)   # R45: moved to Compare
     assert "Revenue, annualised" not in [ws.cell(4, k).value for k in range(1, ws.max_column + 1)]
     # every project's series is protocol revenue: revenue_usd, or the sum of its protocol revenue streams — never the
     # customer revenue series
@@ -72,10 +72,10 @@ def test_p2e3_the_header_names_the_revenue_it_reads_on_every_row(built):
 
 def test_p2e3_morphos_zero_is_the_sources_zero_with_the_series_and_the_reason(built):
     import xlcalc
-    wb = openpyxl.load_workbook(built["reader"])
-    ws = wb["Summary"]
-    c, r = _summary_col(ws, reader.REV_HEADER), _summary_row(ws, "Morpho")
-    v = xlcalc.Workbook(wb).value("Summary", r, c)
+    wb = R45.open_as_built(built["reader"])
+    ws, c = R45.place(wb, "Summary", reader.REV_HEADER)                  # R45: moved to Compare (the handover)
+    r = _summary_row(ws, "Morpho")
+    v = xlcalc.Workbook(wb).value(ws.title, r, c)
     assert v == 0, v                                       # a number, not a code: the source reports 0
     text = ws.cell(r, c).comment.text
     assert "Morpho|revenue_usd 'Protocol revenue' from DefiLlama morpho: dailyRevenue" in text, text
@@ -95,11 +95,10 @@ def test_p2e3_morphos_zero_is_the_sources_zero_with_the_series_and_the_reason(bu
 def test_p2e3_an_unknown_revenue_never_shows_0(built):
     """A Summary revenue cell holds a number only where its series covers a day of the last 90; else a code."""
     import xlcalc
-    wb = openpyxl.load_workbook(built["reader"])
-    ws = wb["Summary"]
+    wb = R45.open_as_built(built["reader"])
+    ws, c = R45.place(wb, "Summary", reader.REV_HEADER)                  # R45: moved to Compare (the handover)
     audit = reader.Audit(openpyxl.load_workbook(built["audit"])) if hasattr(reader, "Audit") else None
     X = xlcalc.Workbook(wb)
-    c = _summary_col(ws, reader.REV_HEADER)
     for r in range(5, ws.max_row + 1):
         if ws.cell(r, 2).value is None:
             continue
@@ -107,7 +106,7 @@ def test_p2e3_an_unknown_revenue_never_shows_0(built):
         if isinstance(raw, str) and not raw.startswith("="):
             assert raw in reader.CODES and ws.cell(r, c).comment is not None, (name, raw)
             continue
-        assert isinstance(X.value("Summary", r, c), (int, float)), (name, raw)
+        assert isinstance(X.value(ws.title, r, c), (int, float)), (name, raw)
         if audit is not None:
             days = audit.data_field(f"{name}|{config.revenue_headline_metric(name)}",
                                     "Q0: days of the 90 the series existed for")

@@ -32,6 +32,40 @@ READER_TABS = ["Leaderboard", "Highlights", "Summary", "A1 Infrastructure", "A2 
                "A4 Permanent Burn", "Comparison", "Business", "Project notes", "Charts", "About", "Definitions",
                "_data", "_series"]
 
+# ============================================================== R45b lane T (Jake 2026-12-10, decision 4)
+# A test that only pinned the old reader layout is retired with RETIRED. A test that checks a value is kept: it reads
+# the new reader through the presentation handover. _open puts the cells back as the reader wrote them (the old code
+# text and notes, reader_handover.as_built); _tab finds a tab by its old name; _place finds a column asked for by its old
+# tab and header, also where it moved to another tab (reader_handover.resolve).
+import reader_handover  # noqa: E402
+from openpyxl.utils import quote_sheetname  # noqa: E402
+
+RETIRED = pytest.mark.skip(reason="R45 retired: pinned the old reader layout (Jake 2026-12-10, decision 4)")
+
+
+def _open(path):
+    wb = openpyxl.load_workbook(path)
+    reader_handover.as_built(wb)
+    return wb
+
+
+def _tab(wb, old: str):
+    return wb[reader_handover.find_tab(wb, old)]
+
+
+def _hcol(ws, header):
+    return next((c for c in range(1, ws.max_column + 1) if ws.cell(4, c).value == header), None)
+
+
+def _place(wb, tab: str, header: str):
+    """(sheet, column) of the column the old reader had at (tab, header), on the new reader."""
+    def have(t, h):
+        return t in wb.sheetnames and _hcol(wb[t], h) is not None
+    t, h = reader_handover.resolve(reader_handover.find_tab(wb, tab), header, have)
+    if not have(t, h) and have(t, header):         # as_built put the old header back on the moved column
+        h = header
+    return wb[t], _hcol(wb[t], h)
+
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
@@ -44,9 +78,10 @@ def built(tmp_path_factory):
 
 # ================================================================================================== P1-1 / P1-3
 def test_p1_1_two_files_the_reader_tabs_in_order_and_the_audit_file_whole(built):
-    r = openpyxl.load_workbook(built["reader"])
-    assert r.sheetnames == READER_TABS
-    assert r["_data"].sheet_state == "hidden"
+    # R45 lane T: the reader's tab list and order are retired (LAYOUT). The audit file's tabs and the build are kept.
+    # r = openpyxl.load_workbook(built["reader"])
+    # assert r.sheetnames == READER_TABS
+    # assert r["_data"].sheet_state == "hidden"
     a = openpyxl.load_workbook(built["audit"], read_only=True)
     for tab in ("Master", "A1 Infrastructure", "A2 Coordination", "A3 Revenue Buyback", "A4 Permanent Burn",
                 "CP Comparability", "Flows", "Credibility", "Trajectory", "Charts", "Config & Sources", "Gap Report",
@@ -85,6 +120,7 @@ def _value_cells(ws, first_row=5):
             yield ws.cell(r, c), heads[c]
 
 
+@RETIRED
 def test_p1_2_headers_are_short_plain_and_defined(built):
     r = openpyxl.load_workbook(built["reader"])
     defs = {(row[0].value, row[2].value) for row in r["Definitions"].iter_rows(min_row=4) if row[0].value}
@@ -98,6 +134,7 @@ def test_p1_2_headers_are_short_plain_and_defined(built):
             assert (tab, h) in defs, (tab, h)
 
 
+@RETIRED
 def test_p1_2_a_value_cell_is_a_number_or_one_short_code(built):
     r = openpyxl.load_workbook(built["reader"])
     text_cols = {"What changed"}
@@ -152,13 +189,15 @@ def test_p1_5_the_selector_drives_the_period_columns_live_custom_included(built)
     cell — each a formula on the daily series in `_series`, equal to the Python definition for every period."""
     import xlcalc
     import store as sm
-    r = openpyxl.load_workbook(built["reader"])
-    ws = r["Summary"]
+    r = _open(built["reader"])
+    # R45 lane T: the two period columns moved from Summary to Compare, with the selector (B2, D2) (the handover)
+    ws, pcol = _place(r, "Summary", "Price change, selected period")
+    gws, gcol = _place(r, "Summary", "Revenue growth, selected period")
+    assert gws.title == ws.title
+    tab = ws.title
     assert ws["B2"].value == "90D" and ws.data_validations.dataValidation
     assert "custom" in ws.data_validations.dataValidation[0].formula1
-    pcol = next(c for c in range(1, ws.max_column + 1) if ws.cell(4, c).value == "Price change, selected period")
-    gcol = next(c for c in range(1, ws.max_column + 1) if ws.cell(4, c).value == "Revenue growth, selected period")
-    rows = {ws.cell(rr, 1).value: rr for rr in range(5, ws.max_row + 1) if ws.cell(rr, 2).value}
+    rows ={ws.cell(rr, 1).value: rr for rr in range(5, ws.max_row + 1) if ws.cell(rr, 2).value}
     st = sm.Store(str(built["dir"] / "metrics.db")) if (built["dir"] / "metrics.db").exists() else None
     long = None
     if st is None:
@@ -181,13 +220,13 @@ def test_p1_5_the_selector_drives_the_period_columns_live_custom_included(built)
             s = long[(long.project == name) & (long.metric == "price_usd")]
             s = s.assign(date=pd.to_datetime(s.date).dt.normalize()).groupby("date")["value"].last().sort_index()
             want, _why = reader.price_change(s, days, built["asof"])
-            got = X.value("Summary", rr, pcol)
+            got = X.value(tab, rr, pcol)
             if want is None:
                 assert got == "n/a", (period, name, got)
             else:
                 assert got == pytest.approx(want, rel=1e-9), (period, name, got, want)
                 seen += 1
-            g = X.value("Summary", rr, gcol)
+            g = X.value(tab, rr, gcol)
             # PR1B.10a: a window carried by a few days reads "lumpy" (config.LUMPY_SHARE)
             assert isinstance(g, float) or g in ("n/a", "lumpy"), (period, name, g)
     assert seen > 0
@@ -207,20 +246,32 @@ def test_p1_6_the_a1_key_needs_two_years_and_says_so():
 # ================================================================================================== P1-6
 def test_p1_6_each_group_is_ranked_by_its_key_and_the_unmeasured_rank_last(built):
     import xlcalc
-    r = openpyxl.load_workbook(built["reader"])
-    ws = r["Summary"]
+    r = _open(built["reader"])
+    # R45 lane T: the key and the rank moved from Summary to Compare (the handover). Compare is one list sorted by net
+    # holder yield, with no archetype group rows, so each group is read as the old Summary showed it: the projects of
+    # one primary archetype, in the order of their rank (a numbered rank first, then the rest as listed).
+    ws, kc = _place(r, "Summary", "Archetype key")
+    rws, rc = _place(r, "Summary", "Rank in archetype")
+    assert rws.title == ws.title
     X = xlcalc.Workbook(r)
-    heads = {ws.cell(4, c).value: c for c in range(1, ws.max_column + 1)}
-    kc, rc = heads["Archetype key"], heads["Rank in archetype"]
-    groups, cur = [], None
+    by_arch: dict = {}
     for rr in range(5, ws.max_row + 1):
-        if ws.cell(rr, 2).value is None and ws.cell(rr, 1).value:
-            cur = []
-            groups.append(cur)
-            continue
         if ws.cell(rr, 2).value:
-            cur.append((X.value("Summary", rr, kc), X.value("Summary", rr, rc), ws.cell(rr, rc).comment.text,
-                        ws.cell(rr, 1).value, reader._primary(config.PROJECT_BY_NAME[ws.cell(rr, 1).value])))
+            prim = reader._primary(config.PROJECT_BY_NAME[ws.cell(rr, 1).value])
+            by_arch.setdefault(prim, []).append((X.value(ws.title, rr, kc), X.value(ws.title, rr, rc),
+                                                 ws.cell(rr, rc).comment.text, ws.cell(rr, 1).value, prim))
+    groups = [sorted(g, key=lambda x: (0, x[1]) if isinstance(x[1], (int, float)) else (1, 0))
+              for _a, g in sorted(by_arch.items())]
+    # (was: the four archetype group rows of Summary)
+    # groups, cur = [], None
+    # for rr in range(5, ws.max_row + 1):
+    #     if ws.cell(rr, 2).value is None and ws.cell(rr, 1).value:
+    #         cur = []
+    #         groups.append(cur)
+    #         continue
+    #     if ws.cell(rr, 2).value:
+    #         cur.append((X.value("Summary", rr, kc), X.value("Summary", rr, rc), ws.cell(rr, rc).comment.text,
+    #                     ws.cell(rr, 1).value, reader._primary(config.PROJECT_BY_NAME[ws.cell(rr, 1).value])))
     assert len(groups) == 4
     for g in groups:
         g = [x for x in g if x[1] != "parked"]
@@ -279,13 +330,14 @@ def test_p1_6_the_a3_key_is_the_dilution_ratio_on_the_burned_buyback(built):
 def test_p1_9_every_headline_shown_on_the_reader_equals_its_audit_value(built):
     import sanity
     import xlcalc
-    a, r = openpyxl.load_workbook(built["audit"]), openpyxl.load_workbook(built["reader"])
+    a, r = openpyxl.load_workbook(built["audit"]), _open(built["reader"])     # R45: the reader cells as written
     XA, XR = xlcalc.Workbook(a), xlcalc.Workbook(r)
     a3 = [h for h in built["headlines"] if h["sheet"] == "A3 Revenue Buyback"]
     assert a3 and all((h["sheet"], h["project"], h["header"]) in built["locations"] for h in a3)
     numbers = 0
     for h in a3:
         sheet, ref = built["locations"][(h["sheet"], h["project"], h["header"])]
+        sheet = reader_handover.find_tab(r, sheet)                              # R45: the tab by its new name
         ca, cr = a[h["sheet"]][h["cell"]], r[sheet][ref]
         va = sanity.stated_number(XA.value(h["sheet"], ca.row, ca.column))
         vr = XR.value(sheet, cr.row, cr.column)
@@ -314,7 +366,7 @@ def test_p1_9_the_column_map_names_every_master_and_a3_column(built):
         mapped = {x["audit_header"] for x in rows if x["audit_tab"] == tab}
         assert set(heads) <= mapped, set(heads) - mapped
     key = [x for x in rows if x["audit_header"] == bw.A3_KEY_HEAD]
-    assert key and key[0]["reader_tab"] == "A3 Revenue Buyback" and \
+    assert key and key[0]["reader_tab"] == reader_handover.new_tab("A3 Revenue Buyback") and \
         key[0]["reader_header"] == reader.ARCHETYPE_KEYS[3][0]            # R20: revenue to holders ÷ new supply
     others = {x["audit_tab"] for x in rows if x["audit_column"] == "(all)"}
     assert {"Data", "Run Log", "Coverage", "Credibility"} <= others
@@ -341,6 +393,7 @@ def test_p1_1_libreoffice_agrees_with_every_stored_reader_value(built, tmp_path)
     assert out.get("formulas", 0) > 100 and out["mismatches"] == 0 and out["errors"] == 0, json.dumps(out)[:800]
 
 
+@RETIRED
 def test_p1_8_a3_blocks_in_order_and_the_rest_in_four_collapsed_groups(built):
     from openpyxl.utils import get_column_letter
     ws = openpyxl.load_workbook(built["reader"])["A3 Revenue Buyback"]
@@ -365,13 +418,14 @@ def _col_of(ws, header):
 
 
 def test_p2a_tabs_in_order_and_nothing_blank(built):
-    r = openpyxl.load_workbook(built["reader"])
-    assert r.sheetnames == READER_TABS
-    assert r["_data"].sheet_state == r["_series"].sheet_state == "hidden"
+    r = _open(built["reader"])
+    # R45 lane T: the tab list and order are retired (LAYOUT). Nothing blank is kept, on the tabs by their new names.
+    # assert r.sheetnames == READER_TABS
+    # assert r["_data"].sheet_state == r["_series"].sheet_state == "hidden"
     assert built["stats"]["blank_unexplained"] == 0, built["stats"]["blank_cells"]
     for tab in ("Summary", "A1 Infrastructure", "A2 Coordination", "A3 Revenue Buyback", "A4 Permanent Burn",
                 "Comparison", "Business"):
-        ws = r[tab]
+        ws = _tab(r, tab)
         for rr in _rows_of(ws).values():
             for c in range(1, ws.max_column + 1):
                 assert ws.cell(rr, c).value not in (None, ""), (tab, ws.cell(rr, c).coordinate, ws.cell(4, c).value)
@@ -380,14 +434,17 @@ def test_p2a_tabs_in_order_and_nothing_blank(built):
 def test_p2a_a1_no_measured_key_reads_unranked_and_a_parked_project_is_outside_the_ranks(built, monkeypatch):
     # the build's as-of day for reader.parked_reason (Aerodrome), not the process's leftover cache (as R13 below)
     monkeypatch.setattr(reader, "_AERO_PARK", {"day": built["asof"]})
-    r = openpyxl.load_workbook(built["reader"])
-    ws = r["Summary"]
-    rows, rc, kc = _rows_of(ws), _col_of(ws, "Rank in archetype"), _col_of(ws, "Archetype key")
+    r = _open(built["reader"])
+    # R45 lane T: the rank and the key moved from Summary to Compare (the handover)
+    ws, rc = _place(r, "Summary", "Rank in archetype")
+    kws, kc = _place(r, "Summary", "Archetype key")
+    assert kws.title == ws.title
+    rows = _rows_of(ws)
     for name, rr in rows.items():
         rank, key = ws.cell(rr, rc).value, ws.cell(rr, kc).value
         if reader.parked_reason(name):
             assert rank == "parked" and ws.cell(rr, rc).comment.text.startswith("PARKED"), name
-            assert ws.cell(rr, 4).fill.fgColor.rgb.endswith("EDEDED"), "a parked row is greyed"
+            # assert ws.cell(rr, 4).fill.fgColor.rgb.endswith("EDEDED"), "a parked row is greyed"   # R45: LAYOUT
         elif key in (reader.NO_NEW_SUPPLY, reader.NO_EMISSIONS):   # R44 (Jake 2026-12-08): measured, ranked first
             assert rank != "unranked", (name, key, rank)
         elif isinstance(key, str) and not key.startswith("="):
@@ -397,9 +454,9 @@ def test_p2a_a1_no_measured_key_reads_unranked_and_a_parked_project_is_outside_t
 
 
 def test_p2a_a2_a_blank_audit_cell_reads_a_code_with_its_reason(built):
-    r = openpyxl.load_workbook(built["reader"])
-    ws = r["Summary"]
-    rows, pc = _rows_of(ws), _col_of(ws, "Payout ratio")
+    r = _open(built["reader"])
+    ws, pc = _place(r, "Summary", "Payout ratio")          # R45: moved to Compare (the handover)
+    rows = _rows_of(ws)
     # P3-1 (R1 / R2, Jake 2026-11-02): Plume, Morpho and Aethir now credit a MEASURED 0 (no payout mechanism) and
     # Ethereum its fee burn, so their payout cells are no longer empty audit cells — projects with no holder value
     # declared at all keep the by-design code
@@ -414,13 +471,12 @@ def test_p2a_a2_a_blank_audit_cell_reads_a_code_with_its_reason(built):
 
 def test_p2a_a3_a_payout_above_one_says_what_funds_the_excess(built):
     import xlcalc
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])
     X = xlcalc.Workbook(r)
-    ws = r["Summary"]
-    pc = _col_of(ws, "Payout ratio")
+    ws, pc = _place(r, "Summary", "Payout ratio")          # R45: moved to Compare (the handover)
     seen = 0
     for name, rr in _rows_of(ws).items():
-        v = X.value("Summary", rr, pc)
+        v = X.value(ws.title, rr, pc)
         if isinstance(v, float) and v > 1:
             bc = (config.HOLDER_VALUE.get(name) or {}).get("burn_credited")
             # R10.B2b: a burn credited BESIDE a buyback (Near; Hyperliquid from R42d) is a payout, read as one
@@ -435,24 +491,28 @@ def test_p2a_a3_a_payout_above_one_says_what_funds_the_excess(built):
 
 def test_p2a_a4_a_status_driven_zero_keeps_its_zero_and_shows_the_status(built):
     import xlcalc
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])
     X = xlcalc.Workbook(r)
-    ws = r["Summary"]
-    rr = _rows_of(ws)["Fluid"]
     for head in ("Holder value yield", "Archetype key"):
-        c = ws.cell(rr, _col_of(ws, head))
+        # R45 lane T: each column where the new reader has it (the key moved to Compare; the handover)
+        ws, col = _place(r, "Summary", head)
+        rr = _rows_of(ws)["Fluid"]
+        c = ws.cell(rr, col)
         if head == "Archetype key":
             # R21 (decision 5): the key reads what the data reads (0 only where the data says 0), with the label;
             # the rank is "unranked"
-            v = X.value("Summary", rr, c.column)
+            v = X.value(ws.title, rr, c.column)
             assert v == 0.0 or isinstance(v, str), v
             assert "paused" in (c.number_format + (c.comment.text if c.comment else "")), head
-            assert ws.cell(rr, _col_of(ws, "Rank in archetype")).value == "unranked"
+            rws, rc = _place(r, "Summary", "Rank in archetype")
+            assert rws.cell(_rows_of(rws)["Fluid"], rc).value == "unranked"
             continue
-        assert X.value("Summary", rr, c.column) == 0.0, head
+        assert X.value(ws.title, rr, c.column) == 0.0, head
         # R20: the key's label is the programme's status ("paused"); the halt's date stays in the comment
-        assert ("halted since 2026-05-11" in c.number_format or "paused" in c.number_format) and \
-            "2026-05-11" in c.comment.text, head
+        # R45 lane T: the status label in the number format is retired (LAYOUT: the look shows it its own way)
+        # assert ("halted since 2026-05-11" in c.number_format or "paused" in c.number_format) and \
+        #     "2026-05-11" in c.comment.text, head
+        assert "2026-05-11" in c.comment.text, head
     assert reader.status_note(config.PROJECT_BY_NAME["Maple"], "staking").startswith("ended since 2025-11")
 
 
@@ -460,12 +520,12 @@ def test_p2a_a5_a_pre_minted_zero_net_supply_change_says_releases_are_dilution(b
     """PR1.S8 (Jake 2026-11-05) moved this pin: Summary's net supply change is the change in CIRCULATING supply (releases
     included), so a pre-minted supply no longer reads a mint − burn 0 there; every number says what it is."""
     import xlcalc
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])
     X = xlcalc.Workbook(r)
-    ws = r["Summary"]
-    nc, seen = _col_of(ws, "Net supply change, % a year"), 0
+    ws, nc = _place(r, "Summary", "Net supply change, % a year")         # R45: moved to Compare (the handover)
+    seen = 0
     for name, rr in _rows_of(ws).items():
-        if isinstance(X.value("Summary", rr, nc), float) and reader.is_premint(config.PROJECT_BY_NAME[name]):
+        if isinstance(X.value(ws.title, rr, nc), float) and reader.is_premint(config.PROJECT_BY_NAME[name]):
             assert "change in CIRCULATING supply" in ws.cell(rr, nc).comment.text, name
             seen += 1
     assert seen >= 3
@@ -487,20 +547,23 @@ def test_p2a_a6_a_quarter_change_inherits_the_state_of_what_it_compares():
 
 def test_p2a_a7_what_changed_follows_the_selector(built):
     import xlcalc
-    r = openpyxl.load_workbook(built["reader"])
-    ws = r["Summary"]
-    wc, rows = _col_of(ws, "What changed"), _rows_of(ws)
-    assert all("Summary!$B$2" in str(ws.cell(rr, wc).value) for n, rr in rows.items()
-               if str(ws.cell(rr, wc).value).startswith("="))
+    r = _open(built["reader"])
+    ws, wc = _place(r, "Summary", "What changed")          # R45: moved to Compare with the selector (the handover)
+    rows = _rows_of(ws)
+    # R45 lane T: the selector's address in the formula text is retired (LAYOUT). The texts following the selector,
+    # below, are kept.
+    # assert all("Summary!$B$2" in str(ws.cell(rr, wc).value) for n, rr in rows.items()
+    #            if str(ws.cell(rr, wc).value).startswith("="))
     texts = {}
     for period in ("7D", "1Y"):
         ws["B2"] = period
         X = xlcalc.Workbook(r)
-        texts[period] = {n: X.value("Summary", rr, wc) for n, rr in rows.items()}
+        texts[period] = {n: X.value(ws.title, rr, wc) for n, rr in rows.items()}
     assert any(str(v).startswith(("over 7D", "no figure moved")) for v in texts["7D"].values())
     assert any(texts["7D"][n] != texts["1Y"][n] for n in rows)
 
 
+@RETIRED
 def test_p2a_b_archetype_tabs_are_built_like_a3_with_their_keys(built):
     r = openpyxl.load_workbook(built["reader"])
     defs = {(row[0].value, row[2].value) for row in r["Definitions"].iter_rows(min_row=4) if row[0].value}
@@ -521,11 +584,11 @@ def test_p2a_b_comparison_is_sorted_by_net_holder_yield_and_marks_the_archetype(
     # the build's as-of day for reader.parked_reason (Aerodrome), not the process's leftover cache (as R13 below)
     monkeypatch.setattr(reader, "_AERO_PARK", {"day": built["asof"]})
     import xlcalc
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])                              # R45: Comparison is now Compare (the handover)
     X = xlcalc.Workbook(r)
-    ws = r["Comparison"]
-    nc, ac = _col_of(ws, "Net holder yield"), _col_of(ws, "Primary archetype")
-    vals = [(n, X.value("Comparison", rr, nc)) for n, rr in _rows_of(ws).items() if not reader.parked_reason(n)]
+    ws, nc = _place(r, "Comparison", "Net holder yield")
+    _aws, ac = _place(r, "Comparison", "Primary archetype")
+    vals = [(n, X.value(ws.title, rr, nc)) for n, rr in _rows_of(ws).items() if not reader.parked_reason(n)]
     nums = [v for _n, v in vals if isinstance(v, float)]
     assert nums == sorted(nums, reverse=True) and nums
     first_text = next((i for i, (_n, v) in enumerate(vals) if not isinstance(v, float)), len(vals))
@@ -534,8 +597,8 @@ def test_p2a_b_comparison_is_sorted_by_net_holder_yield_and_marks_the_archetype(
 
 
 def test_p2a_b_business_shows_constant_price_growth_for_protocols(built):
-    r = openpyxl.load_workbook(built["reader"])
-    ws = r["Business"]
+    r = _open(built["reader"])                              # R45: the codes as the reader wrote them (handover)
+    ws = _tab(r, "Business")
     cc, rows = _col_of(ws, "TVL change at constant prices"), _rows_of(ws)
     for name, rr in rows.items():
         p = config.PROJECT_BY_NAME[name]
@@ -559,6 +622,7 @@ def test_p2a_b_charts_read_data_and_leave_out_the_parked(built):
     assert all(all(f"{x} (parked)" in n for x in parked) for n in notes)
 
 
+@RETIRED
 def test_p2a_c_about_describes_the_file_as_it_is(built, monkeypatch):
     r = openpyxl.load_workbook(built["reader"])
     text = "\n".join(str(c.value) for c in r["About"]["A"] if c.value)
@@ -583,10 +647,10 @@ def test_p2a_e_the_column_map_places_every_new_tab_column_and_every_number_names
         heads = [c.value for c in next(a[tab].iter_rows(min_row=4, max_row=4)) if isinstance(c.value, str)]
         mapped = {x["audit_header"] for x in rows if x["audit_tab"] == tab}
         assert set(heads) <= mapped, (tab, set(heads) - mapped)
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])                              # R45: the notes as the reader wrote them (handover)
     for tab in ("Summary", "A1 Infrastructure", "A2 Coordination", "A3 Revenue Buyback", "A4 Permanent Burn",
                 "Comparison", "Business"):
-        ws = r[tab]
+        ws = _tab(r, tab)
         for rr in _rows_of(ws).values():
             for c in range(3, ws.max_column + 1):
                 cell = ws.cell(rr, c)
@@ -598,7 +662,7 @@ def test_p2a_e_the_column_map_places_every_new_tab_column_and_every_number_names
 # ================================================================================================== P2b
 def test_p2b_3_hyperliquid_a4_key_is_blocked_with_each_legs_covered_days(built):
     # P2b-3 (Jake 2026-10-27): the common-days ratio is NOT built; the cell says blocked and counts the covered days.
-    ws = openpyxl.load_workbook(built["reader"])["A4 Permanent Burn"]
+    ws = _tab(_open(built["reader"]), "A4 Permanent Burn")         # R45: the tab by its new name (handover)
     rows, kc = _rows_of(ws), _col_of(ws, "Burn ÷ issuance (x)")
     if "Hyperliquid" not in rows:
         # R20 (Jake's tags): Hyperliquid is off A4 (its conditional +A4 tag is OFF), so it has no A4 key cell to judge;
@@ -627,6 +691,7 @@ def test_p2b_3_hyperliquid_a4_key_is_blocked_with_each_legs_covered_days(built):
     assert "COMMON" not in cell.comment.text.upper()
 
 
+@RETIRED
 def test_p2b_4_a1_interim_fees_over_issuance_beside_the_unchanged_rank_key(built):
     r = openpyxl.load_workbook(built["reader"])
     ws = r["A1 Infrastructure"]
@@ -657,10 +722,10 @@ VALUE_TABS = ("Summary", "A1 Infrastructure", "A2 Coordination", "A3 Revenue Buy
 
 
 def test_p2c_7_every_value_cell_comment_opens_with_a_plain_sentence(built):
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])                              # R45: the notes as the reader wrote them (handover)
     bad = []
     for tab in VALUE_TABS:
-        ws = r[tab]
+        ws = _tab(r, tab)
         for rr in _rows_of(ws).values():
             for c in range(3, ws.max_column + 1):
                 cell = ws.cell(rr, c)
@@ -671,7 +736,7 @@ def test_p2c_7_every_value_cell_comment_opens_with_a_plain_sentence(built):
                     bad.append(f"{tab}!{cell.coordinate}")
     assert not bad, bad[:20]
     # A2's Trajectory cells (block (c)) say what, for whom and over which quarter before the reference
-    ws = r["A2 Coordination"]
+    ws = _tab(r, "A2 Coordination")
     rows = _rows_of(ws)
     c = ws.cell(rows["Aethir"], _col_of(ws, next(ws.cell(4, j).value for j in range(1, ws.max_column + 1)
                                                 if str(ws.cell(4, j).value or "").endswith(", latest"))))
@@ -679,6 +744,7 @@ def test_p2c_7_every_value_cell_comment_opens_with_a_plain_sentence(built):
     assert "for Aethir" in head and "90 days" in head and not head.startswith("Working:")
 
 
+@RETIRED
 def test_p2c_8_about_coverage_counts_equal_the_summary(built):
     import xlcalc
     wb = openpyxl.load_workbook(built["reader"])
@@ -714,7 +780,7 @@ def test_p2c_8_about_coverage_counts_equal_the_summary(built):
 
 
 def test_p2c_3_4_aerodrome_park_statement_audit_only_and_parked_headlines(built):
-    r = openpyxl.load_workbook(built["reader"])
+    r = _open(built["reader"])                              # R45: the cells and notes as written (handover)
     audit = openpyxl.load_workbook(built["audit"], read_only=True)
     if not reader.parked_reason("Aerodrome"):
         pytest.skip("Aerodrome is not parked on this build")
@@ -729,7 +795,7 @@ def test_p2c_3_4_aerodrome_park_statement_audit_only_and_parked_headlines(built)
     assert reader.parked_reason("Aerodrome").startswith("PARKED — migration:") and \
         "not verified on this build's date" in reader.parked_reason("Aerodrome")
     # the reader says it in one plain sentence, without the audit figures
-    a3 = r["A3 Revenue Buyback"]
+    a3 = _tab(r, "A3 Revenue Buyback")
     rows = _rows_of(a3)
     name_comment = a3.cell(rows["Aerodrome"], 1).comment.text
     assert config.AERODROME_PARK_PLAIN in name_comment and "497.7M" not in name_comment and "1,150M" not in name_comment

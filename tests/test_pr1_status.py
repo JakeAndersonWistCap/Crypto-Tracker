@@ -24,6 +24,7 @@ import build_workbook as bw  # noqa: E402
 import config  # noqa: E402
 import reader  # noqa: E402
 from shared_build import plain_build  # noqa: E402
+import r45_read as R45  # noqa: E402  (R45b lane T: read the new reader through the handover)
 
 
 @pytest.fixture(scope="module")
@@ -161,6 +162,7 @@ def test_s11_the_payout_ratio_is_in_x_everywhere():
     assert "FMT_X" in src[i:i + 400] and "FMT_PCT" not in src[i:i + 400]
 
 
+@R45.RETIRED
 def test_s11_summary_formats_on_the_built_reader(built):
     wb = openpyxl.load_workbook(built["reader"])
     ws = wb["Summary"]
@@ -251,9 +253,9 @@ def test_s9_gate_no_code_contradicts_a_number_on_the_built_reader(built):
 
 def test_s9_uniswap_a4_reads_the_release_the_key_divides_by(built):
     import xlcalc
-    wb = openpyxl.load_workbook(built["reader"])
+    wb = R45.open_as_built(built["reader"])                              # R45: the cells as written (handover)
     X = xlcalc.Workbook(wb)
-    ws = wb["A4 Permanent Burn"]
+    ws = R45.tab(wb, "A4 Permanent Burn")                                 # R45: the tab by its new name
     r = _rows(ws)["Uniswap"]
     au = openpyxl.load_workbook(built["audit"])
     XA = xlcalc.Workbook(au)
@@ -325,8 +327,7 @@ def test_s12_on_the_built_files_a_blocked_project_is_neither_green_on_its_statem
                 v = ws.cell(r, c).value
                 if isinstance(v, str) and "|circulating_supply_used" in v:
                     assert str(ws.cell(r, c).fill.fgColor.rgb)[-6:] != green, (ws.cell(r, 1).value, c)
-    rd = openpyxl.load_workbook(built["reader"])["Summary"]
-    rc = _col(rd, "Rank in archetype")
+    rd, rc = R45.place(R45.open_as_built(built["reader"]), "Summary", "Rank in archetype")   # R45: on Compare
     for name, r in _rows(rd).items():
         if name in blocks:
             assert rd.cell(r, rc).value in ("unranked", "parked"), name

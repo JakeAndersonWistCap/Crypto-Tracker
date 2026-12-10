@@ -27,6 +27,7 @@ import config  # noqa: E402
 import reader  # noqa: E402
 import trajectory  # noqa: E402
 from shared_build import plain_build  # noqa: E402
+import r45_read as R45  # noqa: E402  (R45b lane T: read the new reader through the handover)
 
 A3, A4, CP = "A3 Revenue Buyback", "A4 Permanent Burn", "CP Comparability"
 TABS = {1: reader.A1_TAB, 2: reader.A2_TAB, 3: reader.A3_TAB, 4: reader.A4_TAB}
@@ -40,7 +41,7 @@ def built(tmp_path_factory):
     rec = plain_build(tmp_path_factory, "p3_2")
     assert "error" not in rec["stats"], rec["stats"]
     assert rec["stats"].get("blank_unexplained") == 0, rec["stats"].get("blank_cells")
-    a, r = openpyxl.load_workbook(rec["audit"]), openpyxl.load_workbook(rec["reader"])
+    a, r = openpyxl.load_workbook(rec["audit"]), R45.open_as_built(rec["reader"])   # R45: the cells as written
     return {"audit": a, "reader": r, "XA": xlcalc.Workbook(a), "XR": xlcalc.Workbook(r),
             "groups": rec["groups"], "asof": rec["asof"]}
 
@@ -146,23 +147,23 @@ def test_p3_2b_a_tie_on_the_key_is_broken_by_net_holder_yield(monkeypatch):
 
 def test_p3_2b_fixture_ties_follow_net_holder_yield_on_summary_and_the_tab(built):
     r, XR = built["reader"], built["XR"]
-    s, ws = r["Summary"], r[reader.A3_TAB]
+    s, ws = R45.place(r, "Summary", "Rank in archetype")[0], r[reader.A3_TAB]     # R45: Summary's rank is on Compare
     srows, trows = _reader_rows(s), _reader_rows(ws)
     sr, sn = _reader_col(s, lambda h: h == "Rank in archetype"), _reader_col(s, lambda h: h == "Net holder yield")
     sk = sr - 1
     tr = _reader_col(ws, lambda h: h.startswith("Rank in"))
-    tied = [n for n in srows if n in trows and XR.value("Summary", srows[n], sk) == 0.0
-            and isinstance(XR.value("Summary", srows[n], sr), float)]
+    tied = [n for n in srows if n in trows and XR.value(s.title, srows[n], sk) == 0.0
+            and isinstance(XR.value(s.title, srows[n], sr), float)]
     # R21 (decision 5): the paused / off programmes that tied at 0 (Fluid, Morpho) are no longer ranked, so the fixture
     # may hold no tie; any tie it holds still follows net holder yield
     for n in ("Fluid", "Morpho"):
-        assert n not in tied and XR.value("Summary", srows[n], sr) == "unranked", n
-    by_rank = sorted(tied, key=lambda n: XR.value("Summary", srows[n], sr))
-    nhy = [XR.value("Summary", srows[n], sn) for n in by_rank]
+        assert n not in tied and XR.value(s.title, srows[n], sr) == "unranked", n
+    by_rank = sorted(tied, key=lambda n: XR.value(s.title, srows[n], sr))
+    nhy = [XR.value(s.title, srows[n], sn) for n in by_rank]
     nums = [v for v in nhy if isinstance(v, float)]
     assert nums == sorted(nums, reverse=True) and nhy[:len(nums)] == nums       # numbers first, high to low
     for n in tied:
-        assert XR.value("Summary", srows[n], sr) == XR.value(ws.title, trows[n], tr), n
+        assert XR.value(s.title, srows[n], sr) == XR.value(ws.title, trows[n], tr), n
         assert "the tie is broken by net holder yield" in s.cell(srows[n], sr).comment.text
 
 
@@ -186,12 +187,12 @@ def test_p3_2c_uniswap_a4_key_is_burn_over_releases_into_circulating(built):
     assert "no issuance — burn only" in str(_audit_cell(a, A4, "BURN ÷ ISSUANCE (x)", "Sky").value)
     # the reader ranks it, Summary and the A4 tab alike
     r, XR = built["reader"], built["XR"]
-    ws, s = r[reader.A4_TAB], r["Summary"]
+    ws, s = r[reader.A4_TAB], R45.place(r, "Summary", "Rank in archetype")[0]     # R45: Summary's rank is on Compare
     tr, srows = _reader_rows(ws), _reader_rows(s)
     kc = _reader_col(ws, lambda h: h == "Burn ÷ issuance (x)")
     assert XR.value(ws.title, tr["Uniswap"], kc) == pytest.approx(v, rel=1e-12)
     rk = XR.value(ws.title, tr["Uniswap"], _reader_col(ws, lambda h: h.startswith("Rank in")))
-    assert isinstance(rk, float) and rk == XR.value("Summary", srows["Uniswap"],
+    assert isinstance(rk, float) and rk == XR.value(s.title, srows["Uniswap"],
                                                     _reader_col(s, lambda h: h == "Rank in archetype"))
 
 
@@ -199,14 +200,16 @@ def test_p3_2c_uniswap_a4_key_is_burn_over_releases_into_circulating(built):
 def test_p3_2d_chainlink_primary_a2_ranked_there_secondary_on_a1_and_a3(built):
     assert config.PROJECT_BY_NAME["Chainlink"]["archetypes"] == [2, 3]      # R20 (Jake 2026-11-24): A1 off; was [2, 1, 3]
     r, XR = built["reader"], built["XR"]
-    s = r["Summary"]
+    s = R45.place(r, "Summary", "Rank in archetype")[0]                         # R45: Summary's rank is on Compare
     prim = {}
     for label, lo, hi in reader._summary_sections(s):
         for rr in range(lo, hi + 1):
             prim[s.cell(rr, 1).value] = int(label[1])
+    # R45 lane T: Compare has no section rows; the primary archetype by the rule they were written from
+    prim = prim or {n: int(reader._primary(config.PROJECT_BY_NAME[n])) for n in _reader_rows(s)}
     assert prim["Chainlink"] == 2
     srows = _reader_rows(s)
-    srank = XR.value("Summary", srows["Chainlink"], _reader_col(s, lambda h: h == "Rank in archetype"))
+    srank = XR.value(s.title, srows["Chainlink"], _reader_col(s, lambda h: h == "Rank in archetype"))
     a2 = r[reader.A2_TAB]
     a2rows = _reader_rows(a2)
     a2rank = XR.value(a2.title, a2rows["Chainlink"], _reader_col(a2, lambda h: h.startswith("Rank in")))

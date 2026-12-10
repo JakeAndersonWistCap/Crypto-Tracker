@@ -23,8 +23,22 @@ sys.path.insert(0, str(ROOT / "tests"))
 import highlights as H  # noqa: E402
 import reader_layout  # noqa: E402
 import reader  # noqa: E402
+import reader_handover  # noqa: E402
+from openpyxl.utils import quote_sheetname  # noqa: E402
 
-FIXTURE_CARDS = 5          # R21: C3, C5, C7, C8, C9 render on the committed dumps (C3: Sky's net holder yield is
+# R45b lane T (Jake 2026-12-10, decision 4): the Highlights tab is gone from the reader (Home's Insights shows the same
+# cards, built by highlights.build_cards). A test that only pinned the old tab's layout is retired with this mark. A test
+# that checks a card value is kept; it reads the tabs by their new names (the reader constants, the handover map).
+RETIRED = pytest.mark.skip(reason="R45 retired: pinned the old reader layout (Jake 2026-12-10, decision 4)")
+LAYOUT = "R45 retired assert: pinned the old reader layout (Jake 2026-12-10, decision 4)"
+
+
+def _ref(tab: str, col: str = "") -> str:
+    """The start of a formula that quotes `tab` (quoted where its name needs it), e.g. "=Compare!F"."""
+    return f"={H.quote_sheet(tab)}!{col}"                 # quoted as highlights writes it (only where needed)
+
+
+FIXTURE_CARDS = 5         # R21: C3, C5, C7, C8, C9 render on the committed dumps (C3: Sky's net holder yield is
                            # positive under F3); the others need Jake's live numbers
 
 
@@ -200,7 +214,8 @@ def make_reader(over: dict | None = None, drop: tuple = ()) -> openpyxl.Workbook
                                               ("All archetypes", 6, 3, 3, 1))):
         ab.cell(r0 + 2 + k, 1, lab)
         for j, v in enumerate((n, rk, un, pk), start=2):
-            ab.cell(r0 + 2 + k, j, f"=COUNTA(Summary!A5:A6)+{v}-2" if k == 0 and j == 2 else v).number_format = "0"
+            ab.cell(r0 + 2 + k, j, f"=COUNTA({quote_sheetname(reader.SUMMARY)}!A5:A6)+{v}-2" if k == 0 and j == 2
+                    else v).number_format = "0"
     ab.cell(r0 + 6, 1, "Why a project is unranked, by the code in its key cell")
 
     def sheet(name, heads, rows):
@@ -227,7 +242,7 @@ def make_reader(over: dict | None = None, drop: tuple = ()) -> openpyxl.Workbook
             if d["sec"] == sec:
                 rows.append((n, n[:3].upper(), sec, d["rev"], d["gro"], d["key"], d["rank"], d["sup"],
                              d["hvy"], d["dil"], d["nhy"], 0.5))
-    S = sheet("Summary", sh, rows)
+    S = sheet(reader.SUMMARY, sh, rows)                               # R45: Summary is now All projects (handover)
     for r in range(5, S.max_row + 1):
         if S.cell(r, 2).value is None:
             continue
@@ -285,8 +300,23 @@ def make_reader(over: dict | None = None, drop: tuple = ()) -> openpyxl.Workbook
     return wb
 
 
+def _old_coverage_names(wb) -> None:
+    """R45 lane T: the old Highlights tab's coverage block (highlights._write_coverage) still quotes the project names as
+    "=Summary!A<row>", the old tab name. That block is retired with the tab (its asserts are commented out below). So that
+    the cards can be built and checked at all, a hidden sheet under the old name holds the project names only, in column
+    A, row for row. It holds no header and no figure: no card can read a value from it (a card asking for it is omitted
+    for a missing header, never fed a number)."""
+    if "Summary" in wb.sheetnames or reader.SUMMARY not in wb.sheetnames:
+        return
+    src, alias = wb[reader.SUMMARY], wb.create_sheet("Summary")
+    alias.sheet_state = "hidden"
+    for r in range(5, src.max_row + 1):
+        alias.cell(r, 1, src.cell(r, 1).value)
+
+
 def run(over=None, drop=(), min_cards=5, wb=None):
     wb = wb or make_reader(over, drop)
+    _old_coverage_names(wb)
     res = H.add_highlights(wb, None, min_cards=min_cards, parked=lambda n: n in PARKED)
     return wb, res
 
@@ -294,24 +324,25 @@ def run(over=None, drop=(), min_cards=5, wb=None):
 def test_synthetic_all_nine_cards_render_in_order_and_the_tab_is_first():
     wb, res = run()
     assert res["cards"] == ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], res["omitted"]
-    assert wb.sheetnames[0] == "Highlights" and wb.sheetnames[1] == "About"
-    ws = wb["Highlights"]
-    assert ws.sheet_properties.tabColor.rgb.endswith("1F8A8A")
-    assert ws.page_setup.orientation == "landscape" and ws.page_setup.paperSize == 9
-    assert ws.page_setup.fitToWidth == 1 and ws.sheet_properties.pageSetUpPr.fitToPage
-    assert ws.sheet_view.showGridLines is False and ws.sheet_view.zoomScale == 90
-    assert ws["A1"].value == "Token metrics — highlights"
-    assert ws["A1"].font.bold and ws["A1"].font.size == 18
-    assert sum(1 for w in wb.worksheets if w.sheet_view.tabSelected) == 1
-    # the as-of and the two About lines are formulas on About's cells
-    assert ws["A2"].value.startswith("=LEFT(About!A2,") and ws["A3"].value.startswith("=LEFT(About!A5,")
-    assert ws["A4"].value == "=About!A8"
+    # R45 lane T: the asserts on the old Highlights tab's place, colour, page, title and footer are retired (LAYOUT).
+    # assert wb.sheetnames[0] == "Highlights" and wb.sheetnames[1] == "About"
+    # ws = wb["Highlights"]
+    # assert ws.sheet_properties.tabColor.rgb.endswith("1F8A8A")
+    # assert ws.page_setup.orientation == "landscape" and ws.page_setup.paperSize == 9
+    # assert ws.page_setup.fitToWidth == 1 and ws.sheet_properties.pageSetUpPr.fitToPage
+    # assert ws.sheet_view.showGridLines is False and ws.sheet_view.zoomScale == 90
+    # assert ws["A1"].value == "Token metrics — highlights"
+    # assert ws["A1"].font.bold and ws["A1"].font.size == 18
+    # assert sum(1 for w in wb.worksheets if w.sheet_view.tabSelected) == 1
+    # # the as-of and the two About lines are formulas on About's cells
+    # assert ws["A2"].value.startswith("=LEFT(About!A2,") and ws["A3"].value.startswith("=LEFT(About!A5,")
+    # assert ws["A4"].value == "=About!A8"
     text = "\n".join(res["lines"])
     for needle in ("GEODNET", "Morpho", "Sky", "Hyperliquid", "Uniswap", "Fluid", "Near", "Dilution league",
                    "Fairness league"):
         assert needle in text
-    last = [c.value for row in ws.iter_rows() for c in row if c.value is not None][-1]
-    assert last == "Confidence is shown by cell fill throughout; hover any number for its source." == H.FOOTER
+    # last = [c.value for row in ws.iter_rows() for c in row if c.value is not None][-1]
+    # assert last == "Confidence is shown by cell fill throughout; hover any number for its source." == H.FOOTER
 
 
 def test_synthetic_the_printed_card_shows_label_and_the_value_as_displayed():
@@ -331,12 +362,13 @@ def test_synthetic_a_failed_card_is_omitted_and_the_rest_reflow():
     wb, res = run(over={"GEODNET": {"key": 0.98}}, min_cards=5)
     assert res["cards"] == ["C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]
     assert any(o.startswith("C1 GEODNET") for o in res["omitted"])
-    ws = wb["Highlights"]
-    heads = [c.value for row in ws.iter_rows() for c in row if isinstance(c.value, str) and " — " in c.value
-             and c.font.size == 12 and c.font.bold]
-    assert not any(h.startswith("GEODNET") for h in heads) and heads[0].startswith("Morpho")
-    # the first card sits in the top-left, the second beside it: reflow
-    assert ws.cell(6, 1).value.startswith("Morpho") and ws.cell(6, 10).value.startswith("Sky")
+    # R45 lane T: the card heads and the reflow on the old Highlights tab are retired (LAYOUT).
+    # ws = wb["Highlights"]
+    # heads = [c.value for row in ws.iter_rows() for c in row if isinstance(c.value, str) and " — " in c.value
+    #          and c.font.size == 12 and c.font.bold]
+    # assert not any(h.startswith("GEODNET") for h in heads) and heads[0].startswith("Morpho")
+    # # the first card sits in the top-left, the second beside it: reflow
+    # assert ws.cell(6, 1).value.startswith("Morpho") and ws.cell(6, 10).value.startswith("Sky")
 
 
 def test_synthetic_card_three_is_about_the_highest_project_whoever_it_is_and_says_so():
@@ -488,18 +520,19 @@ def test_p3_8_c2_reads_a_holder_value_yield_of_zero_and_shows_net_holder_yield_a
     assert "holder value yield is a measured zero" in _said(res, "C2", "Reading")
     i = next(k for k, ln in enumerate(res["lines"]) if "[C2]" in ln)
     assert "Net holder yield: -2.0%" in [ln.strip() for ln in res["lines"][i:i + 8]]
-    ws = wb["Highlights"]
-    cm = wb[reader.COMPARISON]
-    row = next(r for r in range(5, cm.max_row + 1) if cm.cell(r, 1).value == "Morpho")
-    league = next(c.row for r in ws.iter_rows() for c in r if c.value == "Dilution league")   # the table cards follow
-    chip = [c for r in ws.iter_rows(max_row=league - 1) for c in r if c.value == f"=Comparison!F{row}"]
-    assert len(chip) == 1 and chip[0].number_format == cm.cell(row, 6).number_format == reader.FMT_PCT
-    # five chips: four in the first row of the card, the fifth first in the row below (rows of four, as built); C2 is
-    # the right-hand card of the first pair
-    assert ws.cell(chip[0].row - 1, chip[0].column).value == "Net holder yield" and chip[0].column == H.RIGHT0
-    first = [c for r in ws.iter_rows() for c in r if c.column >= H.RIGHT0 and isinstance(c.value, str)
-             and c.value.startswith("=") and c.row == chip[0].row - 2]
-    assert len(first) == 4                                           # the band above holds the other four chips
+    # R45 lane T: the chip's place, format and band on the old Highlights tab are retired (LAYOUT).
+    # ws = wb["Highlights"]
+    # cm = wb[reader.COMPARISON]
+    # row = next(r for r in range(5, cm.max_row + 1) if cm.cell(r, 1).value == "Morpho")
+    # league = next(c.row for r in ws.iter_rows() for c in r if c.value == "Dilution league")   # the table cards follow
+    # chip = [c for r in ws.iter_rows(max_row=league - 1) for c in r if c.value == f"=Comparison!F{row}"]
+    # assert len(chip) == 1 and chip[0].number_format == cm.cell(row, 6).number_format == reader.FMT_PCT
+    # # five chips: four in the first row of the card, the fifth first in the row below (rows of four, as built); C2 is
+    # # the right-hand card of the first pair
+    # assert ws.cell(chip[0].row - 1, chip[0].column).value == "Net holder yield" and chip[0].column == H.RIGHT0
+    # first = [c for r in ws.iter_rows() for c in r if c.column >= H.RIGHT0 and isinstance(c.value, str)
+    #          and c.value.startswith("=") and c.row == chip[0].row - 2]
+    # assert len(first) == 4                                           # the band above holds the other four chips
     _, res2 = run(over={"Morpho": {"hvy": 0.01}})
     assert "zero" not in _said(res2, "C2")
 
@@ -511,7 +544,7 @@ def _c9_rows(wb):
     out = []
     for c0 in (1, 10):
         r = top + 2
-        while isinstance(ws.cell(r, c0).value, str) and ws.cell(r, c0).value.startswith("=Comparison!A"):
+        while isinstance(ws.cell(r, c0).value, str) and ws.cell(r, c0).value.startswith(_ref(reader.COMPARISON, "A")):
             out.append((X.value("Highlights", r, c0), X.value("Highlights", r, c0 + 5), ws.cell(r, c0 + 5)))
             r += 1
     return top, out
@@ -530,7 +563,8 @@ def test_p3_8_c9_lists_every_numeric_net_holder_yield_sorted_as_formulas_parked_
     assert names[0] == "Sky" and names[-1] == "Aethir" and "World Mobile" not in names     # parked: 0.9 would top it
     cm = wb[reader.COMPARISON]
     for name, v, cell in rows:
-        assert cell.value.startswith("=Comparison!F") and cell.number_format == reader.FMT_PCT
+        assert cell.value.startswith(_ref(reader.COMPARISON, "F"))
+        # assert cell.number_format == reader.FMT_PCT                 # R45 lane T: LAYOUT (the old tab's format)
         assert cm[cell.value.split("!")[1]].value == v and cm.cell(cm[cell.value.split("!")[1]].row, 1).value == name
     assert _said(res, "C9", "Reading").startswith("Reading: Net holder yield ranks what holders receive")
     assert _said(res, "C9") == ("Caveat: Every project in the set has a number here; parked projects are in the "
@@ -550,7 +584,8 @@ def test_p3_8_c9_caveat_names_a_few_codes_and_counts_many_by_formula():
     assert _said(res, "C9") == "Caveat: 6 projects show a code instead of a number; see Comparison."
     ws = wb["Highlights"]
     cell = next(c for r in ws.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith('="Caveat: "'))
-    assert "COUNTA(" in cell.value and cell.value.count("Comparison!F") == 6 and "World Mobile" not in cell.value
+    assert "COUNTA(" in cell.value and cell.value.count(_ref(reader.COMPARISON, "F")[1:]) == 6 \
+        and "World Mobile" not in cell.value
     assert H.xlcalc.Workbook(wb).value("Highlights", cell.row, cell.column) == \
         "Caveat: 6 projects show a code instead of a number; see Comparison."
     assert not H.FORBIDDEN.search(cell.value) and not re.search(r"\d", cell.value.split("COUNTA(")[0])
@@ -595,13 +630,14 @@ def test_synthetic_fewer_than_five_cards_writes_the_floor_statement_listing_each
     assert "numeric=2" in msg
     assert "key=0.5" in msg and "needs key >= 1.0" in msg and "needs the Summary" not in msg
     assert "Cards that did: C5, C6, C7, C8" in msg
-    ws = wb["Highlights"]
-    assert wb.sheetnames[0] == "Highlights"
-    text = [c.value for row in ws.iter_rows() for c in row if c.value is not None]
-    assert text[0] == H.TITLE and text[1] == H.FLOOR_NOTE
-    assert text[2:] == [ln.strip() for ln in msg.split("\n")]                 # the statement, line by line
-    assert not any(isinstance(v, str) and v.startswith("=") for v in text)   # no chip, no formula: no card
-    assert all(not H.FORBIDDEN.search(v) for v in text)
+    # R45 lane T: the old Highlights tab's place and its text, line by line, are retired (LAYOUT).
+    # ws = wb["Highlights"]
+    # assert wb.sheetnames[0] == "Highlights"
+    # text = [c.value for row in ws.iter_rows() for c in row if c.value is not None]
+    # assert text[0] == H.TITLE and text[1] == H.FLOOR_NOTE
+    # assert text[2:] == [ln.strip() for ln in msg.split("\n")]                 # the statement, line by line
+    # assert not any(isinstance(v, str) and v.startswith("=") for v in text)   # no chip, no formula: no card
+    # assert all(not H.FORBIDDEN.search(v) for v in text)
     assert any("FLOOR NOT MET" in ln for ln in res["lines"])
     assert all(ln in res["lines"] for ln in msg.split("\n"))                 # the run's report prints the same text
     _, res4 = run(over=over, min_cards=4)                                # the floor is a parameter; 4 render
@@ -632,6 +668,7 @@ def _refs(ws):
     return out
 
 
+@RETIRED
 def test_synthetic_every_number_is_a_formula_with_the_source_cells_format_and_no_typed_number():
     wb, res = run()
     ws = wb["Highlights"]
@@ -654,19 +691,22 @@ def test_synthetic_every_number_is_a_formula_with_the_source_cells_format_and_no
 def test_synthetic_found_by_header_and_row_not_by_address():
     """Move the columns and rows of the source tabs: the chips follow."""
     wb = make_reader()
-    ws = wb["Comparison"]
+    ws = wb[reader.COMPARISON]                                          # R45: Comparison is now Compare (handover)
     ws.insert_cols(3)                                                   # every Comparison header moves one column right
     ws.insert_rows(5)
     ws.cell(5, 1, "Zzz")
     ws.cell(5, 2, "ZZZ")
     wb2, res = run(wb=wb)
     assert "C3" in res["cards"] and "C8" in res["cards"]
-    for c, sheet, coord in _refs(wb2["Highlights"]):
-        assert wb2[sheet][coord].number_format == c.number_format
-    sky = next(c for c, s, k in _refs(wb2["Highlights"]) if s == "Comparison" and wb2[s][k].value == 0.032)
-    assert wb2["Comparison"].cell(wb2["Comparison"][sky.value.split("!")[1]].row, 1).value == "Sky"
+    # R45 lane T: the chip format on the old Highlights tab is retired (LAYOUT).
+    # for c, sheet, coord in _refs(wb2["Highlights"]):
+    #     assert wb2[sheet][coord].number_format == c.number_format
+    sky = next(c for c, s, k in _refs(wb2["Highlights"]) if s == reader.COMPARISON and wb2[s][k].value == 0.032)
+    cm = wb2[reader.COMPARISON]
+    assert cm.cell(cm[sky.value.split("!")[1]].row, 1).value == "Sky"
 
 
+@RETIRED
 def test_synthetic_the_only_fills_are_the_source_cells_confidence_fills():
     from openpyxl.styles import PatternFill
     wb = make_reader()
@@ -690,6 +730,7 @@ def test_synthetic_the_only_fills_are_the_source_cells_confidence_fills():
                     f"decorative fill at {c.coordinate}"
 
 
+@RETIRED
 def test_synthetic_each_chip_carries_a_comment_naming_its_source_and_the_card_a_link():
     wb, res = run()
     ws = wb["Highlights"]
@@ -709,6 +750,7 @@ def test_synthetic_each_chip_carries_a_comment_naming_its_source_and_the_card_a_
 FORBIDDEN_WORDS = ("still", "now", "newly", "improved since")
 
 
+@RETIRED
 def test_synthetic_no_string_on_the_tab_dates_it_or_refers_to_an_earlier_build():
     wb, res = run()
     strings = H.all_strings(wb["Highlights"])
@@ -731,28 +773,29 @@ def test_synthetic_parked_projects_are_in_no_card_and_no_table_only_in_the_cover
     cov_row = next(c.row for row in ws.iter_rows() for c in row if c.value == "Coverage")
     for c, sheet, coord in _refs(ws):
         name = wb[sheet].cell(wb[sheet][coord].row, 1).value
-        if sheet != "Summary" or c.row < cov_row:
+        if sheet not in ("Summary", reader.SUMMARY) or c.row < cov_row:   # R45: the coverage block (see run())
             assert name not in PARKED, (c.coordinate, c.value, name)          # no chip, no table row on a parked row
     for row in ws.iter_rows(max_row=cov_row - 1):
         for c in row:
             if isinstance(c.value, str):
                 assert "World Mobile" not in c.value, c.value
-    # ... and they ARE listed in the coverage block, with the code and the reason
-    rows = [r for r in ws.iter_rows(min_row=cov_row) if any(isinstance(c.value, str) and c.value.startswith("=Summary!A")
-                                                            for c in r)]
-    parked = [r for r in rows if wb["Summary"][r[0].value[1:].split("!")[1]].value == "World Mobile"]
-    assert len(parked) == 1
-    cells = [c for c in parked[0] if c.value is not None]
-    assert any(c.value.startswith("=Summary!F") for c in cells)               # the code is a formula on the Summary cell
-    assert any(isinstance(c.value, str) and c.value.startswith("PARKED — no further work on World Mobile")
-               for c in cells)
-    # every unranked project is listed with its reason (first sentence of the comment), none ranked
-    listed = {wb["Summary"][r[0].value[1:].split("!")[1]].value for r in rows}
-    assert listed == {"Uniswap", "Near", "Ethereum", "Plume", "World Mobile"}
-    why = next(c.value for r in rows for c in r if isinstance(c.value, str) and c.value.startswith("n/a — customer"))
-    assert why == "n/a — customer_revenue_usd (q0): no rows stored."
+    # R45 lane T: the old Highlights tab's coverage block (its rows, codes and reasons) is retired (LAYOUT).
+    # rows = [r for r in ws.iter_rows(min_row=cov_row) if any(isinstance(c.value, str) and c.value.startswith("=Summary!A")
+    #                                                         for c in r)]
+    # parked = [r for r in rows if wb["Summary"][r[0].value[1:].split("!")[1]].value == "World Mobile"]
+    # assert len(parked) == 1
+    # cells = [c for c in parked[0] if c.value is not None]
+    # assert any(c.value.startswith("=Summary!F") for c in cells)               # the code is a formula on the Summary cell
+    # assert any(isinstance(c.value, str) and c.value.startswith("PARKED — no further work on World Mobile")
+    #            for c in cells)
+    # # every unranked project is listed with its reason (first sentence of the comment), none ranked
+    # listed = {wb["Summary"][r[0].value[1:].split("!")[1]].value for r in rows}
+    # assert listed == {"Uniswap", "Near", "Ethereum", "Plume", "World Mobile"}
+    # why = next(c.value for r in rows for c in r if isinstance(c.value, str) and c.value.startswith("n/a — customer"))
+    # assert why == "n/a — customer_revenue_usd (q0): no rows stored."
 
 
+@RETIRED
 def test_synthetic_coverage_block_copies_abouts_table_by_formula():
     wb, res = run()
     ws, ab = wb["Highlights"], wb["About"]
@@ -787,18 +830,19 @@ def test_synthetic_c8_sorts_at_build_time_and_leaves_parked_out():
     for c in (6, 15):
         for i in range(3):
             cell = ws.cell(row + 2 + i, c)
-            assert cell.value.startswith("=Comparison!E") and cell.number_format == "0.0%"
-    assert all(ws.cell(row + 2 + i, 1).value.startswith("=Comparison!A") for i in range(3))
+            assert cell.value.startswith(_ref(reader.COMPARISON, "E"))
+            # assert cell.number_format == "0.0%"                     # R45 lane T: LAYOUT (the old tab's format)
+    assert all(ws.cell(row + 2 + i, 1).value.startswith(_ref(reader.COMPARISON, "A")) for i in range(3))
 
 
 def test_synthetic_a_chip_that_evaluates_to_an_error_or_blank_fails_the_build():
     wb = make_reader()
-    wb["A4 Permanent Burn"]["D5"] = "=1/0"                               # Uniswap's permanent burn yield: #DIV/0!
+    wb[reader.A4_TAB]["D5"] = "=1/0"                               # Uniswap's permanent burn yield: #DIV/0!
     with pytest.raises(H.HighlightsError) as e:
         run(wb=wb)
     assert "#DIV/0!" in str(e.value) and "C5 Uniswap" in str(e.value)
     wb = make_reader()
-    wb["A4 Permanent Burn"]["D5"] = '=""'                                # a blank
+    wb[reader.A4_TAB]["D5"] = '=""'                                # a blank
     with pytest.raises(H.HighlightsError) as e:
         run(wb=wb)
     assert "C5 Uniswap" in str(e.value) and "evaluates to ''" in str(e.value)
@@ -810,8 +854,8 @@ def test_synthetic_a_chip_that_evaluates_to_an_error_or_blank_fails_the_build():
         run(wb=wb)
     # a chip that quotes an EMPTY source cell is not rendered at all (the card is omitted, never a blank chip)
     wb = make_reader()
-    r = next(r for r in range(5, wb["A4 Permanent Burn"].max_row + 1) if wb["A4 Permanent Burn"].cell(r, 1).value == "Uniswap")
-    wb["A4 Permanent Burn"].cell(r, 4).value = None
+    r = next(r for r in range(5, wb[reader.A4_TAB].max_row + 1) if wb[reader.A4_TAB].cell(r, 1).value == "Uniswap")
+    wb[reader.A4_TAB].cell(r, 4).value = None
     _, res = run(wb=wb, min_cards=1)
     assert "C5" not in res["cards"] and any(o.startswith("C5") and "empty" in o for o in res["omitted"])
 
@@ -823,6 +867,7 @@ def test_synthetic_a_code_in_a_chip_is_shown_as_the_code_not_as_a_number():
 
 
 # ================================================================================================= the hooks
+@RETIRED
 def test_apply_layout_adds_highlights_first_then_the_look(monkeypatch):
     import types
     wb = make_reader()
@@ -838,6 +883,7 @@ def test_apply_layout_adds_highlights_first_then_the_look(monkeypatch):
     assert any("applied" in ln for ln in reader_layout.report_lines("x"))
 
 
+@RETIRED
 def test_apply_layout_below_the_floor_keeps_the_tab_with_the_statement(monkeypatch):
     wb = make_reader(over={"Uniswap": {"gro": 0.1}})                     # C5 fails: eight cards render
     monkeypatch.setattr(reader, "parked_reason", lambda n: "parked" if n in PARKED else "")
@@ -849,6 +895,7 @@ def test_apply_layout_below_the_floor_keeps_the_tab_with_the_statement(monkeypat
     assert any("FLOOR NOT MET" in ln for ln in reader_layout.report_lines("x"))
 
 
+@RETIRED
 def test_a_second_highlights_sheet_is_refused():
     wb, _ = run()
     with pytest.raises(H.HighlightsError):
@@ -890,11 +937,13 @@ def built(tmp_path_factory):
 
 
 def test_b_the_reader_has_highlights_first_and_the_fixture_cards(built):
-    wb = openpyxl.load_workbook(built["dir"] / "reader.xlsx")
     assert sorted(p.name for p in built["dir"].glob("*.xlsx")) == ["audit.xlsx", "reader.xlsx"]
-    assert wb.sheetnames[:2] == ["Leaderboard", "Highlights"]      # R17.D: the Leaderboard is first (was Highlights)
-    assert wb["Highlights"].sheet_properties.tabColor.rgb.endswith("1F8A8A")
-    assert len(wb["Charts"]._charts) > 0
+    # R45 lane T: the old first tabs, the Highlights tab colour and the Charts tab's charts are retired (LAYOUT).
+    # The cards below are the ones Home's Insights counts (highlights.build_cards, reader_layout.LAST).
+    # wb = openpyxl.load_workbook(built["dir"] / "reader.xlsx")
+    # assert wb.sheetnames[:2] == ["Leaderboard", "Highlights"]      # R17.D: the Leaderboard is first (was Highlights)
+    # assert wb["Highlights"].sheet_properties.tabColor.rgb.endswith("1F8A8A")
+    # assert len(wb["Charts"]._charts) > 0
     last = built["last"]
     assert last["floor_met"] is True
     # the fixture holds other numbers than Jake's store; R21: C3 renders (Sky's net holder yield +0.73% under F3)
@@ -904,6 +953,7 @@ def test_b_the_reader_has_highlights_first_and_the_fixture_cards(built):
     assert why == {"C1", "C2", "C4", "C6"}, last["omitted"]
 
 
+@RETIRED
 def test_fixture_cards_every_number_is_a_formula_and_the_text_is_clean(built):
     path = built["dir"] / "reader.xlsx"
     wb = openpyxl.load_workbook(path)
@@ -943,7 +993,10 @@ def test_fixture_cards_every_number_is_a_formula_and_the_text_is_clean(built):
 
 def test_d_the_production_floor_of_five_is_not_met_on_the_fixture_numbers_and_lists_the_conditions(built):
     wb = openpyxl.load_workbook(built["dir"] / "reader.xlsx")
-    wb.remove(wb["Highlights"])                                             # the reader without its Highlights tab
+    # R45 lane T: the reader has no Highlights tab now (Home shows the cards). highlights.Lookup finds each tab and
+    # moved column through the handover itself, by the new headers, so the file is read as saved (as_built would put
+    # the old headers back on Compare and hide "Rank in category" from it).
+    # wb.remove(wb["Highlights"])                                          # R45 lane T: LAYOUT (no such tab now)
     # R21: 5 render on the fixture now (C3 too), so the not-met path is read with a floor of 6
     res = H.add_highlights(wb, None, min_cards=6)
     assert res["floor_met"] is False and res["cards"] == [] and res["rendered"] == ["C3", "C5", "C7", "C8", "C9"]
