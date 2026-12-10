@@ -59952,3 +59952,87 @@ PLUME_PAYOUT_TRACE = {
                                   "why": "its accountant answers no getAccountantState on Plume; payout not found"},
 }
 
+
+
+# =====================================================================================================================
+# R45f LANE PLUME, PART B — THE WIRING THAT MOVES FROZEN CELLS. WAITS ON JAKE'S YES (Jake 2026-12-10: "change nothing
+# frozen without my yes"). Part A above adds the reader, the tier, the backfill pass and the trace, and moves no cell.
+# This part puts the vault fees on Plume's fees line, appends them to the frozen dump, makes the S13 revenue line and the
+# holder share read "waiting on data", and declares the 24 moves (tests/fixtures/frozen_moves_r45f_plume.json).
+# =====================================================================================================================
+# THE FEES LINE: gas + vault yield to depositors + the vaults' own fees. A day only where every leg holds a row.
+FEES_TOTAL["Plume"] = ("fees_usd", "vault_fees_usd", "vault_charged_fees_usd")
+MASTER_FEES_OVERRIDE["Plume"] = ("fees_total_usd", "gas + vault yield to depositors + vault fees charged")
+FIXTURE_APPENDS["Plume"] = ("fixtures/r45f_plume_vault_fees.json",)
+
+_R45F_PL_NO_REVENUE = (
+    "BLOCKED — waiting on data: Plume's revenue is the chain's gas plus the vault fees paid to Plume's or Nest's own "
+    "wallets (Jake 2026-12-10). The payout wallets of nBASIS, nCREDIT, nONRE and nREAH1 are not yet traced: each is a "
+    "plain wallet that has never sent or received a transaction on Plume or Ethereum, and nUSDGO+'s payout is not found. "
+    "Their fees were 235.29 dollars of the vaults' 277,448.82 in the 90 days to 2026-12-09. Every other payout wallet is "
+    "traced to Plume or Nest (docs/r45f_lane_plume.md). A partial sum would understate revenue, so the line waits")
+_R45F_PL_NO_SHARE = (
+    "BLOCKED — waiting on data: the holder share needs the revenue line, which waits on the trace of four vaults' "
+    "payout wallets (nBASIS, nCREDIT, nONRE, nREAH1). Holder revenue itself is a measured 0")
+REVENUE_SPLIT["Plume"] = {
+    **REVENUE_SPLIT["Plume"],
+    "round": "R45f lane PLUME (" + _R45F_PL_DECIDED + "; was R42b: FEES = gas + vault yield, REVENUE = gas)",
+    "fees": {"metric": "fees_total_usd", "primary": False,
+             "route": "GAS (on chain: explorer.plume.org stats txnsFee x that day's price) + VAULT YIELD to depositors "
+                      "(DefiLlama 'plume-vaults' dailyFees) + VAULT FEES CHARGED (Plume's own vault API, "
+                      "api.nest.credit/v1/vaults/fees: management, performance, redemption, instant redemption and "
+                      "deposit fees accrued per day, every vault; checked against the accountants' FeesClaimed events "
+                      "and fees owed on chain). SECONDARY as a whole: the yield leg is an aggregator's series. Vault "
+                      "fees charged, 90 days to 2026-12-09: $277,448.82, read " + _R45F_PL_READ},
+    "revenue": {"metric": None, "primary": False, "pending": _R45F_PL_NO_REVENUE,
+                "route": "waiting on data: GAS + the VAULT FEES whose payout wallet is Plume's or Nest's. Traced on "
+                         "chain " + _R45F_PL_READ + ": every payout wallet but four (nBASIS, nCREDIT, nONRE, nREAH1, and "
+                         "nUSDGO+'s, not found) is Plume's or Nest's (config.PLUME_PAYOUT_TRACE)"},
+    "holder_share": {**REVENUE_SPLIT["Plume"]["holder_share"], "pending": _R45F_PL_NO_SHARE},
+    "other_recipients": "VAULT DEPOSITORS: the vault yield leg of FEES (DefiLlama's supply-side revenue = its fees). "
+                        "The vaults' own fees go to each vault's payout wallet: Plume's or Nest's for every vault but "
+                        "four, whose wallets are not yet traced. Of the RewardDistributor's gas receipts 87.5% goes to "
+                        "the unlabelled EOA 0x07DC8589… and 12.5% is bridged to Ethereum",
+    "composition": "FEES is mostly vault yield paid to depositors; the vaults' own fees are about a tenth of it and gas "
+                   "about 0.2%. REVENUE waits on four payout wallets' trace",
+}
+S13_SAME_DAYS["Plume"] = ("fees", "holder_revenue")        # was (fees, revenue, holder_revenue): revenue holds no series
+S13_COMPONENTS["Plume"]["lines"]["fees"] = (
+    *S13_COMPONENTS["Plume"]["lines"]["fees"],
+    ("vault fees charged (Plume's vault API)", "vault_charged_fees_usd", "s13c_pl_fees_charged_usd"))
+METRICS["s13c_pl_fees_charged_usd"] = {
+    "label": "S13 FEES — of which VAULT FEES CHARGED (Plume's vault API /v1/vaults/fees: management, performance, "
+             "redemption, instant redemption and deposit fees accrued), on the FEES line's covered days",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [2], "sanity_min": 0, "sanity_max": 1e10,
+    "only_projects": ("Plume",), "view_only": True}
+VALUE_FLOW_COMPONENTS["Plume"] = (
+    *VALUE_FLOW_COMPONENTS["Plume"][:2],
+    ("S13 FEES — of which vault fees charged", "s13c_pl_fees_charged_usd",
+     "Plume's vault API /v1/vaults/fees: the fees each vault charges, accrued per day, every vault"),
+    *VALUE_FLOW_COMPONENTS["Plume"][2:])
+for _q in OPEN_QUESTIONS:
+    if _q.get("project") == "Plume" and str(_q.get("topic", "")).startswith("PLUME'S OWN CUT OF VAULT FEES"):
+        _q["reason"] += (" R45f (2026-12-10): traced on chain. Every paid payout wallet is Plume's or Nest's; four "
+                         "vaults' wallets (nBASIS, nCREDIT, nONRE, nREAH1) have never been used and are not yet "
+                         "traced (docs/r45f_lane_plume.md)")
+
+
+# THE DECLARED MOVES (tests/fixtures/frozen_moves_r45f_plume.json): every Plume cell this block moves on one build of
+# the dumps, at the value it now reads. Reason "Jake 2026-12-10 R45f Plume vault fees". They wait on Jake's yes.
+def _load_r45f_plume_moves() -> int:
+    """Declare the frozen cells R45f lane PLUME moves (tests/fixtures/frozen_moves_r45f_plume.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r45f_plume.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45F_PLUME_MOVES_DECLARED = _load_r45f_plume_moves()

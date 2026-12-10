@@ -1,0 +1,1520 @@
+{
+ "meta": {
+  "kind": "fixture_append",
+  "lane": "R45f lane PLUME",
+  "made_on": "2026-12-10",
+  "why": "Jake 2026-12-10 R45f Plume vault fees: the fees Plume's Nest vaults charge, a new leg of Plume's fees line. Plume's frozen dump (as of 2026-12-07) holds no row of it: the complete days of its range from the series' first day are appended, so the fees line has its days on the dumps",
+  "made_from": {
+   "vault_charged_fees_usd": "api.nest.credit/v1/vaults/fees (Plume's own vault API, keyless, robots.txt 404), one GET read 2026-12-10T15:24:36Z by fetch/nest_history.vault_fee_rows(end=2026-12-07)"
+  },
+  "lines": [
+   "Plume vault fees Plume/vault_charged_fees_usd: 22 vault(s); 186 day(s) 2026-06-03..2026-12-06, sum 352,844.29: the five charge types per UTC day, https://api.nest.credit/v1/vaults/fees",
+   "NOT WRITTEN Plume/vault_charged_fees_usd 2026-06-12: nest-treasury-vault managementFee 28,345,500.00 is above the declared bound 1,000,000 for one vault-day (never 0, never carried)",
+   "Plume vault fees Plume/vault_charged_fees_usd: the 90 days to 2026-12-06: sum 272,964.76 over 90 day(s)"
+  ]
+ },
+ "projects": {
+  "Plume": {
+   "dump": {
+    "asof": "2026-12-07",
+    "dumped_at": "2026-12-07T14:20:23.945259+00:00"
+   },
+   "cut": {
+    "from": "2026-06-03",
+    "to": "2026-12-06",
+    "why": "the series' first day (the accountants' first accrual) to the last complete day at the dump's as-of"
+   },
+   "replaces": [],
+   "metrics": [
+    {
+     "date": "2026-06-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 243.385424,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 192.542886,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 3.0002,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 106.828355,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-07",
+     "metric": "vault_charged_fees_usd",
+     "value": 7.631176,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-08",
+     "metric": "vault_charged_fees_usd",
+     "value": 242.259627,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-09",
+     "metric": "vault_charged_fees_usd",
+     "value": 192.051513,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-10",
+     "metric": "vault_charged_fees_usd",
+     "value": 313.600175,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-11",
+     "metric": "vault_charged_fees_usd",
+     "value": 10.503949,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-13",
+     "metric": "vault_charged_fees_usd",
+     "value": 0.983987,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-14",
+     "metric": "vault_charged_fees_usd",
+     "value": 10.546158,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-15",
+     "metric": "vault_charged_fees_usd",
+     "value": 114.305636,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-16",
+     "metric": "vault_charged_fees_usd",
+     "value": 89.30802,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-17",
+     "metric": "vault_charged_fees_usd",
+     "value": 113.234388,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-18",
+     "metric": "vault_charged_fees_usd",
+     "value": 619.718155,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-19",
+     "metric": "vault_charged_fees_usd",
+     "value": 12.362106,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-20",
+     "metric": "vault_charged_fees_usd",
+     "value": 85.329629,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-21",
+     "metric": "vault_charged_fees_usd",
+     "value": 18.1214,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-22",
+     "metric": "vault_charged_fees_usd",
+     "value": 156.398335,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-23",
+     "metric": "vault_charged_fees_usd",
+     "value": 48.676919,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-24",
+     "metric": "vault_charged_fees_usd",
+     "value": 142.261501,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-25",
+     "metric": "vault_charged_fees_usd",
+     "value": 194.804814,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-26",
+     "metric": "vault_charged_fees_usd",
+     "value": 143.921173,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-27",
+     "metric": "vault_charged_fees_usd",
+     "value": 1.485234,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-28",
+     "metric": "vault_charged_fees_usd",
+     "value": 9.958507,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-29",
+     "metric": "vault_charged_fees_usd",
+     "value": 522.799609,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-06-30",
+     "metric": "vault_charged_fees_usd",
+     "value": 178.935044,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-01",
+     "metric": "vault_charged_fees_usd",
+     "value": 405.944112,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-02",
+     "metric": "vault_charged_fees_usd",
+     "value": 203.407978,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 177.890484,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 0.057666,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 10.072572,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 485.879456,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-07",
+     "metric": "vault_charged_fees_usd",
+     "value": 121.275818,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-08",
+     "metric": "vault_charged_fees_usd",
+     "value": 126.844286,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-09",
+     "metric": "vault_charged_fees_usd",
+     "value": 1074.856793,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-10",
+     "metric": "vault_charged_fees_usd",
+     "value": 226.877012,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-11",
+     "metric": "vault_charged_fees_usd",
+     "value": 48.637606,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-12",
+     "metric": "vault_charged_fees_usd",
+     "value": 13.94866,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-13",
+     "metric": "vault_charged_fees_usd",
+     "value": 1332.63072,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-14",
+     "metric": "vault_charged_fees_usd",
+     "value": 602.878645,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-15",
+     "metric": "vault_charged_fees_usd",
+     "value": 604.468187,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-16",
+     "metric": "vault_charged_fees_usd",
+     "value": 651.649832,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-17",
+     "metric": "vault_charged_fees_usd",
+     "value": 1288.4902,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-18",
+     "metric": "vault_charged_fees_usd",
+     "value": 513.046899,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-19",
+     "metric": "vault_charged_fees_usd",
+     "value": 39.593309,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-20",
+     "metric": "vault_charged_fees_usd",
+     "value": 1146.003987,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-21",
+     "metric": "vault_charged_fees_usd",
+     "value": 959.440326,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-22",
+     "metric": "vault_charged_fees_usd",
+     "value": 832.360691,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-23",
+     "metric": "vault_charged_fees_usd",
+     "value": 748.885214,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-24",
+     "metric": "vault_charged_fees_usd",
+     "value": 149.685544,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-25",
+     "metric": "vault_charged_fees_usd",
+     "value": 47.341531,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-26",
+     "metric": "vault_charged_fees_usd",
+     "value": 190.056981,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-27",
+     "metric": "vault_charged_fees_usd",
+     "value": 3506.202348,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-28",
+     "metric": "vault_charged_fees_usd",
+     "value": 696.542274,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-29",
+     "metric": "vault_charged_fees_usd",
+     "value": 1465.731205,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-30",
+     "metric": "vault_charged_fees_usd",
+     "value": 741.619198,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-07-31",
+     "metric": "vault_charged_fees_usd",
+     "value": 1489.547074,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-01",
+     "metric": "vault_charged_fees_usd",
+     "value": 852.156403,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-02",
+     "metric": "vault_charged_fees_usd",
+     "value": 834.081995,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 1289.913756,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 1361.621422,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 1015.210969,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 1325.014824,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-07",
+     "metric": "vault_charged_fees_usd",
+     "value": 1306.98738,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-08",
+     "metric": "vault_charged_fees_usd",
+     "value": 1137.698482,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-09",
+     "metric": "vault_charged_fees_usd",
+     "value": 1045.563387,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-10",
+     "metric": "vault_charged_fees_usd",
+     "value": 1704.01604,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-11",
+     "metric": "vault_charged_fees_usd",
+     "value": 1240.457146,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-12",
+     "metric": "vault_charged_fees_usd",
+     "value": 1459.919818,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-13",
+     "metric": "vault_charged_fees_usd",
+     "value": 1537.115143,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-14",
+     "metric": "vault_charged_fees_usd",
+     "value": 1523.395796,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-15",
+     "metric": "vault_charged_fees_usd",
+     "value": 1085.668882,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-16",
+     "metric": "vault_charged_fees_usd",
+     "value": 1281.162882,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-17",
+     "metric": "vault_charged_fees_usd",
+     "value": 1959.23434,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-18",
+     "metric": "vault_charged_fees_usd",
+     "value": 1268.124153,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-19",
+     "metric": "vault_charged_fees_usd",
+     "value": 1384.533907,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-20",
+     "metric": "vault_charged_fees_usd",
+     "value": 1761.202732,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-21",
+     "metric": "vault_charged_fees_usd",
+     "value": 1462.039116,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-22",
+     "metric": "vault_charged_fees_usd",
+     "value": 1123.954328,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-23",
+     "metric": "vault_charged_fees_usd",
+     "value": 1539.510782,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-24",
+     "metric": "vault_charged_fees_usd",
+     "value": 2052.718977,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-25",
+     "metric": "vault_charged_fees_usd",
+     "value": 1759.418841,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-26",
+     "metric": "vault_charged_fees_usd",
+     "value": 1375.167808,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-27",
+     "metric": "vault_charged_fees_usd",
+     "value": 1632.808236,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-28",
+     "metric": "vault_charged_fees_usd",
+     "value": 1648.096224,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-29",
+     "metric": "vault_charged_fees_usd",
+     "value": 1441.502354,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-30",
+     "metric": "vault_charged_fees_usd",
+     "value": 138.917295,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-08-31",
+     "metric": "vault_charged_fees_usd",
+     "value": 3573.554366,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-01",
+     "metric": "vault_charged_fees_usd",
+     "value": 1503.662205,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-02",
+     "metric": "vault_charged_fees_usd",
+     "value": 1973.721755,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 1822.784958,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 2052.149131,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 1411.84002,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 1714.590648,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-07",
+     "metric": "vault_charged_fees_usd",
+     "value": 1603.186428,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-08",
+     "metric": "vault_charged_fees_usd",
+     "value": 2954.617577,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-09",
+     "metric": "vault_charged_fees_usd",
+     "value": 2202.915823,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-10",
+     "metric": "vault_charged_fees_usd",
+     "value": 1019.812715,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-11",
+     "metric": "vault_charged_fees_usd",
+     "value": 3300.175975,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-12",
+     "metric": "vault_charged_fees_usd",
+     "value": 1803.54654,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-13",
+     "metric": "vault_charged_fees_usd",
+     "value": 1908.275564,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-14",
+     "metric": "vault_charged_fees_usd",
+     "value": 8145.227014,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-15",
+     "metric": "vault_charged_fees_usd",
+     "value": 2079.067544,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-16",
+     "metric": "vault_charged_fees_usd",
+     "value": 2026.649679,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-17",
+     "metric": "vault_charged_fees_usd",
+     "value": 2518.882946,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-18",
+     "metric": "vault_charged_fees_usd",
+     "value": 3790.458886,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-19",
+     "metric": "vault_charged_fees_usd",
+     "value": 1391.458218,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-20",
+     "metric": "vault_charged_fees_usd",
+     "value": 1734.014422,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-21",
+     "metric": "vault_charged_fees_usd",
+     "value": 2802.932935,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-22",
+     "metric": "vault_charged_fees_usd",
+     "value": 1907.342453,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-23",
+     "metric": "vault_charged_fees_usd",
+     "value": 2413.610726,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-24",
+     "metric": "vault_charged_fees_usd",
+     "value": 2409.457152,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-25",
+     "metric": "vault_charged_fees_usd",
+     "value": 2267.165809,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-26",
+     "metric": "vault_charged_fees_usd",
+     "value": 2463.072962,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-27",
+     "metric": "vault_charged_fees_usd",
+     "value": 2066.324223,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-28",
+     "metric": "vault_charged_fees_usd",
+     "value": 3850.52648,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-29",
+     "metric": "vault_charged_fees_usd",
+     "value": 2443.345489,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "vault_charged_fees_usd",
+     "value": 2126.155832,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-01",
+     "metric": "vault_charged_fees_usd",
+     "value": 2302.9754,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-02",
+     "metric": "vault_charged_fees_usd",
+     "value": 3018.854128,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 2103.343344,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 2363.673289,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 4246.50639,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 2268.611528,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-07",
+     "metric": "vault_charged_fees_usd",
+     "value": 8033.775991,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-08",
+     "metric": "vault_charged_fees_usd",
+     "value": 7460.063662,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-09",
+     "metric": "vault_charged_fees_usd",
+     "value": 7146.550247,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-10",
+     "metric": "vault_charged_fees_usd",
+     "value": 2254.270722,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-11",
+     "metric": "vault_charged_fees_usd",
+     "value": 2558.68974,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-12",
+     "metric": "vault_charged_fees_usd",
+     "value": 2278.374811,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-13",
+     "metric": "vault_charged_fees_usd",
+     "value": 3382.288246,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-14",
+     "metric": "vault_charged_fees_usd",
+     "value": 2664.501336,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-15",
+     "metric": "vault_charged_fees_usd",
+     "value": 13618.582511,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-16",
+     "metric": "vault_charged_fees_usd",
+     "value": 3280.631631,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-17",
+     "metric": "vault_charged_fees_usd",
+     "value": 2389.665486,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-18",
+     "metric": "vault_charged_fees_usd",
+     "value": 1989.842154,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-19",
+     "metric": "vault_charged_fees_usd",
+     "value": 4796.989437,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-20",
+     "metric": "vault_charged_fees_usd",
+     "value": 3490.285584,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-21",
+     "metric": "vault_charged_fees_usd",
+     "value": 2826.560812,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-22",
+     "metric": "vault_charged_fees_usd",
+     "value": 2417.878717,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-23",
+     "metric": "vault_charged_fees_usd",
+     "value": 2438.685723,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-24",
+     "metric": "vault_charged_fees_usd",
+     "value": 2149.800575,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-25",
+     "metric": "vault_charged_fees_usd",
+     "value": 2239.307727,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-26",
+     "metric": "vault_charged_fees_usd",
+     "value": 3272.543415,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-27",
+     "metric": "vault_charged_fees_usd",
+     "value": 4143.988998,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-28",
+     "metric": "vault_charged_fees_usd",
+     "value": 2716.882541,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-29",
+     "metric": "vault_charged_fees_usd",
+     "value": 2195.762001,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-30",
+     "metric": "vault_charged_fees_usd",
+     "value": 2901.931878,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-10-31",
+     "metric": "vault_charged_fees_usd",
+     "value": 2370.761746,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-01",
+     "metric": "vault_charged_fees_usd",
+     "value": 2166.034407,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-02",
+     "metric": "vault_charged_fees_usd",
+     "value": 2482.376265,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 3248.546296,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 3011.993815,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 2471.747145,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 2809.169145,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-07",
+     "metric": "vault_charged_fees_usd",
+     "value": 2320.223558,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-08",
+     "metric": "vault_charged_fees_usd",
+     "value": 2216.114721,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-09",
+     "metric": "vault_charged_fees_usd",
+     "value": 3698.827807,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-10",
+     "metric": "vault_charged_fees_usd",
+     "value": 5317.389332,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-11",
+     "metric": "vault_charged_fees_usd",
+     "value": 2264.600858,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-12",
+     "metric": "vault_charged_fees_usd",
+     "value": 2642.211611,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-13",
+     "metric": "vault_charged_fees_usd",
+     "value": 3281.004849,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-14",
+     "metric": "vault_charged_fees_usd",
+     "value": 2118.112012,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-15",
+     "metric": "vault_charged_fees_usd",
+     "value": 2038.399327,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-16",
+     "metric": "vault_charged_fees_usd",
+     "value": 2100.913078,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-17",
+     "metric": "vault_charged_fees_usd",
+     "value": 2630.833763,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-18",
+     "metric": "vault_charged_fees_usd",
+     "value": 2285.502539,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-19",
+     "metric": "vault_charged_fees_usd",
+     "value": 8873.998553,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-20",
+     "metric": "vault_charged_fees_usd",
+     "value": 2270.401997,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-21",
+     "metric": "vault_charged_fees_usd",
+     "value": 1917.44128,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-22",
+     "metric": "vault_charged_fees_usd",
+     "value": 2185.259379,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-23",
+     "metric": "vault_charged_fees_usd",
+     "value": 3670.406707,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-24",
+     "metric": "vault_charged_fees_usd",
+     "value": 2391.13313,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-25",
+     "metric": "vault_charged_fees_usd",
+     "value": 2316.388126,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-26",
+     "metric": "vault_charged_fees_usd",
+     "value": 1849.964814,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-27",
+     "metric": "vault_charged_fees_usd",
+     "value": 2080.211864,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-28",
+     "metric": "vault_charged_fees_usd",
+     "value": 1909.089578,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-29",
+     "metric": "vault_charged_fees_usd",
+     "value": 2064.948073,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-11-30",
+     "metric": "vault_charged_fees_usd",
+     "value": 3157.812307,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-12-01",
+     "metric": "vault_charged_fees_usd",
+     "value": 2264.940079,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-12-02",
+     "metric": "vault_charged_fees_usd",
+     "value": 2573.312058,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-12-03",
+     "metric": "vault_charged_fees_usd",
+     "value": 2971.961281,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-12-04",
+     "metric": "vault_charged_fees_usd",
+     "value": 3351.418924,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-12-05",
+     "metric": "vault_charged_fees_usd",
+     "value": 3596.04289,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    },
+    {
+     "date": "2026-12-06",
+     "metric": "vault_charged_fees_usd",
+     "value": 3468.414616,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees",
+     "tier": 1,
+     "fetched_at": "2026-12-10T15:24:36Z"
+    }
+   ]
+  }
+ }
+}
