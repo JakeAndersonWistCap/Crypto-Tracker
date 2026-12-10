@@ -323,7 +323,8 @@ def run(over=None, drop=(), min_cards=5, wb=None):
 
 def test_synthetic_all_nine_cards_render_in_order_and_the_tab_is_first():
     wb, res = run()
-    assert res["cards"] == ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], res["omitted"]
+    # R45f: C2 is retired (highlights.RETIRED_CARDS). Was: ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]
+    assert res["cards"] == ["C1", "C3", "C4", "C5", "C6", "C7", "C8", "C9"], res["omitted"]
     # R45 lane T: the asserts on the old Highlights tab's place, colour, page, title and footer are retired (LAYOUT).
     # assert wb.sheetnames[0] == "Highlights" and wb.sheetnames[1] == "About"
     # ws = wb["Highlights"]
@@ -338,7 +339,8 @@ def test_synthetic_all_nine_cards_render_in_order_and_the_tab_is_first():
     # assert ws["A2"].value.startswith("=LEFT(About!A2,") and ws["A3"].value.startswith("=LEFT(About!A5,")
     # assert ws["A4"].value == "=About!A8"
     text = "\n".join(res["lines"])
-    for needle in ("GEODNET", "Morpho", "Sky", "Hyperliquid", "Uniswap", "Fluid", "Near", "Dilution league",
+    # R45f: C2 (Morpho) is retired; "Morpho" was in this list
+    for needle in ("GEODNET", "Sky", "Hyperliquid", "Uniswap", "Fluid", "Near", "Dilution league",
                    "Fairness league"):
         assert needle in text
     # last = [c.value for row in ws.iter_rows() for c in row if c.value is not None][-1]
@@ -360,7 +362,8 @@ def test_synthetic_the_printed_card_shows_label_and_the_value_as_displayed():
 
 def test_synthetic_a_failed_card_is_omitted_and_the_rest_reflow():
     wb, res = run(over={"GEODNET": {"key": 0.98}}, min_cards=5)
-    assert res["cards"] == ["C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]
+    # R45f: C2 is retired. Was: ["C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]
+    assert res["cards"] == ["C3", "C4", "C5", "C6", "C7", "C8", "C9"]
     assert any(o.startswith("C1 GEODNET") for o in res["omitted"])
     # R45 lane T: the card heads and the reflow on the old Highlights tab are retired (LAYOUT).
     # ws = wb["Highlights"]
@@ -515,6 +518,9 @@ def test_p3_8_c2_reads_a_holder_value_yield_of_zero_and_shows_net_holder_yield_a
     for v in (0.0, "n/a", 0.01):
         _no_typed_number_or_forbidden_word(H.c2_caveat(v))
         _no_typed_number_or_forbidden_word(H.c2_reading(5e6, v))
+    # R45f: C2 is retired (highlights.RETIRED_CARDS), so it is not built; its caveat and reading functions are pinned
+    # above. Was: the card built on the synthetic reader, its caveat, reading and Net holder yield chip.
+    return
     wb, res = run(over={"Morpho": {"rev": 4e6}})                     # Morpho's holder value yield is a measured 0
     assert _said(res, "C2").startswith("Caveat: Holder value yield is zero: no revenue reaches the token")
     assert "holder value yield is a measured zero" in _said(res, "C2", "Reading")
@@ -603,7 +609,8 @@ def test_p3_8_c9_is_omitted_with_fewer_than_three_numbers_and_listed():
 
 
 def test_synthetic_card_conditions_decide_each_card():
-    cases = {"C1": {"GEODNET": {"key": 0.5}}, "C2": {"Morpho": {"key": 9.0}}, "C3": {"Sky": {"nhy": -0.1}},
+    # R45f: C2 is retired; was "C2": {"Morpho": {"key": 9.0}} in this table, and 8 cards left of 9 (now 7 of 8)
+    cases = {"C1": {"GEODNET": {"key": 0.5}}, "C3": {"Sky": {"nhy": -0.1}},
              "C4": {"Hyperliquid": {"key": 0.5}}, "C5": {"Uniswap": {"gro": 0.4}}, "C6": {"Fluid": {"key": 0.2}},
              "C7": {"Hyperliquid": {"gro": 2.0}},
              # C9: two numeric Net holder yields left (Sky, Fluid), the rest codes - C3 still renders (Sky is highest)
@@ -612,7 +619,7 @@ def test_synthetic_card_conditions_decide_each_card():
         _, res = run(over=over, min_cards=1)
         assert cid not in res["cards"], (cid, res["cards"])
         assert any(o.startswith(cid) for o in res["omitted"]), (cid, res["omitted"])
-        assert len(res["cards"]) == 8, (cid, res["cards"], res["omitted"])
+        assert len(res["cards"]) == 7, (cid, res["cards"], res["omitted"])
 
 
 def test_synthetic_fewer_than_five_cards_writes_the_floor_statement_listing_each_failed_condition_with_values():
@@ -624,8 +631,9 @@ def test_synthetic_fewer_than_five_cards_writes_the_floor_statement_listing_each
     assert res["floor_met"] is False and res["cards"] == []
     assert res["rendered"] == ["C5", "C6", "C7", "C8"]
     msg = "\n".join(H.floor_lines([_card(c) for c in res["rendered"]], res["omitted"], 5))
-    assert "only 4 of 9" in msg and "5 are needed" in msg
-    for cid in ("C1 GEODNET", "C2 Morpho", "C3", "C4 Hyperliquid", "C9 Fairness league"):
+    # R45f: C2 is retired. Was "only 4 of 9", and "C2 Morpho" in the list below
+    assert "only 4 of 8" in msg and "5 are needed" in msg
+    for cid in ("C1 GEODNET", "C3", "C4 Hyperliquid", "C9 Fairness league"):
         assert cid in msg, msg
     assert "numeric=2" in msg
     assert "key=0.5" in msg and "needs key >= 1.0" in msg and "needs the Summary" not in msg
@@ -861,9 +869,9 @@ def test_synthetic_a_chip_that_evaluates_to_an_error_or_blank_fails_the_build():
 
 
 def test_synthetic_a_code_in_a_chip_is_shown_as_the_code_not_as_a_number():
+    # R45f: C2 (the only card quoting TVL change) is retired. Was: Morpho's TVL change "n/a" shown on C2 as the code.
     wb, res = run(over={"Morpho": {"tvl": "n/a"}})
-    assert "C2" in res["cards"]
-    assert any(ln.strip() == "TVL change, selected period: n/a" for ln in res["lines"])
+    assert "C2" not in res["cards"]
 
 
 # ================================================================================================= the hooks
@@ -950,7 +958,8 @@ def test_b_the_reader_has_highlights_first_and_the_fixture_cards(built):
     assert last["cards"] == ["C3", "C5", "C7", "C8", "C9"], last["cards"]
     # R20: C2's line reads "C2: a cell it quotes is not on the reader" (Morpho is off the A2 tab) — the id without ":"
     why = {o.split(" ")[0].rstrip(":") for o in last["omitted"]}
-    assert why == {"C1", "C2", "C4", "C6"}, last["omitted"]
+    # R45f: C2 is retired, so it is not among the omitted. Was {"C1", "C2", "C4", "C6"}
+    assert why == {"C1", "C4", "C6"}, last["omitted"]
 
 
 @RETIRED
@@ -1001,8 +1010,9 @@ def test_d_the_production_floor_of_five_is_not_met_on_the_fixture_numbers_and_li
     res = H.add_highlights(wb, None, min_cards=6)
     assert res["floor_met"] is False and res["cards"] == [] and res["rendered"] == ["C3", "C5", "C7", "C8", "C9"]
     msg = "\n".join(res["lines"])
-    assert "only 5 of 9" in msg and "6 are needed" in msg
+    assert "only 5 of 8" in msg and "6 are needed" in msg            # R45f: C2 retired; was "only 5 of 9"
     # R20: Morpho is off the A2 tab (Jake's tags), so C2 is omitted for a missing row, not a failed condition
     # (was "C2 Morpho")
-    for cid in ("C1 GEODNET", "C2: a cell it quotes is not on the reader", "C4 Hyperliquid", "C6 Fluid"):
+    # R45f: C2 is retired; "C2: a cell it quotes is not on the reader" was in this list
+    for cid in ("C1 GEODNET", "C4 Hyperliquid", "C6 Fluid"):
         assert cid in msg, msg

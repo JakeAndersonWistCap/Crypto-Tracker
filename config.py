@@ -59840,3 +59840,59 @@ def cadence_state(project: str, metric: str, last, asof) -> dict:
     else:
         due = a - _dt.timedelta(days=1)
     return {"cadence": cad, "why": why, "due": due, "behind": due is not None and (lst is None or lst < due)}
+
+
+
+# =====================================================================================================================
+# R45f LANE SEAM (Jake 2026-12-10, third message, item 1). docs/r45f_lane_seam.md. Self-contained: it only adds keys.
+# (a) AERODROME'S DEFILLAMA PRICE SOURCE. fetch.xref.llama_key read the legacy AERO contract on Base (the verified
+# erc20_total_supply contract above). Jake: "Point Aerodrome's DefiLlama price at the new token (0x3f5b…a4ee) from the
+# 2026-10-22 cutover." Declared as a handover, as the CoinGecko id was (coingecko_id_handover, R8.1) and as Aethir's
+# DefiLlama key was (series_handover price_usd_llama, G11 C1). The two tokens swap 1:1. Read on coins.llama.fi on
+# 2026-12-10: the new token's history starts 2026-10-23, and from then the two contracts' 00:00 prices agree within 1%.
+# Before the cutover the legacy contract was the only AERO, so the stored rows stay as they are. Since R21 (2026-11-25)
+# xref does not read coins.llama.fi, so this changes no read today; it is the key any later read uses.
+# (c) THE SEAM WINDOW. Jake: "A stitched price passes when the 5 days either side of the seam agree within 2%." It
+# replaces R45e's every-overlapping-day reading in the price_usd overlap spec. The seam is CoinGecko's first stored day.
+# The window is the 5 days before it, the seam day and the 5 days after it (11 days). Every day in it where both legs
+# hold a value is compared, and every one must be within 2%. Fewer than 5 common days before the seam or after it reads
+# UNCHECKED, never PASSED (build_workbook._seam_window_overlap). Nothing else in the machinery changes.
+# =====================================================================================================================
+AERO_LLAMA_LEGACY = "base:0x940181a94a35a4569e4529a3cdfb74e38fd98631"
+AERO_LLAMA_NEW = "base:0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee"
+PROJECT_BY_NAME["Aerodrome"]["llama_key_handover"] = {
+    "from": AERO_LLAMA_LEGACY, "to": AERO_LLAMA_NEW, "at": "2026-10-22", "declared": "2026-12-10",
+    "why": "the merged AERO token from the 2026-10-22 cutover, as CoinMarketCap lists it; the legacy contract follows "
+           "the legacy token (Jake 2026-12-10, R45f)"}
+PROJECT_BY_NAME["Aerodrome"].setdefault("series_handover", {})["price_usd_llama"] = {
+    "ordered_points": ("defillama_coins:" + AERO_LLAMA_LEGACY, "defillama_coins:" + AERO_LLAMA_NEW),
+    "at": "2026-10-22",
+    "why": "DefiLlama coins keyed by the legacy AERO contract on Base, then by the merged AERO token from the 2026-10-22 "
+           "cutover (fetch.xref.llama_key reads config llama_key_handover)",
+    "composition_change": "none: the two tokens swap 1:1; read 2026-12-10, their 00:00 prices agree within 1% from "
+                          "2026-10-23, the new token's first DefiLlama day",
+    "declared": "2026-12-10"}
+for _p in PROJECTS:
+    _ov = ((_p.get("series_handover") or {}).get("price_usd") or {}).get("overlap")
+    if isinstance(_ov, dict) and _ov.get("a") == "price_usd_llama" and _ov.get("only_if_stitched"):
+        _ov.update({"seam_window_days": 5, "min_each_side": 5,
+                    "why_unchecked": "CoinGecko holds no day before its first stored day, the seam"})
+
+
+def _load_r45f_seam_moves() -> int:
+    """Declare the frozen cells R45f's seam window moves (tests/fixtures/frozen_moves_r45f_seam.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r45f_seam.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45F_SEAM_MOVES_DECLARED = _load_r45f_seam_moves()

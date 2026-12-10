@@ -271,7 +271,12 @@ class CrossRefs:
     @staticmethod
     def llama_key(p: dict) -> tuple[str, bool]:
         """(coins key, independent?) — the token's verified chain:address where config has one, else
-        coingecko:<id> (CoinGecko's own price relayed: not independent)."""
+        coingecko:<id> (CoinGecko's own price relayed: not independent). R45f: a declared llama_key_handover
+        (Aerodrome's merged token from the 2026-10-22 cutover; config series_handover price_usd_llama) gives its
+        later key."""
+        ho = p.get("llama_key_handover") or {}
+        if ho.get("to"):
+            return ho["to"], True
         cs = p.get("contracts") or {}
         for c in (cs.values() if isinstance(cs, dict) else cs):
             if isinstance(c, dict) and c.get("kind") == "erc20_total_supply" and c.get("verified") \

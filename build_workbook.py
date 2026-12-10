@@ -2618,6 +2618,8 @@ def handover_overlap(groups: dict, project: str, spec: dict) -> dict:
         return (g.assign(d=pd.to_datetime(g["date"]).dt.normalize()).drop_duplicates("d", keep="last")
                 .set_index("d")["value"].astype(float))
     a, b = daily(spec["a"], spec.get("a_point")), daily(spec["b"], spec.get("b_point"))
+    if spec.get("seam_window_days"):
+        return _seam_window_overlap(a, b, spec)
     tol, need = float(spec.get("tolerance_pct", 2.0)), int(spec.get("min_days", 3))
     common = a.index.intersection(b.index)
     common = common[a[common] != 0]
@@ -2665,6 +2667,52 @@ def handover_overlap(groups: dict, project: str, spec: dict) -> dict:
                    f"({gap[last]:+.2f}%); worst {gap[worst]:+.2f}% on {worst.date()}{per_day}; "
                    f"tolerance ±{tol:g}% over ≥{need} days"
                    + ("" if out["passed"] else f" — {spec.get('if_not_passed', 'a CHANGE OF BASIS at the seam, not a flow')}"))
+    return out
+
+
+def _seam_window_overlap(a: pd.Series, b: pd.Series, spec: dict) -> dict:
+    """R45f THE SEAM WINDOW (Jake 2026-12-10: "A stitched price passes when the 5 days either side of the seam agree
+    within 2%"). The seam is the later leg's first stored day. The window is the N days before it, the seam day and the
+    N days after it. Every day in the window where both legs hold a value is compared. Fewer than min_each_side common
+    days before the seam or after it: UNCHECKED, never passed. Otherwise PASSED only when every compared day is within
+    tolerance_pct. The seam day is in the window and the test, and counts on neither side."""
+    n, tol = int(spec["seam_window_days"]), float(spec.get("tolerance_pct", 2.0))
+    need = int(spec.get("min_each_side", n))
+    la = spec["a"] + (f" [{spec['a_label']}]" if spec.get("a_label") else "")
+    lb = spec["b"] + (f" [{spec['b_label']}]" if spec.get("b_label") else "")
+    out = {"a_metric": spec["a"], "b_metric": spec["b"], "tolerance_pct": tol, "min_each_side": need,
+           "passed": False, "unchecked": True, "common_days": 0, "before": 0, "after": 0}
+    if b.empty:
+        out["text"] = f"OVERLAP CHECK UNCHECKED (the seam window): {lb} holds no day, so there is no seam"
+        return out
+    seam = b.index.min()
+    lo, hi = seam - pd.Timedelta(days=n), seam + pd.Timedelta(days=n)
+    common = a.index.intersection(b.index)
+    common = common[(a[common] != 0) & (common >= lo) & (common <= hi)]
+    before, after = int((common < seam).sum()), int((common > seam).sum())
+    out.update(seam=str(seam.date()), common_days=int(len(common)), before=before, after=after,
+               window=(str(lo.date()), str(hi.date())))
+    # the verdict opens the text, as handover_overlap's does: reader_labels reads "OVERLAP CHECK PASSED" as a sound seam
+    where = (f" (the seam window on {seam.date()}: {lb} vs {la}, the {n} days either side and the seam day, "
+             f"{lo.date()}..{hi.date()})")
+    if len(common):
+        gap = (b[common] / a[common] - 1.0) * 100.0
+        worst = gap.abs().idxmax()
+        out.update(worst_gap=float(gap[worst]), worst_day=str(worst.date()),
+                   per_day={str(d.date()): float(gap[d]) for d in common})
+        days = ", ".join(f"{d.strftime('%m-%d')} {gap[d]:+.2f}%" for d in common)
+    if before < need or after < need:
+        out["text"] = ("OVERLAP CHECK UNCHECKED" + where + f": {before} common day(s) before the seam and {after} "
+                       f"after; at least {need} each side are needed"
+                       + (f" (compared: {days}; worst {out['worst_gap']:+.2f}%)" if len(common) else "")
+                       + (f" ({spec['why_unchecked']})" if spec.get("why_unchecked") and before < need else ""))
+        return out
+    out["unchecked"] = False
+    out["passed"] = float(gap.abs().max()) <= tol
+    out["text"] = (f"OVERLAP CHECK {'PASSED' if out['passed'] else 'NOT PASSED'}" + where
+                   + f": {before} day(s) before, {after} after; "
+                   f"worst {out['worst_gap']:+.2f}% on {out['worst_day']}; every day must be within ±{tol:g}% — {days}"
+                   + ("" if out["passed"] else f" — {spec.get('if_not_passed', 'a CHANGE OF BASIS at the seam')}"))
     return out
 
 

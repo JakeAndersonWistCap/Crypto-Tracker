@@ -717,7 +717,15 @@ def card_c9(L: Lookup) -> Card:
                 [L.ref(C, n, head) for n, _ in codes] if count else None)
 
 
-CARD_BUILDERS = (card_c1, card_c2, card_c3, card_c4, card_c5, card_c6, card_c7, card_c8, card_c9)
+# R45f (Jake 2026-12-10, item 3: "C2: change its condition to read Morpho from Pays holders (A3), where Morpho lives. If
+# the card only makes sense on Networks (A2), retire it and tell me why."): C2 IS RETIRED. Its rule, its title and its
+# first two chips are the A2 key, customer revenue ÷ emissions. A3's key is revenue sent to holders ÷ new supply, a
+# different quantity, and the card's point is that Morpho's revenue does not reach the token, which would make that key
+# zero. card_c2 and its condition functions stay defined; the card is no longer built. The other rules and the floor of
+# 5 are unchanged.
+CARD_BUILDERS = (card_c1, card_c3, card_c4, card_c5, card_c6, card_c7, card_c8, card_c9)
+RETIRED_CARDS = {"C2": "Jake 2026-12-10 (R45f): the card reads the Networks (A2) key, customer revenue ÷ emissions, and "
+                       "Morpho is not on Networks; on Pays holders (A3) the key is a different quantity"}
 
 
 def build_cards(L: Lookup):
