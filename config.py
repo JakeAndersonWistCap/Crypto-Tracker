@@ -60161,3 +60161,213 @@ def _wire_r45g_cg_reread() -> tuple:
 
 
 R45G_CG_WIRED = _wire_r45g_cg_reread()
+
+# =====================================================================================================================
+# R45i LANE REVD — CHAINLINK (Jake 2026-12-10, sixth message: "DefiLlama's 'Chainlink Staking' revenue is the Reserve
+# inflow, the same flow we measure. No series change. Yes to the wording change on the route note. Holder revenue stays
+# as decision 4 (a)."). docs/r45h_lane_rev.md section 1 and docs/r45i_lane_revd.md. Words only: no series, no figure.
+# =====================================================================================================================
+_R45I_CL_OLD = "CROSS-CHECK: DefiLlama's 'chainlink' dailyRevenue, $14,150,084 on the same days (0.4%)"
+assert _R45I_CL_OLD in REVENUE_SPLIT["Chainlink"]["revenue"]["route"]
+REVENUE_SPLIT["Chainlink"]["revenue"] = {
+    **REVENUE_SPLIT["Chainlink"]["revenue"],
+    "route": REVENUE_SPLIT["Chainlink"]["revenue"]["route"].replace(
+        _R45I_CL_OLD,
+        "CROSS-CHECK: DefiLlama's 'chainlink' dailyRevenue, $14,150,084 on the same days (0.4%). DefiLlama lists this "
+        "revenue under its child 'Chainlink Staking' (listing 3905). That is DefiLlama's name for the listing. The "
+        "figure is not staking yield. Its adapter (dimension-adapters fees/chainlink) counts the LINK the Payment "
+        "Abstraction contract 0x5680681E… sends to the Reserve 0x9A709B7B…, the same transfers this line reads "
+        "(R45i, Jake 2026-12-10). Staking rewards are paid from released supply. They are outflow (a), in no revenue "
+        "line")}
+del _R45I_CL_OLD
+
+
+# R45i's declared moves: one fixture per item (tests/fixtures/frozen_moves_r45i_<item>.json), each loaded where its
+# item's code sits, in build order (chainlink, plume, uniswap, sky). A cell two items move takes the later item's value
+# as a later step under "then". Reasons read "Jake 2026-12-10 R45i <item>".
+def _load_r45i_moves(item: str) -> int:
+    """Declare the frozen cells R45i item `item` moves (tests/fixtures/frozen_moves_r45i_<item>.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45i_{item}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45I_MOVES_DECLARED = {"chainlink": _load_r45i_moves("chainlink")}
+
+# =====================================================================================================================
+# R45i LANE REVD — PLUME'S REVENUE (Jake 2026-12-10, sixth message, item 2: "count the traced vault fees as revenue now
+# (gas plus the $277.2k). The four untraced vaults' fees (nBASIS, nCREDIT, nONRE, nREAH1, $235) stay out of revenue,
+# with the reason on the cell. Re-check them when they're first paid. Holder revenue stays 0. Set confidence honestly
+# for a line resting on a wallet trace."). docs/r45f_lane_plume.md sections 2 and 3, docs/r45i_lane_revd.md.
+#   REVENUE = the chain's gas (fees_usd, which revenue_usd equals: REVENUE_FROM_FEES) + the fees of the vaults whose payout wallet the trace ties to Plume or Nest
+#   (vault_charged_fees_traced_usd: the same API answer as vault_charged_fees_usd, summed over those vaults only; the
+#   vault list is config.PLUME_PAYOUT_TRACE, class "plume"). A day only where both legs hold a row (REVENUE_TOTAL).
+#   LEFT OUT: the vaults of class "untraced" (nBASIS, nCREDIT, nONRE, nREAH1, nUSDGO+) and any vault the trace does not
+#   list. Their fees were 235.29 dollars of 277,448.82 in the 90 days to 2026-12-09 (433.58 of 179,711.91 in the dumps'
+#   window). The reason is on the cell, through its confidence note.
+#   RE-CHECK: each daily read (fetch/nest_history.payout_flags) puts a vault whose fees are left out on the Review Queue
+#   the first time it records a fee claim (reason plume_payout_untraced_claim), and any vault the trace does not list.
+#   CONFIDENCE: the revenue cell is AMBER. Its larger leg rests on an on-chain trace of plain wallets that no published
+#   label names (CELL_QUALIFIERS, the R41 mechanism for a declared qualifier said on the figure).
+# =====================================================================================================================
+_R45I_PL_DECIDED = "Jake 2026-12-10 R45i plume"
+_R45I_PL_LEFT_OUT = (
+    "Four vaults' fees are left out of revenue: nBASIS, nCREDIT, nONRE and nREAH1 (and nUSDGO+, whose payout is not "
+    "found). Their payout wallets have never sent or received a transaction, so nothing ties them to anyone. Their fees "
+    "were 235.29 dollars of the vaults' 277,448.82 in the 90 days to 2026-12-09. They are re-checked when first paid: "
+    "the daily read puts a left-out vault's first fee claim on the Review Queue")
+PLUME_VAULT_FEES.update({
+    "traced_metric": "vault_charged_fees_traced_usd",
+    "traced_source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]"})
+METRICS["vault_charged_fees_traced_usd"] = {
+    "label": "Plume Vaults (Nest) fees CHARGED per day by the vaults whose payout wallet is traced to Plume or Nest ($, "
+             "the same API answer as vault_charged_fees_usd, summed over those vaults only: config.PLUME_PAYOUT_TRACE "
+             "class 'plume') — the VAULT FEES leg of the S13 REVENUE line (R45i)",
+    "kind": "flow", "unit": "usd", "archetypes": [], "tiers": [1], "sanity_min": 0, "sanity_max": 1e7,
+    "only_projects": ("Plume",),
+    "source_kind": METRICS["vault_charged_fees_usd"]["source_kind"],
+    "onchain_replacement": METRICS["vault_charged_fees_usd"]["onchain_replacement"]}
+FULL_HISTORY_SERIES[("Plume", "vault_charged_fees_traced_usd")] = FULL_HISTORY_SERIES[("Plume", "vault_charged_fees_usd")]
+FIXTURE_APPENDS["Plume"] = (*FIXTURE_APPENDS["Plume"], "fixtures/r45i_plume_traced_fees.json")
+# The gas leg is fees_usd: Plume's revenue_usd is formed from it later in the build (REVENUE_FROM_FEES: the protocol
+# captures 100% of gas), after the totals are summed, so the total reads the same gas series directly
+REVENUE_TOTAL["Plume"] = ("fees_usd", "vault_charged_fees_traced_usd")
+REVENUE_SPLIT["Plume"] = {
+    **REVENUE_SPLIT["Plume"],
+    "round": "R45i lane REVD (" + _R45I_PL_DECIDED + "; was R45f: REVENUE waiting on the trace; R42b: REVENUE = gas)",
+    "revenue": {"metric": "revenue_total_usd", "primary": False,
+                "route": "GAS (on chain: explorer.plume.org stats txnsFee x that day's price) + the VAULT FEES of the "
+                         "vaults whose payout wallet is Plume's or Nest's (Plume's vault API api.nest.credit/v1/vaults/"
+                         "fees, by vault; the payout wallets traced on chain " + _R45F_PL_READ + ", "
+                         "config.PLUME_PAYOUT_TRACE, docs/r45f_lane_plume.md). The traced vault fees were 277,213.53 "
+                         "dollars in the 90 days to 2026-12-09. " + _R45I_PL_LEFT_OUT + ". SECONDARY: the vault leg "
+                         "rests on a wallet trace that no published label confirms"},
+    "holder_share": {"route": "holder revenue ÷ revenue = 0 ÷ (gas + the traced vault fees): 0% (a measured 0 over a "
+                              "positive revenue)"},
+    "other_recipients": "VAULT DEPOSITORS: the vault yield leg of FEES (DefiLlama's supply-side revenue = its fees). "
+                        "The vaults' own fees go to each vault's payout wallet: Plume's or Nest's for every vault but "
+                        "four, whose wallets are not yet traced and whose fees are out of revenue. Of the "
+                        "RewardDistributor's gas receipts 87.5% goes to the unlabelled EOA 0x07DC8589… and 12.5% is "
+                        "bridged to Ethereum",
+    "composition": "FEES is mostly vault yield paid to depositors; the vaults' own fees are about a tenth of it and gas "
+                   "about 0.2%. REVENUE is gas plus the traced vaults' fees, so it is mostly vault fees",
+}
+S13_SAME_DAYS["Plume"] = ("fees", "revenue", "holder_revenue")     # was R45f's (fees, holder_revenue): revenue is held
+_R45I_PL_AMBER = (
+    "RESTS ON AN ON-CHAIN WALLET TRACE, NO PUBLISHED LABEL (" + _R45I_PL_DECIDED + "): most of this revenue is the "
+    "vaults' fees paid to payout wallets traced on chain to Plume or Nest. Six of them are plain wallets that no "
+    "published label names (docs/r45f_lane_plume.md section 3). " + _R45I_PL_LEFT_OUT)
+CELL_QUALIFIERS = globals().get("CELL_QUALIFIERS") or {}
+for _m in ("revenue_total_usd", "revenue_total_usd_s13d", "vault_charged_fees_traced_usd"):
+    CELL_QUALIFIERS[("Plume", _m)] = _R45I_PL_AMBER
+for _q in OPEN_QUESTIONS:
+    if _q.get("project") == "Plume" and str(_q.get("topic", "")).startswith("PLUME'S OWN CUT OF VAULT FEES"):
+        _q["reason"] += (" R45i (Jake 2026-12-10): the traced vaults' fees are counted as revenue. The four untraced "
+                         "vaults' fees stay out until their first claim is traced (the daily read flags it)")
+
+
+R45I_MOVES_DECLARED["plume"] = _load_r45i_moves("plume")
+
+# =====================================================================================================================
+# R45i LANE REVD — UNISWAP'S HOLDER REVENUE (Jake 2026-12-10, sixth message, item 3: "holder revenue reads
+# revenue_usd_s13d. The payout ratio follows to 1.0, because over 100% is bridge timing, not real. The burn as it lands
+# stays beside it as the cross-check."). docs/r45h_lane_rev.md section 2, docs/r45i_lane_revd.md. It replaces R13's
+# decision that kept the burn as the holder revenue line.
+#   HOLDER REVENUE = the revenue line's own series (revenue_usd, on the S13 lines' same covered days: revenue_usd_s13d).
+#   The fee switch sends every protocol fee to the burn, so the holder share is 1 by mechanism. DefiLlama books it the
+#   same way: its holdersRevenue equals its revenue on every day.
+#   THE CROSS-CHECK: the burn as it lands at 0x…dEaD (holder_value_revenue_usd) is kept as its own line,
+#   "holder_revenue_crosscheck", cut to the same covered days as before (holder_value_revenue_usd_s13d, on the Data tab
+#   where it was). The same-days cut still pairs revenue with the burn, so the revenue line keeps its days.
+#   HOLDER SHARE = holder revenue ÷ revenue = 1.0. R13's one-basis share (S13_SHARE_BASIS) is retired for Uniswap: the
+#   two lines are one series, so there is no price point to undo. Its record is kept under R45I_UNI_SHARE_BASIS_WAS.
+#   NET PAYOUT RATIO = the holder share (PR1.U7): it reads the two S13 lines (PAYOUT_READS_S13_HOLDER) and is 1.0. The
+#   gross payout ratio (credited holder value ÷ fees) and holder value yield keep the burn (HOLDER_VALUE): unchanged.
+# =====================================================================================================================
+_R45I_UNI_DECIDED = "Jake 2026-12-10 R45i uniswap"
+REVENUE_SPLIT["Uniswap"]["holder_revenue_crosscheck"] = {
+    **REVENUE_SPLIT["Uniswap"]["holder_revenue"],
+    "primary": False,
+    "route": "THE CROSS-CHECK (" + _R45I_UNI_DECIDED + "; the holder revenue line until R45i): "
+             + REVENUE_SPLIT["Uniswap"]["holder_revenue"]["route"]
+             + ". It measures the same burns as the revenue line, at their landing: an L2 release lands after its "
+               "bridge (about 7 days), so over a window it can read above revenue. That is bridge timing, not payout"}
+REVENUE_SPLIT["Uniswap"]["holder_revenue"] = {
+    "metric": "revenue_usd", "primary": False,
+    "was": REVENUE_SPLIT["Uniswap"]["holder_revenue"],
+    "route": "THE REVENUE LINE'S OWN SERIES (" + _R45I_UNI_DECIDED + "): the fee switch sends every protocol fee to "
+             "the UNI burn, so all of revenue reaches holders by mechanism. DefiLlama's holdersRevenue equals its "
+             "revenue on every day. Read on the S13 lines' same covered days. THE CROSS-CHECK BESIDE IT: the burn as it "
+             "lands at 0x…dEaD (holder_value_revenue_usd_s13d), which differs by bridge timing and the price between "
+             "release and landing"}
+REVENUE_SPLIT["Uniswap"]["holder_share"] = {
+    "was": REVENUE_SPLIT["Uniswap"]["holder_share"],
+    "route": "holder revenue ÷ revenue over the same covered days = 1.0: holder revenue is the revenue series (" +
+             _R45I_UNI_DECIDED + "). The share is 1 by mechanism: every protocol fee goes to the burn. The burn as it "
+             "lands (the cross-check) can read above revenue over a window. That is bridge timing, not a payout above "
+             "100%"}
+REVENUE_SPLIT["Uniswap"]["after_jar_handover"] = {
+    **REVENUE_SPLIT["Uniswap"]["after_jar_handover"],
+    "holder_share": {"route": "holder revenue ÷ revenue = 1.0 on any build: holder revenue reads the revenue line's "
+                              "own series (" + _R45I_UNI_DECIDED + "), whichever measuring point revenue is on"}}
+S13_SAME_DAYS["Uniswap"] = ("revenue", "holder_revenue_crosscheck")   # was ("revenue", "holder_revenue"): the same pair
+R45I_UNI_SHARE_BASIS_WAS = S13_SHARE_BASIS.pop("Uniswap")
+PAYOUT_READS_S13_HOLDER = {
+    "Uniswap": "the net payout ratio is the holder share (PR1.U7), read on the S13 lines; holder revenue is the revenue "
+               "series by mechanism (" + _R45I_UNI_DECIDED + ")"}
+PAYOUT_ABOVE_ONE["Uniswap"] = (
+    "Reads 1.0 by construction from R45i (" + _R45I_UNI_DECIDED + "): holder revenue is the revenue series, because "
+    "every protocol fee goes to the burn. Over 100% was bridge timing, not real: an L2 release lands at 0x…dEaD after "
+    "its bridge. The cross-check, the burn as it lands against revenue: {live}")
+
+R45I_MOVES_DECLARED["uniswap"] = _load_r45i_moves("uniswap")
+
+# =====================================================================================================================
+# R45i LANE REVD — SKY'S REVENUE (Jake 2026-12-10, sixth message, item 4: "the stUSDS rate is a savings cost. Revenue =
+# Block Analitica revenue less Savings less Staking."). docs/r45h_lane_rev.md section 3, docs/r45i_lane_revd.md (with
+# the trace of November). It replaces R6.1's revenue, which deducted the Savings items only.
+#   REVENUE (S13 line 2) = Block Analitica's P&L revenue (every income item) − the P&L expense items of subcategory
+#   "Savings" (SSR, DSR) − those of subcategory "Staking" (STR, the stUSDS rate), month by month, from the same two
+#   answers (fetch/sky_accounting.py): sky_revenue_after_savings_staking_usd_ba. The stUSDS rate is paid to USDS holders
+#   who lend to the SKY-backed vaults (LSEV2-SKY-A); it moves with that vault's stability fee, almost to the dollar.
+#   R6.1's series (revenue − Savings) stays stored beside it, as does the new Staking item (sky_staking_cost_usd_ba).
+#   The dumps hold neither new series: fixtures/r45i_sky_staking.json appends them, read 2026-12-10 by the same code.
+#   Today's answer equals the dump's stored revenue − Savings in all 21 months to the dollar.
+# =====================================================================================================================
+_R45I_SKY_DECIDED = "Jake 2026-12-10 R45i sky"
+PROJECT_BY_NAME["Sky"]["sky_accounting"]["metrics"].update({
+    "staking_cost": "sky_staking_cost_usd_ba", "revenue_after_savings_staking": "sky_revenue_after_savings_staking_usd_ba"})
+METRICS["sky_staking_cost_usd_ba"] = {
+    "label": "Sky's stUSDS rate cost per month ($, Block Analitica P&L expense subcategory 'Staking': STR 'USDS Staking "
+             "(stUSDS)') — a savings cost REVENUE subtracts from fees (R45i)", "kind": "flow", "unit": "usd",
+    "archetypes": [3], "tiers": [3], "sanity_min": -1e9, "sanity_max": 1e10, "only_projects": ("Sky",)}
+METRICS["sky_revenue_after_savings_staking_usd_ba"] = {
+    "label": "Sky REVENUE per month ($) = Block Analitica P&L revenue (every income item: PSM, the Primes / Stars, RWA, "
+             "crypto vaults) − the savings rate (SSR + DSR) − the stUSDS rate (STR) — S13 line 2 per Jake's decision "
+             "(R45i)", "kind": "flow", "unit": "usd", "archetypes": [3], "tiers": [3], "sanity_min": -1e10,
+    "sanity_max": 1e10, "only_projects": ("Sky",)}
+FIXTURE_APPENDS["Sky"] = (*FIXTURE_APPENDS.get("Sky", ()), "fixtures/r45i_sky_staking.json")
+REVENUE_SPLIT["Sky"] = {
+    **REVENUE_SPLIT["Sky"],
+    "round": "R45i lane REVD (" + _R45I_SKY_DECIDED + "; was R6.1, Jake 2026-11-16: revenue less Savings only)",
+    "revenue": {"metric": "sky_revenue_after_savings_staking_usd_ba", "primary": False,
+                "was": REVENUE_SPLIT["Sky"]["revenue"],
+                "route": "fees − the savings costs paid to USDS holders, month by month: the savings rate to sUSDS / "
+                         "sDAI holders (Block Analitica P&L expense items SSR 'USDS Savings (sUSDS)' + DSR 'DAI "
+                         "Savings') and the stUSDS rate (P&L expense item STR 'USDS Staking (stUSDS)', subcategory "
+                         "'Staking') (" + _R45I_SKY_DECIDED + "). DefiLlama deducts the stUSDS rate too. R6.1's "
+                         "revenue less the savings rate alone stays stored beside it (sky_revenue_after_savings_usd_ba)"},
+    "other_recipients": "sUSDS / sDAI holders: the savings rate; stUSDS holders: the stUSDS rate (both fees − revenue); "
+                        "the Stars' distribution rewards are other expenses inside revenue",
+}
+
+R45I_MOVES_DECLARED["sky"] = _load_r45i_moves("sky")

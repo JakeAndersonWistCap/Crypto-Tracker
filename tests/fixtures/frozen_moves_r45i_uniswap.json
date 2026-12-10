@@ -1,0 +1,74 @@
+{
+ "Uniswap": {
+  "audit|CP Comparability|HOLDER REVENUE Q0 ($) — S13 line 3: the part of revenue reaching token holders": [
+   {
+    "date": "2026-12-10",
+    "to": 29795323.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "audit|CP Comparability|HOLDER SHARE = holder revenue ÷ revenue, per covered day (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "audit|CP Comparability|Payout ratio — the project's own net basis = credited holder value ÷ revenue (config revenue basis)": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Payout ratio": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|Business|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-10",
+    "to": 29795323.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|Business|Holder share (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|Comparison|Holder revenue (S13), 90 days": [
+   {
+    "date": "2026-12-10",
+    "to": 29795323.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|Comparison|Holder share (S13)": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|Comparison|Payout ratio": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ],
+  "reader|Summary|Payout ratio": [
+   {
+    "date": "2026-12-10",
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45i uniswap"
+   }
+  ]
+ }
+}

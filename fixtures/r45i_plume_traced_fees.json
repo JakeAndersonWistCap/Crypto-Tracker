@@ -1,0 +1,1522 @@
+{
+ "meta": {
+  "kind": "fixture_append",
+  "lane": "R45i lane REVD",
+  "made_on": "2026-12-10",
+  "why": "Jake 2026-12-10 R45i plume: Plume's revenue is gas plus the fees of the vaults whose payout wallet is traced to Plume or Nest. Plume's frozen dump (as of 2026-12-07) holds no row of the traced series: the complete days of its range from the series' first day are appended, the same days as fixtures/r45f_plume_vault_fees.json",
+  "made_from": {
+   "vault_charged_fees_traced_usd": "api.nest.credit/v1/vaults/fees (Plume's own vault API, keyless, robots.txt 404), one GET read 2026-12-10T18:25:33Z by fetch/nest_history.vault_fee_rows(end=2026-12-07)"
+  },
+  "lines": [
+   "Plume vault fees Plume/vault_charged_fees_usd: 22 vault(s); 186 day(s) 2026-06-03..2026-12-06, sum 352,844.29: the five charge types per UTC day, https://api.nest.credit/v1/vaults/fees",
+   "NOT WRITTEN Plume/vault_charged_fees_usd 2026-06-12: nest-treasury-vault managementFee 28,345,500.00 is above the declared bound 1,000,000 for one vault-day (never 0, never carried)",
+   "Plume vault fees Plume/vault_charged_fees_usd: the 90 days to 2026-12-06: sum 272,964.76 over 90 day(s)",
+   "Plume vault fees Plume/vault_charged_fees_traced_usd: the vaults whose payout wallet is Plume's or Nest's; the 90 days to 2026-12-06: sum 272,758.96 over 90 day(s); left out (payout not traced): 205.80",
+   "NOT WRITTEN Plume/vault_charged_fees_traced_usd 2026-06-12: nest-treasury-vault managementFee 28,345,500.00 is above the declared bound 1,000,000 for one vault-day (never 0, never carried)"
+  ]
+ },
+ "projects": {
+  "Plume": {
+   "dump": {
+    "asof": "2026-12-07",
+    "dumped_at": "2026-12-07T14:20:23.945259+00:00"
+   },
+   "cut": {
+    "from": "2026-06-03",
+    "to": "2026-12-06",
+    "why": "the series' first day (the accountants' first accrual) to the last complete day at the dump's as-of"
+   },
+   "replaces": [],
+   "metrics": [
+    {
+     "date": "2026-06-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 243.033672,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 192.4441,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2.971549,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 106.762742,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-07",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 7.587929,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-08",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 242.118608,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-09",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 192.021201,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-10",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 313.574572,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-11",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 10.489436,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-13",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 0.009631,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-14",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 10.546158,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-15",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 114.305636,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-16",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 89.30802,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-17",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 113.234388,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-18",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 619.710353,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-19",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 11.930046,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-20",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 85.289575,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-21",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 17.861732,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-22",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 154.755591,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-23",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 48.638588,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-24",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 142.227867,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-25",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 194.787369,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-26",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 143.894977,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-27",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1.438166,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-28",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 9.946596,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-29",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 522.780667,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-06-30",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 178.88401,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-01",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 405.935711,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-02",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 203.350914,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 177.888687,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 0.011231,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 10.00918,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 485.863582,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-07",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 121.259705,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-08",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 126.831544,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-09",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1074.771606,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-10",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 226.860258,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-11",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 47.446218,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-12",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 13.699442,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-13",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1332.575871,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-14",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 518.771104,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-15",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 598.301498,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-16",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 651.560534,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-17",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 968.663842,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-18",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 513.006469,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-19",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 39.330161,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-20",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1115.947343,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-21",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 959.434363,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-22",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 832.086153,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-23",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 748.787681,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-24",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 149.672116,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-25",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 47.053143,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-26",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 189.995811,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-27",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3506.166145,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-28",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 696.505403,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-29",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1464.914105,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-30",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 741.605884,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-07-31",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1489.522095,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-01",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 852.144539,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-02",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 833.999231,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1289.875884,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1361.605489,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1015.03522,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1325.012731,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-07",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1306.953953,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-08",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1137.664113,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-09",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1045.36754,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-10",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1703.962513,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-11",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1240.440088,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-12",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1459.919226,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-13",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1537.10671,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-14",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1523.3949,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-15",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1085.66342,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-16",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1281.112642,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-17",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1957.701188,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-18",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1268.11852,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-19",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1384.523451,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-20",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1761.180978,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-21",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1462.022392,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-22",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1123.93108,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-23",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1539.50906,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-24",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2052.026144,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-25",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1759.410269,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-26",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1374.788446,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-27",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1632.039344,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-28",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1647.229209,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-29",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1439.495351,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-30",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 138.887104,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-08-31",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3573.540141,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-01",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1503.654698,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-02",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1973.71327,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1821.734632,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2050.791836,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1411.834613,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1714.575034,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-07",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1603.1813,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-08",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2948.12687,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-09",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2197.770735,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-10",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1019.733136,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-11",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3296.183192,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-12",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1803.539594,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-13",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1908.274934,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-14",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 8145.204878,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-15",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2079.057389,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-16",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2024.231743,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-17",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2510.935544,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-18",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3790.439005,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-19",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1391.441211,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-20",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1734.01425,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-21",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2802.918887,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-22",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1907.245647,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-23",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2413.607639,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-24",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2409.132862,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-25",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2260.999862,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-26",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2463.028916,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-27",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2066.268216,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-28",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3842.383603,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-29",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2434.598497,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2120.333689,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-01",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2301.916905,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-02",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3018.488187,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2103.318468,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2363.608039,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 4240.131131,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2265.139189,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-07",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 8028.788288,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-08",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 7460.046243,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-09",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 7146.514789,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-10",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2254.248169,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-11",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2558.657937,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-12",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2278.325367,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-13",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3382.28698,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-14",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2662.64565,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-15",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 13615.077203,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-16",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3277.919681,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-17",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2389.661888,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-18",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1989.813287,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-19",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 4796.828421,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-20",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3484.447639,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-21",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2824.513741,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-22",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2417.865436,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-23",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2435.843688,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-24",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2128.828855,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-25",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2239.226742,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-26",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3265.607749,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-27",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 4129.343074,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-28",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2713.310737,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-29",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2194.823605,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-30",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2897.83085,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-10-31",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2369.847873,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-01",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2165.127927,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-02",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2468.197473,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3246.813128,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3011.082583,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2470.824952,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2808.079519,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-07",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2319.280284,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-08",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2215.185739,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-09",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3685.086865,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-10",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 5316.474604,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-11",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2263.654144,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-12",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2641.251235,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-13",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3280.013011,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-14",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2117.130868,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-15",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2037.492616,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-16",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2099.757604,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-17",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2629.833115,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-18",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2284.423359,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-19",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 8871.293259,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-20",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2266.067946,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-21",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1916.530909,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-22",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2184.348748,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-23",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3669.476713,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-24",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2390.154266,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-25",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2316.383389,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-26",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1849.956454,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-27",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2080.205904,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-28",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 1909.089421,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-29",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2064.944304,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-11-30",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3157.809977,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-12-01",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2264.929343,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-12-02",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2573.309933,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-12-03",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 2971.952639,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-12-04",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3344.002228,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-12-05",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3596.03148,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    },
+    {
+     "date": "2026-12-06",
+     "metric": "vault_charged_fees_traced_usd",
+     "value": 3468.391998,
+     "source": "nest_fees:api.nest.credit/v1/vaults/fees[payout traced to Plume or Nest: config.PLUME_PAYOUT_TRACE]",
+     "tier": 1,
+     "fetched_at": "2026-12-10T18:25:33Z"
+    }
+   ]
+  }
+ }
+}
