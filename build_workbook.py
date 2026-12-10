@@ -16110,14 +16110,41 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
     def ann(r, p, m):
         return _annualise(R, r, p, m, R.D(r, m, "q0"))
 
-    def both(label, legs_fn, num_fn, zero_fn=None, blank_fn=None, tid=None):
-        """One rate as two columns: ÷ circulating and ÷ tradeable float."""
+    def part_quarter(p, legs) -> str:
+        """R45j item 3 (Jake 2026-12-10: "These cells should block on the same coverage rule as the market cap cell ...
+        the guard has to hold for any project"): a dilution figure is never annualised from a PART quarter. Where an
+        outflow leg's stored history starts after the window opens (its first day is later than the window's first
+        day), the cell is BLOCKED with that leg, its first day and the day a full quarter forms — the same text on
+        DILUTION % OF MARKET CAP and on every dilution ÷ circulating and ÷ free float cell. Holes inside a window whose
+        history spans it are not a part quarter: they are covered days, as before. '' when every leg spans the window."""
+        k = int(_SHIFT["k"] or 0)
+        asof = _BUILD_ASOF.get("day")
+        if asof is None:
+            return ""
+        start, end = _flow_window(asof, k)
+        opens = start + pd.Timedelta(days=1)
+        for _lab, m, _w in legs:
+            row = data_by_key.get(f"{p['name']}|{m}") or {}
+            first = str(row.get("first_date") or "")[:10]
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first) or pd.Timestamp(first) <= opens:
+                continue
+            valid = (pd.Timestamp(first) + (end - start)).date()
+            return (f"BLOCKED — part quarter, clears by {valid} (review date): {m} is held from {first}, after the "
+                    f"window opens ({opens.date()}), so a part quarter would be annualised; a dilution figure is "
+                    f"formed only from a full quarter (R45j item 3)")
+        return ""
+
+    def both(label, legs_fn, num_fn, zero_fn=None, blank_fn=None, tid=None, part=False):
+        """One rate as two columns: ÷ circulating and ÷ tradeable float. part: a dilution rate (R45j item 3), BLOCKED
+        on a part quarter (part_quarter)."""
         def mk(den_fn, basis):
             def build(r, p):
                 if blank_fn and blank_fn(p):
                     return ""
                 if zero_fn and zero_fn(p):
                     return "=0"
+                if part and (pq := part_quarter(p, legs_fn(p))):
+                    return pq
                 if basis == "float" and _cp_float_reason(p):
                     return _cp_float_reason(p)
                 d = den_fn(r, p)
@@ -16149,7 +16176,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         rates += both(f"Dilution ({c}) {nm} (annualised)",
                       lambda p, c=c: [(f"outflow {c}", f"outflow_{c}_tokens", "q0")],
                       lambda r, p, c=c: ann(r, p, f"outflow_{c}_tokens"),
-                      blank_fn=lambda p, c=c: not config.outflow_metrics(p["name"], c))
+                      blank_fn=lambda p, c=c: not config.outflow_metrics(p["name"], c), part=True)
     # R12.1: the two cells carry the as-published flag (a number format) and its note where a category is declared
     # R45b 8a (Jake 2026-12-10): the ÷ free float cell takes the weaker band of the series it reads — each outflow's
     # tokens and the free float — as the payout cells do (band_of_fn)
@@ -16159,7 +16186,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         "TOTAL DILUTION = outflows a+b+c+d+e+f (annualised)",
         lambda p: [(f"outflow {c}", f"outflow_{c}_tokens", "q0") for c in _cp_cats(p)],
         lambda r, p: "+".join(ann(r, p, f"outflow_{c}_tokens") for c in _cp_cats(p)),
-        blank_fn=lambda p: not _cp_cats(p))]
+        blank_fn=lambda p: not _cp_cats(p), part=True)]
 
     outflow_usd = []
     for c in CP_DILUTION_CATS:
@@ -16351,6 +16378,10 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         # cells blocked together. The outflows are read as a project without holder value reads them (same_span False:
         # each outflow leg needs its own RATE_MIN_DAYS and is annualised over its own covered days)
         legs = [(f"outflow {c}", om(c), "q0") for c in cats]
+        # R45j item 3: a part quarter blocks, the same rule as the ÷ circulating and ÷ free float dilution cells
+        pq = part_quarter(p, [(f"outflow {c}", f"outflow_{c}_tokens", "q0") for c in cats])
+        if pq:
+            return pq
         return _coverage_guard(R, r, legs, f"IF(ISNUMBER({m_}),({dil})/{m_},{NA})", same_span=False,
                                as_published=tuple(om(c) for c in as_published_cats(p) if c in cats))
 

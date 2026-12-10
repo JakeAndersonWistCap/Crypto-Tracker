@@ -60354,3 +60354,14 @@ PROJECT_BY_NAME["Hyperliquid"].setdefault("series_handover", {})["unlock_release
                           "replay_tokens) — the whole stored series restated on the new basis",
     "declared": "2026-12-10"}
 R45I_MOVES_DECLARED["r45j_hyperliquid"] = _load_r45i_moves("hyperliquid", "r45j")
+
+
+# =====================================================================================================================
+# R45j LANE DILD, ITEM 3 (Jake 2026-12-10, follow-up): "These cells should block on the same coverage rule as the market
+# cap cell, and a blocked or part-covered project should stay off the highlight leagues ... the guard has to hold for any
+# project." build_workbook._cp_cols.part_quarter: DILUTION % OF MARKET CAP and every dilution ÷ circulating and ÷ free
+# float cell (each category and the total) is BLOCKED where an outflow leg's stored history starts after the window
+# opens: a part quarter is never annualised. The leagues and boards (highlights.py C8 and C9, reader_home's and the
+# Leaderboards' boards) rank only numbers, so a blocked cell keeps its project off them. docs/r45i_lane_dild.md section 8.
+# =====================================================================================================================
+R45I_MOVES_DECLARED["r45j_guard"] = _load_r45i_moves("guard", "r45j")

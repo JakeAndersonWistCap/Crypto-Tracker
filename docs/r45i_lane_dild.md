@@ -272,8 +272,174 @@ comment. That test passes.
 
 ## 6. Not done, and open
 
-- The Hyperliquid double count of the Foundation's and Grants' rewards in (a) and (e) (section 1) is reported, not
-  fixed. It needs Jake's yes.
+- The Hyperliquid double count of the Foundation's and Grants' rewards in (a) and (e) (section 1) is fixed by R45j
+  item 2 (section 7): (e) now reads the wallets' ledgers.
 - The Project page was not rendered to PNG in this lane. The new line is a text cell in the existing facts box.
 - Jake's laptop block for the Pyth backfill is docs/r45i_laptop_block_pyth.md.
 - Scratch: `/tmp/claude-0/s/013016555984/scratchpad/dild/` (the trace, the replay read, the builds and the move lists).
+
+## 7. R45j item 2 (Jake's live follow-up): Hyperliquid's (e) is what left the wallets
+
+Jake's live figures, 90 days to 2026-12-10: DILUTION % OF MARKET CAP 12.06%. `outflow_e_usd` Q0 $399,373,659 over 81
+covered days, x365/81 = $1.80bn. `outflow_a_usd` $357.4m a year. Average market cap $17.88bn. `unlock_release_tokens`
+4,458,694.55 over 81 days. `unlock_release_outside_tokens` 3,872,837.71. `unlock_release_counted_tokens` 231,204.00.
+354,652.84 sits in neither subset.
+
+### What the stock falls measured, and why they differ from the payouts
+
+(e) was the fall of a summed stock: the team wallet (`team_wallet_tokens`) plus the Foundation's and Grants' spot
+(`excluded_wallets_spot_tokens`). That spot is a build view: their total less their stake, where their stake is the
+three wallets' stake less the team wallet. It has no stored rows because it is not fetched. Four things made the falls
+differ from what left the wallets.
+
+1. **Why 81 days, not 90.** A day counts only where both stocks hold a row that day and a previous row at most 3 days
+   before, on one measuring point. Since the first live read (2026-10-12) the team wallet is read only on run days: 46
+   rows in 91 days on Jake's store. A gap over 3 days is dropped. The seam from the replayed ledger to the live read on
+   2026-10-12 is dropped too. The (e) $ is then divided by 81 days, not 90.
+2. **Payouts netted against rewards.** The team wallet earns about 14,200 HYPE a day of staking rewards, and they land in
+   the wallet. A fall over a k-day gap is the payout less k days of rewards. So the 179,706 paid on 2026-11-06 showed as
+   a fall of 137,070 on 11-09, and the 60,000 paid on 12-06 showed as 2,872 on 12-08. The 3,750,000 of 2026-10-07 is
+   before the seam, on the replayed daily stock, so it showed as 3,735,768: one day of rewards less. The dumps read the
+   same.
+3. **The 354,653 in neither subset.** `config.ISSUER_MINTS["Hyperliquid"]` adds the three wallets' staking rewards
+   (`issuer_side_rewards_tokens_replay`) back to the whole set's release every day, in full. The team's part cancels the
+   wallet's rise on an ordinary day. The Foundation's and Grants' part, about 3,770 HYPE a day, accrues to their stake.
+   That stake is inside circulating since R7.C1, so the rewards land in no stock and become a release with no fall behind
+   them. They are already in (a). On the dumps this is the 366,775 of section 1: 323,721 of Foundation and Grants
+   rewards and 43,054 of the team's own rewards on payout days. Live it is about 3,770 a day plus the payout days.
+4. **The 231,204 in the counted subset.** The API shows 51,499 HYPE leaving the Foundation and Grants on the window's
+   complete days: the Foundation's 50,000 on 11-13, and Grants' 999 on 10-01, 1 on 11-01 and 499 on 11-05. Grants' 4,999
+   on 12-10 is today and not yet a complete day. 231,204 − 51,499 = 179,705, the team's 11-06 payout seen a second time.
+   The team unstakes before it pays. While the unstaked HYPE waits in the team wallet, the three wallets' stake falls but
+   the team wallet does not. So the view's Foundation and Grants stake falls and their spot rises. When the team pays,
+   the team wallet falls, their stake comes back, and their spot falls by the payout. The rise was clipped as a return
+   and the fall was counted as a release. On the dumps the same happened on 2026-08-06: 435,024 in the counted subset
+   against 2,000 that left Grants that day. Where the team unstakes and pays on one day (09-06, 10-07) it does not.
+
+### The fix, built
+
+Jake's payout rule (R45i item 5) decided the measuring point, so the fix is approved.
+`config.UNLOCK_FROM_LEDGER["Hyperliquid"]` with `build_workbook._unlock_from_ledger_views`: `unlock_release_tokens` is
+`issuer_release_replay_tokens`. That series is the gross HYPE leaving the team, Foundation and Grants wallets for any
+address outside the three, transfers out and HYPE sold, replayed from the wallets' own ledgers by `fetch/hl_ledger.py`.
+It is written every run for every complete day, so its quarter is always covered. The stock falls move to a memo
+series, `unlock_release_stock_falls_tokens`. The basis note says so.
+
+The two subset series are unchanged. They now sum to more than (e): 5,109,417 against 4,719,444 on the dumps. They are
+read by Total Yield's issuer-release leg, the Flows statement and one CP detail column. Making them per-wallet ledger
+series needs two new stored series from `fetch/hl_ledger.py`, which the dumps do not hold. That is left for a decision.
+
+On the dumps the ledger gives (e) Q0 = 4,719,444.00: the team's 433,024 (08-06), 433,419 (09-06) and 3,750,000
+(10-07), and the Foundation's and Grants' 103,001. The stock falls read 5,476,191.84. The difference is the team's
+08-06 payout seen again (433,027) and the Foundation's and Grants' rewards added back (323,721). The team's rewards net
+to nothing: 43,054 netted against payouts and 43,054 added back.
+
+### Before and after, live (reconstructed from the API, not the store)
+
+| | Before (Jake's build) | After (ledger) |
+|---|---|---|
+| (e) tokens in Q0 | 4,458,694.55 over 81 days | 4,041,205 over 90 days (team 3,989,706; Foundation and Grants 51,499) |
+| (e) tokens a year | 20.09M | 16.39M |
+| (e) $ a year | $1.80bn | about $1.43bn (each payout at that day's close: $353.3M in Q0) |
+| DILUTION % OF MARKET CAP, with (a) $357.4m and the average market cap $17.88bn | 12.06% | about 10.0% |
+
+This matches Jake's estimate of about 10% on payouts alone. His next build is the figure of record.
+
+### Every frozen move, before and after (dumps): Hyperliquid, 52 cells
+
+`tests/fixtures/frozen_moves_r45j_hyperliquid.json`.
+
+| Cell | Before | After |
+|---|---|---|
+| CP Unlocks Q0; A3 and A4 UNLOCK DILUTION Q0; reader A3 Unlocks, last 90 days; reader A4 UNLOCK DILUTION last 90 days | 5,476,191.84 | 4,719,444.00 |
+| CP Dilution (e) ÷ circulating | 10.096% | 8.604% |
+| CP Dilution (e) ÷ free float; A3 and A4 Unlock dilution % of free float; reader A3 and A4 Unlocks, % of free float a year | 22.580% | 19.243% |
+| CP Outflow (e) $ a year | 1,894,597,020 | 1,675,940,360 |
+| CP TOTAL DILUTION ÷ circulating | 12.138% | 10.646% |
+| CP TOTAL DILUTION ÷ free float; reader All projects and Compare Total dilution, % of float | 27.146% | 23.809% |
+| A3 and A4 TOTAL DILUTION emissions + unlocks % of free float; reader A3 and A4 Total dilution, % of float a year | 32.723% | 29.387% |
+| CP DILUTION, % OF MARKET CAP; reader All projects and Compare | 13.531% | 12.207% |
+| CP NET HOLDER YIELD; reader All projects and Compare | −8.989% | −7.665% |
+| CP NET FLOAT PRESSURE; reader All projects and Compare | −17.056% | −13.720% |
+| reader All projects, Total dilution, tokens a year | 26,999,718.9 | 23,681,146.7 |
+| A3 RETIREMENT ÷ DILUTION and BURNED ÷ (EMISSIONS + UNLOCKS); the reader A3 cells that copy them | 0.2966x | 0.3303x |
+| reader A3 Retired ÷ (emis + unlocks), −1, −2 and −3 qtrs | 0.459, 0.977, 0.856 | 0.656, 1.205, 1.106 |
+| A3 REVENUE TO HOLDERS ÷ NEW SUPPLY; reader A3 key cells; reader All projects Archetype key | 0.3357x | 0.3721x |
+| reader A3 To holders ÷ new supply, −1, −2 and −3 qtrs | 0.577, 1.301, 1.164 | 0.944, 1.769, 1.565 |
+| reader A3 Key: change vs previous quarter | −41.8% | −60.6% |
+| A3 trend of the key | ▼ · −84%/yr (4Q) · 1/4 improved · QoQ −41.8% | ▼ · −86%/yr (4Q) · 1/4 improved · QoQ −60.6% |
+| CP trend of net holder yield | – · 4Q n/a · 1/4 improved · QoQ −5.6 pp | – · 4Q n/a · 1/4 improved · QoQ −7.4 pp |
+| A3 Net absorption incl. unlocks Q0; reader A3 Net absorption incl. unlocks | −5,583,616.08 | −4,826,868.24 |
+| reader A1 Total yield, stakers | −5.334% | −3.842% |
+| reader A1 Total yield, non-stakers | −7.626% | −6.135% |
+
+## 8. R45j item 3 (Jake's live follow-up): dilution cells block on a part quarter, for every project
+
+Jake: "These cells should block on the same coverage rule as the market cap cell, and a blocked or part-covered project
+should stay off the highlight leagues ... the guard has to hold for any project."
+
+### What changed
+
+- `build_workbook._cp_cols.part_quarter`: DILUTION % OF MARKET CAP and every dilution ÷ circulating and ÷ free float
+  cell, each category (a) to (f) and the total, read "BLOCKED — part quarter, clears by <date> (review date)" where an
+  outflow leg's stored history starts after the window opens. The text names the leg, its first day and the day a full
+  quarter forms. It is one rule and one text on all three bases, for every project.
+- A window whose history spans it but has holes is not a part quarter. Its covered days annualise as before.
+- With item 7's guard split, the market cap cell guards only its outflow legs, so it too would have read Pyth's 8 days.
+  The part-quarter rule now blocks all three bases.
+- The leagues and boards rank only numbers. Highlights C8 (Dilution league) and C9 (Fairness league) use `num()`. The
+  Home and Leaderboards boards use `reader_home._num`. A blocked cell is text, so its project stays off every league
+  and board. No league code changed.
+- Cells built on the blocked ones follow: NET FLOAT PRESSURE, which subtracts the ÷ free float cell, and the reader's
+  Total dilution, tokens a year.
+- On Jake's store Pyth's dilution cells block until item 7's replay fills its (e) quarter. Then they read numbers.
+
+### Every frozen move, before and after (dumps): 28 cells
+
+`tests/fixtures/frozen_moves_r45j_guard.json`. Two projects have a part quarter on the dumps. Aethir's (a) is held from
+2026-08-13. World Mobile's (a) and (e) are held from 2026-09-08. Every other project's outflow legs span the window.
+
+**Aethir (12)**
+
+| Cell | Before | After |
+|---|---|---|
+| CP DILUTION, % OF MARKET CAP | 0.277174713 (item 7) | BLOCKED — part quarter, clears by 2026-11-11: outflow_a_tokens is held from 2026-08-13 |
+| CP Dilution (a) ÷ circulating; ÷ free float | 0.448%; 0.484% | BLOCKED — part quarter |
+| CP TOTAL DILUTION ÷ circulating; ÷ free float | 26.439%; 28.570% | BLOCKED — part quarter |
+| CP NET FLOAT PRESSURE | −28.570% | BLOCKED — part quarter |
+| reader All projects and Compare, Total dilution % of float | 28.570% | waiting on data |
+| reader All projects and Compare, Net float pressure | −28.570% | waiting on data |
+| reader All projects, Total dilution, tokens a year | 6,359,612,540 | waiting on data |
+| reader All projects, Confidence (share green) | 0.333333333 | 0.285714286 |
+
+Aethir's reader Dilution % of market cap went to 27.7% in item 7 and is back to "blocked", as in the baseline.
+
+**World Mobile (16)**
+
+| Cell | Before | After |
+|---|---|---|
+| CP DILUTION, % OF MARKET CAP | 2.845% | BLOCKED — part quarter, clears by 2026-12-07: outflow_a_tokens is held from 2026-09-08 |
+| CP Dilution (a) ÷ circulating | 2.398% | BLOCKED — part quarter |
+| CP Dilution (e) ÷ circulating | 0.992% | BLOCKED — part quarter (outflow_e_tokens) |
+| CP TOTAL DILUTION ÷ circulating | 3.389% | BLOCKED — part quarter |
+| CP Dilution (a) and (e) ÷ free float; TOTAL DILUTION ÷ free float; NET FLOAT PRESSURE | n/a — free float: a component is not read | BLOCKED — part quarter |
+| reader All projects and Compare, Dilution % of market cap | 2.845% | waiting on data |
+| reader All projects and Compare, Total dilution % of float; Net float pressure | n/a | waiting on data |
+| reader All projects, Total dilution, tokens a year | n/a | waiting on data |
+| reader All projects, Confidence (share green) | 0.571428571 | 0.666666667 |
+
+## 9. Checks after R45j items 2 and 3
+
+Run once, with items 5, 6, 7 and R45j items 2 and 3 in place.
+
+- `python project_freeze.py --compare all`: 0 undeclared moves on all 20 frozen projects.
+- `python measuring_guard.py --compare tests/fixtures/guard_baseline.json`: **6 violations, all from R45j item 3.**
+  Hyperliquid's change of basis on `unlock_release_tokens` is a declared handover, so the guard accepts it. The six are
+  "HEADLINE LOST" on CP NET FLOAT PRESSURE for Aethir, Chainlink, Ether.fi, Maple, Morpho and Near in the guard's probe
+  build. That build adds one week of synthetic rows for every series a dump does not hold. A week-old outflow leg is a
+  part quarter, so the new rule blocks the dilution ÷ free float cell and the net float pressure built on it. That is
+  the rule doing what Jake asked: Pyth's 8 days are the same case. Accepting them needs Jake's yes: either six
+  `REGRESSION_ALLOWLIST` entries or a rewrite of the guard baseline. Neither was done. Item 3 waits on that yes.
+- `python -m pytest -q tests/test_r44_aero_float.py tests/test_r44_origintrail_pca.py tests/test_r42_origintrail_stake.py`:
+  31 passed.
+- Plain `python recalc_check.py` on the reader of the build with both items: 5,824 formulas, 0 mismatches, 0 errors.
