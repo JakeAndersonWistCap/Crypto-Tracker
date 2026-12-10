@@ -59216,7 +59216,7 @@ R44_PB_MOVES_DECLARED = _load_r44_pb_moves()
 # reader_handover.load (a missing file is fine). project_freeze applies the handover when it compares a build with the
 # 20 baselines, which are NOT rewritten: an old key is read under its new key, an old code equals its new label, and
 # every other difference is still a move that needs its own declaration. Audit keys are untouched. The proof is
-# r45_equivalence.py (docs/r45_equivalence_core.txt).
+# r45_equivalence.py (docs/r45_equivalence.txt).
 # =====================================================================================================================
 R45_PRESENTATION_HANDOVER = {
     "date": "2026-12-09",

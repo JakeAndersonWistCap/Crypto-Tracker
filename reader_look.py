@@ -485,8 +485,11 @@ def _style_data_tab(ws, out: dict) -> None:
         dim = ws.column_dimensions[get_column_letter(c)]
         if _h == "Token" and (dim.width or 8.43) < 10.5:   # the longest tickers (MORPHO, VIRTUAL) fit
             dim.width = 10.5
-        if (dim.width or 8.43) < 17 and any('" ·' in (ws.cell(r, c).number_format or "") for r in rows):
-            dim.width = 17
+        # R45b lane R: room for the number and its longest words at full size (" · holder revenue" shrank to a
+        # small print in 17)
+        words = [len(m) for r in rows for m in re.findall(r'" ·([^"]*)"', ws.cell(r, c).number_format or "")]
+        if words and (dim.width or 8.43) < max(17, max(words) + 8):
+            dim.width = max(17, max(words) + 8)
     tall = any(len(str(h)) > 2.0 * (ws.column_dimensions[get_column_letter(c)].width or 8.43)
                and not ws.column_dimensions[get_column_letter(c)].hidden for c, h in cols)
     ws.row_dimensions[HEADER_ROW].height = HEADER_TALL if tall else HEADER_HEIGHT

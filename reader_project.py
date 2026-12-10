@@ -653,8 +653,9 @@ def _waiting(ctx, name: str, cards: dict) -> list:
 
     def add(what, until):
         what = _wait_words(what)
-        if what not in seen:
-            seen.add(what)
+        key = what.replace(",", "").lower()                # R45b lane R: "Dilution, % of market cap" (Compare) and
+        if key not in seen:                                # "Dilution % of market cap" (All projects) are one number
+            seen.add(key)
             out.append((what, until))
 
     A = ctx.A

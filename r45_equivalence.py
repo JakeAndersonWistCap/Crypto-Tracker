@@ -1,6 +1,6 @@
 """r45_equivalence.py - THE VALUE-EQUIVALENCE PROOF of the R45 presentation handover (Jake 2026-12-09).
 
-    python r45_equivalence.py --old <reader before R45 Part B> --new <reader now> [--out docs/r45_equivalence_core.txt]
+    python r45_equivalence.py --old <reader before R45 Part B> --new <reader now> [--out docs/r45_equivalence.txt]
 
 It reads EVERY cell of EVERY table tab of the old reader, for every project (frozen or not), and looks each one up in
 the new reader under its new key (reader_handover: tests/fixtures/r45_rename_*.json). Per old tab it prints:
@@ -30,6 +30,12 @@ Three more rules serve the two old front tabs, whose pages were replaced (lane B
                 value is looked for on the declared new tabs ("by_value"), each new cell used once.
     sentence    an old Leaderboard freeze date or "provisional" mark: Start here states it in a line that names the
                 project ("sentences"). It is not a cell with the same value, so every such cell is listed.
+    declared    an old cell of a frozen project whose new value is the value config.FROZEN_MOVES declares for it (its
+                latest step, read as project_freeze.undeclared reads it: the baseline key, with a why and a date). It is
+                a declared value move, not a cell that fails to map. The listing names the fixture that declares it.
+                The old Leaderboard's columns were copies of Summary's: their declarations stand under the Summary key.
+    not frozen  an old cell of a project not in config.FROZEN_PROJECTS whose column's move an R45 fixture declares on
+                the frozen projects. A project not frozen takes no per-cell declaration. Listed in its own class.
 Every old cell none of these finds is listed under "CELLS THAT DIFFER OR ARE ABSENT".
 Values are read as the workbook shows them (xlcalc), numbers to 9 significant digits, as project_freeze reads them.
 Exit code 1 where any cell differs or is absent and is not waiting on another lane.
@@ -231,7 +237,7 @@ def highlights_pass(old: Book, new: Book, h: dict, ex: dict, new_tabs: dict, rh)
     Each item is (old key, new key or place, old value, new value, rule)."""
     ws = old.wb["Highlights"]
     dest = ex["by_value"].get("Highlights") or []
-    out = {"quoted": [], "by value": [], "differs": [], "relabelled": [], "cells": 0, "renamed": 0}
+    out = {"quoted": [], "by value": [], "differs": [], "relabelled": [], "declared": [], "cells": 0, "renamed": 0}
     # every plain reference on the new front pages: {(tab, row, col): [where it is quoted]}
     quotes: dict = {}
     for t in dest:
@@ -286,6 +292,12 @@ def highlights_pass(old: Book, new: Book, h: dict, ex: dict, new_tabs: dict, rh)
                 full = FULL.get((nt, nh, project))
                 if not how and full and rh.judge(ov, full, unranked=unr, h=h):
                     how, nv = "shown short", f"{nv} (hover: {full})"      # the full label opens the hover note
+                if not how and nv is not None:
+                    mv = _declared_move(project, ref[0], header, nv, full, unr, h)
+                    if mv:
+                        out["renamed"] += 1
+                        out["declared"].append((okey, nkey, ov, nv, mv[1] + ", quoted"))
+                        continue
                 if how:
                     out["renamed"] += 1
                     shown = quotes.get((nt, at[0], at[1]), []) if at else []
@@ -315,6 +327,52 @@ def tab_cells(book: Book, ws, projects: set, notes_tab: str):
     return None, {}
 
 
+def _declared_move(project: str, tab: str, header: str, nv, full, unr, h):
+    """(declared value, where) when FROZEN_MOVES declares this old reader cell's move to the value it now reads, else
+    None. The declaration is read as project_freeze.undeclared reads it: the latest step under the baseline key, with a
+    why and a date, judged by the same exact rules (reader_handover.judge)."""
+    import json
+    import config
+    import reader_handover as rh
+    key = f"reader|{tab}|{header}"
+    d = config.FROZEN_MOVES.get(project, {}).get(key)
+    if d is None and tab in MIRRORS:                       # the old front tab copied this column of Summary
+        key = f"reader|{MIRRORS[tab]}|{header}"
+        d = config.FROZEN_MOVES.get(project, {}).get(key)
+    if d is not None and d.get("then"):
+        d = d["then"][-1]
+    if d is None or not d.get("why") or not d.get("date"):
+        return None
+    to = _norm(d.get("to"))
+    if not (to == nv or rh.judge(to, nv, unranked=unr, h=h) or (full and rh.judge(to, full, unranked=unr, h=h))):
+        return None
+    where = "config.py"
+    for f in sorted((ROOT / "tests" / "fixtures").glob("frozen_moves_r45*.json")):
+        if key in (json.loads(f.read_text(encoding="utf-8")).get(project) or {}):
+            where = f.name
+    if key != f"reader|{tab}|{header}":
+        where += f" (declared on {key.split('|')[1]}, the column the old {tab} tab copied)"
+    return to, where
+
+
+def _same_column_unfrozen(project: str, tab: str, header: str):
+    """The R45 move fixture that declares this column's move on the frozen projects, where `project` is not frozen
+    (a project not frozen takes no per-cell declaration), else None. The cell is listed in its own class."""
+    import json
+    import config
+    if project in config.FROZEN_PROJECTS:
+        return None
+    key = f"reader|{tab}|{header}"
+    for f in sorted((ROOT / "tests" / "fixtures").glob("frozen_moves_r45*.json")):
+        if any(key in cells for cells in json.loads(f.read_text(encoding="utf-8")).values()):
+            return f.name
+    return None
+
+
+# An old tab whose columns were copies of another tab's columns: its declarations stand under that tab's key.
+MIRRORS = {"Leaderboard": "Summary"}
+
+
 def run(old_path, new_path, out=None) -> int:
     sys.path.insert(0, str(ROOT))
     import config
@@ -338,8 +396,9 @@ def run(old_path, new_path, out=None) -> int:
             new_tabs[ws.title] = cells
     used = {t: set() for t in new_tabs}
     totals = {"old cells": 0, "keys renamed": 0, "cells equal": 0, "codes relabelled": 0, "not equal": 0,
-              "waiting on another lane": 0}
-    relabelled, differs, waits = [], [], {}
+              "waiting on another lane": 0, "declared value move": 0,
+              "moved on a project not frozen, column declared": 0}
+    relabelled, differs, waits, moves, unfrozen = [], [], {}, [], []
     summary = []
     ex = _extras()
     extra_rows = {"alternate": [], "sentence": [], "quoted": [], "by value": []}
@@ -388,7 +447,8 @@ def run(old_path, new_path, out=None) -> int:
             n = {"old cells": res["cells"], "keys renamed": res["renamed"], "cells equal": 0,
                  "codes relabelled": len(res["relabelled"]), "not equal": len(res["differs"]),
                  "waiting on another lane": 0, "quoted cell found under its new key": len(res["quoted"]),
-                 "found by value": len(res["by value"])}
+                 "found by value": len(res["by value"]), "declared value move": len(res["declared"])}
+            moves += res["declared"]
             extra_rows["quoted"] += res["quoted"]
             extra_rows["by value"] += res["by value"]
             relabelled += [(a, b, c, d, e) for a, b, c, d, e in res["relabelled"]]
@@ -463,6 +523,13 @@ def run(old_path, new_path, out=None) -> int:
                 relabelled.append((okey, nkey, ov, f"{nv} (hover: {full})", "shown short"))
             elif second(nv):
                 pass
+            elif kind == "table" and (mv := _declared_move(project, tab, header, nv, full, unr, h)):
+                n["declared value move"] = n.get("declared value move", 0) + 1
+                moves.append((okey, nkey, ov, nv, mv[1]))
+            elif kind == "table" and (fx := _same_column_unfrozen(project, tab, header)):
+                n["moved on a project not frozen, column declared"] = \
+                    n.get("moved on a project not frozen, column declared", 0) + 1
+                unfrozen.append((okey, nkey, ov, nv, fx))
             else:
                 n["not equal"] += 1
                 differs.append((okey, nkey, ov, nv))
@@ -487,6 +554,17 @@ def run(old_path, new_path, out=None) -> int:
             fresh[hd] = fresh.get(hd, 0) + 1
         for hd, cnt in sorted(fresh.items()):
             say(f"  {t}|{hd}: {cnt}")
+    say("")
+    say(f"DECLARED VALUE MOVES (the new value is the value config.FROZEN_MOVES declares for the cell): {len(moves):,}")
+    say("  declared in | old key | new key | old value | new value")
+    for okey, nkey, ov, nv, where in moves:
+        say(f"  {where} | {okey} | {nkey} | {ov!r} | {nv!r}")
+    say("")
+    say(f"MOVED ON A PROJECT NOT FROZEN (no per-cell declaration; the same column's move is declared on the frozen "
+        f"projects in the fixture named): {len(unfrozen):,}")
+    say("  column declared in | old key | new key | old value | new value")
+    for okey, nkey, ov, nv, where in unfrozen:
+        say(f"  {where} | {okey} | {nkey} | {ov!r} | {nv!r}")
     say("")
     say(f"CELLS THAT DIFFER OR ARE ABSENT UNDER THE NEW KEY: {len(differs):,}")
     say("  old key | new key | old value | new value")
@@ -523,8 +601,9 @@ def run(old_path, new_path, out=None) -> int:
         Path(out).write_text(text, encoding="utf-8")
         print("\n".join(lines[: lines.index("") + 1]))
         i = lines.index("TOTAL")
-        print("\n".join(lines[i:i + 12]))
-        print(f"differs or absent: {len(differs):,}; written to {out}")
+        print("\n".join(lines[i:i + 15]))
+        print(f"declared value moves: {len(moves):,}; moved on a project not frozen: {len(unfrozen):,}; "
+              f"differs or absent: {len(differs):,}; written to {out}")
     else:
         sys.stdout.write(text)
     return 1 if differs else 0

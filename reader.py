@@ -3786,7 +3786,9 @@ def _write_comparison(sh: Sheet, ctx: Ctx, keys: dict) -> None:
     ws.cell(1, 1, "Comparison — every project on one row, on figures that mean the same for each, sorted by net holder "
             "yield").font = F_TITLE
     _selector(ws)                                          # R45: the period picker lives here (a detail page)
-    ws.cell(2, 6, "Only like-for-like figures. Parked projects are shown greyed at the bottom. Hover a header for its "
+    # R45b lane R: "Only like-for-like figures." left the line: the sentence before it already says so, and the line
+    # ran past the page's last column
+    ws.cell(2, 6, "Parked projects are shown greyed at the bottom. Hover a header for its "
             "definition, a cell for its source. The columns moved from the old Summary are in the closed group on the "
             "right: click + above the columns.").font = F_SUB
     write_headers(sh)
@@ -3971,7 +3973,12 @@ NOTES_HEADERS = (("Project and column", "A project's name (its block), then each
 
 def _short_definition(col: Col, tabs: list) -> str:
     d = plain(col.definition).strip() or col.header
-    first = re.split(r"(?<=[.;])\s(?=[A-Z])", d, maxsplit=1)[0].rstrip(".; ")       # not inside "(incl. vesting"
+    first = d
+    for m in re.finditer(r"(?<=[.;])\s(?=[A-Z])", d):      # not inside "(incl. vesting"
+        if d[:m.start()].count("(") == d[:m.start()].count(")"):
+            first = d[:m.start()]                          # R45b lane R: never inside brackets ("÷ the same; MEV …)")
+            break
+    first = first.rstrip(".; ")
     if len(first) > 200:
         first = first[:197].rstrip() + "…"
     return f"{first}. Moved from {' and '.join(tabs)}."
@@ -4687,7 +4694,9 @@ def _write_coverage(ws, top: int, cmp_sh) -> None:
     for j, h in enumerate(heads, start=1):
         c = ws.cell(top + 1, j, h)
         c.font, c.fill = F_HEAD, FILL_HEAD
-        c.alignment = Alignment(wrap_text=True, vertical="top")
+        # R45b lane R: a count column's header stands right, over its right-aligned numbers (left, two headers ran
+        # together and each sat over its neighbour's number)
+        c.alignment = Alignment(wrap_text=True, vertical="top", horizontal="right" if j > 1 else None)
     r = top + 2
     first = r
     present = sorted({cmp_sh.ws[f"{aL}{x}"].value for x in cmp_sh.value_rows} - {None})
