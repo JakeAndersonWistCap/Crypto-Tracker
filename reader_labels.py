@@ -27,7 +27,11 @@ THE RULE (Jake):
       read Good by having few numbers.
     - Good: every headline number is sound, or all but one. OK: more than half are. Thin: half or fewer, or the
       category's key number is waiting on data (blocked).
-    - Updated: the oldest last day held among the series behind the row's headline numbers (SERIES BEHIND, below).
+    - Updated (R45e, Jake 2026-12-10: "'Updated' respects cadence"): each series behind the row's headline numbers
+      (SERIES BEHIND, below) is judged against its own cadence (series_cadence, is_current). Updated is the oldest last
+      day held among the series BEHIND their cadence. With none behind it is the as-of date, or "<month>, monthly"
+      where the oldest of the series is a current monthly one. "updated_text" carries that text; "updated" stays a
+      date (the monthly series' last day held).
 
 HOW A CAVEAT IS CLASSIFIED (classify): build_workbook.confidence_for writes an amber cell's reasons after the line
 "AMBER — a real number, qualified:", joined by " | "; a ratio of two series (_weaker_input_band) lists each input's
@@ -254,9 +258,73 @@ def _series_behind(ctx, name: str) -> list:
     return list(dict.fromkeys(m for m in out if m))
 
 
-def _updated(ctx, name: str) -> tuple:
+# ---- Updated, by cadence (R45e item 2, Jake 2026-12-10) ---------------------------------------------------------------
+# "'Updated' respects cadence. A monthly series whose last complete month is held counts as current. Show it as 'Nov,
+# monthly'. Only a series behind its own cadence makes a row look old."
+DAILY, WEEKLY, MONTHLY, EPOCH = "daily", "weekly", "monthly", "epoch"
+
+
+def series_cadence(config, name: str, metric: str, g=None) -> tuple:
+    """(cadence, period_days) of one stored series: ("daily", 1), ("weekly", 7), ("epoch", n) or ("monthly", None).
+
+    config.SERIES_CADENCE first, where the build has one (lane F's table; keyed (project, metric) or metric, a value of
+    "daily" | "weekly" | "monthly" | "epoch:<n>" or a dict with "cadence" and "days"). Otherwise from what config
+    already declares: a voter-epoch S13 read (config.S13_ONCHAIN epoch_days), an epoch series of config.EPOCH_PRIMARY
+    (epoch_days), and the granularity every read declares (config.series_granularity, through
+    build_workbook._effective_granularity where the build's rows are at hand). Nothing is guessed: a series nothing
+    declares is daily, as config.series_granularity says."""
+    table = getattr(config, "SERIES_CADENCE", None) or {}
+    v = table.get((name, metric), table.get(metric)) if isinstance(table, dict) else None
+    if v is not None:
+        days = None
+        if isinstance(v, dict):
+            v, days = v.get("cadence"), v.get("days") or v.get("epoch_days")
+        v = str(v or "").strip().lower()
+        if v.startswith(EPOCH):
+            n = days or (v.split(":", 1)[1] if ":" in v else None)
+            return EPOCH, int(n or 7)
+        if v in (MONTHLY, WEEKLY, DAILY):
+            return v, {MONTHLY: None, WEEKLY: 7, DAILY: 1}[v]
+    s13 = (getattr(config, "S13_ONCHAIN", {}) or {}).get(name) or {}
+    if s13.get("epoch_days") and (metric in (s13.get("views") or {}).values()
+                                  or metric in (s13.get("fees"), s13.get("incentives"), s13.get("issuer_incentives"))):
+        return EPOCH, int(s13["epoch_days"])
+    ep = (getattr(config, "EPOCH_PRIMARY", {}) or {}).get(name) or {}
+    if ep.get("epoch_days") and any(metric == x.get("epoch") for x in (ep.get("series") or {}).values()):
+        return EPOCH, int(ep["epoch_days"])
+    try:
+        import build_workbook as bw                        # noqa: PLC0415
+        gran = bw._effective_granularity(name, metric, g)
+    except Exception:  # noqa: BLE001 — the declared granularity alone
+        gran = config.series_granularity(name, metric)
+    return (gran, {MONTHLY: None, WEEKLY: 7}[gran]) if gran in (MONTHLY, WEEKLY) else (DAILY, 1)
+
+
+def is_current(cadence: tuple, last, asof) -> bool:
+    """A series is CURRENT when it holds the latest period its cadence allows by the as-of date: the period after the
+    one it holds has not ended before the as-of day. Daily: the as-of day or the day before is held. Weekly or epoch
+    (a row dated at its period's start, as config.period_end reads it): the period after the held one ends on or after
+    the as-of day. Monthly: the last complete month before the as-of month, or a later one, is held."""
     import pandas as pd                                    # noqa: PLC0415
-    days = {}
+    kind, n = cadence
+    last, asof = pd.Timestamp(last).normalize(), pd.Timestamp(asof).normalize()
+    if kind == MONTHLY:
+        return last.to_period("M") >= asof.to_period("M") - 1
+    n = int(n or 1)
+    end = last + pd.Timedelta(days=n - 1)                  # the held period's last day
+    return end + pd.Timedelta(days=n) >= asof
+
+
+def _updated(ctx, name: str) -> tuple:
+    """(updated date, {series: last day}, {series: ((cadence, days), current)}, text or None, [series behind]).
+
+    THE RULE: the row's Updated is the oldest last day held among the series that are BEHIND their own cadence. With
+    none behind it is the as-of date, except where the oldest series behind the row's numbers is a current MONTHLY
+    one: then it reads "<its month>, monthly" (Sky's 30 Nov reads "Nov, monthly"), and the date kept under the text is
+    that series' last day held."""
+    import pandas as pd                                    # noqa: PLC0415
+    days, cad = {}, {}
+    groups = getattr(ctx, "groups", None) or {}
     for m in _series_behind(ctx, name):
         v = ctx.A.data_field(f"{name}|{m}", "Latest date")
         try:
@@ -265,7 +333,18 @@ def _updated(ctx, name: str) -> tuple:
             d = None
         if d is not None and not pd.isna(d):
             days[m] = d.date()
-    return (min(days.values()) if days else None), days
+            c = series_cadence(ctx.config, name, m, groups.get((name, m)))
+            cad[m] = (c, is_current(c, d, ctx.asof) if ctx.asof is not None else True)
+    if not days:
+        return None, days, cad, None, []
+    behind = sorted((m for m in days if not cad[m][1]), key=lambda m: days[m])
+    if behind:
+        return days[behind[0]], days, cad, None, behind
+    oldest = min(days, key=lambda m: days[m])
+    if cad[oldest][0][0] == MONTHLY:
+        return days[oldest], days, cad, f"{pd.Timestamp(days[oldest]):%b}, monthly", []
+    asof = pd.Timestamp(ctx.asof).date() if ctx.asof is not None else max(days.values())
+    return asof, days, cad, None, []
 
 
 def _blocked_cells(ctx, name: str) -> list:
@@ -323,10 +402,11 @@ def data_label(ctx, project) -> dict:
             label = GOOD
         else:
             label = OK
-        updated, series = _updated(ctx, name)
+        updated, series, cadence, updated_text, behind = _updated(ctx, name)
         _CACHE[key] = {"label": label, "sound": sound, "total": total,
                        "tags": [LUMPY_TAG] if any(n["state"] == "lumpy" for n in counted) else [],
-                       "updated": updated, "numbers": numbers, "series": series,
+                       "updated": updated, "updated_text": updated_text, "behind": behind, "cadence": cadence,
+                       "numbers": numbers, "series": series,
                        "key_waiting": k["state"] == "waiting"}
     out = dict(_CACHE[key])
     waiting = [{"what": n["what"], "until": n["until"]} for n in out["numbers"] if n["state"] == "waiting"]
@@ -365,5 +445,21 @@ def label_note(lab: dict) -> str:
 
 
 def updated_note(lab: dict) -> str:
+    """Each series behind the row: its last day held, its cadence, and whether it is behind that cadence."""
     import reader_words as W                               # noqa: PLC0415
-    return ", ".join(f"{W.plain_name(m)} {d}" for m, d in sorted(lab["series"].items(), key=lambda x: x[1])) + "."
+    cad = lab.get("cadence") or {}
+
+    def one(m, d):
+        if m not in cad:
+            return f"{W.plain_name(m)} {d}"
+        (kind, n), current = cad[m]
+        how = {EPOCH: f"{n}-day epochs"}.get(kind, kind)
+        return f"{W.plain_name(m)} {d} ({how}, {'current' if current else 'BEHIND its cadence'})"
+    return ", ".join(one(m, d) for m, d in sorted(lab["series"].items(), key=lambda x: x[1])) + "."
+
+
+UPDATED_RULE = ("Each series behind this row's headline numbers is judged against its own cadence: a daily series is "
+                "current when it holds the as-of day or the day before; a weekly or epoch series when it holds the "
+                "latest finished week or epoch; a monthly series when it holds the last complete month. Updated is "
+                "the oldest last day held among the series behind their cadence. With none behind it is the as-of "
+                "date, or the month and 'monthly' where the oldest series is a current monthly one.")

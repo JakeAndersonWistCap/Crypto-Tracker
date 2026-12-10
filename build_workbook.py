@@ -2729,6 +2729,11 @@ def _handover_overlap_checks(groups: dict) -> None:
                 gb = groups.get((p["name"], ov["b"]))
                 if ov.get("check_once_stored") and (gb is None or gb.empty):
                     continue        # P3-A3: the later leg not stored yet — nothing to check, nothing to say
+                if ov.get("only_if_stitched"):    # R45e: a series read from one point has no seam to check
+                    from fetch.base import _measuring_point                # noqa: PLC0415
+                    gs = groups.get((p["name"], metric))
+                    if gs is None or gs.empty or gs["source"].astype(str).map(_measuring_point).nunique() < 2:
+                        continue
                 HANDOVER_OVERLAP[(p["name"], metric)] = handover_overlap(groups, p["name"], ov)
             if isinstance(decl, dict) and decl.get("reference_check"):
                 g = groups.get((p["name"], metric))

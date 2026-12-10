@@ -2253,7 +2253,9 @@ def _all_cols() -> dict:
                     "computed here from CP's free float, Master's price and this row's holder revenue", 14),
         "data": ("Data", "How much of this row rests on sound numbers: Good, OK or Thin. 'lumpy' means a number is "
                  "sound but arrives in a few large payments.", TEXT_FMT, "Quality", "computed here", 12),
-        "updated": ("Updated", "The oldest last day held among the series behind this row's headline numbers.",
+        "updated": ("Updated", "The oldest last day held among the series behind this row's headline numbers that "
+                    "are behind their own cadence. With none behind: the as-of date, or 'Nov, monthly' where the "
+                    "oldest is a current monthly series.",
                     "yyyy-mm-dd", "Quality", "computed here from the audit file's Data tab", 11),
     }
     out = {k: Col(v[0], v[1], v[2], v[3], v[4], 0, v[5], max_len=40) for k, v in d.items()}
@@ -2368,10 +2370,17 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         ws.cell(row, _idx(sh, N["data"])).alignment = Alignment(horizontal="center")
         uc = ws.cell(row, _idx(sh, N["updated"]))
         if lab["updated"] is not None:
-            uc.value, uc.number_format, uc.font = lab["updated"], "yyyy-mm-dd", F_BODY
+            # R45e item 2 (Jake 2026-12-10): Updated respects each series' cadence (reader_labels.UPDATED_RULE)
+            if lab.get("updated_text"):
+                uc.value, uc.number_format, uc.font = lab["updated_text"], TEXT_FMT, F_BODY
+            else:
+                uc.value, uc.number_format, uc.font = lab["updated"], "yyyy-mm-dd", F_BODY
             uc.alignment = Alignment(horizontal="center")
-            uc.comment = _comment("The oldest last day held among the series behind this row's headline numbers: "
-                                  + reader_labels.updated_note(lab) + "\n\nWorking: audit file, Data tab, Latest date.")
+            lead = ("Behind its cadence: " + ", ".join(lab["behind"]) + ". " if lab.get("behind") else
+                    "No series behind this row's headline numbers is behind its cadence. ")
+            uc.comment = _comment(lead + "The series: " + reader_labels.updated_note(lab) + "\n\nRule: "
+                                  + reader_labels.UPDATED_RULE + "\n\nWorking: audit file, Data tab, Latest date; the "
+                                  "cadence each read declares in config.")
             sh.texts += 1
         else:
             put_code(sh, row, N["updated"], "n/a", "No series behind this row's headline numbers is held.")
@@ -4427,7 +4436,8 @@ GLOSSARY_TERMS = (
     ("Category key", "The one number each category is ranked by, where higher is better."),
     ("Data label", "Good, OK or Thin: how many of a row's headline numbers are sound."),
     ("lumpy", "The number is sound, but it arrives in a few large payments instead of a steady flow."),
-    ("Updated", "The oldest last day held among the series behind a row's headline numbers."),
+    ("Updated", "The oldest last day held among a row's series that are behind their own cadence. A current "
+                "monthly series reads like 'Nov, monthly'."),
     ("Trend", "Thirteen small blocks, one a week, showing the direction of the last quarter."),
     ("waiting on data", "A rule held the number back until a missing or stale input is read again."),
     ("computed here", "Worked out on the page from other cells, so it carries no tint of its own."),

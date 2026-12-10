@@ -19228,6 +19228,22 @@ for _p in PROJECTS:
         "composition_change": "none: the same market price, read by another aggregator for the older days",
         "declared": "2026-10-12"})
 
+# R45e THE PRICE SEAM CHECK (Jake 2026-12-10, item 3: "A seam passes when both legs overlap on at least 5 days within
+# 2%"). The existing handover overlap check (build_workbook.handover_overlap, HANDOVER_OVERLAP) on the two stored legs:
+# DefiLlama's coins price (price_usd_llama, the same coins API the older leg is read from) against CoinGecko's own rows
+# of price_usd. The test is the strict reading: at least 5 common days, and EVERY common day within ±2%, not the mean.
+# Every common day the two series hold is compared; no window is chosen. Checked only where this build's price_usd is
+# really stitched (more than one measuring point): a CoinGecko-only price has no seam to check.
+for _p in PROJECTS:
+    _decl = (_p.get("series_handover") or {}).get("price_usd") or {}
+    if tuple(_decl.get("ordered_points") or ()) == ("defillama_coins:history", "coingecko"):
+        _decl.setdefault("overlap", {
+            "a": "price_usd_llama", "a_label": "DefiLlama coins",
+            "b": "price_usd", "b_point": "coingecko", "b_label": "CoinGecko",
+            "min_days": 5, "tolerance_pct": 2.0, "report_sums": True, "only_if_stitched": True,
+            "why_none": "no DefiLlama coins price is stored on a CoinGecko day",
+            "if_not_passed": "the older leg is not confirmed by the overlap"})
+
 # FDV HISTORY ON ONE BASIS (Jake 2026-10-12, decision 6 on 6f8c86c): for the on-chain-first projects the token's
 # totalSupply() is read at past blocks (fetch/archive.py), so the whole total_supply history is the chain's. Rows dated
 # before the handover carry this label; CoinGecko's pre-handover rows move to total_supply_coingecko (orphan_cleanup.sql
