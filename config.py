@@ -59434,7 +59434,7 @@ CATEGORY_PAGES = {
             ("Customer revenue 90 days", "Customer revenue, 90 days"),
             ("Customer revenue growth", "Customer revenue growth, period"),
             ("Free float ÷ ARR", "Free float ÷ ARR (x)"),
-            ("Total dilution % of float a year", "Total dilution, % of float a year"),
+            ("Emissions and unlocks, % of float", "Total dilution, % of float a year"),   # R45d item 1
             ("Utilisation", "Utilisation"),
         ],
     },
@@ -59450,7 +59450,7 @@ CATEGORY_PAGES = {
             ("Net holder yield", "Net holder yield"),
             ("Payout ratio", "Payout ratio"),
             ("Revenue growth", "Revenue growth, selected period"),
-            ("Total dilution % of float a year", "Total dilution, % of float a year"),
+            ("Emissions and unlocks, % of float", "Total dilution, % of float a year"),   # R45d item 1
             ("Buyback status", "Buyback status"),
         ],
     },
@@ -59696,3 +59696,29 @@ MCAP_BASIS_NOTE["Hyperliquid"] = (
 # divides by them, the Summary confidence (market cap turns GREEN: its overlap check against CoinGecko is gone with the
 # seam), and the trends whose series break moved. The free float does not move (99,462,451.62 on the dumps).
 R45B_MOVES_DECLARED["8d"] = _load_r45b_moves("8d")
+
+
+# =====================================================================================================================
+# ROUND 45d, ITEM 4 (Jake 2026-12-10): "Lumpy rule on burn growth: yes, the same rule as the 30-day revenue change.
+# Declare the moves." docs/r45d_lane.md. reader._thirty_day_change tests config.LUMPY_SHARE for the burn change column
+# ("Burn change, 30d vs prior 30d") as R45b 8c did for the revenue change: a window carried by two days or fewer reads
+# "lumpy", the change it would read on hover. THE MOVES (one build of the dumps): Sky's cell, from +157.7% (100.0% of
+# its latest 30 days of stage-2 burn on 2026-10-12). Declared in tests/fixtures/frozen_moves_r45d_burn.json.
+# =====================================================================================================================
+def _load_r45d_moves(name: str) -> int:
+    """Declare the frozen cells R45d item `name` moves (tests/fixtures/frozen_moves_r45d_<name>.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45d_{name}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45D_MOVES_DECLARED = {"burn": _load_r45d_moves("burn")}

@@ -48,7 +48,7 @@ def data_note(lab: dict) -> str:
 
 # ====================================================================================================== the sentences
 def _pct(v) -> str:
-    return T.pct(v)
+    return W.pct(v)
 
 
 def line_for(p, rank, key_label: str, lab: dict, parked: str = "") -> str:
@@ -67,7 +67,7 @@ def line_for(p, rank, key_label: str, lab: dict, parked: str = "") -> str:
     if nhy is not None:
         word = ("it pays holders more than it dilutes them" if nhy > 0 else
                 "it dilutes holders more than it pays them" if nhy < 0 else "it pays holders exactly what it dilutes them")
-        parts.append(f"Net holder yield is {T.pct(nhy, signed=True)}, so {word}.")
+        parts.append(f"Net holder yield is {W.pct(nhy, signed=True)}, so {word}.")
     else:
         parts.append("Net holder yield is not measured.")
     key = p.cells.get("key")

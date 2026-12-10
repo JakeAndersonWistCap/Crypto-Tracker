@@ -113,7 +113,7 @@ def _level_text(v: float, kind: str) -> str:
         return "$0" if v == 0 else T.usd(v)
     if kind == "x":
         return T.mult(v)                                   # the tables show the payout ratio as a multiple
-    return T.pct(v)
+    return W.pct(v)
 
 
 def _why_text(src, what: str = "") -> tuple[str, str | None]:
@@ -477,7 +477,7 @@ def _fact(src, kind: str = "text") -> str:
     if src is None:
         return f"{DASH} no row for this project on that table"
     if kind == "pct" and src.num is not None:
-        return T.pct(src.num)
+        return W.pct(src.num)
     text = reader.plain(src.text) if src.text else ""
     if src.num is None and (not text or text.lower().startswith("n/a") or reader.code_of(text) != "n/a"
                             or text.lower() == "not sourced yet"):
@@ -512,10 +512,10 @@ def _facts(ctx, name: str) -> list:
     status = A.cell(A3, "Status of that window's split", name)
     if share is not None and share.num is not None:
         st = _fact(status)
-        share_text = T.pct(share.num) + (f" · {st}" if st and not st.startswith(DASH) else "")
+        share_text = W.pct(share.num) + (f" · {st}" if st and not st.startswith(DASH) else "")
     elif share is None and A.cell(A4, "Documented share burned", name) is not None:
         b = A.cell(A4, "Documented share burned", name)
-        share_text = (T.pct(b.num) + " burned") if b.num is not None else _fact(b)
+        share_text = (W.pct(b.num) + " burned") if b.num is not None else _fact(b)
     else:
         share_text = _fact(share, "pct")
     return [_status_fact(ctx, name, "Buyback status"),
@@ -542,7 +542,7 @@ def _fmt_by_format(v, fmt: str) -> str:
     if "pp" in f:
         return f"{v:+.1f} pp"
     if "%" in f:
-        return T.pct(v)
+        return W.pct(v)
     if '"x' in f:
         return T.mult(v)
     if "$" in f:
