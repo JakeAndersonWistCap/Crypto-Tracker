@@ -127,8 +127,24 @@ def resolve(tab: str, header: str, have=None, h: dict | None = None) -> tuple:
         hit = h["headers"].get(f"{t}|{header}")
         if hit:
             nt, _, nh = hit.partition("|")
-            return nt, nh
-    return new_tab(tab, h), header
+            return _as_built(nt, nh, header, have)
+    return _as_built(new_tab(tab, h), header, header, have)
+
+
+def _as_built(tab: str, header: str, asked: str, have) -> tuple:
+    """R45d (Jake 2026-12-10, the C4 break): the handover names a column by its FINAL words, which the look writes last
+    (reader_look._words, reader_words.HEADER_LABELS). A reader still being built, as the Highlights cards read it, holds
+    the words as built. Where the final header is not on the tab, the same column under its built words is used: the
+    header the look turns into it, or the header asked for. Without `have`, or where none is on the tab, the final
+    (tab, header) is returned, so a miss still names the column as the handover does."""
+    if have is None or have(tab, header):
+        return tab, header
+    import reader_words as W                               # noqa: PLC0415
+    built = [old for old, new in W.HEADER_LABELS.items() if new == header]
+    for hd in dict.fromkeys([*built, asked]):
+        if have(tab, hd):
+            return tab, hd
+    return tab, header
 
 
 def judge(old, new, *, unranked: str | None = None, h: dict | None = None) -> str:

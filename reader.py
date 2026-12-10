@@ -3922,7 +3922,8 @@ def _write_business(sh: Sheet, ctx: Ctx) -> None:
         _thirty_day_change(sh, ctx, row, C["rev30"], p, _revenue_metric(config, name), "revenue", lumpy=True)
         bm = config.a1_burn_metric(name)
         if bm in config.metrics_for_project(p):
-            _thirty_day_change(sh, ctx, row, C["burn30"], p, bm, "burn")
+            # R45d item 4 (Jake 2026-12-10: "Lumpy rule on burn growth: yes, the same rule as the 30-day revenue change")
+            _thirty_day_change(sh, ctx, row, C["burn30"], p, bm, "burn", lumpy=True)
         else:
             put_code(sh, row, C["burn30"], "by design", f"No burn series applies to {name} ({bm} is not one of its "
                      "metrics).")
@@ -4108,7 +4109,11 @@ def _write_project_notes(ws, ctx: Ctx) -> Sheet:
                 v.comment = _comment(f"{header} for {name}: no row for {name} on {', '.join(e['tab'] for e in es)}, "
                                      "so the column holds no cell for it.")
                 sh.codes += 1
-            d = ws.cell(r, 3, _short_definition(col, list(dict.fromkeys(e["tab"] for e in es))))
+            tabs_from = list(dict.fromkeys(e["tab"] for e in es))
+            import reader_words                            # noqa: PLC0415
+            plain_def = reader_words.NOTE_DEFINITIONS.get((name, header))     # R45d: the definition in plain words
+            d = ws.cell(r, 3, f"{plain_def} Moved from {' and '.join(tabs_from)}." if plain_def
+                        else _short_definition(col, tabs_from))
             d.font, d.number_format = F_BODY, TEXT_FMT
             d.alignment = Alignment(wrap_text=True, vertical="top")
             for e in es:
@@ -4286,7 +4291,7 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
         line.add_data(Reference(dws, min_col=3, min_row=r1 - 1, max_row=r1 + len(rows1) - 1), titles_from_data=True)
         bar += line
     bar.width, bar.height = 26, 12
-    ws.add_chart(bar, "A4")
+    ws.add_chart(bar, "A5")                     # R45d: row 3 holds the 1b line when 1b is empty
     notes["1"] = out1 + [f"{n} (parked)" for n in parked]
     ws.cell(29, 1, "Not shown: " + ("; ".join(notes["1"]) or "none")).font = F_SUB
     # 1b. A1's key
@@ -4299,8 +4304,11 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
         b1.width, b1.height = 14, 8
         ws.add_chart(b1, "R4")
     else:
-        ws.cell(4, 18, "1b. A1 key: no A1 project has two years of settlement history yet, so there is nothing to "
+        # R45d item 3 (Jake 2026-12-10: "fix the cut title"): the line stood at R4, right of chart 1, and ran off the
+        # page. It now sits under the page's subtitle, above chart 1, inside the page width.
+        ws.cell(3, 1, "1b. A1 key: no A1 project has two years of settlement history yet, so there is nothing to "
                 "plot.").font = F_SUB
+        ws.row_dimensions[3].height = 18
     # 2. holder value yield against total dilution (÷ circulating, the basis net holder yield uses), with y = x
     rows2, out2 = [], []
     for p in live:
@@ -4391,6 +4399,9 @@ def _write_charts(ws, ctx: Ctx, keys: dict) -> dict:
         ch.legend = None                           # each point carries its project's name
     sc.x_axis.number_format = sc.y_axis.number_format = "0%"
     b4.y_axis.number_format = "0%"
+    # R45d item 3 (Jake 2026-12-10: "fix the bar over its label"): a negative bar ran left over its project's name at
+    # the zero line. The names now sit at the chart's left edge, clear of every bar.
+    b4.x_axis.tickLblPos = "low"
     sc3.x_axis.number_format = sc3.y_axis.number_format = '[>=1000000000]$#,##0,,,"bn";$#,##0,,"m"'
     bar.y_axis.number_format = '0.0"x"'
     for r in (29, 61, 93, 125):

@@ -600,6 +600,8 @@ class Board:
     change_head: str = "30d"
     level_only: str = ""       # why there is no 30-day change
     computed: bool = False
+    home_top: int = 5          # R45d: how many from the top Home shows
+    home_title: str = ""       # R45d: the card's title on Home, where it differs from the Leaderboards title
 
 
 _YIELD_ONLY = ("The audit file works this out on one 90-day window. It is not stored as a daily series, so a 30-day "
@@ -620,8 +622,10 @@ BOARDS = (
     Board("ffm_hrev", "Cheapest on what holders get", "Free-float market cap ÷ holder revenue. Computed here.", T.FMT_X,
           "ffm_hrev", "M", False, change="ffm_hrev_30", computed=True),
     Board("price", "Price movers", "Price change over 30 days.", T.FMT_PCT_SIGNED, "price_30", "U", True,
-          change="price_90", change_head="90d", computed=True),
+          change="price_90", change_head="90d", computed=True, bottom=True, home_top=3, home_title="Price, 30 days"),
 )
+# R45d (Jake 2026-12-10): "Price movers card: show the top three and the bottom three, titled 'Price, 30 days'. In a
+# falling market the top five are all red." The Leaderboards tab keeps the full list under its own title.
 
 
 def ranked(model: Model, b: Board) -> tuple[list, list]:
@@ -963,7 +967,7 @@ class Home:
                       "last 90 days × 365 ÷ the days its series covers, added up over the same projects."),
             dict(label="Share of revenue reaching holders", ref=tot["share of revenue reaching holders"],
                  has=bool(S), fmt=T.FMT_PCT, ch=("share_30", "share_90"), chfmt=PP_FMT, week="share_w",
-                 sub=(f"median project: {T.pct(med)}" if med is not None else ""),
+                 sub=(f"median project: {W.pct(med)}" if med is not None else ""),
                  sub_note=("The middle of the projects' own shares, holder revenue ÷ revenue, over the same "
                            f"{n_set} projects. The total above is weighted by revenue, so the largest project moves "
                            "it most. Computed here."),
@@ -1175,18 +1179,18 @@ class Home:
         ws, m = self.ws, self.m
         have, none = ranked(m, b)
         scale = board_scale(m, b)
-        put(ws, r, c0, c0 + 4, b.title, T.font(11, bold=True), al(vertical="center", indent=1))
+        put(ws, r, c0, c0 + 4, b.home_title or b.title, T.font(11, bold=True), al(vertical="center", indent=1))
         c = put(ws, r + 1, c0, c0 + 4, b.definition, T.label_font(), al(wrap_text=True, vertical="top", indent=1))
         if b.computed and b.key in ("fdv_rev", "ffm_hrev"):
             note(c, "Computed here: this ratio is worked out in the reader from frozen cells, so it carries no tint.")
         rr = r + 2
-        for p in have[:5]:
+        for p in have[:b.home_top]:
             self._board_row(b, p, rr, c0, scale)
             rr += 1
-        rr = r + 7
+        rr = r + 2 + b.home_top
         if b.bottom:
             put(ws, rr, c0, c0 + 4, "Bottom three", T.label_font(), al(vertical="bottom", indent=1))
-            for p in have[5:][-3:]:
+            for p in have[b.home_top:][-3:]:
                 rr += 1
                 self._board_row(b, p, rr, c0, scale)
         last = r + 7 + (4 if extra else 0)
@@ -1606,6 +1610,18 @@ FEED_RULES = (("rev_30", "revenue", "rev"), ("hrev_30", "holder revenue", "hrev"
               ("price_30", "price", None))
 
 
+def _same_move(p) -> bool:
+    """R45d (Jake 2026-12-10: "'What changed': one line per project per move. Solana's revenue and holder revenue are
+    the same series and both read -55.4%, so merge them into one line."). THE RULE: a project's revenue move and its
+    holder revenue move are one move when both read the same stored series, or when both 30-day changes are the same
+    number (equal to one part in a billion: the holder share is 100% on both windows, as lane A-R lists for Ethereum,
+    Chainlink and Solana). The line then names both: "revenue and holder revenue up 12.3%"."""
+    if p.tags["metrics"].get("rev") == p.tags["metrics"].get("hrev"):
+        return True
+    a, b = p.v.get("rev_30"), p.v.get("hrev_30")
+    return a is not None and b is not None and abs(a - b) <= 1e-9 * max(1.0, abs(a))
+
+
 def feed_items(m: Model) -> list:
     """The 8 biggest 30-day moves across revenue, holder revenue, dilution and price, one short sentence each, at most
     two a project. A flow whose window is lumpy (config.LUMPY_SHARE) is left out. A buyback status that changed in the
@@ -1621,11 +1637,13 @@ def feed_items(m: Model) -> list:
             out.append({"name": p.name, "tab": p.cat_tab, "row": p.cat_row, "value": None,
                         "text": f"buyback {p.v['status']}.",
                         "note": "The buyback status changed in the last 30 days. It is read from the project's record."})
-        same = p.tags["metrics"].get("rev") == p.tags["metrics"].get("hrev")
+        same = _same_move(p)
         for key, word, ser in FEED_RULES:
             v = p.v.get(key)
             if v is None or (key == "hrev_30" and same):
                 continue
+            if key == "rev_30" and same and p.v.get("hrev_30") is not None:
+                word = "revenue and holder revenue"
             if ser and m._lumpy(p.series[ser], 30):
                 continue
             if key == "dil_30" and m._lumpy(m.dil_series(p), 30):
@@ -1640,14 +1658,14 @@ def feed_items(m: Model) -> list:
             continue
         per[p.name] = per.get(p.name, 0) + 1
         if key == "price_30":
-            text = f"price {'up' if v > 0 else 'down'} {T.pct(abs(v))} over 30 days."
+            text = f"price {'up' if v > 0 else 'down'} {W.pct(abs(v))} over 30 days."
             why = "Price on the last day held against the price 30 days earlier."
         elif "monthly series" in p.tags.get("how", {}).get(key, ""):
-            text = f"{word} {'up' if v > 0 else 'down'} {T.pct(abs(v))} on the month before."
+            text = f"{word} {'up' if v > 0 else 'down'} {W.pct(abs(v))} on the month before."
             why = (f"The series is published once a month. This is {p.tags['how'][key]}, from the stored {word} "
                    "series.")
         else:
-            text = f"{word} {'up' if v > 0 else 'down'} {T.pct(abs(v))} on the 30 days before."
+            text = f"{word} {'up' if v > 0 else 'down'} {W.pct(abs(v))} on the 30 days before."
             why = f"The last 30 days held against the 30 days before, from the stored daily {word} series."
         out.append({"name": p.name, "tab": p.cat_tab, "row": p.cat_row, "value": v, "text": text, "note": why})
     return out[:FEED_N + 2]
