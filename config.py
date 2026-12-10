@@ -59449,7 +59449,7 @@ CATEGORY_PAGES = {
 
 
 # =====================================================================================================================
-# ROUND 45 — LANE A-FIX, ITEM A5 (Jake 2026-12-09). docs/r45_lane_afix.md. WAITS ON JAKE'S YES: it moves frozen cells.
+# ROUND 45 — LANE A-FIX, ITEM A5 (Jake 2026-12-09). docs/r45_lane_afix.md. Approved by Jake 2026-12-10 (R45b 1).
 # "The three revenue lines read n/a for Aave, Solana and Pyth, and not wired for World Mobile. Wire them from the
 # series those projects already hold." Each leg below reads a series the store already holds for the project. No new
 # reader and no new method. A leg with no series held keeps "metric": None and says why under "pending": its cell stays
@@ -59516,16 +59516,26 @@ REVENUE_SPLIT["Pyth"] = {
     "crosscheck": "DefiLlama's 'pyth' dailyHoldersRevenue (holders_revenue_usd) is stored beside it. It is not the "
                   "basis of the holder line"}
 
+# R45b lane D, item 1 (Jake 2026-12-10): "World Mobile: remove the fees leg. Chain gas isn't what customers pay World
+# Mobile, so fees, revenue and holder share read 'not built yet' with the reason. Keep its holder revenue line." A-FIX's
+# fees leg read own_chain_fees_usd (World Mobile Chain gas); it is removed here. Each of the three cells is a code with
+# its reason, never 0; the reader shows "not wired" as "not built yet".
+_R45A5_WM_NO_FEES = (
+    "n/a — NOT WIRED: no fee series is held for World Mobile. The one fee series stored is World Mobile Chain gas "
+    "(own_chain_fees_usd), and chain gas is not what World Mobile's customers pay the company. Jake 2026-12-10: the "
+    "fees line stays not built until a company figure is held")
 _R45A5_WM_NO_REVENUE = (
     "n/a — NOT WIRED: no revenue series is held for World Mobile. The company publishes no revenue per day. "
     "DefiLlama's world-mobile-token is World Mobile Chain gas, not the company's revenue, and it is not stored. "
     "Wiring a revenue line needs a new source: Jake decides")
+_R45A5_WM_NO_SHARE = (
+    "n/a — NOT WIRED: the holder share needs the revenue line, and no revenue series is held for World Mobile. "
+    "The company publishes no revenue per day")
 REVENUE_SPLIT["World Mobile"] = {
-    "round": _R45A5,
-    "fees": {"metric": "own_chain_fees_usd", "primary": False,
-             "route": "WORLD MOBILE CHAIN GAS ONLY: Blockscout's txnsFee for World Mobile Chain per UTC day x that "
-                      "day's WMTX price, the series Master's fee cell reads. It is the chain's gas, not what World "
-                      "Mobile's customers pay the company. An explorer's index: SECONDARY"},
+    "round": _R45A5 + "; fees leg removed R45b (Jake 2026-12-10)",
+    "fees": {"metric": None, "primary": False, "pending": _R45A5_WM_NO_FEES,
+             "route": "not wired: chain gas is not what customers pay World Mobile, and no company fee series is "
+                      "held"},
     "revenue": {"metric": None, "primary": False, "pending": _R45A5_WM_NO_REVENUE,
                 "route": "not wired: no revenue series is held"},
     "holder_revenue": {"metric": "holder_value_revenue_usd", "primary": True,
@@ -59533,18 +59543,27 @@ REVENUE_SPLIT["World Mobile"] = {
                                 "Base and BNB Chain, on the days both chains are read (fetch/wm_chain.py), then paid "
                                 "to stakers"},
     "holder_share": {"route": "holder revenue ÷ revenue: not formed, no revenue series is held",
-                     "pending": _R45A5_WM_NO_REVENUE},
+                     "pending": _R45A5_WM_NO_SHARE},
     "other_recipients": "not known: no revenue series is held",
     "crosscheck": "none stored"}
 for _n in ("Aave", "Solana", "Pyth", "World Mobile"):
     NOT_YET_SPLIT_PENDING.pop(_n, None)
 
 
-def _load_r45_afix_moves() -> int:
-    """The frozen cells R45 A5 moves, each with its reason (tests/fixtures/frozen_moves_r45_afix.json)."""
+# =====================================================================================================================
+# ROUND 45b — LANE D, THE DATA DECISIONS (Jake 2026-12-10). docs/r45b_lane_d.md. Jake said yes to decisions 1 and 8a to
+# 8d, so each moves frozen cells that are declared here: one fixture per item (tests/fixtures/frozen_moves_r45b_<item>.json),
+# each loaded by this one loader where its item's code sits, in the order the items were built (1, 8b, 8c, 8a, 8d). A cell
+# two items move takes the later item's value as a later step under "then". Reasons read "Jake 2026-12-10 R45b <item>".
+# Item 1 (A5): lane A-FIX's wiring above (its commit 84cc3ef, declared there as 35 moves in frozen_moves_r45_afix.json),
+# with World Mobile's fees leg removed. Re-derived on one build of the dumps: 34 moves. World Mobile's reader fees cell no
+# longer moves; its audit fees cell moves to the "not wired" text instead of a number.
+# =====================================================================================================================
+def _load_r45b_moves(item: str) -> int:
+    """Declare the frozen cells R45b item `item` moves (tests/fixtures/frozen_moves_r45b_<item>.json)."""
     import json as _json
     from pathlib import Path as _Path
-    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / "frozen_moves_r45_afix.json"
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45b_{item}.json"
     if not p.exists():
         return 0
     n = 0
@@ -59556,4 +59575,4 @@ def _load_r45_afix_moves() -> int:
     return n
 
 
-R45_AFIX_MOVES_DECLARED = _load_r45_afix_moves()
+R45B_MOVES_DECLARED = {"a5": _load_r45b_moves("a5")}
