@@ -60161,3 +60161,44 @@ def _wire_r45g_cg_reread() -> tuple:
 
 
 R45G_CG_WIRED = _wire_r45g_cg_reread()
+
+# =====================================================================================================================
+# R45i LANE REVD — CHAINLINK (Jake 2026-12-10, sixth message: "DefiLlama's 'Chainlink Staking' revenue is the Reserve
+# inflow, the same flow we measure. No series change. Yes to the wording change on the route note. Holder revenue stays
+# as decision 4 (a)."). docs/r45h_lane_rev.md section 1 and docs/r45i_lane_revd.md. Words only: no series, no figure.
+# =====================================================================================================================
+_R45I_CL_OLD = "CROSS-CHECK: DefiLlama's 'chainlink' dailyRevenue, $14,150,084 on the same days (0.4%)"
+assert _R45I_CL_OLD in REVENUE_SPLIT["Chainlink"]["revenue"]["route"]
+REVENUE_SPLIT["Chainlink"]["revenue"] = {
+    **REVENUE_SPLIT["Chainlink"]["revenue"],
+    "route": REVENUE_SPLIT["Chainlink"]["revenue"]["route"].replace(
+        _R45I_CL_OLD,
+        "CROSS-CHECK: DefiLlama's 'chainlink' dailyRevenue, $14,150,084 on the same days (0.4%). DefiLlama lists this "
+        "revenue under its child 'Chainlink Staking' (listing 3905). That is DefiLlama's name for the listing. The "
+        "figure is not staking yield. Its adapter (dimension-adapters fees/chainlink) counts the LINK the Payment "
+        "Abstraction contract 0x5680681E… sends to the Reserve 0x9A709B7B…, the same transfers this line reads "
+        "(R45i, Jake 2026-12-10). Staking rewards are paid from released supply. They are outflow (a), in no revenue "
+        "line")}
+del _R45I_CL_OLD
+
+
+# R45i's declared moves: one fixture per item (tests/fixtures/frozen_moves_r45i_<item>.json), each loaded where its
+# item's code sits, in build order (chainlink, plume, uniswap, sky). A cell two items move takes the later item's value
+# as a later step under "then". Reasons read "Jake 2026-12-10 R45i <item>".
+def _load_r45i_moves(item: str) -> int:
+    """Declare the frozen cells R45i item `item` moves (tests/fixtures/frozen_moves_r45i_<item>.json)."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45i_{item}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45I_MOVES_DECLARED = {"chainlink": _load_r45i_moves("chainlink")}
