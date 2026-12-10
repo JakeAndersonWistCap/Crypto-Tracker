@@ -40,6 +40,7 @@ DEFAULT_PROJECT = "Ethereum"
 FIRST = 5                          # the first project row on the helper sheet
 SERIES_TOP = 30                    # the chart series start here on the helper sheet
 N_DAILY = 366                      # points of a 12-month daily line
+MIN_POINTS = 10                    # R45b: a chart series with fewer points in the 12 months shows a note instead
 N_WEEKS = 53                       # weekly revenue bars: a label every 4th week lands on the first and the last
 N_NOTES = 6                        # Project notes rows shown
 N_WAIT = 7                         # "Waiting on" rows shown
@@ -76,6 +77,7 @@ PP_CARDS = ("hvy", "dil", "nhy", "payout")        # a change of these is in perc
 FACTS = ("Buyback status", "Burn status", "Where bought tokens go", "Share of revenue applied",
          "Programmed or discretionary", "Lock rate", "Unlocks, % of float a year")
 CARD_COLS = ((2, 3), (5, 6), (8, 9), (11, 12), (14, 15))     # the five card slots: two columns each, a spacer between
+CHART_BLOCKS = ((2, 5), (6, 10), (11, 15))         # R45b: the three charts' column blocks (title, chart, note)
 W_CARD, W_GAP = 13.5, 1.6
 
 
@@ -247,6 +249,132 @@ def _quarters(ctx, name: str, pp: bool = True):
 _CACHE: dict = {}
 
 
+# ---- R45b (Jake 2026-12-10): 30- and 90-day changes of the four ratio cards, from the stored daily series of their
+# inputs. No daily series of the ratios themselves is stored (the Data tab holds one row per input series, its window
+# sums; the store holds the inputs). So the change is the audit's own formula applied to the same 90-day window moved
+# back 30 or 90 days. The legs are read from the audit cell's formula itself (every `Data` reference it makes), so the
+# page cannot pick another input. A card shows a change only when (1) every leg is a plain daily input, (2) the
+# formula forms over each window by the audit's own coverage rules (a day with no row is a hole, never a 0; nothing is
+# filled or carried forward), and (3) the formula over the current window reproduces the audit cell's level exactly.
+# Anything else shows the level only.
+RATIO_HEADS = {"hvy": "HOLDER VALUE YIELD", "nhy": "NET HOLDER YIELD", "dil": "DILUTION, % OF MARKET CAP",
+               "payout": "Payout ratio — the project's own net basis"}
+_DATA_LEG = re.compile(r'Data!\$([A-Z]+)\$\d+:\$[A-Z]+\$\d+,MATCH\(\$A\d+&"\|([^"]+)"')
+WINDOW = 90
+LEVEL_TOL = 1e-9                   # relative: the replica of the current window must equal the audit's level
+
+
+def _data_cols(A) -> dict:
+    if "data_cols" not in _CACHE:
+        from openpyxl.utils import get_column_letter          # noqa: PLC0415
+        ws = A.wb["Data"]
+        _CACHE["data_cols"] = {get_column_letter(c): str(ws.cell(1, c).value or "") for c in range(1, ws.max_column + 1)}
+    return _CACHE["data_cols"]
+
+
+def _legs(ctx, name: str, src) -> tuple:
+    """({metric: role}, why not). role: hv (holder value), out (an outflow), mc (market cap), rv (revenue)."""
+    f = ctx.A.wb[src.sheet][src.coord].value if src is not None else None
+    if not isinstance(f, str) or not f.startswith("="):
+        return None, "the audit cell is not a formula over the Data tab"
+    cols = _data_cols(ctx.A)
+    legs = {}
+    for col, metric in _DATA_LEG.findall(f):
+        head = cols.get(col, "")
+        if not (head.startswith("Q0 (") or head.startswith("Q0: days of the 90") or head == "Note"):
+            return None, f"the formula reads the Data column '{head[:40]}', which is not a plain 90-day window"
+        if "@" in metric or metric.endswith(("_lagm", "_sinceburn")) or metric.startswith("schedule_"):
+            return None, f"the formula reads {W.humanize(metric)} over its own window, not a plain 90-day window"
+        if ctx.config.series_granularity(name, metric) == "monthly" or ctx.config.events_per_year(name, metric):
+            return None, f"{W.humanize(metric)} is a monthly or event series, annualised by its own rule"
+        role = ("mc" if metric == "market_cap_usd" else "out" if metric.startswith("outflow_")
+                else "hv" if metric.startswith("holder_value") else "rv")
+        legs[metric] = role
+    if not legs:
+        return None, "the formula reads no Data row"
+    return legs, ""
+
+
+def _window(ctx, name: str, metric: str, end, how: str):
+    """(the 90-day window to `end` of a stored series: its sum (flow) or the mean of its rows (stock), the days it
+    covers) or None. The audit's own rules (build_workbook.aggregate): a stock's window value is the mean of the rows
+    held in it; a flow covers the days its rows hold (k daily rows cover k days, a missing day is a hole, never a 0),
+    or the whole span since its first row where it is a log scan read from the chain's start. A flow stored weekly or
+    monthly is not read here: its coverage follows other rules."""
+    s = _s(ctx, name, metric)
+    lo = end - pd.Timedelta(days=WINDOW)
+    w = s[(s.index > lo) & (s.index <= end)]
+    if w.empty:
+        return None
+    if how == "mean":
+        return float(w.mean()), len(w)
+    if ctx.bw._observed_cadence(ctx.groups.get((name, metric))) != "daily":
+        return None
+    if ctx.config.scanned_from_genesis(name, metric):
+        cov = min(int((end - max(lo, s.index.min() - pd.Timedelta(days=1))).days), WINDOW)
+    else:
+        cov = len(w)
+    return float(w.sum()), cov
+
+
+def _ratio_at(ctx, name: str, cid: str, legs: dict, end):
+    """The audit's formula for card `cid` over the 90 days to `end`, or None where it does not form. As the audit
+    (build_workbook._annualise_flow, _flow_rate, _coverage_guard): a flow is annualised over its covered days (a lumpy
+    series over the window's 90), a yield divides by the window's average market cap, the payout ratio is holder value
+    per covered day over revenue per covered day, a leg covering fewer than RATE_MIN_DAYS days blocks, and two legs
+    whose covered days differ by more than a tenth of the window block."""
+    v = {m: _window(ctx, name, m, end, "mean" if r == "mc" else "sum") for m, r in legs.items()}
+    if any(x is None for x in v.values()):
+        return None
+    flows = [m for m, r in legs.items() if r != "mc"]
+    covs = [v[m][1] for m in flows]
+    if any(c < ctx.bw.RATE_MIN_DAYS for c in covs) or (len(covs) > 1 and max(abs(c - covs[0]) for c in covs) > WINDOW / 10):
+        return None
+
+    def ann(m):
+        total, cov = v[m]
+        return total * 365.0 / (WINDOW if ctx.bw._lumpy(name, m) else cov)
+
+    if cid == "payout":
+        hv = sum(v[m][0] / v[m][1] for m, r in legs.items() if r == "hv")
+        rv = sum(v[m][0] / v[m][1] for m, r in legs.items() if r == "rv")
+        return hv / rv if rv else None
+    hv = sum(ann(m) for m, r in legs.items() if r == "hv")
+    out = sum(ann(m) for m, r in legs.items() if r == "out")
+    mc = next((v[m][0] for m, r in legs.items() if r == "mc"), None)
+    if not mc:
+        return None
+    return {"hvy": hv / mc, "dil": out / mc, "nhy": (hv - out) / mc}[cid]
+
+
+def _ratio_changes(ctx, name: str, cid: str, src) -> dict:
+    """{"30d": (change or None, how / why not), "90d": (...)} for one ratio card: the level now less the same formula
+    over the window 30 or 90 days earlier. A yield's change is in percentage points, the payout ratio's in x."""
+    legs, why = _legs(ctx, name, src)
+    if legs is None:
+        return {"30d": (None, why), "90d": (None, why)}
+    end = ctx.asof.normalize()
+    now = _ratio_at(ctx, name, cid, legs, end)
+    if now is None:
+        why = "the formula does not form from the stored daily inputs over the current window"
+        return {"30d": (None, why), "90d": (None, why)}
+    if src.num is None or abs(now - src.num) > LEVEL_TOL * max(1.0, abs(src.num)):
+        why = "the stored daily inputs do not reproduce the audit's level exactly, so no change is shown"
+        return {"30d": (None, why), "90d": (None, why)}
+    out = {}
+    unit = 1.0 if cid == "payout" else 100.0
+    for days in (30, 90):
+        then = _ratio_at(ctx, name, cid, legs, end - pd.Timedelta(days=days))
+        if then is None:
+            out[f"{days}d"] = (None, f"the formula does not form over the 90 days to "
+                                     f"{(end - pd.Timedelta(days=days)).date()}: an input is not held or too short there")
+        else:
+            out[f"{days}d"] = ((now - then) * unit, f"the audit's formula over the 90 days to {end.date()} less the "
+                                                    f"same over the 90 days to {(end - pd.Timedelta(days=days)).date()}"
+                                                    f" ({', '.join(sorted(legs))})")
+    return out
+
+
 STOCK_METRIC = {"price": "price_usd", "fdv": "fdv_usd", "mcap": "market_cap_usd"}
 
 
@@ -285,16 +413,25 @@ def _cards(ctx, name: str, level_only: list) -> dict:
                 c30, why30 = _fixed(ctx, name, rev_m if cid == "rev" else hrev_m, "flow", 30)
                 c90, why90 = _fixed(ctx, name, rev_m if cid == "rev" else hrev_m, "flow", 90)
             else:
-                why30 = "no daily series of this ratio is stored, and the audit forms it a quarter at a time"
+                # R45b: the audit's formula over the window moved back (_ratio_changes); the 90-day change keeps the
+                # audit's own Trajectory row where it is formed (the same formula, one quarter back)
+                rc = _ratio_changes(ctx, name, cid, src)
+                (c30, why30), (r90, rwhy90) = rc["30d"], rc["90d"]
+                t90 = None
                 if cid in ("hvy", "nhy") and cid in q and None not in q[cid]:
-                    c90, why90 = (q[cid][0] - q[cid][1]) * 100, "the audit's Trajectory row: latest quarter − the one before"
+                    t90, why90 = (q[cid][0] - q[cid][1]) * 100, "the audit's Trajectory row: latest quarter − the one before"
                 elif cid == "dil" and all(k in q and None not in q[k] for k in ("hvy", "nhy")):
-                    c90 = ((q["hvy"][0] - q["nhy"][0]) - (q["hvy"][1] - q["nhy"][1])) * 100
+                    t90 = ((q["hvy"][0] - q["nhy"][0]) - (q["hvy"][1] - q["nhy"][1])) * 100
                     why90 = "holder value yield − net holder yield, latest quarter − the one before (Trajectory rows)"
-                elif cid == "payout":
-                    why90 = "no daily series and no quarter history of this ratio is stored"
+                if t90 is not None:
+                    c90 = t90
+                    if r90 is not None:
+                        _CACHE.setdefault("xcheck", []).append((name, cid, round(t90, 6), round(r90, 6)))
                 else:
-                    why90 = "the quarter before is not formed on the audit's Trajectory row"
+                    c90, why90 = r90, rwhy90
+                if c30 is not None or r90 is not None:
+                    _CACHE.setdefault("computed", []).append((name, cid, c30 is not None, c90 is not None and t90 is None,
+                                                              rwhy90 if r90 is not None else why30))
             for span, c, why in (("30d", c30, why30), ("90d", c90, why90)):
                 if c is None:
                     level_only.append((name, label, span, why))
@@ -307,12 +444,14 @@ def _cards(ctx, name: str, level_only: list) -> dict:
             note = _caveat_words(src)
             if cid == "ffmc":
                 note = "computed here: free float × price"
-            nd = 1 if cid in PP_CARDS else 3                # one decimal as shown: a change never reads "-0.0"
+            nd = 2 if cid == "payout" else 1 if cid in PP_CARDS else 3   # as shown: a change never reads "-0.0"
+            both_missing = c30 is None and c90 is None
             out[cid] = {"txt": _level_text(v, kind), "num": float(v),
-                        # a change that cannot be worked out is a grey dash, as on All projects, Home and Leaderboards
-                        "c30": f"30d  {DASH}" if c30 is None else round(float(c30), nd) + 0.0,
-                        "c90": f"90d  {DASH}" if c90 is None else round(float(c90), nd) + 0.0, "note": note,
-                        "tint": "" if cid == "ffmc" else _tint(src)}
+                        # a change that cannot be worked out is a grey dash, as on All projects, Home and Leaderboards;
+                        # R45b: where neither can be, the change line is empty
+                        "c30": "" if both_missing else f"30d  {DASH}" if c30 is None else round(float(c30), nd) + 0.0,
+                        "c90": "" if both_missing else f"90d  {DASH}" if c90 is None else round(float(c90), nd) + 0.0,
+                        "note": note, "tint": "" if cid == "ffmc" else _tint(src)}
     out["_rev_metric"] = rev_m
     return out
 
@@ -355,6 +494,17 @@ def _fact(src, kind: str = "text") -> str:
     return text[:140]
 
 
+def _status_fact(ctx, name: str, head: str) -> str:
+    """R45b: a buyback or burn status as one short status, by the rule the category pages use (reader_words.status_short).
+    The page follows a dropdown, so no hover can carry the sentence: the status line under the brief shows it."""
+    import reader                                          # noqa: PLC0415
+    src = ctx.A.cell(MASTER, head, name)
+    text = reader.plain(src.text) if src is not None and src.text else ""
+    short = W.status_short(text, ctx.config.archetype_status(name, W.STATUS_HEADERS[head]))
+    _CACHE.setdefault("statuses", []).append((name, head, text, short))
+    return short or _fact(src)
+
+
 def _facts(ctx, name: str) -> list:
     A = ctx.A
     A3, A4 = "A3 Revenue Buyback", "A4 Permanent Burn"
@@ -368,8 +518,8 @@ def _facts(ctx, name: str) -> list:
         share_text = (T.pct(b.num) + " burned") if b.num is not None else _fact(b)
     else:
         share_text = _fact(share, "pct")
-    return [_fact(A.cell(MASTER, "Buyback status", name)),
-            _fact(A.cell(MASTER, "Burn status", name)),
+    return [_status_fact(ctx, name, "Buyback status"),
+            _status_fact(ctx, name, "Burn status"),
             _fact(A.cell(A3, "Buyback destination", name), "destination"),
             share_text,
             _fact(A.cell(A3, "Programmed?", name), "programmed"),
@@ -448,6 +598,9 @@ _NOTE_INTERNAL = re.compile(r",? ?Jake,? \d{4}-\d{2}-\d{2}|;? ?\b(?:PR|P|R)\d+[\
                             r" ?\(fetch/[^)]*\)|,? ?fetch/\S+")
 
 
+_MOVED_FROM = re.compile(r"\s*Moved from [^.]*\.")
+
+
 def _notes(ctx, wb, name: str) -> list:
     """The project's block on the reader's Project notes tab: [(label, value, definition)], as that tab shows them."""
     import reader                                          # noqa: PLC0415
@@ -474,7 +627,10 @@ def _notes(ctx, wb, name: str) -> list:
             except Exception:  # noqa: BLE001 - an unevaluable cell is no number: a dash, never a guess
                 v = None
         value = _fmt_by_format(v, c.number_format)
-        definition = str(ws.cell(r, 3).value or "")
+        if (isinstance(v, str) and re.match(r"n/a(\s*$|\s*[—-])", v.strip().lower())) or value.strip().lower() == "n/a":
+            continue                                       # R45b: a row that reads n/a is not shown on the page
+        # R45b: the definition without "Moved from <tab>." (where the column stood before; the notes tab keeps it)
+        definition = _MOVED_FROM.sub("", str(ws.cell(r, 3).value or "")).strip()
         if len(value) > 40:
             value = _NOTE_INTERNAL.sub("", reader.plain(value)).replace("  ", " ")
         definition = _NOTE_INTERNAL.sub("", definition)
@@ -580,27 +736,53 @@ def _project(ctx, wb, p: dict, level_only: list, unresolved: list) -> dict:
     _CACHE["cadence"] = "daily"
     weekly = _weekly(_s(ctx, name, cards["_rev_metric"]))
     cadence = _CACHE["cadence"]
-    f["float_name"] = "Free float" if len(flt) else "Free float (no daily series held)"
-    notes_c = []
+    n_bars = sum(v is not None for _d, v in weekly)
+    # R45b (Jake 2026-12-10): a chart whose series holds fewer than MIN_POINTS points in the 12 months shows a one-line
+    # note in its place. Its series is left empty for this project, so nothing is drawn and nothing is guessed.
+    short = {"price": len(price) < MIN_POINTS, "rev": n_bars < MIN_POINTS, "supply": len(circ) < MIN_POINTS}
+    f["t_price"] = "Price, last 12 months"
+    f["t_rev"] = ("Revenue per month, last 12 months" if cadence == "monthly" and weekly
+                  else "Revenue per week, last 12 months")
+    f["t_supply"] = "Circulating supply and free float, last 12 months"
+    f["cn_price"] = (f"Too few prices to chart: {len(price)} day{'s' if len(price) != 1 else ''} held in the last 12 "
+                     "months." if short["price"] else "")
     if not weekly:
         w, _u = _why_text(ctx.A.cell(CP, "REVENUE Q0 ($) — S13", name))
-        notes_c.append(f"Revenue chart: no revenue line series yet ({w}).")
-    elif all(v is None for _d, v in weekly):
-        notes_c.append(f"Revenue chart: no week of the last {N_WEEKS} holds all 7 days.")
-    elif cadence == "monthly":
-        notes_c.append("Revenue chart: this series is monthly, so each bar is one month's revenue.")
-    elif cadence == "weekly":
-        n = sum(v is not None for _d, v in weekly)
-        notes_c.append(f"Revenue chart: this series is stored once a week, held for {n} of the last {N_WEEKS} weeks.")
+        f["cn_rev"] = f"No revenue chart: no revenue line series yet ({w})."
+    elif short["rev"]:
+        unit = "month" if cadence == "monthly" else "week"
+        f["cn_rev"] = (f"Too few {unit}s to chart: {n_bars} {unit}{'s' if n_bars != 1 else ''} of the last 12 months "
+                       + ("hold revenue for all 7 days." if cadence == "daily" else "hold revenue."))
     else:
-        n = sum(v is not None for _d, v in weekly)
-        if n < N_WEEKS:
-            notes_c.append(f"Revenue chart: {n} of {N_WEEKS} weeks hold every day, and only those show a bar.")
-    if 0 < len(circ) < 300:
+        f["cn_rev"] = ""
+    f["cn_supply"] = (f"Too few days to chart: circulating supply is held for {len(circ)} "
+                      f"day{'s' if len(circ) != 1 else ''} of the last 12 months." if short["supply"] else "")
+    flt_short = len(flt) < MIN_POINTS
+    f["float_name"] = ("Free float" if not flt_short else "Free float (no daily series held)" if not len(flt)
+                       else f"Free float (too few days to draw: {len(flt)})")
+    notes_c = []
+    if weekly and not short["rev"]:
+        if cadence == "weekly":
+            notes_c.append(f"Revenue chart: this series is stored once a week, held for {n_bars} of the last "
+                           f"{N_WEEKS} weeks.")
+        elif cadence == "daily" and n_bars < N_WEEKS:
+            notes_c.append(f"Revenue chart: {n_bars} of {N_WEEKS} weeks hold every day, and only those show a bar.")
+    if MIN_POINTS <= len(circ) < 300:
         notes_c.append(f"Supply chart: circulating supply is held for {len(circ)} days of the last 12 months.")
-    if not len(flt):
-        notes_c.append("Supply chart: no daily free-float series is held, so only circulating supply is drawn.")
+    if not short["supply"] and flt_short:
+        notes_c.append("Supply chart: " + ("no daily free-float series is held" if not len(flt) else
+                                           f"the free float is held for {len(flt)} days only")
+                       + ", so only circulating supply is drawn.")
     f["chart_note"] = " ".join(notes_c)
+    empty = price.iloc[0:0]
+    if short["price"]:
+        price = empty
+    if short["supply"]:
+        circ, flt = empty, empty
+    elif flt_short:
+        flt = empty
+    if short["rev"]:
+        weekly = [(d, None) for d, _v in weekly]
     f["_series"] = {"price": price, "circ": circ, "float": flt, "weekly": weekly}
     return f
 
@@ -611,7 +793,8 @@ FIELD_ORDER = (["name", "token", "category", "sub", "label", "label_detail", "up
                + [f"{cid}_{k}" for cid, _l, _k in CARDS for k in ("txt", "num", "c30", "c90", "note", "tint")]
                + [f"fact{i}" for i in range(1, len(FACTS) + 1)] + [f"wait{i}" for i in range(1, N_WAIT + 1)]
                + [f"n{k}{i}" for i in range(1, N_NOTES + 1) for k in ("l", "v", "d")]
-               + ["chart_note", "float_name"])
+               + ["chart_note", "float_name", "t_price", "t_rev", "t_supply", "cn_price", "cn_rev",
+                  "cn_supply"])
 
 
 def _write_helper(ws, rows: list) -> dict:
@@ -640,7 +823,7 @@ def _write_helper(ws, rows: list) -> dict:
     top = SERIES_TOP
     c0 = 1
 
-    def block(key: str, npts: int, xy: list, gap_na: bool = False) -> None:
+    def block(key: str, npts: int, xy: list) -> None:
         """xy: per project [(x, y)] already padded to npts."""
         nonlocal c0
         ws.cell(top, c0, f"series: {key}")
@@ -658,26 +841,27 @@ def _write_helper(ws, rows: list) -> dict:
             xr = f"${L(x0)}{r}:${L(x0 + n - 1)}{r}"
             yr = f"${L(y0)}{r}:${L(y0 + n - 1)}{r}"
             ws.cell(r, c0, f'=IF(INDEX({xr},1,$B$1)="","",INDEX({xr},1,$B$1))')
-            miss = "NA()" if gap_na else '""'
-            ws.cell(r, c0 + 1, f'=IF(INDEX({yr},1,$B$1)="",{miss},INDEX({yr},1,$B$1))')
+            ws.cell(r, c0 + 1, f'=IF(INDEX({yr},1,$B$1)="","",INDEX({yr},1,$B$1))')
         series[key] = (c0, c0 + 1, top + 2, top + 1 + npts)
         c0 = y0 + n + 1
 
     import reader                                          # noqa: PLC0415
 
     def daily(s: pd.Series, end) -> list:
-        """The held points, oldest first. The rows after the last held point carry a date and NO value: their y is
-        empty here and #N/A in the selected column, so nothing is drawn on a day that holds no value. A date is kept on
-        those rows because one text x would make Excel number every point 1, 2, 3."""
+        """The held points, oldest first. R45b: the rows after the last held point repeat that last point, the same
+        day and the same value, so the line ends there and no value is put on a day that holds none. The selected column
+        then never holds #N/A, whichever project is picked (recalc_check stays clean). A series left empty (too few
+        points to chart) holds a date and no value on every row: a date, because one text x would make Excel number
+        every point 1, 2, 3; one date, so nothing is drawn."""
         pts = [(reader.excel_serial(d), float(v)) for d, v in s.items()][-N_DAILY:]
-        last_x = pts[-1][0] if pts else reader.excel_serial(end)
-        return pts + [(last_x, "")] * (N_DAILY - len(pts))
+        pad = pts[-1] if pts else (reader.excel_serial(end), "")
+        return pts + [pad] * (N_DAILY - len(pts))
 
     ends = [next((x.index.max() for x in (f["_series"]["circ"], f["_series"]["price"]) if len(x)),
                  pd.Timestamp("2026-01-01")) for f in rows]
-    block("price", N_DAILY, [daily(f["_series"]["price"], ends[i]) for i, f in enumerate(rows)], gap_na=True)
-    block("circ", N_DAILY, [daily(f["_series"]["circ"], ends[i]) for i, f in enumerate(rows)], gap_na=True)
-    block("float", N_DAILY, [daily(f["_series"]["float"], ends[i]) for i, f in enumerate(rows)], gap_na=True)
+    block("price", N_DAILY, [daily(f["_series"]["price"], ends[i]) for i, f in enumerate(rows)])
+    block("circ", N_DAILY, [daily(f["_series"]["circ"], ends[i]) for i, f in enumerate(rows)])
+    block("float", N_DAILY, [daily(f["_series"]["float"], ends[i]) for i, f in enumerate(rows)])
     wk = []
     for f in rows:
         wl = f["_series"]["weekly"]
@@ -695,16 +879,11 @@ def _full(f: dict) -> bool:
 
 
 def default_project(rows: list) -> str:
-    """The project the file is saved with. A line series shorter than its chart range shows #N/A in the helper's
-    selected column, which is how a chart draws nothing there. The stored selection is therefore a project whose three
-    line series are full, so the file as saved holds no error value and recalc_check stays clean without any rule of
-    its own for this sheet: DEFAULT_PROJECT when it is full, else the first full project. With no full project the
-    default stands and LAST["default_full"] says False."""
+    """The project the file is saved with: DEFAULT_PROJECT. R45b: a series shorter than its chart range no longer
+    shows #N/A anywhere (the helper repeats its last point), so any project can be the stored selection and
+    recalc_check stays clean whichever project is picked. Was: the first project whose three line series were full."""
     names = [f["name"] for f in rows]
-    full = [f["name"] for f in rows if _full(f)]
-    if DEFAULT_PROJECT in full or not full:
-        return DEFAULT_PROJECT if DEFAULT_PROJECT in names else names[0]
-    return full[0]
+    return DEFAULT_PROJECT if DEFAULT_PROJECT in names else names[0]
 
 
 def _px(width: float) -> int:
@@ -724,9 +903,12 @@ def _dark_chart(chart, *, y_format: str, x_format: str | None = None, legend: bo
         return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=cp), endParaRPr=cp)])
 
     none = LineProperties(noFill=True)
-    chart.graphical_properties = GraphicalProperties(solidFill=T.CARD, ln=LineProperties(solidFill=T.CARD_BORDER, w=6350))
-    chart.plot_area.graphicalProperties = GraphicalProperties(solidFill=T.CARD, ln=none)
+    # R45b: the chart and plot areas are see-through over the dark page, so the one-line note in the cells beneath
+    # shows when the chosen project's series is too short to chart (the series is then empty)
+    chart.graphical_properties = GraphicalProperties(noFill=True, ln=LineProperties(solidFill=T.CARD_BORDER, w=6350))
+    chart.plot_area.graphicalProperties = GraphicalProperties(noFill=True, ln=none)
     chart.roundedCorners = False
+    _no_auto_title(chart)
     chart.style = None
     for ax, fmt in ((chart.x_axis, x_format), (chart.y_axis, y_format)):
         ax.delete = False
@@ -753,6 +935,22 @@ def _dark_chart(chart, *, y_format: str, x_format: str | None = None, legend: bo
         chart.title.overlay = False
 
 
+def _no_auto_title(chart) -> None:
+    """R45b: the chart carries no title of its own (the cell above it is the title and follows the dropdown). Excel
+    would otherwise make one from a single series, so the chart says the automatic title is deleted."""
+    from openpyxl.xml.functions import Element                 # noqa: PLC0415
+    ns = "http://schemas.openxmlformats.org/drawingml/2006/chart"
+    write = chart._write
+
+    def _write():
+        tree = write()
+        c = tree.find(f"{{{ns}}}chart")
+        if c is not None and c.find(f"{{{ns}}}autoTitleDeleted") is None:
+            c.insert(1 if c.find(f"{{{ns}}}title") is not None else 0, Element(f"{{{ns}}}autoTitleDeleted", val="1"))
+        return tree
+    chart._write = _write
+
+
 def _line(colour: str, width_emu: int = 19050):
     from openpyxl.chart.shapes import GraphicalProperties  # noqa: PLC0415
     from openpyxl.drawing.line import LineProperties       # noqa: PLC0415
@@ -774,23 +972,20 @@ def _charts(ws, hws, series: dict, sel: dict, top_row: int, rows_tall: int, row_
     for a, b in CARD_COLS:
         widths[a] = widths[b] = W_CARD
     widths[1] = 2.0
-    total = sum(_px(widths[c]) for c in range(2, 16))
     gap = 12
-    cw = (total - 2 * gap) // 3
     ch = int(rows_tall * row_pt * 96 / 72)
 
     def anchor(k: int):
-        x = k * (cw + gap)
-        col = 2
-        while x >= _px(widths[col]):
-            x -= _px(widths[col])
-            col += 1
-        return OneCellAnchor(_from=AnchorMarker(col=col - 1, colOff=pixels_to_EMU(x), row=top_row - 1, rowOff=0),
-                             ext=XDRPositiveSize2D(pixels_to_EMU(cw), pixels_to_EMU(ch)))
+        """R45b: chart k starts on the first column of its block (CHART_BLOCKS), where its title cell and its note
+        cell stand, and fills the block less a gap (the last block to its edge)."""
+        c1, c2 = CHART_BLOCKS[k]
+        w = sum(_px(widths[c]) for c in range(c1, c2 + 1)) - (gap if k < len(CHART_BLOCKS) - 1 else 0)
+        return OneCellAnchor(_from=AnchorMarker(col=c1 - 1, colOff=0, row=top_row - 1, rowOff=0),
+                             ext=XDRPositiveSize2D(pixels_to_EMU(w), pixels_to_EMU(ch)))
 
     def scatter(title: str, keys: list, colours: list, y_format: str, names: list | None = None):
         ch_ = ScatterChart()
-        ch_.title = title
+        ch_.title = None                                    # the title is the cell above, which follows the dropdown
         ch_.scatterStyle = "lineMarker"
         for i, key in enumerate(keys):
             xc, yc, r0, r1 = series[key]
@@ -813,7 +1008,7 @@ def _charts(ws, hws, series: dict, sel: dict, top_row: int, rows_tall: int, row_
 
     bar = BarChart()
     bar.type = "col"
-    bar.title = "Revenue per bar, last 12 months"
+    bar.title = None                                       # the cell above: "Revenue per week" or "per month"
     xc, yc, r0, r1 = series["weekly"]
     s = Series(Reference(hws, min_col=yc, min_row=r0, max_row=r1), title=None)
     s.graphicalProperties = GraphicalProperties(solidFill=T.CHART_SERIES[1], ln=LineProperties(noFill=True))
@@ -952,8 +1147,8 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
              align=Alignment(horizontal="left", vertical="bottom", indent=1))
         _put(ws, top + 1, c1, f(f"{cid}_txt"), T.card_number_font(), merge_to=c2,
              align=Alignment(horizontal="left", vertical="center", indent=1))
-        unit = '" pp"' if cid in PP_CARDS else "%"
-        digits = "0.0" + unit
+        unit = '"x"' if cid == "payout" else '" pp"' if cid in PP_CARDS else "%"
+        digits = ("0.00" if cid == "payout" else "0.0") + unit
         for c, span in ((c1, "30d"), (c2, "90d")):
             fmt = f'"{span}  "+{digits};"{span}  "-{digits};"{span}  "{digits}'
             _put(ws, top + 2, c, f(f"{cid}_c{span[:2]}"), T.font(9, color=T.MUTED), align=change, fmt=fmt)
@@ -1012,9 +1207,24 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
     height(r, 10)
 
     # ---- the three charts
-    chart_top, chart_rows, row_pt = r + 1, 14, 16
+    # R45b: each chart's title is the cell above it (the revenue title follows the dropdown: per week or per month),
+    # and a note cell sits behind the middle of the see-through chart: empty, or the one-line note when the chosen
+    # project's series is too short to chart (its series is then empty)
+    height(r + 1, 18)
+    for k, key in enumerate(("price", "rev", "supply")):
+        c1, c2 = CHART_BLOCKS[k]
+        _put(ws, r + 1, c1, f(f"t_{key}"), T.font(9, color=T.MUTED), merge_to=c2,
+             align=Alignment(horizontal="left", vertical="bottom", indent=1))
+    chart_top, chart_rows, row_pt = r + 2, 14, 16
     for rr in range(chart_top, chart_top + chart_rows):
         height(rr, row_pt)
+    mid = chart_top + chart_rows // 2 - 1
+    for k, key in enumerate(("price", "rev", "supply")):
+        c1, c2 = CHART_BLOCKS[k]
+        ws.merge_cells(start_row=mid, start_column=c1 + 1, end_row=mid + 1, end_column=c2)
+        c = ws.cell(mid, c1 + 1, f(f"cn_{key}"))
+        c.font = T.font(10, color=T.CAVEAT)
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     _charts(ws, hws, series, sel, chart_top, chart_rows, row_pt)
     r = chart_top + chart_rows
     height(r, 16)
@@ -1028,7 +1238,7 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
     _box(ws, r + 1, 2, r + N_NOTES, 15)
     for i in range(1, N_NOTES + 1):
         rr = r + i
-        height(rr, 40)
+        height(rr, 32)
         _put(ws, rr, 2, f(f"nl{i}"), T.font(9), merge_to=3,
              align=Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1))
         _put(ws, rr, 5, f(f"nv{i}"), T.font(10, bold=True), merge_to=6)
@@ -1042,9 +1252,10 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
     small = T.font(8, color=T.MUTED)
     _put(ws, r + 1, 2, T.LEGEND + " · a change is green when up, red when down", small, merge_to=15)
     _put(ws, r + 2, 2, "Changes are fixed 30-day and 90-day changes from the stored daily series (pp = percentage "
-         "points). A dash means the change cannot be worked out, so only the level shows.", small, merge_to=15)
-    _put(ws, r + 3, 2, "A revenue change compares the last 30 or 90 days with the 30 or 90 before. A yield's 90-day "
-         "change is the latest quarter less the one before.", small, merge_to=15)
+         "points). A dash means that change cannot be worked out. With neither, the card shows the level only.", small,
+         merge_to=15)
+    _put(ws, r + 3, 2, "A revenue change compares the last 30 or 90 days with the 30 or 90 before. A yield, dilution "
+         "or payout change is the audit's formula now less the same formula 30 or 90 days earlier.", small, merge_to=15)
     r += 1
     # every touched cell without a fill takes the page background (a merged block keeps one colour)
     for row in ws.iter_rows(min_row=1, max_row=r + 3, min_col=1, max_col=16):
@@ -1074,9 +1285,12 @@ def add_project(wb, ctx) -> dict:
     refs = _write_helper(hws, rows)
     default = default_project(rows)
     _write_page(ws, hws, [f["name"] for f in rows], refs, default)
+    ratio = {"computed": list(_CACHE.get("computed") or []), "xcheck": list(_CACHE.get("xcheck") or []),
+             "statuses": list(_CACHE.get("statuses") or [])}
     _CACHE.clear()
     LAST.clear()
     LAST.update({"default": default, "default_full": _full(next(f for f in rows if f["name"] == default)),
                  "projects": [f["name"] for f in rows], "level_only": level_only, "unresolved": unresolved,
-                 "label_source": LABEL_SOURCE, "fields": {fid: refs["sel"][fid] for fid in FIELD_ORDER}})
+                 "label_source": LABEL_SOURCE, "fields": {fid: refs["sel"][fid] for fid in FIELD_ORDER},
+                 "ratio_changes": ratio["computed"], "ratio_xcheck": ratio["xcheck"], "statuses": ratio["statuses"]})
     return dict(LAST)

@@ -234,6 +234,26 @@ def _short_label(ws, cell, out: dict) -> None:
     out["labels_shortened"] = out.get("labels_shortened", 0) + 1
 
 
+def _short_mech_status(ws, cell, out: dict) -> None:
+    """R45b (Jake 2026-12-10): a Buyback status or Burn status cell shows one short status ("active", "paused since 19
+    Apr 2026", "off", "none", "unconfirmed"), derived by rule from its sentence (reader_words.status_short). The
+    sentence, as the cell held it, opens the hover note after reader_words.STATUS_LEAD; `_asbuilt` keeps it as the
+    cell's value as built, and reader_handover.full_label reads it back, so project_freeze compares the full text."""
+    import config                                          # noqa: PLC0415
+    full = cell.value
+    arch = W.STATUS_HEADERS[ws.cell(HEADER_ROW, cell.column).value]
+    project = ws.cell(cell.row, 1).value
+    short = W.status_short(full, config.archetype_status(project, arch) if project else "")
+    if not short or short == full or "\n" in full:
+        return
+    slot = out.setdefault("as_built", {}).setdefault((ws.title, cell.coordinate), [None, None])
+    if slot[0] is None:
+        slot[0] = full
+    cell.value = short
+    _lead_note(ws, cell, f"{W.STATUS_LEAD}{full}.", out)
+    out["statuses_shortened"] = out.get("statuses_shortened", 0) + 1
+
+
 def _short_status(ws, cell, out: dict) -> None:
     m = _STATUS_FORMAT.match(str(cell.number_format or ""))
     if not m or 7 + len(m.group("label")) <= ROOM * _width(ws, cell):
@@ -430,6 +450,9 @@ def _style_data_tab(ws, out: dict) -> None:
         is_text_value = isinstance(v, str) and not v.startswith("=")
         if r in rowset and c <= ncols:
             cell.border = ROW_LINE
+            if is_text_value and c > 2 and ws.cell(HEADER_ROW, c).value in W.STATUS_HEADERS:
+                _short_mech_status(ws, cell, out)          # R45b: one short status, the sentence in the hover
+                v = cell.value
             if is_text_value and c > 2 and W.is_label(v):
                 _short_label(ws, cell, out)
                 v = cell.value
