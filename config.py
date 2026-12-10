@@ -59594,3 +59594,17 @@ R45B_MOVES_DECLARED["8b"] = _load_r45b_moves("8b")
 # n/a on the dumps (its prior window holds 20 of 30 days), so it does not move here; on a store with the full window the
 # same rule judges it.
 R45B_MOVES_DECLARED["8c"] = _load_r45b_moves("8c")
+
+
+# R45b 8a (Jake 2026-12-10): "the dilution cells and the A2 and A4 keys take the weaker band of their inputs, as the
+# payout cells do. 'Total dilution, tokens a year' stops counting twice." Built with build_workbook._weaker_input_band
+# (band_of_fn), each input passed through the project's metric alias:
+#   CP "DILUTION, % OF MARKET CAP": each outflow's $ series as the cell reads it (outflow_<c>_usd, since the burn and
+#     lag-matched where this build cut it) and market_cap_usd;
+#   CP "TOTAL DILUTION ... ÷ free float": each outflow's tokens (outflow_<c>_tokens) and free_float_tokens;
+#   A2 key: customer_revenue_usd and emissions_day_priced_usd; A4 key: the burn and the issuance it divides.
+# An input with no Data row or no band gives the cell no band (no GREEN is assumed). The reader's Summary copies each
+# source cell's fill, as before. reader._summary_row no longer counts "Total dilution, tokens a year": it has no source
+# of its own and reuses the fill of "Total dilution, % of float", which is counted once. THE MOVES (one build of the
+# dumps): 11 Summary confidence cells, each a later step where declared before.
+R45B_MOVES_DECLARED["8a"] = _load_r45b_moves("8a")

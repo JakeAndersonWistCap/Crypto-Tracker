@@ -1874,8 +1874,9 @@ def _summary_row(sh, ctx: Ctx, C, row, p, rank, key, parked: bool = False) -> No
         put_formula(sh, row, C["dil_tok"], f"={rd}*{rf}", d.fill,
                     f"{d.num:.2%} × free float {f.num:,.0f}." + (f"\n\n{oo}" if oo else "")
                     + f"\n\nWorking: {d.where}; {f.where}.")
-        nums += 1
-        greens += _green(d.fill)
+        # R45b 8a (Jake 2026-12-10: "'Total dilution, tokens a year' stops counting twice"): it has no source cell of
+        # its own and shows the fill of "Total dilution, % of float", which is counted above, so it is not counted
+        # again (was: nums += 1; greens += _green(d.fill))
     else:
         bad = d if d is None or d.num is None else f
         if bad is not None and bad.num is None and not str(bad.text or "").strip():
