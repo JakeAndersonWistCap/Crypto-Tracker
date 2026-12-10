@@ -60194,12 +60194,12 @@ TEAM_WALLET_RELEASABLE["Hyperliquid"] = {
     "why": "the team wallet's HYPE, staked or not, is out of circulating until it leaves the wallet (payout)"}
 
 
-def _load_r45i_moves(item: str) -> int:
+def _load_r45i_moves(item: str, rnd: str = "r45i") -> int:
     """R45i lane DILD: declare the frozen cells item `item` moves (tests/fixtures/frozen_moves_r45i_<item>.json, each
     {project: {cell key: [{"to", "why", "date"}]}}, reason "Jake 2026-12-10 R45i <item>"). 0 while the file is absent."""
     import json as _json
     from pathlib import Path as _Path
-    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45i_{item}.json"
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_{rnd}_{item}.json"
     if not p.exists():
         return 0
     n = 0
@@ -60311,3 +60311,46 @@ if (_ROOT_R45I := __import__("pathlib").Path(__file__).resolve().parent / R45I_P
     for _m in ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"):
         COVERAGE_PENDING.pop(("Pyth", _m), None)
 R45I_MOVES_DECLARED["pyth"] = _load_r45i_moves("pyth")
+
+
+# =====================================================================================================================
+# R45j LANE DILD, ITEM 2 (Jake 2026-12-10, follow-up): HYPERLIQUID'S (e) IS WHAT LEFT THE WALLETS. docs/r45i_lane_dild.md
+# section 7. Self-contained. Under Jake's payout rule (R45i item 5: "a team token counts as released when it leaves the
+# team wallet") the release is what left the team, Foundation and Grants wallets. The stock falls did not measure it:
+#   - each payout was netted against the staking rewards credited since the previous read (a k-day gap nets k days);
+#   - ISSUER_MINTS added every day's issuer-side rewards back in full, the Foundation's and Grants' too, which accrue
+#     to stake inside circulating and never land in either stock (about 3,770 HYPE a day, already in (a));
+#   - a team unstake on one day and payout on a later day showed as a rise and then a fall of the Foundation / Grants
+#     spot view (excluded − (staked − team)), so the payout was counted a second time;
+#   - a day counted only where both stocks held a row and the previous one within 3 days on one measuring point.
+# The fix: unlock_release_tokens = issuer_release_replay_tokens, the GROSS HYPE leaving the three wallets to any address
+# outside them (transfers out + HYPE sold), replayed from their own ledgers every run for every complete day
+# (fetch/hl_ledger.py). The stock falls stay beside it as a memo. The two subset series (team, Foundation and Grants)
+# are unchanged.
+# =====================================================================================================================
+R45J_HL_DECIDED = "Jake 2026-12-10 (R45j item 2, under his payout rule of R45i item 5)"
+UNLOCK_FROM_LEDGER = dict(globals().get("UNLOCK_FROM_LEDGER") or {})
+UNLOCK_FROM_LEDGER["Hyperliquid"] = {
+    "metric": "issuer_release_replay_tokens", "memo": "unlock_release_stock_falls_tokens",
+    "label": "HYPE that left the team, Foundation and Grants wallets for any address outside the three, replayed from "
+             "their own ledgers (payout rule, " + R45J_HL_DECIDED + ")",
+    "decided": R45J_HL_DECIDED}
+METRICS["unlock_release_stock_falls_tokens"] = {
+    "label": "MEMO — the falls of the team wallet + the Foundation / Grants spot, issuer-side rewards added back: the "
+             "stock-derived release Hyperliquid's (e) read before R45j (now the wallets' ledgers)",
+    "kind": "flow", "unit": "tokens", "archetypes": [1], "tiers": [1], "sanity_min": 0, "sanity_max": 1e9,
+    "only_projects": ("Hyperliquid",), "view_only": True}
+OUTFLOW_BASIS_NOTE["Hyperliquid"] += (
+    " Since R45j (" + R45J_HL_DECIDED + ") (e) is what left the wallets, read from their own ledgers "
+    "(issuer_release_replay_tokens), not the falls of their stocks.")
+# THE HANDOVER (a change of measuring point is a declared handover): the whole series is restated on the new basis, one
+# point, no seam, as R45b 8d restated Hyperliquid's circulating
+PROJECT_BY_NAME["Hyperliquid"].setdefault("series_handover", {})["unlock_release_tokens"] = {
+    "ordered_points": ("derived:unlock_release", "derived:unlock_from_ledger"),
+    "why": R45J_HL_DECIDED + ": the release is what left the team, Foundation and Grants wallets (their own ledgers), "
+                             "not the falls of their stocks",
+    "composition_change": "the falls of the team wallet + the Foundation / Grants spot view, issuer-side rewards added "
+                          "back -> the gross HYPE leaving the three wallets for outside addresses (issuer_release_"
+                          "replay_tokens) — the whole stored series restated on the new basis",
+    "declared": "2026-12-10"}
+R45I_MOVES_DECLARED["r45j_hyperliquid"] = _load_r45i_moves("hyperliquid", "r45j")

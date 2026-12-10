@@ -8461,6 +8461,29 @@ def unlock_schedule_check(sched: pd.Series, claims: pd.Series, asof, tol: float)
     return verdict, rows, bad
 
 
+def _unlock_from_ledger_views(groups: dict) -> None:
+    """R45j item 2 (config.UNLOCK_FROM_LEDGER; Jake 2026-12-10, the payout rule: "a team token counts as released when
+    it leaves the team wallet"): the project's unlock is WHAT LEFT the wallets, read from their own ledgers (a daily
+    flow stored for every complete day), not the falls of their stocks. The stock falls (_unlock_views) netted each
+    payout against the staking rewards credited since the previous read, added every day's issuer-side rewards back in
+    full, and saw a team unstake-then-pay as a fall of the Foundation / Grants spot view too; they move to a memo
+    series shown beside it. No ledger rows: the unlock is left as the stock falls built it (never 0)."""
+    for name, u in (getattr(config, "UNLOCK_FROM_LEDGER", {}) or {}).items():
+        if not any(p["name"] == name for p in scoped_projects()):
+            continue
+        led = groups.get((name, u["metric"]))
+        if led is None or led.empty:
+            continue
+        falls = groups.pop((name, "unlock_release_tokens"), None)
+        if falls is not None and not falls.empty:
+            groups[(name, u["memo"])] = falls.assign(metric=u["memo"])
+        s = _daily(led)
+        groups[(name, "unlock_release_tokens")] = _as_stored(pd.DataFrame(
+            {"date": s.index, "project": name, "metric": "unlock_release_tokens", "value": s.clip(lower=0.0).values,
+             "tier": int(led["tier"].iloc[0]) if "tier" in led else 1,
+             "source": f"derived:unlock_from_ledger[{u['metric']}: {u['label']}]"}), led.columns)
+
+
 def _unlock_on_schedule_views(groups: dict) -> None:
     """R21 (Jake 2026-11-25, decision 7; config.UNLOCK_ON_SCHEDULE): the UNLOCK is counted on the published vesting
     schedule — unlock_release_tokens = the schedule's daily view (config.EVIDENCE_LADDER, built by _evidence_views just
@@ -9530,6 +9553,7 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
     EVIDENCE_RESULTS.clear()
     _evidence_views(groups, usd=False)  # G9 N: published / aggregator / mechanism figures in tokens (config.EVIDENCE_LADDER)
     _unlock_on_schedule_views(groups)   # R21: Aethir's unlock on the published schedule; its claims a memo + the check
+    _unlock_from_ledger_views(groups)   # R45j item 2: Hyperliquid's unlock = what left the wallets (their ledgers)
     _stock_rise_views(groups)     # G9 D2: a declared flow read as the rises of a published cumulative (config.STOCK_RISE_VIEWS)
     _staker_reward_views(groups)  # R22: Aethir's staker reward (measured faucets, the schedule before) + value to stakers
     _supplier_b_views(groups)     # G9 I3: Aethir's (b) = checker schedule + weekly compute rewards before the measured sum
