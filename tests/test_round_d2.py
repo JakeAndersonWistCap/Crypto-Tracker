@@ -539,7 +539,10 @@ def test_8_a_pin_older_than_48h_or_no_longer_served_is_not_resumed(monkeypatch):
     monkeypatch.setattr(coi, "_near_post", lambda params, method="query", urls=None, attempts=None:
                         (served.append(params), iter(served[-1:] and [("u", {"error": {"name": "UNKNOWN_BLOCK"}})]))[1])
     c = {"height": 9, "pinned_at": "2026-10-26 06:30:00+00:00", "results": {}}
-    assert coi._lockup_pin_live(c, now="2026-10-28 07:00:00") is False and served == []   # 48.5 h: not even asked
+    # R45e lane F repin. Old pin: `is False and served == []` (48.5 h: not even asked). Past 48 h only the archival
+    # nodes are asked (here they too answer UNKNOWN_BLOCK); past NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H none is asked
+    assert coi._lockup_pin_live(c, now="2026-10-28 07:00:00") is False and len(served) == 1
+    assert coi._lockup_pin_live(c, now="2026-11-02 07:00:00") is False and len(served) == 1   # 7 d 0.5 h: not asked
     assert coi._lockup_pin_live(c, now="2026-10-27 06:00:00") is False                   # in time, block not served
     monkeypatch.setattr(coi, "_near_post", lambda params, method="query", urls=None, attempts=None:
                         iter([("u", {"result": {"header": {"height": 9}}})]))

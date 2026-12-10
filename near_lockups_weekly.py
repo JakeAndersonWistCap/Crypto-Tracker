@@ -25,7 +25,8 @@ STORED when a lockup could not be READ (a network or RPC failure) — never a pa
 RESUMABLE (Round D2-8, Jake 2026-10-26 — the 10-26 run read 1,367 of 1,956 in ~2.5 h, 673 unreadable after HTTP 429s
 and near.org errors, and stored nothing): every lockup is read at ONE pinned block and its result kept (LogCache root
 near-lockups-read.json); a rerun within NEAR_LOCKUP_PIN_MAX_H (48 h) — while the RPC still serves that block — reads
-only the lockups still missing, at the same block. Calls go through one pacer over rpc.mainnet.fastnear.com and
+only the lockups still missing, at the same block. R45e lane F: after that, and up to NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H
+(7 days), it continues at the same block on the archival endpoints, so the daily fallback's 60-minute slices add up. Calls go through one pacer over rpc.mainnet.fastnear.com and
 rpc.mainnet.near.org that honours HTTP 429 / Retry-After (check_offline_items.NEAR_PACER); 4 lockups in flight.
 Expected (measured 2026-10-26, D2-8a): ~12,700 calls, ~80 min when neither endpoint throttles, plus ~7 min for the
 NearBlocks list (cached a day). Its progress lines (every 100 lockups) reach the daily log as printed. A lockup whose
@@ -112,11 +113,12 @@ def read_day(got: dict, fallback: pd.Timestamp) -> pd.Timestamp:
 def pin_expiry(got: dict) -> str:
     import check_offline_items as coi
     try:
+        # R45e lane F: was NEAR_LOCKUP_PIN_MAX_H (48 h); a pin past the live nodes continues on the archival ones
         t = coi.lockup_pin_utc(got["pinned_at"]) + pd.Timedelta(
-            hours=coi.NEAR_LOCKUP_PIN_MAX_H)
+            hours=coi.NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H)
         return f"{t:%Y-%m-%d %H:%M} UTC"
     except (KeyError, ValueError, TypeError):
-        return f"{coi.NEAR_LOCKUP_PIN_MAX_H} h from the pin"
+        return f"{coi.NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H} h from the pin"
 
 
 def _pid_alive(pid: int) -> bool:

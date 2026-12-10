@@ -5367,10 +5367,18 @@ def near_lockups(limit: int | None = None, resume: bool = True, workers: int = 4
     # its pin does not age out (an archival node keeps the block)
     if cache and block_id and int(cache.get("height") or 0) != int(block_id):
         cache = None
-    if cache and not block_id and not _lockup_pin_live(cache):
+    mode = _lockup_pin_mode(cache) if cache and not block_id else None
+    if cache and not block_id and mode is None:
         print(f"  a cached read at block {cache['height']:,} (pinned {cache['pinned_at']}) can no longer be resumed — "
-              f"older than {NEAR_LOCKUP_PIN_MAX_H} h or no longer served; a new pin starts")
+              f"older than {NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H} h or no longer served; a new pin starts")
         cache = None
+    if mode == "archival" and not _NEAR_URLS_OVERRIDE:
+        # R45e lane F: the live nodes no longer serve the pinned block; the read continues at it on the archival nodes
+        print(f"  the read pinned at block {int(cache['height']):,} ({cache['pinned_at']}) is past what the live nodes "
+              f"keep — it continues AT THE SAME BLOCK on the archival endpoints (host only: "
+              f"{', '.join(urlparse(u).netloc for u in _archival_urls())})", flush=True)
+        return _archival_read(lambda: near_lockups(limit=limit, resume=resume, workers=workers, cache_path=cache_path,
+                                                   route=route, block_id=None, accounts=accounts))
     if cache:
         height, block_ts = int(cache["height"]), int(cache["block_ts"])
         done = sum(1 for a in accounts if a in cache["results"])
@@ -5644,6 +5652,9 @@ def read_failures_near(got: dict) -> int:
 
 
 NEAR_LOCKUP_PIN_MAX_H = 48
+# R45e lane F: a pin the live nodes no longer serve continues on the archival nodes, at the same block, up to the weekly
+# cadence (near_lockups_weekly.EVERY_DAYS); after that a new pin starts (_lockup_pin_mode)
+NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H = 7 * 24
 NEAR_LOCKUP_PIN_TRIES = 4      # P2f-3: tries (each up to NEAR_RPC_ATTEMPTS calls) to fetch / confirm the pinned block
 NEAR_LOCKUP_SWEEPS = 3        # P2f-3: the read, then up to two more sweeps over the lockups still unread (same block)
 # D4-1c: "state" = view_account + view_state, the getters' figures computed from the contract's own state exactly as
@@ -5799,27 +5810,75 @@ def _lockup_cache_save(f, cache: dict) -> None:
 
 
 def _lockup_pin_live(cache: dict, now=None) -> bool:
-    """A cached pin resumes only while it is at most NEAR_LOCKUP_PIN_MAX_H old and the RPC still serves its block."""
+    """A cached pin resumes while some RPC still serves its block: the live nodes while it is at most
+    NEAR_LOCKUP_PIN_MAX_H old, else the archival nodes while it is at most NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H old
+    (_lockup_pin_mode)."""
+    return _lockup_pin_mode(cache, now) is not None
+
+
+def _pin_served(height: int, urls: tuple) -> bool | None:
+    """True: an endpoint served the block's header. False: an endpoint ANSWERED without it (no such block), or none
+    answered at all. None: every attempt was throttled (429 / 5xx / reset), which says nothing about the block."""
+    throttled = False
+    for _try in range(NEAR_LOCKUP_PIN_TRIES):
+        answered = False
+        for _u, j in _near_post({"block_id": int(height)}, method="block", urls=urls):
+            if (j.get("result") or {}).get("header"):
+                return True
+            answered = answered or "_transient" not in j
+            throttled = throttled or "_transient" in j
+        if answered:
+            return False
+    return None if throttled else False
+
+
+def _lockup_pin_mode(cache: dict, now=None) -> str | None:
+    """"live", "archival" or None (a new pin starts).
+
+    R45e lane F (Jake 2026-12-10: near_rpc:lockups stop at 2026-11-19, "the weekly lockups step that never finishes").
+    The read needs about 2,400 calls. On Jake's laptop it read about 362 lockups an hour (R38b), so the 1,963 lockups
+    take about 5 h, and the daily fallback gives it 60 minutes a day. A pin lasted only NEAR_LOCKUP_PIN_MAX_H (48 h),
+    because the live nodes keep only about 5 epochs: rpc.mainnet.fastnear.com no longer served a block 2.8 days old on
+    2026-12-10. So each new pin threw away what the slices before it had read, and the fallback could never finish. The
+    archival nodes serve the same block (archival-rpc.mainnet.fastnear.com served blocks 11 days old, keyless, on
+    2026-12-10). A pin older than the live nodes keep now continues AT THE SAME BLOCK on the archival endpoints
+    (fetch.archive.near_archival_endpoints, the route near_lockups_at_block already reads), for up to
+    NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H. The block, the questions and the figures are unchanged; only the endpoint is."""
     import pandas as _pd                                   # noqa: PLC0415
+    from fetch.archive import near_archival_endpoints     # noqa: PLC0415
     try:
         age_h = ((lockup_pin_utc(now) if now is not None else _pd.Timestamp.now(tz="UTC").tz_localize(None))
                  - lockup_pin_utc(cache["pinned_at"])).total_seconds() / 3600
     except (ValueError, TypeError, KeyError):
-        return False
-    if age_h > NEAR_LOCKUP_PIN_MAX_H:
-        return False
+        return None
+    if age_h > NEAR_LOCKUP_PIN_ARCHIVAL_MAX_H:
+        return None
     # P2f-3: only an ANSWER that has no such block ends the pin. A 429 / 5xx / reset on every attempt says nothing about
     # the block, and treating it as "not served" threw away every lockup already read (a new pin starts from nothing);
     # after NEAR_LOCKUP_PIN_TRIES throttled tries the pin is kept — if it really is gone, each read then fails loudly.
-    for _try in range(NEAR_LOCKUP_PIN_TRIES):
-        answered = False
-        for _u, j in _near_post({"block_id": int(cache["height"])}, method="block"):
-            if (j.get("result") or {}).get("header"):
-                return True
-            answered = answered or "_transient" not in j
-        if answered:
-            return False
-    return True
+    if age_h <= NEAR_LOCKUP_PIN_MAX_H:
+        live = _pin_served(int(cache["height"]), tuple(NEAR_RPC_LIVE))
+        if live is not False:
+            return "live"
+    arch = _pin_served(int(cache["height"]), tuple(near_archival_endpoints()))
+    return None if arch is False else "archival"
+
+
+def _archival_urls() -> list:
+    from fetch.archive import near_archival_endpoints     # noqa: PLC0415
+    return near_archival_endpoints()
+
+
+def _archival_read(call):
+    """`call()` with every NEAR RPC call sent to the archival endpoints (as near_lockups_at_block does), then restored."""
+    global _NEAR_URLS_OVERRIDE
+    from fetch.archive import near_archival_endpoints     # noqa: PLC0415
+    prev = _NEAR_URLS_OVERRIDE
+    _NEAR_URLS_OVERRIDE = tuple(near_archival_endpoints())
+    try:
+        return call()
+    finally:
+        _NEAR_URLS_OVERRIDE = prev
 
 
 def _fault(acc: str, height: int, why: str) -> dict:
