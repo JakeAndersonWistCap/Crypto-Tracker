@@ -242,7 +242,8 @@ def test_item5_flows_and_comparison_say_the_same(built):
     """Flows' (b) line says 'included in (d)' (FLOW_LINE_EVIDENCE); the Comparison codes now say the same."""
     ev = config.FLOW_LINE_EVIDENCE[("Uniswap", "Incentives paid beside: supply side (b)")]
     assert ev["verdict"] == "included_in" and "(d)" in ev["line"]
-    cmp_ = built["rwb"]["Comparison"]
+    import r45_read as R45                     # R45b lane T: the reader as written, the tab by its new name (handover)
+    cmp_ = R45.tab(R45.open_as_built(built["reader"]), "Comparison")
     hdr = {str(cmp_.cell(4, c).value): c for c in range(1, cmp_.max_column + 1)}
     r = next(r for r in range(5, cmp_.max_row + 1) if cmp_.cell(r, 1).value == "Uniswap")
     for h in ("Subsidy cover (x)", "Leakage (ii)"):

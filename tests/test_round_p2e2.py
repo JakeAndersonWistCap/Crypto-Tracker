@@ -25,6 +25,17 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import reader  # noqa: E402
 from shared_build import plain_build  # noqa: E402
+import reader_handover  # noqa: E402
+
+# R45b lane T (Jake 2026-12-10, decision 4): layout-only tests are retired with RETIRED; the kept tests read the reader
+# through the handover (the cells as written, reader_handover.as_built; the tabs by their new names, find_tab).
+RETIRED = pytest.mark.skip(reason="R45 retired: pinned the old reader layout (Jake 2026-12-10, decision 4)")
+
+
+def _open(path):
+    wb = openpyxl.load_workbook(path)
+    reader_handover.as_built(wb)
+    return wb
 
 TABS = ("A1 Infrastructure", "A2 Coordination", "A3 Revenue Buyback", "A4 Permanent Burn")
 KEY_STEM = {"A1 Infrastructure": "Settlement/token 1-yr chg", "A2 Coordination": "Revenue ÷ emissions (x)",
@@ -40,7 +51,7 @@ def built(tmp_path_factory):
     """The shared plain build of the 15 real dumps (tests/shared_build.py)."""
     rec = plain_build(tmp_path_factory, "p2e2")
     assert "error" not in rec["stats"], rec["stats"]
-    return {"reader": openpyxl.load_workbook(rec["reader"]), "audit": rec["audit"], "traj": rec["trajectory"]}
+    return {"reader": _open(rec["reader"]), "audit": rec["audit"], "traj": rec["trajectory"]}
 
 
 def _value(wb, cell):
@@ -75,6 +86,7 @@ def _block_c(ws):
 
 
 @pytest.mark.parametrize("tab", TABS)
+@RETIRED
 def test_block_c_is_the_key_first_then_the_other_series_each_named(built, tab):
     ws = built["reader"][tab]
     labels = [f", {x}" for x in reader.TRAJ_LABELS]
@@ -94,7 +106,7 @@ def test_the_latest_quarter_is_the_key_cell(built, tab):
     """THE TEST (P2e-2): every project with a numeric key — its latest-quarter key trajectory value equals the key cell;
     a key that is a code reads the same code in the latest quarter."""
     wb = built["reader"]
-    ws = wb[tab]
+    ws = wb[reader_handover.find_tab(wb, tab)]                   # R45: the tab by its new name
     h = _heads(ws)
     kc, qc = 3, h[f"{KEY_STEM[tab]}, {reader.TRAJ_LABELS[0]}"]
     numeric = 0
@@ -132,7 +144,7 @@ def test_quarters_the_key_cannot_form_read_its_code_and_reason_never_zero(built)
     wb = built["reader"]
     traj = {t["key"]: t for t in built["traj"]}
     for tab in TABS:
-        ws = wb[tab]
+        ws = wb[reader_handover.find_tab(wb, tab)]           # R45: the tab by its new name
         h = _heads(ws)
         for name, r in _rows(ws).items():
             for i, lab in enumerate(reader.TRAJ_LABELS):
@@ -146,7 +158,7 @@ def test_quarters_the_key_cannot_form_read_its_code_and_reason_never_zero(built)
                 assert _is_code(v), (tab, name, lab, v)                # R20: was `v in reader.CODES`
                 assert cell.comment is not None and len(cell.comment.text) > 40, (tab, name, lab)
     # the fixture's own cases: Near's A3 key two quarters back is BLOCKED by unequal coverage (rule 9), said so
-    ws = wb["A3 Revenue Buyback"]
+    ws = wb[reader_handover.find_tab(wb, "A3 Revenue Buyback")]
     # R20: A3's key is revenue to holders ÷ new supply; the fixture's unequal-coverage case is on the figure beside it,
     # retired ÷ (emissions + unlocks) (was: the key's own column, burned ÷ (emissions + unlocks))
     c = ws.cell(_rows(ws)["Near"], _heads(ws)[f"{OTHER_STEM['A3 Revenue Buyback']}, {reader.TRAJ_LABELS[2]}"])
@@ -154,8 +166,8 @@ def test_quarters_the_key_cannot_form_read_its_code_and_reason_never_zero(built)
     # R44 lane PL (Jake 2026-12-08): Plume left A1 for A3 "vault revenue not reaching holders", so it has no A1 row and
     # its A1 key quarters are gone. Its A3 key's earlier quarters are blocked by unequal coverage and say until when.
     # Was (the A1 pin, kept below for the record): Plume's A1 key quarters read their own reason in every quarter.
-    assert "Plume" not in _rows(wb["A1 Infrastructure"])
-    ws3 = wb["A3 Revenue Buyback"]
+    assert "Plume" not in _rows(wb[reader_handover.find_tab(wb, "A1 Infrastructure")])
+    ws3 = wb[reader_handover.find_tab(wb, "A3 Revenue Buyback")]
     for i, lab in enumerate(reader.TRAJ_LABELS[1:], start=1):
         c = ws3.cell(_rows(ws3)["Plume"], _heads(ws3)[f"{KEY_STEM['A3 Revenue Buyback']}, {lab}"])
         # R44 (Jake 2026-12-08, condition 3): the value carries the date. Was: c.value == "blocked"

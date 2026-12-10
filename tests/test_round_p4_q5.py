@@ -32,6 +32,7 @@ import reader  # noqa: E402
 import trajectory  # noqa: E402
 import xlcalc  # noqa: E402
 from shared_build import plain_build  # noqa: E402
+import r45_read as R45  # noqa: E402  (R45b lane T: read the new reader through the handover)
 
 A3, CP = "A3 Revenue Buyback", "CP Comparability"
 P = config.PROJECT_BY_NAME
@@ -306,7 +307,7 @@ def built(tmp_path_factory):
     rec = plain_build(tmp_path_factory, "p4_q5")
     assert "error" not in rec["stats"], rec["stats"]
     assert rec["stats"].get("blank_unexplained") == 0, rec["stats"].get("blank_cells")
-    a, r = openpyxl.load_workbook(rec["audit"]), openpyxl.load_workbook(rec["reader"])
+    a, r = openpyxl.load_workbook(rec["audit"]), R45.open_as_built(rec["reader"])   # R45: the cells as written
     return {"dir": rec["dir"], "audit": a, "reader": r, "XA": xlcalc.Workbook(a), "XR": xlcalc.Workbook(r)}
 
 
@@ -373,14 +374,15 @@ def test_fixture_keys_and_ranks(built):
     # the key cell says what it divides (a note per project)
     assert "BURNED buyback = buyback_burned_tokens" in ws.cell(rows["Maple"], kc).comment.text
     # ranks: Summary and the A3 tab agree; Sky first; the zeros ordered by net holder yield (numbers first, high to low)
-    s, t, XR = built["reader"]["Summary"], built["reader"][reader.A3_TAB], built["XR"]
+    # R45 lane T: Summary's rank, key and net holder yield are read on Compare (the handover)
+    s, t, XR = R45.place(built["reader"], "Summary", "Rank in archetype")[0], built["reader"][reader.A3_TAB], built["XR"]
     srows, sh = _rows(s), {str(s.cell(4, c).value): c for c in range(1, s.max_column + 1)}
     sr, sk, sn = sh["Rank in archetype"], sh["Archetype key"], sh["Net holder yield"]
     a3 = [n for n in srows if n in P and reader._primary(P[n]) == 3 and not reader.parked_reason(n)]
-    rank = {n: XR.value("Summary", srows[n], sr) for n in a3}
+    rank = {n: XR.value(s.title, srows[n], sr) for n in a3}
     # the projects with a measured key above 0 rank first, by the key, high to low (Sky; and Hyperliquid once its key
     # is a number — the dump refreshed from Jake's export, R7C.A1); the zeros follow on consecutive ranks
-    keyv = {n: XR.value("Summary", srows[n], sk) for n in a3}
+    keyv = {n: XR.value(s.title, srows[n], sk) for n in a3}
     keyed = sorted((n for n in a3 if isinstance(keyv[n], float) and keyv[n] > 0), key=lambda n: -keyv[n])
     assert "Sky" in keyed and [rank[n] for n in keyed] == [1.0 + i for i in range(len(keyed))]
     zeros = sorted((n for n in a3 if keyv[n] == 0.0), key=lambda n: rank[n])
@@ -392,7 +394,7 @@ def test_fixture_keys_and_ranks(built):
     zeros = [n for n in zeros if not config.archetype_status(n, 3)]
     assert rank["Maple"] == "unranked" and not isinstance(keyv["Maple"], float)
     assert [rank[n] for n in zeros] == [len(keyed) + 1.0 + i for i in range(len(zeros))]
-    nhy = [XR.value("Summary", srows[n], sn) for n in zeros]
+    nhy = [XR.value(s.title, srows[n], sn) for n in zeros]
     nums = [v for v in nhy if isinstance(v, float)]
     assert nums == sorted(nums, reverse=True) and nhy[:len(nums)] == nums
     assert rank["Pendle"] == "unranked"                                             # PR1.S1: Pendle's key BLOCKED
@@ -419,7 +421,7 @@ def test_fixture_key_equals_its_trajectory_latest_quarter(built):
     assert seen >= 5
     t, XR = built["reader"][reader.A3_TAB], built["XR"]
     trows = _rows(t)
-    kc2 = _col(t, lambda h: h == reader.ARCHETYPE_KEYS[3][0])
+    kc2 = R45.place(built["reader"], "A3 Revenue Buyback", reader.ARCHETYPE_KEYS[3][0])[1]   # R45: by the handover
     # R20: the reader's key trajectory columns are the new key's (was "Burned ÷ (emis + unlocks), latest")
     lc = _col(t, lambda h: h == f"To holders ÷ new supply, {reader.TRAJ_LABELS[0]}")
     for name in ("Sky", "Maple", "Pendle"):
@@ -476,9 +478,10 @@ def test_fixture_reader_columns_definitions_and_map(built):
         c = _col(ws, lambda h: h == reader.BUYING_PRESSURE_SHORT)
         rows = _rows(ws)
         assert isinstance(XR.value(tab, rows["Sky"], c), float), tab
-    defs = {(row[0].value, row[2].value) for row in r["Definitions"].iter_rows(min_row=4) if row[0].value}
-    assert (reader.A3_TAB, reader.BUYING_PRESSURE_SHORT) in defs and (reader.COMPARISON, reader.BUYING_PRESSURE_SHORT) in defs
-    assert (reader.A3_TAB, reader.ARCHETYPE_KEYS[3][0]) in defs
+    # R45 lane T: LAYOUT. The old Definitions tab's rows are retired.
+    # defs = {(row[0].value, row[2].value) for row in r["Definitions"].iter_rows(min_row=4) if row[0].value}
+    # assert (reader.A3_TAB, reader.BUYING_PRESSURE_SHORT) in defs and (reader.COMPARISON, reader.BUYING_PRESSURE_SHORT) in defs
+    # assert (reader.A3_TAB, reader.ARCHETYPE_KEYS[3][0]) in defs
     rows = list(csv.DictReader(open(built["dir"] / "reader_column_map.csv", encoding="utf-8")))
     key = [x for x in rows if x["audit_header"] == bw.A3_KEY_HEAD]     # R20: the key column is revenue to holders ÷ new supply (was A3_BURNED_HEAD)
     assert key and key[0]["reader_header"] == reader.ARCHETYPE_KEYS[3][0]
