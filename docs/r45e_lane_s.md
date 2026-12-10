@@ -64,27 +64,31 @@ OK. That reading was not built, because choosing a window after seeing it pass w
 
 ### 2.1 The rule
 
-- Each series behind the row's headline numbers is judged against its own cadence.
+- Each series behind the row's headline numbers is judged against its own cadence by `config.cadence_state`. That is
+  lane F's function, the same one Jake's laptop block prints (docs/r45e_laptop_block_f.md). So the reader and the block
+  cannot disagree.
 - Daily: current when it holds the as-of day or the day before.
-- Weekly or epoch: current when it holds the latest finished week or epoch. A row is dated at its period's start, as
-  `config.period_end` reads it. The period after the held one must not have ended before the as-of day.
-- Monthly: current when it holds the last complete month before the as-of month.
+- Weekly: current when it holds the latest complete week. The last day held is at most 13 days before the as-of.
+- Monthly: current when it holds the previous calendar month.
+- A series with a declared staleness window, a hand entry, an event-driven series and a retired one follow lane F's
+  rules for them.
 - Updated is the oldest last day held among the series that are behind their cadence.
 - With none behind it is the as-of date. Where the oldest series is a current monthly one it reads "<month>, monthly".
   Sky reads "Sep, monthly" on the dumps. On Jake's live store it would read "Nov, monthly".
 - The hover names every series with its last day, its cadence, and "current" or "BEHIND its cadence".
 
-### 2.2 Where the cadence comes from
+### 2.2 Where the cadence comes from, and the merge with lane F
 
-`reader_labels.series_cadence(config, project, metric, rows)`. It reads `config.SERIES_CADENCE` first where it exists:
-lane F may add one. Otherwise it reads what config already declares. The S13 voter-epoch read gives 7-day epochs
-(`S13_ONCHAIN` epoch_days). Pendle's epoch series give 14 days (`EPOCH_PRIMARY`). Every other series takes its declared
-granularity (`config.series_granularity`, through `build_workbook._effective_granularity`). A series nothing declares
-is daily. The parent reconciles this with lane F's table at merge.
+My first version derived cadence itself. After lane F merged, `reader_labels` calls `config.cadence_state` and keeps
+no derivation of its own. On the 20 projects of the dump build the two rules agreed on every series but one:
 
-`data_label` keeps "updated" as a date, so the Project page and Leaderboards still work. The new keys are
-"updated_text", "behind" and "cadence". Only All projects shows the text today. `reader_project.py` and
-`reader_boards.py` are lane R45d's and still show the date.
+- Pendle's holder value (`holder_value_revenue_usd`, held to 2026-09-21). My rule read it daily, so behind. Lane F
+  reads its declared 30-day staleness window (`stale_after_days`), so current. Lane F's is kept. Pendle's Updated now
+  reads the as-of date, 2026-10-13, instead of 2026-09-21.
+
+`data_label` keeps "updated" as a date. The new keys are "updated_text", "behind" and "cadence". All projects, the
+Project page (`reader_project.py`) and the Leaderboards hover (`reader_boards.py`) all show "updated_text" where
+there is one, so Sky reads "Sep, monthly" on each.
 
 ### 2.3 Updated per project, before and after
 
@@ -103,7 +107,7 @@ is daily. The parent reconciles this with lane F's table at merge.
 | Morpho | 2026-10-12 | 2026-10-13 | none |
 | Near | 2026-10-12 | 2026-10-13 | none |
 | OriginTrail | 2026-12-03 | 2026-10-13 | none |
-| Pendle | 2026-09-21 | 2026-09-21 | holder value, daily |
+| Pendle | 2026-09-21 | 2026-10-13 | none: holder value is on a declared 30-day window (lane F) |
 | Plume | 2026-10-13 | 2026-10-13 | none |
 | Pyth | 2026-12-01 | 2026-10-13 | none |
 | Sky | 2026-09-30 | Sep, monthly | none |
@@ -158,7 +162,7 @@ declares as new, so it is not frozen. No audit cell and no Summary confidence mo
 ## 6. Files
 
 - Changed: `config.py` (the price overlap spec), `build_workbook.py` (`only_if_stitched`), `reader_labels.py`
-  (`series_cadence`, `is_current`, `_updated`, `updated_note`, `UPDATED_RULE`), `reader.py` (the Updated cell, its
-  header note and the glossary line).
+  (`series_state`, `_updated`, `updated_note`, `UPDATED_RULE`), `reader.py` (the Updated cell, its header note and the
+  glossary line), `reader_project.py` and `reader_boards.py` (Updated shows `updated_text`).
 - New: this file.
-- Not touched: `reader_home.py`, `reader_boards.py`, `highlights.py`, `reader_look.py`, `reader_project.py`, fetch code.
+- Not touched: `reader_home.py`, `highlights.py`, `reader_look.py`, fetch code.
