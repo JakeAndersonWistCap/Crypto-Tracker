@@ -1,1 +1,29 @@
-{}
+{
+ "Aerodrome": {
+  "reader|All projects|Data": [
+   {
+    "to": "OK · lumpy",
+    "why": "Jake 2026-12-10 R45g seam rule: the stitched price passes its seam check (the 5 days after the seam within 2% and the move from DefiLlama's last day to CoinGecko's first under 10%), so reader_labels counts the price sound; before: Thin · lumpy (4 of 8), after: OK · lumpy (5 of 8)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Chainlink": {
+  "reader|All projects|Data": [
+   {
+    "to": "Good · lumpy",
+    "why": "Jake 2026-12-10 R45g seam rule: the stitched price passes its seam check (the 5 days after the seam within 2% and the move from DefiLlama's last day to CoinGecko's first under 10%), so reader_labels counts the price sound; before: OK · lumpy (6 of 8), after: Good · lumpy (7 of 8)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Hyperliquid": {
+  "reader|All projects|Data": [
+   {
+    "to": "Good · lumpy",
+    "why": "Jake 2026-12-10 R45g seam rule: the stitched price passes its seam check (the 5 days after the seam within 2% and the move from DefiLlama's last day to CoinGecko's first under 10%), so reader_labels counts the price sound; before: OK · lumpy (6 of 8), after: Good · lumpy (7 of 8)",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

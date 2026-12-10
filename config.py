@@ -60091,3 +60091,25 @@ def _load_r45f_plume_moves() -> int:
 
 
 R45F_PLUME_MOVES_DECLARED = _load_r45f_plume_moves()
+
+# =====================================================================================================================
+# R45g LANE SEAM2 (Jake 2026-12-10, fourth message, item 2). docs/r45g_lane_seam2.md. Self-contained: it only changes
+# the price_usd overlap spec. Jake: "A stitched price passes when the 5 days after the seam agree within 2% AND the
+# move from the old source's last day to the new source's first day is under 10%. Pyth and Solana have no overlap, so
+# they stay unchecked." It replaces R45f's 5-days-either-side window (build_workbook._seam_window_overlap).
+#   The seam day is CoinGecko's first stored day of price_usd, as in R45e and R45f.
+#   The 5 days after the seam are the calendar days seam+1 .. seam+5. Each is compared where both price_usd_llama
+#   (DefiLlama coins) and CoinGecko's price_usd hold a value. Fewer than 5 such days reads UNCHECKED. Every one must be
+#   within 2%.
+#   The old source's last day is the last day before the seam that the stitched price_usd takes from DefiLlama (its
+#   defillama_coins:history rows, build_workbook._price_history_views). The new source's first day is the seam day.
+#   The move is abs(new first / old last - 1), and it must be under 10%. No old-leg day reads UNCHECKED.
+# PASSED needs both. only_if_stitched, the legs, the 2% and HANDOVER_OVERLAP are as before. Moved frozen cells are
+# declared in tests/fixtures/frozen_moves_r45f_seam.json (R45f's loader above), reason "Jake 2026-12-10 R45g seam rule".
+# =====================================================================================================================
+for _p in PROJECTS:
+    _ov = ((_p.get("series_handover") or {}).get("price_usd") or {}).get("overlap")
+    if isinstance(_ov, dict) and _ov.get("a") == "price_usd_llama" and _ov.get("only_if_stitched"):
+        _ov.pop("min_each_side", None)
+        _ov.update({"seam_window_days": 5, "jump_pct": 10.0, "old": "price_usd", "old_point": "defillama_coins:history",
+                    "why_unchecked": "no DefiLlama coins price is stored after the seam"})
