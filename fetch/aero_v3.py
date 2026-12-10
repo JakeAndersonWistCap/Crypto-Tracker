@@ -152,6 +152,14 @@ EPOCH_BUDGET_S = 200             # the epoch tier stops ITSELF here (its tier bu
 EPOCHS_BACK = 8                  # complete epochs looked at each run, newest first; stored ones cost nothing
 LOG_CHUNK, LOG_CHUNK_MIN, LOG_CHUNK_MAX = 5_000, 500, 50_000
 LOG_ADDR_MAX = 10                # addresses in one eth_getLogs filter (the public endpoints' limit)
+# R45e lane F (Jake 2026-12-10: Base's epochs stop at 11-26 while the leaf chains reach 12-03). With 0.2 s blocks an
+# epoch's fee scan is about 2,000 eth_getLogs (33 groups x 61 requests of 50,000 blocks; about 14 s a group on
+# base-rpc.publicnode.com, read 2026-12-10), so a closed epoch took several daily 200 s slices and landed days after it
+# closed, while the runs between landing and the next close read nothing. The epoch tier now spends what is left of its
+# budget, after every due epoch, scanning the epoch IN PROGRESS up to PRESCAN_LAG_S before now. The scan is saved in
+# the same streams the closed epoch reads, so on the day it closes only its last hours remain. Nothing is stored before
+# the epoch is complete. The budget is unchanged.
+PRESCAN_LAG_S = 3600
 MAX_PENDING_SCAN = 1000          # deposit-queue ids walked per Relay; a longer live queue is a named failure, never 0
 # THE LEGACY CONTRACTS the migration must name (config Aerodrome contracts token / ve): AERO v2 and veAERO on Base
 LEGACY_TOKEN = "0x940181a94a35a4569e4529a3cdfb74e38fd98631"
@@ -477,7 +485,13 @@ class AeroV3:
         name, a = m["project"], {k: v.lower() for k, v in st["addresses"].items()}
         epoch_ready = bool(st.get("voting_rewards_factory") and st.get("deploy_block"))
         if self.part == "epoch" and epoch_ready and not self._epochs_due(name):
-            self._epoch(name, a, st, out)                   # every epoch is stored: marked current, NO chain read
+            # every epoch is stored: marked current. R45e lane F: was "NO chain read" (`self._epoch(...); return`); the
+            # budget now goes to the epoch in progress (_prescan), which stores nothing
+            self.deadline = self._clock() + self.epoch_budget_s
+            try:
+                self._epoch(name, a, st, out)
+            except Exception as e:  # noqa: BLE001
+                out.fail(src_name, name, f"voter epoch: {e}", TIER)
             return
         # EVERY ADDRESS MUST HOLD CODE ON BASE before anything is read from it (Round G 2.10): a well-formed address
         # that is not the deployed contract would answer eth_call with nothing or with another contract's figures
@@ -1038,9 +1052,11 @@ class AeroV3:
             when = pd.Timestamp(epochs[0][0], unit="s").normalize()
             for metric in EPOCH_METRICS:
                 out.mark_current(src_name, name, metric, f"epoch {when.date()} stored already — not scanned again", TIER)
-        if not due:
-            return
         factory, deploy = st["voting_rewards_factory"], int(st["deploy_block"])
+        created = topic0("VotingRewardsCreated")
+        if not due:
+            self._prescan(name, factory, deploy, created, out)
+            return
         # R42 (lane GA): every epoch boundary is after the v3 deploy block, so its header is read first and bounds the
         # boundary search from below (_block_at narrows by every header read). Searching from block 0 asked for
         # pre-deploy headers that base-rpc.publicnode.com refuses without a token ("Archive requests require a
@@ -1049,7 +1065,6 @@ class AeroV3:
         # mainnet.base.org alone, whose HTTP 429 failed the epoch ("voter epoch: mainnet.base.org: gave up after 5
         # attempts"). The same headers, the same search, a known lower bound.
         self._block_ts(deploy)
-        created = topic0("VotingRewardsCreated")
         newest_end = self._block_at(due[0][1]) - 1
         made = self._logs(factory, [created], deploy, newest_end, stream=("base", factory, [created], deploy))
         mgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in made})
@@ -1067,7 +1082,10 @@ class AeroV3:
             # created after block b1 has no log in [b0, b1], so the events read are the same; the groups are now a
             # function of the epoch alone. For the newest due epoch (b1 = newest_end) they are exactly the groups the
             # saved scans of earlier runs hold, so nothing already scanned is read again.
-            emgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in made if lg["blockNumber"] <= b1})
+            # R45e lane F: the groups are cut in CREATION ORDER (was: sorted by address, `sorted({...})`). A manager
+            # created later joins the last group, so the groups of an epoch scanned while it was in progress (_prescan)
+            # are the groups it is read with once closed: only the last, partial group can differ and restart.
+            emgrs = creation_order(made, b1)
             fees = self._logs(emgrs, [topic0("NotifyFeesAmount")], b0, b1) if emgrs else []
             progs = self._programs(mgrs) if mgrs else []
             amounts = epoch_rewards(fees, progs, start, end)
@@ -1125,6 +1143,56 @@ class AeroV3:
                 apr = (fee_usd + bribe_usd) * 52 / (w * aero_px)
                 out.add(point(name, "voter_rewards_onchain_apr", apr, src, TIER, when), src_name, name,
                         f"apr={apr:.4%} (epoch {when.date()})", TIER)
+        self._prescan(name, factory, deploy, created, out)
+
+    def _prescan(self, name: str, factory: str, deploy: int, created: str, out) -> None:
+        """R45e lane F: the fee scan of the epoch IN PROGRESS, up to PRESCAN_LAG_S before now, with what is left of the
+        epoch tier's budget once every due epoch is done. It is saved in the very streams the closed epoch will read
+        (the same groups in creation order, the same first block), so the closed epoch reads only the blocks after it.
+        It writes NO row: an epoch is valued only once it is complete. The daily epoch tier only (part "epoch")."""
+        src_name = EPOCH_SOURCE if self.part == "epoch" else SOURCE
+        if self.part != "epoch" or self._spent():
+            return
+        now = self.now or int(time.time())
+        start, hi_ts = now // WEEK * WEEK, now - PRESCAN_LAG_S
+        if hi_ts <= start:
+            return                                        # under an hour of the epoch has passed
+        when = pd.Timestamp(start, unit="s").date()
+        try:
+            self._block_ts(deploy)
+            b0, hi = self._block_at(start), self._block_at(hi_ts) - 1
+            if hi < b0:
+                return
+            made = self._logs(factory, [created], deploy, hi, stream=("base", factory, [created], deploy))
+            emgrs = creation_order(made, hi)
+            if emgrs:
+                self._logs(emgrs, [topic0("NotifyFeesAmount")], b0, hi)
+        except EpochBudgetSpent as e:
+            out.add(None, src_name, name, f"epoch in progress {when}: pre-scan stopped at the budget ({e}); nothing is "
+                                          f"stored before the epoch is complete", TIER)
+            return
+        except Exception as e:  # noqa: BLE001 — the closed epoch is read as before; nothing is stored either way
+            out.skipped(src_name, name, f"epoch in progress {when}: pre-scan not done ({str(e)[:200]}); the epoch is "
+                                        f"read in full once it is complete", TIER)
+            return
+        out.add(None, src_name, name, f"epoch in progress {when}: Base blocks {b0:,}-{hi:,} pre-scanned for "
+                                      f"{len(emgrs)} manager(s) and saved; nothing is stored before the epoch is "
+                                      f"complete", TIER)
+
+
+def creation_order(made: list, last_block: int) -> list:
+    """R45e lane F: the VotingRewardsManagers created by `last_block`, in the order they were created (block, then the
+    order the factory's logs hold within a block). The fee scan's 10-address groups are cut from this list, so a manager
+    created later only joins the last group."""
+    seen, out = set(), []
+    for lg in sorted(made, key=lambda x: x["blockNumber"]):          # stable: same-block logs keep their order
+        if lg["blockNumber"] > last_block:
+            continue
+        m = "0x" + lg["topics"][2][-40:]
+        if m not in seen:
+            seen.add(m)
+            out.append(m)
+    return out
 
 
 def held_on_the_new_read(stored: list, cutover) -> set:
