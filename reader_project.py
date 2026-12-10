@@ -703,7 +703,8 @@ def _project(ctx, wb, p: dict, level_only: list, unresolved: list) -> dict:
          "label": lab.get("label") or DASH,
          "label_detail": (f"{lab.get('sound')} of {lab.get('total')} sound"
                           + (" · " + ", ".join(lab["tags"]) if lab.get("tags") else ""))[:40],
-         "updated": _date_words(lab["updated"]) if lab.get("updated") else DASH,
+         # R45e item 2: Updated respects cadence ("Sep, monthly" where the oldest series is a current monthly one)
+         "updated": (lab.get("updated_text") or _date_words(lab["updated"])) if lab.get("updated") else DASH,
          "paid": brief.get("paid") or DASH, "status": _status_line(ctx, name, p),
          "look1": look[0], "look2": look[1], "look3": look[2], "key_name": key_name}
     f["sub"] = f"{f['token']} · {f['category']}"
@@ -1114,7 +1115,7 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
          align=Alignment(horizontal="left", indent=1))
     _put(ws, 4, 14, "UPDATED", section, merge_to=15, align=Alignment(horizontal="left", vertical="bottom", indent=1))
     _put(ws, 5, 14, f("updated"), T.font(14, bold=True), merge_to=15, align=Alignment(horizontal="left", indent=1))
-    _put(ws, 6, 14, "the oldest last day held", T.font(8, color=T.MUTED), merge_to=15,
+    _put(ws, 6, 14, "by each series' cadence", T.font(8, color=T.MUTED), merge_to=15,
          align=Alignment(horizontal="left", indent=1))
 
     # ---- how the token gets paid (left), what we look for (right)

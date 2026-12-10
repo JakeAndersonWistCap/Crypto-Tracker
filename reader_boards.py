@@ -42,7 +42,7 @@ def data_note(lab: dict) -> str:
     out = (f"Data label: {lab.get('sound')} of {lab.get('total')} headline numbers are sound. Good: all, or all but "
            "one. OK: more than half. Thin: half or fewer, or the category's key number is waiting on data.")
     if lab.get("updated"):
-        out += f" Updated {lab['updated']}."
+        out += f" Updated {lab.get('updated_text') or lab['updated']}."    # R45e item 2: cadence
     return out
 
 
