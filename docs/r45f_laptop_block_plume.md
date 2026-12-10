@@ -10,7 +10,7 @@ It writes one series to the store: `vault_charged_fees_usd` for Plume. That is t
 - V1 is the plan. It reads nothing from the network and prints how many days the store holds now (none before this block).
 - V2 is the one write step. It carries `--wait 60`. It reads the API once and writes every complete day from 2026-06-03 to yesterday. It prints the number of days, their sum, the 90-day sum and one `NOT WRITTEN` line for 2026-06-12 (nTBILL's cleared 28.3M accrual, refused by the row bound). If it prints `STORE LOCKED` or `NOT READ`, the block stops.
 - V3 only reads. It prints the stored series by month, the 90 days to yesterday, and the same 90 days on the days the fees line holds (gas, vault yield and vault fees all held).
-- V4 rebuilds the workbook from the store (`--no-fetch --all --wait 60`).
+- V4 rebuilds the workbook from the store (`--no-fetch --wait 60`, the default scope).
 - V5 only reads the new audit and reader files. It prints Plume's fees, revenue, holder revenue and payout cells, FDV, FDV ÷ revenue and the Data label.
 
 **What to expect.**
@@ -60,14 +60,14 @@ print(f"  {'fees line (sum)':24s} {sum(sum(legs[m][d] for m in legs) for d in he
 '@ | python -
 
 # V4. WRITE (workbook only): rebuild from the store
-$v4 = python token_metrics.py --no-fetch --all --wait 60 2>&1 | Tee-Object logs\r45f_plume_build.txt
+$v4 = python token_metrics.py --no-fetch --wait 60 2>&1 | Tee-Object logs\r45f_plume_build.txt
 $v4 | Select-String "STORE LOCKED|RUN LOCKED|Traceback" 
 if ($v4 -match "STORE LOCKED|RUN LOCKED") { "V4 did not run - stop here"; return }
 
 # V5. READ-ONLY: Plume's cells in the new files
 @'
 import openpyxl, xlcalc, headline_diff as hd, project_freeze as pf
-audit, reader = "token_metrics_audit.xlsx", "token_metrics_reader.xlsx"
+audit, reader = "token_metrics_audit.xlsx", "token_metrics.xlsx"
 cells = pf.cells(audit, reader, "Plume")
 want = ("Fees", "FEES", "REVENUE", "Revenue", "HOLDER", "Holder revenue", "Payout", "FDV", "Data")
 for k in sorted(cells):
