@@ -225,7 +225,11 @@ def test_an_epoch_already_stored_is_skipped_without_a_log_scan(monkeypatch, tmp_
                    stored_long=_stored(["2026-10-22", "2026-10-29", "2026-11-05"]), cache=LogCache(tmp_path))
     out = FetchOutput()
     rdr.run([config.PROJECT_BY_NAME[NAME]], 30, out)
-    assert chain.made("eth_getLogs") == [] and chain.made("multicall") == []
+    # R45e lane F repin. Old pin: `assert chain.made("eth_getLogs") == [] and chain.made("multicall") == []`. The
+    # stored epochs are still not scanned; the budget now pre-scans the epoch in progress (2026-11-12 on), storing nothing
+    in_progress = first_block_at(ts_of("2026-11-12"))
+    assert all(lo >= in_progress for who, lo, hi in chain.made("eth_getLogs") if who == "managers")
+    assert chain.made("multicall") == []
     assert out.frame().empty
     assert {(NAME, m) for m in a.EPOCH_METRICS} <= out.current      # current, not a gap
     assert not [e for e in out.log if e.status == "failed"]
@@ -248,7 +252,10 @@ def test_only_the_missing_epoch_is_read_and_the_next_run_scans_only_new_blocks(m
     assert all(str(s).startswith("aero_v3:") for s in f["source"])
     end1 = first_block_at(ts_of("2026-11-12")) - 1
     factory1 = [(lo, hi) for who, lo, hi in chain.made("eth_getLogs") if who == FACTORY]
-    assert min(lo for lo, _ in factory1) == DEPLOY and max(hi for _, hi in factory1) == end1
+    # R45e lane F repin. Old pin: `max(hi for _, hi in factory1) == end1`. The run then pre-scans the epoch in progress
+    # (2026-11-12 on) up to an hour before now, so the factory stream reaches that block
+    pre1 = first_block_at(NOW - a.PRESCAN_LAG_S) - 1
+    assert min(lo for lo, _ in factory1) == DEPLOY and max(hi for _, hi in factory1) == pre1
     # the per-manager reads are batched: 3 managers and their 3 programs in two Multicall3 calls, no single eth_call
     assert chain.made("multicall") == [3, 3]
     assert not [d for d in chain.made("eth_call") if d[1] in ("incentiveCount", "incentive")]
@@ -262,7 +269,7 @@ def test_only_the_missing_epoch_is_read_and_the_next_run_scans_only_new_blocks(m
              stored_long=_stored(["2026-10-22", "2026-10-29", "2026-11-05"]), cache=LogCache(tmp_path)
              ).run([config.PROJECT_BY_NAME[NAME]], 30, out2)
     factory2 = [(lo, hi) for who, lo, hi in chain2.made("eth_getLogs") if who == FACTORY]
-    assert min(lo for lo, _ in factory2) == end1 + 1
+    assert min(lo for lo, _ in factory2) == pre1 + 1            # R45e lane F repin. Old pin: `== end1 + 1`
     f2 = out2.frame()
     assert set(pd.to_datetime(f2["date"]).dt.strftime("%Y-%m-%d")) == {"2026-11-12"}
     assert dict(zip(f2["metric"], f2["value"]))["voter_rewards_onchain_fees_usd"] == pytest.approx(800.0)
