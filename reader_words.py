@@ -57,6 +57,9 @@ HEADER_LABELS = {
     "Archetypes": "Categories",
     "Archetype key": "Category key",
     "Rank in archetype": "Rank in category",
+    # R45b decision 6 (Jake 2026-12-10): no header over 35 characters. tests/fixtures/r45_rename_r45b_home.json
+    "Free-float market cap ÷ holder revenue": "Free-float cap ÷ holder revenue",
+    "Buying pressure on float, % a year (moved)": "Buying pressure, % a year (moved)",
 }
 # R45 B7: the name over each closed column group of a category page (the band row), in plain words
 BAND_LABELS = {

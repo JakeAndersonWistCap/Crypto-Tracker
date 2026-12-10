@@ -1,0 +1,19 @@
+{
+ "_note": "R45b lane P-home (Jake 2026-12-10). Decision 6, the two headers over 35 characters, shortened. The Compare column keeps its baseline key (Summary|Buying pressure on float, % a year) and lands under its new header; r45_rename_core.json names the same final key. The All projects column is new in R45 (no baseline cell): the entry records the rename, and its new name is declared as added. done_check reads this map to skip the new All projects columns by name. by_value is read by r45_equivalence.py only: the Dilution and Fairness league cards left Home for the foot of Leaderboards, so an old Highlights cell is also looked for there. This entry replaces r45_rename_home.json's list for Highlights and keeps its two tabs.",
+ "tabs": {},
+ "headers": {
+  "Summary|Buying pressure on float, % a year": "Compare|Buying pressure, % a year (moved)",
+  "All projects|Free-float market cap ÷ holder revenue": "All projects|Free-float cap ÷ holder revenue"
+ },
+ "codes": {},
+ "added": [
+  "All projects|Free-float cap ÷ holder revenue"
+ ],
+ "by_value": {
+  "Highlights": [
+   "Home",
+   "Start here",
+   "Leaderboards"
+  ]
+ }
+}

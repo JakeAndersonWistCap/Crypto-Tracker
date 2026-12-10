@@ -481,50 +481,78 @@ class Model:
         tot = sum(u.to_numpy() for u in used)
         return [float(x) for x in tot.reshape(WEEKS, 7).sum(axis=1)], len(used), [idx[7 * i + 6] for i in range(WEEKS)]
 
-    def _total_change(self, key: str, days: int):
-        """Σ of the last `days` ÷ Σ of the `days` before − 1, over the projects that hold every day of both windows
-        (each on its own last day held). (value, how many projects, why not)."""
+    def _total_change(self, key: str, days: int, ps: list):
+        """Σ of the last `days` ÷ Σ of the `days` before − 1, over the card set `ps` (each project on its own last day
+        held). THE RULE (R45b, Jake 2026-12-10): the change is worked out on the card set only. A project of the set
+        that does not hold every day of both windows is left out of the change, never estimated and never carried
+        forward; the card says over how many of the set the change is, and the hover names the ones left out.
+        (value, how many projects, the projects left out)."""
         a = b = 0.0
-        n = 0
-        for p in self.projects:
+        short = []
+        for p in ps:
             w, _why = two_windows(p.series[key], days) if key != "dil" else self._dil_sums(p, days)
-            if w is not None:
-                a, b, n = a + w[0], b + w[1], n + 1
-        if not n or b <= 0:
-            return None, n, "no project holds every day of both windows"
-        return a / b - 1, n, ""
+            if w is None:
+                short.append(p.name)
+            else:
+                a, b = a + w[0], b + w[1]
+        n = len(ps) - len(short)
+        if not n:
+            return None, 0, short
+        if b <= 0:
+            return None, n, short
+        return a / b - 1, n, short
 
-    def _share_change(self, days: int):
+    def _share_change(self, days: int, ps: list):
         """The share of revenue reaching holders over the last `days` minus the share over the `days` before, in
-        percentage points, over the projects that hold every day of both windows on both lines."""
+        percentage points, over the card set `ps`. The same rule as _total_change: a project of the set without
+        every day of both windows on both lines is left out of the change, and named."""
         ra = rb = ha = hb = 0.0
-        n = 0
-        for p in self.projects:
+        short = []
+        for p in ps:
             if p.series["rev"].empty or p.series["hrev"].empty:
+                short.append(p.name)
                 continue
             end = min(p.series["rev"].index.max(), p.series["hrev"].index.max())
             r, _ = two_windows(p.series["rev"], days, end)
             h, _ = two_windows(p.series["hrev"], days, end)
-            if r is not None and h is not None:
-                ra, rb, ha, hb, n = ra + r[0], rb + r[1], ha + h[0], hb + h[1], n + 1
+            if r is None or h is None:
+                short.append(p.name)
+            else:
+                ra, rb, ha, hb = ra + r[0], rb + r[1], ha + h[0], hb + h[1]
+        n = len(ps) - len(short)
         if not n or ra <= 0 or rb <= 0:
-            return None, n, "no project holds every day of both windows on both lines"
-        return (ha / ra - hb / rb) * 100, n, ""
+            return None, n, short
+        return (ha / ra - hb / rb) * 100, n, short
+
+    def card_set(self) -> tuple[list, dict]:
+        """THE FIVE CARDS' ONE PROJECT SET (R45b, Jake 2026-12-10): the projects that have every number the five cards
+        need: revenue and holder revenue (the S13 lines, annualised), new supply in $ a year, and net holder yield.
+        Returns (the set, {project left out: what it lacks})."""
+        need = (("rev_ann", "revenue"), ("hrev_ann", "holder revenue"), ("new_supply", "new supply in $"),
+                ("nhy", "net holder yield"))
+        inside, out = [], {}
+        for p in self.projects:
+            lacks = [word for k, word in need if p.v.get(k) is None]
+            if lacks:
+                out[p.name] = lacks
+            else:
+                inside.append(p)
+        return inside, out
 
     def _totals(self) -> dict:
-        P = self.projects
-        t: dict = {}
-        t["rev"] = [p for p in P if p.v["rev_ann"] is not None]
-        t["hrev"] = [p for p in P if p.v["hrev_ann"] is not None]
-        t["share"] = [p for p in P if p.v["rev_ann"] is not None and p.v["hrev_ann"] is not None]
-        t["supply"] = [p for p in P if p.v["new_supply"] is not None]
-        t["nhy"] = [p for p in P if p.v["nhy"] is not None]
-        t["nhy_pos"] = [p for p in t["nhy"] if p.v["nhy"] > 0]
+        S, left = self.card_set()                          # one set for the five cards (R45b)
+        P = S
+        t: dict = {"set": S, "left": left}
+        t["rev"] = t["hrev"] = t["share"] = t["supply"] = t["nhy"] = S
+        t["nhy_pos"] = [p for p in S if p.v["nhy"] > 0]
+        shares = sorted(p.v["hrev_ann"] / p.v["rev_ann"] for p in S if p.v["rev_ann"])
+        k = len(shares)
+        t["share_median"] = (None if not k else shares[k // 2] if k % 2 else (shares[k // 2 - 1] + shares[k // 2]) / 2)
         for key, name in (("rev", "rev"), ("hrev", "hrev"), ("dil", "supply")):
             for d in (30, 90):
-                t[f"{name}_{d}"] = self._total_change(key, d)
+                t[f"{name}_{d}"] = self._total_change(key, d, S)
         for d in (30, 90):
-            t[f"share_{d}"] = self._share_change(d)
+            t[f"share_{d}"] = self._share_change(d, S)
         t["rev_w"] = self._weekly([p.series["rev"] for p in P])
         t["hrev_w"] = self._weekly([p.series["hrev"] for p in P])
         both = [p for p in P if not p.series["rev"].empty and not p.series["hrev"].empty]
@@ -760,7 +788,8 @@ class Helper:
             "holder revenue annualised", "FDV", "FDV / revenue", "free float tokens", "price", "free-float market cap",
             "free-float market cap / holder revenue", "new supply $ a year", "holder value yield",
             "dilution % of market cap", "net holder yield", "total dilution % of float", "payout ratio",
-            "revenue growth 90d on 90d", "price 30d", "price 90d")
+            "revenue growth 90d on 90d", "price 30d", "price 90d", "in the five cards' set")
+    SET_COL = 23                               # column W
     TOT_K, TOT_V = 25, 26                      # columns Y, Z
     WK = 28                                    # column AB: week, then revenue, holder revenue, share, new supply
     FC = 34                                    # column AH: the featured chart's names, yield, dilution
@@ -833,7 +862,11 @@ class Helper:
                   f"=({plus(t['share'], 'G')})/({plus(t['share'], 'D')})" if t["share"] else None)
         self._set("new supply, $ a year", f"={plus(t['supply'], 'N')}" if t["supply"] else None)
         last = self.m.projects[-1].row if self.m.projects else 2
-        self._set("paying holders more than they dilute", f'=COUNTIF(Q2:Q{last},">0")')
+        for p in t["set"]:                                 # column W marks the five cards' one project set
+            self.ws.cell(p.row, self.SET_COL, 1)
+        L = get_column_letter(self.SET_COL)
+        self._set("paying holders more than they dilute", f'=COUNTIFS({L}2:{L}{last},1,Q2:Q{last},">0")')
+        self._set("share of revenue reaching holders, median project", t["share_median"])
         for k in ("rev_30", "rev_90", "hrev_30", "hrev_90", "share_30", "share_90", "supply_30", "supply_90"):
             self._set(k, t[k][0])
 
@@ -910,48 +943,54 @@ class Home:
         ws, m, t, tot = self.ws, self.m, self.m.totals, self.h.tot
         N = m.n
 
-        def of(ps) -> str:
-            return "" if len(ps) == N else f"{len(ps)} of {N} projects"
-
-        def missing(ps) -> str:
-            out = [p.name for p in m.projects if p not in ps]
-            return ("No number for: " + ", ".join(out) + ".") if out else ""
-
-        nhy_none = [p.name for p in m.projects if p.v["nhy"] is None]
-        twins = [p.name for p in t["share"] if p.tags["metrics"].get("rev") == p.tags["metrics"].get("hrev")]
+        S, left = t["set"], t["left"]
+        n_set = len(S)
+        out_line = ("Left out: " + "; ".join(f"{k} (no {', no '.join(v)})" for k, v in left.items()) + "."
+                    if left else "")
+        twins = [p.name for p in S if p.tags["metrics"].get("rev") == p.tags["metrics"].get("hrev")]
         same = (f"For {', '.join(twins)} the two lines are one series, so the share there is 100% by definition. "
                 if twins else "")
+        med = t.get("share_median")
         cards = [
             dict(label="Revenue, all projects, annualised", ref=tot["revenue, all projects, annualised"],
-                 has=bool(t["rev"]), fmt=T.FMT_USD, ch=("rev_30", "rev_90"), chfmt=T.FMT_PCT_SIGNED, week="rev_w",
-                 foot=of(t["rev"]),
-                 note="Each project's revenue line over the last 90 days × 365 ÷ the days its series covers, added up. "
-                      "A project with no revenue line is left out, never counted as 0. " + missing(t["rev"])),
-            dict(label="Paid to holders, annualised", ref=tot["paid to holders, annualised"], has=bool(t["hrev"]),
-                 fmt=T.FMT_USD, ch=("hrev_30", "hrev_90"), chfmt=T.FMT_PCT_SIGNED, week="hrev_w", foot=of(t["hrev"]),
+                 has=bool(S), fmt=T.FMT_USD, ch=("rev_30", "rev_90"), chfmt=T.FMT_PCT_SIGNED, week="rev_w",
+                 note="Each project's revenue line over the last 90 days × 365 ÷ the days its series covers, added up "
+                      "over the projects these five cards cover. A project with no revenue line is left out, never "
+                      "counted as 0."),
+            dict(label="Paid to holders, annualised", ref=tot["paid to holders, annualised"], has=bool(S),
+                 fmt=T.FMT_USD, ch=("hrev_30", "hrev_90"), chfmt=T.FMT_PCT_SIGNED, week="hrev_w",
                  note="Each project's holder revenue line (burns, buybacks and payouts to stakers or lockers) over the "
-                      "last 90 days × 365 ÷ the days its series covers, added up. " + missing(t["hrev"])),
+                      "last 90 days × 365 ÷ the days its series covers, added up over the same projects."),
             dict(label="Share of revenue reaching holders", ref=tot["share of revenue reaching holders"],
-                 has=bool(t["share"]), fmt=T.FMT_PCT, ch=("share_30", "share_90"), chfmt=PP_FMT, week="share_w",
-                 foot=of(t["share"]),
-                 note="Holder revenue ÷ revenue, both annualised, over the projects that have both lines. "
-                      + same + missing(t["share"])),
-            dict(label="New supply, $ a year", ref=tot["new supply, $ a year"], has=bool(t["supply"]), fmt=T.FMT_USD,
-                 ch=("supply_30", "supply_90"), chfmt=T.FMT_PCT_SIGNED, week="supply_w", foot=of(t["supply"]),
+                 has=bool(S), fmt=T.FMT_PCT, ch=("share_30", "share_90"), chfmt=PP_FMT, week="share_w",
+                 sub=(f"median project: {T.pct(med)}" if med is not None else ""),
+                 sub_note=("The middle of the projects' own shares, holder revenue ÷ revenue, over the same "
+                           f"{n_set} projects. The total above is weighted by revenue, so the largest project moves "
+                           "it most. Computed here."),
+                 note="Holder revenue ÷ revenue, both annualised, added up over the same projects. " + same),
+            dict(label="New supply, $ a year", ref=tot["new supply, $ a year"], has=bool(S), fmt=T.FMT_USD,
+                 ch=("supply_30", "supply_90"), chfmt=T.FMT_PCT_SIGNED, week="supply_w",
                  note="Total dilution in dollars: every new token a year (emissions, incentives, grants and unlocks), "
-                      "each day's tokens at that day's price, added up over the projects. " + missing(t["supply"])
-                      + f" Full working: audit file, {CP}, the six Outflow columns."),
+                      "each day's tokens at that day's price, added up over the same projects. "
+                      f"Full working: audit file, {CP}, the six Outflow columns."),
             dict(label="Paying holders more than they dilute", ref=tot["paying holders more than they dilute"],
-                 has=True, fmt=f'0" of {N}"', ch=None, week=None,
-                 foot=(f"{len(nhy_none)} have no number" if nhy_none else ""),
-                 note="The number of projects whose net holder yield is above zero. A project with no net holder "
-                      "yield is not counted as paying. It is not counted as diluting either. "
-                      + ("No number for: " + ", ".join(nhy_none) + "." if nhy_none else "")),
+                 has=True, fmt=f'0" of {n_set}"', ch=None, week=None,
+                 note="The number of these projects whose net holder yield is above zero."),
         ]
+        # the one "N of 20" line for the row, the projects left out named on hover
+        line = put(ws, r, C0, C0 + NCOLS - 1,
+                   f"These five cards cover {n_set} of {N} projects: those with revenue, holder revenue, new supply "
+                   "and net holder yield." + ("  Hover for the ones left out." if left else ""),
+                   T.font(9, color=T.MUTED), al(vertical="center", indent=1))
+        note(line, (f"The cards add up the same {n_set} projects, so the five numbers can be read together. "
+                    + out_line), w=420, h=200)
+        height(ws, r, 18)
+        r += 1
         top = r
-        rows = dict(label=r, big=r + 1, ch=r + 2, chart=r + 3, foot=r + 7)
+        rows = dict(label=r, big=r + 1, sub=r + 2, ch=r + 3, chart=r + 4, foot=r + 8)
         height(ws, rows["label"], 20)
         height(ws, rows["big"], 36)
+        height(ws, rows["sub"], 16)
         height(ws, rows["ch"], 18)
         for k in range(4):
             height(ws, rows["chart"] + k, 15)
@@ -967,40 +1006,49 @@ class Home:
                 big = put(ws, rows["big"], c0, c0 + 3, DASH, T.font(T.SIZE_CARD_NUMBER, bold=True, color=T.MUTED),
                           al(vertical="center", indent=1))
             note(big, cd["note"])
+            if cd.get("sub"):
+                sc = put(ws, rows["sub"], c0, c0 + 3, cd["sub"], T.font(10, color=T.TEXT),
+                         al(vertical="center", indent=1))
+                note(sc, cd["sub_note"])
             if cd["ch"]:
                 for j, key in enumerate(cd["ch"]):
                     val, n, why = t[key]
                     days = key.rsplit("_", 1)[1]
                     put(ws, rows["ch"], c0 + 2 * j, c0 + 2 * j, f"{days}d", T.label_font(),
                         al(horizontal="right", vertical="center"))
+                    short = ", ".join(why)
+                    left_out = (f" Left out of the change, without every day of both windows: {short}. They are in "
+                                "the level. Nothing is estimated." if why else "")
+                    cd.setdefault("ch_n", []).append(n)
                     if val is None:
                         c = put(ws, rows["ch"], c0 + 2 * j + 1, c0 + 2 * j + 1, DASH, T.font(10, color=T.MUTED))
-                        note(c, f"Level only. The {days}-day change cannot be worked out from the stored daily "
-                                f"series: {why}.")
+                        note(c, f"Level only. No project of the {n_set} holds every day of both {days}-day windows, "
+                                "or the earlier window sums to 0." + left_out)
                     else:
                         c = put(ws, rows["ch"], c0 + 2 * j + 1, c0 + 2 * j + 1, f"={tot[key]}",
                                 T.font(10, bold=True, color=sign_colour(val)), fmt=cd["chfmt"])
                         self.chips.append(c)
-                        base = (f"The last {days} days held against the {days} days before, over the {n} "
-                                f"project{'s' if n != 1 else ''} whose daily series hold every day of both windows.")
-                        note(c, base + (" In percentage points." if cd["chfmt"] == PP_FMT else "")
-                         + " The chart shows weekly totals over 12 months for the projects that hold every day.")
+                        base = (f"The last {days} days held against the {days} days before, over {n} of the "
+                                f"{n_set} projects the cards cover.")
+                        note(c, base + (" In percentage points." if cd["chfmt"] == PP_FMT else "") + left_out)
             else:
                 c = put(ws, rows["ch"], c0, c0 + 3, "level only", T.label_font(), al(vertical="center", indent=1))
                 note(c, "Net holder yield is worked out on one 90-day window in the audit file. It is not stored as a "
                         "daily series, so a 30-day or 90-day change of this count cannot be worked out.")
             if cd["week"]:
                 col, k, n = self.h.weeks[cd["week"]]
+                ns = sorted(set(cd.get("ch_n") or [0]))
+                chg = f"changes: {' and '.join(map(str, ns))} of {n_set}"
                 if k:
                     self._mini(col, k, f"{get_column_letter(c0)}{rows['chart']}")
-                    foot = (cd["foot"] + "  ·  " if cd["foot"] else "") + f"chart: 12 months, {n} projects"
+                    foot = f"{chg}  ·  chart: {n} of {n_set}, 12 months"
                 else:
-                    foot = (cd["foot"] + "  ·  " if cd["foot"] else "") + "no 12-month daily series"
+                    foot = f"{chg}  ·  no 12-month daily series"
             else:
                 names = ", ".join(p.name for p in t["nhy_pos"]) or "none"
                 put(ws, rows["chart"], c0, c0 + 3, names, T.font(10), al(wrap_text=True, vertical="top", indent=1),
                     r2=rows["chart"] + 3)
-                foot = cd["foot"]
+                foot = ""
             put(ws, rows["foot"], c0, c0 + 3, foot, T.font(8, color=T.MUTED), al(vertical="center", indent=1))
             frame(ws, top, c0, rows["foot"], c0 + 3)
         height(ws, rows["foot"] + 1, 10)
@@ -1180,10 +1228,13 @@ class Home:
                 rr += 1
             frame(ws, r, C0, rr - 1, last)
             return rr
-        plain = [c for c in self.cards if c.table is None]
-        for i in range(0, len(plain), 2):
-            r = self._insight_pair(r, plain[i:i + 2])
-        for card in (c for c in self.cards if c.table is not None):
+        shown = [c for c in self.cards if c.cid not in INSIGHTS_DROPPED]
+        plain = [c for c in shown if c.table is None]
+        i = 0
+        for k in insight_rows(len(plain)):
+            r = self._insight_pair(r, plain[i:i + k])
+            i += k
+        for card in (c for c in shown if c.table is not None):
             r = self._insight_table(r, card)
         return r
 
@@ -1210,39 +1261,45 @@ class Home:
             note(cell, f"{ref.header}, {ref.project}: {plain_code(ref.value)}." + (f" {lead}" if lead else ""))
 
     def _insight_pair(self, r: int, pair: list) -> int:
+        """One row of Insights cards. The row is split into len(pair) cards that fill the 20 columns whole."""
         import highlights                                  # noqa: PLC0415
         ws = self.ws
-        bands = max(len(highlights._chunks(c.chips, 4)) for c in pair)
+        widths = card_widths(len(pair))
+        per = [max(1, wd // 2) for wd in widths]           # a chip is two columns wide
+        bands = max(len(highlights._chunks(c.chips, n)) for c, n in zip(pair, per))
         r_read = r + 1 + 2 * bands
         r_cav, r_link = r_read + 1, r_read + 2
-        w = 10 * COL_W
-        height(ws, r, 24 if max(len(c.headline) for c in pair) <= 70 else 36)
+        height(ws, r, max(24 if lines_for(c.headline, wd * COL_W) <= 1 else 38 for c, wd in zip(pair, widths)))
         for b in range(bands):
             height(ws, r + 1 + 2 * b, 26)
             height(ws, r + 2 + 2 * b, 26)
         h_read = h_cav = 17
-        for card, c0 in zip(pair, (C0, C0 + 10)):
-            put(ws, r, c0, c0 + 9, card.headline, T.font(11, bold=True),
+        c0 = C0
+        for card, wd, n in zip(pair, widths, per):
+            c1 = c0 + wd - 1
+            w = wd * COL_W
+            put(ws, r, c0, c1, card.headline, T.font(11, bold=True),
                 al(wrap_text=True, vertical="center", indent=1))
-            for b, chunk in enumerate(highlights._chunks(card.chips, 4)):
+            for b, chunk in enumerate(highlights._chunks(card.chips, n)):
                 for k, chip in enumerate(chunk):
                     self._chip(r + 1 + 2 * b, c0 + 2 * k, chip)
-            put(ws, r_read, c0, c0 + 9, f"Reading: {W.tab_words(card.reading)}", T.font(10), al(wrap_text=True, vertical="top", indent=1))
-            h_read = max(h_read, 14 * lines_for(card.reading, w) + 4)
+            put(ws, r_read, c0, c1, f"Reading: {W.tab_words(card.reading)}", T.font(10), al(wrap_text=True, vertical="top", indent=1))
+            h_read = max(h_read, 14 * lines_for("Reading: " + card.reading, w) + 4)
             if card.caveat_formula:
-                cell = put(ws, r_cav, c0, c0 + 9, card.caveat_formula, T.font(10, color=T.CAVEAT),
+                cell = put(ws, r_cav, c0, c1, card.caveat_formula, T.font(10, color=T.CAVEAT),
                            al(wrap_text=True, vertical="top", indent=1))
                 card.facts["_caveat_cell"] = cell
                 self.chips.append(cell)
                 h_cav = max(h_cav, 14 * (lines_for(card.caveat, w) + 1) + 4)
             elif card.caveat:
-                put(ws, r_cav, c0, c0 + 9, f"Caveat: {W.tab_words(card.caveat)}", T.font(10, color=T.CAVEAT),
+                put(ws, r_cav, c0, c1, f"Caveat: {W.tab_words(card.caveat)}", T.font(10, color=T.CAVEAT),
                     al(wrap_text=True, vertical="top", indent=1))
                 h_cav = max(h_cav, 14 * lines_for("Caveat: " + card.caveat, w) + 4)
-            c = put(ws, r_link, c0, c0 + 9, f"Open {card.link_tab} →", T.font(9, color=T.CHART_SERIES[2]),
+            c = put(ws, r_link, c0, c1, f"Open {card.link_tab} →", T.font(9, color=T.CHART_SERIES[2]),
                     al(vertical="center", indent=1))
             link(c, card.link_tab, card.link_row)
-            frame(ws, r, c0, r_link, c0 + 9)
+            frame(ws, r, c0, r_link, c1)
+            c0 = c1 + 1
         height(ws, r_read, h_read)
         height(ws, r_cav, h_cav)
         height(ws, r_link, 18)
@@ -1318,46 +1375,224 @@ class Home:
             f"{n.get('Thin', 0)}", T.font(10, color=T.MUTED), al(horizontal="right", vertical="center"))
         height(ws, r, 22)
         r += 1
-        for c1, c2, text in ((C0, C0 + 2, "Project"), (C0 + 3, C0 + 3, "Data"), (C0 + 4, C0 + 13, "Waiting on"),
-                             (C0 + 14, C0 + 16, "Until"), (C0 + 17, last, "Updated")):
+        for c1, c2, text in ((C0, C0 + 3, "Project"), (C0 + 4, C0 + 6, "Data"), (C0 + 7, C0 + 15, "Waiting on"),
+                             (C0 + 16, last, "Until")):
             put(ws, r, c1, c2, text, T.label_font(), al(vertical="center", indent=1))
         r += 1
-        waiting = [(p, m.labels[p.name]) for p in m.projects if m.labels[p.name].get("waiting")]
-        for p, lab in waiting:
-            what, full = waiting_words(lab)
-            untils = sorted({str(w["until"]) for w in lab["waiting"] if w.get("until")})
-            untils = untils if len(untils) < 3 else [f"{untils[0]} to {untils[-1]}"]
-            n_ = put(ws, r, C0, C0 + 2, p.name, T.font(10, underline="single"), al(vertical="top", indent=1))
+        rows = [(p, m.labels[p.name]) for p in m.projects if m.labels[p.name]["label"] != "Good"]
+        order = {"Thin": 0, "OK": 1}
+        rows.sort(key=lambda x: (order.get(x[1]["label"], 2), x[0].name))
+        for p, lab in rows:
+            what, until, why = health_line(m, p, lab)
+            n_ = put(ws, r, C0, C0 + 3, p.name, T.font(10, underline="single"), al(vertical="center", indent=1))
             link(n_, p.cat_tab, p.cat_row)
-            put(ws, r, C0 + 3, C0 + 3, lab["label"], T.font(10), al(vertical="top", indent=1))
-            wc = put(ws, r, C0 + 4, C0 + 13, what, T.font(10), al(wrap_text=True, vertical="top", indent=1))
-            note(wc, full, w=420, h=200)
-            put(ws, r, C0 + 14, C0 + 16, ", ".join(untils) if untils else "no date given",
-                T.font(10, color=T.TEXT if untils else T.MUTED), al(vertical="top", indent=1))
-            put(ws, r, C0 + 17, last, str(lab.get("updated") or DASH), T.font(10, color=T.MUTED),
-                al(vertical="top", indent=1))
-            height(ws, r, 14 * lines_for(what, 10 * COL_W) + 4)
+            put(ws, r, C0 + 4, C0 + 6, lab["label"] + (" · lumpy" if lab.get("tags") else ""), T.font(10),
+                al(vertical="center", indent=1))
+            wc = put(ws, r, C0 + 7, C0 + 15, what, T.font(10), al(vertical="center", indent=1))
+            note(wc, why, w=420, h=160)
+            uc = put(ws, r, C0 + 16, last, until or "no date given", T.font(10, color=T.TEXT if until else T.MUTED),
+                     al(vertical="center", indent=1))
+            if not until:
+                note(uc, "The audit file gives no clear-by date for this.")
+            height(ws, r, 17)
             r += 1
-        if not waiting:
-            put(ws, r, C0, last, "No project is waiting on data.", T.font(10), al(vertical="center", indent=1))
+        if not rows:
+            put(ws, r, C0, last, "Every project reads Good.", T.font(10), al(vertical="center", indent=1))
             r += 1
+        c = put(ws, r, C0, last, "Everything each project waits on, with its date, is listed on Start here.",
+                T.font(8, color=T.MUTED), al(vertical="center", indent=1))
+        link(c, START_HERE, START_ROW.get("row") or 1)
+        height(ws, r, 16)
+        r += 1
         frame(ws, top, C0, r - 1, last)
         return r
 
 
-WAIT_SHOWN = 3                                 # Data health names this many waiting numbers a project, then counts
+# ====================================================================================================== Data health
+# R45b (Jake 2026-12-10): Data health is one line per project that is not Good: the project, its label, the one thing
+# its key number waits on in six words at most, and the date. The full waiting list moves to Start here.
+HEALTH_WORDS = 6
+START_HERE = "Start here"
+START_ROW: dict = {}                           # the row the full list starts on, once written
+SHORT_NAME = {"Price": "price", "FDV": "FDV", "Revenue": "revenue", "Holder revenue": "holder revenue",
+              "Holder value yield": "holder value yield", "Dilution % of market cap": "dilution",
+              "Net holder yield": "net holder yield", "Category key": "key"}
+CONCEPT_OF = {"Holder value yield": "hvy", "Dilution % of market cap": "dil_mc", "Net holder yield": "nhy",
+              "Category key": "key"}
 
 
-def waiting_words(lab: dict) -> tuple[str, str]:
-    """(the compact line, the full list for the hover note) of what a project is waiting on. The row's headline
-    numbers come first (reader_labels lists them first), each in plain words; the rest are counted, and named on hover."""
-    names = list(dict.fromkeys(W.heading_words(str(w.get("what"))) for w in lab.get("waiting") or []))
-    shown, rest = names[:WAIT_SHOWN], names[WAIT_SHOWN:]
-    line = "; ".join(shown)
-    if rest:
-        line += f"; and {len(rest)} more on the detail pages"
-    full = "Waiting on data: " + "; ".join(names) + "."
-    return line, (full if len(full) <= 1500 else full[:1497].rsplit(";", 1)[0] + "; and more.")
+def _clip(text: str, n: int = HEALTH_WORDS) -> str:
+    """Plain words (no raw series name, no unit tag), at most `n` of them."""
+    t = W.humanize(str(text)) if "_" in str(text) else str(text)
+    t = t.replace(" (tokens)", "").replace(" ($)", "")
+    words = t.replace("  ", " ").strip().rstrip(".;:,").split()
+    return " ".join(words[:n]).rstrip(".;:,")
+
+
+def waits_phrase(text: str) -> str:
+    """The one thing a blocked number waits on, read off its reason by rule, in six words at most; '' where no rule
+    reads it. Nothing is guessed: a reason no rule matches gives ''."""
+    t = re.sub(r"\s+", " ", str(text or ""))
+    m = re.search(r"outflow \((\w)\) is not formed: ([^:;]+?)(?: \(tokens\))?: (no rows stored|BLOCKED)", t)
+    if m:
+        return _clip(f"{m.group(2)} {'not stored' if m.group(3) == 'no rows stored' else 'not formed'}")
+    cov = re.findall(r"([a-z][a-z ]*?[a-z])(?: \([^()]*\))? \((?:[^()]|\([^()]*\))*?, q0\) covers (\d+) days of a "
+                     r"(\d+)-day window", t)
+    if cov:
+        name, d, w = min(cov, key=lambda x: int(x[1]))
+        return _clip(f"{name}: {d}/{w} days held")
+    m = re.search(r"clears by \d{4}-\d{2}-\d{2}(?: \([^)]*\))? ?[—-] ?([^(;:—]+)(: [^.;]*)?", t)
+    if m:
+        tail = " not published" if m.group(2) and "not published" in m.group(2) else ""
+        return _clip(m.group(1).strip() + tail)
+    m = re.search(r"no trailing-(\d+)-day ([a-z ]+?) series", t)
+    if m:
+        return _clip(f"no {m.group(1)}-day {m.group(2)} series")
+    return ""
+
+
+def unsound_phrase(n: dict) -> str:
+    """A headline number that is not sound, in six words at most, from its state and the reason the label gives."""
+    what, why = SHORT_NAME.get(n["what"], n["what"].lower()), str(n.get("why") or "")
+    if "CHECK NOT PASSED" in why:
+        out = f"{what}: handover check not passed"
+    elif "STITCHED SERIES" in why:
+        out = f"{what}: stitched, seam not checked"
+    elif why.startswith("covers only") or ": covers only" in why:
+        m = re.search(r"covers only (\d+) of the (\d+) days", why)
+        out = f"{what}: {m.group(1)} of {m.group(2)} days" if m else f"{what}: days missing"
+    elif "PARTIAL" in why:
+        out = f"{what}: partial sum, understates"
+    elif why in ("not built yet", "not yet split"):
+        out = f"{what} {why}"
+    elif why == "no number":
+        out = f"{what}: no number yet"
+    elif why == "waiting on data":
+        out = f"{what}: waiting on data"
+    else:
+        out = f"{what}: data caveat"
+    return _clip(out)
+
+
+def health_line(m: Model, p: Project, lab: dict) -> tuple:
+    """(the one thing, its clear-by date or None, the hover note) for one project that is not Good. The key number
+    comes first: what it waits on, read from its reason. Then a headline number waiting on data. Then the key, or the
+    first headline number, that is not sound."""
+    nums = lab.get("numbers") or []
+    by = {n["what"]: n for n in nums}
+    order = ["Category key"] + [n["what"] for n in nums if n["what"] != "Category key"]
+
+    def reason(what: str) -> str:
+        c = p.cells.get(CONCEPT_OF.get(what, ""))
+        text = c.comment if c is not None else ""
+        if what == "Category key":
+            kw = (getattr(m.ctx, "keys", None) or {}).get(p.name)
+            text = f"{text} {kw[3] if kw and len(kw) > 3 else ''}"
+        return text
+
+    pick = None
+    for want in ("waiting", "unsound"):
+        for w in order:
+            n = by.get(w)
+            if n is not None and n["state"] == want:
+                pick = n
+                break
+        if pick:
+            break
+    if pick is None:
+        return "nothing waiting", None, "Every headline number is sound but more than one carries a caveat."
+    what = waits_phrase(reason(pick["what"])) if pick["state"] == "waiting" or pick["what"] == "Category key" else ""
+    what = what or unsound_phrase(pick)
+    until = pick.get("until") or (_until_in(reason(pick["what"])) if pick["state"] == "waiting" else None)
+    lead = first_sentences(reason(pick["what"]), 2, 300)
+    why = (f"{pick['what']}: {'waiting on data' if pick['state'] == 'waiting' else 'not sound'}. "
+           + (lead + " " if lead else "") + f"{lab['label']}: {lab['sound']} of {lab['total']} headline numbers are "
+           "sound. The full list of what this project waits on is on Start here.")
+    return what, until, why
+
+
+def _until_in(text: str):
+    mm = re.search(r"(?:until|clears? by|by)\s+(\d{4}-\d{2}-\d{2})", str(text or ""))
+    return mm.group(1) if mm else None
+
+
+def write_waiting_list(wb, m: Model) -> None:
+    """The full waiting list on Start here (R45b): one line a project, every number it waits on and the date, below
+    what the page already holds. Presentation only."""
+    import reader                                          # noqa: PLC0415
+    START_ROW.clear()
+    if START_HERE not in wb.sheetnames:
+        return
+    ws = wb[START_HERE]
+    r = ws.max_row + 2
+    ws.cell(r, 1, "What each project is waiting on").font = reader.F_BOLD
+    START_ROW["row"] = r
+    r += 1
+    ws.cell(r, 1, "Every number on the reader that waits on data, with the day it is due to clear where the audit "
+                  "gives one. Home shows the one thing each project's key number waits on.").font = reader.F_BODY
+    r += 1
+    any_ = False
+    for p in m.projects:
+        lab = m.labels[p.name]
+        items = []
+        for w in lab.get("waiting") or []:
+            name = W.heading_words(str(w.get("what")))
+            items.append(f"{name}, until {w['until']}" if w.get("until") else name)
+        items = list(dict.fromkeys(items))
+        if not items:
+            continue
+        any_ = True
+        c = ws.cell(r, 1, f"{p.name} ({lab['label']}): " + "; ".join(items) + ".")
+        c.font = reader.F_BODY
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        r += 1
+    if not any_:
+        ws.cell(r, 1, "No project is waiting on data.").font = reader.F_BODY
+
+
+# R45b (Jake 2026-12-10): the two league cards leave Insights. The Leaderboards cards and tab already show them. The
+# Highlights card rules and the floor are unchanged: the floor still counts every card highlights.build_cards makes.
+INSIGHTS_DROPPED = ("C8", "C9")                # Dilution league, Fairness league
+
+
+MOVED_TITLE = "League cards, moved from Home"
+
+
+def moved_cards(ws, r: int, cards) -> list:
+    """The Insights cards that left Home (R45b: the Dilution and Fairness leagues), drawn whole on `ws` from row `r`
+    with Home's own card layout: the same headline, quoted cells, Reading and Caveat. Nothing is deleted from the
+    reader. Returns the formula cells, for the caller's check that each one evaluates."""
+    cards = list(cards or ())
+    if not cards:
+        return []
+    page = Home.__new__(Home)
+    page.ws, page.chips = ws, []
+    r = section(ws, r, MOVED_TITLE)
+    put(ws, r, C0, C0 + NCOLS - 1, "The same leagues are the Least dilution and Fairest after dilution boards above. "
+        "These are the cards as Home showed them before.", T.label_font(), al(vertical="center", indent=1))
+    height(ws, r, 18)
+    r += 1
+    for card in cards:
+        r = page._insight_table(r, card)
+        if "_caveat_cell" in card.facts:
+            card.facts["_caveat_sheet"] = ws.title             # add_home reads the caveat back from this sheet
+    return page.chips
+
+
+def insight_rows(n: int) -> list:
+    """How many Insights cards go in each row, so every row is full: two a row, and one row of three when the count is
+    odd (a single card takes the whole row). No empty slot, no invented card."""
+    if n <= 0:
+        return []
+    if n == 1:
+        return [1]
+    return ([3] if n % 2 else []) + [2] * ((n - (3 if n % 2 else 0)) // 2)
+
+
+def card_widths(k: int) -> list:
+    """The widths in grid columns of `k` cards side by side, adding up to the 20 columns."""
+    base, extra = divmod(NCOLS, k)
+    return [base + (1 if i < extra else 0) for i in range(k)]
 
 
 def _count_ok() -> bool:
@@ -1445,15 +1680,14 @@ def model_for(wb, ctx) -> Model:
 
 
 def add_home(wb, ctx, min_cards: int = 5, anchors: dict | None = None, model: Model | None = None,
-             helper: Helper | None = None) -> dict:
+             helper: Helper | None = None, built=None) -> dict:
     """Add Home, first, to the reader workbook `wb`. Returns what highlights.add_highlights returned (the Insights
     cards and the printable lines), so the run's report is unchanged."""
     import highlights                                      # noqa: PLC0415
     import xlcalc                                          # noqa: PLC0415
     if SHEET in wb.sheetnames:
         raise ValueError("the workbook already has a Home sheet")
-    L = highlights.Lookup(wb)
-    cards, omitted = highlights.build_cards(L)
+    cards, omitted = built or highlights.build_cards(highlights.Lookup(wb))
     m = model or model_for(wb, ctx)
     h = helper or Helper(wb, m)
     page = Home(wb, m, h, anchors or {}, cards, omitted, min_cards)
@@ -1478,8 +1712,9 @@ def add_home(wb, ctx, min_cards: int = 5, anchors: dict | None = None, model: Mo
                 "lines": lines, "shown": {}, "sheet": ws, "model": m, "helper": h}
     for card in cards:                                      # a counted or formula caveat is printed as the tab shows it
         cell = card.facts.pop("_caveat_cell", None)
+        where = card.facts.pop("_caveat_sheet", SHEET)
         if cell is not None:
-            card.caveat = str(X.value(SHEET, cell.row, cell.column)).removeprefix("Caveat: ")
+            card.caveat = str(X.value(where, cell.row, cell.column)).removeprefix("Caveat: ")
     lines = highlights.report_lines(cards, omitted, ws, {})
     return {"cards": [c.cid for c in cards], "rendered": [c.cid for c in cards], "omitted": omitted, "floor_met": True,
             "lines": lines, "shown": {}, "sheet": ws, "model": m, "helper": h}
@@ -1495,5 +1730,11 @@ def add_front(wb, ctx) -> dict:
     import reader_layout                                   # noqa: PLC0415
     model = model_for(wb, ctx)
     helper = Helper(wb, model)
-    board = reader_boards.add_leaderboards(wb, ctx, model=model, helper=helper)
-    return add_home(wb, ctx, min_cards=reader_layout.MIN_CARDS, anchors=board["anchors"], model=model, helper=helper)
+    write_waiting_list(wb, model)                          # before Home, which links to its first row
+    import highlights                                      # noqa: PLC0415
+    built = highlights.build_cards(highlights.Lookup(wb))  # once, before either page: the floor counts every card
+    moved = [c for c in built[0] if c.cid in INSIGHTS_DROPPED] if len(built[0]) >= reader_layout.MIN_CARDS else []
+    board = reader_boards.add_leaderboards(wb, ctx, model=model, helper=helper, moved_cards=moved)
+    return add_home(wb, ctx, min_cards=reader_layout.MIN_CARDS, anchors=board["anchors"], model=model, helper=helper,
+                    built=built)
+

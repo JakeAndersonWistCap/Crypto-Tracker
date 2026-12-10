@@ -123,7 +123,7 @@ def provisional_lines(ctx) -> list[str]:
 
 
 class Boards:
-    def __init__(self, wb, model, helper):
+    def __init__(self, wb, model, helper, moved_cards=()):
         self.wb, self.m, self.h = wb, model, helper
         self.anchors: dict = {}
         self.cells: list = []
@@ -150,6 +150,9 @@ class Boards:
             r += 3 + model.n + 1
             H.height(ws, r - 1, 10)
         r = self._leagues(r)
+        if moved_cards:                                    # R45b: the two league cards that left Home, whole
+            self.cells += H.moved_cards(ws, r + 1, moved_cards)
+            r = ws.max_row
         r = self._by_category(r + 1)
         H.put(ws, r + 1, B0, LAST_COL, T.LEGEND, T.label_font())
         self.last_row = r + 1
@@ -406,16 +409,17 @@ class Boards:
         self.cells.append(out)
 
 
-def add_leaderboards(wb, ctx, model=None, helper=None) -> dict:
+def add_leaderboards(wb, ctx, model=None, helper=None, moved_cards=()) -> dict:
     """Add the Leaderboards sheet, first, to the reader workbook `wb`. Returns {"anchors", "ranked", "provisional",
-    "lines", "sheet"}: `anchors` is where each board starts, for Home's "View all" links."""
+    "lines", "sheet"}: `anchors` is where each board starts, for Home's "View all" links. `moved_cards` are Insights
+    cards that left Home (R45b): they are shown whole at the foot of this tab."""
     import config                                          # noqa: PLC0415
     import xlcalc                                          # noqa: PLC0415
     if SHEET in wb.sheetnames:
         raise ValueError("the workbook already has a Leaderboards sheet")
     m = model or H.model_for(wb, ctx)
     h = helper or H.Helper(wb, m)
-    page = Boards(wb, m, h)
+    page = Boards(wb, m, h, moved_cards)
     X = xlcalc.Workbook(wb)
     bad = []
     for cell in page.cells:
