@@ -59701,3 +59701,100 @@ MCAP_BASIS_NOTE["Hyperliquid"] = (
 # divides by them, the Summary confidence (market cap turns GREEN: its overlap check against CoinGecko is gone with the
 # seam), and the trends whose series break moved. The free float does not move (99,462,451.62 on the dumps).
 R45B_MOVES_DECLARED["8d"] = _load_r45b_moves("8d")
+
+
+# =====================================================================================================================
+# R45e LANE F — SERIES CADENCE: ONE TABLE FOR "IS THIS SERIES BEHIND ITS OWN CADENCE?" (Jake 2026-12-10, items 1 and 2)
+# Jake: "a monthly series whose last complete month is held counts as current ... only a series behind its own cadence
+# makes a row look old." SERIES_CADENCE names the series whose cadence the build cannot work out from its reader's own
+# declaration (series_granularity, stale_after_days); every other series falls back to those. series_cadence() gives
+# the cadence; cadence_state() says whether the last day held is behind it. The laptop block of
+# docs/r45e_laptop_block_f.md prints it for every frozen project; the reader's "Updated" (lane S) can import the same two
+# functions. Keys are (project, metric) fnmatch patterns ("*" = every project). The cadences:
+#   "daily"          a day is due once it is closed: current when the last day held is the as-of or the day before
+#   "weekly"         a period dated at its first day (any weekday: Aero's Thursday epoch, Aethir's Monday or Sunday
+#                    weeks): current when the latest COMPLETE week is held, so the last day held is at most 13 days
+#                    before the as-of
+#   "weekly read"    a read dated on the day it is taken, due every 7 days (NEAR's lockups): at most 7 days old
+#   "monthly"        dated at its month's first or last day: current when the previous calendar month is held
+#   "event-driven"   a row only when something happens (a mint): never behind
+#   "retired <date>" no longer read, by a decision of that date: never behind
+#   "hand entry"     typed in by Jake: MANUAL_QUARTERLY_STALE_DAYS (120 days)
+#   "declared Nd"    a staleness window the reader declares (stale_after_days): at most N days old
+# =====================================================================================================================
+SERIES_CADENCE = {
+    ("Aerodrome", "voter_rewards_*"): {"cadence": "weekly", "why": "one row per complete voter epoch, dated its "
+                                                                   "Thursday start (fetch/aero_v3.py)"},
+    ("Aerodrome", "aero_leaf_*"): {"cadence": "weekly", "why": "one row per complete epoch per chain, dated its start "
+                                                               "(fetch/aero_leaf.py)"},
+    ("Aerodrome", "s13_*"): {"cadence": "weekly", "why": "the S13 lines are formed per on-chain epoch (S13_ONCHAIN)"},
+    ("Near", "near_lockup_*"): {"cadence": "weekly read", "why": "near_lockups_weekly.py, every 7 days (the Sunday "
+                                                                 "task; the daily run's fallback after 8)"},
+    ("Maple", "issuer_mint_tokens"): {"cadence": "event-driven", "why": "the declared mint list ISSUER_MINTS['Maple'] "
+                                                                        "(last mint 2026-10-09; issuance rate 0 from "
+                                                                        "2026-10-01)"},
+    ("Maple", "holder_value_revenue_usd"): {"cadence": "monthly", "why": "Maple's buybacks are monthly rows (the "
+                                                                         "transparency page's Token Buybacks table; "
+                                                                         "PROGRAM_CADENCE)"},
+    ("Maple", "locked_tokens"): {"cadence": "retired 2026-10-07", "why": "staking ended (MIP-019); the stSYRUP read "
+                                                                         "stores stsyrup_legacy_tokens since"},
+    ("*", "price_usd_llama"): {"cadence": "retired 2026-11-25", "why": "coins.llama.fi left the price cross-check (R21); "
+                                                                       "the stored rows stay"},
+    ("*", "price_usd_llama_at"): {"cadence": "retired 2026-11-25", "why": "as price_usd_llama"},
+    ("Aethir", "customer_revenue_usd"): {"cadence": "weekly", "why": "weeklyNetworkRevenue, Monday weeks, finished "
+                                                                     "weeks only (fetch/aethir_pages.py)"},
+    ("Aethir", "compute_hours_weekly"): {"cadence": "weekly", "why": "weeklyComputeHoursDelivered, Monday weeks"},
+    ("Aethir", "compute_rewards_tokens"): {"cadence": "weekly", "why": "supply-metric weeklyData, Sunday weeks"},
+    ("Aethir", "compute_service_fee_tokens"): {"cadence": "weekly", "why": "supply-metric weeklyData, Sunday weeks"},
+    ("Aethir", "customer_revenue_monthly_usd"): {"cadence": "monthly", "why": "monthlyNetworkRevenue"},
+}
+
+
+def series_cadence(project: str, metric: str) -> tuple:
+    """(cadence, why) of one series: SERIES_CADENCE first, then the reader's own declarations (a hand entry; the
+    series' granularity; a declared staleness window of more than a day, shown as "declared Nd")."""
+    import fnmatch                                                        # noqa: PLC0415
+    if metric.endswith("_s13d"):                 # an S13 line's same-covered-days view keeps its series' cadence
+        metric = metric[:-len("_s13d")]
+    for (p, m), spec in SERIES_CADENCE.items():
+        if fnmatch.fnmatchcase(project, p) and fnmatch.fnmatchcase(metric, m):
+            return spec["cadence"], spec.get("why", "")
+    if is_manual_quarterly(project, metric):
+        return "hand entry", "config.is_manual_quarterly"
+    try:
+        gran = series_granularity(project, metric)
+    except Exception:  # noqa: BLE001 — an unknown project or metric reads daily
+        gran = "daily"
+    if gran in ("weekly", "monthly"):
+        return gran, "config.series_granularity"
+    try:
+        days = int(stale_after_days(project, metric, 1))
+    except Exception:  # noqa: BLE001
+        days = 1
+    return ("daily", "") if days <= 1 else (f"declared {days}d", "config.stale_after_days")
+
+
+def cadence_state(project: str, metric: str, last, asof) -> dict:
+    """{"cadence", "why", "due", "behind"} for a series whose last day held is `last` (a date; None or "" when nothing
+    is held) on the build's as-of `asof`. "due" is the earliest last day that is current (None: never behind). Dates
+    only: no value is read, carried or estimated."""
+    import datetime as _dt                                                 # noqa: PLC0415
+    import pandas as _pd                                                   # noqa: PLC0415
+    cad, why = series_cadence(project, metric)
+    a = _pd.Timestamp(asof).date()
+    lst = None if last is None or last == "" else _pd.Timestamp(last).date()
+    if cad.startswith("retired") or cad == "event-driven":
+        due = None
+    elif cad == "weekly":
+        due = a - _dt.timedelta(days=13)
+    elif cad == "weekly read":
+        due = a - _dt.timedelta(days=7)
+    elif cad == "monthly":
+        due = (a.replace(day=1) - _dt.timedelta(days=1)).replace(day=1)
+    elif cad == "hand entry":
+        due = a - _dt.timedelta(days=int(MANUAL_QUARTERLY_STALE_DAYS))
+    elif cad.startswith("declared "):
+        due = a - _dt.timedelta(days=int(cad.split()[1].rstrip("d")))
+    else:
+        due = a - _dt.timedelta(days=1)
+    return {"cadence": cad, "why": why, "due": due, "behind": due is not None and (lst is None or lst < due)}
