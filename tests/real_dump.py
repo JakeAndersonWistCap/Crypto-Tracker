@@ -206,7 +206,8 @@ def with_appends(payload: dict) -> dict:
             dup = next(k for k in keys if keys.count(k) > 1)
             raise AppendRefused(f"{f} ({project}): two rows of {dup}")
         replaces = set(sec.get("replaces") or ())
-        declared = {m for (p, m), d in declared_all.items() if p == project and d.get("file") == f}
+        declared = {m for (p, m), d in declared_all.items()
+                    if p == project and d.get("file") == f and not d.get("overwrite")}
         if replaces != declared:
             raise AppendRefused(
                 f"{f} ({project}): the file replaces {sorted(replaces)}, config.FIXTURE_APPEND_REPLACES declares "
@@ -227,12 +228,75 @@ def with_appends(payload: dict) -> dict:
         dropped = {m: sorted(str(r["date"])[:10] for r in metrics if r["metric"] == m) for m in sorted(replaces)}
         metrics = [r for r in metrics if r["metric"] not in replaces] + [dict(r) for r in rows]
         new_days = {m: {str(r["date"])[:10] for r in rows if r["metric"] == m} for m in replaces}
+        metrics, overwritten = _apply_overwrites(f, project, sec, metrics, declared_all, lo, hi, in_file | replaces)
         record.append({
             "file": f, "applied": True,
             "added": {m: sum(1 for r in rows if r["metric"] == m) for m in sorted(in_file - replaces)},
             "replaced": {m: {"dump_rows": len(dropped[m]), "file_rows": len(new_days[m]),
-                             "dump_days_now_unknown": len(set(dropped[m]) - new_days[m])} for m in sorted(replaces)}})
+                             "dump_days_now_unknown": len(set(dropped[m]) - new_days[m])} for m in sorted(replaces)},
+            **({"overwritten": overwritten} if overwritten else {})})
     return dict(payload, metrics=metrics, meta=dict(meta, appends_applied=record))
+
+
+# R45g LANE CG (Jake 2026-12-10, item 1): OVERWRITES. A section may carry
+#     "overwrites": [{date, metric, value, source, tier, fetched_at, "was": {"value", "source", ...}}, ...]
+# each replacing ONE dump row, the (date, metric) it names, and nothing else: the re-read of a day Jake overwrote in his
+# store (coingecko_reread.py --write; config R45G_CG_FIXTURE). The rules, each a refusal (AppendRefused):
+#   every overwritten series is declared in config.FIXTURE_APPEND_REPLACES[(project, metric)] for this file with
+#   "overwrite": True, why, decided and date, and every such declaration has rows (both ways); the day lies in the
+#   dump's range; one row per (date, metric); the dump holds that row, and its value and source are the row's "was"
+#   (so a file cut to another state of the store is refused, never half-applied); an overwritten series is not also
+#   added or replaced by the same file. The dump's other rows of the series stay as dumped.
+def _apply_overwrites(f: str, project: str, sec: dict, metrics: list, declared_all: dict, lo: str, hi: str,
+                      touched: set) -> tuple[list, dict]:
+    ow = list(sec.get("overwrites") or [])
+    declared = {m for (p, m), d in declared_all.items() if p == project and d.get("file") == f and d.get("overwrite")}
+    named = {r.get("metric") for r in ow}
+    if named != declared:
+        raise AppendRefused(f"{f} ({project}): the file overwrites {sorted(named)}, config.FIXTURE_APPEND_REPLACES "
+                            f"declares overwrites of {sorted(declared)} for it — an overwrite is made only where both "
+                            f"name it")
+    if not ow:
+        return metrics, {}
+    for m in sorted(declared):
+        d = declared_all[(project, m)]
+        if not all(d.get(k) for k in ("why", "decided", "date")):
+            raise AppendRefused(f"config.FIXTURE_APPEND_REPLACES[({project!r}, {m!r})] lacks why / decided / date")
+    both = sorted(named & touched)
+    if both:
+        raise AppendRefused(f"{f} ({project}): {both} both overwritten and added or replaced by the same file")
+    need = ("date", "metric", "value", "source", "tier", "fetched_at", "was")
+    bad = [r for r in ow if any(k not in r for k in need) or not isinstance(r["was"], dict)
+           or any(k not in r["was"] for k in ("value", "source"))]
+    if bad:
+        raise AppendRefused(f"{f} ({project}): {len(bad)} overwrite(s) lack one of {need} (was: value, source), "
+                            f"e.g. {bad[0]}")
+    out = sorted({str(r["date"])[:10] for r in ow if not lo <= str(r["date"])[:10] <= hi})
+    if out:
+        raise AppendRefused(f"{f} ({project}): {len(out)} overwrite day(s) outside the dump's own range {lo}..{hi}")
+    keys = [(str(r["date"])[:10], r["metric"]) for r in ow]
+    if len(set(keys)) != len(keys):
+        dup = next(k for k in keys if keys.count(k) > 1)
+        raise AppendRefused(f"{f} ({project}): two overwrites of {dup}")
+    at = {(str(r["date"])[:10], r["metric"]): i for i, r in enumerate(metrics)}
+    metrics = list(metrics)
+    count: dict[str, int] = {}
+    for r, k in zip(ow, keys):
+        i = at.get(k)
+        if i is None:
+            raise AppendRefused(f"{f} ({project}): overwrites {k}, which the dump does not hold — an overwrite never "
+                                f"adds a day")
+        cur, was = metrics[i], r["was"]
+        same_v = (cur.get("value") is not None and was["value"] is not None
+                  and abs(float(cur["value"]) - float(was["value"])) <= 1e-12 * max(abs(float(cur["value"])),
+                                                                                     abs(float(was["value"]))))
+        if not same_v or str(cur.get("source")) != str(was["source"]):
+            raise AppendRefused(f"{f} ({project}): {k} holds {cur.get('value')!r} ({cur.get('source')}) in the dump, "
+                                f"the file says it held {was['value']!r} ({was['source']}) — cut to another state of "
+                                f"the store")
+        metrics[i] = dict(cur, value=r["value"], source=r["source"], tier=r["tier"], fetched_at=r["fetched_at"])
+        count[k[1]] = count.get(k[1], 0) + 1
+    return metrics, dict(sorted(count.items()))
 
 
 def to_store(payload: dict, db: Path) -> None:

@@ -537,6 +537,7 @@ REVIEW_REASON_WORDS = {
     "tier_collision": "two sources of different tiers disagreed",
     "address_unverified": "a contract address not yet checked against the project's own docs",
     "flat_supply": "the supply figure has not moved",
+    "cg_vs_llama": "CoinGecko's price that day is more than 10% from DefiLlama's",
 }
 
 

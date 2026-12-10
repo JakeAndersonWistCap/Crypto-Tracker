@@ -98,7 +98,7 @@ from .origintrail import OriginTrailChain
 from .plume_claims import PlumeClaims
 from .nest_history import NestVaultFees
 from .scrape import Scrape, entry_ready, load_registry
-from .validate import (REASON_CHANGE, check_cross_checks, check_impossible_relations,
+from .validate import (REASON_CHANGE, check_cg_vs_llama, check_cross_checks, check_impossible_relations,
                        check_flat_series, check_level_breaks, check_reference_values, check_watched_wallet,
                        check_migration_watch, check_migration_cutover,
                        validate_frame)
@@ -2226,6 +2226,8 @@ def fetch_all(projects: list[dict], window_days: int | None, *,
             subset=["date", "project", "metric"], keep="last")
         check_level_breaks(history, out)
         check_flat_series(history, out)
+        # R45g lane CG (Jake 2026-12-10): every stored CoinGecko price day more than 10% from DefiLlama's that day
+        check_cg_vs_llama(history, out)
     else:
         log.info("no stored history passed — the level-break check did not run. It compares a "
                  "recent median against an older one, so it has nothing to say on a first run.")

@@ -977,3 +977,44 @@ def check_flat_series(long: pd.DataFrame, out) -> list[tuple[str, str, int, str]
                                   f"daily ({why}) — a stale source, not a flat day")
             found.append((project, metric, run, since))
     return found
+
+
+# ===== R45g LANE CG (Jake 2026-12-10, item 1): CoinGecko's stored history against DefiLlama, day by day =====
+# Jake: "any stored CoinGecko history day more than 10% from DefiLlama on the same day goes to the review queue."
+# CoinGecko served a wrong price and market cap for 2026-01-10..2026-03-27 when the store first read them (2026-09-11),
+# and corrected them later. No check saw it: change_threshold compares two days of one series, and a whole quarter
+# shifted together. This compares the two price series of the SAME day, over the store's whole history, every run.
+# It covers only days where both rows are stored. DefiLlama prices (price_usd_llama) have not been read daily since R21
+# (2026-11-25, fetch.xref), so days after the last stored DefiLlama row are not covered.
+REASON_CG_VS_LLAMA = "cg_vs_llama"
+
+
+def check_cg_vs_llama(long: pd.DataFrame, out) -> list[tuple[str, str, float]]:
+    """One review row per (project, day) where the stored CoinGecko price_usd is more than config.CG_VS_LLAMA_TOL from
+    the stored price_usd_llama of the same day. Returns [(project, day, gap)]."""
+    import config
+    found = []
+    if long is None or long.empty or "source" not in long.columns:
+        return found
+    tol = float(config.CG_VS_LLAMA_TOL)
+    cg = long[(long["metric"] == "price_usd") & (long["source"] == config.CG_VS_LLAMA_CG_SOURCE)]
+    ll = long[long["metric"] == "price_usd_llama"]
+    if cg.empty or ll.empty:
+        return found
+    cg = cg.assign(day_=pd.to_datetime(cg["date"]).dt.normalize()).drop_duplicates(["project", "day_"], keep="last")
+    ll = ll.assign(day_=pd.to_datetime(ll["date"]).dt.normalize()).drop_duplicates(["project", "day_"], keep="last")
+    m = cg.merge(ll[["project", "day_", "value", "source"]], on=["project", "day_"], suffixes=("", "_llama"))
+    m = m[m["value_llama"].notna() & (m["value_llama"] > 0) & m["value"].notna()]
+    for r in m.sort_values(["project", "day_"]).itertuples(index=False):
+        gap = float(r.value) / float(r.value_llama) - 1
+        if abs(gap) <= tol:
+            continue
+        day = str(r.day_.date())
+        out.review_item(r.project, "price_usd", REASON_CG_VS_LLAMA, ACTION_FLAGGED, value=float(r.value),
+                        prior_value=float(r.value_llama), date=day, prior_date=day,
+                        source=f"{r.source} vs {r.source_llama}", tier=None,
+                        basis=(f"the stored CoinGecko price of {day} is {gap:+.1%} from DefiLlama's of the same day "
+                               f"(more than {tol:.0%}). CoinGecko's own history may have been corrected since it was "
+                               f"read: compare and, if so, re-read the day (coingecko_reread.py)."))
+        found.append((r.project, day, gap))
+    return found

@@ -60113,3 +60113,51 @@ for _p in PROJECTS:
         _ov.pop("min_each_side", None)
         _ov.update({"seam_window_days": 5, "jump_pct": 10.0, "old": "price_usd", "old_point": "defillama_coins:history",
                     "why_unchecked": "no DefiLlama coins price is stored after the seam"})
+
+# =====================================================================================================================
+# ROUND 45g — LANE CG (Jake 2026-12-10, item 1: "Bad CoinGecko history, January to March 2026: yes, re-read and
+# overwrite." docs/r45g_lane_cg.md has the rule, the counts, the script, the check and the frozen cells it will move.)
+# =====================================================================================================================
+# (1) THE CHECK FOR NEXT TIME (fetch.validate.check_cg_vs_llama, every live run, the store's whole history): "any stored
+# CoinGecko history day more than 10% from DefiLlama on the same day goes to the review queue." Reason cg_vs_llama.
+# Builds of the dumps never run it (a dump's review rows are its own runs', tests/real_dump.latest_run_review).
+CG_VS_LLAMA_TOL = 0.10
+CG_VS_LLAMA_CG_SOURCE = "coingecko"
+# (2) THE OVERWRITE ON THE DUMPS: Jake's run of coingecko_reread.py --write overwrites rows in his store; the dumps
+# (frozen) do not hold it. A follow-up lane turns his logs/coingecko_reread_<stamp>_overwritten.json into
+# fixtures/r45g_cg_reread.json, an append file whose sections carry "overwrites" (tests/real_dump.with_appends: each
+# row names the dump row it replaces, with the value it held), and declares every frozen move it causes. Until that
+# file exists this wires nothing: the build is as before.
+R45G_CG_FIXTURE = "fixtures/r45g_cg_reread.json"
+R45G_CG_DECIDED = "Jake 2026-12-10 R45g item 1 (re-read and overwrite the bad CoinGecko days)"
+R45G_CG_SERIES = ("price_usd", "market_cap_usd", "circulating_supply_implied")
+
+
+def _wire_r45g_cg_reread() -> tuple:
+    """Name fixtures/r45g_cg_reread.json for every project it holds a section for, and declare its overwrites. A no-op
+    while the file is absent. Returns the projects wired."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / R45G_CG_FIXTURE
+    if not p.exists():
+        return ()
+    doc = _json.loads(p.read_text(encoding="utf-8"))
+    wired = []
+    for proj, sec in sorted((doc.get("projects") or {}).items()):
+        metrics = sorted({r["metric"] for r in sec.get("overwrites") or ()})
+        if not metrics:
+            continue
+        FIXTURE_APPENDS[proj] = tuple(dict.fromkeys((*FIXTURE_APPENDS.get(proj, ()), R45G_CG_FIXTURE)))
+        for m in metrics:
+            FIXTURE_APPEND_REPLACES[(proj, m)] = {
+                "file": R45G_CG_FIXTURE, "overwrite": True,
+                "why": "CoinGecko's market_chart re-read on Jake's machine (coingecko_reread.py --write) for the days "
+                       "whose stored CoinGecko price was more than 2% from DefiLlama's, 2026-01-01..2026-03-31; the "
+                       "dump's rows of those days only, each named with the value it held",
+                "decided": R45G_CG_DECIDED,
+                "date": str((doc.get("meta") or {}).get("written_at", ""))[:10] or "2026-12-10"}
+        wired.append(proj)
+    return tuple(wired)
+
+
+R45G_CG_WIRED = _wire_r45g_cg_reread()
