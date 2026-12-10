@@ -661,6 +661,10 @@ def seed_aero_epochs(st, log) -> int:
     t0 = time.monotonic()
     with Heartbeat():
         AeroVoter(max_backfill=0).run(pl, None, out)
+    # R45g lane AEPOCH: the same cutover refusal as the daily run (fetch/__init__.py), so this seed can never write a
+    # legacy row of a metric the v3 reader owns from 2026-10-22 (AeroVoter emits none either: aero_voter.v3_owned)
+    from fetch.validate import check_migration_cutover
+    check_migration_cutover(out)
     prior = st.latest_values()
     frames = [validate_frame(f, prior, out) for f in out.frames]
     written = sum(st.upsert(f) for f in frames if f is not None and not f.empty)

@@ -69,6 +69,17 @@ def _weight_reader() -> float | None:
     return int(t, 16) / 1e18 if t else None
 
 
+def v3_owned(project: str, metric: str, when) -> bool:
+    """R45g lane AEPOCH: whether (project, metric, date) belongs to the Aero v3 reader (fetch/aero_v3.py) and not to this
+    legacy read. From the migration cutover (config.AERODROME_MIGRATION, 2026-10-22) every metric in `v3_replaces` is
+    measured on the new contracts; this read still reads the legacy reward contracts, which the migration stopped. Such
+    a row is never emitted, so it can never reach the store over aero_v3's figure, on any route that runs this reader
+    (the daily tier, `--seed aero_epochs`), whatever the switch file says."""
+    m = config.AERODROME_MIGRATION
+    return (project == m["project"] and metric in (m.get("v3_replaces") or ())
+            and pd.Timestamp(when).tz_localize(None).normalize() >= pd.Timestamp(m["cutover_utc"]))
+
+
 def _stored(project: str, metric: str, date: str) -> bool:
     """Whether metrics.db holds `metric` for `project` on `date` (read-only; False when the store is unreadable)."""
     import sqlite3
@@ -245,11 +256,19 @@ class AeroVoter:
                       + (f"; not capped, no readable voted pool: {', '.join(r['liquidity_unread'][:10])}"
                          if r.get("liquidity_unread") else "") if ill else ""))
             for m, v in rows:
+                if v3_owned(name, m, when):
+                    # R45g lane AEPOCH: the legacy contracts' figure for an epoch after the migration is logged, never
+                    # stored (it was dropped later, by validate.check_migration_cutover, on the daily route only)
+                    out.add(None, SOURCE, name, f"{m}: {msg} — NOT stored: from the Aero migration "
+                                                f"({config.AERODROME_MIGRATION['cutover_utc']}) aero_v3:epoch writes {m}; "
+                                                f"this is the legacy Voter's reward contracts", TIER)
+                    continue
                 out.add(tidy([(when, v)], name, m, src, TIER), SOURCE, name, f"{m}: {msg}", TIER)
             produced_now = sorted(m for m, _ in rows)
             # THE PER-EPOCH STAKE (1c): Voter.totalWeight at the epoch's start block, dated the epoch's start — only
             # where that day holds no reading (a live daily read is never overwritten)
-            if tws and not self.stored(name, spec["weight_metric"], str(when.date())):
+            if tws and not self.stored(name, spec["weight_metric"], str(when.date())) \
+                    and not v3_owned(name, spec["weight_metric"], when):
                 out.add(tidy([(when, float(tws))], name, spec["weight_metric"],
                              config.mark_source(f"{SOURCE}:Voter.totalWeight", "archive"), TIER), SOURCE, name,
                         f"{spec['weight_metric']} = {float(tws):,.0f} veAERO at block {r.get('start_block')} (the "
