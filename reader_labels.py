@@ -12,9 +12,10 @@ THE RULE (Jake):
     - Count the row's headline numbers (HEADLINES: the numbers on the project's All projects row that come from an
       audit cell, and its category's key number).
     - A number is SOUND when its audit cell is green, or amber with only a SHAPE caveat (CONCENTRATED, LUMPY, one-off).
-      A shape caveat shows the small tag "lumpy".
-    - A number with a DATA caveat (a coverage hole, a stitched series, a handover check not passed, stale, modelled,
-      flagged), a red cell, or a code in place of the number (n/a, blocked, not wired, not yet split) is NOT sound.
+      A shape caveat shows the small tag "lumpy". A stitched series whose handover check passed is sound too, with
+      no tag (decision 7, Jake 2026-12-10).
+    - A number with a DATA caveat (a coverage hole, a stitched series with no passed check, a handover check not
+      passed, stale, modelled, flagged), a red cell, or a code in place of the number (n/a, blocked, not wired, not yet split) is NOT sound.
     - A cell the audit file gives NO BAND (dilution as % of market cap, the A2 and A4 keys, a key computed in the
       reader) is classed by its INPUT SERIES (lane A-R's finding 3): the Data-tab row of every series its formula
       names. Every input green: sound. Every caveated input a shape caveat: sound, tagged lumpy. Any input with a data
@@ -79,12 +80,28 @@ def _reasons(comment: str) -> list:
     return out
 
 
+# R45b decision 7 (Jake 2026-12-10): a stitched series counts as sound when its handover check passed. The audit records
+# the check on the cell, after the STITCHED SERIES reason, as "DECLARED HANDOVER (<declared>): OVERLAP CHECK PASSED ..."
+# or "... REFERENCE CHECK PASSED ..." (build_workbook.handover_overlap / handover_reference_check, written by
+# confidence_for). A check NOT PASSED, a seam UNCHECKED, or a stitch with no check recorded stays a data caveat.
+STITCH_MARK = "STITCHED SERIES"
+_CHECK_PASSED = re.compile(r"^DECLARED HANDOVER\b.*?: (?:OVERLAP|REFERENCE) CHECK PASSED\b")
+_CHECK_TAIL = "the same at one block"           # a reference check's second part, after " | "
+
+
 def classify(comment: str) -> tuple[str, list]:
-    """('shape' | 'data', [(class, reason)]) for an amber cell's comment. 'shape' only when every reason is a shape
-    caveat; a cell with no reason found is 'data' (an amber with nothing said is not assumed harmless)."""
+    """('shape' | 'sound' | 'data', [(class, reason)]) for an amber cell's comment. 'shape' only when every reason is a
+    shape caveat or a checked seam, and one is a shape caveat; 'sound' when every reason is a stitch whose handover
+    check passed (decision 7); a cell with no reason found is 'data' (an amber with nothing said is not assumed
+    harmless)."""
+    reasons = _reasons(comment)
+    passed = any(_CHECK_PASSED.match(r) for r in reasons)
     kinds, prev = [], None
-    for r in _reasons(comment):
-        if r.startswith(SHAPE_MARKS):
+    for r in reasons:
+        if passed and (r.startswith(STITCH_MARK) or _CHECK_PASSED.match(r)
+                       or (prev == "seam" and r.startswith(_CHECK_TAIL))):
+            k = "seam"
+        elif r.startswith(SHAPE_MARKS):
             k = "shape"
         elif r.startswith(DATA_MARKS):
             k = "data"
@@ -96,8 +113,8 @@ def classify(comment: str) -> tuple[str, list]:
             UNCLASSIFIED[head] = UNCLASSIFIED.get(head, 0) + 1
         kinds.append((k, r))
         prev = k
-    if kinds and all(k == "shape" for k, _ in kinds):
-        return "shape", kinds
+    if kinds and all(k in ("shape", "seam") for k, _ in kinds):
+        return ("shape" if any(k == "shape" for k, _ in kinds) else "sound"), kinds
     return "data", kinds
 
 
@@ -162,6 +179,8 @@ def _inputs_class(A, src, name: str) -> tuple:
         elif conf == "AMBER":
             seen += 1
             kind, kinds = classify(AMBER_MARK + " " + why)
+            if kind == "sound":
+                continue
             (shape if kind == "shape" else data).append(f"{m}: {re.split(r'(?<=[.;])\s', why)[0][:140]}")
     if not seen:
         return "skip", "no band in the audit file, and no input series could be read"
@@ -209,7 +228,7 @@ def _judge(src, label: str, asof, A=None, name: str = "") -> dict:
     elif rgb == str(bw.FILL_AMBER.fgColor.rgb)[-6:]:
         kind, kinds = classify(src.comment)
         first = kinds[0][1] if kinds else "a caveat with no reason given"
-        out["state"] = "lumpy" if kind == "shape" else "unsound"
+        out["state"] = {"shape": "lumpy", "sound": "sound"}.get(kind, "unsound")
         out["why"] = re.split(r"(?<=[.;])\s", first)[0][:160]
     elif rgb == str(bw.FILL_RED.fgColor.rgb)[-6:]:
         out["state"], out["why"] = "unsound", "not usable"

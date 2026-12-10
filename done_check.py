@@ -299,9 +299,24 @@ class Book:
     asof: date
 
 
+def new_columns(tab: str) -> set:
+    """R45b decision 3 (Jake 2026-12-10): the columns of `tab` that the old Summary did not have. They are computed in
+    the reader and do not count toward READY. Read by name from the presentation handover (reader_handover.load): the
+    "added" columns of the tab, under their shown header and under every header the map renames to one of them (the
+    reader is judged as built, reader_handover.as_built, where a header reads as the reader wrote it)."""
+    import reader_handover                                                # noqa: PLC0415
+    h = reader_handover.load()
+    added = {x.split("|", 1)[1] for x in h["added"] if x.split("|", 1)[0] == tab}
+    built = {old.split("|", 1)[1] for old, new in h["headers"].items()
+             if old.split("|", 1)[0] == tab and new.split("|", 1)[0] == tab and new.split("|", 1)[1] in added}
+    return added | built
+
+
 def judge_reader(book: Book, project: str) -> list:
-    """Blockers among the project's Summary and Comparison cells and its primary tab's key and rank."""
+    """Blockers among the project's Summary and Comparison cells and its primary tab's key and rank. The columns new on
+    All projects in R45 are skipped (new_columns): the check counts the headline set it counted before."""
     rwb, X, out = book.rwb, book.X, []
+    skip = new_columns(reader.SUMMARY)
     s = rwb[reader.SUMMARY]
     prim = fc._primary_archetypes(s).get(project)
     key_reason = ""
@@ -328,7 +343,7 @@ def judge_reader(book: Book, project: str) -> list:
             continue
         r = rows[project]
         for c, h in _headers(ws).items():
-            if c == 1:
+            if c == 1 or (tab == reader.SUMMARY and h in skip):
                 continue
             is_rank = h.startswith("Rank in")
             on_summary["rank"] |= is_rank                    # R45: on Summary before, on Compare now

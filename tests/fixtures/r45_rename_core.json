@@ -19,7 +19,7 @@
   "Summary|Rank in archetype": "Compare|Rank in category",
   "Summary|Dilution, % of market cap": "All projects|Dilution % of market cap",
   "Summary|Net float pressure": "Compare|Net float pressure (moved)",
-  "Summary|Buying pressure on float, % a year": "Compare|Buying pressure on float, % a year (moved)",
+  "Summary|Buying pressure on float, % a year": "Compare|Buying pressure, % a year (moved)",
   "Summary|Total dilution, % of float": "Compare|Total dilution, % of float (moved)",
   "Summary|Total dilution, tokens a year": "Compare|Total dilution, tokens a year",
   "Summary|Net supply change, % a year": "Compare|Net supply change, % a year",
@@ -61,7 +61,7 @@
   "All projects|Revenue trend",
   "All projects|Holder revenue (annualised)",
   "All projects|FDV ÷ revenue",
-  "All projects|Free-float market cap ÷ holder revenue",
+  "All projects|Free-float cap ÷ holder revenue",
   "All projects|Data",
   "All projects|Updated"
  ],

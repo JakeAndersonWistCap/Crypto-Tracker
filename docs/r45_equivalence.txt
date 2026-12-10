@@ -1,7 +1,7 @@
 R45 PRESENTATION HANDOVER: VALUE EQUIVALENCE
 old reader: /tmp/claude-0/s/013016555984/scratchpad/r45_baseline/reader.xlsx
-new reader: /tmp/claude-0/s/013016555984/scratchpad/b7/final/reader.xlsx
-rename files: r45_rename_b7.json, r45_rename_core.json, r45_rename_home.json
+new reader: /tmp/claude-0/s/013016555984/scratchpad/ph/o/reader.xlsx
+rename files: r45_rename_b7.json, r45_rename_core.json, r45_rename_home.json, r45_rename_r45b_home.json
 declared: config.R45_PRESENTATION_HANDOVER, 2026-12-09
 
 PER OLD TAB
@@ -95,7 +95,7 @@ NEW CELLS WITH NO OLD CELL (columns that are new, by tab and header: cells)
   All projects|Category: 31
   All projects|Data: 31
   All projects|FDV ÷ revenue: 31
-  All projects|Free-float market cap ÷ holder revenue: 31
+  All projects|Free-float cap ÷ holder revenue: 31
   All projects|Holder revenue (annualised): 31
   All projects|Price: 31
   All projects|Price 30d: 31
@@ -152,59 +152,59 @@ CELLS THAT DIFFER OR ARE ABSENT UNDER THE NEW KEY: 96
   Leaderboard|In one line|Zcash | Leaderboards|In one line|Zcash | 'Zcash has neither holder value yield (n/a) nor dilution (n/a) measured; net holder yield is not measured (n/a); not frozen, so provisional and unranked; the share of green figures is not measured (n/a).' | '<no cell under the new key>'
   Leaderboard|In one line|peaq | Leaderboards|In one line|peaq | 'peaq has neither holder value yield (n/a) nor dilution (n/a) measured; net holder yield is not measured (n/a); not frozen, so provisional and unranked; the share of green figures is not measured (n/a).' | '<no cell under the new key>'
   Leaderboard|Rank|Aerodrome | Leaderboards|Category rank|Aerodrome | 'unranked' | 'parked'
-  Highlights|A1 | <no cell with this value on Home, Start here> | 'Token metrics — highlights' | '<not found>'
-  Highlights|A2 | <no cell with this value on Home, Start here> | 'Data as of 2026-10-13.' | '<not found>'
-  Highlights|A3 | <no cell with this value on Home, Start here> | "It measures whether a token's holders are paid by the business behind it, or diluted to keep it going." | '<not found>'
-  Highlights|A4 | <no cell with this value on Home, Start here> | 'Fill is confidence: GREEN verified and usable · AMBER a real number with a caveat (hover it) · RED not usable · no fill: computed here from the cells it names.' | '<not found>'
-  Highlights|A11 | <no cell with this value on Home, Start here> | 'Open Comparison' | '<not found>'
-  Highlights|J11 | <no cell with this value on Home, Start here> | 'Open Summary' | '<not found>'
-  Highlights|A18 | <no cell with this value on Home, Start here> | 'Open Summary' | '<not found>'
-  Highlights|A26 | <no cell with this value on Home, Start here> | 'Open Comparison' | '<not found>'
-  Highlights|A36 | <no cell with this value on Home, Start here> | 'Caveat: 20 projects show a code instead of a number; see Comparison.' | '<not found>'
-  Highlights|A37 | <no cell with this value on Home, Start here> | 'Open Comparison' | '<not found>'
-  Highlights|A39 | <no cell with this value on Home, Start here> | 'Coverage' | '<not found>'
-  Highlights|A40 | <no cell with this value on Home, Start here> | 'Honest coverage — counted from the Summary tab (the figures follow the data)' | '<not found>'
-  Highlights|A41 | <no cell with this value on Home, Start here> | 'Archetype' | '<not found>'
-  Highlights|E41 | <no cell with this value on Home, Start here> | 'Unranked' | '<not found>'
-  Highlights|G41 | <no cell with this value on Home, Start here> | 'Unranked: blocked' | '<not found>'
-  Highlights|H41 | <no cell with this value on Home, Start here> | 'Unranked: n/a' | '<not found>'
-  Highlights|J41 | <no cell with this value on Home, Start here> | 'Unranked: not wired' | '<not found>'
-  Highlights|K41 | <no cell with this value on Home, Start here> | 'Unranked: by design' | '<not found>'
-  Highlights|L41 | <no cell with this value on Home, Start here> | 'Unranked: history filling' | '<not found>'
-  Highlights|M41 | <no cell with this value on Home, Start here> | 'Unranked: interim' | '<not found>'
-  Highlights|A42 | <no cell with this value on Home, Start here> | 'A1 Infrastructure' | '<not found>'
-  Highlights|A43 | <no cell with this value on Home, Start here> | 'A2 Coordination' | '<not found>'
-  Highlights|A44 | <no cell with this value on Home, Start here> | 'A3 Revenue to holders' | '<not found>'
-  Highlights|A45 | <no cell with this value on Home, Start here> | 'A4 Permanent burn' | '<not found>'
-  Highlights|A46 | <no cell with this value on Home, Start here> | 'All archetypes' | '<not found>'
-  Highlights|A48 | <no cell with this value on Home, Start here> | 'Projects without a rank, and parked projects, with the code in the key cell and the reason its comment gives' | '<not found>'
-  Highlights|D49 | <no cell with this value on Home, Start here> | 'Code' | '<not found>'
-  Highlights|F49 | <no cell with this value on Home, Start here> | 'Reason' | '<not found>'
-  Highlights|F50 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
-  Highlights|F51 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
-  Highlights|F52 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
-  Highlights|F53 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
-  Highlights|F54 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series: the daily settlement series is held without a hole from 2026-04-01, so the 365-day sum first forms on 2027-03-31 and its…' | '<not found>'
-  Highlights|F55 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: BLOCKED, clears by 2027-01-31 (review date) — P2P source pending (Allium free programme, applied 2026-12-02, pending); Artemis stopped 2026-08-25; BigQuery dropped (R39)…' | '<not found>'
-  Highlights|F56 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
-  Highlights|F57 | <no cell with this value on Home, Start here> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
-  Highlights|F58 | <no cell with this value on Home, Start here> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
-  Highlights|F59 | <no cell with this value on Home, Start here> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
-  Highlights|F60 | <no cell with this value on Home, Start here> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
-  Highlights|F61 | <no cell with this value on Home, Start here> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
-  Highlights|F62 | <no cell with this value on Home, Start here> | "n/a — customer_revenue_usd (q0): BLOCKED — BLOCKED, clears by 2027-01-31 (review date) — customer_revenue_usd: World Mobile's revenue is not published per day — checked: DefiLlama world-mobile-token (read 2026-12-02:…" | '<not found>'
-  Highlights|F63 | <no cell with this value on Home, Start here> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
-  Highlights|F64 | <no cell with this value on Home, Start here> | "Unranked — paused since 19 Apr 2026: ARFC 'Pause AAVE Buybacks' (TokenLogic, 22 Apr 2026; Snapshot closed 1 May 2026): 'paused effective April 19, 2026'." | '<not found>'
-  Highlights|F65 | <no cell with this value on Home, Start here> | 'not executing since 1 Apr — No measured key.' | '<not found>'
-  Highlights|F66 | <no cell with this value on Home, Start here> | 'paused, no restart condition stated — No measured key.' | '<not found>'
-  Highlights|F67 | <no cell with this value on Home, Start here> | 'n/a — outflow_b_usd (q0): BLOCKED — BLOCKED — outflow (b) is not formed: drips_rewards_tokens: no rows stored' | '<not found>'
-  Highlights|F68 | <no cell with this value on Home, Start here> | 'off — No measured key.' | '<not found>'
-  Highlights|F69 | <no cell with this value on Home, Start here> | 'BLOCKED — unequal coverage: revenue to holders (holder_value_revenue_usd, q0) covers 68 days of a 90-day window; outflow b (outflow_b_usd, q0) covers 90 days of a 90-day window; outflow e (outflow_e_usd_lagm, q0) covers…' | '<not found>'
-  Highlights|F70 | <no cell with this value on Home, Start here> | "Unranked — vault revenue not reaching holders: Plume is no longer a chain business (Jake 2026-12-07; moved to A3 Jake 2026-12-08): its revenue is the Nest vaults' fees, and none of it reaches PLUME holders (no buyback,…" | '<not found>'
-  Highlights|F71 | <no cell with this value on Home, Start here> | "BLOCKED — unequal coverage: revenue to holders (holder_value_revenue_usd, q0) covers 0 days of a 90-day window — BLOCKED, clears by 2027-01-31 (review date): Pyth holder value has only the days fetch/pyth_chain.py's…" | '<not found>'
-  Highlights|F72 | <no cell with this value on Home, Start here> | "PARKED — migration: the switch to the merged AERO token is not verified on this build's date, so its figures are shown but not ranked or charted." | '<not found>'
-  Highlights|F73 | <no cell with this value on Home, Start here> | 'n/a — gross_burn_tokens (q0): no rows stored' | '<not found>'
-  Highlights|A75 | <no cell with this value on Home, Start here> | 'Confidence is shown by cell fill throughout; hover any number for its source.' | '<not found>'
+  Highlights|A1 | <no cell with this value on Home, Start here, Leaderboards> | 'Token metrics — highlights' | '<not found>'
+  Highlights|A2 | <no cell with this value on Home, Start here, Leaderboards> | 'Data as of 2026-10-13.' | '<not found>'
+  Highlights|A3 | <no cell with this value on Home, Start here, Leaderboards> | "It measures whether a token's holders are paid by the business behind it, or diluted to keep it going." | '<not found>'
+  Highlights|A4 | <no cell with this value on Home, Start here, Leaderboards> | 'Fill is confidence: GREEN verified and usable · AMBER a real number with a caveat (hover it) · RED not usable · no fill: computed here from the cells it names.' | '<not found>'
+  Highlights|A11 | <no cell with this value on Home, Start here, Leaderboards> | 'Open Comparison' | '<not found>'
+  Highlights|J11 | <no cell with this value on Home, Start here, Leaderboards> | 'Open Summary' | '<not found>'
+  Highlights|A18 | <no cell with this value on Home, Start here, Leaderboards> | 'Open Summary' | '<not found>'
+  Highlights|A26 | <no cell with this value on Home, Start here, Leaderboards> | 'Open Comparison' | '<not found>'
+  Highlights|A36 | <no cell with this value on Home, Start here, Leaderboards> | 'Caveat: 20 projects show a code instead of a number; see Comparison.' | '<not found>'
+  Highlights|A37 | <no cell with this value on Home, Start here, Leaderboards> | 'Open Comparison' | '<not found>'
+  Highlights|A39 | <no cell with this value on Home, Start here, Leaderboards> | 'Coverage' | '<not found>'
+  Highlights|A40 | <no cell with this value on Home, Start here, Leaderboards> | 'Honest coverage — counted from the Summary tab (the figures follow the data)' | '<not found>'
+  Highlights|A41 | <no cell with this value on Home, Start here, Leaderboards> | 'Archetype' | '<not found>'
+  Highlights|E41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked' | '<not found>'
+  Highlights|G41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked: blocked' | '<not found>'
+  Highlights|H41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked: n/a' | '<not found>'
+  Highlights|J41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked: not wired' | '<not found>'
+  Highlights|K41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked: by design' | '<not found>'
+  Highlights|L41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked: history filling' | '<not found>'
+  Highlights|M41 | <no cell with this value on Home, Start here, Leaderboards> | 'Unranked: interim' | '<not found>'
+  Highlights|A42 | <no cell with this value on Home, Start here, Leaderboards> | 'A1 Infrastructure' | '<not found>'
+  Highlights|A43 | <no cell with this value on Home, Start here, Leaderboards> | 'A2 Coordination' | '<not found>'
+  Highlights|A44 | <no cell with this value on Home, Start here, Leaderboards> | 'A3 Revenue to holders' | '<not found>'
+  Highlights|A45 | <no cell with this value on Home, Start here, Leaderboards> | 'A4 Permanent burn' | '<not found>'
+  Highlights|A46 | <no cell with this value on Home, Start here, Leaderboards> | 'All archetypes' | '<not found>'
+  Highlights|A48 | <no cell with this value on Home, Start here, Leaderboards> | 'Projects without a rank, and parked projects, with the code in the key cell and the reason its comment gives' | '<not found>'
+  Highlights|D49 | <no cell with this value on Home, Start here, Leaderboards> | 'Code' | '<not found>'
+  Highlights|F49 | <no cell with this value on Home, Start here, Leaderboards> | 'Reason' | '<not found>'
+  Highlights|F50 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
+  Highlights|F51 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
+  Highlights|F52 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
+  Highlights|F53 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
+  Highlights|F54 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series: the daily settlement series is held without a hole from 2026-04-01, so the 365-day sum first forms on 2027-03-31 and its…' | '<not found>'
+  Highlights|F55 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: BLOCKED, clears by 2027-01-31 (review date) — P2P source pending (Allium free programme, applied 2026-12-02, pending); Artemis stopped 2026-08-25; BigQuery dropped (R39)…' | '<not found>'
+  Highlights|F56 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
+  Highlights|F57 | <no cell with this value on Home, Start here, Leaderboards> | 'No measured settlement per token, 1-year change: no trailing-365-day settlement volume series.' | '<not found>'
+  Highlights|F58 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
+  Highlights|F59 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
+  Highlights|F60 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
+  Highlights|F61 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
+  Highlights|F62 | <no cell with this value on Home, Start here, Leaderboards> | "n/a — customer_revenue_usd (q0): BLOCKED — BLOCKED, clears by 2027-01-31 (review date) — customer_revenue_usd: World Mobile's revenue is not published per day — checked: DefiLlama world-mobile-token (read 2026-12-02:…" | '<not found>'
+  Highlights|F63 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — customer_revenue_usd (q0): no rows stored' | '<not found>'
+  Highlights|F64 | <no cell with this value on Home, Start here, Leaderboards> | "Unranked — paused since 19 Apr 2026: ARFC 'Pause AAVE Buybacks' (TokenLogic, 22 Apr 2026; Snapshot closed 1 May 2026): 'paused effective April 19, 2026'." | '<not found>'
+  Highlights|F65 | <no cell with this value on Home, Start here, Leaderboards> | 'not executing since 1 Apr — No measured key.' | '<not found>'
+  Highlights|F66 | <no cell with this value on Home, Start here, Leaderboards> | 'paused, no restart condition stated — No measured key.' | '<not found>'
+  Highlights|F67 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — outflow_b_usd (q0): BLOCKED — BLOCKED — outflow (b) is not formed: drips_rewards_tokens: no rows stored' | '<not found>'
+  Highlights|F68 | <no cell with this value on Home, Start here, Leaderboards> | 'off — No measured key.' | '<not found>'
+  Highlights|F69 | <no cell with this value on Home, Start here, Leaderboards> | 'BLOCKED — unequal coverage: revenue to holders (holder_value_revenue_usd, q0) covers 68 days of a 90-day window; outflow b (outflow_b_usd, q0) covers 90 days of a 90-day window; outflow e (outflow_e_usd_lagm, q0) covers…' | '<not found>'
+  Highlights|F70 | <no cell with this value on Home, Start here, Leaderboards> | "Unranked — vault revenue not reaching holders: Plume is no longer a chain business (Jake 2026-12-07; moved to A3 Jake 2026-12-08): its revenue is the Nest vaults' fees, and none of it reaches PLUME holders (no buyback,…" | '<not found>'
+  Highlights|F71 | <no cell with this value on Home, Start here, Leaderboards> | "BLOCKED — unequal coverage: revenue to holders (holder_value_revenue_usd, q0) covers 0 days of a 90-day window — BLOCKED, clears by 2027-01-31 (review date): Pyth holder value has only the days fetch/pyth_chain.py's…" | '<not found>'
+  Highlights|F72 | <no cell with this value on Home, Start here, Leaderboards> | "PARKED — migration: the switch to the merged AERO token is not verified on this build's date, so its figures are shown but not ranked or charted." | '<not found>'
+  Highlights|F73 | <no cell with this value on Home, Start here, Leaderboards> | 'n/a — gross_burn_tokens (q0): no rows stored' | '<not found>'
+  Highlights|A75 | <no cell with this value on Home, Start here, Leaderboards> | 'Confidence is shown by cell fill throughout; hover any number for its source.' | '<not found>'
 
 FOUND UNDER AN ALTERNATE KEY (the value is unchanged; it is not under the column's first new key): 44
   rule | old key | new key or place | old value | new value
@@ -255,49 +255,49 @@ FOUND UNDER AN ALTERNATE KEY (the value is unchanged; it is not under the column
 
 OLD HIGHLIGHTS CELLS THAT QUOTED A TABLE CELL: the quoted cell under its new key: 81
   rule | old key | new key or place | old value | new value
-  quoted | Highlights|A8 (quotes Comparison|Net holder yield|Sky) | Compare|Net holder yield|Sky (quoted at Home!B68, Home!F87) | 0.00730831762 | 0.00730831762
-  quoted | Highlights|C8 (quotes Comparison|Holder value yield|Sky) | Compare|Holder value yield|Sky (quoted at Home!D68) | 0.0236487881 | 0.0236487881
-  quoted | Highlights|E8 (quotes Comparison|Dilution, % of market cap|Sky) | Compare|Dilution, % of market cap|Sky (quoted at Home!F68) | 0.0163404705 | 0.0163404705
-  quoted | Highlights|G8 (quotes Comparison|Lock rate, % of circulating|Sky) | Compare|Lock rate, % of circulating|Sky (quoted at Home!H68) | 0.743975195 | 0.743975195
-  quoted | Highlights|J8 (quotes Summary|Protocol revenue, annualised|Uniswap) | Compare|Protocol revenue, annualised|Uniswap (quoted at Home!L68) | 122194302.0 | 122194302.0
-  quoted | Highlights|L8 (quotes Summary|Revenue growth, selected period|Uniswap) | Compare|Revenue growth, selected period|Uniswap (quoted at Home!N68) | 1.27875162 | 1.27875162
-  quoted | Highlights|N8 (quotes A4 Permanent Burn|Permanent burn yield|Uniswap) | Burns tokens (A4)|Permanent burn yield|Uniswap (quoted at Home!P68) | 0.0363047529 | 0.0363047529
-  quoted | Highlights|P8 (quotes Summary|Net supply change, % a year|Uniswap) | Compare|Net supply change, % a year|Uniswap (quoted at Home!R68) | -0.0255728757 | -0.0255728757
-  quoted | Highlights|A15 (quotes Summary|Revenue growth, selected period|Near) | Compare|Revenue growth, selected period|Near (quoted at Home!B74) | 1.40913643 | 1.40913643
-  quoted | Highlights|C15 (quotes Business|TVL change, selected period|Near) | Business|TVL change, selected period|Near (quoted at Home!D74) | 1.04240798 | 1.04240798
-  quoted | Highlights|E15 (quotes Business|Price change, selected period|Near) | Business|Price change, selected period|Near (quoted at Home!F74) | 1.5150094 | 1.5150094
-  quoted | Highlights|A22 (quotes Comparison|Project|Ethereum) | Compare|Project|Ethereum (quoted at Home!B80, Home!B89) | 'Ethereum' | 'Ethereum'
-  quoted | Highlights|F22 (quotes Comparison|Total dilution, % of float|Ethereum) | Compare|Total dilution, % of float|Ethereum (quoted at Home!F80) | 0.0136280883 | 0.0136280883
-  quoted | Highlights|J22 (quotes Comparison|Project|Plume) | Compare|Project|Plume (quoted at Home!L80, Home!L91) | 'Plume' | 'Plume'
-  quoted | Highlights|O22 (quotes Comparison|Total dilution, % of float|Plume) | Compare|Total dilution, % of float|Plume (quoted at Home!P80) | 0.372025382 | 0.372025382
-  quoted | Highlights|A23 (quotes Comparison|Project|Uniswap) | Compare|Project|Uniswap (quoted at Home!B81, Home!B90) | 'Uniswap' | 'Uniswap'
-  quoted | Highlights|F23 (quotes Comparison|Total dilution, % of float|Uniswap) | Compare|Total dilution, % of float|Uniswap (quoted at Home!F81) | 0.0334922695 | 0.0334922695
-  quoted | Highlights|J23 (quotes Comparison|Project|Aethir) | Compare|Project|Aethir (quoted at Home!L81) | 'Aethir' | 'Aethir'
-  quoted | Highlights|O23 (quotes Comparison|Total dilution, % of float|Aethir) | Compare|Total dilution, % of float|Aethir (quoted at Home!P81) | 0.285699014 | 0.285699014
-  quoted | Highlights|A24 (quotes Comparison|Project|Sky) | Compare|Project|Sky (quoted at Home!B82, Home!B87) | 'Sky' | 'Sky'
-  quoted | Highlights|F24 (quotes Comparison|Total dilution, % of float|Sky) | Compare|Total dilution, % of float|Sky (quoted at Home!F82) | 0.0858050036 | 0.0858050036
-  quoted | Highlights|J24 (quotes Comparison|Project|Hyperliquid) | Compare|Project|Hyperliquid (quoted at Home!L82, Home!L89) | 'Hyperliquid' | 'Hyperliquid'
-  quoted | Highlights|O24 (quotes Comparison|Total dilution, % of float|Hyperliquid) | Compare|Total dilution, % of float|Hyperliquid (quoted at Home!P82) | 0.271456398 | 0.271456398
-  quoted | Highlights|A30 (quotes Comparison|Project|Sky) | Compare|Project|Sky (quoted at Home!B82, Home!B87) | 'Sky' | 'Sky'
-  quoted | Highlights|F30 (quotes Comparison|Net holder yield|Sky) | Compare|Net holder yield|Sky (quoted at Home!B68, Home!F87) | 0.00730831762 | 0.00730831762
-  quoted | Highlights|J30 (quotes Comparison|Project|GEODNET) | Compare|Project|GEODNET (quoted at Home!L87) | 'GEODNET' | 'GEODNET'
-  quoted | Highlights|O30 (quotes Comparison|Net holder yield|GEODNET) | Compare|Net holder yield|GEODNET (quoted at Home!P87) | -0.0335932029 | -0.0335932029
-  quoted | Highlights|A31 (quotes Comparison|Project|Aave) | Compare|Project|Aave (quoted at Home!B88) | 'Aave' | 'Aave'
-  quoted | Highlights|F31 (quotes Comparison|Net holder yield|Aave) | Compare|Net holder yield|Aave (quoted at Home!F88) | -0.0040239472 | -0.0040239472
-  quoted | Highlights|J31 (quotes Comparison|Project|Solana) | Compare|Project|Solana (quoted at Home!L88) | 'Solana' | 'Solana'
-  quoted | Highlights|O31 (quotes Comparison|Net holder yield|Solana) | Compare|Net holder yield|Solana (quoted at Home!P88) | -0.0368883951 | -0.0368883951
-  quoted | Highlights|A32 (quotes Comparison|Project|Ethereum) | Compare|Project|Ethereum (quoted at Home!B80, Home!B89) | 'Ethereum' | 'Ethereum'
-  quoted | Highlights|F32 (quotes Comparison|Net holder yield|Ethereum) | Compare|Net holder yield|Ethereum (quoted at Home!F89) | -0.00859484049 | -0.00859484049
-  quoted | Highlights|J32 (quotes Comparison|Project|Hyperliquid) | Compare|Project|Hyperliquid (quoted at Home!L82, Home!L89) | 'Hyperliquid' | 'Hyperliquid'
-  quoted | Highlights|O32 (quotes Comparison|Net holder yield|Hyperliquid) | Compare|Net holder yield|Hyperliquid (quoted at Home!P89) | -0.0563361327 | -0.0563361327
-  quoted | Highlights|A33 (quotes Comparison|Project|Uniswap) | Compare|Project|Uniswap (quoted at Home!B81, Home!B90) | 'Uniswap' | 'Uniswap'
-  quoted | Highlights|F33 (quotes Comparison|Net holder yield|Uniswap) | Compare|Net holder yield|Uniswap (quoted at Home!F90) | -0.0155264133 | -0.0155264133
-  quoted | Highlights|J33 (quotes Comparison|Project|Chainlink) | Compare|Project|Chainlink (quoted at Home!L90) | 'Chainlink' | 'Chainlink'
-  quoted | Highlights|O33 (quotes Comparison|Net holder yield|Chainlink) | Compare|Net holder yield|Chainlink (quoted at Home!P90) | -0.114427041 | -0.114427041
-  quoted | Highlights|A34 (quotes Comparison|Project|World Mobile) | Compare|Project|World Mobile (quoted at Home!B91) | 'World Mobile' | 'World Mobile'
-  quoted | Highlights|F34 (quotes Comparison|Net holder yield|World Mobile) | Compare|Net holder yield|World Mobile (quoted at Home!F91) | -0.0284517502 | -0.0284517502
-  quoted | Highlights|J34 (quotes Comparison|Project|Plume) | Compare|Project|Plume (quoted at Home!L80, Home!L91) | 'Plume' | 'Plume'
-  quoted | Highlights|O34 (quotes Comparison|Net holder yield|Plume) | Compare|Net holder yield|Plume (quoted at Home!P91) | -0.402677869 | -0.402677869
+  quoted | Highlights|A8 (quotes Comparison|Net holder yield|Sky) | Compare|Net holder yield|Sky (quoted at Home!B70, Leaderboards!F89, Leaderboards!H111) | 0.00730831762 | 0.00730831762
+  quoted | Highlights|C8 (quotes Comparison|Holder value yield|Sky) | Compare|Holder value yield|Sky (quoted at Home!D70, Leaderboards!F111) | 0.0236487881 | 0.0236487881
+  quoted | Highlights|E8 (quotes Comparison|Dilution, % of market cap|Sky) | Compare|Dilution, % of market cap|Sky (quoted at Home!F70) | 0.0163404705 | 0.0163404705
+  quoted | Highlights|G8 (quotes Comparison|Lock rate, % of circulating|Sky) | Compare|Lock rate, % of circulating|Sky (quoted at Home!B72) | 0.743975195 | 0.743975195
+  quoted | Highlights|J8 (quotes Summary|Protocol revenue, annualised|Uniswap) | Compare|Protocol revenue, annualised|Uniswap (quoted at Home!I70) | 122194302.0 | 122194302.0
+  quoted | Highlights|L8 (quotes Summary|Revenue growth, selected period|Uniswap) | Compare|Revenue growth, selected period|Uniswap (quoted at Home!K70) | 1.27875162 | 1.27875162
+  quoted | Highlights|N8 (quotes A4 Permanent Burn|Permanent burn yield|Uniswap) | Burns tokens (A4)|Permanent burn yield|Uniswap (quoted at Home!M70) | 0.0363047529 | 0.0363047529
+  quoted | Highlights|P8 (quotes Summary|Net supply change, % a year|Uniswap) | Compare|Net supply change, % a year|Uniswap (quoted at Home!I72) | -0.0255728757 | -0.0255728757
+  quoted | Highlights|A15 (quotes Summary|Revenue growth, selected period|Near) | Compare|Revenue growth, selected period|Near (quoted at Home!P70) | 1.40913643 | 1.40913643
+  quoted | Highlights|C15 (quotes Business|TVL change, selected period|Near) | Business|TVL change, selected period|Near (quoted at Home!R70) | 1.04240798 | 1.04240798
+  quoted | Highlights|E15 (quotes Business|Price change, selected period|Near) | Business|Price change, selected period|Near (quoted at Home!T70) | 1.5150094 | 1.5150094
+  quoted | Highlights|A22 (quotes Comparison|Project|Ethereum) | Compare|Project|Ethereum (quoted at Leaderboards!B82, Leaderboards!B91) | 'Ethereum' | 'Ethereum'
+  quoted | Highlights|F22 (quotes Comparison|Total dilution, % of float|Ethereum) | Compare|Total dilution, % of float|Ethereum (quoted at Leaderboards!F82, Leaderboards!G101) | 0.0136280883 | 0.0136280883
+  quoted | Highlights|J22 (quotes Comparison|Project|Plume) | Compare|Project|Plume (quoted at Leaderboards!L82, Leaderboards!L93) | 'Plume' | 'Plume'
+  quoted | Highlights|O22 (quotes Comparison|Total dilution, % of float|Plume) | Compare|Total dilution, % of float|Plume (quoted at Leaderboards!P82, Leaderboards!G120) | 0.372025382 | 0.372025382
+  quoted | Highlights|A23 (quotes Comparison|Project|Uniswap) | Compare|Project|Uniswap (quoted at Leaderboards!B83, Leaderboards!B92) | 'Uniswap' | 'Uniswap'
+  quoted | Highlights|F23 (quotes Comparison|Total dilution, % of float|Uniswap) | Compare|Total dilution, % of float|Uniswap (quoted at Leaderboards!F83, Leaderboards!G123) | 0.0334922695 | 0.0334922695
+  quoted | Highlights|J23 (quotes Comparison|Project|Aethir) | Compare|Project|Aethir (quoted at Leaderboards!L83) | 'Aethir' | 'Aethir'
+  quoted | Highlights|O23 (quotes Comparison|Total dilution, % of float|Aethir) | Compare|Total dilution, % of float|Aethir (quoted at Leaderboards!P83, Leaderboards!G106) | 0.285699014 | 0.285699014
+  quoted | Highlights|A24 (quotes Comparison|Project|Sky) | Compare|Project|Sky (quoted at Leaderboards!B84, Leaderboards!B89) | 'Sky' | 'Sky'
+  quoted | Highlights|F24 (quotes Comparison|Total dilution, % of float|Sky) | Compare|Total dilution, % of float|Sky (quoted at Leaderboards!F84, Leaderboards!G111) | 0.0858050036 | 0.0858050036
+  quoted | Highlights|J24 (quotes Comparison|Project|Hyperliquid) | Compare|Project|Hyperliquid (quoted at Leaderboards!L84, Leaderboards!L91) | 'Hyperliquid' | 'Hyperliquid'
+  quoted | Highlights|O24 (quotes Comparison|Total dilution, % of float|Hyperliquid) | Compare|Total dilution, % of float|Hyperliquid (quoted at Leaderboards!P84, Leaderboards!G112) | 0.271456398 | 0.271456398
+  quoted | Highlights|A30 (quotes Comparison|Project|Sky) | Compare|Project|Sky (quoted at Leaderboards!B84, Leaderboards!B89) | 'Sky' | 'Sky'
+  quoted | Highlights|F30 (quotes Comparison|Net holder yield|Sky) | Compare|Net holder yield|Sky (quoted at Home!B70, Leaderboards!F89, Leaderboards!H111) | 0.00730831762 | 0.00730831762
+  quoted | Highlights|J30 (quotes Comparison|Project|GEODNET) | Compare|Project|GEODNET (quoted at Leaderboards!L89) | 'GEODNET' | 'GEODNET'
+  quoted | Highlights|O30 (quotes Comparison|Net holder yield|GEODNET) | Compare|Net holder yield|GEODNET (quoted at Leaderboards!P89, Leaderboards!H108) | -0.0335932029 | -0.0335932029
+  quoted | Highlights|A31 (quotes Comparison|Project|Aave) | Compare|Project|Aave (quoted at Leaderboards!B90) | 'Aave' | 'Aave'
+  quoted | Highlights|F31 (quotes Comparison|Net holder yield|Aave) | Compare|Net holder yield|Aave (quoted at Leaderboards!F90, Leaderboards!H113) | -0.0040239472 | -0.0040239472
+  quoted | Highlights|J31 (quotes Comparison|Project|Solana) | Compare|Project|Solana (quoted at Leaderboards!L90) | 'Solana' | 'Solana'
+  quoted | Highlights|O31 (quotes Comparison|Net holder yield|Solana) | Compare|Net holder yield|Solana (quoted at Leaderboards!P90, Leaderboards!H103) | -0.0368883951 | -0.0368883951
+  quoted | Highlights|A32 (quotes Comparison|Project|Ethereum) | Compare|Project|Ethereum (quoted at Leaderboards!B82, Leaderboards!B91) | 'Ethereum' | 'Ethereum'
+  quoted | Highlights|F32 (quotes Comparison|Net holder yield|Ethereum) | Compare|Net holder yield|Ethereum (quoted at Leaderboards!F91, Leaderboards!H101) | -0.00859484049 | -0.00859484049
+  quoted | Highlights|J32 (quotes Comparison|Project|Hyperliquid) | Compare|Project|Hyperliquid (quoted at Leaderboards!L84, Leaderboards!L91) | 'Hyperliquid' | 'Hyperliquid'
+  quoted | Highlights|O32 (quotes Comparison|Net holder yield|Hyperliquid) | Compare|Net holder yield|Hyperliquid (quoted at Leaderboards!P91, Leaderboards!H112) | -0.0563361327 | -0.0563361327
+  quoted | Highlights|A33 (quotes Comparison|Project|Uniswap) | Compare|Project|Uniswap (quoted at Leaderboards!B83, Leaderboards!B92) | 'Uniswap' | 'Uniswap'
+  quoted | Highlights|F33 (quotes Comparison|Net holder yield|Uniswap) | Compare|Net holder yield|Uniswap (quoted at Leaderboards!F92, Leaderboards!H123) | -0.0155264133 | -0.0155264133
+  quoted | Highlights|J33 (quotes Comparison|Project|Chainlink) | Compare|Project|Chainlink (quoted at Leaderboards!L92) | 'Chainlink' | 'Chainlink'
+  quoted | Highlights|O33 (quotes Comparison|Net holder yield|Chainlink) | Compare|Net holder yield|Chainlink (quoted at Leaderboards!P92, Leaderboards!H107) | -0.114427041 | -0.114427041
+  quoted | Highlights|A34 (quotes Comparison|Project|World Mobile) | Compare|Project|World Mobile (quoted at Leaderboards!B93) | 'World Mobile' | 'World Mobile'
+  quoted | Highlights|F34 (quotes Comparison|Net holder yield|World Mobile) | Compare|Net holder yield|World Mobile (quoted at Leaderboards!F93, Leaderboards!H109) | -0.0284517502 | -0.0284517502
+  quoted | Highlights|J34 (quotes Comparison|Project|Plume) | Compare|Project|Plume (quoted at Leaderboards!L82, Leaderboards!L93) | 'Plume' | 'Plume'
+  quoted | Highlights|O34 (quotes Comparison|Net holder yield|Plume) | Compare|Net holder yield|Plume (quoted at Leaderboards!P93, Leaderboards!H120) | -0.402677869 | -0.402677869
   quoted | Highlights|A50 (quotes Summary|Project|Bitcoin) | All projects|Project|Bitcoin (not quoted on a front page; it is on All projects) | 'Bitcoin' | 'Bitcoin'
   quoted | Highlights|D50 (quotes Summary|Archetype key|Bitcoin) | Compare|Category key|Bitcoin (not quoted on a front page; it is on Compare) | 'n/a' | 'n/a'
   quoted | Highlights|A51 (quotes Summary|Project|Canton) | All projects|Project|Canton (not quoted on a front page; it is on All projects) | 'Canton' | 'Canton'
@@ -339,35 +339,35 @@ OLD HIGHLIGHTS CELLS THAT QUOTED A TABLE CELL: the quoted cell under its new key
 
 OLD HIGHLIGHTS CELLS FOUND BY VALUE on a new tab (each new cell used once): 83
   rule | old key | new key or place | old value | new value
-  by value | Highlights|A6 | Home!B66 | 'Sky — Holders are paid more than they are diluted' | 'Sky — Holders are paid more than they are diluted'
-  by value | Highlights|J6 | Home!L66 | 'Uniswap — Protocol revenue has scaled and supply is shrinking' | 'Uniswap — Protocol revenue has scaled and supply is shrinking'
-  by value | Highlights|A7 | Home!B67 | 'Net holder yield' | 'Net holder yield'
-  by value | Highlights|C7 | Home!D67 | 'Holder value yield' | 'Holder value yield'
-  by value | Highlights|E7 | Home!F67 | 'Dilution, % of market cap' | 'Dilution, % of market cap'
-  by value | Highlights|G7 | Home!H67 | 'Lock rate, % of circulating' | 'Lock rate, % of circulating'
-  by value | Highlights|J7 | Home!L67 | 'Protocol revenue, annualised' | 'Protocol revenue, annualised'
-  by value | Highlights|L7 | Home!N67 | 'Revenue growth, selected period' | 'Revenue growth, selected period'
-  by value | Highlights|N7 | Home!P67 | 'Permanent burn yield' | 'Permanent burn yield'
-  by value | Highlights|P7 | Home!R67 | 'Net supply change, % a year' | 'Net supply change, % a year'
-  by value | Highlights|A9 | Home!B69 | 'Reading: Measured returns to holders exceed measured dilution; the only project in the set where that holds; most of the circulating supply is locked.' | 'Reading: Measured returns to holders exceed measured dilution; the only project in the set where that holds; most of the circulating supply is locked.'
-  by value | Highlights|J9 | Home!L69 | 'Reading: Revenue is wired to the token and the circulating supply is falling.' | 'Reading: Revenue is wired to the token and the circulating supply is falling.'
-  by value | Highlights|A10 | Home!B70 | 'Caveat: The buyback burns well below the amount emitted, and revenue growth is flat over the selected period.' | 'Caveat: The buyback burns well below the amount emitted, and revenue growth is flat over the selected period.'
-  by value | Highlights|J10 | Home!L70 | 'Caveat: Net holder yield is negative. Over the latest 30 days, revenue -29% and the burn -31% against the 30 days before.' | 'Caveat: Net holder yield is negative. Over the latest 30 days, revenue -29% and the burn -31% against the 30 days before.'
-  by value | Highlights|A13 | Home!B72 | 'Near — Fastest-growing business in the set' | 'Near — Fastest-growing business in the set'
-  by value | Highlights|A14 | Home!B73 | 'Revenue growth, selected period' | 'Revenue growth, selected period'
-  by value | Highlights|C14 | Home!D73 | 'TVL change, selected period' | 'TVL change, selected period'
-  by value | Highlights|E14 | Home!F73 | 'Price change, selected period' | 'Price change, selected period'
-  by value | Highlights|G14 | Home!H73 | 'Net holder yield' | 'Net holder yield'
-  by value | Highlights|A16 | Home!B75 | 'Reading: Revenue and TVL are growing faster than any other project over the selected period.' | 'Reading: Revenue and TVL are growing faster than any other project over the selected period.'
-  by value | Highlights|A17 | Home!B76 | 'Caveat: The price moved with it over the same window, so part of the growth is priced in.' | 'Caveat: The price moved with it over the same window, so part of the growth is priced in.'
-  by value | Highlights|A20 | Home!B78 | 'Dilution league' | 'Dilution league'
-  by value | Highlights|A21 | Home!B79 | 'Lowest: Total dilution, % of float' | 'Lowest: Total dilution, % of float'
-  by value | Highlights|J21 | Home!L79 | 'Highest: Total dilution, % of float' | 'Highest: Total dilution, % of float'
-  by value | Highlights|A25 | Home!B83 | 'Reading: The same measures that show improvement show who pays for growth with new tokens.' | 'Reading: The same measures that show improvement show who pays for growth with new tokens.'
-  by value | Highlights|A28 | Home!B85 | 'Fairness league' | 'Fairness league'
-  by value | Highlights|A29 | Home!B86 | 'Net holder yield, highest first' | 'Net holder yield, highest first'
-  by value | Highlights|J29 | Home!L86 | 'Net holder yield, continued' | 'Net holder yield, continued'
-  by value | Highlights|A35 | Home!B92 | 'Reading: Net holder yield ranks what holders receive against what dilution takes, for every project in the set that has a number.' | 'Reading: Net holder yield ranks what holders receive against what dilution takes, for every project in the set that has a number.'
+  by value | Highlights|A6 | Home!B68 | 'Sky — Holders are paid more than they are diluted' | 'Sky — Holders are paid more than they are diluted'
+  by value | Highlights|J6 | Home!I68 | 'Uniswap — Protocol revenue has scaled and supply is shrinking' | 'Uniswap — Protocol revenue has scaled and supply is shrinking'
+  by value | Highlights|A7 | Home!B69 | 'Net holder yield' | 'Net holder yield'
+  by value | Highlights|C7 | Home!D69 | 'Holder value yield' | 'Holder value yield'
+  by value | Highlights|E7 | Home!F69 | 'Dilution, % of market cap' | 'Dilution, % of market cap'
+  by value | Highlights|G7 | Home!B71 | 'Lock rate, % of circulating' | 'Lock rate, % of circulating'
+  by value | Highlights|J7 | Home!I69 | 'Protocol revenue, annualised' | 'Protocol revenue, annualised'
+  by value | Highlights|L7 | Home!K69 | 'Revenue growth, selected period' | 'Revenue growth, selected period'
+  by value | Highlights|N7 | Home!M69 | 'Permanent burn yield' | 'Permanent burn yield'
+  by value | Highlights|P7 | Home!I71 | 'Net supply change, % a year' | 'Net supply change, % a year'
+  by value | Highlights|A9 | Home!B73 | 'Reading: Measured returns to holders exceed measured dilution; the only project in the set where that holds; most of the circulating supply is locked.' | 'Reading: Measured returns to holders exceed measured dilution; the only project in the set where that holds; most of the circulating supply is locked.'
+  by value | Highlights|J9 | Home!I73 | 'Reading: Revenue is wired to the token and the circulating supply is falling.' | 'Reading: Revenue is wired to the token and the circulating supply is falling.'
+  by value | Highlights|A10 | Home!B74 | 'Caveat: The buyback burns well below the amount emitted, and revenue growth is flat over the selected period.' | 'Caveat: The buyback burns well below the amount emitted, and revenue growth is flat over the selected period.'
+  by value | Highlights|J10 | Home!I74 | 'Caveat: Net holder yield is negative. Over the latest 30 days, revenue -29% and the burn -31% against the 30 days before.' | 'Caveat: Net holder yield is negative. Over the latest 30 days, revenue -29% and the burn -31% against the 30 days before.'
+  by value | Highlights|A13 | Home!P68 | 'Near — Fastest-growing business in the set' | 'Near — Fastest-growing business in the set'
+  by value | Highlights|A14 | Home!P69 | 'Revenue growth, selected period' | 'Revenue growth, selected period'
+  by value | Highlights|C14 | Home!R69 | 'TVL change, selected period' | 'TVL change, selected period'
+  by value | Highlights|E14 | Home!T69 | 'Price change, selected period' | 'Price change, selected period'
+  by value | Highlights|G14 | Home!P71 | 'Net holder yield' | 'Net holder yield'
+  by value | Highlights|A16 | Home!P73 | 'Reading: Revenue and TVL are growing faster than any other project over the selected period.' | 'Reading: Revenue and TVL are growing faster than any other project over the selected period.'
+  by value | Highlights|A17 | Home!P74 | 'Caveat: The price moved with it over the same window, so part of the growth is priced in.' | 'Caveat: The price moved with it over the same window, so part of the growth is priced in.'
+  by value | Highlights|A20 | Leaderboards!B80 | 'Dilution league' | 'Dilution league'
+  by value | Highlights|A21 | Leaderboards!B81 | 'Lowest: Total dilution, % of float' | 'Lowest: Total dilution, % of float'
+  by value | Highlights|J21 | Leaderboards!L81 | 'Highest: Total dilution, % of float' | 'Highest: Total dilution, % of float'
+  by value | Highlights|A25 | Leaderboards!B85 | 'Reading: The same measures that show improvement show who pays for growth with new tokens.' | 'Reading: The same measures that show improvement show who pays for growth with new tokens.'
+  by value | Highlights|A28 | Leaderboards!B87 | 'Fairness league' | 'Fairness league'
+  by value | Highlights|A29 | Leaderboards!B88 | 'Net holder yield, highest first' | 'Net holder yield, highest first'
+  by value | Highlights|J29 | Leaderboards!L88 | 'Net holder yield, continued' | 'Net holder yield, continued'
+  by value | Highlights|A35 | Leaderboards!B94 | 'Reading: Net holder yield ranks what holders receive against what dilution takes, for every project in the set that has a number.' | 'Reading: Net holder yield ranks what holders receive against what dilution takes, for every project in the set that has a number.'
   by value | Highlights|C41 | Start here!B45 | 'Projects' | 'Projects'
   by value | Highlights|D41 | Start here!C45 | 'Ranked' | 'Ranked'
   by value | Highlights|F41 | Start here!E45 | 'Parked' | 'Parked'
@@ -379,7 +379,7 @@ OLD HIGHLIGHTS CELLS FOUND BY VALUE on a new tab (each new cell used once): 83
   by value | Highlights|H42 | Start here!G46 | 7.0 | 7.0
   by value | Highlights|J42 | Start here!H46 | 0.0 | 0.0
   by value | Highlights|K42 | Start here!I46 | 0.0 | 0.0
-  by value | Highlights|L42 | Home!R5 | 1.0 | 1.0
+  by value | Highlights|L42 | Home!R6 | 1.0 | 1.0
   by value | Highlights|M42 | Start here!K46 | 0.0 | 0.0
   by value | Highlights|C43 | Start here!B47 | 10.0 | 10.0
   by value | Highlights|D43 | Start here!C47 | 4.0 | 4.0
@@ -421,7 +421,7 @@ OLD HIGHLIGHTS CELLS FOUND BY VALUE on a new tab (each new cell used once): 83
   by value | Highlights|K46 | Start here!I50 | 0.0 | 0.0
   by value | Highlights|L46 | Start here!E50 | 1.0 | 1.0
   by value | Highlights|M46 | Start here!K50 | 0.0 | 0.0
-  by value | Highlights|A49 | Home!B98 | 'Project' | 'Project'
+  by value | Highlights|A49 | Home!B79 | 'Project' | 'Project'
 
 STATED IN A START HERE SENTENCE (not a cell with the same value: review these): 42
   rule | old key | new key or place | old value | new value
