@@ -11681,7 +11681,9 @@ def _payout_live(name: str) -> str:
     split = config.revenue_split(name)
     if not split:
         return ""
-    h = _daily(_LAST_GROUPS.get((name, split["holder_revenue"]["metric"])))
+    # R45i: where the holder line reads the revenue series by mechanism (Uniswap), the burn as it lands is its declared
+    # cross-check, and the monthly ratio is the burn's
+    h = _daily(_LAST_GROUPS.get((name, (split.get("holder_revenue_crosscheck") or split["holder_revenue"])["metric"])))
     rv = _daily(_LAST_GROUPS.get((name, split["revenue"]["metric"])))
     both = pd.concat([h.rename("h"), rv.rename("r")], axis=1).dropna()
     since = (config.VALUE_TIMING.get(name) or {}).get("since")
@@ -16432,6 +16434,11 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         hv = ("holder_value_fees_only_usd" if "holder_value_fees_only_usd" in config.metrics_for_project(p)
               else "holder_value_revenue_usd")
         rv = lag_matched(p, rv)          # R5.3: the holder value stops at a declared publish lag (Pendle)
+        if (p["name"] in (getattr(config, "PAYOUT_READS_S13_HOLDER", {}) or {})
+                and rv == ((config.revenue_split(p["name"]) or {}).get("revenue") or {}).get("metric")):
+            # R45i (Jake 2026-12-10, Uniswap): the net payout ratio IS the holder share, and the holder revenue line is
+            # the revenue series by mechanism — both read the S13 lines on their same covered days
+            return s13_metric(p["name"], "holder_revenue"), s13_metric(p["name"], "revenue")
         if (s13_share_metrics(p["name"])
                 and rv == ((config.revenue_split(p["name"]) or {}).get("revenue") or {}).get("metric")):
             # R13: the net payout ratio IS the holder share (PR1.U7) — the same one-basis quotient (Uniswap)

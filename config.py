@@ -60276,3 +60276,57 @@ for _q in OPEN_QUESTIONS:
 
 
 R45I_MOVES_DECLARED["plume"] = _load_r45i_moves("plume")
+
+# =====================================================================================================================
+# R45i LANE REVD — UNISWAP'S HOLDER REVENUE (Jake 2026-12-10, sixth message, item 3: "holder revenue reads
+# revenue_usd_s13d. The payout ratio follows to 1.0, because over 100% is bridge timing, not real. The burn as it lands
+# stays beside it as the cross-check."). docs/r45h_lane_rev.md section 2, docs/r45i_lane_revd.md. It replaces R13's
+# decision that kept the burn as the holder revenue line.
+#   HOLDER REVENUE = the revenue line's own series (revenue_usd, on the S13 lines' same covered days: revenue_usd_s13d).
+#   The fee switch sends every protocol fee to the burn, so the holder share is 1 by mechanism. DefiLlama books it the
+#   same way: its holdersRevenue equals its revenue on every day.
+#   THE CROSS-CHECK: the burn as it lands at 0x…dEaD (holder_value_revenue_usd) is kept as its own line,
+#   "holder_revenue_crosscheck", cut to the same covered days as before (holder_value_revenue_usd_s13d, on the Data tab
+#   where it was). The same-days cut still pairs revenue with the burn, so the revenue line keeps its days.
+#   HOLDER SHARE = holder revenue ÷ revenue = 1.0. R13's one-basis share (S13_SHARE_BASIS) is retired for Uniswap: the
+#   two lines are one series, so there is no price point to undo. Its record is kept under R45I_UNI_SHARE_BASIS_WAS.
+#   NET PAYOUT RATIO = the holder share (PR1.U7): it reads the two S13 lines (PAYOUT_READS_S13_HOLDER) and is 1.0. The
+#   gross payout ratio (credited holder value ÷ fees) and holder value yield keep the burn (HOLDER_VALUE): unchanged.
+# =====================================================================================================================
+_R45I_UNI_DECIDED = "Jake 2026-12-10 R45i uniswap"
+REVENUE_SPLIT["Uniswap"]["holder_revenue_crosscheck"] = {
+    **REVENUE_SPLIT["Uniswap"]["holder_revenue"],
+    "primary": False,
+    "route": "THE CROSS-CHECK (" + _R45I_UNI_DECIDED + "; the holder revenue line until R45i): "
+             + REVENUE_SPLIT["Uniswap"]["holder_revenue"]["route"]
+             + ". It measures the same burns as the revenue line, at their landing: an L2 release lands after its "
+               "bridge (about 7 days), so over a window it can read above revenue. That is bridge timing, not payout"}
+REVENUE_SPLIT["Uniswap"]["holder_revenue"] = {
+    "metric": "revenue_usd", "primary": False,
+    "was": REVENUE_SPLIT["Uniswap"]["holder_revenue"],
+    "route": "THE REVENUE LINE'S OWN SERIES (" + _R45I_UNI_DECIDED + "): the fee switch sends every protocol fee to "
+             "the UNI burn, so all of revenue reaches holders by mechanism. DefiLlama's holdersRevenue equals its "
+             "revenue on every day. Read on the S13 lines' same covered days. THE CROSS-CHECK BESIDE IT: the burn as it "
+             "lands at 0x…dEaD (holder_value_revenue_usd_s13d), which differs by bridge timing and the price between "
+             "release and landing"}
+REVENUE_SPLIT["Uniswap"]["holder_share"] = {
+    "was": REVENUE_SPLIT["Uniswap"]["holder_share"],
+    "route": "holder revenue ÷ revenue over the same covered days = 1.0: holder revenue is the revenue series (" +
+             _R45I_UNI_DECIDED + "). The share is 1 by mechanism: every protocol fee goes to the burn. The burn as it "
+             "lands (the cross-check) can read above revenue over a window. That is bridge timing, not a payout above "
+             "100%"}
+REVENUE_SPLIT["Uniswap"]["after_jar_handover"] = {
+    **REVENUE_SPLIT["Uniswap"]["after_jar_handover"],
+    "holder_share": {"route": "holder revenue ÷ revenue = 1.0 on any build: holder revenue reads the revenue line's "
+                              "own series (" + _R45I_UNI_DECIDED + "), whichever measuring point revenue is on"}}
+S13_SAME_DAYS["Uniswap"] = ("revenue", "holder_revenue_crosscheck")   # was ("revenue", "holder_revenue"): the same pair
+R45I_UNI_SHARE_BASIS_WAS = S13_SHARE_BASIS.pop("Uniswap")
+PAYOUT_READS_S13_HOLDER = {
+    "Uniswap": "the net payout ratio is the holder share (PR1.U7), read on the S13 lines; holder revenue is the revenue "
+               "series by mechanism (" + _R45I_UNI_DECIDED + ")"}
+PAYOUT_ABOVE_ONE["Uniswap"] = (
+    "Reads 1.0 by construction from R45i (" + _R45I_UNI_DECIDED + "): holder revenue is the revenue series, because "
+    "every protocol fee goes to the burn. Over 100% was bridge timing, not real: an L2 release lands at 0x…dEaD after "
+    "its bridge. The cross-check, the burn as it lands against revenue: {live}")
+
+R45I_MOVES_DECLARED["uniswap"] = _load_r45i_moves("uniswap")
