@@ -49227,7 +49227,12 @@ AERO_LEAF_CHAINS = {
         "arc": {"chain_id": 5042, "llama": "arc", "span": 200_000, "start_block": 26_684_462,
                 "rpc": ("https://arc.gateway.tenderly.co", "https://rpc.mainnet.arc.io")},
         # Elysium joined on 2026-11-08 (docs/r19): its first epoch with rewards is the one of 2026-11-05
-        "elysium": {"chain_id": 99901, "llama": "elysium", "span": 5_000, "start_block": 1_945_557,
+        # R45e lane F (Jake 2026-12-10, Elysium stopped at epoch 11-26): span was 5_000. Elysium's blocks are now 0.115 s
+        # (read 2026-12-10), 5.26M blocks a week, so 5,000 a call was 1,052 log calls an epoch, more than the tier's whole
+        # 540 s; every other chain needs 3 to 68. rpc.elysium.kinetiq.xyz serves a topic-only eth_getLogs of 5.3M blocks
+        # (read 2026-12-10); one 1M-block call returned the same 194 logs as ten 100k calls. The halving on a refused or
+        # capped span (fetch.aero_leaf.fee_logs) is unchanged.
+        "elysium": {"chain_id": 99901, "llama": "elysium", "span": 1_000_000, "start_block": 1_945_557,
                     "from_epoch": "2026-11-05", "rpc": ("https://rpc.elysium.kinetiq.xyz",)},
     },
     "budget_s": 540, "epochs_back": 8,
