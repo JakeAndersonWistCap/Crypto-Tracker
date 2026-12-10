@@ -1,0 +1,348 @@
+{
+ "Aave": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are paid out to holders, not burned (buyback destination: distribute), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Aerodrome": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are paid out to holders, not burned (buyback destination: distribute), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Aethir": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: no buyback programme is declared for Aethir (buyback destination: n/a), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split.fee_base_metric), else of fees; the cell names its base": [
+   {
+    "to": "not declared — Aethir: no documented share of fees burned is on file (config burn_split.share_of_fees_burned is empty). Unknown, not 0",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Share burned, of revenue or fees": [
+   {
+    "to": "not declared",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Chainlink": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are held, not burned (buyback destination: hold), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Ether.fi": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are paid out to holders, not burned (buyback destination: distribute), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Ethereum": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split.fee_base_metric), else of fees; the cell names its base": [
+   {
+    "to": "not declared — Ethereum: no documented share of fees burned is on file (config burn_split.share_of_fees_burned is empty). Unknown, not 0",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Share burned, of revenue or fees": [
+   {
+    "to": "not declared",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Fluid": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are held, not burned (buyback destination: hold), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "GEODNET": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Hyperliquid": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split.fee_base_metric), else of fees; the cell names its base": [
+   {
+    "to": "not declared — Hyperliquid: no burn split is on file (config burn_split), so no documented share of fees burned. Unknown, not 0",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Share burned, of revenue or fees": [
+   {
+    "to": "not declared",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Maple": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are held, not burned (buyback destination: hold), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Morpho": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: no buyback programme is declared for Morpho (buyback destination: n/a), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Near": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are held, not burned (buyback destination: hold), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Pendle": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are paid out to holders, not burned (buyback destination: distribute), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Plume": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: no buyback programme is declared for Plume (buyback destination: n/a), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Pyth": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are held, not burned (buyback destination: hold), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Sky": {
+  "audit|A4 Permanent Burn|Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split.fee_base_metric), else of fees; the cell names its base": [
+   {
+    "to": "not declared — Sky: no documented share of fees burned is on file (config burn_split.share_of_fees_burned is empty). Unknown, not 0",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Share burned, of revenue or fees": [
+   {
+    "to": "not declared",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Solana": {
+  "audit|A4 Permanent Burn|Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split.fee_base_metric), else of fees; the cell names its base": [
+   {
+    "to": "not declared — Solana: no documented share of fees burned is on file (config burn_split.share_of_fees_burned is empty). Unknown, not 0",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Share burned, of revenue or fees": [
+   {
+    "to": "not declared",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Uniswap": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": 1.0,
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "World Mobile": {
+  "audit|A3 Revenue Buyback|Destination split (share burned)": [
+   {
+    "to": "n/a — not applicable: the bought-back tokens are paid out to holders, not burned (buyback destination: distribute), so no share of a buyback is burned",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Share of buyback burned": [
+   {
+    "to": "by design",
+    "why": "Jake 2026-12-10 R45b 8b: an empty share never reads 0. Share of buyback burned reads 100% where the buyback destination is burn, the config split where it is split, and a grey dash with the reason otherwise. An undeclared documented share burned reads not declared (no share is declared for Hyperliquid)",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

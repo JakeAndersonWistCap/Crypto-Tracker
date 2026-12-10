@@ -75,7 +75,8 @@ CODES = {"n/a": "808080", "blocked": "C00000", "not wired": "C65911", "by design
          "not yet split": "806000",                 # PR1.S13: a project's three revenue lines before its own round
          "lumpy": "7030A0",                         # PR1B.10a: a change whose window is carried by a few days
          "not verified": "7F7F7F",                  # R17: no source can evidence the cell (config.NOT_VERIFIED) — grey
-         "history filling": "7F7F7F"}               # R20: only old history is missing, the series is read — grey
+         "history filling": "7F7F7F",               # R20: only old history is missing, the series is read — grey
+         "not declared": "808080"}                  # R45b 8b: a documented share config leaves empty — never 0
 FILL_NOT_VERIFIED = PatternFill("solid", fgColor="D9D9D9")
 NO_NEW_SUPPLY = "no new supply"            # P4-Q5a: A3's key where emissions + unlocks are a measured 0, burn above 0
 NO_NEW_SUPPLY_KEY = float("inf")           # ... which ranks it first (_rank_rows sorts the key high to low)
@@ -264,6 +265,8 @@ def code_of(text: str) -> str:
         return NO_EMISSIONS
     if t.startswith("not yet split"):
         return "not yet split"
+    if t.startswith("not declared"):                   # R45b 8b (Jake 2026-12-10): an undeclared share, never 0
+        return "not declared"
     if t.startswith("blocked") or "blocked —" in t or "cannot form" in t:
         return "blocked"
     if "not wired" in t or "unwired" in t or "route not filled" in t or "route pending" in t:

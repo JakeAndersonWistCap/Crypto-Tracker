@@ -59576,3 +59576,12 @@ def _load_r45b_moves(item: str) -> int:
 
 
 R45B_MOVES_DECLARED = {"a5": _load_r45b_moves("a5")}
+
+
+# R45b 8b (Jake 2026-12-10): "an empty share never reads 0. Show 100% where the destination is burn, the config split
+# where it is split, and a grey dash with the reason otherwise. An undeclared share reads 'not declared'. Don't declare a
+# share for Hyperliquid." Built at the source of the 0 (build_workbook._share_of_buyback_burned and
+# _documented_share_burned: the A3 and A4 cells no longer pull an empty Config cell through INDEX, which reads 0); the
+# reader shows the audit cell (the code "not declared", reader.code_of). No share is declared for anyone: Hyperliquid's
+# burn_split stays as it was. THE MOVES (one build of the dumps): 44 cells on 19 projects.
+R45B_MOVES_DECLARED["8b"] = _load_r45b_moves("8b")

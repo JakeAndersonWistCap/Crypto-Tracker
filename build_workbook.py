@@ -10442,6 +10442,59 @@ def _burn_base_flag(p: dict) -> tuple[str, str] | None:
                            f"each day's $ ÷ that day's price (PR1B.3).")
 
 
+# R45b 8b (Jake 2026-12-10): "an empty share never reads 0. Show 100% where the destination is burn, the config split
+# where it is split, and a grey dash with the reason otherwise. An undeclared share reads 'not declared'." The 0 came
+# from an EMPTY Config cell pulled through INDEX (an empty cell evaluates to 0). The Config cells stay as they are (the
+# implied-burn formulas test them with ISNUMBER); these two columns no longer pull an empty one.
+NOT_DECLARED = "not declared"
+_DEST_NOT_BURNED = {
+    "hold": "the bought-back tokens are held, not burned",
+    "distribute": "the bought-back tokens are paid out to holders, not burned",
+}
+
+
+def _is_share(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _share_of_buyback_burned(R: "Refs", r, p: dict) -> str:
+    """A3 'Destination split (share burned)': 1 where the buyback destination is burn (the Config destination cell
+    reads 'burn'), the declared split where it is split, else a by-design text with the reason — never an empty 0."""
+    dest, name = p.get("buyback_destination"), p["name"]
+    if dest == "split":
+        if _is_share(p.get("destination_split")):
+            return pull(R.C(r, "Destination split (share burned, where destination = split)"))
+        return (f'="{NOT_DECLARED} — {name}\'s buyback destination is split, and no share burned is declared '
+                f'(config destination_split is empty)"')
+    if dest == "burn":
+        return (f'=IF({R.C(r, "Buyback destination")}="burn",1,"n/a — the buyback destination on Config is not burn")')
+    why = _DEST_NOT_BURNED.get(dest) or f"no buyback programme is declared for {name}"
+    return f'="n/a — not applicable: {why} (buyback destination: {dest or "n/a"}), so no share of a buyback is burned"'
+
+
+def _share_of_buyback_burned_note(p: dict) -> str:
+    dest = p.get("buyback_destination")
+    if dest == "burn":
+        return ("SHARE OF THE BUYBACK BURNED = 100%: the buyback destination is burn (config buyback_destination), so "
+                "every bought-back token is burned. R45b 8b (Jake 2026-12-10): the share follows the destination; an "
+                "empty Config split no longer reads 0.")
+    if dest == "split":
+        return ("SHARE OF THE BUYBACK BURNED: the declared split (config destination_split), the buyback destination "
+                "being split between burning and holding.")
+    return ""
+
+
+def _documented_share_burned(R: "Refs", r, p: dict) -> str:
+    """A4 'Documented share burned (config)': the declared burn_split.share_of_fees_burned, else 'not declared' with the
+    reason — never the 0 an empty Config cell reads through INDEX."""
+    bs = p.get("burn_split") or {}
+    if _is_share(bs.get("share_of_fees_burned")):
+        return pull(R.C(r, "Share of fees burned"))
+    why = ("no documented share of fees burned is on file (config burn_split.share_of_fees_burned is empty)" if bs
+           else "no burn split is on file (config burn_split), so no documented share of fees burned")
+    return f'="{NOT_DECLARED} — {p["name"]}: {why}. Unknown, not 0"'
+
+
 IMPLIED_ACTUAL_ON = {"buyback": "'Actual buyback Q0 ($) — observed' (A3)", "burn": "'GROSS BURN Q0 (tokens)' (A4)"}
 
 
@@ -17000,7 +17053,7 @@ def write_a4(ws, R: Refs, data_by_key: dict):
         ("Burn status", lambda r, p: pull(R.C(r, "Burn status")), FMT_TEXT, "pull", False, {"status_fill": "burn_split"}),
         ("Documented share burned (config) — of protocol revenue where the burn base is declared (burn_split."
          "fee_base_metric), else of fees; the cell names its base",
-         lambda r, p: pull(R.C(r, "Share of fees burned")), FMT_PCT, "pull", False,
+         lambda r, p: _documented_share_burned(R, r, p), FMT_PCT, "pull", False,
          {"gate": "burn_split", "flag_fn": _burn_base_flag}),
         _fees_q0_col(R),
         ("Price — 90d average ($)", lambda r, p: pull(price(r)), FMT_USD4, "pull", False, {"metric": "price_usd"}),
@@ -17135,7 +17188,9 @@ def write_a3(ws, R: Refs, data_by_key: dict):
         ("Buyback status", lambda r, p: pull(R.C(r, "Buyback status")), FMT_TEXT, "pull", False, {"status_fill": "fee_split"}),
         ("Programmed? (contract-enforced vs revisable by governance)", lambda r, p: pull(R.C(r, "Programmed (contract-enforced)")), FMT_TEXT, "pull"),
         ("Buyback destination", lambda r, p: pull(R.C(r, "Buyback destination")), FMT_TEXT, "pull"),
-        ("Destination split (share burned)", lambda r, p: pull(R.C(r, "Destination split (share burned, where destination = split)")), FMT_PCT, "pull"),
+        # R45b 8b (Jake 2026-12-10): an empty share never reads 0 (was: the empty Config cell pulled through INDEX)
+        ("Destination split (share burned)", lambda r, p: _share_of_buyback_burned(R, r, p), FMT_PCT, "pull", False,
+         {"note_fn": _share_of_buyback_burned_note}),
         ("Share applied to this window (not necessarily today's)", lambda r, p: no_buy(p) or pull(share(r)), FMT_PCT, "pull", False, {"gate_window": "q0"}),
         ("Status of that window's split", lambda r, p: pull(st(r)), FMT_TEXT, "pull", False, {"gate_window": "q0"}),
         ("Current documented share (may differ from the window above)", lambda r, p: no_buy(p) or pull(R.C(r, "Share of revenue to buyback")), FMT_PCT, "pull"),
