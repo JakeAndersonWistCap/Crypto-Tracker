@@ -187,10 +187,20 @@ class LogCache:
                 self._write(self.root / f"{sid}.d{int(scanned_to)}.json.gz", {**marks, "events": events[n:]})
                 self._meta_path(sid).unlink(missing_ok=True)
             else:
-                self._write(f, {**marks, "events": events})
+                # R45g lane AEPOCH: A KILL MID-COMPACTION NEVER COUNTS AN EVENT TWICE. The new file was renamed into
+                # place first and the deltas removed after (`self._write(f, ...)` then `d.unlink()`): a run killed
+                # between the two left a file that already held the deltas' events beside the deltas themselves, and
+                # load() added them again — a fee log counted twice. Now the whole file is written to its own temp
+                # first, the deltas and marks are removed, and only then is the temp renamed into place. A kill at any
+                # point leaves either the old file without its deltas (an earlier block: that part is scanned again)
+                # or the new file. Never both.
+                tmp = unique_tmp(f)
+                with gzip.open(tmp, "wt") as fh:
+                    json.dump({**marks, "events": events}, fh, separators=(",", ":"))
+                self._meta_path(sid).unlink(missing_ok=True)
                 for d in deltas:
                     d.unlink(missing_ok=True)
-                self._meta_path(sid).unlink(missing_ok=True)
+                replace_with_retry(tmp, f)
             self._loaded[sid] = (len(events), events[-1] if events else None)
 
     def cut_back(self, sid: str, block_of) -> str:

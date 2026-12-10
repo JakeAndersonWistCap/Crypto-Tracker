@@ -43,6 +43,7 @@ legacy veAERO rebase keeps its own legacy read (emissions_tokens), which is not 
 from __future__ import annotations
 
 import logging
+import os
 import time
 
 import pandas as pd
@@ -160,6 +161,9 @@ LOG_ADDR_MAX = 10                # addresses in one eth_getLogs filter (the publ
 # the same streams the closed epoch reads, so on the day it closes only its last hours remain. Nothing is stored before
 # the epoch is complete. The budget is unchanged.
 PRESCAN_LAG_S = 3600
+# R45g lane AEPOCH: the headers of the epoch boundaries found so far (the first block of each epoch and the block
+# before it), saved beside the log scans so a later run finds a boundary without a header search
+BOUNDS_FILE = "aero-v3-epoch-blocks.json"
 MAX_PENDING_SCAN = 1000          # deposit-queue ids walked per Relay; a longer live queue is a named failure, never 0
 # THE LEGACY CONTRACTS the migration must name (config Aerodrome contracts token / ve): AERO v2 and veAERO on Base
 LEGACY_TOKEN = "0x940181a94a35a4569e4529a3cdfb74e38fd98631"
@@ -358,7 +362,18 @@ class AeroV3:
         self._chunk_cap = LOG_CHUNK_MAX
         # R10.A2: the seconds the epoch read may take (the daily tier: EPOCH_BUDGET_S; the one-off backfill: its own)
         self.epoch_budget_s = EPOCH_BUDGET_S if epoch_budget_s is None else float(epoch_budget_s)
+        # R45g lane AEPOCH: a run given a longer epoch tier (TOKEN_METRICS_BUDGET_AERO_V3_EPOCH, the dispatcher's own
+        # per-tier override, fetch._budget) stops itself the same 40 s before that budget instead of at 200 s, so one
+        # long run can finish an epoch. Unset, nothing changes: 240 s tier, 200 s self-stop.
+        env = os.environ.get("TOKEN_METRICS_BUDGET_AERO_V3_EPOCH", "").strip()
+        if epoch_budget_s is None and part == "epoch" and env:
+            try:
+                self.epoch_budget_s = max(EPOCH_BUDGET_S, float(env) - (240 - EPOCH_BUDGET_S))
+            except ValueError:
+                pass
         self._refused: dict = {}             # (method, host) -> requests it refused that another endpoint served
+        self._born: dict = {}                # manager -> the block its VotingRewardsCreated log is in
+        self._bounds_loaded = False
 
     # ---------------------------------------------------------------- transport
     def rpc(self, method: str, params: list):
@@ -929,18 +944,79 @@ class AeroV3:
         lo, hi = 0, self._head
         if self._block_ts(hi) < ts:
             raise RuntimeError(f"timestamp {ts} is after the head block {hi:,} ({self._block_ts(hi)})")
+        below = None                                     # (block, timestamp) of the highest header read before ts
         for b, t in self._ts.items():
             if t < ts and b + 1 > lo:
-                lo = b + 1
+                lo, below = b + 1, (b, t)
             elif t >= ts and b < hi:
                 hi = b
+        # R45g lane AEPOCH: THE PROBE IS INTERPOLATED between the two nearest headers' timestamps. After a probe that
+        # did not halve the range the next probe halves it, and after three such probes it only halves. It was a pure
+        # halving: about 24 header reads a boundary, three or four boundaries a run, so 70 to 100 header reads every
+        # run before the first log request. Near a header already read (the saved epoch boundaries) it now takes 0 to
+        # 3 reads. Still a search on the TIMESTAMPS read from the headers, never a block time, and the answer is the
+        # same first block at or after ts.
+        slow, bad = 0, 0
         while lo < hi:
-            mid = (lo + hi) // 2
+            if below is not None and not slow and bad < 3 and self._ts.get(hi, ts) > below[1]:
+                t_hi = self._ts.get(hi, ts)
+                mid = below[0] + int((ts - below[1]) * (hi - below[0]) / (t_hi - below[1]))
+                mid = min(max(mid, lo), hi - 1)
+            else:
+                mid = (lo + hi) // 2
+            before = hi - lo
             if self._block_ts(mid) >= ts:
                 hi = mid
             else:
-                lo = mid + 1
+                lo, below = mid + 1, (mid, self._ts[mid])
+            slow = (hi - lo) * 2 > before and not slow       # a probe that did not halve the range: halve next
+            bad += slow
         return lo
+
+    def _bounds_saved(self) -> bool:
+        """Whether boundary headers are kept between runs: on the live endpoints, or with a cache handed in. A fake
+        chain without its own cache never writes into the shared log cache."""
+        return self._rpc is None or self._cache is not None
+
+    def _load_bounds(self) -> None:
+        if self._bounds_loaded or not self._bounds_saved():
+            return
+        self._bounds_loaded = True
+        try:
+            import json  # noqa: PLC0415
+            saved = json.loads((self.cache.root / BOUNDS_FILE).read_text(encoding="utf-8")).get("headers") or {}
+        except (OSError, ValueError, AttributeError):
+            return                                        # no file or an unreadable one: the search reads headers
+        for b, t in saved.items():
+            self._ts.setdefault(int(b), int(t))
+
+    def _boundary(self, ts: int) -> int:
+        """R45g lane AEPOCH: _block_at for an epoch boundary. Once the boundary is more than PRESCAN_LAG_S in the past,
+        its two headers (the first block at or after ts and the block before it) are saved in BOUNDS_FILE, written to
+        a temp file and renamed into place. The next run starts with both headers known, so the search reads none."""
+        self._load_bounds()
+        b = self._block_at(ts)
+        now = self.now or int(time.time())
+        if self._bounds_saved() and ts <= now - PRESCAN_LAG_S and b in self._ts and b - 1 in self._ts:
+            import json  # noqa: PLC0415
+            from .logcache import atomic_write_text, file_lock  # noqa: PLC0415
+            f = self.cache.root / BOUNDS_FILE
+            with file_lock(f):
+                try:
+                    saved = json.loads(f.read_text(encoding="utf-8")).get("headers") or {}
+                except (OSError, ValueError, AttributeError):
+                    saved = {}
+                if saved.get(str(b)) != self._ts[b] or saved.get(str(b - 1)) != self._ts[b - 1]:
+                    saved.update({str(b - 1): self._ts[b - 1], str(b): self._ts[b]})
+                    atomic_write_text(f, json.dumps({"chain": "base", "headers": saved}, sort_keys=True))
+        return b
+
+    def _lower_bound(self, deploy: int) -> None:
+        """The deploy block's header bounds every boundary search from below (R42 lane GA). A saved boundary header
+        after the deploy block bounds it as well, so the deploy header is read only on a run that has none."""
+        self._load_bounds()
+        if not any(b >= deploy for b in self._ts):
+            self._block_ts(deploy)
 
     # ---------------------------------------------------------------- logs, cached
     def _spent(self) -> bool:
@@ -959,20 +1035,29 @@ class AeroV3:
             # group starts. The budget line named only that position ("block X of Y"): a later run, further on, stood
             # in a later group at a lower block and read as a scan gone backwards (Jake's run_log 2026-11-26 06:21,
             # 12-03 18:21). The line now names the group and the share of the epoch's whole scan that is saved.
+            # R45g lane AEPOCH (Jake's run_log 2026-12-10 15:03: "group 12 at block 67,428,121 of 68,352,121 ... each
+            # group restarts at block 65,328,122"). Each group is its own saved stream, keyed by its addresses and the
+            # first block of the range, and each continues from the block it saved (`b = done + 1` below): a complete
+            # group asks for nothing more up to `hi`, and later only for the blocks after its saved one. The old line
+            # said "restarts", which read as lost progress. It now names each group's saved block.
             out, groups = [], [list(address[i:i + LOG_ADDR_MAX]) for i in range(0, len(address), LOG_ADDR_MAX)]
             for gi, grp in enumerate(groups):
                 try:
+                    self._seed_grown_group(grp, topics, lo)
                     out += self._logs(grp, topics, lo, hi)
                 except EpochBudgetSpent as e:
                     at = lo - 1 if e.at is None else e.at
                     span = hi - lo + 1
                     done = (gi * span + max(0, at - lo + 1)) / (len(groups) * span)
+                    rest = (f"; groups {gi + 2}-{len(groups)} not started" if gi + 2 < len(groups)
+                            else f"; group {len(groups)} not started" if gi + 2 == len(groups) else "")
                     raise EpochBudgetSpent(
                         f"the epoch tier's {self.epoch_budget_s:.0f}s were spent with the log scan of Base blocks "
-                        f"{lo:,}-{hi:,} in manager group {gi + 1} of {len(groups)} (groups 1-{gi} complete; group "
-                        f"{gi + 1} at block {at:,} of {hi:,}): {done:.1%} of the scan is saved — each group restarts "
-                        f"at block {lo:,}, so a lower block in a later group is progress; the scan is saved and the "
-                        f"next run continues from there", at=e.at) from None
+                        f"{lo:,}-{hi:,} in manager group {gi + 1} of {len(groups)} ("
+                        + (f"groups 1-{gi} complete to block {hi:,}; " if gi else "")
+                        + f"group {gi + 1} saved to block {at:,}{rest}): {done:.1%} of the scan is saved. Each group "
+                        f"continues from its own saved block on the next run; a complete group is not scanned again",
+                        at=e.at) from None
             return sorted(out, key=lambda lg: (lg["blockNumber"], lg.get("logIndex", 0)))
         sid = stream_id(*(stream or ("base", address if isinstance(address, str) else ",".join(address), topics, lo)))
         cached = self.cache.load(sid)
@@ -1000,12 +1085,38 @@ class AeroV3:
             b = e + 1
             calls += 1
             self._chunk = min(self._chunk * 2, self._chunk_cap)
-            if calls % 25 == 0:
-                self.cache.save(sid, events, b - 1, b - 1)
+            # R45g lane AEPOCH: saved after EVERY request (was every 25th), written to a temp file and renamed, so a
+            # run killed past the tier's budget loses at most the request in flight
+            self.cache.save(sid, events, b - 1, b - 1)
         if calls or done is None:
             # nothing to reconcile these events against (no balance they must sum to), so what is scanned is "proven"
             self.cache.save(sid, events, max(hi, int(done or 0)), max(hi, int(done or 0)))
         return [lg for lg in events if lo <= lg["blockNumber"] <= hi]
+
+    def _note_born(self, made: list) -> None:
+        """Each manager's creation block, from the factory's VotingRewardsCreated logs (the first one seen)."""
+        for lg in sorted(made, key=lambda x: x["blockNumber"]):
+            self._born.setdefault("0x" + lg["topics"][2][-40:], lg["blockNumber"])
+
+    def _seed_grown_group(self, grp: list, topics: list, lo: int) -> None:
+        """R45g lane AEPOCH: THE LAST GROUP KEEPS ITS SCAN WHEN A MANAGER JOINS IT. Groups are cut in creation order
+        (R45e lane F), so a manager created later only joins the last group, and its new address list is a new stream
+        that started again from `lo`. A group with no saved scan now takes over the scan of its longest saved prefix
+        (the same managers without the newest, the same first block) when every manager it adds was created after the
+        block that scan reached: such a manager has no log in the blocks scanned, so the events are the same. Only the
+        blocks after that scan are then asked for."""
+        from .logcache import stream_id  # noqa: PLC0415
+        sid = stream_id("base", ",".join(grp), topics, lo)
+        if self.cache.load(sid)["scanned_to"] is not None:
+            return
+        for j in range(len(grp) - 1, 0, -1):
+            prior = self.cache.load(stream_id("base", ",".join(grp[:j]), topics, lo))
+            if prior["scanned_to"] is None:
+                continue
+            born = [self._born.get(m) for m in grp[j:]]
+            if all(b is not None and b > int(prior["scanned_to"]) for b in born):
+                self.cache.save(sid, list(prior["events"]), int(prior["scanned_to"]), int(prior["scanned_to"]))
+            return
 
     # ---------------------------------------------------------------- the voter epochs
     def _stored_epochs(self, name: str) -> set:
@@ -1064,16 +1175,17 @@ class AeroV3:
         # endpoint was dropped for eth_getBlockByNumber for the whole run (R10.A2) and every boundary header went to
         # mainnet.base.org alone, whose HTTP 429 failed the epoch ("voter epoch: mainnet.base.org: gave up after 5
         # attempts"). The same headers, the same search, a known lower bound.
-        self._block_ts(deploy)
-        newest_end = self._block_at(due[0][1]) - 1
+        self._lower_bound(deploy)
+        newest_end = self._boundary(due[0][1]) - 1
         made = self._logs(factory, [created], deploy, newest_end, stream=("base", factory, [created], deploy))
+        self._note_born(made)
         mgrs = sorted({"0x" + lg["topics"][2][-40:] for lg in made})
         price_refused = None
         for k, (start, end) in enumerate(due):
             if self._spent():
                 raise EpochBudgetSpent(f"the epoch tier's {self.epoch_budget_s:.0f}s were spent before the epoch of "
                                        f"{pd.Timestamp(start, unit='s').date()}; the next run reads it")
-            b0, b1 = self._block_at(start), self._block_at(end) - 1
+            b0, b1 = self._boundary(start), self._boundary(end) - 1
             # R42c (lane AE): THE FEE SCAN OF AN EPOCH ASKS FOR THE MANAGERS THAT EXISTED BY ITS LAST BLOCK. Its log
             # streams are keyed by their address groups (10 managers each, sorted), and the groups were cut from EVERY
             # manager created up to the NEWEST due epoch: once a week passed with an epoch unfinished, the new week's
@@ -1159,11 +1271,12 @@ class AeroV3:
             return                                        # under an hour of the epoch has passed
         when = pd.Timestamp(start, unit="s").date()
         try:
-            self._block_ts(deploy)
-            b0, hi = self._block_at(start), self._block_at(hi_ts) - 1
+            self._lower_bound(deploy)
+            b0, hi = self._boundary(start), self._block_at(hi_ts) - 1
             if hi < b0:
                 return
             made = self._logs(factory, [created], deploy, hi, stream=("base", factory, [created], deploy))
+            self._note_born(made)
             emgrs = creation_order(made, hi)
             if emgrs:
                 self._logs(emgrs, [topic0("NotifyFeesAmount")], b0, hi)
