@@ -96,6 +96,7 @@ from .near_bigquery import NearBigQuery
 from .plume_staking import PlumeStaking
 from .origintrail import OriginTrailChain
 from .plume_claims import PlumeClaims
+from .nest_history import NestVaultFees
 from .scrape import Scrape, entry_ready, load_registry
 from .validate import (REASON_CHANGE, check_cross_checks, check_impossible_relations,
                        check_flat_series, check_level_breaks, check_reference_values, check_watched_wallet,
@@ -182,6 +183,9 @@ TIER_ORDER = [
     ("origintrail_chain", 2, lambda ctx: OriginTrailChain()),
     # G18-2: Plume's airdrop claims by campaign id over rpc.plume.org (never explorer.plume.org, plume_staking's host)
     ("plume_claims", 2, lambda ctx: PlumeClaims()),
+    # R45f (Jake 2026-12-10, item 2): the fees Plume's Nest vaults charge, per UTC day, from Plume's own vault API
+    # (api.nest.credit /v1/vaults/fees, keyless, robots checked); one GET answers the whole history (fetch/nest_history.py)
+    ("nest_fees", 1, lambda ctx: NestVaultFees()),
     # Plume's settlement volume rebuilt by Artemis's method — P2P transfers from Blockscout (2026-10-01).
     ("plume_settlement", 1, lambda ctx: PlumeSettlement()),
     # Ethereum's execution reward with MEV: relay-delivered value + non-relay priority fees (2026-10-02).
@@ -2303,6 +2307,8 @@ TIER_BUDGET_S = {
     "aero_v3": 240,
     "aero_v3_epoch": 240,              # R8 item 2: stops itself at 200 s (fetch.aero_v3.EPOCH_BUDGET_S), scan saved
     "scrape": 240, "dune": 420, "ultrasound": 60, "plume_staking": 180, "plume_claims": 180, "blockscout_stats": 90,
+    # R45f: one keyless GET of api.nest.credit/v1/vaults/fees (~100 KB), the robots read first
+    "nest_fees": 60,
     # R40: OriginTrail's 30-day window keyless, Base and Gnosis side by side — measured 165-236 s on 2026-12-02 (the slow
     # runs waiting out publicnode 429s); 240 s left no margin (was 240; the window it read was ~4 days on Base).
     # R41: 360 s CONFIRMED by Jake 2026-12-02 (decision 5) — his live run that day took 302 s (per his R41 prompt)
