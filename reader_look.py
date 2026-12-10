@@ -721,6 +721,53 @@ def _review_notes(ws, flagged: dict, ctx, out: dict) -> None:
         REVIEW_HITS.append((ws.title, coord, proj, sorted(series), why))
 
 
+# ============================================================================================ small percentages
+# R45d (Jake 2026-12-10): "Small numbers: a percentage under 1% shows two decimals (Ethereum's holder value yield reads
+# 0.0%)." A number format cannot do it in both Excel and LibreOffice: a conditioned section drops the minus sign of a
+# small negative in LibreOffice. So each percentage cell keeps its format, and one conditional format per run of cells
+# gives a value under 1% either way, and not 0, the same format with two decimals. The value is unchanged.
+_PCT_ONE = "0.0%"
+_SMALL_ID = 950                                            # dxf number format ids, clear of the workbook's own
+
+
+def _small_percent(wb) -> int:
+    from openpyxl.formatting.rule import Rule              # noqa: PLC0415
+    from openpyxl.styles.differential import DifferentialStyle  # noqa: PLC0415
+    from openpyxl.styles.numbers import NumberFormat       # noqa: PLC0415
+    ids: dict = {}
+    n = 0
+    for ws in wb.worksheets:
+        if ws.sheet_state != "visible":
+            continue
+        runs: dict = {}
+        for cell in ws._cells.values():
+            fmt = cell.number_format or ""
+            if _PCT_ONE not in fmt or "[" in fmt or " pp" in fmt or cell.value is None:
+                continue
+            if isinstance(cell.value, str) and not cell.value.startswith("="):
+                continue
+            runs.setdefault((cell.column, fmt), []).append(cell.row)
+        for (col, fmt), rows in runs.items():
+            small = fmt.replace(_PCT_ONE, "0.00%")
+            if small not in ids:
+                ids[small] = _SMALL_ID + len(ids)
+            rows.sort()
+            start = prev = rows[0]
+            for r in rows[1:] + [None]:
+                if r is not None and r == prev + 1:
+                    prev = r
+                    continue
+                first = f"{get_column_letter(col)}{start}"
+                rng = first if start == prev else f"{first}:{get_column_letter(col)}{prev}"
+                dxf = DifferentialStyle(numFmt=NumberFormat(numFmtId=ids[small], formatCode=small))
+                ws.conditional_formatting.add(rng, Rule(type="expression", dxf=dxf, formula=[
+                    f"AND(ISNUMBER({first}),ABS({first})<0.01,{first}<>0)"]))
+                n += 1
+                if r is not None:
+                    start = prev = r
+    return n
+
+
 # ============================================================================================ the pass
 def apply_look(wb, ctx=None) -> dict:
     """Finish the reader workbook in place; returns what it did. `ctx` (the reader build's Ctx) is optional."""
@@ -751,6 +798,7 @@ def apply_look(wb, ctx=None) -> dict:
             _dark_chart(ch)
             out["charts"] += 1
     _write_as_built(wb, out.pop("as_built", {}), out)
+    out["small_percent_ranges"] = _small_percent(wb)
     # tab order: the listed tabs, any other visible tab, then the hidden ones (as they were)
     by = {ws.title: ws for ws in wb._sheets}
     listed = [by[n] for n in TAB_ORDER if n in by]

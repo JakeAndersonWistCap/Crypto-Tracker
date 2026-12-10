@@ -578,3 +578,32 @@ def review_why(rows: list) -> str:
     if not parts:
         return "flagged to the Review Queue; the reason is on the audit file's Review Queue tab"
     return "; ".join(parts)
+
+
+# ---- 7. R45d (Jake 2026-12-10): "Small numbers: a percentage under 1% shows two decimals" -------------------------
+def pct(v, signed: bool = False) -> str:
+    """reader_theme.pct with Jake's small-number rule: a percentage under 1% either way, and not 0, shows two
+    decimals (0.03%, not 0.0%). '' for None. The cells follow the same rule through a conditional number format
+    (reader_look._small_percent)."""
+    if v is None:
+        return ""
+    x = float(v) * 100
+    places = 2 if 0 < abs(x) < 1 else 1
+    return f"{x:+.{places}f}%" if signed else f"{x:.{places}f}%"
+
+
+# ---- 8. R45d (Jake 2026-12-10): "Ethereum's project notes: rewrite the three notes in plain English." -------------
+# The Definition column of the Project notes tab, by (project, the column's header). Where a column is listed here the
+# tab shows these words, then the tab it was moved from. Every other column keeps the first sentence of its build
+# definition (reader._short_definition). The hover on the column's name keeps the full build definition.
+NOTE_DEFINITIONS = {
+    ("Ethereum", "Consensus part of yield"):
+        "Consensus part of yield: the part of a staker's yield that the protocol pays as new ETH for validating. It is "
+        "paid on the beacon chain.",
+    ("Ethereum", "Execution part of yield"):
+        "Execution part of yield: the part of a staker's yield that users pay, as priority fees and MEV, to the "
+        "validator that proposes their block.",
+    ("Ethereum", "Issuance ÷ protocol maximum"):
+        "Issuance ÷ protocol maximum: how close staking rewards are to the most the protocol allows. Below 1 means "
+        "some validators missed duties.",
+}

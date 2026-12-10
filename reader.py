@@ -4100,7 +4100,11 @@ def _write_project_notes(ws, ctx: Ctx) -> Sheet:
                 v.comment = _comment(f"{header} for {name}: no row for {name} on {', '.join(e['tab'] for e in es)}, "
                                      "so the column holds no cell for it.")
                 sh.codes += 1
-            d = ws.cell(r, 3, _short_definition(col, list(dict.fromkeys(e["tab"] for e in es))))
+            tabs_from = list(dict.fromkeys(e["tab"] for e in es))
+            import reader_words                            # noqa: PLC0415
+            plain_def = reader_words.NOTE_DEFINITIONS.get((name, header))     # R45d: the definition in plain words
+            d = ws.cell(r, 3, f"{plain_def} Moved from {' and '.join(tabs_from)}." if plain_def
+                        else _short_definition(col, tabs_from))
             d.font, d.number_format = F_BODY, TEXT_FMT
             d.alignment = Alignment(wrap_text=True, vertical="top")
             for e in es:
