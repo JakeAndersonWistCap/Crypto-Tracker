@@ -60161,3 +60161,54 @@ def _wire_r45g_cg_reread() -> tuple:
 
 
 R45G_CG_WIRED = _wire_r45g_cg_reread()
+
+
+# =====================================================================================================================
+# R45i LANE DILD, ITEM 5 (Jake 2026-12-10): HYPERLIQUID'S TEAM RELEASE IS MEASURED AT PAYOUT. docs/r45i_lane_dild.md.
+# Self-contained. Jake: "Payout is the measuring point, declared as my rule with today's date: a team token counts as
+# released when it leaves the team wallet. Tokens held there, staked or not, stay out. Change only the note on the
+# outflow-basis cell." No value moves: (e) already reads the team wallet's falls (UNLOCK_STOCKS, R7.C1). The rule
+# replaces the reading "not yet paid out = not yet vested" (HYPERLIQUID_CIRC_R7["team_schedule"], DERIVED), and it
+# narrows R7.C1's and R22's vesting wording for this wallet: the chain carries no vesting state and no primary schedule
+# is published (docs/r45h_lane_dil.md section 1).
+# "On Hyperliquid's project page, show what the team wallet still holds (238.5M HYPE) as a share of circulating,
+# labelled as tokens the team could still release": TEAM_WALLET_RELEASABLE names the stored series that is the wallet's
+# holding, read from the build's own data, never typed. reader_project shows it for a project declared here, and a dash
+# for every other project.
+# =====================================================================================================================
+R45I_HL_DECIDED = "Jake 2026-12-10 (R45i item 5)"
+R45I_HL_RULE = ("a team token counts as released when it leaves the team wallet. Tokens held there, staked or not, "
+                "stay out.")
+OUTFLOW_BASIS_NOTE = dict(globals().get("OUTFLOW_BASIS_NOTE") or {})
+OUTFLOW_BASIS_NOTE["Hyperliquid"] = (
+    "MEASURING POINT OF THE TEAM'S RELEASES (" + R45I_HL_DECIDED + "): payout. In Jake's words: \"" + R45I_HL_RULE +
+    "\" So (e) counts the falls of the team wallet 0x43e9abea… (team_wallet_tokens) and of the Foundation's and Grants' "
+    "spot HYPE (excluded_wallets_spot_tokens). Vested HYPE still in the team wallet is not counted until it leaves. The "
+    "chain carries no vesting state, and no primary source publishes the core contributors' schedule.")
+HYPERLIQUID_CIRC_R7["team_schedule"] += (
+    " R45i (" + R45I_HL_DECIDED + "): payout is the declared measuring point: \"" + R45I_HL_RULE + "\"")
+TEAM_WALLET_RELEASABLE = dict(globals().get("TEAM_WALLET_RELEASABLE") or {})
+TEAM_WALLET_RELEASABLE["Hyperliquid"] = {
+    "metric": "team_wallet_tokens", "wallet": "0x43e9abea1910387c4292bca4b94de81462f8a251",
+    "decided": R45I_HL_DECIDED,
+    "why": "the team wallet's HYPE, staked or not, is out of circulating until it leaves the wallet (payout)"}
+
+
+def _load_r45i_moves(item: str) -> int:
+    """R45i lane DILD: declare the frozen cells item `item` moves (tests/fixtures/frozen_moves_r45i_<item>.json, each
+    {project: {cell key: [{"to", "why", "date"}]}}, reason "Jake 2026-12-10 R45i <item>"). 0 while the file is absent."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45i_{item}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45I_MOVES_DECLARED = {"hyperliquid": _load_r45i_moves("hyperliquid")}

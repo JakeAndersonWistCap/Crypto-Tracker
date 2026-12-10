@@ -16138,7 +16138,9 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
                             ("PENDING — " + (config.OUTFLOW_CATEGORIES.get(p["name"]) or {})["pending"])
                             if (config.OUTFLOW_CATEGORIES.get(p["name"]) or {}).get("pending") else ""] if x)
                         or ("no outflow category assigned" if p["name"] == "GEODNET"
-                            else "no outflow category assigned"), FMT_TEXT, "text"))
+                            else "no outflow category assigned"), FMT_TEXT, "text", False,
+                        # R45i item 5 (Jake 2026-12-10): a declared measuring point, on the cell's note only
+                        {"note_fn": lambda p: (getattr(config, "OUTFLOW_BASIS_NOTE", {}) or {}).get(p["name"], "")}))
 
     def subsidy(cats):
         def build(r, p):
