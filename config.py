@@ -59585,3 +59585,12 @@ R45B_MOVES_DECLARED = {"a5": _load_r45b_moves("a5")}
 # reader shows the audit cell (the code "not declared", reader.code_of). No share is declared for anyone: Hyperliquid's
 # burn_split stays as it was. THE MOVES (one build of the dumps): 44 cells on 19 projects.
 R45B_MOVES_DECLARED["8b"] = _load_r45b_moves("8b")
+
+
+# R45b 8c (Jake 2026-12-10): "apply the lumpy rule inside the 30-day revenue change". reader._thirty_day_change tests
+# config.LUMPY_SHARE (build_workbook._lumpy_of, on the Data tab's 'now' and 'm1' windows) for the revenue column, the same
+# test the other growth columns use: a window carried by two days or fewer reads "lumpy", the change it would read on
+# hover. THE MOVES (one build of the dumps): Pyth's cell (99.8% of its latest 30 days on 2026-10-05). Aethir's cell reads
+# n/a on the dumps (its prior window holds 20 of 30 days), so it does not move here; on a store with the full window the
+# same rule judges it.
+R45B_MOVES_DECLARED["8c"] = _load_r45b_moves("8c")

@@ -1074,7 +1074,8 @@ _DATA_NOW_DAYS, _DATA_M1_DAYS = "Now: days of the 30 the series covered", "Prior
 _DATA_LAG = "Q0: days after the last row (read lag; not covered, not annualised over)"
 
 
-def _thirty_day_change(sh: Sheet, ctx, row: int, col: Col, p: dict, metric: str, label: str) -> None:
+def _thirty_day_change(sh: Sheet, ctx, row: int, col: Col, p: dict, metric: str, label: str,
+                       lumpy: bool = False) -> None:
     """PR1.U1: a flow's latest 30 days against the 30 before, from the audit Data row. PR1.S1: each window is a rate over
     the days it covered (numerator and denominator over the same kind of days); the latest window may lack only the read
     lag (the days after the last row, the same for both windows' end), never a hole."""
@@ -1089,6 +1090,17 @@ def _thirty_day_change(sh: Sheet, ctx, row: int, col: Col, p: dict, metric: str,
         put_code(sh, row, col, "n/a", f"No complete pair of 30-day windows for {key}: latest {now!r} over {dn!r} of 30 "
                  f"days ({lag!r} day(s) of read lag allowed), prior {m1!r} over {dm!r} of 30 days (a missing day is "
                  f"never 0).\n\nWorking: audit file, Data {key}.")
+        return
+    # R45b 8c (Jake 2026-12-10: "apply the lumpy rule inside the 30-day revenue change"): config.LUMPY_SHARE, the same
+    # test the other growth columns use (build_workbook._lumpy_of on the Data tab's own 'now' and 'm1' windows). A pair
+    # of windows either of which is carried by a few days reads "lumpy", the change it would read in the note.
+    bw = getattr(ctx, "bw", None)
+    lum = bw._lumpy_of(name, [metric], ("now", "m1")) if lumpy and bw is not None else None
+    if lum:
+        would = (float(now) / float(dn)) / (float(m1) / float(dm)) - 1
+        put_code(sh, row, col, "lumpy", f"{lum[1]}\n\nThe latest 30 days against the prior 30, per covered day, would "
+                 f"read {would:+.1%} ({now:,.0f} over {dn:,.0f} days against {m1:,.0f} over {dm:,.0f} days).\n\n"
+                 f"Working: audit file, Data {key}.")
         return
     rn, rp = data.put(name, f"{label}30|now", float(now)), data.put(name, f"{label}30|prior", float(m1))
     cn, cp = data.put(name, f"{label}30|now_days", float(dn)), data.put(name, f"{label}30|prior_days", float(dm))
@@ -3844,7 +3856,7 @@ def _write_business(sh: Sheet, ctx: Ctx) -> None:
             s = A.cell(CP_TAB, head, name)                # PR1.S13: the third line and the holder share, from CP
             cell = put_src(sh, data, row, C[k], p, s)
             ctx.record(s, BUSINESS, cell, name)
-        _thirty_day_change(sh, ctx, row, C["rev30"], p, _revenue_metric(config, name), "revenue")
+        _thirty_day_change(sh, ctx, row, C["rev30"], p, _revenue_metric(config, name), "revenue", lumpy=True)
         bm = config.a1_burn_metric(name)
         if bm in config.metrics_for_project(p):
             _thirty_day_change(sh, ctx, row, C["burn30"], p, bm, "burn")
