@@ -23229,7 +23229,10 @@ def test_near_second_pass_signers_types_verdict_and_reauth_fails_gracefully(tmp_
     assert "Reauthentication is needed" in msg and "gcloud auth application-default login" in msg
     assert "Seen on 1 day(s) (first time)" in msg
     assert json.loads((tmp_path / "nb.json").read_text())["reauth"]["count"] == 1
-    assert nbq.is_reauth(Exception("invalid_grant: Bad Request")) and not nbq.is_reauth(Exception("timeout"))
+    # R45c (Jake 2026-12-10): only an expired or revoked invalid_grant is an expired login.
+    # Was: assert nbq.is_reauth(Exception("invalid_grant: Bad Request")) (any invalid_grant counted).
+    assert nbq.is_reauth(Exception("invalid_grant: Token has been expired or revoked."))
+    assert not nbq.is_reauth(Exception("invalid_grant: Bad Request")) and not nbq.is_reauth(Exception("timeout"))
     # QUOTA PROJECT: ADC without one -> the one-line reminder, every time
     ga, gae = types.ModuleType("google.auth"), types.ModuleType("google.auth.exceptions")
     gae.DefaultCredentialsError = type("DefaultCredentialsError", (Exception,), {})

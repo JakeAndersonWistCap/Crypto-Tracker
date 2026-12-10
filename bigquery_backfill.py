@@ -181,7 +181,8 @@ def billing_check(project: str) -> tuple:
     except ImportError:
         return None, "neither google-cloud-billing nor google-auth[requests] is installed (pip install google-cloud-billing)"
     try:
-        creds, _p = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-billing.readonly"])
+        from fetch.near_bigquery import ADC_SCOPES   # noqa: PLC0415 — cloud-platform: a user login is not granted cloud-billing.readonly (Jake 2026-12-10)
+        creds, _p = google.auth.default(scopes=ADC_SCOPES)
         r = AuthorizedSession(creds).get(f"https://cloudbilling.googleapis.com/v1/{name}/billingInfo", timeout=30)
         if r.status_code != 200:
             return None, f"the Cloud Billing API answered HTTP {r.status_code}: {r.text[:200]}"

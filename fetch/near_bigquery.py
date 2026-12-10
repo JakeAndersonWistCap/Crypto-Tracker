@@ -94,15 +94,38 @@ class ReauthNeeded(Exception):
     needed"). Every BigQuery read stops for the run, gracefully, with the action in the run summary."""
 
 
+# The token scope every BigQuery read asks for (Jake 2026-12-10). A user login from `gcloud auth application-default
+# login` is granted cloud-platform, not the narrower bigquery or cloud-billing.readonly scopes; asking for a scope the
+# login was not granted makes Google refuse the token refresh with invalid_scope, which is NOT an expired login.
+ADC_SCOPES = ["https://www.googleapis.com/auth/cloud-platform"]
+
+# What counts as an EXPIRED login (Jake 2026-12-10): only these. Every other RefreshError (invalid_scope and the rest)
+# is its own failure with its real message, never "log in again".
+# "Reauthentication challenge" is google-auth's ReauthFailError: the same expired login, met with prompts switched off
+# (adc_check's no_prompts, R15), which is how a scheduled run sees it.
+_EXPIRED_MARKS = ("Reauthentication is needed", "invalid_rapt", "Reauthentication challenge")
+
+
 def is_reauth(e: BaseException) -> bool:
+    """True only for an expired or revoked login: "Reauthentication is needed", invalid_rapt, google-auth's
+    ReauthFailError (the same, with prompts off), or an invalid_grant that says the token expired or was revoked. A RefreshError of any other kind is not a login problem (refresh_refused)."""
+    if type(e).__name__ == "ReauthFailError":
+        return True
+    t = str(e)
+    if any(m in t for m in _EXPIRED_MARKS):
+        return True
+    low = t.lower()
+    return "invalid_grant" in low and ("expired" in low or "revoked" in low)
+
+
+def refresh_refused(e: BaseException) -> bool:
+    """A google.auth RefreshError that is NOT an expired login (for example invalid_scope): the token request itself
+    was refused, so a new login would not help."""
     try:
         from google.auth.exceptions import RefreshError
-        if isinstance(e, RefreshError):
-            return True
     except ImportError:
-        pass
-    t = str(e)
-    return "Reauthentication is needed" in t or "invalid_grant" in t or "reauth" in t.lower()
+        return False
+    return isinstance(e, RefreshError) and not is_reauth(e)
 LABEL = "Artemis method (adapted to NEAR), UNVALIDATED"
 SQL_DIR = Path(__file__).resolve().parent.parent / "sql" / "near"
 NATIVE = "NEAR"
@@ -426,7 +449,7 @@ class NearBigQuery:
         except ImportError:
             return None, "google-cloud-bigquery is not installed (pip install google-cloud-bigquery)"
         try:
-            creds, _adc_project = google.auth.default(scopes=["https://www.googleapis.com/auth/bigquery"])
+            creds, _adc_project = google.auth.default(scopes=ADC_SCOPES)
         except DefaultCredentialsError:
             return None, ("no Application Default Credentials — run `gcloud auth application-default login` "
                           f"then `gcloud auth application-default set-quota-project {spec['project']}` (RUNBOOK 11n)")

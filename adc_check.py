@@ -8,6 +8,7 @@ organisation's policy, so the daily run checks — and, run by hand, repairs —
                                2 = login expired            3 = no credentials / library
                                4 = wrong ADC quota project  7 = permission denied      8 = the query failed otherwise
                                9 = timed out (never waits for a login: see guarded() and bounded())
+                              10 = Google refused the token refresh, login NOT expired (e.g. invalid_scope)
 
 The query reads one row of yesterday's partition of the public NEAR blocks table, billed bytes capped at 100 MB
 (BigQuery bills a partition-pruned read at its 10 MB minimum). On failure it prints ONE line,
@@ -34,7 +35,7 @@ import sys
 import threading
 
 import config
-from fetch.near_bigquery import REAUTH_ACTION, is_reauth
+from fetch.near_bigquery import ADC_SCOPES, REAUTH_ACTION, is_reauth, refresh_refused
 
 QUERY = ("SELECT block_height FROM `bigquery-public-data.crypto_near_mainnet_us.blocks` "
          "WHERE block_date = DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY) LIMIT 1")
@@ -42,6 +43,7 @@ QUERY = ("SELECT block_height FROM `bigquery-public-data.crypto_near_mainnet_us.
 EXIT_EXPIRED = 2
 EXIT_NO_CREDS = 3
 EXIT_TIMEOUT = 9
+EXIT_REFRESH_REFUSED = 10   # Google refused the token refresh for a reason other than an expired login
 ADC_TIMEOUT_S = 90            # the parent's wall-clock limit on the child (TOKEN_METRICS_ADC_TIMEOUT overrides)
 QUERY_TIMEOUT_S = 30          # each BigQuery API call and its retry deadline
 INNER_MARGIN_S = 10           # the child's own limit is the parent's minus this, so it exits itself first
@@ -111,7 +113,7 @@ def main() -> int:
     if not os.path.isfile(path):
         return fail(EXIT_NO_CREDS, "no Application Default Credentials (no login on this machine)", login)
     try:
-        creds, _ = google.auth.load_credentials_from_file(path, scopes=["https://www.googleapis.com/auth/bigquery"])
+        creds, _ = google.auth.load_credentials_from_file(path, scopes=ADC_SCOPES)
     except (DefaultCredentialsError, ValueError, OSError) as e:
         return fail(EXIT_NO_CREDS, f"the ADC file is unreadable ({type(e).__name__})", login)
     quota = getattr(creds, "quota_project_id", None)
@@ -129,6 +131,11 @@ def main() -> int:
         text = str(e)
         if is_reauth(e) or isinstance(e, EOFError):
             return fail(EXIT_EXPIRED, f"the login expired (\"Reauthentication is needed\": {REAUTH_ACTION})", login)
+        if refresh_refused(e):
+            # Jake 2026-12-10: invalid_scope and the rest are not an expired login; a new login would not help
+            return fail(EXIT_REFRESH_REFUSED, f"Google refused the token refresh, and the login is NOT expired "
+                                              f"({type(e).__name__}: {text[:200]})",
+                        "do not log in again; send this line back (the code asks for a token Google will not give)")
         if "403" in text or "Access Denied" in text or "PERMISSION_DENIED" in text:
             return fail(7, f"permission denied ({type(e).__name__}: {text[:160]})",
                         f"ask for roles/bigquery.jobUser on {project} for the logged-in user")

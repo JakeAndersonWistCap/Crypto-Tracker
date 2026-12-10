@@ -468,6 +468,10 @@ if ($adc[0] -ne 0) {
     $gcloud = Get-Command gcloud -ErrorAction SilentlyContinue
     if (-not $Interactive) {
         Write-Log "BigQuery check failed (exit $($adc[0])) - scheduled / non-interactive: no login attempted"
+    } elseif (@(2, 3, 9, 124) -notcontains [int]$adc[0]) {
+        # Jake 2026-12-10: only an expired sign-in (2), no credentials (3) or a check that hung on a prompt (9, 124) is
+        # helped by signing in again. Exit 10 (token refresh refused, e.g. invalid_scope) and the rest are not.
+        Write-Log "BigQuery check failed (exit $($adc[0])) - a new Google sign-in would not help: no login attempted"
     } elseif ($gcloud) {
         Write-Log "BigQuery check failed - interactive: logging in (a browser window opens)"
         Write-Host "NEAR BigQuery: the Google login has expired - a browser window opens to log in."
@@ -492,12 +496,20 @@ if ($adc[0] -ne 0) {
     }
     if ($adc[0] -ne 0) {
         # the em dash from its code point: Windows PowerShell 5.1 reads this BOM-less file as ANSI
-        $BqSkipped = "NEAR BigQuery skipped " + [char]0x2014 + " log in: gcloud auth application-default login"
         $env:TOKEN_METRICS_SKIP_NEAR_BQ = "1"
-        Write-Log $BqSkipped
-        Show-Toast "Crypto-Tracker: NEAR BigQuery skipped" ("Log in: gcloud auth application-default login, then " +
-            "gcloud auth application-default set-quota-project near-data-510309. Each BigQuery series resumes from its " +
-            "last stored day on the next good run. Log: $Log")
+        if (@(2, 3, 9, 124) -contains [int]$adc[0]) {
+            $BqSkipped = "NEAR BigQuery skipped " + [char]0x2014 + " log in: gcloud auth application-default login"
+            Write-Log $BqSkipped
+            Show-Toast "Crypto-Tracker: NEAR BigQuery skipped" ("Log in: gcloud auth application-default login, then " +
+                "gcloud auth application-default set-quota-project near-data-510309. Each BigQuery series resumes from its " +
+                "last stored day on the next good run. Log: $Log")
+        } else {
+            # Jake 2026-12-10: a failure that is not an expired login names its own cause, never "log in again"
+            $BqSkipped = "NEAR BigQuery skipped " + [char]0x2014 + " BigQuery check exit $($adc[0]), not a login problem; see the log"
+            Write-Log $BqSkipped
+            Show-Toast "Crypto-Tracker: NEAR BigQuery skipped" ("The BigQuery check failed with exit $($adc[0]), which is " +
+                "not an expired login. Do not log in again. Log: $Log")
+        }
     }
 }
 
@@ -598,6 +610,7 @@ $AdcFix = @{
     4 = "wrong quota project - run: gcloud auth application-default set-quota-project near-data-510309";
     7 = "permission denied - the logged-in user needs roles/bigquery.jobUser on near-data-510309";
     8 = "the one-row query failed - check the network, then: python adc_check.py";
+    10 = "Google refused the token refresh and the login is NOT expired - do not log in again; see the log";
     9 = "the check timed out (a login prompt or the network) - run: gcloud auth application-default login; gcloud auth application-default set-quota-project near-data-510309";
     124 = "the check was stopped at its wall-clock limit - run: gcloud auth application-default login; gcloud auth application-default set-quota-project near-data-510309"
 }
