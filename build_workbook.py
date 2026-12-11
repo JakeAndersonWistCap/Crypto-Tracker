@@ -16131,6 +16131,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first) or pd.Timestamp(first) <= opens:
                 continue
             valid = (pd.Timestamp(first) + (end - start)).date()
+            PART_QUARTER_BLOCKED[p["name"]] = {"metric": m, "first": first, "clears": str(valid)}   # R45k: the guard
             return (f"BLOCKED — part quarter, clears by {valid} (review date): {m} is held from {first}, after the "
                     f"window opens ({opens.date()}), so a part quarter would be annualised; a dilution figure is "
                     f"formed only from a full quarter (R45j item 3)")
@@ -19657,6 +19658,12 @@ def _with_park_note(p: dict, asof) -> dict:
 _BUILD_ASOF: dict = {}
 
 
+# R45k (Jake 2026-12-11): the projects whose dilution cells this build blocked on a PART QUARTER (R45j item 3), with the
+# leg and its first day. config.regression_allowance reads it, so an accepted loss marked while_part_quarter holds only
+# while the cell is blocked for that reason; a loss from any other cause still trips the guard. Reset at each build.
+PART_QUARTER_BLOCKED: dict = {}
+
+
 def build_workbook(store, path: Path | str, run_id: str | None = None,
                    asof: pd.Timestamp | None = None, only: list[str] | None = None, previous="auto",
                    reader_path: Path | str | None = None) -> Path:
@@ -19691,6 +19698,7 @@ def build_workbook(store, path: Path | str, run_id: str | None = None,
     import store as _store_mod                       # noqa: PLC0415
     _early = config.PROVIDERS_WITH_INCOMPLETE_CURRENT_PERIOD
     config.set_provisional_from_store(_store_mod.low_read_days(store.conn, _early, config.PROVISIONAL_LOW_READ_RATIO))
+    PART_QUARTER_BLOCKED.clear()                         # R45k: this build's part-quarter blocks only
     PROVIDER_RUNS.clear()
     PROVIDER_RUNS.update(_store_mod.provider_runs(store.conn, _early))
     # G18-6: Plume's market-share cells are class C while the weekly RWA turn is part-way

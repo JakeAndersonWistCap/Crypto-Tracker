@@ -24466,7 +24466,17 @@ def regression_allowance(project: str, detail: str, on=None) -> dict | None:
                  and (not a.get("while_outflow_incomplete")
                       or outflow_incomplete(project, [a["while_outflow_incomplete"]]))
                  and (not a.get("while_parked") or project_parked(project, day=day))
-                 and (not a.get("while_option_c_fails") or not option_c_active(project))), None)
+                 and (not a.get("while_option_c_fails") or not option_c_active(project))
+                 and (not a.get("while_part_quarter") or part_quarter_blocked(project))), None)
+
+
+def part_quarter_blocked(project: str) -> bool:
+    """R45k (Jake 2026-12-11): is this project's dilution BLOCKED on a part quarter in the build just made (R45j item
+    3)? Read from build_workbook.PART_QUARTER_BLOCKED, which the build fills; False when no build has run in this
+    process, so the allowance cannot hold without the build's own reason."""
+    import sys as _sys
+    bw = _sys.modules.get("build_workbook")
+    return bool(bw is not None and project in getattr(bw, "PART_QUARTER_BLOCKED", {}))
 
 
 def project_parked(project: str, day=None) -> bool:
@@ -60576,3 +60586,47 @@ R45I_MOVES_DECLARED["r45j_hyperliquid"] = _load_r45i_moves("hyperliquid", "r45j"
 # Leaderboards' boards) rank only numbers, so a blocked cell keeps its project off them. docs/r45i_lane_dild.md section 8.
 # =====================================================================================================================
 R45I_MOVES_DECLARED["r45j_guard"] = _load_r45i_moves("guard", "r45j")
+
+
+# =====================================================================================================================
+# R45k (Jake 2026-12-11, B4: "option 1. Accept them as expected losses, with my yes dated today. Each entry names the
+# 'part quarter' reason only, so a loss from any other cause still trips the guard. Don't change the guard's probe.").
+# The guard's probe build adds one synthetic week to each series a dump lacks; a week-old outflow leg is a part
+# quarter, so R45j item 3 blocks NET FLOAT PRESSURE on these six. Each allowance holds ONLY while that project's
+# dilution is blocked on a part quarter in the build being judged (while_part_quarter: part_quarter_blocked).
+REGRESSION_ALLOWLIST += [
+    {"project": _p, "match": ("CP NET FLOAT PRESSURE",), "accepted": "2026-12-11", "while_part_quarter": True,
+     "reason": "R45k (Jake 2026-12-11, accepting the R45j part-quarter rule): NET FLOAT PRESSURE is BLOCKED because an "
+               "outflow leg is held for only part of the quarter, so its yearly figure would be annualised from a "
+               "part quarter. Accepted only while the cell is blocked for that reason"}
+    for _p in ("Aethir", "Chainlink", "Ether.fi", "Maple", "Morpho", "Near")]
+
+
+# R45k (Jake 2026-12-11, B3): the legacy Voter's illiquid-token reward series are v3-owned from the cutover too. Jake's
+# store held 7 legacy rows of each dated on or after 2026-10-22 (2026-12-11 upload). From now the legacy reader logs
+# them as NOT stored; the rows already stored stay as they are.
+AERODROME_MIGRATION["v3_replaces"] = (*AERODROME_MIGRATION["v3_replaces"], "voter_rewards_illiquid_fees_usd",
+                                      "voter_rewards_illiquid_bribes_usd")
+
+
+# =====================================================================================================================
+# R45k (Jake 2026-12-11, B1): "Build fixtures/r45g_cg_reread.json from the record and declare every frozen move."
+# fixtures/r45g_cg_reread.json holds the 1,043 rows Jake's coingecko_reread.py --write overwrote on 2026-12-11 (8
+# projects), each with the value the dump held ("was"); every frozen cell it moves is declared in
+# tests/fixtures/frozen_moves_r45k_cg.json, reason "Jake 2026-12-11 R45k B1 CoinGecko re-read".
+def _load_r45k_moves(name: str) -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_r45k_{name}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45K_MOVES_DECLARED = {"cg": _load_r45k_moves("cg")}

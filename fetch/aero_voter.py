@@ -259,9 +259,10 @@ class AeroVoter:
                 if v3_owned(name, m, when):
                     # R45g lane AEPOCH: the legacy contracts' figure for an epoch after the migration is logged, never
                     # stored (it was dropped later, by validate.check_migration_cutover, on the daily route only)
-                    out.add(None, SOURCE, name, f"{m}: {msg} — NOT stored: from the Aero migration "
-                                                f"({config.AERODROME_MIGRATION['cutover_utc']}) aero_v3:epoch writes {m}; "
-                                                f"this is the legacy Voter's reward contracts", TIER)
+                    # R45k (Jake 2026-12-11): logged as NOT stored, never with status "ok"
+                    out.skipped(SOURCE, name, f"NOT stored — {m}: {msg}. From the Aero migration "
+                                              f"({config.AERODROME_MIGRATION['cutover_utc']}) aero_v3:epoch writes {m}; "
+                                              f"this is the legacy Voter's reward contracts", TIER)
                     continue
                 out.add(tidy([(when, v)], name, m, src, TIER), SOURCE, name, f"{m}: {msg}", TIER)
             produced_now = sorted(m for m, _ in rows)

@@ -76,7 +76,10 @@ CARDS = (
 PP_CARDS = ("hvy", "dil", "nhy", "payout")        # a change of these is in percentage points
 FACTS = ("Buyback status", "Burn status", "Where bought tokens go", "Share of revenue applied",
          "Programmed or discretionary", "Lock rate", "Unlocks, % of float a year",
-         "Tokens the team could still release")
+         "Team tokens still to release, as a share of circulating")
+TEAM_RELEASE_NOTE = ("Tokens still held in the team wallet, as a share of circulating supply on the same day. It can "
+                     "be above 100%: by Jake's rule (2026-12-10) a team token counts as released only when it leaves "
+                     "the team wallet, so the tokens it still holds sit outside circulating.")
 CARD_COLS = ((2, 3), (5, 6), (8, 9), (11, 12), (14, 15))     # the five card slots: two columns each, a spacer between
 CHART_BLOCKS = ((2, 5), (6, 10), (11, 15))         # R45b: the three charts' column blocks (title, chart, note)
 W_CARD, W_GAP = 13.5, 1.6
@@ -545,8 +548,8 @@ def _team_releasable(ctx, name: str) -> str:
     if day not in circ.index or not circ[day]:
         return f"{DASH} circulating supply is not held on {_date_words(day)}"
     sym = (ctx.config.PROJECT_BY_NAME.get(name) or {}).get("symbol") or ""
-    return (f"{held[day] / 1e6:,.1f}M {sym} still in the team wallet, {W.pct(held[day] / circ[day])} of circulating "
-            f"({_date_words(day)})").replace("  ", " ")
+    return (f"{W.pct(held[day] / circ[day])} ({held[day] / 1e6:,.1f}M {sym} in the team wallet, "
+            f"{_date_words(day)})").replace("  ", " ")
 
 
 def _fmt_by_format(v, fmt: str) -> str:
@@ -1223,6 +1226,9 @@ def _write_page(ws, hws, names: list, refs: dict, default: str = DEFAULT_PROJECT
         if i < len(FACTS):
             _put(ws, rr, 2, FACTS[i], T.label_font(), merge_to=3,      # R45i: wraps, two lines at most
                  align=Alignment(horizontal="left", vertical="center", indent=1, wrap_text=True))
+            if FACTS[i].startswith("Team tokens still to release"):    # R45k (Jake 2026-12-11): the hover note
+                from openpyxl.comments import Comment             # noqa: PLC0415
+                ws.cell(rr, 2).comment = Comment(TEAM_RELEASE_NOTE, "tracker")
             _put(ws, rr, 5, f(f"fact{i + 1}"), T.font(10), merge_to=9, align=wrap)
         if i < N_WAIT:
             _put(ws, rr, 11, f(f"wait{i + 1}"), T.font(9), merge_to=15,
