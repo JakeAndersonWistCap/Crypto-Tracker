@@ -5614,8 +5614,24 @@ def _ending_schedule_views(groups: dict) -> None:
             continue
         days = pd.DatetimeIndex(sorted(pd.to_datetime(leg["date"]).dt.normalize().unique()))
         fn = es["fn"]
-        rel = pd.Series([max(fn(d - pd.Timedelta(days=1)) - fn(d), 0.0) for d in days], index=days)
-        fwd = pd.Series([max(fn(d) - fn(d + pd.Timedelta(days=365)), 0.0) for d in days], index=days)
+        if fn is None:
+            # R45i item 6 (config.ENDING_SCHEDULES, a STOCK leg: Uniswap's 2020 airdrop distributor): no schedule but
+            # the leg's own stored balance. Its release on a day is its measured fall (a fall over k days spread over
+            # them, as _unlock_release_view does); what a year ahead can hold is the balance on the day (no deadline)
+            s = _daily(leg)
+            gap = s.index.to_series().diff().dt.days
+            per = {}
+            for d, fall, k in zip(s.index[1:], (s.shift(1) - s).iloc[1:], gap.iloc[1:]):
+                if k <= config.unlock_max_gap_days(es["leg"]):
+                    for j in range(int(k)):
+                        per[d - pd.Timedelta(days=j)] = max(float(fall), 0.0) / int(k)
+            rel = pd.Series(per, dtype=float).reindex(days)
+            rel = rel.dropna()
+            days = rel.index
+            fwd = s.reindex(days).clip(lower=0.0)
+        else:
+            rel = pd.Series([max(fn(d - pd.Timedelta(days=1)) - fn(d), 0.0) for d in days], index=days)
+            fwd = pd.Series([max(fn(d) - fn(d + pd.Timedelta(days=365)), 0.0) for d in days], index=days)
         src = f"derived:ending_schedule[{es['leg']}, ends {es['end']}]"
         for m, v in (("schedule_release_tokens", rel), ("schedule_forward_365_tokens", fwd)):
             groups[(name, m)] = _as_stored(pd.DataFrame({"date": days, "project": name, "metric": m,
@@ -8445,6 +8461,29 @@ def unlock_schedule_check(sched: pd.Series, claims: pd.Series, asof, tol: float)
     return verdict, rows, bad
 
 
+def _unlock_from_ledger_views(groups: dict) -> None:
+    """R45j item 2 (config.UNLOCK_FROM_LEDGER; Jake 2026-12-10, the payout rule: "a team token counts as released when
+    it leaves the team wallet"): the project's unlock is WHAT LEFT the wallets, read from their own ledgers (a daily
+    flow stored for every complete day), not the falls of their stocks. The stock falls (_unlock_views) netted each
+    payout against the staking rewards credited since the previous read, added every day's issuer-side rewards back in
+    full, and saw a team unstake-then-pay as a fall of the Foundation / Grants spot view too; they move to a memo
+    series shown beside it. No ledger rows: the unlock is left as the stock falls built it (never 0)."""
+    for name, u in (getattr(config, "UNLOCK_FROM_LEDGER", {}) or {}).items():
+        if not any(p["name"] == name for p in scoped_projects()):
+            continue
+        led = groups.get((name, u["metric"]))
+        if led is None or led.empty:
+            continue
+        falls = groups.pop((name, "unlock_release_tokens"), None)
+        if falls is not None and not falls.empty:
+            groups[(name, u["memo"])] = falls.assign(metric=u["memo"])
+        s = _daily(led)
+        groups[(name, "unlock_release_tokens")] = _as_stored(pd.DataFrame(
+            {"date": s.index, "project": name, "metric": "unlock_release_tokens", "value": s.clip(lower=0.0).values,
+             "tier": int(led["tier"].iloc[0]) if "tier" in led else 1,
+             "source": f"derived:unlock_from_ledger[{u['metric']}: {u['label']}]"}), led.columns)
+
+
 def _unlock_on_schedule_views(groups: dict) -> None:
     """R21 (Jake 2026-11-25, decision 7; config.UNLOCK_ON_SCHEDULE): the UNLOCK is counted on the published vesting
     schedule — unlock_release_tokens = the schedule's daily view (config.EVIDENCE_LADDER, built by _evidence_views just
@@ -9514,6 +9553,7 @@ def aggregate(long: pd.DataFrame, fetch_status: pd.DataFrame, asof: pd.Timestamp
     EVIDENCE_RESULTS.clear()
     _evidence_views(groups, usd=False)  # G9 N: published / aggregator / mechanism figures in tokens (config.EVIDENCE_LADDER)
     _unlock_on_schedule_views(groups)   # R21: Aethir's unlock on the published schedule; its claims a memo + the check
+    _unlock_from_ledger_views(groups)   # R45j item 2: Hyperliquid's unlock = what left the wallets (their ledgers)
     _stock_rise_views(groups)     # G9 D2: a declared flow read as the rises of a published cumulative (config.STOCK_RISE_VIEWS)
     _staker_reward_views(groups)  # R22: Aethir's staker reward (measured faucets, the schedule before) + value to stakers
     _supplier_b_views(groups)     # G9 I3: Aethir's (b) = checker schedule + weekly compute rewards before the measured sum
@@ -16072,14 +16112,41 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
     def ann(r, p, m):
         return _annualise(R, r, p, m, R.D(r, m, "q0"))
 
-    def both(label, legs_fn, num_fn, zero_fn=None, blank_fn=None, tid=None):
-        """One rate as two columns: ÷ circulating and ÷ tradeable float."""
+    def part_quarter(p, legs) -> str:
+        """R45j item 3 (Jake 2026-12-10: "These cells should block on the same coverage rule as the market cap cell ...
+        the guard has to hold for any project"): a dilution figure is never annualised from a PART quarter. Where an
+        outflow leg's stored history starts after the window opens (its first day is later than the window's first
+        day), the cell is BLOCKED with that leg, its first day and the day a full quarter forms — the same text on
+        DILUTION % OF MARKET CAP and on every dilution ÷ circulating and ÷ free float cell. Holes inside a window whose
+        history spans it are not a part quarter: they are covered days, as before. '' when every leg spans the window."""
+        k = int(_SHIFT["k"] or 0)
+        asof = _BUILD_ASOF.get("day")
+        if asof is None:
+            return ""
+        start, end = _flow_window(asof, k)
+        opens = start + pd.Timedelta(days=1)
+        for _lab, m, _w in legs:
+            row = data_by_key.get(f"{p['name']}|{m}") or {}
+            first = str(row.get("first_date") or "")[:10]
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first) or pd.Timestamp(first) <= opens:
+                continue
+            valid = (pd.Timestamp(first) + (end - start)).date()
+            return (f"BLOCKED — part quarter, clears by {valid} (review date): {m} is held from {first}, after the "
+                    f"window opens ({opens.date()}), so a part quarter would be annualised; a dilution figure is "
+                    f"formed only from a full quarter (R45j item 3)")
+        return ""
+
+    def both(label, legs_fn, num_fn, zero_fn=None, blank_fn=None, tid=None, part=False):
+        """One rate as two columns: ÷ circulating and ÷ tradeable float. part: a dilution rate (R45j item 3), BLOCKED
+        on a part quarter (part_quarter)."""
         def mk(den_fn, basis):
             def build(r, p):
                 if blank_fn and blank_fn(p):
                     return ""
                 if zero_fn and zero_fn(p):
                     return "=0"
+                if part and (pq := part_quarter(p, legs_fn(p))):
+                    return pq
                 if basis == "float" and _cp_float_reason(p):
                     return _cp_float_reason(p)
                 d = den_fn(r, p)
@@ -16111,7 +16178,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         rates += both(f"Dilution ({c}) {nm} (annualised)",
                       lambda p, c=c: [(f"outflow {c}", f"outflow_{c}_tokens", "q0")],
                       lambda r, p, c=c: ann(r, p, f"outflow_{c}_tokens"),
-                      blank_fn=lambda p, c=c: not config.outflow_metrics(p["name"], c))
+                      blank_fn=lambda p, c=c: not config.outflow_metrics(p["name"], c), part=True)
     # R12.1: the two cells carry the as-published flag (a number format) and its note where a category is declared
     # R45b 8a (Jake 2026-12-10): the ÷ free float cell takes the weaker band of the series it reads — each outflow's
     # tokens and the free float — as the payout cells do (band_of_fn)
@@ -16121,7 +16188,7 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         "TOTAL DILUTION = outflows a+b+c+d+e+f (annualised)",
         lambda p: [(f"outflow {c}", f"outflow_{c}_tokens", "q0") for c in _cp_cats(p)],
         lambda r, p: "+".join(ann(r, p, f"outflow_{c}_tokens") for c in _cp_cats(p)),
-        blank_fn=lambda p: not _cp_cats(p))]
+        blank_fn=lambda p: not _cp_cats(p), part=True)]
 
     outflow_usd = []
     for c in CP_DILUTION_CATS:
@@ -16140,7 +16207,9 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
                             ("PENDING — " + (config.OUTFLOW_CATEGORIES.get(p["name"]) or {})["pending"])
                             if (config.OUTFLOW_CATEGORIES.get(p["name"]) or {}).get("pending") else ""] if x)
                         or ("no outflow category assigned" if p["name"] == "GEODNET"
-                            else "no outflow category assigned"), FMT_TEXT, "text"))
+                            else "no outflow category assigned"), FMT_TEXT, "text", False,
+                        # R45i item 5 (Jake 2026-12-10): a declared measuring point, on the cell's note only
+                        {"note_fn": lambda p: (getattr(config, "OUTFLOW_BASIS_NOTE", {}) or {}).get(p["name"], "")}))
 
     def subsidy(cats):
         def build(r, p):
@@ -16306,13 +16375,16 @@ def _cp_cols(R: Refs, data_by_key: dict) -> list[tuple]:
         om = lambda c: burn_since(p, lag_matched(p, f"outflow_{c}_usd"))  # noqa: E731 — the same legs net holder yield reads (R5.3, R25)
         dil = "+".join(ann(r, p, om(c)) for c in cats)
         m_ = R.D(r, "market_cap_usd", "q0")
-        # THE SAME LEGS AS NET HOLDER YIELD'S GUARD (holder value beside the outflows), so the outflows are read over
-        # the windows net holder yield reads them over (a monthly leg anchors the others, P3-A1) and the two cells
-        # block together: holder value yield − this = net holder yield
-        legs = ([("holder value", burn_since(p, "holder_value_revenue_usd"), "q0")] + sv_legs(p) if hv_has(p) else []) + \
-            [(f"outflow {c}", om(c), "q0") for c in cats]
-        return _coverage_guard(R, r, legs, f"IF(ISNUMBER({m_}),({dil})/{m_},{NA})",
-                               same_span=None if hv_has(p) else False,
+        # R45i item 7 (Jake 2026-12-10): "Dilution % of market cap guards only its own outflow legs; net holder yield
+        # keeps both." Was: the same legs as net holder yield's guard (holder value beside the outflows), so the two
+        # cells blocked together. The outflows are read as a project without holder value reads them (same_span False:
+        # each outflow leg needs its own RATE_MIN_DAYS and is annualised over its own covered days)
+        legs = [(f"outflow {c}", om(c), "q0") for c in cats]
+        # R45j item 3: a part quarter blocks, the same rule as the ÷ circulating and ÷ free float dilution cells
+        pq = part_quarter(p, [(f"outflow {c}", f"outflow_{c}_tokens", "q0") for c in cats])
+        if pq:
+            return pq
+        return _coverage_guard(R, r, legs, f"IF(ISNUMBER({m_}),({dil})/{m_},{NA})", same_span=False,
                                as_published=tuple(om(c) for c in as_published_cats(p) if c in cats))
 
     def dil_mc_inputs(p):

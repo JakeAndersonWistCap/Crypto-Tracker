@@ -115,7 +115,7 @@ def test_6_the_ending_schedule_counts_only_what_the_next_365_days_release(scoped
 
 
 def test_6_every_ending_schedule_is_listed_and_a_full_year_ahead_moves_nothing(scoped):
-    assert set(config.ENDING_SCHEDULES) == {EF, "Morpho"}
+    assert set(config.ENDING_SCHEDULES) == {EF, "Morpho", "Uniswap", "Pyth"}   # was {EF, "Morpho"}: R45i items 6 and 7 add Uniswap and Pyth
     for name, es in config.ENDING_SCHEDULES.items():
         assert es["leg"] in config.unlock_stock_metrics(name), name          # its falls are releases
     # Morpho on 2026-10-13 (the dumps): the relock runs past a year ahead — forward = trailing, the MIN keeps it

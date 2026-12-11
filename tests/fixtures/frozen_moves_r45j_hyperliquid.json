@@ -1,0 +1,368 @@
+{
+ "Hyperliquid": {
+  "audit|A3 Revenue Buyback|BURNED ÷ (EMISSIONS + UNLOCKS) (x) = BURNED buyback ÷ (emissions + unlocks), per covered day, at the emission rate IN FORCE — a reference (A3's rank key until Round 20)": [
+   {
+    "to": 0.330265948,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Net absorption incl. unlocks Q0 (tokens) = RETIRED buyback − emissions − unlocks": [
+   {
+    "to": -4826868.24,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|RETIREMENT ÷ DILUTION (x) = RETIRED buyback ÷ (emissions + unlocks), per covered day — 1.0 is the crossover": [
+   {
+    "to": 0.330265948,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|REVENUE TO HOLDERS ÷ NEW SUPPLY (x) = revenue sent to holders ($) ÷ value of new supply ($), same window, per covered day — A3's rank key (R20)": [
+   {
+    "to": 0.372115668,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|TOTAL DILUTION = emissions + unlocks, annualised % of free float": [
+   {
+    "to": 0.293869327,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_revenue_vs_new_supply (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "▼ · -86%/yr (4Q) · 1/4 improved · QoQ -60.6%",
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|UNLOCK DILUTION Q0 (tokens) — released from the non-circulating wallets, NOT emissions": [
+   {
+    "to": 4719444.0,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Unlock dilution, annualised % of free float": [
+   {
+    "to": 0.1924341,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|TOTAL DILUTION = emissions + unlocks, annualised % of free float": [
+   {
+    "to": 0.293869327,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|UNLOCK DILUTION Q0 (tokens) — released from the non-circulating wallets, NOT emissions": [
+   {
+    "to": 4719444.0,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A4 Permanent Burn|Unlock dilution, annualised % of free float": [
+   {
+    "to": 0.1924341,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": 0.122068746,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "to": 0.0860433181,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ free float": [
+   {
+    "to": 0.1924341,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float − total dilution ÷ free float − bought tokens returned to the float (revenue-funded buying + burns − new supply; all ÷ free float) (R21)": [
+   {
+    "to": -0.13719798,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window": [
+   {
+    "to": -0.0766450529,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Outflow (e) unlocks — $ a year (each day's tokens x that day's price, annualised)": [
+   {
+    "to": 1675940360.0,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "to": 0.106458094,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ free float": [
+   {
+    "to": 0.238091323,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_nhy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "to": "– · 4Q n/a · 1/4 improved · QoQ -7.4 pp",
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Unlocks Q0 (tokens) — releases from the non-circulating wallets": [
+   {
+    "to": 4719444.0,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Total yield, non-stakers": [
+   {
+    "to": -0.0613455176,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A1 Infrastructure|Total yield, stakers": [
+   {
+    "to": -0.038423323,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Burned ÷ (emissions + unlocks)": [
+   {
+    "to": 0.330265948,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Key: change vs previous quarter": [
+   {
+    "to": -0.605738176,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Net absorption incl. unlocks": [
+   {
+    "to": -4826868.24,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), latest": [
+   {
+    "to": 0.330265948,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), −1 qtr": [
+   {
+    "to": 0.655807067,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), −2 qtrs": [
+   {
+    "to": 1.20479332,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emis + unlocks), −3 qtrs": [
+   {
+    "to": 1.1057716,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Retired ÷ (emissions + unlocks)": [
+   {
+    "to": 0.330265948,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Revenue to holders ÷ new supply (x)": [
+   {
+    "to": 0.372115668,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, latest": [
+   {
+    "to": 0.372115668,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr": [
+   {
+    "to": 0.943828809,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "to": 1.76929591,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "to": 1.56521664,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Total dilution, % of float a year": [
+   {
+    "to": 0.293869327,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Unlocks, % of free float a year": [
+   {
+    "to": 0.1924341,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Unlocks, last 90 days (tokens)": [
+   {
+    "to": 4719444.0,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Total dilution, % of float a year": [
+   {
+    "to": 0.293869327,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|UNLOCK DILUTION last 90 days": [
+   {
+    "to": 4719444.0,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A4 Permanent Burn|Unlocks, % of free float a year": [
+   {
+    "to": 0.1924341,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "to": 0.122068746,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Net float pressure": [
+   {
+    "to": -0.13719798,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Net holder yield": [
+   {
+    "to": -0.0766450529,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Total dilution, % of float": [
+   {
+    "to": 0.238091323,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Archetype key": [
+   {
+    "to": 0.372115668,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "to": 0.122068746,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Net float pressure": [
+   {
+    "to": -0.13719798,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Net holder yield": [
+   {
+    "to": -0.0766450529,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Total dilution, % of float": [
+   {
+    "to": 0.238091323,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Total dilution, tokens a year": [
+   {
+    "to": 23681146.7,
+    "why": "Jake 2026-12-10 R45j hyperliquid: under the payout rule, (e) is what left the team, Foundation and Grants wallets, read from their own ledgers (issuer_release_replay_tokens), not the falls of their stocks netted with staking rewards",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

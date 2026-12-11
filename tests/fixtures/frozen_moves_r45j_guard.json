@@ -1,0 +1,202 @@
+{
+ "Aethir": {
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-11-11 (review date): outflow_a_tokens is held from 2026-08-13, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ circulating": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-11-11 (review date): outflow_a_tokens is held from 2026-08-13, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ free float": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-11-11 (review date): outflow_a_tokens is held from 2026-08-13, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float − total dilution ÷ free float − bought tokens returned to the float (revenue-funded buying + burns − new supply; all ÷ free float) (R21)": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-11-11 (review date): outflow_a_tokens is held from 2026-08-13, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-11-11 (review date): outflow_a_tokens is held from 2026-08-13, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ free float": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-11-11 (review date): outflow_a_tokens is held from 2026-08-13, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Net float pressure": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Total dilution, % of float": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.285714286,
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Net float pressure": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Total dilution, % of float": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Total dilution, tokens a year": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "World Mobile": {
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_a_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ circulating": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_a_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (a) security emissions (annualised) ÷ free float": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_a_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_e_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ free float": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_e_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|NET FLOAT PRESSURE, % a year = buying pressure on float + burns on float − total dilution ÷ free float − bought tokens returned to the float (revenue-funded buying + burns − new supply; all ÷ free float) (R21)": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_a_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_a_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ free float": [
+   {
+    "to": "BLOCKED — part quarter, clears by 2026-12-07 (review date): outflow_a_tokens is held from 2026-09-08, after the window opens (2026-07-16), so a part quarter would be annualised; a dilution figure is formed only from a full quarter (R45j item 3)",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Net float pressure": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Total dilution, % of float": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Confidence (share green)": [
+   {
+    "to": 0.666666667,
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Net float pressure": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Total dilution, % of float": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Total dilution, tokens a year": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45j guard: a dilution cell (% of market cap, ÷ circulating, ÷ free float) blocks on a part quarter, where an outflow leg's history starts after the window opens; a blocked project stays off the leagues",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

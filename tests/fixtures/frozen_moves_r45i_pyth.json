@@ -1,0 +1,176 @@
+{
+ "Aethir": {
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": 0.277174713,
+    "why": "Jake 2026-12-10 R45i pyth: dilution % of market cap guards only its own outflow legs; net holder yield keeps both (the holder value leg no longer blocks it)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "to": 0.277174713,
+    "why": "Jake 2026-12-10 R45i pyth: dilution % of market cap guards only its own outflow legs; net holder yield keeps both (the holder value leg no longer blocks it)",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "to": 0.277174713,
+    "why": "Jake 2026-12-10 R45i pyth: dilution % of market cap guards only its own outflow legs; net holder yield keeps both (the holder value leg no longer blocks it)",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Pendle": {
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": "n/a — outflow_b_usd (q0): BLOCKED — BLOCKED — outflow (b) is not formed: emissions_tokens: BLOCKED — the sum of emissions_tokens_gauge_mainnet, emissions_tokens_gauge_arbitrum, emissions_tokens_gauge_optimism, emissions_tokens_gauge_bsc, em",
+    "why": "Jake 2026-12-10 R45i pyth: dilution % of market cap guards only its own outflow legs; net holder yield keeps both (the holder value leg no longer blocks it, so the cell names its unformed outflow (b))",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "Pyth": {
+  "audit|A3 Revenue Buyback|BURNED ÷ (EMISSIONS + UNLOCKS) (x) = BURNED buyback ÷ (emissions + unlocks), per covered day, at the emission rate IN FORCE — a reference (A3's rank key until Round 20)": [
+   {
+    "to": "BLOCKED — unequal coverage: burned buyback (buyback_burned_tokens, q0) covers 0 days of a 90-day window; emissions_tokens (emissions_tokens, q0) covers 90 days of a 90-day window; unlocks (unlock_release_tokens, q0) covers 90 days of a 90-day window",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Net absorption incl. unlocks Q0 (tokens) = RETIRED buyback − emissions − unlocks": [
+   {
+    "to": "BLOCKED — unequal coverage: buyback (actual_buyback_tokens, q0) covers 0 days of a 90-day window; unlocks (unlock_release_tokens, q0) covers 90 days of a 90-day window; emissions (emissions_tokens, q0) covers 90 days of a 90-day window",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|RETIREMENT ÷ DILUTION (x) = RETIRED buyback ÷ (emissions + unlocks), per covered day — 1.0 is the crossover": [
+   {
+    "to": "BLOCKED — unequal coverage: buyback (retired_buyback_tokens, q0) covers 0 days of a 90-day window; unlocks (unlock_release_tokens, q0) covers 90 days of a 90-day window; emissions (emissions_tokens, q0) covers 90 days of a 90-day window",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|REVENUE TO HOLDERS ÷ NEW SUPPLY (x) = revenue sent to holders ($) ÷ value of new supply ($), same window, per covered day — A3's rank key (R20)": [
+   {
+    "to": "BLOCKED — unequal coverage: revenue to holders (holder_value_revenue_usd, q0) covers 0 days of a 90-day window — BLOCKED, clears by 2027-01-31 (review date): Pyth holder value has only the days fetch/pyth_chain.py's Council-vault scan has stored (from 2026-11-23); its earlier days and its $ credit by funding wait on Jake's holder-value decision (R39); outflow e (outflow_e_usd, q0) covers 90 days of a 90-day window",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|A3 Revenue Buyback|UNLOCK DILUTION Q0 (tokens) — released from the non-circulating wallets, NOT emissions": [
+   {
+    "to": 53863957.4,
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|DILUTION, % OF MARKET CAP = outflows a+b+c+d+e+f at each day's price (annualised) ÷ average market cap over the window — what net holder yield subtracts (R20)": [
+   {
+    "to": "n/a — NEEDS HISTORY: market_cap_usd is held from 2026-12-01, after the Q0 window opens (2026-07-15) — valid from 2027-03-01",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Dilution (e) unlocks (annualised) ÷ circulating": [
+   {
+    "to": 0.0285262787,
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|NET HOLDER YIELD = holder value yield − dilution (outflows a+b+c+d+e+f at each day's price, annualised) ÷ average market cap over the window": [
+   {
+    "to": "BLOCKED — unequal coverage: holder value (holder_value_revenue_usd, q0) covers 0 days of a 90-day window — BLOCKED, clears by 2027-01-31 (review date): Pyth holder value has only the days fetch/pyth_chain.py's Council-vault scan has stored (from 2026-11-23); its earlier days and its $ credit by funding wait on Jake's holder-value decision (R39); outflow e (outflow_e_usd, q0) covers 90 days of a 90-day window",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Outflow (e) unlocks — $ a year (each day's tokens x that day's price, annualised)": [
+   {
+    "to": 15506976.1,
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Spread over the 3-month T-bill: Net holder yield": [
+   {
+    "to": "n/a — NEEDS HISTORY: holder_value_revenue_usd is held from 2026-11-16, after the Q0 window opens (2026-07-15) — valid from 2027-02-14",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|TOTAL DILUTION = outflows a+b+c+d+e+f (annualised) ÷ circulating": [
+   {
+    "to": 0.0285262787,
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "audit|CP Comparability|Unlocks Q0 (tokens) — releases from the non-circulating wallets": [
+   {
+    "to": 53863957.4,
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −1 qtr": [
+   {
+    "to": "waiting on data until 2027-05-14",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "to": "waiting on data until 2027-08-12",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "to": "waiting on data until 2027-11-10",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Unlocks, last 90 days (tokens)": [
+   {
+    "to": 53863957.4,
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Dilution, % of market cap": [
+   {
+    "to": "n/a",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Comparison|Net holder yield": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Dilution, % of market cap": [
+   {
+    "to": "n/a",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ],
+  "reader|Summary|Net holder yield": [
+   {
+    "to": "waiting on data",
+    "why": "Jake 2026-12-10 R45i pyth: pyth_unvested_tokens backfilled from the staking program's own vesting schedules (genesis exactly, other locks from each account's creation; exception to R40 (8)), appended to the frozen dump; dilution % of market cap guards only its own outflow legs",
+    "date": "2026-12-10"
+   }
+  ]
+ }
+}

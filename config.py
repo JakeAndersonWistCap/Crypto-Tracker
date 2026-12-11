@@ -60371,3 +60371,208 @@ REVENUE_SPLIT["Sky"] = {
 }
 
 R45I_MOVES_DECLARED["sky"] = _load_r45i_moves("sky")
+
+# =====================================================================================================================
+# R45i LANE DILD, ITEM 5 (Jake 2026-12-10): HYPERLIQUID'S TEAM RELEASE IS MEASURED AT PAYOUT. docs/r45i_lane_dild.md.
+# Self-contained. Jake: "Payout is the measuring point, declared as my rule with today's date: a team token counts as
+# released when it leaves the team wallet. Tokens held there, staked or not, stay out. Change only the note on the
+# outflow-basis cell." No value moves: (e) already reads the team wallet's falls (UNLOCK_STOCKS, R7.C1). The rule
+# replaces the reading "not yet paid out = not yet vested" (HYPERLIQUID_CIRC_R7["team_schedule"], DERIVED), and it
+# narrows R7.C1's and R22's vesting wording for this wallet: the chain carries no vesting state and no primary schedule
+# is published (docs/r45h_lane_dil.md section 1).
+# "On Hyperliquid's project page, show what the team wallet still holds (238.5M HYPE) as a share of circulating,
+# labelled as tokens the team could still release": TEAM_WALLET_RELEASABLE names the stored series that is the wallet's
+# holding, read from the build's own data, never typed. reader_project shows it for a project declared here, and a dash
+# for every other project.
+# =====================================================================================================================
+R45I_HL_DECIDED = "Jake 2026-12-10 (R45i item 5)"
+R45I_HL_RULE = ("a team token counts as released when it leaves the team wallet. Tokens held there, staked or not, "
+                "stay out.")
+OUTFLOW_BASIS_NOTE = dict(globals().get("OUTFLOW_BASIS_NOTE") or {})
+OUTFLOW_BASIS_NOTE["Hyperliquid"] = (
+    "MEASURING POINT OF THE TEAM'S RELEASES (" + R45I_HL_DECIDED + "): payout. In Jake's words: \"" + R45I_HL_RULE +
+    "\" So (e) counts the falls of the team wallet 0x43e9abea… (team_wallet_tokens) and of the Foundation's and Grants' "
+    "spot HYPE (excluded_wallets_spot_tokens). Vested HYPE still in the team wallet is not counted until it leaves. The "
+    "chain carries no vesting state, and no primary source publishes the core contributors' schedule.")
+HYPERLIQUID_CIRC_R7["team_schedule"] += (
+    " R45i (" + R45I_HL_DECIDED + "): payout is the declared measuring point: \"" + R45I_HL_RULE + "\"")
+TEAM_WALLET_RELEASABLE = dict(globals().get("TEAM_WALLET_RELEASABLE") or {})
+TEAM_WALLET_RELEASABLE["Hyperliquid"] = {
+    "metric": "team_wallet_tokens", "wallet": "0x43e9abea1910387c4292bca4b94de81462f8a251",
+    "decided": R45I_HL_DECIDED,
+    "why": "the team wallet's HYPE, staked or not, is out of circulating until it leaves the wallet (payout)"}
+
+
+def _load_r45i_moves(item: str, rnd: str = "r45i") -> int:
+    """R45i lane DILD: declare the frozen cells item `item` moves (tests/fixtures/frozen_moves_r45i_<item>.json, each
+    {project: {cell key: [{"to", "why", "date"}]}}, reason "Jake 2026-12-10 R45i <item>"). 0 while the file is absent."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent / "tests" / "fixtures" / f"frozen_moves_{rnd}_{item}.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for proj, cells in _json.loads(p.read_text(encoding="utf-8")).items():
+        for key, steps in cells.items():
+            for st in steps:
+                declare_later_move(proj, key, st["to"], st["why"], st["date"])
+                n += 1
+    return n
+
+
+R45I_MOVES_DECLARED["hyperliquid"] = _load_r45i_moves("hyperliquid")
+
+
+# =====================================================================================================================
+# R45i LANE DILD, ITEM 6 (Jake 2026-12-10): UNISWAP'S 2020 AIRDROP DISTRIBUTOR ON THE R15 ENDING-SCHEDULE RULE.
+# docs/r45i_lane_dild.md. Self-contained. Jake: "Yes: cap the distributor leg with the R15 ending-schedule rule, as
+# Ether.fi and Morpho. This narrows my P5-1C.B1 call: the claims stay in the 90-day figures as a one-off, but the yearly
+# figure can't exceed what's left to claim."
+# The leg is Uniswap's (e) stock, noncirculating_holding_tokens: the 2020 airdrop merkle distributor 0x090D4613… and the
+# four treasury vesting contracts, which hold 0 UNI (ONE_OFF_DILUTION_NOTES["Uniswap"]["rest_of_set"]), so its balance
+# is what is left to claim. It is a STOCK leg (fn None, build_workbook._ending_schedule_views): its release on a day is
+# its measured fall, and what the year ahead can hold is its balance on the day, because the distributor has no claim
+# deadline. Every annualised figure of (e) is then the 90-day figure, annualised, less the leg's annualised trailing
+# falls plus MIN(those falls, the balance): it never exceeds what is left to claim. The 90-day figures are unchanged.
+# P5-1C.B1 (Jake 2026-11-04, ONE_OFFS_IN_RATES) is NARROWED for this leg only: the claims stay in every 90-day figure as
+# a one-off (ONE_OFF_DILUTION_NOTES), but no "a year" figure can exceed what is left to claim. Lane DIL found no frozen
+# cell moves on the dumps: Q0 to 2026-10-13 holds 57,505 UNI of claims, 0.23M a year, under the 12.44M balance.
+# =====================================================================================================================
+R45I_UNI_DECIDED = "Jake 2026-12-10 (R45i item 6)"
+ENDING_SCHEDULES["Uniswap"] = {
+    "leg": "noncirculating_holding_tokens", "fn": None,
+    "end": "never (no claim deadline: the year ahead can hold the whole balance)",
+    "into": ("unlock_release_tokens", "unlock_release_vesting_tokens", "outflow_e_tokens", "outflow_e_usd"),
+    "decided": R45I_UNI_DECIDED}
+ONE_OFFS_IN_RATES["narrowed"] = (
+    R45I_UNI_DECIDED + ": Uniswap's 2020 airdrop claims stay in every 90-day figure as a one-off, but the yearly figure "
+    "of (e) cannot exceed what is left to claim (ENDING_SCHEDULES['Uniswap'], the R15 rule)")
+for _m in ("schedule_release_tokens", "schedule_release_usd", "schedule_forward_365_tokens"):
+    METRICS[_m]["only_projects"] = tuple(ENDING_SCHEDULES)
+# R45i DILD item 6 (Uniswap airdrop cap) moves no frozen cell; its fixture name was also used by lane REVD for
+# Uniswap's holder revenue, which the REVD block above already loads. Not loaded twice.
+R45I_MOVES_DECLARED["uniswap_airdrop_cap"] = 0
+
+
+# =====================================================================================================================
+# R45i LANE DILD, ITEM 7 (Jake 2026-12-10): PYTH'S UNVESTED STOCK BACKFILLED FROM THE SCHEDULE REPLAY.
+# docs/r45i_lane_dild.md, docs/r45i_laptop_block_pyth.md. Self-contained. Jake: "Yes: backfill pyth_unvested_tokens
+# from the schedule replay. Genesis leg exactly; the other locks only from each account's creation date. This is an
+# exception to R40 (8) for a replay of the contract's own fixed schedule. Put the genesis leg on ENDING_SCHEDULES.
+# Dilution % of market cap guards only its own outflow legs; net holder yield keeps both."
+# (1) THE EXCEPTION TO R40 (8) ("no derived on-chain backfill", Jake 2026-12-02): a replay of the staking program's own
+#     fixed vesting schedules is allowed. fetch/pyth_chain.replay_backfill (archive_backfill.py --pyth-unvested-only)
+#     writes pyth_unvested_tokens for the days before its first stored day, never over a stored day. Its rows carry
+#     the live read's source with the replay in the bracket and the `archive` marker: one measuring point.
+#     Nothing else of R40 (8) changes: total_supply is not backfilled, so circulating on our basis still starts
+#     2026-12-01 (CIRC_CHANGE_DECLARED_GAP["Pyth"] stands).
+# (2) THE DUMPS: fixtures/r45i_pyth_unvested_replay.json (FIXTURE_APPENDS) holds the replay's days 2025-10-28 (the
+#     dump's first day) to 2026-11-30, read 2026-12-10, and the dump's own two rows (2026-12-01, 12-02) as dumped. It
+#     REPLACES the dump's pyth_unvested_tokens (FIXTURE_APPEND_REPLACES): the dump's two rows come back unchanged.
+# (3) THE GENESIS LEG ON ENDING_SCHEDULES: its four equal steps at the listing time 2023-05-20 14:00 UTC + 1, 2, 3 and
+#     4 x 365 days, read on chain 2026-12-10 (379 accounts, the program's integer rule per account). The last step,
+#     2,154,583,334.002472 PYTH, releases 2027-05-19 14:00 UTC; nothing follows it, so no yearly figure can annualise
+#     it (about 8.7B a year). The leg's day is a stored day of pyth_unvested_tokens, valued at 23:59:59 UTC.
+# (4) THE GUARD SPLIT is in build_workbook (_cp_cols.dil_mc): every project's dilution % of market cap guards only its
+#     outflow legs; net holder yield keeps holder value and the outflows.
+# =====================================================================================================================
+R45I_PYTH_DECIDED = "Jake 2026-12-10 (R45i item 7)"
+R45I_PYTH_FIXTURE = "fixtures/r45i_pyth_unvested_replay.json"
+R40_EXCEPTIONS = dict(globals().get("R40_EXCEPTIONS") or {})
+R40_EXCEPTIONS[("Pyth", "pyth_unvested_tokens")] = {
+    "rule": "R40 (8): no derived on-chain backfill (" + _R40M + ")",
+    "exception": "This is an exception to R40 (8) for a replay of the contract's own fixed schedule.",
+    "decided": R45I_PYTH_DECIDED,
+    "how": "genesis leg exactly; the other locks only from each account's creation date (its oldest transaction)"}
+PYTH_GENESIS_SCHEDULE = {
+    "list_time": 1684591200, "period_s": 31_536_000, "n": 4, "decimals": 6,
+    # unvested (raw, 6 decimals) after 0, 1, 2, 3 and 4 periods: the sum of the 379 accounts' own integer rule
+    "unvested_raw": (8_618_333_336_009_971, 6_463_750_002_007_467, 4_309_166_668_004_972, 2_154_583_334_002_472, 0),
+    "read": "Solana mainnet, staking program pytS9TjG…, 379 PeriodicVestingAfterListing accounts, slot 479,900,228, "
+            "read 2026-12-10",
+    "end": "2027-05-19"}
+
+
+def pyth_genesis_unvested_on(day, spec: dict | None = None) -> float:
+    """R45i: the genesis lockup still unvested at 23:59:59 UTC on `day` (the program's rule, exact)."""
+    import pandas as _pd
+    spec = spec or PYTH_GENESIS_SCHEDULE
+    t = int((_pd.Timestamp(day).normalize() + _pd.Timedelta(days=1)).timestamp()) - 1
+    k = 0 if t < spec["list_time"] else min((t - spec["list_time"]) // spec["period_s"], spec["n"])
+    return spec["unvested_raw"][int(k)] / 10 ** spec["decimals"]
+
+
+ENDING_SCHEDULES["Pyth"] = {
+    "leg": "pyth_unvested_tokens", "fn": pyth_genesis_unvested_on, "end": PYTH_GENESIS_SCHEDULE["end"],
+    "part": "the genesis lockup (its four steps; the other locks run on and are not capped)",
+    "into": ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"), "decided": R45I_PYTH_DECIDED}
+for _m in ("schedule_release_tokens", "schedule_release_usd", "schedule_forward_365_tokens"):
+    METRICS[_m]["only_projects"] = tuple(ENDING_SCHEDULES)
+if (_ROOT_R45I := __import__("pathlib").Path(__file__).resolve().parent / R45I_PYTH_FIXTURE).exists():
+    FIXTURE_APPENDS["Pyth"] = tuple(dict.fromkeys((*FIXTURE_APPENDS.get("Pyth", ()), R45I_PYTH_FIXTURE)))
+    FIXTURE_APPEND_REPLACES[("Pyth", "pyth_unvested_tokens")] = {
+        "file": R45I_PYTH_FIXTURE,
+        "why": "the staking program's own vesting schedules replayed (fetch/pyth_chain.replay_rows, read 2026-12-10): "
+               "the days 2025-10-28..2026-11-30 the dump does not hold, and the dump's own two rows (2026-12-01, "
+               "12-02) unchanged",
+        "decided": R45I_PYTH_DECIDED, "date": "2026-12-10"}
+    # (e) is no longer read only from 2026-12-01: the replay fills its quarter, so a block on another leg no longer
+    # names (e)'s first read (R40 (8)'s COVERAGE_PENDING text). The empty-series texts (SERIES_PENDING) stay for a
+    # store the backfill has not reached.
+    for _m in ("unlock_release_tokens", "outflow_e_tokens", "outflow_e_usd"):
+        COVERAGE_PENDING.pop(("Pyth", _m), None)
+R45I_MOVES_DECLARED["pyth"] = _load_r45i_moves("pyth")
+
+
+# =====================================================================================================================
+# R45j LANE DILD, ITEM 2 (Jake 2026-12-10, follow-up): HYPERLIQUID'S (e) IS WHAT LEFT THE WALLETS. docs/r45i_lane_dild.md
+# section 7. Self-contained. Under Jake's payout rule (R45i item 5: "a team token counts as released when it leaves the
+# team wallet") the release is what left the team, Foundation and Grants wallets. The stock falls did not measure it:
+#   - each payout was netted against the staking rewards credited since the previous read (a k-day gap nets k days);
+#   - ISSUER_MINTS added every day's issuer-side rewards back in full, the Foundation's and Grants' too, which accrue
+#     to stake inside circulating and never land in either stock (about 3,770 HYPE a day, already in (a));
+#   - a team unstake on one day and payout on a later day showed as a rise and then a fall of the Foundation / Grants
+#     spot view (excluded − (staked − team)), so the payout was counted a second time;
+#   - a day counted only where both stocks held a row and the previous one within 3 days on one measuring point.
+# The fix: unlock_release_tokens = issuer_release_replay_tokens, the GROSS HYPE leaving the three wallets to any address
+# outside them (transfers out + HYPE sold), replayed from their own ledgers every run for every complete day
+# (fetch/hl_ledger.py). The stock falls stay beside it as a memo. The two subset series (team, Foundation and Grants)
+# are unchanged.
+# =====================================================================================================================
+R45J_HL_DECIDED = "Jake 2026-12-10 (R45j item 2, under his payout rule of R45i item 5)"
+UNLOCK_FROM_LEDGER = dict(globals().get("UNLOCK_FROM_LEDGER") or {})
+UNLOCK_FROM_LEDGER["Hyperliquid"] = {
+    "metric": "issuer_release_replay_tokens", "memo": "unlock_release_stock_falls_tokens",
+    "label": "HYPE that left the team, Foundation and Grants wallets for any address outside the three, replayed from "
+             "their own ledgers (payout rule, " + R45J_HL_DECIDED + ")",
+    "decided": R45J_HL_DECIDED}
+METRICS["unlock_release_stock_falls_tokens"] = {
+    "label": "MEMO — the falls of the team wallet + the Foundation / Grants spot, issuer-side rewards added back: the "
+             "stock-derived release Hyperliquid's (e) read before R45j (now the wallets' ledgers)",
+    "kind": "flow", "unit": "tokens", "archetypes": [1], "tiers": [1], "sanity_min": 0, "sanity_max": 1e9,
+    "only_projects": ("Hyperliquid",), "view_only": True}
+OUTFLOW_BASIS_NOTE["Hyperliquid"] += (
+    " Since R45j (" + R45J_HL_DECIDED + ") (e) is what left the wallets, read from their own ledgers "
+    "(issuer_release_replay_tokens), not the falls of their stocks.")
+# THE HANDOVER (a change of measuring point is a declared handover): the whole series is restated on the new basis, one
+# point, no seam, as R45b 8d restated Hyperliquid's circulating
+PROJECT_BY_NAME["Hyperliquid"].setdefault("series_handover", {})["unlock_release_tokens"] = {
+    "ordered_points": ("derived:unlock_release", "derived:unlock_from_ledger"),
+    "why": R45J_HL_DECIDED + ": the release is what left the team, Foundation and Grants wallets (their own ledgers), "
+                             "not the falls of their stocks",
+    "composition_change": "the falls of the team wallet + the Foundation / Grants spot view, issuer-side rewards added "
+                          "back -> the gross HYPE leaving the three wallets for outside addresses (issuer_release_"
+                          "replay_tokens) — the whole stored series restated on the new basis",
+    "declared": "2026-12-10"}
+R45I_MOVES_DECLARED["r45j_hyperliquid"] = _load_r45i_moves("hyperliquid", "r45j")
+
+
+# =====================================================================================================================
+# R45j LANE DILD, ITEM 3 (Jake 2026-12-10, follow-up): "These cells should block on the same coverage rule as the market
+# cap cell, and a blocked or part-covered project should stay off the highlight leagues ... the guard has to hold for any
+# project." build_workbook._cp_cols.part_quarter: DILUTION % OF MARKET CAP and every dilution ÷ circulating and ÷ free
+# float cell (each category and the total) is BLOCKED where an outflow leg's stored history starts after the window
+# opens: a part quarter is never annualised. The leagues and boards (highlights.py C8 and C9, reader_home's and the
+# Leaderboards' boards) rank only numbers, so a blocked cell keeps its project off them. docs/r45i_lane_dild.md section 8.
+# =====================================================================================================================
+R45I_MOVES_DECLARED["r45j_guard"] = _load_r45i_moves("guard", "r45j")
