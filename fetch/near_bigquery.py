@@ -88,6 +88,39 @@ def login_needed(state: dict | None = None) -> bool:
     return bool(need) and (not ok or str(need) > str(ok))
 QUOTA_REMINDER = "ADC has no quota project — run `gcloud auth application-default set-quota-project {project}`"
 
+# R45k (Jake 2026-12-11): A BIGQUERY LOGIN THAT DOES NOT LAPSE. Wiston's Google organisation blocks service-account keys
+# on near-data-510309 and its session control expires the ADC login. Jake made wiston-tracker-bigquery on his personal
+# account (no organisation, no billing account: the BigQuery sandbox) with a service account holding
+# roles/bigquery.jobUser. When BQ_SERVICE_ACCOUNT_FILE names its JSON key, every BigQuery reader uses that key and runs
+# every job in THE KEY'S OWN PROJECT; when it is not set, Application Default Credentials as before.
+SA_FILE_ENV = "BQ_SERVICE_ACCOUNT_FILE"
+
+
+def service_account_file() -> str | None:
+    """The service-account key file named in .env (BQ_SERVICE_ACCOUNT_FILE), or None when it is not set."""
+    v = (os.environ.get(SA_FILE_ENV) or "").strip().strip('"').strip("'")
+    return v or None
+
+
+def bq_credentials(declared_project: str) -> tuple:
+    """(credentials, the project every job runs in, "service account" | "user ADC"). The service account when its key
+    file is named (the job project is the key's own project_id); otherwise Application Default Credentials, pinned to
+    the declared project. Raises FileNotFoundError / ValueError / DefaultCredentialsError with the reason."""
+    path = service_account_file()
+    if path:
+        from google.oauth2 import service_account
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"{SA_FILE_ENV} names a file that does not exist")
+        creds = service_account.Credentials.from_service_account_file(path, scopes=ADC_SCOPES)
+        proj = getattr(creds, "project_id", None)
+        if not proj:
+            raise ValueError("the service-account key names no project_id")
+        return creds, proj, "service account"
+    import google.auth
+    creds, _p = google.auth.default(scopes=ADC_SCOPES)
+    return creds, declared_project, "user ADC"
+
+
 
 class ReauthNeeded(Exception):
     """Jake's Application Default Credentials expired (google.auth RefreshError, "Reauthentication is
@@ -391,10 +424,29 @@ class NearBigQuery:
             base["ledger"] = _snap(disk.get("ledger") or {})
             base["ledger_corrections"] = _snap(disk.get("ledger_corrections") or {})
 
+    def job_project(self, spec: dict | None = None) -> str:
+        """The project this reader's jobs run in: the service account's own project, else the declared one."""
+        jp = getattr(self, "_job_project", None)
+        if jp:
+            return jp
+        return (spec or {}).get("project") or "near-data-510309"
+
     def month_used(self, st: dict, month: str | None = None) -> int:
-        """R41: the month's bytes on the shared ledger (every writer's), synced from the file first."""
+        """R41: the month's bytes on the shared ledger (every writer's), synced from the file first. R45k (Jake
+        2026-12-11): a project the month has not run in before starts its own counter at zero — the ledger's figure when
+        it first ran is kept in st["ledger_start"]["<month>|<project>"] and taken off (the month's earlier bytes were
+        billed to another project's free tier)."""
         self._sync_ledger(st)
-        return int((st.get("ledger") or {}).get(month or str(today().date())[:7], 0))
+        month = month or str(today().date())[:7]
+        raw = int((st.get("ledger") or {}).get(month, 0))
+        jp = getattr(self, "_job_project", None)
+        if not jp or jp == "near-data-510309":
+            return raw
+        starts = st.setdefault("ledger_start", {})
+        key = f"{month}|{jp}"
+        if key not in starts:
+            starts[key] = raw
+        return max(raw - int(starts[key]), 0)
 
     def _save(self, st: dict) -> None:
         p = self._path()
@@ -438,34 +490,45 @@ class NearBigQuery:
         public dataset)."""
         if self._client_obj is not None:
             return self._client_obj, None
-        project = os.environ.get(spec["project_env"]) or spec["project"]
-        if project != spec["project"]:
-            return None, (f"{spec['project_env']} names a different project than the declared "
-                          f"{spec['project']} — refused, so no other project is ever billed or touched")
         try:
-            import google.auth
             from google.auth.exceptions import DefaultCredentialsError
             from google.cloud import bigquery
         except ImportError:
             return None, "google-cloud-bigquery is not installed (pip install google-cloud-bigquery)"
-        try:
-            creds, _adc_project = google.auth.default(scopes=ADC_SCOPES)
-        except DefaultCredentialsError:
-            return None, ("no Application Default Credentials — run `gcloud auth application-default login` "
-                          f"then `gcloud auth application-default set-quota-project {spec['project']}` (RUNBOOK 11n)")
-        quota = getattr(creds, "quota_project_id", None)
-        if not quota:
-            # Jake, 2026-10-02: a re-login drops the ADC quota project — say so every time it is missing
-            self.quota_reminder = QUOTA_REMINDER.format(project=spec["project"])
-            log.warning("NEAR BigQuery: %s", self.quota_reminder)
-        if quota and quota != spec["project"]:
-            return None, (f"the ADC quota project is {quota}, not {spec['project']} — refused; run "
-                          f"`gcloud auth application-default set-quota-project {spec['project']}`")
+        if service_account_file():
+            # R45k: the service account's key; every job runs in the key's own project, and only there
+            try:
+                creds, job_project, _kind = bq_credentials(spec["project"])
+            except Exception as e:  # noqa: BLE001 — a bad key file is a reason, never a crash
+                return None, f"the service-account key ({SA_FILE_ENV}) could not be read: {type(e).__name__}: {e}"
+            env_project = os.environ.get(spec["project_env"])
+            if env_project and env_project != job_project:
+                return None, (f"{spec['project_env']} names {env_project}, not the key's project {job_project} — "
+                              f"refused, so no other project is ever billed or touched")
+        else:
+            project = os.environ.get(spec["project_env"]) or spec["project"]
+            if project != spec["project"]:
+                return None, (f"{spec['project_env']} names a different project than the declared "
+                              f"{spec['project']} — refused, so no other project is ever billed or touched")
+            try:
+                creds, job_project, _kind = bq_credentials(spec["project"])
+            except DefaultCredentialsError:
+                return None, ("no Application Default Credentials — run `gcloud auth application-default login` "
+                              f"then `gcloud auth application-default set-quota-project {spec['project']}` (RUNBOOK 11n)")
+            quota = getattr(creds, "quota_project_id", None)
+            if not quota:
+                # Jake, 2026-10-02: a re-login drops the ADC quota project — say so every time it is missing
+                self.quota_reminder = QUOTA_REMINDER.format(project=spec["project"])
+                log.warning("NEAR BigQuery: %s", self.quota_reminder)
+            if quota and quota != spec["project"]:
+                return None, (f"the ADC quota project is {quota}, not {spec['project']} — refused; run "
+                              f"`gcloud auth application-default set-quota-project {spec['project']}`")
         self._bq = bigquery
-        self._client_obj = bigquery.Client(project=spec["project"], credentials=creds)
-        if getattr(self._client_obj, "project", spec["project"]) != spec["project"]:
+        self._job_project = job_project
+        self._client_obj = bigquery.Client(project=job_project, credentials=creds)
+        if getattr(self._client_obj, "project", job_project) != job_project:
             self._client_obj = None
-            return None, f"the BigQuery client resolved a project other than {spec['project']} — refused"
+            return None, f"the BigQuery client resolved a project other than {job_project} — refused"
         return self._client_obj, None
 
     def _params(self, params: dict):
@@ -571,8 +634,9 @@ class NearBigQuery:
                 raise ReauthNeeded(str(e)) from e
             out.fail(SOURCE, name, f"{what}: {type(e).__name__}: {str(e)[:200]}", TIER)
             return None
-        if getattr(job, "project", spec["project"]) != spec["project"]:
-            out.fail(SOURCE, name, f"{what}: the job ran in a project other than {spec['project']} — stopped", TIER)
+        jp = self.job_project(spec)
+        if getattr(job, "project", jp) != jp:
+            out.fail(SOURCE, name, f"{what}: the job ran in a project other than {jp} — stopped", TIER)
             return None
         billed_mode = billed
         billed = int(getattr(job, "total_bytes_billed", None) or est)
@@ -624,7 +688,16 @@ class NearBigQuery:
         month = str(today().date())[:7]
         budget, used = int(spec["monthly_budget_bytes"]), self.month_used(st, month)    # R41: the shared ledger
         reserve, how = self._reserve(spec, st)
-        line = (f"QUOTA {month}: {self._run_bytes / 1e9:,.2f} GB billed this run (backfill "
+        jp = self.job_project(spec)
+        fresh = ""
+        if jp != "near-data-510309":
+            start = int((st.get("ledger_start") or {}).get(f"{month}|{jp}", 0))
+            if start:
+                fresh = (f"; project {jp}: its counter started at zero this month ({start / 1e9:,.1f} GB earlier "
+                         f"this month were billed to near-data-510309)")
+            else:
+                fresh = f"; project {jp}"
+        line = (f"QUOTA {month}{fresh}: {self._run_bytes / 1e9:,.2f} GB billed this run (backfill "
                 f"{self._backfill_bytes / 1e9:,.2f} GB); month used {used / 1e9:,.1f} GB; remaining "
                 f"{(budget - used) / 1e9:,.1f} GB of the {budget / 1e9:,.0f} GB budget (free tier 1 TB); ")
         if reserve is None:

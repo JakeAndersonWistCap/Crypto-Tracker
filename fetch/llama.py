@@ -2117,6 +2117,9 @@ class DefiLlama:
 # to primary until it fetches on a live run — this book has been burned by the other order. The
 # adapter runs, reports exactly what came back, and refuses to store until somebody flips the
 # flag on the strength of a run that worked.
+MORPHO_SKIP_CAP = 10_000                # blue-api's largest accepted skip (2026-12-11)
+
+
 def _collateral_usd(asset: dict):
     """The collateral's USD price from blue-api's Asset (P3-A5): `price` is an AssetPrice object {usd, timestamp} since
     blue-api renamed `priceUsd` (2026-11-02 error: 'Cannot query field "priceUsd" on type "Asset". Did you mean
@@ -2299,16 +2302,30 @@ class MorphoBlueApi:
         for k in range(days, 0, -1):
             d0 = end - pd.Timedelta(days=k)
             t0, t1 = int(d0.timestamp()), int(d0.timestamp()) + 86399
-            bonus, n, unpriced, skip = 0.0, 0, 0, 0
+            bonus, n, unpriced = 0.0, 0, 0
+            # R45k (Jake 2026-12-11): Morpho's API now refuses skip above 10,000 ("Input validation failed": skip must
+            # not be greater than 10000), and a busy day holds more liquidations than that (15,441 on 2026-12-09). The
+            # day is read in time slices: a slice whose countTotal is above the cap is split in two until each one can
+            # be paged within it. Every second of the day is read once; nothing is sampled.
+            slices, skip, s0, s1 = [(t0, t1)], 0, None, None
             try:
-                while True:
+                while slices or s0 is not None:
+                    if s0 is None:
+                        s0, s1 = slices.pop(0)
+                        skip = 0
                     page = self._query(api["endpoint"], spec["query"],
                                        {"skip": skip, "w": {"type_in": ["Liquidation"], "chainId_in": ids,
-                                                            "timestamp_gte": t0, "timestamp_lte": t1}})
+                                                            "timestamp_gte": s0, "timestamp_lte": s1}})
                     if (page or {}).get("errors"):
                         raise ValueError("GraphQL: " + "; ".join(str(e.get("message", e))[:160]
                                                                  for e in page["errors"][:3]))
                     node = (((page or {}).get("data") or {}).get("marketTransactions") or {})
+                    total = (node.get("pageInfo") or {}).get("countTotal")
+                    if skip == 0 and total is not None and int(total) > MORPHO_SKIP_CAP and s1 > s0:
+                        mid = (s0 + s1) // 2
+                        slices[:0] = [(s0, mid), (mid + 1, s1)]
+                        s0 = None
+                        continue
                     items = node.get("items") or []
                     for it in items:
                         m = it.get("market") or {}
@@ -2327,10 +2344,9 @@ class MorphoBlueApi:
                         lif = min(1.15, 1.0 / (0.3 * lltv + 0.7))
                         tok = int(seized) / 10 ** int(ca.get("decimals") or 18)
                         bonus += tok * (1.0 - 1.0 / lif) * usd
-                    total = (node.get("pageInfo") or {}).get("countTotal")
                     skip += len(items)
                     if not items or (total is not None and skip >= int(total)):
-                        break
+                        s0 = None                     # this slice is read; the next one, if any
             except Exception as e:  # noqa: BLE001 — a failed reference must not kill the run
                 out.fail(self.SOURCE, name, f"{metric} {d0.date()}: liquidation query failed: {e}", self.TIER)
                 return

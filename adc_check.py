@@ -31,6 +31,7 @@ R15 (Jake 2026-11-20: the 11-19 scheduled run stayed open at "BigQuery check"): 
 from __future__ import annotations
 
 import os
+from pathlib import Path
 import sys
 import threading
 
@@ -100,6 +101,11 @@ def adc_path() -> str:
 
 
 def main() -> int:
+    try:                                                   # R45k: .env names the service-account key file
+        from dotenv import load_dotenv
+        load_dotenv(Path(__file__).resolve().parent / ".env")
+    except Exception:  # noqa: BLE001
+        pass
     project = _project()
     login = _login()
     no_prompts()
@@ -109,17 +115,28 @@ def main() -> int:
         from google.cloud import bigquery
     except ImportError:
         return fail(EXIT_NO_CREDS, "google-cloud-bigquery is not installed", "pip install google-cloud-bigquery")
-    path = adc_path()
-    if not os.path.isfile(path):
-        return fail(EXIT_NO_CREDS, "no Application Default Credentials (no login on this machine)", login)
-    try:
-        creds, _ = google.auth.load_credentials_from_file(path, scopes=ADC_SCOPES)
-    except (DefaultCredentialsError, ValueError, OSError) as e:
-        return fail(EXIT_NO_CREDS, f"the ADC file is unreadable ({type(e).__name__})", login)
-    quota = getattr(creds, "quota_project_id", None)
-    if quota != project:
-        return fail(4, f"the ADC quota project is {quota or 'NOT SET'}, not {project}",
-                    f"gcloud auth application-default set-quota-project {project}")
+    from fetch.near_bigquery import SA_FILE_ENV, bq_credentials, service_account_file
+    kind = "user ADC"
+    if service_account_file():
+        # R45k (Jake 2026-12-11): the service account's key; the query runs in the key's own project
+        try:
+            creds, project, kind = bq_credentials(project)
+        except Exception as e:  # noqa: BLE001
+            return fail(EXIT_NO_CREDS, f"the service-account key ({SA_FILE_ENV}) could not be read "
+                                       f"({type(e).__name__}: {str(e)[:120]})",
+                        f"check {SA_FILE_ENV} in .env names the key file")
+    else:
+        path = adc_path()
+        if not os.path.isfile(path):
+            return fail(EXIT_NO_CREDS, "no Application Default Credentials (no login on this machine)", login)
+        try:
+            creds, _ = google.auth.load_credentials_from_file(path, scopes=ADC_SCOPES)
+        except (DefaultCredentialsError, ValueError, OSError) as e:
+            return fail(EXIT_NO_CREDS, f"the ADC file is unreadable ({type(e).__name__})", login)
+        quota = getattr(creds, "quota_project_id", None)
+        if quota != project:
+            return fail(4, f"the ADC quota project is {quota or 'NOT SET'}, not {project}",
+                        f"gcloud auth application-default set-quota-project {project}")
     try:
         client = bigquery.Client(project=project, credentials=creds)
         retry = bigquery.DEFAULT_RETRY.with_deadline(QUERY_TIMEOUT_S)
@@ -145,7 +162,8 @@ def main() -> int:
         return fail(8, f"the one-row query failed ({type(e).__name__}: {text[:160]})",
                     "check the network, then: python adc_check.py")
     billed = getattr(job, "total_bytes_billed", None)
-    print(f"BIGQUERY CHECK: OK - user ADC, quota project {project}: one-row query returned {len(rows)} row(s)"
+    print(f"BIGQUERY CHECK: OK - {kind}, {'job' if kind == 'service account' else 'quota'} project {project}: "
+          f"one-row query returned {len(rows)} row(s)"
           + (f", {int(billed) / 1e6:,.0f} MB billed" if billed is not None else ""), flush=True)
     return 0
 

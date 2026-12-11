@@ -512,6 +512,11 @@ def _run_locked(db: Path, ctx: dict, rd, now) -> int:
 
 
 def main(argv=None) -> int:
+    try:                                                   # R45k: .env names the service-account key file
+        from dotenv import load_dotenv
+        load_dotenv(Path(__file__).resolve().parent / ".env")
+    except Exception:  # noqa: BLE001
+        pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=("plan", "dry-run", "run"))
     ap.add_argument("--db", default=str(ROOT / "metrics.db"))
