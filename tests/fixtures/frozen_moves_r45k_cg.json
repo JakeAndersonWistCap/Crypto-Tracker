@@ -1,0 +1,410 @@
+{
+ "Aerodrome": {
+  "audit|CP Comparability|Trend — cp_subsidy_cover (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +9%/yr (4Q) · 2/4 improved · QoQ -13.8%",
+    "to": "▲ · +4%/yr (4Q) · 1/4 improved · QoQ -13.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fdv (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +113%/yr (4Q) · 2/4 improved · QoQ +83.6%",
+    "to": "▲ · +125%/yr (4Q) · 2/4 improved · QoQ +83.6%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -57%/yr (4Q) · 0/4 improved · QoQ -36.1%",
+    "to": "▼ · -59%/yr (4Q) · 0/4 improved · QoQ -36.1%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fees_issuance_q0_issuance_at_each_day_s_price (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +2%/yr (4Q) · 2/3 improved · QoQ -16.1%",
+    "to": "▼ · -4%/yr (4Q) · 1/3 improved · QoQ -16.1%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +113%/yr (4Q) · 2/4 improved · QoQ +83.6%",
+    "to": "▲ · +125%/yr (4Q) · 2/4 improved · QoQ +84.5%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +89%/yr (4Q) · 2/4 improved · QoQ +77.9%",
+    "to": "▲ · +99%/yr (4Q) · 2/4 improved · QoQ +77.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.73777963,
+    "to": 0.651351319,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.758441324,
+    "to": 0.574621194,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "Aethir": {
+  "audit|A2 Coordination|Trend — a2_rev_vs_emissions_value (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +65%/yr (4Q) · 1/3 improved · QoQ -9.6%",
+    "to": "▲ · +60%/yr (4Q) · 1/3 improved · QoQ -9.6%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -29%/yr (4Q) · 1/4 improved · QoQ +50.8%",
+    "to": "▼ · -24%/yr (4Q) · 1/4 improved · QoQ +50.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -56%/yr (4Q) · 1/4 improved · QoQ +36.5%",
+    "to": "▼ · -54%/yr (4Q) · 1/4 improved · QoQ +36.5%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A2 Coordination|Revenue ÷ emissions (x), −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 10.6172521,
+    "to": 11.4524308,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A2 Coordination|Revenue ÷ emissions (x), −3 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 5.16870679,
+    "to": 5.18863949,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "Chainlink": {
+  "audit|A2 Coordination|Trend — a2_rev_vs_emissions_value (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +34%/yr (4Q) · 2/3 improved · QoQ -15.8%",
+    "to": "▲ · +31%/yr (4Q) · 2/3 improved · QoQ -15.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Contract vs dashboard divergence (flagged when beyond tolerance)": [
+   {
+    "date": "2026-12-11",
+    "from": "n/a — buyback_fund_balance_dashboard (now): gap — entry DELIBERATELY disabled in sources.yaml — the page is on file (https://metrics.chain.link/reserve) and the entry's note records why it is not armed",
+    "to": "n/a — buyback_fund_balance_dashboard (now): gap — entry DELIBERATELY disabled in sources.yaml — the page is on file (metrics.chain.link) and the entry's note records why it is not armed",
+    "why": "Jake 2026-12-11 R45k: stored text carries host names only (the gap reason's URL cut to its host)"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Reserve balance — cross-check (protocol dashboard)": [
+   {
+    "date": "2026-12-11",
+    "from": "n/a — Data: gap — entry DELIBERATELY disabled in sources.yaml — the page is on file (https://metrics.chain.link/reserve) and the entry's note records why it is not armed",
+    "to": "n/a — Data: gap — entry DELIBERATELY disabled in sources.yaml — the page is on file (metrics.chain.link) and the entry's note records why it is not armed",
+    "why": "Jake 2026-12-11 R45k: stored text carries host names only (the gap reason's URL cut to its host)"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +21%/yr (4Q) · 2/4 improved · QoQ -17.8%",
+    "to": "▲ · +18%/yr (4Q) · 2/4 improved · QoQ -17.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fdv (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -14%/yr (4Q) · 1/4 improved · QoQ +54.9%",
+    "to": "▼ · -11%/yr (4Q) · 1/4 improved · QoQ +54.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +6%/yr (4Q) · 3/4 improved · QoQ -32.4%",
+    "to": "▲ · +4%/yr (4Q) · 3/4 improved · QoQ -31.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -4%/yr (4Q) · 1/4 improved · QoQ +58.8%",
+    "to": "▼ · -1%/yr (4Q) · 1/4 improved · QoQ +58.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -14%/yr (4Q) · 1/4 improved · QoQ +54.9%",
+    "to": "▼ · -11%/yr (4Q) · 1/4 improved · QoQ +54.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A2 Coordination|Revenue ÷ emissions (x), −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 3.1669604,
+    "to": 3.34747973,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A2 Coordination|Revenue ÷ emissions (x), −3 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 2.25308676,
+    "to": 2.25980925,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0930080641,
+    "to": 0.0931563666,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.101302577,
+    "to": 0.101317076,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "Ether.fi": {
+  "audit|Master|Trend — master_fdv (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -25%/yr (4Q) · 1/4 improved · QoQ +74.9%",
+    "to": "▼ · -14%/yr (4Q) · 1/4 improved · QoQ +74.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -19%/yr (4Q) · 1/4 improved · QoQ +78.2%",
+    "to": "▼ · -7%/yr (4Q) · 1/4 improved · QoQ +78.2%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -25%/yr (4Q) · 1/4 improved · QoQ +74.9%",
+    "to": "▼ · -14%/yr (4Q) · 1/4 improved · QoQ +74.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "GEODNET": {
+  "audit|A2 Coordination|Trend — a2_rev_vs_emissions_value (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +60%/yr (4Q) · 2/3 improved · QoQ +10.3%",
+    "to": "▲ · +58%/yr (4Q) · 3/3 improved · QoQ +10.3%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0591646736,
+    "to": 0.0611806152,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -15%/yr (4Q) · 2/3 improved · QoQ -25.4%",
+    "to": "▼ · -16%/yr (4Q) · 2/3 improved · QoQ -25.4%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_subsidy_cover (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +60%/yr (4Q) · 2/3 improved · QoQ +10.3%",
+    "to": "▲ · +58%/yr (4Q) · 3/3 improved · QoQ +10.3%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_actual_buyback_q0_observed (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +68%/yr (4Q) · 4/4 improved · QoQ +5.5%",
+    "to": "▲ · +70%/yr (4Q) · 4/4 improved · QoQ +5.5%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -15%/yr (4Q) · 2/3 improved · QoQ -25.4%",
+    "to": "▼ · -16%/yr (4Q) · 2/3 improved · QoQ -25.4%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A2 Coordination|Revenue ÷ emissions (x), −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.712409011,
+    "to": 0.732538375,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0591646736,
+    "to": 0.0611806152,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.526071093,
+    "to": 0.522631165,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "Morpho": {
+  "audit|Master|Trend — master_fdv (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +89%/yr (4Q) · 3/4 improved · QoQ +15.8%",
+    "to": "▲ · +99%/yr (4Q) · 3/4 improved · QoQ +15.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -39%/yr (4Q) · 0/4 improved · QoQ -1.6%",
+    "to": "▼ · -42%/yr (4Q) · 0/4 improved · QoQ -1.6%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +96%/yr (4Q) · 3/4 improved · QoQ +16.8%",
+    "to": "▲ · +190%/yr (4Q) · 3/4 improved · QoQ +24.0%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +89%/yr (4Q) · 3/4 improved · QoQ +15.8%",
+    "to": "▲ · +99%/yr (4Q) · 3/4 improved · QoQ +15.8%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "Plume": {
+  "audit|A3 Revenue Buyback|Revenue Δ6m": [
+   {
+    "date": "2026-12-11",
+    "from": "<absent>",
+    "to": -0.577642841,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|CP Comparability|Trend — cp_hvy (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "– · 4Q n/a · 0/2 improved · QoQ n/a",
+    "to": "– · NEW since Q-3 · 0/2 improved · QoQ -42.4%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ },
+ "Uniswap": {
+  "audit|Master|Trend — master_fdv (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +53%/yr (4Q) · 2/4 improved · QoQ +105.9%",
+    "to": "▲ · +57%/yr (4Q) · 2/4 improved · QoQ +105.9%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +58%/yr (4Q) · 2/4 improved · QoQ +25.3%",
+    "to": "▲ · +54%/yr (4Q) · 2/4 improved · QoQ +25.3%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +53%/yr (4Q) · 2/4 improved · QoQ +105.9%",
+    "to": "▲ · +63%/yr (4Q) · 2/4 improved · QoQ +107.0%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▲ · +56%/yr (4Q) · 2/4 improved · QoQ +107.2%",
+    "to": "▲ · +60%/yr (4Q) · 2/4 improved · QoQ +107.2%",
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −2 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.663030286,
+    "to": 0.642326643,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ],
+  "reader|A3 Revenue Buyback|To holders ÷ new supply, −3 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0448666214,
+    "to": 0.0445275608,
+    "why": "Jake 2026-12-11 R45k B1 CoinGecko re-read"
+   }
+  ]
+ }
+}
