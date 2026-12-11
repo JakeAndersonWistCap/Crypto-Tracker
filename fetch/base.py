@@ -49,7 +49,7 @@ def new_run_id() -> str:
 # redact() is applied at every sink (LogEntry, FetchOutput.fail/gap, the logging filter, the CLI
 # stdout wrapper, the store's run_log/gap rows, the workbook's Run Log), so no call site has to
 # remember. Three layers, each enough on its own for the common case:
-#   1. every URL is cut to scheme://host — the path and query are where keys live;
+#   1. every URL is cut to its host name (R45k, 2026-12-11: no scheme, port, path or query);
 #   2. key=value / apikey=value style parameters outside a URL are masked;
 #   3. the VALUES of secret-bearing environment variables (*_KEY, *_TOKEN, *_SECRET, and the
 #      path/query of every *_URL) are masked wherever they appear, URL or not.
@@ -116,23 +116,19 @@ def _env_secrets_now() -> list[str]:
     return sorted(set(out), key=len, reverse=True)
 
 
+def host_of(url) -> str:
+    """The host name of a URL and nothing else: no scheme, user, password, port, path or query. Jake's rule
+    (2026-12-11): stored text, logs and workbooks carry host names only, never keys or URLs."""
+    s = str(url).strip()
+    m = _re.match(r"^(?:[A-Za-z][A-Za-z0-9+.-]*://)?([^/\s?#'\"<>)\]]+)", s)
+    host = m.group(1) if m else s
+    return host.split("@")[-1].split(":")[0].lower() or "<no host>"
+
+
 def _url(m) -> str:
-    scheme, host, rest = m.group(1), m.group(2), m.group(3) or ""
-    bare = host.split("@")[-1].split(":")[0].lower()
-    if "@" in host:                                   # user:pass@host
-        host = "***@" + host.split("@")[-1]
-    if any(bare == h or bare.endswith("." + h) for h in _KEYED_HOSTS):
-        return f"{scheme}://{host}"
-    path, _, query = rest.partition("?")
-    if "/v2/" in path:
-        return f"{scheme}://{host}{mask_v2(path)}"
-    segs = path.split("/")
-    if any(_KEYISH.match(x) and not _HEX_DIGEST.match(x) for x in segs):
-        return f"{scheme}://{host}"
-    if query:
-        query = _KEY_PARAM.sub(lambda q: q.group(1) + "***", query)
-        return f"{scheme}://{host}{path}?{query}"
-    return f"{scheme}://{host}{path}"
+    # R45k (Jake 2026-12-11): EVERY URL is cut to its host name. The path and query are where keys live,
+    # and a rule that keeps "harmless" paths has to guess which ones are harmless.
+    return host_of(m.group(2))
 
 
 def redact(text) -> str:
@@ -422,10 +418,33 @@ class HttpError(RuntimeError):
 
 
 def mask_url(url) -> str:
-    """The URL with everything after /v2/ masked (Round G3: a keyed endpoint carries its key in the path)."""
-    s = str(url)
-    i = s.find("/v2/")
-    return s if i < 0 else s[:i + 4] + "***"
+    """The URL's host name only (R45k, Jake 2026-12-11; was: everything after /v2/ masked, Round G3)."""
+    return host_of(url)
+
+
+def safe_source(source):
+    """THE HELPER FOR A STORED SOURCE STRING (R45k, Jake 2026-12-11). A source string names where a value was read and
+    is part of how the build tells one measuring point from another, so it is changed only where a key could sit: the
+    values of secret environment variables are masked and every full URL (with its scheme) is cut to its host name. A
+    keyless path written without a scheme (fluid_buybacks:api.fluid.io/v2/...) is left as it is, so no stored series
+    changes its name. None stays None."""
+    if source is None:
+        return None
+    try:
+        s = str(source)
+        for secret in _env_secrets():
+            if secret in s:
+                s = s.replace(secret, "***")
+        return _URL_ANY.sub(_url, s)
+    except Exception:  # noqa: BLE001 — never raise, never fall back to the raw text
+        return "<unprintable: redaction failed>"
+
+
+def safe_text(text):
+    """THE ONE HELPER every writer uses before text reaches the store, a log or a workbook: redact(), which cuts
+    every URL to its host name, masks key=value parameters and masks the values of secret environment variables.
+    None stays None."""
+    return None if text is None else redact(text)
 
 
 class BudgetExhausted(RuntimeError):

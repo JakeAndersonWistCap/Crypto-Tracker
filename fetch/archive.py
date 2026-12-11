@@ -39,7 +39,7 @@ import pandas as pd
 
 import config
 
-from .base import AdaptivePacer, FetchOutput, LONG_COLUMNS, Progress, RateLimitedTooLong, redact, _measuring_point, derive_flow_from_cumulative, today
+from .base import AdaptivePacer, FetchOutput, LONG_COLUMNS, Progress, RateLimitedTooLong, redact, safe_source, _measuring_point, derive_flow_from_cumulative, today
 from .logcache import atomic_write_text
 
 log = logging.getLogger("token_metrics.fetch.archive")
@@ -683,7 +683,7 @@ def apply_day_boundary_restatement(store, project: str, stock: str, plan: dict) 
                 """INSERT INTO metrics(date, project, metric, value, source, tier, fetched_at) VALUES (?,?,?,?,?,?,?)
                    ON CONFLICT(date, project, metric) DO UPDATE SET value=excluded.value, source=excluded.source,
                    tier=excluded.tier, fetched_at=excluded.fetched_at""",
-                (pd.Timestamp(r.date).strftime("%Y-%m-%d"), project, r.metric, float(r.value), str(r.source),
+                (pd.Timestamp(r.date).strftime("%Y-%m-%d"), project, r.metric, float(r.value), safe_source(str(r.source)),
                  int(r.tier) if pd.notna(r.tier) else 2, now))
             written += 1
     return len(plan["restated"]), deleted, written

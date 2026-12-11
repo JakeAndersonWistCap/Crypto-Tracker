@@ -1405,13 +1405,14 @@ def write_restated(con, project: str, metric: str, frame, days: dict, run_id: st
     dated that day (whatever its time part or source) is deleted and logged (console, Run Log), then the new row is
     inserted - one value per day remains. Returns the lines logged."""
     from store import utcnow
+    from fetch.base import safe_source, safe_text
     lines, now = [], utcnow()
 
     def log_line(line):
         lines.append(line)
         con.execute("INSERT INTO run_log(run_id, ts, source, tier, project, rows, status, message) "
                     "VALUES (?,?,?,?,?,?,?,?)", (run_id, now, f"restate:{RESTATE_ID}", None, project, 1, "ok",
-                                                 line[:2000]))
+                                                 safe_text(line)[:2000]))
     with con:
         for r in frame.itertuples(index=False):
             d = str(r.date)[:10]
@@ -1425,7 +1426,7 @@ def write_restated(con, project: str, metric: str, frame, days: dict, run_id: st
                         (project, metric, d))
             tier = None if r.tier is None or (isinstance(r.tier, float) and math.isnan(r.tier)) else int(r.tier)
             con.execute("INSERT INTO metrics(date, project, metric, value, source, tier, fetched_at) "
-                        "VALUES (?,?,?,?,?,?,?)", (d, project, metric, float(r.value), str(r.source), tier, now))
+                        "VALUES (?,?,?,?,?,?,?)", (d, project, metric, float(r.value), safe_source(str(r.source)), tier, now))
             log_line(f"RESTATE {RESTATE_ID}: {days[d]} {project} / {metric} {d} {float(r.value):,.2f} ({r.source})")
     return lines
 

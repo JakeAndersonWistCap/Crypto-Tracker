@@ -237,6 +237,8 @@ def _read_and_store(store_mod, today) -> int:
 
 
 if __name__ == "__main__":
+    from fetch.base import install_redaction as _install_redaction   # R45k: no key reaches the run's log
+    _install_redaction()
     import progress                                    # stdout line-buffered when piped (2026-10-11)
     progress.line_buffered()
     sys.exit(main())

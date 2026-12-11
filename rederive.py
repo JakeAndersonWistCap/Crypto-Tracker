@@ -189,6 +189,7 @@ def apply_plan(conn: sqlite3.Connection, plan: Plan) -> tuple[int, int]:
     if plan.blocked:
         raise ValueError(f"refusing to apply a blocked plan: {plan.blocked}")
     from store import utcnow
+    from fetch.base import safe_source, safe_text
     now = utcnow()
     with conn:                                   # BEGIN ... COMMIT, ROLLBACK on any exception
         removed = conn.execute(
@@ -200,7 +201,7 @@ def apply_plan(conn: sqlite3.Connection, plan: Plan) -> tuple[int, int]:
                ON CONFLICT(date, project, metric) DO UPDATE SET
                  value=excluded.value, source=excluded.source, tier=excluded.tier,
                  fetched_at=excluded.fetched_at""",
-            [(p.date, plan.project, plan.flow_metric, float(p.value), p.source, p.tier, now)
+            [(p.date, plan.project, plan.flow_metric, float(p.value), safe_source(p.source), p.tier, now)
              for p in plan.proposed])
         written = len(plan.proposed)
     return removed, written

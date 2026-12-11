@@ -456,5 +456,7 @@ def test_never_print_anything_after_v2():
     assert mask_v2("/v2/historicalChainTvl/Plume Mainnet") == "/v2/***"
     assert mask_v2("/protocol/morpho") == "/protocol/morpho"
     assert redact("slowest: /v2/historicalChainTvl/Plume 12.7s") == "slowest: /v2/*** 12.7s"
-    assert redact("https://api.etherscan.io/v2/api?chainid=1&apikey=K") == "https://api.etherscan.io/v2/***"
-    assert redact("https://base-mainnet.g.alchemy.com/v2/abc123") == "https://base-mainnet.g.alchemy.com"
+    # R45k (Jake 2026-12-11): every URL is cut to its host name.
+    # Was: == "https://api.etherscan.io/v2/***" and == "https://base-mainnet.g.alchemy.com"
+    assert redact("https://api.etherscan.io/v2/api?chainid=1&apikey=K") == "api.etherscan.io"
+    assert redact("https://base-mainnet.g.alchemy.com/v2/abc123") == "base-mainnet.g.alchemy.com"

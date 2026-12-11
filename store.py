@@ -304,6 +304,22 @@ def _redact(text):
     from fetch.base import redact
     return redact(text)
 
+
+_SAFE_SOURCE_MEMO: dict = {}
+
+
+def _safe_source(source):
+    """A stored source string with any key or URL cut to its host (R45k, Jake 2026-12-11). Memoised: a build
+    upserts the same few thousand source strings many times."""
+    if source is None or (isinstance(source, float) and source != source):
+        return source
+    s = str(source)
+    got = _SAFE_SOURCE_MEMO.get(s)
+    if got is None:
+        from fetch.base import safe_source
+        got = _SAFE_SOURCE_MEMO[s] = safe_source(s)
+    return got
+
 class Store:
     def __init__(self, path: Path | str = DB_PATH):
         self.path = Path(path)
@@ -424,7 +440,7 @@ class Store:
         df = df.dropna(subset=["value"]).drop_duplicates(subset=["date", "project", "metric"], keep="last")
         now = utcnow()
         rows = [
-            (r.date, r.project, r.metric, float(r.value), r.source,
+            (r.date, r.project, r.metric, float(r.value), _safe_source(r.source),
              # Already safe via int(), and routed through the same helper anyway so there is ONE
              # rule for integer columns rather than one site that happens to be careful.
              _int_or_none(None if not pd.notna(r.tier) else r.tier, "metrics.tier",
@@ -581,7 +597,7 @@ class Store:
                                         action, source, tier, prior_date, basis)
                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             [(run_id, ts, i["project"], i["metric"], i.get("date"), i.get("value"), i.get("prior_value"),
-              i["reason"], i["action"], i.get("source"),
+              _redact(i["reason"]), i["action"], _safe_source(i.get("source")),
               _int_or_none(i.get("tier"), "review_queue.tier",
                            f"{i.get('project')}/{i.get('metric')} via {i.get('reason')}"),
               i.get("prior_date"), _redact(i.get("basis")) if i.get("basis") else i.get("basis"))
@@ -619,9 +635,9 @@ class Store:
             "INSERT INTO staging (run_id, ts, date, project, name, value, source, tier, note) "
             "VALUES (?,?,?,?,?,?,?,?,?)",
             [(run_id, ts, i.get("date"), i["project"], i["name"], i.get("value"),
-              i.get("source"),
+              _safe_source(i.get("source")),
               _int_or_none(i.get("tier"), "staging.tier", f"{i.get('project')}/{i.get('name')}"),
-              i.get("note", "")) for i in items],
+              _redact(i.get("note", "") or "")) for i in items],
         )
         self.conn.commit()
         return len(items)

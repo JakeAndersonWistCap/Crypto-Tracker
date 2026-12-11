@@ -224,6 +224,8 @@ def guarded(timeout_s: float | None = None, argv0: str | None = None) -> int:
 
 
 if __name__ == "__main__":
+    from fetch.base import install_redaction as _install_redaction   # R45k: no key reaches the run's log
+    _install_redaction()
     import progress                                    # stdout line-buffered when piped (2026-10-11)
     progress.line_buffered()
     if os.environ.get("ADC_CHECK_CHILD") == "1":

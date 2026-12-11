@@ -344,6 +344,8 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    from fetch.base import install_redaction as _install_redaction   # R45k: no key reaches the run's log
+    _install_redaction()
     import progress
     progress.line_buffered()
     sys.exit(main())
