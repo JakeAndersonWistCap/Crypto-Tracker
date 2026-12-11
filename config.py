@@ -60630,3 +60630,18 @@ def _load_r45k_moves(name: str) -> int:
 
 
 R45K_MOVES_DECLARED = {"cg": _load_r45k_moves("cg")}
+
+
+# =====================================================================================================================
+# R45l (Jake 2026-12-11, answers to three decisions).
+# 1(a) PYTH: holder revenue is never annualised from a part window. Where an S13 line's series starts after its 90-day
+# window opens, All projects reads "waiting on data until <the day a full window forms>" (reader.part_window). Pyth only
+# for now; the Council-vault scan backfill (fixtures/r45l_pyth_council_rows.json, for load_rows.py) fills the window.
+S13_FULL_WINDOW = ("Pyth",)
+# 3 WORLD MOBILE: "no public revenue source exists that I can find" — Revenue (annualised) and FDV ÷ revenue read "not
+# published", with this note; the Data label does not count it either way (a known gap, not a build fault).
+REVENUE_NOT_PUBLISHED = {
+    "World Mobile": "Not published: World Mobile does not publish its revenue, and no public source carries it. This is "
+                    "a known gap, not a build fault. The one fee series held is World Mobile Chain gas, which is not "
+                    "what World Mobile's customers pay the company.",
+}

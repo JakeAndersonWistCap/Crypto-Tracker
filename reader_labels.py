@@ -200,6 +200,10 @@ def _judge(src, label: str, asof, A=None, name: str = "") -> dict:
     import build_workbook as bw                            # noqa: PLC0415
     import reader                                          # noqa: PLC0415
     out = {"what": label, "state": "skip", "why": "", "until": None}
+    import config                                          # noqa: PLC0415
+    if label == "Revenue" and (getattr(config, "REVENUE_NOT_PUBLISHED", {}) or {}).get(name):
+        out["why"] = "not published by the project (a known gap, not counted either way)"   # R45l, Jake 2026-12-11
+        return out
     if src is None:
         return out
     text = str(src.text or "").strip()

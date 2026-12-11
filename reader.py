@@ -73,6 +73,7 @@ TEXT_FMT = "@"
 CODES = {"n/a": "808080", "blocked": "C00000", "not wired": "C65911", "by design": "44546A", "parked": "7F7F7F",
          "unranked": "595959", "secondary": "2F5597", "no new supply": "375623", "no emissions": "375623",
          "not yet split": "806000",                 # PR1.S13: a project's three revenue lines before its own round
+         "not published": "808080",                 # R45l (Jake 2026-12-11): the project publishes no such figure
          "lumpy": "7030A0",                         # PR1B.10a: a change whose window is carried by a few days
          "not verified": "7F7F7F",                  # R17: no source can evidence the cell (config.NOT_VERIFIED) — grey
          "history filling": "7F7F7F",               # R20: only old history is missing, the series is read — grey
@@ -267,6 +268,8 @@ def code_of(text: str) -> str:
         return "not yet split"
     if t.startswith("not declared"):                   # R45b 8b (Jake 2026-12-10): an undeclared share, never 0
         return "not declared"
+    if t.startswith("not published"):                  # R45l (Jake 2026-12-11): a known gap, not a build fault
+        return "not published"
     if t.startswith("blocked") or "blocked —" in t or "cannot form" in t:
         return "blocked"
     if "not wired" in t or "unwired" in t or "route not filled" in t or "route pending" in t:
@@ -2174,6 +2177,19 @@ def s13_annualised(ctx, name: str, role: str) -> dict:
     return out
 
 
+def part_window(ctx, name: str, a: dict) -> dict | None:
+    """R45l (Jake 2026-12-11): where an S13 line's series starts after its 90-day window opens, {"first", "opens",
+    "clears"} (the day a full window forms); None when it spans the window or its first day is not known."""
+    first = ctx.A.data_field(f"{name}|{a['metric']}", "First date held") if a.get("metric") else None
+    first = str(first or "")[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first):
+        return None
+    opens = (pd.Timestamp(ctx.asof).normalize() - pd.Timedelta(days=89))
+    if pd.Timestamp(first) <= opens:
+        return None
+    return {"first": first, "opens": str(opens.date()), "clears": str((pd.Timestamp(first) + pd.Timedelta(days=89)).date())}
+
+
 def weekly_points(s: pd.Series, asof, kind: str, n: int = 13) -> list:
     """The last `n` weekly points of a stored daily series, oldest first, for the trend line. A stock: the value on each
     week's last day (the last day held in that week). A flow: each complete week's sum. A week with a day missing (flow)
@@ -2314,7 +2330,20 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         for k, role, label in (("rev", "revenue", "Revenue"), ("hrev", "holder_revenue", "Holder revenue")):
             a = ann[k] = s13_annualised(ctx, name, role)
             src = a["src"]
-            if a["value"] is not None:
+            unpub = (getattr(ctx.config, "REVENUE_NOT_PUBLISHED", {}) or {}).get(name) if role == "revenue" else None
+            part = part_window(ctx, name, a) if a["value"] is not None and role == "holder_revenue" and \
+                name in (getattr(ctx.config, "S13_FULL_WINDOW", ()) or ()) else None
+            if unpub:
+                # R45l (Jake 2026-12-11, item 3): a known gap, not a build fault
+                put_code(sh, row, N[k], "not published", unpub)
+            elif part:
+                # R45l (Jake 2026-12-11, item 1a): never annualised from a part window
+                a["value"] = None
+                c = put_code(sh, row, N[k], "blocked", f"Waiting on data until {part['clears']}: {label.lower()} is held from "
+                         f"{part['first']}, after the 90-day window opens ({part['opens']}), so it is not annualised "
+                         f"from a part window.\n\nWorking: {src.where}; Data {name}|{a['metric']}.")
+                sh.ws[c].value = f"{BLOCKED_UNTIL}{part['clears']}"
+            elif a["value"] is not None:
                 rq = data.put(name, f"all|{k}|q0", a["q0"])
                 rd = data.put(name, f"all|{k}|days", a["days"])
                 data.put(name, f"all|{k}|ann", a["value"])
@@ -2345,7 +2374,10 @@ def _write_all_projects(sh: Sheet, ctx, keys: dict, legacy: Sheet, C: dict) -> d
         # the two ratios, computed here from the row's own cells: no tint
         fdv = fdv_of[name]
         fL, rL, hL = N["fdv"].letter, N["rev"].letter, N["hrev"].letter
-        if fdv and ann["rev"]["value"]:
+        if (getattr(ctx.config, "REVENUE_NOT_PUBLISHED", {}) or {}).get(name):
+            put_code(sh, row, N["fdv_rev"], "not published", (ctx.config.REVENUE_NOT_PUBLISHED[name]
+                     + " So there is no FDV ÷ revenue."))
+        elif fdv and ann["rev"]["value"]:
             put_formula(sh, row, N["fdv_rev"], f"={fL}{row}/{rL}{row}", None, "FDV ÷ revenue (annualised), both on "
                         "this row.\n\nWorking: computed here from this row's FDV and Revenue (annualised).")
         elif fdv and ann["rev"]["src"] is not None and ann["rev"]["src"].num is None and ann["rev"]["src"].text:

@@ -34,7 +34,8 @@ CODE_PREFIX = {
 }
 # codes that are already plain words and stay as they are
 CODES_KEPT = ("n/a", "lumpy", "no new supply", "no emissions", "not yet split", "not verified", "parked",
-              "not declared")                          # R45b 8b: an undeclared documented share
+              "not declared",                          # R45b 8b: an undeclared documented share
+              "not published")                         # R45l: the project publishes no such figure
 # "unranked" becomes one of these, by unranked_label (deterministic, from the programme status and the key cell)
 UNRANKED_LABELS = ("buyback paused", "buyback not running", "fee switch off", "nothing reaches holders",
                    "key waiting on data", "key history still loading", "key not built yet", "no key by design",
