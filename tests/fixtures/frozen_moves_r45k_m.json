@@ -1,0 +1,128 @@
+{
+ "Maple": {
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0199762248,
+    "to": 0.0218856211,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0199762248,
+    "to": 0.0218856211,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ]
+ },
+ "Pendle": {
+  "audit|A3 Revenue Buyback|Buyback % supply at Q2 (−6m, split as at Q2)": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0227142211,
+    "to": 0.0394484417,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Buyback % supply at Q3 (−9m, split as at Q3)": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0291695846,
+    "to": 0.0477426328,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|A3 Revenue Buyback|Trend — a3_implied_buyback_pct (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -66%/yr (4Q) · 1/3 improved · QoQ -62.3%",
+    "to": "▼ · -69%/yr (4Q) · 1/3 improved · QoQ -62.9%",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|Master|Trend — master_buyback_of_supply_annualised_implied_split_as_at_this_window (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -66%/yr (4Q) · 1/3 improved · QoQ -62.3%",
+    "to": "▼ · -69%/yr (4Q) · 1/3 improved · QoQ -62.9%",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|Master|Trend — master_fdv (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -11%/yr (4Q) · 2/4 improved · QoQ +34.9%",
+    "to": "▲ · +16%/yr (4Q) · 2/4 improved · QoQ +34.9%",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|Master|Trend — master_fees_fdv_annualised (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -73%/yr (4Q) · 1/4 improved · QoQ -65.5%",
+    "to": "▼ · -79%/yr (4Q) · 0/4 improved · QoQ -65.5%",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|Master|Trend — master_market_cap (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -11%/yr (4Q) · 2/4 improved · QoQ +34.9%",
+    "to": "▲ · +21%/yr (4Q) · 2/4 improved · QoQ +37.0%",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|Master|Trend — master_price_spot (arrow · QoQ · 4Q growth/yr · quarters improved; Trajectory tab)": [
+   {
+    "date": "2026-12-11",
+    "from": "▼ · -11%/yr (4Q) · 2/4 improved · QoQ +34.9%",
+    "to": "▲ · +16%/yr (4Q) · 2/4 improved · QoQ +34.9%",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 6 months ago": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0227142211,
+    "to": 0.0394484417,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "reader|A3 Revenue Buyback|Implied buyback %, 9 months ago": [
+   {
+    "date": "2026-12-11",
+    "from": 0.0291695846,
+    "to": 0.0477426328,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ]
+ },
+ "World Mobile": {
+  "audit|Master|Fees Δ6m": [
+   {
+    "date": "2026-12-11",
+    "from": -0.530825278,
+    "to": -0.527997653,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "audit|Master|Fees Δ9m": [
+   {
+    "date": "2026-12-11",
+    "from": "BLOCKED — unequal coverage: Q0 (fees_usd, q0) covers 90 days of a 90-day window; Q3 (fees_usd, q3) covers 80 days of a 90-day window — holes: 2026-01-13",
+    "to": -0.586902386,
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ],
+  "reader|A2 Coordination|Revenue ÷ emissions (x), −3 qtrs": [
+   {
+    "date": "2026-12-11",
+    "from": "blocked",
+    "to": "n/a",
+    "why": "Jake 2026-12-11 R45m decision 1: the dump's bad January-March CoinGecko rows replaced with his store's"
+   }
+  ]
+ }
+}

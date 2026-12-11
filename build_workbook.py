@@ -2279,6 +2279,16 @@ def _s13_views(groups: dict) -> None:
             continue
         rows = []
         n_legacy = 0
+        # R45m (Jake 2026-12-11, item 2): from the merger the lines are formed from ALL EIGHT CHAINS per epoch — Base's
+        # read plus each leaf chain's fees + incentives (aero_leaf_*), the chains holder value already uses. An epoch a
+        # leaf chain owes and does not hold takes holder value's stand-in (DefiLlama's all-chain holders revenue on the
+        # epoch's days) for its holder revenue. Issuer-created incentives stay out, as before (the Base read).
+        ac = spec.get("all_chains") or {}
+        ac_from = pd.Timestamp(ac["from"]) if ac.get("from") else None
+        lc = (getattr(config, "AERO_LEAF_CHAINS", {}) or {}).get("chains") or {} if ac_from is not None else {}
+        leaf = {c: tuple(_daily(groups.get((name, f"aero_leaf_{k}_usd_{c}"))) for k in ("fees", "incentives"))
+                for c in lc}
+        n_onchain = n_standin = 0
         for e in on["fees"].index.intersection(on["incentives"].index):
             if e in on["issuer_incentives"].index:
                 issuer_e = float(on["issuer_incentives"][e])
@@ -2291,6 +2301,14 @@ def _s13_views(groups: dict) -> None:
                 continue                                   # the cross-check does not cover the epoch: not a covered day
             d = {k: float(s.reindex(days).sum()) for k, s in dl.items()}
             hold = float(on["fees"][e] + on["incentives"][e] - (issuer_e or 0.0))
+            if ac_from is not None and e >= ac_from:
+                owed = [c for c in lc if e >= pd.Timestamp(lc[c].get("from_epoch") or ac_from)]
+                if all(e in leaf[c][0].index and e in leaf[c][1].index for c in owed):
+                    hold += sum(float(leaf[c][0][e]) + float(leaf[c][1][e]) for c in owed)
+                    n_onchain += 1
+                else:
+                    hold = float(d["holder_revenue"]) - (issuer_e or 0.0)       # the stand-in, all chains
+                    n_standin += 1
             rev = hold + (d["revenue"] - d["holder_revenue"])
             n_legacy += issuer_e is None
             rows.append((e, {"holder_revenue": hold, "revenue": rev, "fees": rev + (d["fees"] - d["revenue"]),
@@ -2313,6 +2331,7 @@ def _s13_views(groups: dict) -> None:
                 {"date": [e for e, _v in vals], "project": name, "metric": metric, "value": [v for _e, v in vals],
                  "tier": 2, "source": f"derived:s13_epoch[{key}: {spec['epoch_days']} days from each stored on-chain epoch]"}),
                 cols)
+        S13_STATE[name].update(all_chains_onchain=int(n_onchain), all_chains_standin=int(n_standin))
         S13_STATE[name].update(legacy=int(n_legacy), epochs=len(rows), days=len(rows) * int(spec["epoch_days"]),
                                first=str(rows[0][0].date()), last=str(rows[-1][0].date()))
     for name, roles in config.S13_SAME_DAYS.items():

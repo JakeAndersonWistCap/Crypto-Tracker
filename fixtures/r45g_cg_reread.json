@@ -2,7 +2,8 @@
 "meta": {
 "what": "Jake's coingecko_reread.py --write of 2026-12-11 (plan coingecko_reread_20261211T123512834371Z_plan.json): the dump rows it overwrote, each with the value it held ('was') and the value Jake's store holds now (read from his 2026-12-11 upload)",
 "written_at": "2026-12-11",
-"rows": 1043
+"rows": 1043,
+"r45m": "Jake 2026-12-11 (decision 1, option a): Maple, Pendle, Fluid and World Mobile, the dump's January to March CoinGecko days more than 2% from Jake's store, overwritten with his store's corrected rows (read from his 2026-12-11 upload)"
 },
 "projects": {
 "Aerodrome": {
@@ -6225,6 +6226,1080 @@
 }
 ]
 },
+"Fluid": {
+"dump": {
+"asof": "2026-10-13",
+"dumped_at": "2026-10-13T17:46:01.362075+00:00"
+},
+"overwrites": [
+{
+"date": "2026-01-11",
+"metric": "market_cap_usd",
+"value": 232076748.0898734,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 237994404.7233315,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-11",
+"metric": "price_usd",
+"value": 3.0127104283498376,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 3.0895306440661865,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-12",
+"metric": "market_cap_usd",
+"value": 234420176.4453344,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 240489720.25598592,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-12",
+"metric": "price_usd",
+"value": 3.043131705374342,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 3.121923648488758,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-23",
+"metric": "market_cap_usd",
+"value": 192151142.35645473,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 196982250.53469133,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-23",
+"metric": "price_usd",
+"value": 2.4783288782797515,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.540639592467473,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-24",
+"metric": "market_cap_usd",
+"value": 193985983.2867884,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 198788315.0613539,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-24",
+"metric": "price_usd",
+"value": 2.501994307529503,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.5639338691372475,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-08",
+"metric": "market_cap_usd",
+"value": 182983255.9956045,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 187076850.87753475,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-08",
+"metric": "price_usd",
+"value": 2.360083224143941,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.412881632144273,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-09",
+"metric": "market_cap_usd",
+"value": 179516931.76988128,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 185837951.2004281,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-09",
+"metric": "price_usd",
+"value": 2.315375233732132,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3969025398036767,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-12",
+"metric": "market_cap_usd",
+"value": 169436969.9697044,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 175499317.14562532,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-12",
+"metric": "price_usd",
+"value": 2.185365804097867,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2635568046404035,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-13",
+"metric": "market_cap_usd",
+"value": 171192897.64029548,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 177941138.8300674,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-13",
+"metric": "price_usd",
+"value": 2.208013425136328,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2950509561814663,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-15",
+"metric": "market_cap_usd",
+"value": 188339826.17846486,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 193205355.29891044,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-15",
+"metric": "price_usd",
+"value": 2.429171247300672,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.491925916252586,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-16",
+"metric": "market_cap_usd",
+"value": 178692536.54890397,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 184644887.06727728,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-16",
+"metric": "price_usd",
+"value": 2.304742341009206,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.38151462558903,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-17",
+"metric": "market_cap_usd",
+"value": 180396571.14893767,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 188670427.5605913,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-17",
+"metric": "price_usd",
+"value": 2.3267206550960258,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.433435281032011,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-18",
+"metric": "market_cap_usd",
+"value": 178464007.06020644,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 185919276.66493428,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-18",
+"metric": "price_usd",
+"value": 2.301794811140625,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3979514601730973,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "market_cap_usd",
+"value": 168129159.06293747,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 174731225.9667163,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "price_usd",
+"value": 2.1684979078271436,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2536501107405,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "market_cap_usd",
+"value": 165426949.5100776,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 170229828.86587414,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "price_usd",
+"value": 2.133645323096772,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.19559194730306,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "market_cap_usd",
+"value": 164082913.82829133,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 169107255.26655054,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "price_usd",
+"value": 2.116310206569439,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.1811132065832304,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "market_cap_usd",
+"value": 166002668.0106228,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 172758088.93477896,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "price_usd",
+"value": 2.1138073457849007,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.1998280016242187,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-23",
+"metric": "market_cap_usd",
+"value": 157395985.68932423,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 165465315.6767771,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-23",
+"metric": "price_usd",
+"value": 2.0042135149650626,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.106964929791412,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-24",
+"metric": "market_cap_usd",
+"value": 155540456.56673348,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 161281459.76404414,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-24",
+"metric": "price_usd",
+"value": 1.9805859965844594,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.0536894886914254,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-25",
+"metric": "market_cap_usd",
+"value": 155090369.9211921,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 159368785.10041362,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-25",
+"metric": "price_usd",
+"value": 1.9748547847371645,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.0293343033047657,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-26",
+"metric": "market_cap_usd",
+"value": 168563738.26527828,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 172000202.10546732,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-26",
+"metric": "price_usd",
+"value": 2.146418924756725,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.1901773931956234,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-27",
+"metric": "market_cap_usd",
+"value": 165512800.08429003,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 171227888.45486438,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-27",
+"metric": "price_usd",
+"value": 2.1075695760336317,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.180343079762842,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "market_cap_usd",
+"value": 170202325.54034182,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 173803110.47656006,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "price_usd",
+"value": 2.1672839979525205,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2131348613150457,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-01",
+"metric": "market_cap_usd",
+"value": 174447641.30476514,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 179292168.18424097,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-01",
+"metric": "price_usd",
+"value": 2.221342042654791,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2830301867515663,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-02",
+"metric": "market_cap_usd",
+"value": 166887970.09213603,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 172893107.09948605,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-02",
+"metric": "price_usd",
+"value": 2.1250804058240416,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2015472654878208,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "market_cap_usd",
+"value": 176318551.59798548,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 180341306.1851081,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "price_usd",
+"value": 2.2451654183180105,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2963894636809776,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-04",
+"metric": "market_cap_usd",
+"value": 170095868.42940962,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 177403327.76037288,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-04",
+"metric": "price_usd",
+"value": 2.1659284183959007,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.258978496433358,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-05",
+"metric": "market_cap_usd",
+"value": 180396256.63201007,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 185866287.2629286,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-05",
+"metric": "price_usd",
+"value": 2.297089179292224,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.366742222028646,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-06",
+"metric": "market_cap_usd",
+"value": 181880295.37886083,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 187489753.57015577,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-06",
+"metric": "price_usd",
+"value": 2.315986297285061,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3874147512534862,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "market_cap_usd",
+"value": 171840499.4364067,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 179336788.23158,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "price_usd",
+"value": 2.188143807356026,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.283598359450022,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "market_cap_usd",
+"value": 168220791.52922952,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 177685229.5358017,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "price_usd",
+"value": 2.14205198693241,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2625681137017573,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "market_cap_usd",
+"value": 170911677.46326727,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 175967632.51242468,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "price_usd",
+"value": 2.1763165835331963,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.2406969639869807,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-10",
+"metric": "market_cap_usd",
+"value": 170004308.7542413,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 173780039.41495427,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-10",
+"metric": "price_usd",
+"value": 2.1647625364479306,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.212841084232534,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-11",
+"metric": "market_cap_usd",
+"value": 171476468.17071363,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 177825061.02553517,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-11",
+"metric": "price_usd",
+"value": 2.1835083881019925,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.264348668398334,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-13",
+"metric": "market_cap_usd",
+"value": 175234453.6185029,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 182086752.01793805,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-13",
+"metric": "price_usd",
+"value": 2.231360975895228,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.318615228286577,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-14",
+"metric": "market_cap_usd",
+"value": 178541016.40868315,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 183809846.53701752,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-14",
+"metric": "price_usd",
+"value": 2.273465339631929,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3405563807726253,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-15",
+"metric": "price_usd",
+"value": 2.290922259147876,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3594878954593366,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-18",
+"metric": "market_cap_usd",
+"value": 192779594.30536604,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 197287713.71540523,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-18",
+"metric": "price_usd",
+"value": 2.4547733325228194,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.5121778070340754,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-19",
+"metric": "market_cap_usd",
+"value": 176882136.8160352,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 181727285.55635867,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-19",
+"metric": "price_usd",
+"value": 2.252341872697726,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3140379353059535,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-20",
+"metric": "market_cap_usd",
+"value": 178330357.19543153,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 183001894.47304463,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-20",
+"metric": "price_usd",
+"value": 2.2707828948389333,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 2.3302682629469604,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-25",
+"metric": "market_cap_usd",
+"value": 149816635.2847573,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 153675792.62875134,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-25",
+"metric": "price_usd",
+"value": 1.907701291677024,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 1.9568421593512253,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-26",
+"metric": "market_cap_usd",
+"value": 142330336.4185987,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 147756233.8873533,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-26",
+"metric": "price_usd",
+"value": 1.812373947088716,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 1.8814650169153477,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-27",
+"metric": "price_usd",
+"value": 1.6613147296476665,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-18T09:39:54Z",
+"was": {
+"value": 1.728953189974898,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+}
+]
+},
 "GEODNET": {
 "dump": {
 "asof": "2026-10-13",
@@ -7477,6 +8552,911 @@
 "value": 62152738.712408684,
 "source": "coingecko",
 "fetched_at": "2026-09-11T16:56:14Z"
+}
+}
+]
+},
+"Maple": {
+"dump": {
+"asof": "2026-10-13",
+"dumped_at": "2026-10-13T21:16:58.177624+00:00"
+},
+"overwrites": [
+{
+"date": "2026-02-16",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-16",
+"metric": "market_cap_usd",
+"value": 319925865.5039788,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 291670779.71608007,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-16",
+"metric": "price_usd",
+"value": 0.26306942167231084,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.26927248417212546,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "market_cap_usd",
+"value": 285963955.22742534,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 260636636.35772663,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "price_usd",
+"value": 0.23514313918413013,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.2406215480571253,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "market_cap_usd",
+"value": 278747348.8225661,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 255233419.03634024,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "price_usd",
+"value": 0.2292090504527537,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23563326039914376,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "market_cap_usd",
+"value": 278380903.179271,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 254425181.64884037,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "price_usd",
+"value": 0.22890772863463774,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23488709004452432,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "market_cap_usd",
+"value": 282007275.56864595,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 260182626.7327775,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "price_usd",
+"value": 0.23188963097547688,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24020240322654915,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-24",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-24",
+"metric": "market_cap_usd",
+"value": 251614391.43469405,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 233678648.44211468,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-24",
+"metric": "price_usd",
+"value": 0.20689809601634793,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.21573374688148092,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-25",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-25",
+"metric": "market_cap_usd",
+"value": 255770352.69561493,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 235002478.53819597,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-25",
+"metric": "price_usd",
+"value": 0.21031546998728554,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.21695591599605807,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "market_cap_usd",
+"value": 283724710.2838697,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 258421035.50220197,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "price_usd",
+"value": 0.23330184738561968,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23857609000033347,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-01",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-01",
+"metric": "market_cap_usd",
+"value": 277556804.2020993,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 252329229.1240698,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-01",
+"metric": "price_usd",
+"value": 0.22823008651594323,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.2329520921554619,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "market_cap_usd",
+"value": 288713543.1906562,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 263726877.2009626,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "price_usd",
+"value": 0.23740407708668085,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24347447980900774,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-04",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-04",
+"metric": "market_cap_usd",
+"value": 279198171.52370876,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 256477633.84290007,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-04",
+"metric": "price_usd",
+"value": 0.22957975404397327,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23678192812695742,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-05",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-05",
+"metric": "market_cap_usd",
+"value": 299303596.94238293,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 272232712.0661632,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-05",
+"metric": "price_usd",
+"value": 0.2461120923375165,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.25132712547457614,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-06",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-06",
+"metric": "market_cap_usd",
+"value": 291678776.0520285,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 266374482.47048396,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-06",
+"metric": "price_usd",
+"value": 0.23984233600249596,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24591876733319926,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "market_cap_usd",
+"value": 278862011.9753957,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 254823430.677717,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "price_usd",
+"value": 0.2293033359499719,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23525475630656514,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "market_cap_usd",
+"value": 271475637.99864715,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 249997761.35129496,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "price_usd",
+"value": 0.22322965032515493,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23079966495808046,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "market_cap_usd",
+"value": 266354615.2168911,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 246424262.24370548,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "price_usd",
+"value": 0.21901872321100904,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.227500585829125,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-10",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-10",
+"metric": "market_cap_usd",
+"value": 270283757.9808213,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 250064939.5581478,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-10",
+"metric": "price_usd",
+"value": 0.2222495883145441,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23086168434397542,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-11",
+"metric": "circulating_supply_implied",
+"value": 1216127147.998563,
+"source": "coingecko:mcap/price",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 1083180781.0323355,
+"source": "coingecko:mcap/price",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-11",
+"metric": "market_cap_usd",
+"value": 274271365.5066537,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 252992510.13878012,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-11",
+"metric": "price_usd",
+"value": 0.2255285279652172,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.23356443778264166,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-19",
+"metric": "market_cap_usd",
+"value": 260897939.0578331,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 267293674.73355114,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-19",
+"metric": "price_usd",
+"value": 0.24086278451984894,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24676737199750204,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-20",
+"metric": "market_cap_usd",
+"value": 264010023.61603823,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 269601403.51134765,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-20",
+"metric": "price_usd",
+"value": 0.24373588254069742,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24889788319028477,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-22",
+"metric": "market_cap_usd",
+"value": 252035254.1543172,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 269852484.8056243,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-22",
+"metric": "price_usd",
+"value": 0.23268069242708744,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24912968318034492,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-23",
+"metric": "market_cap_usd",
+"value": 247641299.19530016,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 263391363.94444653,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-23",
+"metric": "price_usd",
+"value": 0.2286241627729799,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24316473164656682,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-24",
+"metric": "market_cap_usd",
+"value": 253433677.50709215,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 261331770.54510084,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-24",
+"metric": "price_usd",
+"value": 0.233971726552935,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24126330075394817,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-25",
+"metric": "market_cap_usd",
+"value": 252507533.74120027,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 264450104.55999085,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-25",
+"metric": "price_usd",
+"value": 0.23311670421307293,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24414216831649674,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-26",
+"metric": "market_cap_usd",
+"value": 253927773.4701159,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 264225938.90472683,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-26",
+"metric": "price_usd",
+"value": 0.23442787936849072,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.24393521703081164,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-03-27",
+"metric": "price_usd",
+"value": 0.21846475405890842,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:05:21Z",
+"was": {
+"value": 0.22887346674078704,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
 }
 }
 ]
@@ -9188,6 +11168,664 @@
 "value": 551318984.0706614,
 "source": "coingecko:mcap/price",
 "fetched_at": "2026-09-11T16:56:14Z"
+}
+}
+]
+},
+"Pendle": {
+"dump": {
+"asof": "2026-10-13",
+"dumped_at": "2026-10-13T21:17:00.130813+00:00"
+},
+"overwrites": [
+{
+"date": "2026-01-10",
+"metric": "market_cap_usd",
+"value": 351980225.23758954,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 444843126.77630204,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-10",
+"metric": "price_usd",
+"value": 2.0911999789444953,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.6429210241009304,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-13",
+"metric": "market_cap_usd",
+"value": 355718215.9166189,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 438329623.3388977,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-13",
+"metric": "price_usd",
+"value": 2.1119755263411664,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.6024572134340445,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-14",
+"metric": "market_cap_usd",
+"value": 381173154.6542304,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 460310501.99316394,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-14",
+"metric": "price_usd",
+"value": 2.2627332126761566,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.732511060356245,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-15",
+"metric": "market_cap_usd",
+"value": 378877456.07024294,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 457999936.18018377,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-15",
+"metric": "price_usd",
+"value": 2.244833450782333,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.713630913428739,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-16",
+"metric": "market_cap_usd",
+"value": 357666712.9169681,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 447114412.5923465,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-16",
+"metric": "price_usd",
+"value": 2.115265181040927,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.644264939236087,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-17",
+"metric": "market_cap_usd",
+"value": 359177189.1337285,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 478296908.79059273,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-17",
+"metric": "price_usd",
+"value": 2.1240716425344353,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.828511752442399,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-20",
+"metric": "market_cap_usd",
+"value": 329645442.111671,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 393462486.9107383,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-20",
+"metric": "price_usd",
+"value": 1.9483907538915892,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.3255855339276086,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-21",
+"metric": "market_cap_usd",
+"value": 328899428.4129919,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 365575522.602744,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-21",
+"metric": "price_usd",
+"value": 1.9356471032799498,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.151494165771263,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-22",
+"metric": "market_cap_usd",
+"value": 351356413.77116704,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 386400218.1813828,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-22",
+"metric": "price_usd",
+"value": 2.0700598169426483,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.2765247297750952,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-23",
+"metric": "market_cap_usd",
+"value": 368491712.8958663,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 406170558.51450866,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-23",
+"metric": "price_usd",
+"value": 2.1721709511108145,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.3942787789395856,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-24",
+"metric": "market_cap_usd",
+"value": 342449267.24082476,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 407918925.43987966,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-24",
+"metric": "price_usd",
+"value": 2.0207796638983138,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.4071135432404613,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-26",
+"metric": "market_cap_usd",
+"value": 313240925.9918117,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 397423761.28112763,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-26",
+"metric": "price_usd",
+"value": 1.8463355908739352,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.3425343696357035,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-27",
+"metric": "market_cap_usd",
+"value": 322895164.57034147,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 419233356.33632195,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-27",
+"metric": "price_usd",
+"value": 1.9290593442049637,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.50460865376884,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-28",
+"metric": "market_cap_usd",
+"value": 316194414.1020999,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 424658308.25811833,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-28",
+"metric": "price_usd",
+"value": 1.908141564308162,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.5626897012622534,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-29",
+"metric": "market_cap_usd",
+"value": 328692107.349961,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 396650286.3662188,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-29",
+"metric": "price_usd",
+"value": 2.01452857711076,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.431039015345584,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-30",
+"metric": "market_cap_usd",
+"value": 314038799.36308116,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 390195051.2120007,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-30",
+"metric": "price_usd",
+"value": 1.9246664918292264,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.3914094114117765,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-31",
+"metric": "market_cap_usd",
+"value": 286660820.5394661,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 349315408.25136,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-01-31",
+"metric": "price_usd",
+"value": 1.7561282611611586,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.139959898722209,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-01",
+"metric": "market_cap_usd",
+"value": 261394649.49110106,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 315705257.63392115,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-01",
+"metric": "price_usd",
+"value": 1.6012094347976864,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 1.9338966506117352,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-02",
+"metric": "market_cap_usd",
+"value": 254994992.08624482,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 336917228.4408667,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-02",
+"metric": "price_usd",
+"value": 1.561827103250411,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.06359526760032,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-03",
+"metric": "market_cap_usd",
+"value": 255705902.85107058,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 333587582.3306856,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-03",
+"metric": "price_usd",
+"value": 1.5654811168915674,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 2.042287859394299,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-04",
+"metric": "market_cap_usd",
+"value": 247571152.0365077,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 318117273.00765747,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-04",
+"metric": "price_usd",
+"value": 1.5154880698235362,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 1.9473308100808497,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-05",
+"metric": "market_cap_usd",
+"value": 237870786.54236305,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 324261979.85684717,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-05",
+"metric": "price_usd",
+"value": 1.4559178639137937,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 1.9846859546057003,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-06",
+"metric": "market_cap_usd",
+"value": 187818079.67442456,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 248827189.05314493,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-06",
+"metric": "price_usd",
+"value": 1.143128244512558,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 1.5144515815643742,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-07",
+"metric": "market_cap_usd",
+"value": 202618799.7802346,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 271273195.46260065,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-07",
+"metric": "price_usd",
+"value": 1.232699058879627,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 1.6503809770303324,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-08",
+"metric": "market_cap_usd",
+"value": 199577041.17892236,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 294893653.0548857,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
+}
+},
+{
+"date": "2026-02-08",
+"metric": "price_usd",
+"value": 1.214086489227962,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-11-20T09:24:48Z",
+"was": {
+"value": 1.7939257833371796,
+"source": "coingecko",
+"fetched_at": "2026-10-12T15:57:16Z"
 }
 }
 ]
@@ -13624,6 +16262,456 @@
 "value": 615965531.844492,
 "source": "coingecko:mcap/price",
 "fetched_at": "2026-09-11T16:56:14Z"
+}
+}
+]
+},
+"World Mobile": {
+"dump": {
+"asof": "2026-12-02",
+"dumped_at": "2026-12-02T21:24:02.188852+00:00"
+},
+"overwrites": [
+{
+"date": "2026-01-11",
+"metric": "market_cap_usd",
+"value": 58211983.20359746,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 60946686.00076793,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-11",
+"metric": "price_usd",
+"value": 0.07257438292165988,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.0759838075290407,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-13",
+"metric": "market_cap_usd",
+"value": 59630300.78906262,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 99179258.04580432,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-13",
+"metric": "price_usd",
+"value": 0.07434263608685544,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.1236493425439162,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-24",
+"metric": "market_cap_usd",
+"value": 50511368.40732371,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 52161650.472237095,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-24",
+"metric": "price_usd",
+"value": 0.0625838116731949,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.06462851854245516,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-25",
+"metric": "market_cap_usd",
+"value": 51015388.8057325,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 52274718.210588165,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-25",
+"metric": "price_usd",
+"value": 0.061899420132889064,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.06342742495146848,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-26",
+"metric": "market_cap_usd",
+"value": 48103411.70784004,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 50123852.84805929,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-01-26",
+"metric": "price_usd",
+"value": 0.05836617853619771,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.060817676758987915,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-07",
+"metric": "market_cap_usd",
+"value": 62365421.7183547,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 64317416.576894835,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-07",
+"metric": "price_usd",
+"value": 0.07483217603261669,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.07717437173729269,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-18",
+"metric": "market_cap_usd",
+"value": 66109795.51299649,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 67804822.75862104,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-18",
+"metric": "price_usd",
+"value": 0.07932504453590279,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.08135890518704189,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "market_cap_usd",
+"value": 66084640.133719295,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 67857441.8530027,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-19",
+"metric": "price_usd",
+"value": 0.0792948606340166,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.08142204275951319,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "market_cap_usd",
+"value": 65545899.429180704,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 67599730.79195173,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-20",
+"metric": "price_usd",
+"value": 0.07864842647022575,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.08111281564367308,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "market_cap_usd",
+"value": 66184843.93384432,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 68052737.87711945,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-21",
+"metric": "price_usd",
+"value": 0.07941509502357876,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.08165637816609754,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "market_cap_usd",
+"value": 66946813.58265135,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 68933742.56889889,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-22",
+"metric": "price_usd",
+"value": 0.08032938126297184,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.08271349437511688,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-27",
+"metric": "market_cap_usd",
+"value": 58547554.61883112,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 60414691.87849735,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-27",
+"metric": "price_usd",
+"value": 0.07025112302297111,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.07249149822196185,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "market_cap_usd",
+"value": 58197977.53443443,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 59612459.7656926,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-02-28",
+"metric": "price_usd",
+"value": 0.06983166600342781,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.07152890111237228,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "market_cap_usd",
+"value": 57134277.125522226,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 59495940.514791824,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-03",
+"metric": "price_usd",
+"value": 0.06855533347728604,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.07138908983788154,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "market_cap_usd",
+"value": 53825166.06423913,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 57634914.70418877,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-07",
+"metric": "price_usd",
+"value": 0.06458473607528793,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.0691560477574605,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "market_cap_usd",
+"value": 54735247.42009014,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 56141145.73181129,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-08",
+"metric": "price_usd",
+"value": 0.06567674132994016,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.06736367660669966,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "market_cap_usd",
+"value": 54358562.67704775,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 58509773.73500627,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
+}
+},
+{
+"date": "2026-03-09",
+"metric": "price_usd",
+"value": 0.0652247578714229,
+"source": "coingecko",
+"tier": 1,
+"fetched_at": "2026-12-11T06:51:51Z",
+"was": {
+"value": 0.07020578979710411,
+"source": "coingecko",
+"fetched_at": "2026-11-11T10:46:19Z"
 }
 }
 ]

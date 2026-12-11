@@ -60630,6 +60630,7 @@ def _load_r45k_moves(name: str) -> int:
 
 
 R45K_MOVES_DECLARED = {"cg": _load_r45k_moves("cg")}
+R45K_MOVES_DECLARED["m"] = _load_r45k_moves("m")   # R45m: the four projects' CoinGecko rows and Aerodrome's all-chain S13
 
 
 # =====================================================================================================================
@@ -60645,3 +60646,10 @@ REVENUE_NOT_PUBLISHED = {
                     "a known gap, not a build fault. The one fee series held is World Mobile Chain gas, which is not "
                     "what World Mobile's customers pay the company.",
 }
+
+
+# R45m (Jake 2026-12-11, item 2): Aerodrome's S13 lines from ALL EIGHT CHAINS per epoch from the merger (Base's read +
+# the seven leaf chains' fees and incentives, aero_leaf_*), not Base alone; an epoch a leaf chain does not hold takes
+# holder value's stand-in (DefiLlama's all-chain holders revenue on its days). Issuer incentives stay out (the Base read).
+S13_ONCHAIN["Aerodrome"]["all_chains"] = {"from": AERO_LEAF_CHAINS["from_epoch"], "decided": "Jake 2026-12-11 R45m item 2",
+                                          "stand_in": "holders_revenue_usd"}
