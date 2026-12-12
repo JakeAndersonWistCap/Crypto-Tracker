@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-12T15:16:48Z",
+ "written_at": "2026-12-12T15:33:04Z",
  "asof": "2026-12-11",
  "window": [
   "2026-09-13",
@@ -22,6 +22,13 @@
      "value": 1450.1566523391023,
      "date": "2026-12-11T06:51:50Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange ETH-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 1445.4050000000002,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -52,7 +59,7 @@
     },
     {
      "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
-     "family": "chain",
+     "family": "own_view",
      "value": 122290652.80675112,
      "date": "2026-12-11",
      "how": "the cross-check of CoinGecko's figure"
@@ -151,6 +158,13 @@
      "value": 0.015039340074688995,
      "date": "2026-12-11T06:52:59Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange WMTX-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 0.015081,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -205,6 +219,13 @@
      "value": 0.1934447739,
      "date": "2026-12-11T06:51:26Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange GEOD-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 0.19355,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -343,7 +364,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 7040785256.831594,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -357,7 +378,7 @@
     },
     {
      "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
-     "family": "chain",
+     "family": "own_view",
      "value": 766849970.424884,
      "date": "2026-12-11",
      "how": "the cross-check of CoinGecko's figure"
@@ -375,8 +396,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 1000000000.0,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -472,7 +493,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 89728691.605875,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -504,8 +525,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 1267875000.0,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -615,7 +636,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 1271847934.746944,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -647,8 +668,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 999999999.8010328,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -721,6 +742,13 @@
      "value": 59.128328181106895,
      "date": "2026-12-11T06:51:50Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange HYPE-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 59.1,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -752,13 +780,13 @@
     {
      "source": "Hyperliquid's own API, tokenDetails.circulatingSupply read now",
      "family": "hypercore_info",
-     "value": 300612902.86493486,
-     "date": "2026-12-12T15:16:48Z",
+     "value": 300612955.20531034,
+     "date": "2026-12-12T15:33:04Z",
      "how": "the project's own figure; it counts wallets CoinGecko leaves out"
     },
     {
      "source": "Hyperliquid's own API figure (stored)",
-     "family": "circulating_supply_tokendetails",
+     "family": "hypercore_info",
      "value": 300638287.45618,
      "date": "2026-12-10",
      "how": "the stored series' last day"
@@ -782,8 +810,8 @@
     {
      "source": "Hyperliquid's own API, tokenDetails.totalSupply read now",
      "family": "hypercore_info",
-     "value": 998567816.1689118,
-     "date": "2026-12-12T15:16:48Z",
+     "value": 998567797.0931709,
+     "date": "2026-12-12T15:33:04Z",
      "how": "gross of the burn balances"
     }
    ],
@@ -894,7 +922,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 3266200493.781253,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -926,8 +954,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 884296418.7861971,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994; less the balance of the dead address, as our total nets it"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076; less the balance of the dead address, as our total nets it"
     }
    ],
    "fees_90d": [
@@ -1028,6 +1056,13 @@
      "value": 2.5900764328284938,
      "date": "2026-12-11T06:51:50Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange NEAR-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 2.582,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -1058,17 +1093,17 @@
     },
     {
      "source": "NEAR's own figure, BigQuery (stored)",
-     "family": "circulating_supply_first_party",
+     "family": "near_bigquery",
      "value": 1312014711.713098,
      "date": "2026-12-09",
      "how": "the stored series' last day"
     },
     {
-     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
      "family": "chain",
-     "value": 1312160705.4664788,
+     "value": 1304641828.8225515,
      "date": "2026-12-11",
-     "how": "the cross-check of CoinGecko's figure"
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
     }
    ],
    "total_supply": [
@@ -1173,7 +1208,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 936000833.6591015,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -1198,8 +1233,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 23444661704.605965,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -1309,7 +1344,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 255901871.63386208,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -1341,8 +1376,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 281527448.45853144,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -1429,6 +1464,13 @@
      "value": 0.3273687432635078,
      "date": "2026-12-11T06:57:05Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange AERO-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 0.327155,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -1567,7 +1609,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 334208368.50564766,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -1580,11 +1622,11 @@
      "how": "as read"
     },
     {
-     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
      "family": "chain",
-     "value": 974680443.4444444,
+     "value": 795814535.6576209,
      "date": "2026-12-11",
-     "how": "the cross-check of CoinGecko's figure"
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
     }
    ],
    "total_supply": [
@@ -1599,8 +1641,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 998535999.0,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -1673,6 +1715,13 @@
      "value": 0.0026575927,
      "date": "2026-12-11T06:51:26Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange ATH-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 0.002663,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -1703,17 +1752,17 @@
     },
     {
      "source": "Aethir's own dashboard figure (stored)",
-     "family": "circulating_supply_first_party",
+     "family": "aethir_page",
      "value": 25544173917.0,
      "date": "2026-12-11",
      "how": "the stored series' last day"
     },
     {
-     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
      "family": "chain",
-     "value": 25544173917.0,
+     "value": 17822459793.242176,
      "date": "2026-12-11",
-     "how": "the cross-check of CoinGecko's figure"
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
     }
    ],
    "total_supply": [
@@ -1809,6 +1858,13 @@
      "value": 0.008243532845000002,
      "date": "2026-12-11T06:51:26Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange PLUME-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 0.008244999999999999,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -1839,14 +1895,14 @@
     },
     {
      "source": "Plume's own supply page (stored)",
-     "family": "circulating_supply_first_party",
+     "family": "scrape",
      "value": 7030374396.0,
      "date": "2026-12-11",
      "how": "the stored series' last day"
     },
     {
      "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
-     "family": "chain",
+     "family": "own_view",
      "value": 7030374396.0,
      "date": "2026-12-11",
      "how": "the cross-check of CoinGecko's figure"
@@ -1918,7 +1974,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 98655635.775,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -1950,8 +2006,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 100000000.0,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -2047,7 +2103,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 1419598091.7947314,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -2079,8 +2135,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 16000000.0,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "fees_90d": [
@@ -2153,6 +2209,13 @@
      "value": 0.04077306695,
      "date": "2026-12-11T06:51:26Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange PYTH-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 0.040690000000000004,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -2182,11 +2245,11 @@
      "how": "as read"
     },
     {
-     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
      "family": "chain",
-     "value": 7658129681.637294,
+     "value": 7517026698.409058,
      "date": "2026-12-11",
-     "how": "the cross-check of CoinGecko's figure"
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
     }
    ],
    "total_supply": [
@@ -2268,6 +2331,13 @@
      "value": 57.75214762596549,
      "date": "2026-12-11T06:51:50Z",
      "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    },
+    {
+     "source": "Coinbase Exchange SOL-USD, the hourly candle around our read",
+     "family": "coinbase_exchange",
+     "value": 57.54,
+     "date": "2026-12-11T06:00:00Z",
+     "how": "the mean of the open and close of the hour that holds our stored row's read time 2026-12-11T06:51:51Z"
     }
    ],
    "market_cap": [
@@ -2331,13 +2401,6 @@
      "value": 5862085,
      "date": "2026-12-11",
      "how": "summed over 90 of the window's 90 days, to 2026-12-11"
-    },
-    {
-     "source": "SOL burned on chain x the day's price (stored, where held)",
-     "family": "stored:('usd', 'gross_burn_tokens')",
-     "value": 5814528.0,
-     "date": "2026-12-09",
-     "how": "summed over 88 covered days of the window"
     }
    ],
    "revenue_annualised": [
@@ -2347,13 +2410,6 @@
      "value": 23774011.388888888,
      "date": "2026-12-11",
      "how": "the 90-day sum x 365 / 90"
-    },
-    {
-     "source": "SOL burned on chain x the day's price (stored, where held)",
-     "family": "stored:('usd', 'gross_burn_tokens')",
-     "value": 24117076.363636363,
-     "date": "2026-12-09",
-     "how": "the sum x 365 / 88"
     }
    ],
    "holder_revenue_90d": [
@@ -2413,7 +2469,7 @@
      "source": "DefiLlama price x Ethereum totalSupply()",
      "family": "defillama_coins x chain",
      "value": 98599708.25,
-     "date": "2026-12-12T15:16:48Z",
+     "date": "2026-12-12T15:33:04Z",
      "how": "price at our row's read time x the supply read now"
     }
    ],
@@ -2438,8 +2494,8 @@
      "source": "Ethereum totalSupply() read now",
      "family": "chain",
      "value": 500000000.0,
-     "date": "2026-12-12T15:16:48Z",
-     "how": "block 26614994"
+     "date": "2026-12-12T15:33:04Z",
+     "how": "block 26615076"
     }
    ],
    "holder_revenue_90d": [
@@ -2464,14 +2520,14 @@
  },
  "probes": {
   "Token Terminal": {
-   "probed_at": "2026-12-12T15:12:47Z",
+   "probed_at": "2026-12-12T15:24:47Z",
    "robots_status": 200,
    "page_status": 200,
    "page_has_figures": false,
    "verdict": "reachable, robots.txt allows it, but the page carries no figure in its HTML: the numbers load by script from an API that needs a key"
   },
   "Blockworks": {
-   "probed_at": "2026-12-12T15:12:47Z",
+   "probed_at": "2026-12-12T15:24:47Z",
    "robots_status": 200,
    "page_status": 429,
    "page_has_figures": false,

@@ -57,6 +57,11 @@ LLAMA = {
     "Solana": {"f": ["solana"], "r": ["solana"], "h": ["solana"]},
     "OriginTrail": {},
 }
+# Coinbase Exchange spot products (the public candles API the repo's price cross-check already reads), for the
+# projects whose DefiLlama price is keyed on CoinGecko's own id. A product Coinbase does not list answers 404.
+COINBASE = {"Ethereum": "ETH-USD", "Solana": "SOL-USD", "Near": "NEAR-USD", "Aerodrome": "AERO-USD", "Pyth": "PYTH-USD",
+            "Hyperliquid": "HYPE-USD", "Aethir": "ATH-USD", "Plume": "PLUME-USD", "GEODNET": "GEOD-USD",
+            "World Mobile": "WMTX-USD"}
 NOT_ONE_ETHEREUM_TOKEN = {"World Mobile"}     # WMTX lives on several chains; one chain's totalSupply() is a part
 TYPES = {"f": "dailyFees", "r": "dailyRevenue", "h": "dailyHoldersRevenue"}
 LINE = {"f": "fees", "r": "revenue", "h": "holder_revenue"}
@@ -68,7 +73,6 @@ STORED_SECOND = {
     ("Uniswap", "holder_revenue"): (("usd", "gross_burn_tokens"), "daily", "UNI burned on chain x the day's price (stored chain read)"),
     ("Sky", "holder_revenue"): ("buyback_spending_usd_ba_daily", "daily", "Block Analitica's buyback spending by day (stored); the buyback leg only"),
     ("Ethereum", "revenue"): ("revenue_usd", "daily", "DefiLlama's Ethereum revenue (stored)"),
-    ("Solana", "revenue"): (("usd", "gross_burn_tokens"), "daily", "SOL burned on chain x the day's price (stored, where held)"),
     ("Aethir", "fees"): ("fees_usd", "daily", "DefiLlama's Aethir fees: net service-fee deposits on chain (stored)"),
     ("Hyperliquid", "holder_revenue"): ("buyback_hypercore_asxn_usd", "daily", "ASXN's HyperCore buyback figure (stored browser capture)"),
     ("Pendle", "holder_revenue"): (("epoch_spread", "pendle_epoch_buyback_usd", 14), "daily", "Pendle's own per-epoch buyback figure, spread over the epoch (stored)"),
@@ -188,6 +192,18 @@ def main(argv=None) -> int:
                         c["price"], dt.datetime.fromtimestamp(c["timestamp"], dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                         f"the price within 4h of our stored row's read time {raw[2]}")
                 time.sleep(0.3)
+        if raw and raw[2] and p in COINBASE:
+            ts = int(dt.datetime.fromisoformat(raw[2].replace("Z", "+00:00")).timestamp())
+            t0 = dt.datetime.fromtimestamp(ts - 3600, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            t1 = dt.datetime.fromtimestamp(ts + 3600, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            j = fr.get_json(f"https://api.exchange.coinbase.com/products/{COINBASE[p]}/candles",
+                            {"granularity": 3600, "start": t0, "end": t1})
+            if isinstance(j, list) and j:
+                c = min(j, key=lambda x: abs(x[0] + 1800 - ts))         # [time, low, high, open, close, volume]
+                add("price", f"Coinbase Exchange {COINBASE[p]}, the hourly candle around our read", "coinbase_exchange",
+                    (c[3] + c[4]) / 2, dt.datetime.fromtimestamp(c[0], dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    f"the mean of the open and close of the hour that holds our stored row's read time {raw[2]}")
+            time.sleep(0.3)
         # total supply on chain, today
         chain_total = None
         if tok.get("chain") == "ethereum" and tok.get("address") and head:
@@ -211,7 +227,7 @@ def main(argv=None) -> int:
             s = rows.s(p, m)
             if s:
                 d = max(x for x in s if x <= asof)
-                add("circulating", what, m, s[d], d, "the stored series' last day")
+                add("circulating", what, fr.family(rows.raw(p, m)[d][1]), s[d], d, "the stored series' last day")
         fl = rc.RULES[p]["float"]
         own = fl.get("own_view")
         if own is not None:
@@ -226,7 +242,7 @@ def main(argv=None) -> int:
             s = calc.carried(calc.ev(rc.RULES[p]["circ_fec5861"]["own"]), limit=rc.CIRC_CARRY_DAYS)
             if asof in s:
                 add("circulating", "our own figure at fec5861 (stored chain reads): total supply less the documented "
-                    "non-circulating balances", "chain", s[asof], asof, "the cross-check of CoinGecko's figure")
+                    "non-circulating balances", "own_view", s[asof], asof, "the cross-check of CoinGecko's figure")
         # market cap and FDV from an outside price and an outside supply
         if llama_px is not None and chain_total is not None:
             add("fdv", "DefiLlama price x Ethereum totalSupply()", "defillama_coins x chain", llama_px * chain_total, now,

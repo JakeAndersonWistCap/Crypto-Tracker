@@ -51,11 +51,15 @@ def project_names(path: str | None = None) -> list[str]:
     """The 20 names, in the order of docs/charlie_check.csv (portfolio.txt is committed nowhere)."""
     path = path or os.path.join(HERE, "..", "docs", "charlie_check.csv")
     names: list[str] = []
-    with open(path, newline="", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            if row["project"] not in names:
-                names.append(row["project"])
-    return names
+    try:
+        with open(path, newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row.get("project") in RULES and row["project"] not in names:
+                    names.append(row["project"])
+    except OSError:
+        pass
+    # the rule table holds the same 20; it stands in if the file is missing or was rebuilt in another shape
+    return names if len(names) == len(RULES) else list(RULES)
 
 
 def day_range(first: str, last: str) -> list[str]:

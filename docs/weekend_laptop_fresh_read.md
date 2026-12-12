@@ -37,11 +37,11 @@ Upload the store as usual, with `logs\charlie_cg_markets.json`, `logs\fresh_read
 These keyed series are scans the daily run repeats over its own trailing window on every run. A second full scan
 would spend the same quota again and prove little, so they are not in this block.
 
-- Etherscan-family explorer scans: 24 series. Chainlink's Reserve inflow and node payments, Sky's Flapper buys and
-  staking rewards, Pendle's gauge emissions, Morpho's and Fluid's reward claims, Ether.fi's cashback and buyback,
-  Maple's Drips, Aethir's staker faucet.
-- Alchemy log scans and keyed chain reads: 23 series. World Mobile on Base and BNB Chain, Aave's buy scan and stake,
-  Aethir's burn and issuer wallets, Pyth's Solana reads, Solana's stake, the Ethereum Foundation wallets, the beacon
-  node read, Pendle's buyback contract.
-- Etherscan's supply call: it serves today's figure only. A past day cannot be asked again.
-- NearBlocks: 3 series of NEAR balances. BigQuery: 2 series. No billed BigQuery this round.
+- Etherscan-family explorer scans: 27 series. Chainlink's Reserve inflow, node payments and three fee lines, Sky's
+  Flapper buys and staking rewards, Pendle's gauge emissions, Morpho's and Fluid's reward claims, Ether.fi's cashback
+  and buyback, Maple's Drips, Aethir's staker faucet.
+- Alchemy log scans and keyed chain reads: 16 series. World Mobile on Base and BNB Chain, Aave's buy scan and stake,
+  Aethir's burn and issuer wallets, the Ethereum Foundation wallets, Pendle's buyback contract.
+- The keyed Solana endpoint: 9 series for Pyth and Solana. The beacon node read and the HyperEVM balance: 1 each.
+- Etherscan's supply call: 2 series. It serves today's figure only. A past day cannot be asked again.
+- NearBlocks: 1 series of NEAR balances. BigQuery: 2 series. No billed BigQuery this round.

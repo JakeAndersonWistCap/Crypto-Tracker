@@ -73,8 +73,10 @@ def input_families(rows: rc.Rows, project: str, headline: str, basis: str, asof:
     return {f for f in fams if f}
 
 
-def independent(cand: dict, fams: set, rule_leaves: list[str]) -> bool:
+def independent(cand: dict, fams: set, rule_leaves: list[str], own_basis: bool = False) -> bool:
     fam = cand["family"]
+    if fam == "own_view":
+        return not own_basis                 # our own figure checks CoinGecko's, never itself
     if fam.startswith("stored:"):
         return not any(leaf in fam for leaf in rule_leaves)
     if fam == "defillama_coins:coingecko-keyed":
@@ -108,8 +110,12 @@ def assemble(db: str, folder: str, asof: str | None, basis: str, outside_path: s
             line = next((l for l in RULE_KEY if h.startswith(l + "_")), None)
             leaves = tr.rule_series(p, line)[0] if line else []
             cands = [x for x in (outside["projects"].get(p, {}).get(h) or []) if x.get("value") is not None]
-            pick = next((x for x in cands if independent(x, fams, leaves)), None)
-            same = next((x for x in cands if not independent(x, fams, leaves)), None)
+            # price and FDV: an independent provider before CoinGecko's own. Supply: CoinGecko's first, where it is
+            # not the input
+            cands.sort(key=lambda x: (x["family"] == "coingecko") == (h not in ("circulating", "total_supply")))
+            own_basis = basis == "fec5861" and "coingecko" not in fams
+            pick = next((x for x in cands if independent(x, fams, leaves, own_basis)), None)
+            same = next((x for x in cands if not independent(x, fams, leaves, own_basis)), None)
             if h == "fdv_over_revenue":
                 f = staged.get("fdv", {}).get("_pick")
                 r = staged.get("revenue_annualised", {}).get("_pick")

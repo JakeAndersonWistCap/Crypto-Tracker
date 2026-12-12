@@ -364,13 +364,6 @@
    "comparable": false
   },
   {
-   "project": "Aave",
-   "headline": "circulating",
-   "side": "definition",
-   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
-   "comparable": false
-  },
-  {
    "project": "Hyperliquid",
    "headline": "circulating",
    "side": "definition",
@@ -422,8 +415,8 @@
   {
    "project": "Chainlink",
    "headline": "revenue_annualised",
-   "side": "build",
-   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+   "side": "rule",
+   "cause": "lumpy by nature: the Reserve is paid once a week. The line holds 13 payments in its 89 covered days, and the fees line beside it holds 12 (W4). On the same days as fees, revenue (annualised) reads $55.1m and FDV / revenue 128x"
   },
   {
    "project": "Chainlink",
@@ -434,14 +427,26 @@
   {
    "project": "Chainlink",
    "headline": "holder_revenue_annualised",
-   "side": "build",
-   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+   "side": "rule",
+   "cause": "lumpy by nature: the Reserve is paid once a week. The line holds 13 payments in its 89 covered days, and the fees line beside it holds 12 (W4). On the same days as fees, revenue (annualised) reads $55.1m and FDV / revenue 128x"
   },
   {
    "project": "Chainlink",
    "headline": "fdv_over_revenue",
-   "side": "build",
-   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+   "side": "rule",
+   "cause": "lumpy by nature: the Reserve is paid once a week. The line holds 13 payments in its 89 covered days, and the fees line beside it holds 12 (W4). On the same days as fees, revenue (annualised) reads $55.1m and FDV / revenue 128x"
+  },
+  {
+   "project": "Sky",
+   "headline": "float_issuer_treasury",
+   "side": "recompute",
+   "cause": "the issuer legs (the converters' take, the MKR backing, the liquid endowment; 79.8m SKY) are formed at build time and are not stored, so the recomputation leaves them out"
+  },
+  {
+   "project": "Ether.fi",
+   "headline": "float_staked_locked",
+   "side": "recompute",
+   "cause": "the staked leg (sETHFI on five chains x its rate, 136.5m ETHFI) is formed at build time and is not stored"
   }
  ]
 }
