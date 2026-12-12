@@ -6,17 +6,19 @@ This is the one running doc for the round. It is updated after each lane lands.
 
 Each lane adds its own here, with options and a recommendation.
 
-### From lane 1, the accuracy audit (options and sizes are in `docs/weekend_audit_prep.md`)
+### From lane 1, the accuracy audit: answered on 2026-12-12
 
-These came from the outside checks on the "before" build. Three plain bugs found by the same checks need no decision. They are fixed in lane 1's final run and each move is declared.
+You answered all five. Nothing from lane 1 is open now. New ones from the final run are added here.
 
-1. **A row that holds several days.** Ethereum's burn of 12-04 to 12-06 is one row, valued at the 12-06 price. It reads $4.63m. DefiLlama reads $6.96m for the same days. Revenue (annualised) reads $87.3m and would read about $97m. Options: a) value such a row at the mean price of its days, b) fill a missed Ethereum day from DefiLlama's daily burned fees as before 11-30, c) leave it until 2027-03-06. Recommended: b for Ethereum's burn and a as the rule for every other several-day row.
-2. **Pyth's holder value yield.** It reads 2.2% from 41 days while the holder revenue beside it is held back. Options: a) hold the yield back too, b) keep it and say 41 days on the cell. Recommended: a. If Monday's store holds your 375-day Council scan, this closes by itself.
-3. **Aethir's holder revenue (annualised).** It reads $0.29m because 39 days of burn are divided by 89 days. Its yield is measured since the burn went live on 2026-11-02. Options: a) annualise holder revenue since 2026-11-02 too, reading $0.66m with the label, b) leave it and label the cell. Recommended: a.
-4. **Aerodrome's CoinGecko circulating during the token migration.** Twelve stored days read 273M to 363M against a real figure near 770M. Market cap reads 0 on 16 days. Holder value yield, dilution and net holder yield are each about 7% too large in size. Options: a) accept the rows, b) re-read CoinGecko's history on the laptop and overwrite if it now serves sane figures, c) declare the span and read our own view. Recommended: b first, then c if CoinGecko still serves the low figures. Monday's laptop block shows what it serves now.
-5. **Uniswap revenue.** The input is DefiLlama's $105.0m. The UNI arriving at the dead address reads $120.7m at each day's price. The 12.9% is not reconciled. No option yet. Lane 1's final run looks for the cause first.
+| # | Question | Your answer | Status |
+|---|---|---|---|
+| 1 | A row that holds several days | Ethereum's missed burn days are filled from DefiLlama's daily burned fees. Every other such row is valued at the mean price of its days. | in lane 1's final run |
+| 2 | Pyth's holder value yield | Held back like the holder revenue beside it. | in lane 1's final run |
+| 3 | Aethir's holder revenue (annualised) | Annualised since the burn went live on 2026-11-02, with that on the label. A programme that did not exist before its first day is not a part window. | in lane 1's final run |
+| 4 | Aerodrome's CoinGecko circulating during the migration | Re-read first, then a named span if CoinGecko still serves the low figures. Both listings are read on Monday before choosing. | the laptop read is being written |
+| 5 | Uniswap revenue | On-chain first if the burn is fee money DefiLlama's adapter does not cover. DefiLlama's if the gap is timing or price basis only. The gap is split by cause either way. | the cause is being traced now |
 
-Two wording points go to lane 2 with no decision needed unless you object. The Glossary will say FDV is price times the total supply, which is what the build does. The fees row of `docs/charlie_check.csv` will be annualised by covered days like revenue.
+Your four additions are also in work: an outside check for dilution, the recomputation of the cells skipped before, a third source for Sky's revenue, and the jump cluster of 2026-12-03 to 12-05.
 
 ### From lane 5, the dashboard plan (none is urgent; the plan is `docs/dashboard_plan.md`)
 
@@ -33,14 +35,14 @@ This list is from the "before" build: fec5861 on your 2026-12-11 store. Lane 1's
 
 | # | Number | Reads | Why |
 |---|---|---|---|
-| 1 | Aerodrome dilution % of market cap, holder value yield, net holder yield | 36.7%, 19.6%, -17.2% | The average market cap rests on CoinGecko's circulating during the token migration. Decision 4 above. |
+| 1 | Aerodrome dilution % of market cap, holder value yield, net holder yield | 36.7%, 19.6%, -17.2% | The average market cap rests on CoinGecko's circulating during the token migration. Your answer 4 above. |
 | 2 | Aethir holder value yield, dilution, net holder yield | 0.9%, 21.0%, -20.1% | A bug: 39 days of burn over a 90-day average market cap. Circulating also moves under the supply rule. |
-| 3 | Ethereum revenue (annualised) and FDV ÷ revenue | $87.3m, 2,025x | One three-day burn row valued at its last day's price. DefiLlama reads $95.9m. Decision 1 above. |
+| 3 | Ethereum revenue (annualised) and FDV ÷ revenue | $87.3m, 2,025x | One three-day burn row valued at its last day's price. DefiLlama reads $95.9m. Your answer 1 above. |
 | 4 | Aerodrome revenue (annualised) and FDV ÷ revenue | $93.9m, 7.5x | A bug: 84 days of weekly epochs annualised over 90. On 84 days it reads $100.6m. DefiLlama reads $100.0m. |
 | 5 | Aethir revenue (annualised) and FDV ÷ revenue | $7.4m, 15.1x | The same bug. The line is also inferred from a fee rate. |
 | 6 | Chainlink revenue (annualised) and FDV ÷ revenue | $59.2m, 119x | A bug: revenue holds 13 weekly payments and fees 12, so revenue reads above fees. On the same days they read $55.1m and 128x. |
 | 7 | Pyth holder value yield and dilution % of market cap | 2.2%, 5.0% | 41 days of buybacks over an 11-day average market cap. On the supply rule's 90-day market cap they read 1.5% and 3.3%. |
-| 8 | Uniswap revenue (annualised) | $105.0m | Decision 5 above. |
+| 8 | Uniswap revenue (annualised) | $105.0m | The input is DefiLlama's. The UNI reaching the dead address reads $120.7m. Your answer 5 above. |
 | 9 | GEODNET holder value yield and dilution | 4.7%, 10.6% | They depend on which circulating is read before 2026-10-30. The supply rule lane settles it. |
 | 10 | Sky revenue (annualised) and FDV ÷ revenue | $230.0m, 4.1x | Block Analitica's three complete months. DefiLlama's trailing 90 days read $168.7m and 5.6x. Two definitions and no third source. |
 
@@ -57,7 +59,7 @@ Nothing is merged yet. "Before" for the round is the code at fec5861 built on yo
 | Lane | Status |
 |---|---|
 | The supply rule | running |
-| Lane 1, accuracy audit | the tools are built and run on the "before" build; the final run and the bug fixes follow the supply rule |
+| Lane 1, accuracy audit | the tools are built and run on the "before" build; two research parts are running now: Sky and Uniswap, and the jump cluster with the dilution check; the fixes and the final run follow the supply rule |
 | Lane 2, the Charlie version | waits for lane 1 |
 | Lane 3, speed | waits for the supply rule |
 | Lane 4, testing and hardening | waits for the supply rule |
