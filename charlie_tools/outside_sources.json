@@ -1,0 +1,2481 @@
+{
+ "written_at": "2026-12-12T15:16:48Z",
+ "asof": "2026-12-11",
+ "window": [
+  "2026-09-13",
+  "2026-12-11"
+ ],
+ "note": "public figures only; CoinGecko's come from Jake's laptop read, never from a container",
+ "projects": {
+  "Ethereum": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1434.2,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 1450.1566523391023,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 175393680194.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 175393680194.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 122293651.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 122290652.80675112,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 122293651.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (ethereum)",
+     "family": "defillama",
+     "value": 55012788,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (ethereum)",
+     "family": "defillama",
+     "value": 223107418.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (ethereum)",
+     "family": "defillama",
+     "value": 23638799,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "DefiLlama's Ethereum revenue (stored)",
+     "family": "stored:revenue_usd",
+     "value": 23521190.0,
+     "date": "2026-12-09",
+     "how": "summed over 88 covered days of the window"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (ethereum)",
+     "family": "defillama",
+     "value": 95868462.6111111,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "DefiLlama's Ethereum revenue (stored)",
+     "family": "stored:revenue_usd",
+     "value": 97559481.25,
+     "date": "2026-12-09",
+     "how": "the sum x 365 / 88"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (ethereum)",
+     "family": "defillama",
+     "value": 23638799,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (ethereum)",
+     "family": "defillama",
+     "value": 95868462.6111111,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "World Mobile": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.01503242,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 0.015039340074688995,
+     "date": "2026-12-11T06:52:59Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 12805739.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 30064839.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 851874782.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 2000000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ]
+  },
+  "GEODNET": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.187018,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 0.1934447739,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 140982487.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 172779831.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 753843399.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 524148290.7175257,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 923866063.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (geodnet)",
+     "family": "defillama",
+     "value": 2758214,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (geodnet)",
+     "family": "defillama",
+     "value": 11186090.111111112,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (geodnet)",
+     "family": "defillama",
+     "value": 2758214,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (geodnet)",
+     "family": "defillama",
+     "value": 11186090.111111112,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (geodnet)",
+     "family": "defillama",
+     "value": 2206571,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (geodnet)",
+     "family": "defillama",
+     "value": 8948871.277777778,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Chainlink": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 7.01,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 7.040785256831595,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 5376374188.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 7010985715.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 7040785256.831594,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 766849970.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 766849970.424884,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1000000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 1000000000.0,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (chainlink)",
+     "family": "defillama",
+     "value": 14653532,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (chainlink)",
+     "family": "defillama",
+     "value": 59428213.11111111,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (chainlink)",
+     "family": "defillama",
+     "value": 14243199,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (chainlink)",
+     "family": "defillama",
+     "value": 57764084.833333336,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (chainlink)",
+     "family": "defillama",
+     "value": 14243199,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (chainlink)",
+     "family": "defillama",
+     "value": 57764084.833333336,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Maple": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.068653,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 0.070770929,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 80136870.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 87043584.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 89728691.605875,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1167271959.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 1225418278.2743244,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1267875000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 1267875000.0,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (maple)",
+     "family": "defillama",
+     "value": 29994169,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (maple)",
+     "family": "defillama",
+     "value": 121643018.72222222,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (maple)",
+     "family": "defillama",
+     "value": 4514098,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "DefiLlama's Maple revenue (stored)",
+     "family": "stored:revenue_usd_defillama",
+     "value": 4513032.0,
+     "date": "2026-12-10",
+     "how": "summed over 89 covered days of the window"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (maple)",
+     "family": "defillama",
+     "value": 18307175.222222224,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "DefiLlama's Maple revenue (stored)",
+     "family": "stored:revenue_usd_defillama",
+     "value": 18508502.02247191,
+     "date": "2026-12-10",
+     "how": "the sum x 365 / 89"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (maple)",
+     "family": "defillama",
+     "value": 747213,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (maple)",
+     "family": "defillama",
+     "value": 3030363.8333333335,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Morpho": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1.27,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 1.271847935,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 898839621.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1270815660.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 1271847934.746944,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 707293472.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 639210610.8561481,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1000000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 999999999.8010328,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (morpho)",
+     "family": "defillama",
+     "value": 100837967.36,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (morpho)",
+     "family": "defillama",
+     "value": 408953978.73777777,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (morpho)",
+     "family": "defillama",
+     "value": 0,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (morpho)",
+     "family": "defillama",
+     "value": 0.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (morpho)",
+     "family": "defillama",
+     "value": 0,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (morpho)",
+     "family": "defillama",
+     "value": 0.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Hyperliquid": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 58.32,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 59.128328181106895,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 13853595820.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 55383298511.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 237554828.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Hyperliquid's own API, tokenDetails.circulatingSupply read now",
+     "family": "hypercore_info",
+     "value": 300612902.86493486,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "the project's own figure; it counts wallets CoinGecko leaves out"
+    },
+    {
+     "source": "Hyperliquid's own API figure (stored)",
+     "family": "circulating_supply_tokendetails",
+     "value": 300638287.45618,
+     "date": "2026-12-10",
+     "how": "the stored series' last day"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 300308770.0389489,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 949686287.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Hyperliquid's own API, tokenDetails.totalSupply read now",
+     "family": "hypercore_info",
+     "value": 998567816.1689118,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "gross of the burn balances"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (hyperliquid + hyperliquid-l1)",
+     "family": "defillama",
+     "value": 331168332,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (hyperliquid + hyperliquid-l1)",
+     "family": "defillama",
+     "value": 1343071568.6666667,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (hyperliquid + hyperliquid-l1)",
+     "family": "defillama",
+     "value": 260475373,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (hyperliquid + hyperliquid-l1)",
+     "family": "defillama",
+     "value": 1056372346.0555556,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (hyperliquid)",
+     "family": "defillama",
+     "value": 257999789,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "ASXN's HyperCore buyback figure (stored browser capture)",
+     "family": "stored:buyback_hypercore_asxn_usd",
+     "value": 211654027.72,
+     "date": "2026-12-09",
+     "how": "summed over 88 covered days of the window"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (hyperliquid)",
+     "family": "defillama",
+     "value": 1046332477.6111112,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "ASXN's HyperCore buyback figure (stored browser capture)",
+     "family": "stored:buyback_hypercore_asxn_usd",
+     "value": 877883183.1568183,
+     "date": "2026-12-09",
+     "how": "the sum x 365 / 88"
+    }
+   ]
+  },
+  "Uniswap": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 3.74,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 3.693558431758103,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 2264992645.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 3304888741.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 3266200493.781253,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 606077896.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 621914302.4280462,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 884338419.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 884296418.7861971,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994; less the balance of the dead address, as our total nets it"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (uniswap + unichain)",
+     "family": "defillama",
+     "value": 261140392.19,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (uniswap + unichain)",
+     "family": "defillama",
+     "value": 1059069368.3261112,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (uniswap)",
+     "family": "defillama",
+     "value": 25749204,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "UNI burned on chain x the day's price (stored chain read)",
+     "family": "stored:('usd', 'gross_burn_tokens')",
+     "value": 29419035.39421693,
+     "date": "2026-12-10",
+     "how": "summed over 89 covered days of the window"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (uniswap)",
+     "family": "defillama",
+     "value": 104427327.33333333,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "UNI burned on chain x the day's price (stored chain read)",
+     "family": "stored:('usd', 'gross_burn_tokens')",
+     "value": 120651100.21223797,
+     "date": "2026-12-10",
+     "how": "the sum x 365 / 89"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (uniswap)",
+     "family": "defillama",
+     "value": 25749204,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "UNI burned on chain x the day's price (stored chain read)",
+     "family": "stored:('usd', 'gross_burn_tokens')",
+     "value": 29419035.39421693,
+     "date": "2026-12-10",
+     "how": "summed over 89 covered days of the window"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (uniswap)",
+     "family": "defillama",
+     "value": 104427327.33333333,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "UNI burned on chain x the day's price (stored chain read)",
+     "family": "stored:('usd', 'gross_burn_tokens')",
+     "value": 120651100.21223797,
+     "date": "2026-12-10",
+     "how": "the sum x 365 / 89"
+    }
+   ]
+  },
+  "Near": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 2.56,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 2.5900764328284938,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 3359814331.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 3359814556.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1314084670.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "NEAR's own figure, BigQuery (stored)",
+     "family": "circulating_supply_first_party",
+     "value": 1312014711.713098,
+     "date": "2026-12-09",
+     "how": "the stored series' last day"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 1312160705.4664788,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1314084758.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (near + near-intents + near-perps)",
+     "family": "defillama",
+     "value": 26757019,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (near + near-intents + near-perps)",
+     "family": "defillama",
+     "value": 108514577.05555555,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (near + near-intents + near-perps)",
+     "family": "defillama",
+     "value": 6791414,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (near + near-intents + near-perps)",
+     "family": "defillama",
+     "value": 27542956.777777776,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (near + near-intents)",
+     "family": "defillama",
+     "value": 6497962,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (near + near-intents)",
+     "family": "defillama",
+     "value": 26352845.888888888,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Sky": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.03954552,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 0.03992383620000001,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 919595754.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 927131374.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 936000833.6591015,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 23254106100.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 23444661705.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 23444661704.605965,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (sky)",
+     "family": "defillama",
+     "value": 82444277,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (sky)",
+     "family": "defillama",
+     "value": 334357345.6111111,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (sky)",
+     "family": "defillama",
+     "value": 41584137,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (sky)",
+     "family": "defillama",
+     "value": 168646777.83333334,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (sky)",
+     "family": "defillama",
+     "value": 23075838,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "Block Analitica's buyback spending by day (stored); the buyback leg only",
+     "family": "stored:buyback_spending_usd_ba_daily",
+     "value": 14929243.2,
+     "date": "2026-12-10",
+     "how": "summed over 89 covered days of the window"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (sky)",
+     "family": "defillama",
+     "value": 93585343.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "Block Analitica's buyback spending by day (stored); the buyback leg only",
+     "family": "stored:buyback_spending_usd_ba_daily",
+     "value": 61226671.5505618,
+     "date": "2026-12-10",
+     "how": "the sum x 365 / 89"
+    }
+   ]
+  },
+  "Pendle": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.932311,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 0.9089766310000001,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 162384713.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 262471167.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 255901871.63386208,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 174174384.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 237885961.308413,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 281527448.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 281527448.45853144,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (pendle-v2 + boros)",
+     "family": "defillama",
+     "value": 1509339,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (pendle-v2 + boros)",
+     "family": "defillama",
+     "value": 6121208.166666667,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (pendle-v2 + boros)",
+     "family": "defillama",
+     "value": 1491018,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (pendle-v2 + boros)",
+     "family": "defillama",
+     "value": 6046906.333333333,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (pendle-v2)",
+     "family": "defillama",
+     "value": 1010267,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "Pendle's own per-epoch buyback figure, spread over the epoch (stored)",
+     "family": "stored:('epoch_spread', 'pendle_epoch_buyback_usd', 14)",
+     "value": 959428.5714285714,
+     "date": "2026-11-30",
+     "how": "summed over 79 covered days of the window"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (pendle-v2)",
+     "family": "defillama",
+     "value": 4097193.9444444445,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "Pendle's own per-epoch buyback figure, spread over the epoch (stored)",
+     "family": "stored:('epoch_spread', 'pendle_epoch_buyback_usd', 14)",
+     "value": 4432802.893309222,
+     "date": "2026-11-30",
+     "how": "the sum x 365 / 79"
+    }
+   ]
+  },
+  "Aerodrome": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.33223,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 0.3273687432635078,
+     "date": "2026-12-11T06:57:05Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 264898163.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 709503127.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 797333657.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 1624248120.7505116,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 2135578125.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (aerodrome)",
+     "family": "defillama",
+     "value": 33370534.94,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (aerodrome)",
+     "family": "defillama",
+     "value": 135336058.3677778,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (aerodrome)",
+     "family": "defillama",
+     "value": 24647623.2,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (aerodrome)",
+     "family": "defillama",
+     "value": 99959805.2,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (aerodrome)",
+     "family": "defillama",
+     "value": 24215859.5,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (aerodrome)",
+     "family": "defillama",
+     "value": 98208763.52777778,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Ether.fi": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.33811,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 0.33469836725,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 337615151.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 337615151.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 334208368.50564766,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 998535999.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 974680443.4444444,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 998535999.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 998535999.0,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (ether.fi)",
+     "family": "defillama",
+     "value": 40700504,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (ether.fi)",
+     "family": "defillama",
+     "value": 165063155.1111111,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (ether.fi)",
+     "family": "defillama",
+     "value": 11114137,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (ether.fi)",
+     "family": "defillama",
+     "value": 45074000.05555555,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (ether.fi)",
+     "family": "defillama",
+     "value": 0,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (ether.fi)",
+     "family": "defillama",
+     "value": 0.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Aethir": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.00265849,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 0.0026575927,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 53512103.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 111656547.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 20128764593.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Aethir's own dashboard figure (stored)",
+     "family": "circulating_supply_first_party",
+     "value": 25544173917.0,
+     "date": "2026-12-11",
+     "how": "the stored series' last day"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 25544173917.0,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 42000000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (aethir)",
+     "family": "defillama",
+     "value": 8797067,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "DefiLlama's Aethir fees: net service-fee deposits on chain (stored)",
+     "family": "stored:fees_usd",
+     "value": 8797067.0,
+     "date": "2026-12-09",
+     "how": "summed over 88 covered days of the window"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (aethir)",
+     "family": "defillama",
+     "value": 35676993.94444445,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "DefiLlama's Aethir fees: net service-fee deposits on chain (stored)",
+     "family": "stored:fees_usd",
+     "value": 36487834.71590909,
+     "date": "2026-12-09",
+     "how": "the sum x 365 / 88"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (aethir)",
+     "family": "defillama",
+     "value": 1759413,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (aethir)",
+     "family": "defillama",
+     "value": 7135397.166666667,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (aethir)",
+     "family": "defillama",
+     "value": 69464,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (aethir)",
+     "family": "defillama",
+     "value": 281715.1111111111,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Plume": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.00832432,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 0.008243532845000002,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 58523104.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 83243225.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 7030374396.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Plume's own supply page (stored)",
+     "family": "circulating_supply_first_party",
+     "value": 7030374396.0,
+     "date": "2026-12-11",
+     "how": "the stored series' last day"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 7030374396.0,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 10000000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (plume-mainnet + plume-vaults)",
+     "family": "defillama",
+     "value": 3148996,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (plume-mainnet + plume-vaults)",
+     "family": "defillama",
+     "value": 12770928.222222222,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Fluid": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1.003,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 0.9865563577500001,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 83957762.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 100311558.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 98655635.775,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 83696997.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 77958705.88819326,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 100000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 100000000.0,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (fluid)",
+     "family": "defillama",
+     "value": 11080790,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (fluid)",
+     "family": "defillama",
+     "value": 44938759.44444445,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (fluid)",
+     "family": "defillama",
+     "value": 2070295.75,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (fluid)",
+     "family": "defillama",
+     "value": 8396199.430555556,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (fluid)",
+     "family": "defillama",
+     "value": 0,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (fluid)",
+     "family": "defillama",
+     "value": 0.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Aave": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 89.36,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 88.72488073717071,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1380243172.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 1429740858.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 1419598091.7947314,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 15446079.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "on-chain: our total supply view less the documented issuer, foundation and treasury balances (stored chain reads)",
+     "family": "chain",
+     "value": 15445954.914475694,
+     "date": "2026-12-11",
+     "how": "CoinGecko's circulating also leaves out wallets of its own choosing, so a gap is the cross-check; docs/supply_audit.md names the wallets"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 16000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 16000000.0,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (aave)",
+     "family": "defillama",
+     "value": 161596913,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (aave)",
+     "family": "defillama",
+     "value": 655365258.2777778,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (aave)",
+     "family": "defillama",
+     "value": 30706718,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (aave)",
+     "family": "defillama",
+     "value": 124532800.77777778,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (aave)",
+     "family": "defillama",
+     "value": 0,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (aave)",
+     "family": "defillama",
+     "value": 0.0,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Pyth": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.04130676,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 0.04077306695,
+     "date": "2026-12-11T06:51:26Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 325289002.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 413067617.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 7874957728.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "our own figure at fec5861 (stored chain reads): total supply less the documented non-circulating balances",
+     "family": "chain",
+     "value": 7658129681.637294,
+     "date": "2026-12-11",
+     "how": "the cross-check of CoinGecko's figure"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 10000000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (pyth)",
+     "family": "defillama",
+     "value": 3190021.25,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (pyth)",
+     "family": "defillama",
+     "value": 12937308.402777778,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (pyth)",
+     "family": "defillama",
+     "value": 1911955.85,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (pyth)",
+     "family": "defillama",
+     "value": 7754043.169444445,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (pyth)",
+     "family": "defillama",
+     "value": 1909509,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (pyth)",
+     "family": "defillama",
+     "value": 7744119.833333333,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "Solana": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 56.48,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (its CoinGecko-keyed price)",
+     "family": "defillama_coins:coingecko-keyed",
+     "value": 57.75214762596549,
+     "date": "2026-12-11T06:51:50Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 33559863087.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 36095453077.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 594180672.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 639073542.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fees_90d": [
+    {
+     "source": "DefiLlama dailyFees (solana)",
+     "family": "defillama",
+     "value": 55908495,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "fees_annualised": [
+    {
+     "source": "DefiLlama dailyFees (solana)",
+     "family": "defillama",
+     "value": 226740007.5,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ],
+   "revenue_90d": [
+    {
+     "source": "DefiLlama dailyRevenue (solana)",
+     "family": "defillama",
+     "value": 5862085,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    },
+    {
+     "source": "SOL burned on chain x the day's price (stored, where held)",
+     "family": "stored:('usd', 'gross_burn_tokens')",
+     "value": 5814528.0,
+     "date": "2026-12-09",
+     "how": "summed over 88 covered days of the window"
+    }
+   ],
+   "revenue_annualised": [
+    {
+     "source": "DefiLlama dailyRevenue (solana)",
+     "family": "defillama",
+     "value": 23774011.388888888,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    },
+    {
+     "source": "SOL burned on chain x the day's price (stored, where held)",
+     "family": "stored:('usd', 'gross_burn_tokens')",
+     "value": 24117076.363636363,
+     "date": "2026-12-09",
+     "how": "the sum x 365 / 88"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (solana)",
+     "family": "defillama",
+     "value": 5862085,
+     "date": "2026-12-11",
+     "how": "summed over 90 of the window's 90 days, to 2026-12-11"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "DefiLlama dailyHoldersRevenue (solana)",
+     "family": "defillama",
+     "value": 23774011.388888888,
+     "date": "2026-12-11",
+     "how": "the 90-day sum x 365 / 90"
+    }
+   ]
+  },
+  "OriginTrail": {
+   "price": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 0.199932,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama coins prices/historical (on-chain key)",
+     "family": "defillama_coins",
+     "value": 0.1971994165,
+     "date": "2026-12-11T06:51:25Z",
+     "how": "the price within 4h of our stored row's read time 2026-12-11T06:51:51Z"
+    }
+   ],
+   "market_cap": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 89424512.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "fdv": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 99966115.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "DefiLlama price x Ethereum totalSupply()",
+     "family": "defillama_coins x chain",
+     "value": 98599708.25,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "price at our row's read time x the supply read now"
+    }
+   ],
+   "circulating": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 447274118.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    }
+   ],
+   "total_supply": [
+    {
+     "source": "CoinGecko /coins/markets (Jake's laptop read)",
+     "family": "coingecko",
+     "value": 500000000.0,
+     "date": "2026-12-11T15:43:01Z",
+     "how": "as read"
+    },
+    {
+     "source": "Ethereum totalSupply() read now",
+     "family": "chain",
+     "value": 500000000.0,
+     "date": "2026-12-12T15:16:48Z",
+     "how": "block 26614994"
+    }
+   ],
+   "holder_revenue_90d": [
+    {
+     "source": "staker rewards claimed on chain (stored); claims, not the schedule",
+     "family": "stored:trac_staker_rewards_usd",
+     "value": 218012.33523903106,
+     "date": "2026-12-09",
+     "how": "summed over 38 covered days of the window"
+    }
+   ],
+   "holder_revenue_annualised": [
+    {
+     "source": "staker rewards claimed on chain (stored); claims, not the schedule",
+     "family": "stored:trac_staker_rewards_usd",
+     "value": 2094065.8516380615,
+     "date": "2026-12-09",
+     "how": "the sum x 365 / 38"
+    }
+   ]
+  }
+ },
+ "probes": {
+  "Token Terminal": {
+   "probed_at": "2026-12-12T15:12:47Z",
+   "robots_status": 200,
+   "page_status": 200,
+   "page_has_figures": false,
+   "verdict": "reachable, robots.txt allows it, but the page carries no figure in its HTML: the numbers load by script from an API that needs a key"
+  },
+  "Blockworks": {
+   "probed_at": "2026-12-12T15:12:47Z",
+   "robots_status": 200,
+   "page_status": 429,
+   "page_has_figures": false,
+   "verdict": "refused: HTTP 429"
+  }
+ }
+}

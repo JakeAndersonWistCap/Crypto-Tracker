@@ -1,0 +1,302 @@
+{
+ "written": "2026-12-12",
+ "note": "causes written by hand from the repo's docs and the stored rows; the first matching entry wins; anything unmatched reads unexplained",
+ "causes": [
+  {
+   "kind": "stale",
+   "project": "Ethereum",
+   "series": "beacon_chain_eth",
+   "cause": "superseded: the validatorqueue.com leg ended 2026-10-25 and the beacon node read (beacon_chain_eth_primary) carries on from 2026-11-04; nine days between them hold no reading"
+  },
+  {
+   "kind": "stale",
+   "project": "Aerodrome",
+   "series": "max_supply",
+   "cause": "a declared figure (aero.xyz upgrade page, read 2026-10-19), stored to 2026-11-27 only; AERO has no cap, so nothing reads it"
+  },
+  {
+   "kind": "stale",
+   "project": "Near",
+   "series": "near_lockup_locked_tokens",
+   "cause": "the weekly lockup read last finished on 2026-11-19 (docs/near_lockups_throttling.md); the figure is carried, so NEAR's own circulating rests on a 22-day-old lockup read"
+  },
+  {
+   "kind": "stale",
+   "project": "GEODNET",
+   "series": "emissions_tokens",
+   "cause": "the mining-wallet release is read with a lag; last day 2026-12-07, four days behind"
+  },
+  {
+   "kind": "stale",
+   "project": "*",
+   "series": "*",
+   "cause": "one to three days behind: the source had not posted the latest days when the 2026-12-11 06:52 UTC run read it; the reader's Updated column shows the same day"
+  },
+  {
+   "kind": "gap",
+   "project": "*",
+   "series": "max_supply",
+   "cause": "CoinGecko's max supply is stored on run days only; the figure does not move"
+  },
+  {
+   "kind": "gap",
+   "project": "Aerodrome",
+   "series": "circulating_supply",
+   "cause": "no daily run on these days (weekends and a few other days): a current-state read cannot be asked again for a past day, so the day holds no row; CoinGecko's past days were not rebuilt for AERO across the 2026-10-22 token migration"
+  },
+  {
+   "kind": "gap",
+   "project": "Aerodrome",
+   "series": "ve_locked_supply_tokens",
+   "cause": "no daily run on these days (weekends and a few other days): a current-state read cannot be asked again for a past day, so the day holds no row; more days are missing after the 2026-10-22 merger while the new contracts were wired"
+  },
+  {
+   "kind": "gap",
+   "project": "Aerodrome",
+   "series": "filing_managed_lock_tokens",
+   "cause": "no daily run on these days (weekends and a few other days): a current-state read cannot be asked again for a past day, so the day holds no row; and four days before the 2026-10-22 merger"
+  },
+  {
+   "kind": "gap",
+   "project": "Near",
+   "series": "circulating_supply_first_party",
+   "cause": "one day (2026-11-26) the BigQuery read did not return"
+  },
+  {
+   "kind": "gap",
+   "project": "Hyperliquid",
+   "series": "gross_burn_tokens",
+   "cause": "two days (2026-09-19..20) with no read; the row after them is not tagged with a span"
+  },
+  {
+   "kind": "gap",
+   "project": "*",
+   "series": "*",
+   "cause": "no daily run on these days (weekends and a few other days): a current-state read cannot be asked again for a past day, so the day holds no row"
+  },
+  {
+   "kind": "jump",
+   "project": "GEODNET",
+   "series": "circulating_supply",
+   "cause": "CoinGecko replaced its static 462M with a live figure on 2026-10-29 (config industry_from 2026-10-30; docs/r43_lane_cs.md)"
+  },
+  {
+   "kind": "jump",
+   "project": "GEODNET",
+   "series": "market_cap_usd",
+   "cause": "as circulating: CoinGecko's figure was rebased on 2026-10-29"
+  },
+  {
+   "kind": "jump",
+   "project": "Aerodrome",
+   "series": "circulating_supply",
+   "cause": "CoinGecko's circulating for AERO swung between 273M and 1,004M after the 2026-10-22 merger and token migration (docs/r45f_lane_seam.md); not confirmed with CoinGecko"
+  },
+  {
+   "kind": "jump",
+   "project": "Aerodrome",
+   "series": "market_cap_usd",
+   "cause": "CoinGecko's market cap for AERO reads 0 on 16 stored days after the 2026-10-22 token migration; not confirmed with CoinGecko"
+  },
+  {
+   "kind": "jump",
+   "project": "Aerodrome",
+   "series": "aero_buyer_liquid_tokens",
+   "cause": "a dust balance: the buyer Safe holds under one millionth of a token between buys"
+  },
+  {
+   "kind": "jump",
+   "project": "Aethir",
+   "series": "locked_tokens",
+   "cause": "a change of measuring point on 2026-09-30: the on-chain staking wrapper (PARTIAL) to the dashboard's totalStaked"
+  },
+  {
+   "kind": "jump",
+   "project": "World Mobile",
+   "series": "price_usd",
+   "days": [
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-25"
+   ],
+   "cause": "the September 2026 hack and the days after it (docs/r40_world_mobile_hack.md)"
+  },
+  {
+   "kind": "jump",
+   "project": "World Mobile",
+   "series": "market_cap_usd",
+   "days": [
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-25"
+   ],
+   "cause": "the September 2026 hack and the days after it (docs/r40_world_mobile_hack.md)"
+  },
+  {
+   "kind": "jump",
+   "project": "World Mobile",
+   "series": "price_usd",
+   "cause": "2026-10-19 is the one-day bad print the build leaves out (+31% and back); 10-18 and 10-20 are its two sides"
+  },
+  {
+   "kind": "jump",
+   "project": "World Mobile",
+   "series": "market_cap_usd",
+   "cause": "as the price: the 2026-10-19 bad print and its two sides"
+  },
+  {
+   "kind": "jump",
+   "project": "Chainlink",
+   "series": "fees_usd",
+   "cause": "the Reserve is paid once a week (buyback_fund_balance steps every 7 days), so DefiLlama's Chainlink fees post about $1.1m on that day and a few thousand on the others"
+  },
+  {
+   "kind": "jump",
+   "project": "Chainlink",
+   "series": "issuer_path_holding_tokens",
+   "cause": "the quarterly release of 2026-10-10: 18.75M LINK left the non-circulating wallets, 16.875M to an exchange-tagged address and 1.875M through the path wallets"
+  },
+  {
+   "kind": "jump",
+   "project": "Chainlink",
+   "series": "reward_vault_balance_tokens",
+   "cause": "a top-up of the staking RewardVault on 2026-10-15 (staking_funding_tokens 607,500 on 10-07)"
+  },
+  {
+   "kind": "jump",
+   "project": "Uniswap",
+   "series": "noncirculating_holding_tokens",
+   "cause": "the airdrop distributor's claims of 2026-10-11 to 11-02 (docs/r45i_lane_dild.md item 6)"
+  },
+  {
+   "kind": "jump",
+   "project": "Pendle",
+   "series": "treasury_holding_tokens",
+   "cause": "a dust balance of about 6 PENDLE"
+  },
+  {
+   "kind": "jump",
+   "project": "Pyth",
+   "series": "revenue_usd",
+   "cause": "lumpy by nature: Douro's transfers to the DAO arrive a few times a month (docs/r45_lane_ar.md A6)"
+  },
+  {
+   "kind": "jump",
+   "project": "Pyth",
+   "series": "fees_usd",
+   "cause": "lumpy by nature: Douro's transfers to the DAO arrive a few times a month (docs/r45_lane_ar.md A6)"
+  },
+  {
+   "kind": "jump",
+   "project": "Morpho",
+   "series": "emissions_tokens_claims_katana",
+   "cause": "a dust series: the median day is 0.03 MORPHO"
+  },
+  {
+   "kind": "jump",
+   "project": "Maple",
+   "series": "noncirculating_holding_tokens",
+   "cause": "23.2M SYRUP entered the non-circulating set on 2026-10-10 and left on 10-13; 19.2M of it reached the treasury wallet the same day. The net 4.0M is Maple's whole unlock leg (e) of the window"
+  },
+  {
+   "kind": "jump",
+   "project": "Maple",
+   "series": "treasury_holding_tokens_chain",
+   "cause": "the 2026-10-13 move: 19.2M SYRUP arrived from the non-circulating set"
+  },
+  {
+   "kind": "jump",
+   "project": "Sky",
+   "series": "treasury_holding_tokens",
+   "cause": "the Pause Proxy's bought SKY is paid out to the staking farm in weekly lots"
+  },
+  {
+   "kind": "jump",
+   "project": "Ethereum",
+   "series": "gross_burn_tokens",
+   "days": [
+    "2026-12-06",
+    "2026-12-09"
+   ],
+   "cause": "a row that holds more than one day ([span=3d] on 2026-12-06)"
+  },
+  {
+   "kind": "flat run",
+   "project": "*",
+   "series": "total_supply",
+   "cause": "a fixed or slowly changing supply: the figure does not move every day"
+  },
+  {
+   "kind": "flat run",
+   "project": "*",
+   "series": "max_supply",
+   "cause": "a cap: it does not move"
+  },
+  {
+   "kind": "flat run",
+   "project": "Aethir",
+   "series": "circulating_supply",
+   "cause": "CoinGecko's circulating for ATH has not moved for all 90 days (20.13bn) while Aethir's own figure rose from 24.05bn to 25.54bn. This is the case Jake's supply rule flags in the Review Queue"
+  },
+  {
+   "kind": "flat run",
+   "project": "Chainlink",
+   "series": "circulating_supply",
+   "cause": "CoinGecko's circulating for LINK moves only at the quarterly release: 748.1M to 2026-10-09, 766.85M since (63 days)"
+  },
+  {
+   "kind": "flat run",
+   "project": "Ether.fi",
+   "series": "circulating_supply",
+   "cause": "CoinGecko's circulating for ETHFI: 965.35M, then the whole supply (998.54M) from 2026-10-23 and again from 11-08"
+  },
+  {
+   "kind": "flat run",
+   "project": "*",
+   "series": "circulating_supply",
+   "cause": "CoinGecko's circulating moves only when CoinGecko updates it"
+  },
+  {
+   "kind": "flat run",
+   "project": "Aave",
+   "series": "emissions_tokens",
+   "cause": "a declared rate (150 AAVE a day)"
+  },
+  {
+   "kind": "flat run",
+   "project": "Chainlink",
+   "series": "emissions_tokens",
+   "cause": "a rate x time figure: the RewardVault's emission rate has not changed"
+  },
+  {
+   "kind": "flat run",
+   "project": "Aethir",
+   "series": "circulating_supply_first_party",
+   "cause": "Aethir's dashboard figure steps once a month"
+  },
+  {
+   "kind": "flat run",
+   "project": "Aethir",
+   "series": "cloud_host_revenue_share_pct",
+   "cause": "a weekly figure: 80% until the fee change of 2026-11-02"
+  },
+  {
+   "kind": "flat run",
+   "project": "Chainlink",
+   "series": "buyback_fund_balance",
+   "cause": "the Reserve is paid once a week"
+  },
+  {
+   "kind": "flat run",
+   "project": "Aerodrome",
+   "series": "market_cap_usd",
+   "cause": "CoinGecko's market cap for AERO reads 0 on 16 stored days after the 2026-10-22 token migration"
+  },
+  {
+   "kind": "flat run",
+   "project": "*",
+   "series": "*",
+   "cause": "a wallet or contract balance: it moves only when a transfer happens"
+  }
+ ]
+}

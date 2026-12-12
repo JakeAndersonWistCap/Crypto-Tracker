@@ -504,7 +504,9 @@ RULES: dict = {
         "float": {"lock": (("locked_tokens", 1),),
                   "issuer": (("near_foundation_accounts_tokens", 1), ("near_treasury_tokens", 1),
                              ("near_foundation_liquid_tokens", 1)),
-                  "held": (("buyback_fund_balance", 1),), "src": FF},
+                  "held": (("buyback_fund_balance", 1),),
+                  "own_view": ("sub", "total_supply", ("carry", "near_lockup_locked_tokens", 60)),
+                  "outside_order": ("issuer", "lock", "held"), "src": FF},
         "fees": L(("add", "fees_usd", "intents_fees_usd", "near_perps_fees_usd"), A6 + ": gas, Intents and perps fees"),
         "revenue": L(("add", ("usd", "gross_burn_tokens_bigquery"), "intents_revenue_usd", "near_perps_revenue_usd"),
                      A6 + ": the chain's own burn x price plus Intents and perps revenue"),
@@ -602,6 +604,8 @@ RULES: dict = {
                                 "cliff, then 1/36 a month to 2027-03-18), rebuilt here from the published terms"},
         "total_supply": L("total_supply", "on-chain totalSupply"),
         "float": {"lock": (), "issuer": (("treasury_holding_tokens", 1), ("noncirculating_holding_tokens", 1)), "held": (),
+                  "own_view": ("sub", ("stock", ("total_supply", 1)), ETHERFI_TEAM),
+                  "outside_order": ("issuer", "lock", "held"),
                   "src": FF, "indep": "partly independent",
                   "why": "the staked leg (sETHFI on five chains x its rate) is formed at build time and is not stored"},
         "fees": L(("sub", "fees_usd", "cash_cashback_usd_defillama"), A6 + ": DefiLlama fees less the Cash cashback"),
@@ -623,7 +627,8 @@ RULES: dict = {
                          "src": "Aethir's own dashboard figure"},
         "total_supply": L("total_supply", "on-chain totalSupply"),
         "float": {"lock": (("locked_tokens", 1),),
-                  "issuer": (("ath_issuer_held_tokens", 1), ("ath_issuer_inferred_held_tokens", 1)), "held": (), "src": FF},
+                  "issuer": (("ath_issuer_held_tokens", 1), ("ath_issuer_inferred_held_tokens", 1)), "held": (),
+                  "own_view": "circulating_supply_first_party", "outside_order": ("issuer", "lock", "held"), "src": FF},
         "fees": L("customer_revenue_usd", A6 + ": Aethir's weekly network revenue", cadence="weekly"),
         "revenue": L(("rate_steps", "customer_revenue_usd", (("2000-01-01", 0.20), ("2026-11-02", "cloud_host_revenue_share_pct"))),
                      A6 + ": the fees line x the protocol fee rate of the week: 20% to 2026-11-01, then 100% less the "
@@ -698,9 +703,12 @@ RULES: dict = {
         "circ_fec5861": {"own": ("stock", ("total_supply", 1), ("pyth_unvested_tokens", -1)), "fallback": None,
                          "src": "docs/r22_pyth.md: the mint's supply less every unvested PYTH"},
         "total_supply": L("total_supply", "the mint's supply on Solana"),
-        "float": {"lock": (("locked_tokens", 1),), "carry": {"locked_tokens": 14},
+        "float": {"lock": (("locked_tokens", 1),), "carry": {"locked_tokens": 9},
                   "issuer": (("treasury_holding_tokens", 1), ("pyth_operator_tokens", 1), ("pyth_issuer_inferred_tokens", 1)),
-                  "held": (("pyth_held_buyback_tokens", 1),), "src": FF + "; the staked positions are scanned weekly"},
+                  "held": (("pyth_held_buyback_tokens", 1),),
+                  "own_view": ("stock", ("total_supply", 1), ("pyth_unvested_tokens", -1)),
+                  "outside_order": ("issuer", "lock", "held"),
+                  "src": FF + "; the staked positions scan is declared current for 9 days"},
         "fees": L("fees_usd", A6 + ": DefiLlama fees"),
         "revenue": L("revenue_usd", A6 + ": DefiLlama revenue"),
         "holder_revenue": L(HV_BUYBACK, A6 + ": the Council's held buyback x the day's price"),
@@ -834,6 +842,43 @@ def read_stock(calc: Calc, legs, asof: str, carry: dict | None = None):
     return tot
 
 
+def free_float_on(calc: Calc, fl: dict, circ_now, day: str) -> tuple[dict, float | None]:
+    """({"lock", "issuer", "held"[, "counted_not_circulating"]}, free float) on one day: circulating less the three
+    components, each read as its latest row. Where the rule names our own wider view of circulating, only the part of a component that sits inside
+    the circulating figure in use comes off: what that figure already leaves out is taken off the components first,
+    in the declared order, so no token comes off twice."""
+    lock = read_stock(calc, fl.get("lock", ()), day, fl.get("carry"))
+    if lock is None and fl.get("lock_alt"):
+        lock = read_stock(calc, fl["lock_alt"], day)
+    if lock is not None and fl.get("lock_less"):
+        less = read_stock(calc, fl["lock_less"], day)
+        lock = None if less is None else max(0.0, lock - less)
+    issuer = read_stock(calc, fl.get("issuer", ()), day)
+    heldb = read_stock(calc, fl.get("held", ()), day)
+    if heldb is not None and fl.get("held_less"):
+        less = read_stock(calc, fl["held_less"], day)
+        heldb = None if less is None else max(0.0, heldb - less)
+    comp = {"lock": lock, "issuer": issuer, "held": heldb}
+    if fl.get("own_view") and circ_now is not None and None not in comp.values():
+        own = calc.carried(calc.ev(fl["own_view"]), limit=CIRC_CARRY_DAYS).get(day)
+        if own is not None:
+            # Jake's supply rule of 2026-12-12, points 2 and 3: tokens the circulating figure counts that our own view
+            # leaves out (unvested or still locked: Ether.fi's team tokens, Pyth's other vesting locks, NEAR's locked
+            # lockups) come off the free float
+            comp["counted_not_circulating"] = max(0.0, circ_now - own)
+            rem = max(0.0, own - circ_now)        # what the circulating figure already leaves out comes off once
+            if fl.get("outside_cap"):
+                capv = read_stock(calc, fl["outside_cap"], day)
+                rem = min(rem, capv) if capv is not None else rem
+            for k in fl.get("outside_order", ("issuer", "lock", "held")):
+                take = min(comp[k], rem)
+                comp[k], rem = comp[k] - take, rem - take
+    ff = None
+    if circ_now is not None and None not in comp.values():
+        ff = circ_now - comp["lock"] - comp["issuer"] - comp["held"] - comp.get("counted_not_circulating", 0.0)
+    return comp, ff
+
+
 def recompute_project(rows: Rows, project: str, asof: str, basis: str) -> dict:
     rule = RULES[project]
     calc = Calc(rows, project, asof)
@@ -872,37 +917,16 @@ def recompute_project(rows: Rows, project: str, asof: str, basis: str) -> dict:
 
     # free float
     fl = rule["float"]
-    lock = read_stock(calc, fl.get("lock", ()), asof, fl.get("carry"))
-    if lock is None and fl.get("lock_alt"):
-        lock = read_stock(calc, fl["lock_alt"], asof)
-    if lock is not None and fl.get("lock_less"):
-        less = read_stock(calc, fl["lock_less"], asof)
-        lock = None if less is None else max(0.0, lock - less)
-    issuer = read_stock(calc, fl.get("issuer", ()), asof)
-    heldb = read_stock(calc, fl.get("held", ()), asof)
-    if heldb is not None and fl.get("held_less"):
-        less = read_stock(calc, fl["held_less"], asof)
-        heldb = None if less is None else max(0.0, heldb - less)
     f_ind, f_why = fl.get("indep", "independent"), fl.get("why", "")
-    comp = {"lock": lock, "issuer": issuer, "held": heldb}
-    if fl.get("own_view") and circ_now is not None and None not in comp.values():
-        own = calc.carried(calc.ev(fl["own_view"]), limit=CIRC_CARRY_DAYS).get(asof)
-        if own is not None:
-            rem = max(0.0, own - circ_now)        # what the circulating figure already leaves out comes off once
-            if fl.get("outside_cap"):
-                capv = read_stock(calc, fl["outside_cap"], asof)
-                rem = min(rem, capv) if capv is not None else rem
-            for k in fl.get("outside_order", ("issuer", "lock", "held")):
-                take = min(comp[k], rem)
-                comp[k], rem = comp[k] - take, rem - take
+    comp, ff = free_float_on(calc, fl, circ_now, asof)
     if c_ind != "independent" and f_ind == "independent":
         f_ind, f_why = c_ind if c_ind != "not recomputed" else "partly independent", c_why
-    ff = None
-    if circ_now is not None and None not in comp.values():
-        ff = circ_now - comp["lock"] - comp["issuer"] - comp["held"]
     put("float_staked_locked", comp["lock"], None, f_ind, f_why, inputs=str(fl.get("lock", ())))
     put("float_issuer_treasury", comp["issuer"], None, f_ind, f_why, inputs=str(fl.get("issuer", ())))
     put("float_held_buybacks", comp["held"], None, f_ind, f_why, inputs=str(fl.get("held", ())))
+    out["_float_counted_not_circulating"] = {
+        "value": comp.get("counted_not_circulating"), "days": None, "independence": f_ind, "why": f_why,
+        "inputs": "circulating in use less our own view, where the figure in use is the larger", "note": ""}
     put("free_float", ff, None, f_ind, f_why, inputs="circulating - staked/locked - issuer/treasury - held buybacks")
     put("free_float_market_cap", price * ff if price is not None and ff is not None else None, None, f_ind, f_why,
         inputs="price_usd x free float")

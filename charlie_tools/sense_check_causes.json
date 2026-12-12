@@ -1,0 +1,108 @@
+{
+ "written": "2026-12-12",
+ "note": "causes written by hand; the first matching entry wins; anything unmatched reads unexplained",
+ "causes": [
+  {
+   "check": "1 holder revenue",
+   "project": "Chainlink",
+   "what": "workbook revenue_90d above fees_90d",
+   "cause": "NOT A TIMING NOISE. Both lines are the weekly payment into the Reserve. Fees is DefiLlama's figure to 2026-12-09 (12 payments, $13.59m). Revenue is the on-chain inflow to 2026-12-10 (13 payments, $14.43m). The lines end on different days and a $1.15m payment falls between them. See bug W4"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Chainlink",
+   "what": "revenue above fees (the lines",
+   "cause": "the weekly Reserve payment valued at two prices: DefiLlama's fees figure and the on-chain inflow x our day's price differ by a few percent on the payment day"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Chainlink",
+   "what": "stored DefiLlama",
+   "cause": "DefiLlama's own figures: its weekly revenue post is a little above its fees post on five days (prices of two different hours). A cross-check series, not a headline input"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Ethereum",
+   "what": "revenue above fees",
+   "cause": "the burn row of 2026-12-06 holds three days ([span=3d]) and is compared with one day of fees"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Hyperliquid",
+   "what": "holder_revenue above revenue",
+   "cause": "timing: the Assistance Fund buys on its own days and some rows hold two to four days. Over the 90 days holder revenue ($228.6m) is below revenue ($256.1m)"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Near",
+   "what": "holder_revenue above revenue",
+   "cause": "timing: the wallets' intake lands on other days than DefiLlama books the Intents revenue. Over the 90 days holder revenue ($6.42m) is below revenue ($6.72m)"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Pendle",
+   "what": "holder_revenue above revenue",
+   "cause": "timing: the buyback contract buys on its own days, revenue is an epoch's total spread evenly over 14 days. Over the 90 days holder revenue ($1.04m) is below revenue ($1.46m)"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Pyth",
+   "what": "holder_revenue above revenue",
+   "cause": "timing: DefiLlama books Pyth's revenue on a few transfer days a month; the Council buys on other days. Over the days held holder revenue ($0.83m, 41 days) is below revenue ($1.91m)"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Aethir",
+   "what": "stored DefiLlama",
+   "cause": "DefiLlama's own figures: its Aethir revenue is 20% of net service-fee deposits and can be near 0 or negative on a day, while its holders revenue is the burn. A cross-check series, not a headline input"
+  },
+  {
+   "check": "1 holder revenue",
+   "project": "Sky",
+   "what": "stored DefiLlama",
+   "cause": "DefiLlama's own figures for 2026-11-20..27, when the Flapper bought about ten times its usual amount. A cross-check series, not a headline input. The reason for the larger buying is not in the repo's docs"
+  },
+  {
+   "check": "2 total supply <= max supply",
+   "project": "Aerodrome",
+   "what": "total supply above max supply",
+   "cause": "the stored max supply is the supply declared on the upgrade page (2.127bn, read 2026-10-19), not a cap. AERO still emits, so the on-chain total passed it on 2026-10-30. No headline reads max supply"
+  },
+  {
+   "check": "3 market cap <= FDV",
+   "project": "*",
+   "what": "CoinGecko's stored market cap above its stored FDV",
+   "cause": "two CoinGecko reads of different hours: the day's market cap is the 00:00 UTC point of its history, the FDV is the live figure at run time. On a day the price fell between the two, market cap reads above FDV. The workbook's FDV is price x total supply, not this stored row"
+  },
+  {
+   "check": "3 price x circulating",
+   "project": "Aerodrome",
+   "what": "stored price x CoinGecko",
+   "cause": "CoinGecko's own figures disagree after the 2026-10-22 token migration: its market cap reads 0 on 16 days and its circulating swings between 273M and 889M. The build's market cap is price x this circulating, so Aerodrome's average market cap over the window rests on these rows"
+  },
+  {
+   "check": "3 price x circulating",
+   "project": "GEODNET",
+   "what": "stored price x CoinGecko",
+   "cause": "2026-10-29, the day CoinGecko replaced its static 462M circulating: the market cap point is of 00:00, the circulating of run time"
+  },
+  {
+   "check": "3 price x circulating",
+   "project": "Uniswap",
+   "what": "stored price x CoinGecko",
+   "cause": "CoinGecko's circulating for UNI stepped several times between 2026-09-13 and 11-02 (the distributor's claims); the stored circulating is the run-time figure and the market cap the 00:00 point"
+  },
+  {
+   "check": "3 price x circulating",
+   "project": "*",
+   "what": "stored price x CoinGecko",
+   "cause": "a day CoinGecko changed its circulating: the stored circulating is the run-time figure and the market cap the 00:00 UTC point"
+  },
+  {
+   "check": "4 legs sum",
+   "project": "Aethir",
+   "what": "the six outflow cells",
+   "cause": "the dilution cell is measured since 2026-11-02 (the burn's go-live) on its own since-burn legs; the six outflow cells are the 90-day legs. Two windows on one row. See the bugs"
+  }
+ ]
+}

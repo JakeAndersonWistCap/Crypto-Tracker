@@ -1,0 +1,1163 @@
+{
+ "copied_on": "2026-12-12",
+ "from": "config.series_cadence",
+ "rule": {
+  "daily": "current when the last day held is the as-of day or the day before",
+  "weekly": "current when the last day held is at most 13 days before the as-of day",
+  "weekly read": "at most 7 days",
+  "monthly": "the last complete month, or the one before it",
+  "declared Nd": "at most N days",
+  "hand entry": "at most 100 days",
+  "event-driven and retired": "never behind"
+ },
+ "series": {
+  "Aave|aave_held_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|actual_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|emissions_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aave|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|aero_buyer_liquid_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|aero_issuer_liquid_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|emissions_tokens": {
+   "cadence": "weekly",
+   "why": "config.series_granularity"
+  },
+  "Aerodrome|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|filing_managed_lock_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aerodrome|ve_locked_supply_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|ath_issuer_held_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|ath_issuer_inferred_held_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|circulating_supply_first_party": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|cloud_host_revenue_share_pct": {
+   "cadence": "weekly",
+   "why": "config.series_granularity"
+  },
+  "Aethir|customer_revenue_usd": {
+   "cadence": "weekly",
+   "why": "weeklyNetworkRevenue, Monday weeks, finished weeks only (fetch/aethir_pages.py)"
+  },
+  "Aethir|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|gross_burn_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|staker_rewards_faucet_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Aethir|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|actual_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|buyback_fund_balance": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|customer_revenue_automation_premium_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|customer_revenue_ccip_legacy_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|customer_revenue_vrf_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|emissions_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|issuer_exchange_outflow_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|issuer_path_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|node_operator_payments_safe_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|node_operator_payments_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|reward_vault_balance_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Chainlink|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|cash_cashback_usd_defillama": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|cashback_paid_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|etherfi_named_float_outflow_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|programmatic_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ether.fi|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|beacon_chain_eth": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|beacon_chain_eth_primary": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|ef_held_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|ef_inferred_held_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|fees_native_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|gross_burn_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|gross_issuance_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|total_supply_protocol": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Ethereum|total_supply_ultrasound": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|emissions_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|emissions_tokens_arbitrum": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|noncirculating_igp137_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Fluid|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|ecosystem_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|emissions_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|gross_burn_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "GEODNET|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|circulating_supply_tokendetails": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|emissions_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|gross_burn_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|hyperevm_gas_burned_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|hyperevm_gas_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|hyperevm_zero_address_balance": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|issuer_release_replay_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|team_wallet_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Hyperliquid|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|actual_buyback_usd": {
+   "cadence": "monthly",
+   "why": "config.series_granularity"
+  },
+  "Maple|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|drips_rewards_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|maple_ssf_safe_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|revenue_usd": {
+   "cadence": "monthly",
+   "why": "config.series_granularity"
+  },
+  "Maple|ssf_holdings_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Maple|treasury_holding_tokens_chain": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|emissions_tokens_claims_arbitrum": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|emissions_tokens_claims_base": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|emissions_tokens_claims_ethereum": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|emissions_tokens_claims_ethereum_legacy": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|emissions_tokens_claims_katana": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|morpho_released_held_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|morpho_undistributed_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Morpho|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|buyback_fund_balance": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|buyback_fund_balance_eod": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|circulating_supply_first_party": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|gross_burn_tokens_bigquery": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|gross_issuance_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|intents_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|intents_revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|near_foundation_accounts_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|near_foundation_liquid_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|near_lockup_locked_tokens": {
+   "cadence": "weekly read",
+   "why": "near_lockups_weekly.py, every 7 days (the Sunday task; the daily run's fallback after 8)"
+  },
+  "Near|near_mpc_operator_payouts_tokens": {
+   "cadence": "declared 64d",
+   "why": "config.stale_after_days"
+  },
+  "Near|near_perps_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|near_perps_revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|near_treasury_mint_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|near_treasury_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Near|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "OriginTrail|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|boros_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|boros_revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|emissions_tokens_gauge_arbitrum": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|emissions_tokens_gauge_mainnet": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|emissions_tokens_gauge_optimism": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|fees_usd_defillama": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|issuer_to_gauges_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|locked_tokens_legacy_vependle": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|pendle_buyback_bought_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|pendle_epoch_market_fees_usd": {
+   "cadence": "declared 30d",
+   "why": "config.stale_after_days"
+  },
+  "Pendle|pendle_epoch_market_revenue_usd": {
+   "cadence": "declared 30d",
+   "why": "config.stale_after_days"
+  },
+  "Pendle|pendle_pt_looping_fees_usd": {
+   "cadence": "declared 30d",
+   "why": "config.stale_after_days"
+  },
+  "Pendle|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|revenue_usd_defillama": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pendle|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|circulating_supply_first_party": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|emissions_claimed_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|fees_native_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|merkl_campaigns_plume_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|plume_airdrop_claims_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|vault_charged_fees_traced_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|vault_charged_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Plume|vault_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|actual_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|locked_tokens": {
+   "cadence": "declared 9d",
+   "why": "config.stale_after_days"
+  },
+  "Pyth|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|pyth_held_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|pyth_issuer_inferred_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|pyth_operator_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Pyth|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|actual_buyback_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|emissions_tokens_scan": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|revenue_usd_ba": {
+   "cadence": "monthly",
+   "why": "config.series_granularity"
+  },
+  "Sky|sky_ecosystem_out_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|sky_revenue_after_savings_staking_usd_ba": {
+   "cadence": "monthly",
+   "why": "config.series_granularity"
+  },
+  "Sky|staking_rewards_usds_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Sky|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|gross_issuance_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|solana_staked_circulating_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Solana|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|gross_burn_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|noncirculating_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|revenue_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|treasury_holding_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "Uniswap|unichain_fees_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|circulating_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|fdv_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|locked_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|market_cap_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|max_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|price_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|total_supply": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|wm_buyback_base_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|wm_buyback_bsc_usd": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|wm_buyback_held_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|wm_recovery_mint_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|wm_reward_new_supply_tokens": {
+   "cadence": "daily",
+   "why": ""
+  },
+  "World Mobile|wm_staking_base_tokens": {
+   "cadence": "daily",
+   "why": ""
+  }
+ }
+}

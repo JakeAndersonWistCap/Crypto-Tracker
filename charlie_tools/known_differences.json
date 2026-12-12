@@ -1,0 +1,447 @@
+{
+ "written": "2026-12-12",
+ "build": "fec5861 on Jake's live store of 2026-12-11",
+ "note": "hand-written causes for the differences compare_workbook.py and accuracy_audit.py list. side: build = a bug in the build or a breach of the reader's own definition (verdict wrong); recompute = the recomputation's own limit; rule = a declared build rule; definition = the outside source measures something else. Review this file after every rerun: an entry that no longer applies must be removed by hand",
+ "differences": [
+  {
+   "project": "Aethir",
+   "headline": "fees_annualised",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $7.42m against $7.95m; FDV / revenue 15.1x against 14.1x)"
+  },
+  {
+   "project": "Aethir",
+   "headline": "revenue_annualised",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $7.42m against $7.95m; FDV / revenue 15.1x against 14.1x)"
+  },
+  {
+   "project": "Aethir",
+   "headline": "fdv_over_revenue",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $7.42m against $7.95m; FDV / revenue 15.1x against 14.1x)"
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "fees_annualised",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $93.9m against $100.6m; holder revenue $92.2m against $98.7m; FDV / revenue 7.5x against 7.0x). The epochs themselves are not recomputed here"
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "revenue_annualised",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $93.9m against $100.6m; holder revenue $92.2m against $98.7m; FDV / revenue 7.5x against 7.0x). The epochs themselves are not recomputed here"
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "holder_revenue_annualised",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $93.9m against $100.6m; holder revenue $92.2m against $98.7m; FDV / revenue 7.5x against 7.0x). The epochs themselves are not recomputed here"
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "fdv_over_revenue",
+   "side": "build",
+   "cause": "BUG W1. The line is weekly: its 12 rows in the window hold 84 days of flow, and the build annualises the sum over 90 days. The reader says 'scaled to a year by the days the series covers'. The annualised figure is 6.7% low (revenue $93.9m against $100.6m; holder revenue $92.2m against $98.7m; FDV / revenue 7.5x against 7.0x). The epochs themselves are not recomputed here"
+  },
+  {
+   "project": "Aethir",
+   "headline": "holder_value_yield",
+   "side": "build",
+   "cause": "BUG W2. The cell is measured since 2026-11-02 (the burn's go-live, 39 days) but divides by the average market cap of all 90 days. The reader says 'the average market cap over the same days'. Over the same 39 days the market cap averages $97.4m, not $120.6m: 0.91% should read 1.12%"
+  },
+  {
+   "project": "Aethir",
+   "headline": "dilution_pct_market_cap",
+   "side": "build",
+   "cause": "BUG W2. The cell is measured since 2026-11-02 (the burn's go-live, 39 days) but divides by the average market cap of all 90 days. The reader says 'the average market cap over the same days'. Over the same 39 days the market cap averages $97.4m, not $120.6m: dilution 21.0% would read about 26.0% and net holder yield -20.1% about -24.9%. One leg (b) is not recomputed here, so these two are scaled from the cells"
+  },
+  {
+   "project": "Aethir",
+   "headline": "net_holder_yield",
+   "side": "build",
+   "cause": "BUG W2. The cell is measured since 2026-11-02 (the burn's go-live, 39 days) but divides by the average market cap of all 90 days. The reader says 'the average market cap over the same days'. Over the same 39 days the market cap averages $97.4m, not $120.6m: dilution 21.0% would read about 26.0% and net holder yield -20.1% about -24.9%. One leg (b) is not recomputed here, so these two are scaled from the cells"
+  },
+  {
+   "project": "Ethereum",
+   "headline": "revenue_90d",
+   "side": "build",
+   "cause": "BUG W3. The burn of 2026-12-04..06 is one stored row dated 12-06 ([span=3d], 3,485 ETH) and is valued at the 12-06 price ($1,328). The reader says 'at each day's price'. ETH was $1,614 on 12-04. DefiLlama values the same three days at $6.96m, ours reads $4.63m. That one row is the whole 9.9% gap to DefiLlama: the 90-day revenue reads $21.3m against about $23.6m"
+  },
+  {
+   "project": "Ethereum",
+   "headline": "revenue_annualised",
+   "side": "build",
+   "cause": "BUG W3. The burn of 2026-12-04..06 is one stored row dated 12-06 ([span=3d], 3,485 ETH) and is valued at the 12-06 price ($1,328). The reader says 'at each day's price'. ETH was $1,614 on 12-04. DefiLlama values the same three days at $6.96m, ours reads $4.63m. That one row is the whole 9.9% gap to DefiLlama: the 90-day revenue reads $21.3m against about $23.6m"
+  },
+  {
+   "project": "Ethereum",
+   "headline": "holder_revenue_90d",
+   "side": "build",
+   "cause": "BUG W3. The burn of 2026-12-04..06 is one stored row dated 12-06 ([span=3d], 3,485 ETH) and is valued at the 12-06 price ($1,328). The reader says 'at each day's price'. ETH was $1,614 on 12-04. DefiLlama values the same three days at $6.96m, ours reads $4.63m. That one row is the whole 9.9% gap to DefiLlama: the 90-day revenue reads $21.3m against about $23.6m"
+  },
+  {
+   "project": "Ethereum",
+   "headline": "holder_revenue_annualised",
+   "side": "build",
+   "cause": "BUG W3. The burn of 2026-12-04..06 is one stored row dated 12-06 ([span=3d], 3,485 ETH) and is valued at the 12-06 price ($1,328). The reader says 'at each day's price'. ETH was $1,614 on 12-04. DefiLlama values the same three days at $6.96m, ours reads $4.63m. That one row is the whole 9.9% gap to DefiLlama: the 90-day revenue reads $21.3m against about $23.6m"
+  },
+  {
+   "project": "Ethereum",
+   "headline": "fdv_over_revenue",
+   "side": "build",
+   "cause": "BUG W3. The burn of 2026-12-04..06 is one stored row dated 12-06 ([span=3d], 3,485 ETH) and is valued at the 12-06 price ($1,328). The reader says 'at each day's price'. ETH was $1,614 on 12-04. DefiLlama values the same three days at $6.96m, ours reads $4.63m. That one row is the whole 9.9% gap to DefiLlama: the 90-day revenue reads $21.3m against about $23.6m"
+  },
+  {
+   "project": "Ethereum",
+   "headline": "holder_value_yield",
+   "side": "build",
+   "cause": "BUG W3. The burn of 2026-12-04..06 is one stored row dated 12-06 ([span=3d], 3,485 ETH) and is valued at the 12-06 price ($1,328). The reader says 'at each day's price'. ETH was $1,614 on 12-04. DefiLlama values the same three days at $6.96m, ours reads $4.63m. That one row is the whole 9.9% gap to DefiLlama: the 90-day revenue reads $21.3m against about $23.6m"
+  },
+  {
+   "project": "Hyperliquid",
+   "headline": "free_float",
+   "side": "recompute",
+   "cause": "the recomputation leaves out the issuer leg (the Grants wallet's spot balance, 105,001 HYPE), which the build forms at build time; 0.10%"
+  },
+  {
+   "project": "Hyperliquid",
+   "headline": "free_float_market_cap",
+   "side": "recompute",
+   "cause": "the recomputation leaves out the issuer leg (the Grants wallet's spot balance, 105,001 HYPE), which the build forms at build time; 0.10%"
+  },
+  {
+   "project": "Hyperliquid",
+   "headline": "outflow_a_usd_year",
+   "side": "recompute",
+   "cause": "the build fills the 15 days before 2026-09-28, which hold no measured staking reward, from a yield curve it calibrates; the recomputation holds the 57 measured days only"
+  },
+  {
+   "project": "Hyperliquid",
+   "headline": "dilution_pct_market_cap",
+   "side": "recompute",
+   "cause": "the build fills the 15 days before 2026-09-28, which hold no measured staking reward, from a yield curve it calibrates; the recomputation holds the 57 measured days only"
+  },
+  {
+   "project": "Hyperliquid",
+   "headline": "net_holder_yield",
+   "side": "recompute",
+   "cause": "the build fills the 15 days before 2026-09-28, which hold no measured staking reward, from a yield curve it calibrates; the recomputation holds the 57 measured days only"
+  },
+  {
+   "project": "Near",
+   "headline": "holder_value_yield",
+   "side": "recompute",
+   "cause": "the buyback leg is the day's change of the stored end-of-day wallet balance; the build's own reading differs on one day. 0.2%, not traced further"
+  },
+  {
+   "project": "Sky",
+   "headline": "circulating",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Sky",
+   "headline": "market_cap",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Sky",
+   "headline": "free_float",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Sky",
+   "headline": "free_float_market_cap",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Sky",
+   "headline": "holder_value_yield",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Sky",
+   "headline": "dilution_pct_market_cap",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Sky",
+   "headline": "net_holder_yield",
+   "side": "recompute",
+   "cause": "Sky's own on-chain circulating (two legs formed at build time from MKR contract reads) is not rebuilt; CoinGecko's figure stands in, 0.3% lower. The issuer legs of the float are not stored either. Under the supply rule of 2026-12-12 the headline reads CoinGecko's figure"
+  },
+  {
+   "project": "Ether.fi",
+   "headline": "free_float",
+   "side": "recompute",
+   "cause": "the staked leg (sETHFI on five chains x its rate, 136.5m ETHFI) is formed at build time and is not stored, so the recomputed float is too high by it"
+  },
+  {
+   "project": "Ether.fi",
+   "headline": "free_float_market_cap",
+   "side": "recompute",
+   "cause": "the staked leg (sETHFI on five chains x its rate, 136.5m ETHFI) is formed at build time and is not stored, so the recomputed float is too high by it"
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "outflow_c_usd_year",
+   "side": "recompute",
+   "cause": "the recomputation counts each weekly row as 7 days (84); the build annualises over 90 and holds one more row from a handover leg"
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "outflow_d_usd_year",
+   "side": "recompute",
+   "cause": "the build reads the legacy wallet legs to 2026-10-19 under a declared cut; the recomputation reads all legs on all days"
+  },
+  {
+   "project": "Pyth",
+   "headline": "holder_value_yield",
+   "side": "rule",
+   "cause": "the cell annualises 41 days of buybacks (2026-10-29..12-08) over an 11-day average market cap, while the holder revenue beside it is held back as a part window (R45l). The two cells follow different rules. A decision for Jake"
+  },
+  {
+   "project": "Maple",
+   "headline": "holder_revenue_90d",
+   "side": "definition",
+   "cause": "DefiLlama models holder revenue as a fixed share of its own revenue; ours is the SYRUP Maple reports it bought. Not the same measure",
+   "comparable": false
+  },
+  {
+   "project": "Maple",
+   "headline": "holder_revenue_annualised",
+   "side": "definition",
+   "cause": "DefiLlama models holder revenue as a fixed share of its own revenue; ours is the SYRUP Maple reports it bought. Not the same measure",
+   "comparable": false
+  },
+  {
+   "project": "Sky",
+   "headline": "fees_90d",
+   "side": "definition",
+   "cause": "ours is Block Analitica's P&L over three complete months (revenue less Savings less Staking); DefiLlama's is its own revenue over a trailing 90 days. Two definitions and two windows (docs/r45_lane_ar.md 2.3)",
+   "comparable": false
+  },
+  {
+   "project": "Sky",
+   "headline": "fees_annualised",
+   "side": "definition",
+   "cause": "ours is Block Analitica's P&L over three complete months (revenue less Savings less Staking); DefiLlama's is its own revenue over a trailing 90 days. Two definitions and two windows (docs/r45_lane_ar.md 2.3)",
+   "comparable": false
+  },
+  {
+   "project": "Sky",
+   "headline": "revenue_90d",
+   "side": "definition",
+   "cause": "ours is Block Analitica's P&L over three complete months (revenue less Savings less Staking); DefiLlama's is its own revenue over a trailing 90 days. Two definitions and two windows (docs/r45_lane_ar.md 2.3)",
+   "comparable": false
+  },
+  {
+   "project": "Sky",
+   "headline": "revenue_annualised",
+   "side": "definition",
+   "cause": "ours is Block Analitica's P&L over three complete months (revenue less Savings less Staking); DefiLlama's is its own revenue over a trailing 90 days. Two definitions and two windows (docs/r45_lane_ar.md 2.3)",
+   "comparable": false
+  },
+  {
+   "project": "Sky",
+   "headline": "fdv_over_revenue",
+   "side": "definition",
+   "cause": "ours is Block Analitica's P&L over three complete months (revenue less Savings less Staking); DefiLlama's is its own revenue over a trailing 90 days. Two definitions and two windows (docs/r45_lane_ar.md 2.3)",
+   "comparable": false
+  },
+  {
+   "project": "Aethir",
+   "headline": "fees_90d",
+   "side": "definition",
+   "cause": "ours is Aethir's weekly network revenue (compute consumed); DefiLlama counts net service-fee deposits (prepayment). Not the same measure",
+   "comparable": false
+  },
+  {
+   "project": "Pyth",
+   "headline": "holder_revenue_90d",
+   "side": "definition",
+   "cause": "DefiLlama's holders revenue is modelled; ours is the Council's buybacks scanned from 2026-10-29 (41 days). Not the same measure or window",
+   "comparable": false
+  },
+  {
+   "project": "OriginTrail",
+   "headline": "holder_revenue_90d",
+   "side": "definition",
+   "cause": "the second series is rewards claimed on chain; ours is the subscriptions' schedule. Claims lag the schedule",
+   "comparable": false
+  },
+  {
+   "project": "OriginTrail",
+   "headline": "holder_revenue_annualised",
+   "side": "definition",
+   "cause": "the second series is rewards claimed on chain; ours is the subscriptions' schedule. Claims lag the schedule",
+   "comparable": false
+  },
+  {
+   "project": "Uniswap",
+   "headline": "revenue_90d",
+   "side": "definition",
+   "cause": "ours is DefiLlama's revenue (fees released from the TokenJars). The second source is the UNI arriving at the dead address x the day's price, 12.9% higher. Same mechanism, not reconciled"
+  },
+  {
+   "project": "Uniswap",
+   "headline": "revenue_annualised",
+   "side": "definition",
+   "cause": "ours is DefiLlama's revenue (fees released from the TokenJars). The second source is the UNI arriving at the dead address x the day's price, 12.9% higher. Same mechanism, not reconciled"
+  },
+  {
+   "project": "Uniswap",
+   "headline": "holder_revenue_90d",
+   "side": "definition",
+   "cause": "ours is DefiLlama's revenue (fees released from the TokenJars). The second source is the UNI arriving at the dead address x the day's price, 12.9% higher. Same mechanism, not reconciled"
+  },
+  {
+   "project": "Uniswap",
+   "headline": "holder_revenue_annualised",
+   "side": "definition",
+   "cause": "ours is DefiLlama's revenue (fees released from the TokenJars). The second source is the UNI arriving at the dead address x the day's price, 12.9% higher. Same mechanism, not reconciled"
+  },
+  {
+   "project": "Uniswap",
+   "headline": "fdv_over_revenue",
+   "side": "definition",
+   "cause": "ours is DefiLlama's revenue (fees released from the TokenJars). The second source is the UNI arriving at the dead address x the day's price, 12.9% higher. Same mechanism, not reconciled"
+  },
+  {
+   "project": "Maple",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Morpho",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Uniswap",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Pendle",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Aerodrome",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Fluid",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "GEODNET",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Aave",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "the second figure is our on-chain total less the documented issuer wallets: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Hyperliquid",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "Hyperliquid's own API counts 300.6m HYPE; CoinGecko leaves out the Foundation and Grants wallets (63.7m): a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts",
+   "comparable": false
+  },
+  {
+   "project": "Aethir",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "one of the five projects that did not read CoinGecko's figure at fec5861: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts"
+  },
+  {
+   "project": "Pyth",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "one of the five projects that did not read CoinGecko's figure at fec5861: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts"
+  },
+  {
+   "project": "Ether.fi",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "one of the five projects that did not read CoinGecko's figure at fec5861: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts"
+  },
+  {
+   "project": "Sky",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "one of the five projects that did not read CoinGecko's figure at fec5861: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts"
+  },
+  {
+   "project": "Near",
+   "headline": "circulating",
+   "side": "definition",
+   "cause": "one of the five projects that did not read CoinGecko's figure at fec5861: a different definition of circulating. The supply rule of 2026-12-12 makes CoinGecko's figure the headline for every project; docs/supply_audit.md names the wallets each side counts"
+  },
+  {
+   "project": "Chainlink",
+   "headline": "fees_90d",
+   "side": "build",
+   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+  },
+  {
+   "project": "Chainlink",
+   "headline": "revenue_90d",
+   "side": "build",
+   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+  },
+  {
+   "project": "Chainlink",
+   "headline": "revenue_annualised",
+   "side": "build",
+   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+  },
+  {
+   "project": "Chainlink",
+   "headline": "holder_revenue_90d",
+   "side": "build",
+   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+  },
+  {
+   "project": "Chainlink",
+   "headline": "holder_revenue_annualised",
+   "side": "build",
+   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+  },
+  {
+   "project": "Chainlink",
+   "headline": "fdv_over_revenue",
+   "side": "build",
+   "cause": "BREACH W4. Fees ($13.59m) read below revenue ($14.43m), against the reader's definition of revenue as a part of fees. Both lines are the weekly payment into the Reserve: fees is DefiLlama's figure to 2026-12-09 (12 payments), revenue is the on-chain inflow to 2026-12-10 (13 payments). The two lines end on different days and a payment of $1.15m falls between them. On the same days revenue reads $13.28m, below fees"
+  }
+ ]
+}
